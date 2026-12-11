@@ -1,0 +1,327 @@
+{
+  "heroQuestions": [
+    {
+      "subject": "Quant",
+      "text": "A shopkeeper marks an article 25% above cost price and allows a 10% discount. What is his net profit percentage?",
+      "options": [
+        "10.5%",
+        "12.5%",
+        "15.0%",
+        "11.25%"
+      ],
+      "correctIndex": 1,
+      "shortcut": "Successive formula: 25 − 10 − (25 × 10)/100 = 15 − 2.5 = 12.5%."
+    },
+    {
+      "subject": "Reasoning",
+      "text": "Find the missing number in the following number series: 3, 7, 15, 31, 63, ?",
+      "options": [
+        "125",
+        "126",
+        "127",
+        "129"
+      ],
+      "correctIndex": 2,
+      "shortcut": "Each term follows (Previous × 2) + 1 → (63 × 2) + 1 = 127."
+    },
+    {
+      "subject": "GK",
+      "text": "Which Article of the Indian Constitution abolishes \"Untouchability\" and forbids its practice in any form?",
+      "options": [
+        "Article 15",
+        "Article 16",
+        "Article 17",
+        "Article 18"
+      ],
+      "correctIndex": 2,
+      "shortcut": "Under Right to Equality (Articles 14–18), Article 17 explicitly abolishes untouchability."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "tag": "General Awareness",
+      "text": "Which river is widely known as \"Dakshin Ganga\" (Ganga of the South) in India?",
+      "options": [
+        "Krishna",
+        "Godavari",
+        "Kaveri",
+        "Narmada"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Godavari is the longest river in Peninsular India (1,465 km) and is traditionally called Dakshin Ganga."
+    },
+    {
+      "tag": "Reasoning",
+      "text": "In a certain code language, \"MOCK\" is written as \"NPDL\". How will \"EXAM\" be written in the same code?",
+      "options": [
+        "FYBN",
+        "FXBN",
+        "FZBN",
+        "FYCM"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each letter moves forward by +1 in the English alphabet: E→F, X→Y, A→B, M→N (FYBN)."
+    },
+    {
+      "tag": "Quantitative Aptitude",
+      "text": "A train 180 meters long passes a stationary electric pole in 9 seconds. What is its speed in km/h?",
+      "options": [
+        "60 km/h",
+        "64 km/h",
+        "72 km/h",
+        "80 km/h"
+      ],
+      "correctIndex": 2,
+      "explanation": "Speed = 180 ÷ 9 = 20 m/s. Converting to km/h: 20 × (18/5) = 72 km/h."
+    }
+  ],
+  "typingPassage": "Consistent daily practice with timed computer-based tests builds both speed and accuracy for competitive government examinations. Reviewing chapter-wise errors after every full mock helps aspirants eliminate negative marking and clear cutoffs with confidence.",
+  "examHubs": [
+    {
+      "id": "ssc-gd",
+      "name": "SSC GD Constable",
+      "url": "/ssc-gd/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": true,
+      "subtitle": "45+ Full Mocks & Shift PYQs",
+      "mockCount": "45+ Mocks",
+      "pyqTag": "PYQ Shifts",
+      "trending": true,
+      "monogram": "GD",
+      "badgeBg": "from-blue-600 to-indigo-600",
+      "keywords": "ssc gd constable 2027 crpf bsf cisf rifleman"
+    },
+    {
+      "id": "ssc-cgl",
+      "name": "SSC CGL",
+      "url": "/ssc-cgl/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": true,
+      "subtitle": "Tier 1 & 2 Full Mocks",
+      "mockCount": "60+ Mocks",
+      "pyqTag": "Tier 1 & 2 PYQs",
+      "trending": false,
+      "monogram": "CG",
+      "badgeBg": "from-indigo-600 to-violet-600",
+      "keywords": "ssc cgl combined graduate level tier 1 tier 2 2027"
+    },
+    {
+      "id": "ssc-chsl",
+      "name": "SSC CHSL",
+      "url": "/ssc-chsl/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": true,
+      "subtitle": "10+2 Mocks & PYQ Shifts",
+      "mockCount": "40+ Mocks",
+      "pyqTag": "PYQ Shifts",
+      "trending": false,
+      "monogram": "CH",
+      "badgeBg": "from-sky-500 to-blue-600",
+      "keywords": "ssc chsl 10+2 ldc deo typing"
+    },
+    {
+      "id": "ssc-mts",
+      "name": "SSC MTS",
+      "url": "/ssc-mts/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": true,
+      "subtitle": "Session I & II Practice Sets",
+      "mockCount": "35+ Mocks",
+      "pyqTag": "Session PYQs",
+      "trending": false,
+      "monogram": "MT",
+      "badgeBg": "from-cyan-500 to-blue-600",
+      "keywords": "ssc mts havaldar session 1 session 2"
+    },
+    {
+      "id": "rrb-ntpc",
+      "name": "RRB NTPC",
+      "url": "/rrb-ntpc/",
+      "category": "railways",
+      "categoryLabel": "Railways",
+      "featured": true,
+      "subtitle": "CBT 1 & CBT 2 Mock Series",
+      "mockCount": "50+ Mocks",
+      "pyqTag": "CBT PYQs",
+      "trending": false,
+      "monogram": "NT",
+      "badgeBg": "from-emerald-500 to-teal-600",
+      "keywords": "rrb ntpc railway graduate undergraduate station master"
+    },
+    {
+      "id": "rrb-group-d",
+      "name": "RRB Group D",
+      "url": "/rrb-group-d/",
+      "category": "railways",
+      "categoryLabel": "Railways",
+      "featured": true,
+      "subtitle": "100-Q Science & Math Mocks",
+      "mockCount": "40+ Mocks",
+      "pyqTag": "Shift PYQs",
+      "trending": false,
+      "monogram": "GD",
+      "badgeBg": "from-teal-500 to-emerald-600",
+      "keywords": "rrb group d level 1 railway science math"
+    },
+    {
+      "id": "up-police",
+      "name": "UP Police Constable",
+      "url": "/up-police/",
+      "category": "police",
+      "categoryLabel": "Police & State",
+      "featured": true,
+      "subtitle": "150-Q Full Exam Pattern",
+      "mockCount": "30+ Mocks",
+      "pyqTag": "UPPRPB PYQs",
+      "trending": false,
+      "monogram": "UP",
+      "badgeBg": "from-amber-500 to-orange-600",
+      "keywords": "up police constable si upprpb uttar pradesh"
+    },
+    {
+      "id": "ibps-po",
+      "name": "IBPS PO & Clerk",
+      "url": "/ibps-po/",
+      "category": "banking",
+      "categoryLabel": "Banking",
+      "featured": true,
+      "subtitle": "Prelims & Mains Sectional Tests",
+      "mockCount": "55+ Mocks",
+      "pyqTag": "Memory Papers",
+      "trending": false,
+      "monogram": "IB",
+      "badgeBg": "from-rose-500 to-pink-600",
+      "keywords": "ibps po clerk banking prelims mains rrb"
+    },
+    {
+      "id": "ssc-cpo",
+      "name": "SSC CPO",
+      "url": "/ssc-cpo/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": false,
+      "subtitle": "SI Delhi Police & CAPF",
+      "mockCount": "25+ Mocks",
+      "monogram": "CP",
+      "badgeBg": "from-blue-600 to-indigo-600",
+      "keywords": "ssc cpo sub inspector capf delhi police"
+    },
+    {
+      "id": "ssc-je",
+      "name": "SSC JE",
+      "url": "/ssc-je/",
+      "category": "ssc",
+      "categoryLabel": "SSC",
+      "featured": false,
+      "subtitle": "Junior Engineer Paper 1",
+      "mockCount": "20+ Mocks",
+      "monogram": "JE",
+      "badgeBg": "from-indigo-600 to-blue-600",
+      "keywords": "ssc je junior engineer civil mechanical electrical 2027"
+    },
+    {
+      "id": "rrb-alp",
+      "name": "RRB ALP",
+      "url": "/rrb-alp/",
+      "category": "railways",
+      "categoryLabel": "Railways",
+      "featured": false,
+      "subtitle": "Assistant Loco Pilot CBT",
+      "mockCount": "28+ Mocks",
+      "monogram": "AL",
+      "badgeBg": "from-emerald-500 to-teal-600",
+      "keywords": "rrb alp assistant loco pilot technician railway"
+    },
+    {
+      "id": "bihar-police",
+      "name": "Bihar Police",
+      "url": "/bihar-police/",
+      "category": "police",
+      "categoryLabel": "Police & State",
+      "featured": false,
+      "subtitle": "CSBC Constable & SI Mocks",
+      "mockCount": "25+ Mocks",
+      "monogram": "BP",
+      "badgeBg": "from-amber-500 to-orange-600",
+      "keywords": "bihar police csbc constable daroga si"
+    },
+    {
+      "id": "upsssc-pet",
+      "name": "UPSSSC PET",
+      "url": "/upsssc-pet/",
+      "category": "police",
+      "categoryLabel": "Police & State",
+      "featured": false,
+      "subtitle": "100-Q Preliminary Test",
+      "mockCount": "22+ Mocks",
+      "monogram": "PE",
+      "badgeBg": "from-orange-500 to-amber-600",
+      "keywords": "upsssc pet uttar pradesh lekhpal vdo"
+    },
+    {
+      "id": "delhi-police",
+      "name": "Delhi Police",
+      "url": "/delhi-police/",
+      "category": "police",
+      "categoryLabel": "Police & State",
+      "featured": false,
+      "subtitle": "Constable Executive & Computer",
+      "mockCount": "30+ Mocks",
+      "monogram": "DP",
+      "badgeBg": "from-slate-700 to-slate-900",
+      "keywords": "delhi police constable executive head constable"
+    },
+    {
+      "id": "sbi-clerk",
+      "name": "SBI PO & Clerk",
+      "url": "/sbi-clerk/",
+      "category": "banking",
+      "categoryLabel": "Banking",
+      "featured": false,
+      "subtitle": "Prelims & Mains Full Series",
+      "mockCount": "40+ Mocks",
+      "monogram": "SB",
+      "badgeBg": "from-rose-500 to-red-600",
+      "keywords": "sbi po clerk junior associate banking"
+    },
+    {
+      "id": "rajasthan-cet",
+      "name": "Rajasthan CET",
+      "url": "/rajasthan-cet/",
+      "category": "police",
+      "categoryLabel": "Police & State",
+      "featured": false,
+      "subtitle": "Graduation & 12th Level",
+      "mockCount": "24+ Mocks",
+      "monogram": "RC",
+      "badgeBg": "from-amber-600 to-yellow-600",
+      "keywords": "rajasthan cet rssb rsmssb state exam"
+    }
+  ],
+  "faq": [
+    {
+      "question": "1. Are all mock tests completely free with no hidden paywall?",
+      "answer": "Yes. Every full-length mock test, sectional drill, previous year paper, and typing speed test on OpenMockTest.com is 100% free to attempt and review without subscriptions or locked answers."
+    },
+    {
+      "question": "2. Do I need to create an account or verify an OTP?",
+      "answer": "No account, mobile number, or OTP verification is required. Simply choose your target exam and start practicing immediately with zero spam calls or popups."
+    },
+    {
+      "question": "3. Does the test interface match the actual SSC and Railway CBT exam?",
+      "answer": "Yes. Our test engine replicates the real TCS-style computer-based test layout, including color-coded question palettes, mark-for-review controls, live countdown timers, and accurate negative marking."
+    },
+    {
+      "question": "4. How is my chapter-wise accuracy calculated?",
+      "answer": "Every question is tagged to its exact syllabus chapter. As soon as you submit a mock test, we calculate your subject scores, chapter-wise accuracy percentage, and time spent so you immediately see which weak chapters need revision."
+    },
+    {
+      "question": "5. Can I download my scorecard or access previous year papers?",
+      "answer": "Yes. After submitting any mock test, you can download a clean 1-click PNG scorecard to track progress or share with study partners, and every exam hub includes shift-wise previous year question papers."
+    }
+  ]
+}

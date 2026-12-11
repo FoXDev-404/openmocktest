@@ -1,0 +1,89 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "mockup": "design/home.html",
+      "route": "/",
+      "fixture": "tests/fixtures/home.json",
+      "built": false,
+      "viewports": [
+        { "width": 1440, "height": 900 },
+        { "width": 390, "height": 844 }
+      ],
+      "mask": ["#cdDays", "#cdHrs", "#cdMin", "#cdSec", "#heroCbtTimer"],
+      "ignore": {
+        "ids": ["previewToast", "previewToastTitle", "closeToastBtn"],
+        "text": [],
+        "hrefs": []
+      }
+    },
+    {
+      "id": "exam-hub",
+      "mockup": "design/exam-hub.html",
+      "route": "/ssc-gd/",
+      "fixture": "tests/fixtures/home.json",
+      "built": false,
+      "viewports": [
+        { "width": 1440, "height": 900 },
+        { "width": 390, "height": 844 }
+      ],
+      "mask": [],
+      "ignore": {
+        "ids": [],
+        "text": [],
+        "hrefs": []
+      }
+    },
+    {
+      "id": "attempt-cbt",
+      "mockup": "design/attempt-cbt.html",
+      "route": "/ssc-gd/mock-test/full-practice-set-1/",
+      "fixture": "tests/fixtures/attempt.json",
+      "built": false,
+      "viewports": [
+        { "width": 1440, "height": 900 },
+        { "width": 390, "height": 844 }
+      ],
+      "mask": ["#timerDisplay", "#qTimeSpent"],
+      "ignore": {
+        "ids": [
+          "resultScreen",
+          "retakeBtn",
+          "resScore",
+          "resCorrect",
+          "resWrong",
+          "resAccuracy",
+          "resTimeTaken",
+          "solutionsContainer"
+        ],
+        "text": [
+          "Re-Attempt Test",
+          "More SSC GD Tests",
+          "Test Submitted Successfully",
+          "Performance Scorecard",
+          "Total Score",
+          "Incorrect",
+          "Question-by-Question Solutions"
+        ],
+        "hrefs": []
+      }
+    },
+    {
+      "id": "result",
+      "mockup": "design/result.html",
+      "route": "/result/ssc-gd-full-practice-set-1/",
+      "fixture": "tests/fixtures/result.json",
+      "built": false,
+      "viewports": [
+        { "width": 1440, "height": 900 },
+        { "width": 390, "height": 844 }
+      ],
+      "mask": ["#attempt-timestamp"],
+      "ignore": {
+        "ids": ["profile-switcher-group"],
+        "text": ["Score Profile:", "Balanced", "Topper", "Foundation"],
+        "hrefs": []
+      }
+    }
+  ]
+}
