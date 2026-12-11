@@ -4,6 +4,7 @@
 |---|---|---|
 | 1 Bootstrap + tokens | done | Next 15.5.29, Tailwind 3.4.17, OpenNext 1.20.20. Bundled Worker: 3983.66 KiB total / 823.30 KiB gzip. i18n seeded with 132 EN/HI keys from `design/result.html` (spec said 114; mockup is authoritative). |
 | 1B Fidelity tooling | done | `design/.compiled.css` (Tailwind 3.4, 517 ms). Fixtures: home 10.9 KB (3 hero, 3 daily, 16 hubs, 5 FAQ, typing passage); attempt 8.0 KB (8 questions, 3600 s); result 32.5 KB (37 chapters, balanced = 58 right / 10 wrong / 12 skipped / 113.50 net). Parity lists 4 pages, all skipped until built. |
+| 12a Home page (pulled forward) | done | Ported `design/home.html` section by section at the user's request, before Steps 2–11. Parity: 63 ids, 31 headings, 83 texts, 35 hrefs, 0 missing. Visual: 0.11% @ 1440x900, 0.08% @ 390x844. Static `/` build: 26 kB page / 129 kB first load. Added `vitest.config.mts` + home-config unit tests (4 passing). |
 | 2 Schema | todo | |
 | 3 Dataset importer | todo | |
 | 4 Grading engine | todo | |
@@ -14,7 +15,7 @@
 | 9 Result: analysis | todo | |
 | 10 Dashboard | todo | |
 | 11 Hub, lists, SEO, legal | todo | |
-| 12 Home + tool pages | todo | |
+| 12 Home + tool pages | partial | Home done in 12a. `/daily-quiz/` and `/typing-tool/` standalone pages and the API-backed widgets still pending. |
 | 13 Tests + deploy docs | todo | |
 
 ## Decisions
@@ -30,7 +31,19 @@
   own page. Skips are declared at `describe` level so unbuilt pages never need a browser.
 - Playwright's Chromium/headless-shell binaries are installed locally (not repo files); run
   `npx playwright install chromium` once on a new machine before `npm run parity` / `npm run visual`.
+- The home port was pulled ahead of Steps 2–11 at the user's request. Home parity/visual are enabled
+  (`built: true`); the other three pages remain skipped.
+- Home exam counts and the daily/typing widget content are static copies of the mockup until the
+  DB/API steps land. They are logged in `DEVIATIONS.md`; do not treat them as final data.
+- The weekly countdown targets the next Sunday 21:00 IST. Both home ad slots render the mockup
+  placeholder when `NEXT_PUBLIC_ADSENSE_CLIENT` is unset, so layout stays CLS-safe in dev and CI.
+- `npm run test` runs Vitest against `tests/unit` + `tests/integration` only. Playwright owns
+  `npm run parity`, `npm run visual` and `npm run test:e2e`.
 
 ## Known issues
 
-- The root `/` page is a temporary shell until Step 12 ports `design/home.html`.
+- Home exam/tool links point at routes built in Steps 11–12; they 404 until those pages exist.
+- Home internal links use `prefetch={false}` until those routes exist; restore prefetch after Steps 11–12.
+- Home exam counts ("45+ Mocks", etc.) and the daily-quiz/typing content are mockup bridge data,
+  not DB-backed. Replace them in Steps 2–6/12 (see `DEVIATIONS.md`).
+- The root `/` page is fully ported; standalone `/daily-quiz/` and `/typing-tool/` pages remain.

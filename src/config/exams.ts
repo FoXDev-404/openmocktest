@@ -10,9 +10,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": true,
     "subtitle": "45+ Full Mocks & Shift PYQs",
-    "keywords": "ssc gd constable 2027 crpf bsf cisf rifleman",
+    "mockCount": "45+ Mocks",
+    "pyqTag": "PYQ Shifts",
+    "trending": true,
     "monogram": "GD",
-    "badgeBg": "from-blue-600 to-indigo-600"
+    "badgeBg": "from-blue-600 to-indigo-600",
+    "keywords": "ssc gd constable 2027 crpf bsf cisf rifleman"
   },
   {
     "id": "ssc-cgl",
@@ -22,9 +25,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": true,
     "subtitle": "Tier 1 & 2 Full Mocks",
-    "keywords": "ssc cgl combined graduate level tier 1 tier 2 2027",
+    "mockCount": "60+ Mocks",
+    "pyqTag": "Tier 1 & 2 PYQs",
+    "trending": false,
     "monogram": "CG",
-    "badgeBg": "from-indigo-600 to-violet-600"
+    "badgeBg": "from-indigo-600 to-violet-600",
+    "keywords": "ssc cgl combined graduate level tier 1 tier 2 2027"
   },
   {
     "id": "ssc-chsl",
@@ -34,9 +40,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": true,
     "subtitle": "10+2 Mocks & PYQ Shifts",
-    "keywords": "ssc chsl 10+2 ldc deo typing",
+    "mockCount": "40+ Mocks",
+    "pyqTag": "PYQ Shifts",
+    "trending": false,
     "monogram": "CH",
-    "badgeBg": "from-sky-500 to-blue-600"
+    "badgeBg": "from-sky-500 to-blue-600",
+    "keywords": "ssc chsl 10+2 ldc deo typing"
   },
   {
     "id": "ssc-mts",
@@ -46,9 +55,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": true,
     "subtitle": "Session I & II Practice Sets",
-    "keywords": "ssc mts havaldar session 1 session 2",
+    "mockCount": "35+ Mocks",
+    "pyqTag": "Session PYQs",
+    "trending": false,
     "monogram": "MT",
-    "badgeBg": "from-cyan-500 to-blue-600"
+    "badgeBg": "from-cyan-500 to-blue-600",
+    "keywords": "ssc mts havaldar session 1 session 2"
   },
   {
     "id": "rrb-ntpc",
@@ -58,9 +70,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Railways",
     "featured": true,
     "subtitle": "CBT 1 & CBT 2 Mock Series",
-    "keywords": "rrb ntpc railway graduate undergraduate station master",
+    "mockCount": "50+ Mocks",
+    "pyqTag": "CBT PYQs",
+    "trending": false,
     "monogram": "NT",
-    "badgeBg": "from-emerald-500 to-teal-600"
+    "badgeBg": "from-emerald-500 to-teal-600",
+    "keywords": "rrb ntpc railway graduate undergraduate station master"
   },
   {
     "id": "rrb-group-d",
@@ -70,9 +85,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Railways",
     "featured": true,
     "subtitle": "100-Q Science & Math Mocks",
-    "keywords": "rrb group d level 1 railway science math",
+    "mockCount": "40+ Mocks",
+    "pyqTag": "Shift PYQs",
+    "trending": false,
     "monogram": "GD",
-    "badgeBg": "from-teal-500 to-emerald-600"
+    "badgeBg": "from-teal-500 to-emerald-600",
+    "keywords": "rrb group d level 1 railway science math"
   },
   {
     "id": "up-police",
@@ -82,9 +100,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Police & State",
     "featured": true,
     "subtitle": "150-Q Full Exam Pattern",
-    "keywords": "up police constable si upprpb uttar pradesh",
+    "mockCount": "30+ Mocks",
+    "pyqTag": "UPPRPB PYQs",
+    "trending": false,
     "monogram": "UP",
-    "badgeBg": "from-amber-500 to-orange-600"
+    "badgeBg": "from-amber-500 to-orange-600",
+    "keywords": "up police constable si upprpb uttar pradesh"
   },
   {
     "id": "ibps-po",
@@ -94,9 +115,12 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Banking",
     "featured": true,
     "subtitle": "Prelims & Mains Sectional Tests",
-    "keywords": "ibps po clerk banking prelims mains rrb",
+    "mockCount": "55+ Mocks",
+    "pyqTag": "Memory Papers",
+    "trending": false,
     "monogram": "IB",
-    "badgeBg": "from-rose-500 to-pink-600"
+    "badgeBg": "from-rose-500 to-pink-600",
+    "keywords": "ibps po clerk banking prelims mains rrb"
   },
   {
     "id": "ssc-cpo",
@@ -106,9 +130,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": false,
     "subtitle": "SI Delhi Police & CAPF",
-    "keywords": "ssc cpo sub inspector capf delhi police",
+    "mockCount": "25+ Mocks",
     "monogram": "CP",
-    "badgeBg": "from-blue-600 to-indigo-600"
+    "badgeBg": "from-blue-600 to-indigo-600",
+    "keywords": "ssc cpo sub inspector capf delhi police"
   },
   {
     "id": "ssc-je",
@@ -118,9 +143,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "SSC",
     "featured": false,
     "subtitle": "Junior Engineer Paper 1",
-    "keywords": "ssc je junior engineer civil mechanical electrical 2027",
+    "mockCount": "20+ Mocks",
     "monogram": "JE",
-    "badgeBg": "from-indigo-600 to-blue-600"
+    "badgeBg": "from-indigo-600 to-blue-600",
+    "keywords": "ssc je junior engineer civil mechanical electrical 2027"
   },
   {
     "id": "rrb-alp",
@@ -130,9 +156,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Railways",
     "featured": false,
     "subtitle": "Assistant Loco Pilot CBT",
-    "keywords": "rrb alp assistant loco pilot technician railway",
+    "mockCount": "28+ Mocks",
     "monogram": "AL",
-    "badgeBg": "from-emerald-500 to-teal-600"
+    "badgeBg": "from-emerald-500 to-teal-600",
+    "keywords": "rrb alp assistant loco pilot technician railway"
   },
   {
     "id": "bihar-police",
@@ -142,9 +169,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Police & State",
     "featured": false,
     "subtitle": "CSBC Constable & SI Mocks",
-    "keywords": "bihar police csbc constable daroga si",
+    "mockCount": "25+ Mocks",
     "monogram": "BP",
-    "badgeBg": "from-amber-500 to-orange-600"
+    "badgeBg": "from-amber-500 to-orange-600",
+    "keywords": "bihar police csbc constable daroga si"
   },
   {
     "id": "upsssc-pet",
@@ -154,9 +182,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Police & State",
     "featured": false,
     "subtitle": "100-Q Preliminary Test",
-    "keywords": "upsssc pet uttar pradesh lekhpal vdo",
+    "mockCount": "22+ Mocks",
     "monogram": "PE",
-    "badgeBg": "from-orange-500 to-amber-600"
+    "badgeBg": "from-orange-500 to-amber-600",
+    "keywords": "upsssc pet uttar pradesh lekhpal vdo"
   },
   {
     "id": "delhi-police",
@@ -166,9 +195,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Police & State",
     "featured": false,
     "subtitle": "Constable Executive & Computer",
-    "keywords": "delhi police constable executive head constable",
+    "mockCount": "30+ Mocks",
     "monogram": "DP",
-    "badgeBg": "from-slate-700 to-slate-900"
+    "badgeBg": "from-slate-700 to-slate-900",
+    "keywords": "delhi police constable executive head constable"
   },
   {
     "id": "sbi-clerk",
@@ -178,9 +208,10 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Banking",
     "featured": false,
     "subtitle": "Prelims & Mains Full Series",
-    "keywords": "sbi po clerk junior associate banking",
+    "mockCount": "40+ Mocks",
     "monogram": "SB",
-    "badgeBg": "from-rose-500 to-red-600"
+    "badgeBg": "from-rose-500 to-red-600",
+    "keywords": "sbi po clerk junior associate banking"
   },
   {
     "id": "rajasthan-cet",
@@ -190,26 +221,9 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "categoryLabel": "Police & State",
     "featured": false,
     "subtitle": "Graduation & 12th Level",
-    "keywords": "rajasthan cet rssb rsmssb state exam",
+    "mockCount": "24+ Mocks",
     "monogram": "RC",
-    "badgeBg": "from-amber-600 to-yellow-600"
+    "badgeBg": "from-amber-600 to-yellow-600",
+    "keywords": "rajasthan cet rssb rsmssb state exam"
   }
 ];
-
-export const FEATURED_EXAM_HUBS = EXAM_HUBS.filter((exam) => exam.featured);
-export const OTHER_EXAM_HUBS = EXAM_HUBS.filter((exam) => !exam.featured);
-
-export const EXAM_CATEGORIES = [
-  { id: 'ssc', label: 'SSC' },
-  { id: 'railways', label: 'Railways' },
-  { id: 'police', label: 'Police & State' },
-  { id: 'banking', label: 'Banking' },
-] as const;
-
-export function examHubBySlug(slug: string): ExamHub | undefined {
-  return EXAM_HUBS.find((exam) => exam.id === slug);
-}
-
-export function examHubsByCategory(category: ExamHub['category']): readonly ExamHub[] {
-  return EXAM_HUBS.filter((exam) => exam.category === category);
-}

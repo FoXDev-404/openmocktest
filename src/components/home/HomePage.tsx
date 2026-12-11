@@ -1,0 +1,86 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { BentoGrid } from '@/components/home/BentoGrid';
+import { CommandPalette } from '@/components/home/CommandPalette';
+import { CommunitySection } from '@/components/home/CommunitySection';
+import { ExamExplorer, type CategoryFilter } from '@/components/home/ExamExplorer';
+import { FaqSection } from '@/components/home/FaqSection';
+import { Hero } from '@/components/home/Hero';
+import { HomeAdSlot } from '@/components/home/HomeAdSlot';
+import { HomeHeader } from '@/components/home/HomeHeader';
+import { PracticeTools } from '@/components/home/PracticeTools';
+import { SiteFooter } from '@/components/home/SiteFooter';
+import { WeeklyBanner } from '@/components/home/WeeklyBanner';
+
+export function HomePage() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery) setQuery(initialQuery);
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  function scrollToExams() {
+    document.getElementById('exams')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function handleChipSearch(value: string) {
+    setCategory('all');
+    setQuery(value);
+    scrollToExams();
+  }
+
+  return (
+    <>
+      <HomeHeader onOpenPalette={() => setPaletteOpen(true)} />
+
+      <main id="top">
+        <Hero
+          query={query}
+          onQueryChange={setQuery}
+          onSearchGo={scrollToExams}
+          onChipSearch={handleChipSearch}
+        />
+
+        <WeeklyBanner />
+
+        <ExamExplorer
+          query={query}
+          onQueryChange={setQuery}
+          category={category}
+          onCategoryChange={setCategory}
+        />
+
+        <HomeAdSlot slot="home-top" paddingClass="pb-8" />
+
+        <BentoGrid />
+
+        <PracticeTools />
+
+        <CommunitySection />
+
+        <HomeAdSlot slot="home-bottom" paddingClass="pb-6" />
+
+        <FaqSection />
+      </main>
+
+      <SiteFooter />
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    </>
+  );
+}
