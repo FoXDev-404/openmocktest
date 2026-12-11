@@ -6,7 +6,7 @@
 | 1B Fidelity tooling | done | `design/.compiled.css` (Tailwind 3.4, 517 ms). Fixtures: home 10.9 KB (3 hero, 3 daily, 16 hubs, 5 FAQ, typing passage); attempt 8.0 KB (8 questions, 3600 s); result 32.5 KB (37 chapters, balanced = 58 right / 10 wrong / 12 skipped / 113.50 net). Parity lists 4 pages, all skipped until built. |
 | 12a Home page (pulled forward) | done | Ported `design/home.html` section by section at the user's request, before Steps 2–11. Parity: 63 ids, 31 headings, 83 texts, 35 hrefs, 0 missing. Visual: 0.11% @ 1440x900, 0.08% @ 390x844. Static `/` build: 26 kB page / 129 kB first load. Added `vitest.config.mts` + home-config unit tests (4 passing). |
 | 2 Schema | done | 15 tables, request-scoped postgres.js client, and `0001_init.sql` with RLS, grants, the signup trigger, and the score bucket function. Typecheck, Drizzle generate and check, lint, and unit tests passed. The migration and permissions passed an isolated Postgres smoke test using PGlite with Supabase-compatible roles and Auth stubs. |
-| 3 Dataset importer | todo | |
+| 3 Dataset importer | done | Version 1 validation and sanitization, transactional import and dry run, and authenticated cache revalidation. Fixture has 25 records for 20 questions per attempt. Required checks and lint passed. Isolated Postgres verified reimports, publishing, ordered links, and rollback. Local Next.js verified admin authentication, request size limits, and cache tag revalidation. |
 | 4 Grading engine | todo | |
 | 5 Auth + middleware | todo | |
 | 6 API routes | todo | |
@@ -43,6 +43,7 @@
 ## Known issues
 
 - Step 2 migration is ready for Supabase. The hosted migration and SQL-editor policy check are pending.
+- The corrected NTPC test pair uses a different JSON layout and an exact one-third penalty. It still needs a dataset adapter and fractional penalty storage before import.
 - Home exam/tool links point at routes built in Steps 11–12; they 404 until those pages exist.
 - Home internal links use `prefetch={false}` until those routes exist; restore prefetch after Steps 11–12.
 - Home exam counts ("45+ Mocks", etc.) and the daily-quiz/typing content are mockup bridge data,

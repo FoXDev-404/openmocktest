@@ -14,6 +14,10 @@ export const ROUTES = {
   disclaimer: '/disclaimer/',
 } as const;
 
+export const API_ROUTES = {
+  adminRevalidate: '/api/admin/revalidate/',
+} as const;
+
 export const SOCIAL_ROUTES = {
   telegram: '/telegram/',
   youtube: '/youtube/',

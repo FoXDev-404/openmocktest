@@ -1,0 +1,1093 @@
+{
+  "schema_version": 1,
+  "exam_slug": "ssc-gd",
+  "chapters": [
+    {
+      "slug": "pattern-recognition",
+      "subject_key": "reasoning",
+      "name_en": "Reasoning fundamentals",
+      "name_hi": "तर्कशक्ति की मूल अवधारणाएँ"
+    },
+    {
+      "slug": "basic-science-and-geography",
+      "subject_key": "gk",
+      "name_en": "Basic science and geography",
+      "name_hi": "आधारभूत विज्ञान और भूगोल"
+    },
+    {
+      "slug": "arithmetic-practice",
+      "subject_key": "maths",
+      "name_en": "Arithmetic practice",
+      "name_hi": "अंकगणित अभ्यास"
+    },
+    {
+      "slug": "hindi-usage",
+      "subject_key": "hindi",
+      "name_en": "Hindi usage",
+      "name_hi": "हिंदी भाषा प्रयोग"
+    },
+    {
+      "slug": "english-usage",
+      "subject_key": "english",
+      "name_en": "English usage",
+      "name_hi": "अंग्रेज़ी भाषा प्रयोग"
+    }
+  ],
+  "test": {
+    "slug": "ssc-gd-full-practice-set-1",
+    "set_slug": "full-practice-set-1",
+    "kind": "full",
+    "title_en": "SSC GD Full Practice Set 1 — Test Fixture",
+    "title_hi": "SSC GD फुल प्रैक्टिस सेट 1 — परीक्षण सामग्री",
+    "duration_sec": 3600,
+    "marks_correct": 2,
+    "marks_wrong": 0.25,
+    "cutoff": null,
+    "youtube_url": null,
+    "chapter_links": {},
+    "sections": [
+      {
+        "code": "A",
+        "subject_key": "reasoning",
+        "name_en": "Part A: Reasoning",
+        "name_hi": "भाग A: तर्कशक्ति",
+        "topics_en": "Patterns, coding, direction, and rank",
+        "topics_hi": "पैटर्न, कूटलेखन, दिशा और क्रम",
+        "count": 5
+      },
+      {
+        "code": "B",
+        "subject_key": "gk",
+        "name_en": "Part B: General Awareness",
+        "name_hi": "भाग B: सामान्य जागरूकता",
+        "topics_en": "Everyday science and geography",
+        "topics_hi": "दैनिक विज्ञान और भूगोल",
+        "count": 5
+      },
+      {
+        "code": "C",
+        "subject_key": "maths",
+        "name_en": "Part C: Mathematics",
+        "name_hi": "भाग C: गणित",
+        "topics_en": "Percentages, perimeter, mean, and speed",
+        "topics_hi": "प्रतिशत, परिमाप, औसत और चाल",
+        "count": 5
+      },
+      {
+        "code": "D",
+        "subject_key": "hindi",
+        "name_en": "Part D: Hindi or English",
+        "name_hi": "भाग D: हिंदी या अंग्रेज़ी",
+        "topics_en": "Vocabulary and grammar",
+        "topics_hi": "शब्दावली और व्याकरण",
+        "count": 5,
+        "variants": [
+          "hindi",
+          "english"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "external_id": "ssc-gd-fixture-001",
+      "section": "A",
+      "chapter_slug": "pattern-recognition",
+      "text": {
+        "en": "Which number comes next: 4, 9, 16, 25, 36, …?",
+        "hi": "अगली संख्या कौन-सी है: 4, 9, 16, 25, 36, …?"
+      },
+      "options": {
+        "en": [
+          "42",
+          "45",
+          "49",
+          "54"
+        ],
+        "hi": [
+          "42",
+          "45",
+          "49",
+          "54"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-002",
+      "section": "A",
+      "chapter_slug": "pattern-recognition",
+      "text": {
+        "en": "In a code, MAP becomes NBQ by shifting each letter forward once. How is DOT written?",
+        "hi": "एक कूट में हर अक्षर को एक स्थान आगे बढ़ाने पर MAP से NBQ बनता है। DOT कैसे लिखा जाएगा?"
+      },
+      "options": {
+        "en": [
+          "EPU",
+          "EQU",
+          "ENU",
+          "FPU"
+        ],
+        "hi": [
+          "EPU",
+          "EQU",
+          "ENU",
+          "FPU"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-003",
+      "section": "A",
+      "chapter_slug": "pattern-recognition",
+      "text": {
+        "en": "Ravi walks 6 m north, then 6 m east, then 6 m south. In which direction is he from his starting point?",
+        "hi": "रवि 6 मीटर उत्तर, फिर 6 मीटर पूर्व और फिर 6 मीटर दक्षिण चलता है। वह आरंभिक स्थान से किस दिशा में है?"
+      },
+      "options": {
+        "en": [
+          "North",
+          "South",
+          "West",
+          "East"
+        ],
+        "hi": [
+          "उत्तर",
+          "दक्षिण",
+          "पश्चिम",
+          "पूर्व"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-004",
+      "section": "A",
+      "chapter_slug": "pattern-recognition",
+      "text": {
+        "en": "Meera is 5th from the front and 8th from the back of a queue. How many people are in the queue?",
+        "hi": "मीरा एक कतार में आगे से पाँचवें और पीछे से आठवें स्थान पर है। कतार में कितने लोग हैं?"
+      },
+      "options": {
+        "en": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "hi": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-005",
+      "section": "A",
+      "chapter_slug": "pattern-recognition",
+      "text": {
+        "en": "Which number does not fit with the other three?",
+        "hi": "कौन-सी संख्या शेष तीन संख्याओं से अलग है?"
+      },
+      "options": {
+        "en": [
+          "7",
+          "11",
+          "15",
+          "13"
+        ],
+        "hi": [
+          "7",
+          "11",
+          "15",
+          "13"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-006",
+      "section": "B",
+      "chapter_slug": "basic-science-and-geography",
+      "text": {
+        "en": "A student lists the major gases in dry air. Which gas accounts for the largest share by volume?",
+        "hi": "एक विद्यार्थी शुष्क वायु की प्रमुख गैसों की सूची बनाता है। आयतन के अनुसार किस गैस का हिस्सा सबसे अधिक है?"
+      },
+      "options": {
+        "en": [
+          "Oxygen",
+          "Nitrogen",
+          "Argon",
+          "Carbon dioxide"
+        ],
+        "hi": [
+          "ऑक्सीजन",
+          "नाइट्रोजन",
+          "आर्गन",
+          "कार्बन डाइऑक्साइड"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-007",
+      "section": "B",
+      "chapter_slug": "basic-science-and-geography",
+      "text": {
+        "en": "Which of these oceans covers the greatest area?",
+        "hi": "इनमें से कौन-सा महासागर सबसे अधिक क्षेत्रफल में फैला है?"
+      },
+      "options": {
+        "en": [
+          "Indian Ocean",
+          "Arctic Ocean",
+          "Atlantic Ocean",
+          "Pacific Ocean"
+        ],
+        "hi": [
+          "हिंद महासागर",
+          "आर्कटिक महासागर",
+          "अटलांटिक महासागर",
+          "प्रशांत महासागर"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-008",
+      "section": "B",
+      "chapter_slug": "basic-science-and-geography",
+      "text": {
+        "en": "A fan converts electrical energy mainly into which form of energy of its moving blades?",
+        "hi": "पंखा विद्युत ऊर्जा को मुख्य रूप से अपनी घूमती हुई पंखुड़ियों की किस ऊर्जा में बदलता है?"
+      },
+      "options": {
+        "en": [
+          "Kinetic energy",
+          "Chemical energy",
+          "Nuclear energy",
+          "Elastic energy"
+        ],
+        "hi": [
+          "गतिज ऊर्जा",
+          "रासायनिक ऊर्जा",
+          "नाभिकीय ऊर्जा",
+          "प्रत्यास्थ ऊर्जा"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-009",
+      "section": "B",
+      "chapter_slug": "basic-science-and-geography",
+      "text": {
+        "en": "At standard atmospheric pressure, at what temperature does pure water boil?",
+        "hi": "मानक वायुमंडलीय दाब पर शुद्ध जल किस तापमान पर उबलता है?"
+      },
+      "options": {
+        "en": [
+          "0 °C",
+          "50 °C",
+          "100 °C",
+          "150 °C"
+        ],
+        "hi": [
+          "0 °C",
+          "50 °C",
+          "100 °C",
+          "150 °C"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-010",
+      "section": "B",
+      "chapter_slug": "basic-science-and-geography",
+      "text": {
+        "en": "A shadow changes length as the Sun appears to cross the sky over one day. Which motion of Earth explains the Sun’s apparent daily motion?",
+        "hi": "दिन में सूर्य आकाश में चलता हुआ दिखाई देता है और छाया की लंबाई बदलती है। सूर्य की इस दैनिक आभासी गति का कारण पृथ्वी की कौन-सी गति है?"
+      },
+      "options": {
+        "en": [
+          "Rotation on its axis",
+          "Revolution around the Sun",
+          "Revolution around the Moon",
+          "Changes in the distance from the Sun"
+        ],
+        "hi": [
+          "अपने अक्ष पर घूर्णन",
+          "सूर्य के चारों ओर परिक्रमण",
+          "चंद्रमा के चारों ओर परिक्रमण",
+          "सूर्य से दूरी में परिवर्तन"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-011",
+      "section": "C",
+      "chapter_slug": "arithmetic-practice",
+      "text": {
+        "en": "A bottle costs ₹240. What is its price after a 15% discount?",
+        "hi": "एक बोतल की कीमत ₹240 है। 15% छूट के बाद उसकी कीमत कितनी होगी?"
+      },
+      "options": {
+        "en": [
+          "₹196",
+          "₹200",
+          "₹204",
+          "₹210"
+        ],
+        "hi": [
+          "₹196",
+          "₹200",
+          "₹204",
+          "₹210"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-012",
+      "section": "C",
+      "chapter_slug": "arithmetic-practice",
+      "text": {
+        "en": "Three notebooks cost ₹75 in total. At the same unit price, how much do five notebooks cost?",
+        "hi": "तीन कॉपियों की कुल कीमत ₹75 है। समान प्रति कॉपी कीमत पर पाँच कॉपियों की कीमत कितनी होगी?"
+      },
+      "options": {
+        "en": [
+          "₹115",
+          "₹120",
+          "₹130",
+          "₹125"
+        ],
+        "hi": [
+          "₹115",
+          "₹120",
+          "₹130",
+          "₹125"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-013",
+      "section": "C",
+      "chapter_slug": "arithmetic-practice",
+      "text": {
+        "en": "A rectangular board is 14 cm long and 9 cm wide. What is its perimeter?",
+        "hi": "एक आयताकार पट्ट 14 सेमी लंबा और 9 सेमी चौड़ा है। उसका परिमाप कितना है?"
+      },
+      "options": {
+        "en": [
+          "46 cm",
+          "23 cm",
+          "42 cm",
+          "126 cm"
+        ],
+        "hi": [
+          "46 सेमी",
+          "23 सेमी",
+          "42 सेमी",
+          "126 सेमी"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-014",
+      "section": "C",
+      "chapter_slug": "arithmetic-practice",
+      "text": {
+        "en": "What is the mean of 8, 11, 13, and 16?",
+        "hi": "8, 11, 13 और 16 का औसत क्या है?"
+      },
+      "options": {
+        "en": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "hi": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-015",
+      "section": "C",
+      "chapter_slug": "arithmetic-practice",
+      "text": {
+        "en": "A cyclist travels 18 km in 45 minutes at a constant speed. What is that speed?",
+        "hi": "एक साइकिल सवार समान चाल से 45 मिनट में 18 किमी जाता है। उसकी चाल कितनी है?"
+      },
+      "options": {
+        "en": [
+          "18 km/h",
+          "21 km/h",
+          "27 km/h",
+          "24 km/h"
+        ],
+        "hi": [
+          "18 किमी/घंटा",
+          "21 किमी/घंटा",
+          "27 किमी/घंटा",
+          "24 किमी/घंटा"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": null,
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-016",
+      "section": "D",
+      "chapter_slug": "hindi-usage",
+      "text": {
+        "en": "Choose the correct plural of ‘लड़की’.",
+        "hi": "‘लड़की’ का सही बहुवचन चुनिए।"
+      },
+      "options": {
+        "en": [
+          "लड़कियाँ",
+          "लड़की",
+          "लड़के",
+          "लड़का"
+        ],
+        "hi": [
+          "लड़कियाँ",
+          "लड़की",
+          "लड़के",
+          "लड़का"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "hindi",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-017",
+      "section": "D",
+      "chapter_slug": "hindi-usage",
+      "text": {
+        "en": "Choose the word opposite in meaning to ‘कठोर’.",
+        "hi": "‘कठोर’ का विलोम शब्द चुनिए।"
+      },
+      "options": {
+        "en": [
+          "भारी",
+          "मधुर",
+          "कोमल",
+          "विशाल"
+        ],
+        "hi": [
+          "भारी",
+          "मधुर",
+          "कोमल",
+          "विशाल"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "hindi",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-018",
+      "section": "D",
+      "chapter_slug": "hindi-usage",
+      "text": {
+        "en": "Identify the verb in ‘बच्चे मैदान में खेलते हैं।’",
+        "hi": "‘बच्चे मैदान में खेलते हैं।’ वाक्य में क्रिया पहचानिए।"
+      },
+      "options": {
+        "en": [
+          "बच्चे",
+          "खेलते हैं",
+          "मैदान",
+          "में"
+        ],
+        "hi": [
+          "बच्चे",
+          "खेलते हैं",
+          "मैदान",
+          "में"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "hindi",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-019",
+      "section": "D",
+      "chapter_slug": "hindi-usage",
+      "text": {
+        "en": "Choose the correctly spelled Hindi word.",
+        "hi": "सही वर्तनी वाला शब्द चुनिए।"
+      },
+      "options": {
+        "en": [
+          "आर्शीवाद",
+          "आशिरवाद",
+          "आशीरवाद",
+          "आशीर्वाद"
+        ],
+        "hi": [
+          "आर्शीवाद",
+          "आशिरवाद",
+          "आशीरवाद",
+          "आशीर्वाद"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "hindi",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-020",
+      "section": "D",
+      "chapter_slug": "hindi-usage",
+      "text": {
+        "en": "In ‘नीला आकाश साफ़ है’, which word describes the colour of the sky?",
+        "hi": "‘नीला आकाश साफ़ है’ में कौन-सा शब्द आकाश का रंग बताता है?"
+      },
+      "options": {
+        "en": [
+          "नीला",
+          "आकाश",
+          "साफ़",
+          "है"
+        ],
+        "hi": [
+          "नीला",
+          "आकाश",
+          "साफ़",
+          "है"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "hindi",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-021",
+      "section": "D",
+      "chapter_slug": "english-usage",
+      "text": {
+        "en": "Choose the word that completes the sentence: ‘The keys ___ on the shelf.’",
+        "hi": "वाक्य पूरा करने वाला शब्द चुनिए: ‘The keys ___ on the shelf.’"
+      },
+      "options": {
+        "en": [
+          "is",
+          "are",
+          "am",
+          "was"
+        ],
+        "hi": [
+          "is",
+          "are",
+          "am",
+          "was"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "english",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-022",
+      "section": "D",
+      "chapter_slug": "english-usage",
+      "text": {
+        "en": "Choose the opposite of ‘narrow’ when describing a road.",
+        "hi": "सड़क का वर्णन करते समय ‘narrow’ का विलोम चुनिए।"
+      },
+      "options": {
+        "en": [
+          "shallow",
+          "straight",
+          "wide",
+          "quiet"
+        ],
+        "hi": [
+          "shallow",
+          "straight",
+          "wide",
+          "quiet"
+        ]
+      },
+      "correct_index": 2,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "english",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-023",
+      "section": "D",
+      "chapter_slug": "english-usage",
+      "text": {
+        "en": "Choose the simple past tense of ‘bring’.",
+        "hi": "‘bring’ का साधारण भूतकाल रूप चुनिए।"
+      },
+      "options": {
+        "en": [
+          "brought",
+          "bringing",
+          "brings",
+          "bringed"
+        ],
+        "hi": [
+          "brought",
+          "bringing",
+          "brings",
+          "bringed"
+        ]
+      },
+      "correct_index": 0,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "english",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-024",
+      "section": "D",
+      "chapter_slug": "english-usage",
+      "text": {
+        "en": "Choose the correct article: ‘She packed ___ umbrella.’",
+        "hi": "सही आर्टिकल चुनिए: ‘She packed ___ umbrella.’"
+      },
+      "options": {
+        "en": [
+          "a",
+          "some",
+          "many",
+          "an"
+        ],
+        "hi": [
+          "a",
+          "some",
+          "many",
+          "an"
+        ]
+      },
+      "correct_index": 3,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "english",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    },
+    {
+      "external_id": "ssc-gd-fixture-025",
+      "section": "D",
+      "chapter_slug": "english-usage",
+      "text": {
+        "en": "In ‘The runner moved quickly’, which word is an adverb?",
+        "hi": "‘The runner moved quickly’ में कौन-सा शब्द क्रिया-विशेषण है?"
+      },
+      "options": {
+        "en": [
+          "runner",
+          "quickly",
+          "moved",
+          "The"
+        ],
+        "hi": [
+          "runner",
+          "quickly",
+          "moved",
+          "The"
+        ]
+      },
+      "correct_index": 1,
+      "explanation": {
+        "en": "",
+        "hi": ""
+      },
+      "passage": {
+        "en": null,
+        "hi": null
+      },
+      "image_url": null,
+      "difficulty": null,
+      "part_d_variant": "english",
+      "links": {
+        "short": null,
+        "doubt": null
+      },
+      "source": null
+    }
+  ]
+}
