@@ -7,8 +7,8 @@ Source of truth for "same UI, all features". Derived from the four mockups in `d
 | Repo path | Original upload | Becomes |
 |---|---|---|
 | `design/home.html` | `openmocktest_com_free_government_exam_mock_tests.html` | `/` |
-| `design/exam-hub.html` | `gemini-code-1795957442000.html` (SSC GD hub) | `/[examSlug]/` |
-| `design/attempt-cbt.html` | `gemini-code-1795957635617.html` | CBT route (instructions + runner) |
+| `design/exam-hub.html` | `rrb_ntpc_graduate_2026_exam_hub_openmocktest_com.html` (navy/saffron theme) | `/[examSlug]/` |
+| `design/attempt-cbt.html` | `rrb_ntpc_graduate_2026_cbt_1_mock_test_01_openmocktest_com.html` (navy/saffron theme) | CBT route (blueprint + overlay runner) |
 | `design/result.html` | `ssc_gd_full_practice_set_1_result_…_openmocktest_com.html` | `/result/[testSlug]/` |
 
 The two result files you uploaded are byte-identical. Keep one. `design/` is never edited and never imported by app code. It is only read by the agent and by the parity tests.
@@ -47,8 +47,7 @@ Conflicts resolved:
 - Copy every `<style>` block and any `tailwind.config` from each mockup into `globals.css` / `tailwind.config.ts` verbatim (mesh gradients, micro-animations, scrollbar CSS, `no-print`, `print-break-avoid`, the AdSense `unfilled` rule).
 - **Result page:** navy `#0F2544`, blue `#1D4ED8`, amber `#F59E0B`, emerald `#10B981`, `#16335B`, page bg `#F8FAFC`, Facebook `#1877F2`, Telegram `#229ED9`, rose `#E11D48`. Fonts: Inter + Noto Sans Devanagari.
 - **Home:** dark slate `#0F172A`, `#0B1120`, `#1E293B`, blue `#2563EB`, emerald `#10B981`. Fonts: Plus Jakarta Sans (headings), Inter, JetBrains Mono (typing/timer).
-- **Hub and attempt:** stock Tailwind palette (blue-700, slate, emerald-600, rose-600, purple-600), no custom fonts. They use the default system sans. Use Inter for them (closest site font) and log it in `DEVIATIONS.md`.
-- Keep Tailwind class strings **exactly** as written in the mockup.
+- **Hub and attempt:** dark-navy (`#071226`, `#09182E`, `#0A192F`, `#0F2544`, `#16345E`) + saffron/amber (`#F59E0B`, `#D97706`) with Plus Jakarta Sans (headings), Inter, and JetBrains Mono. Keep Tailwind class strings **exactly** as written in the mockup.
 
 ## 3. HOME (`design/home.html`)
 
@@ -72,43 +71,35 @@ Conflicts resolved:
 
 ## 4. EXAM HUB (`design/exam-hub.html`)
 
-- [ ] SEO head, `BreadcrumbList` JSON-LD (Home → exam), canonical, `index, follow`.
-- [ ] Sticky header (Home, Mock Tests, PYQs, Daily Quiz, Typing-Tool, Sign In) + mobile dropdown.
-- [ ] Hero band: breadcrumb, chips ("Bilingual: Hindi & English", "80 Questions • 160 Marks • 60 Mins"), H1, intro, **Quick Launch box** ("Instant Start (Zero Login)", "Start Free Mock Test 1 →", "60 Mins • −0.25 Negative Marking").
-- [ ] 2×2 grid of cards, each with icon badge (FM / PYQ / SM / SP), title, subtitle, `EN / हिं` pill, 5 rows (name + Free badge + Start / Attempt / Practice / Solve), "View All …" link:
-  1. Full Mock Tests → `/[exam]/mock-test/`
-  2. Shift-wise PYQs → `/[exam]/previous-year-question-papers/`
-  3. Subject-wise Mock Tests (15-min / 10-min sectional drills, 20 Qs) → `…/mock-test/#subject-wise`
-  4. Subject-wise PYQs → `…/previous-year-question-papers/#subject-wise`
-- [ ] Exam-pattern reference table (Part A–D, questions, max marks, total + composite duration). Values come from `exam_sections`.
-- [ ] 4-column SEO silo footer.
-- [ ] Rows come from the DB (newest 5 per box); the page is ISR.
+- [ ] SEO head, `WebPage` + `FAQPage` + `BreadcrumbList` JSON-LD, canonical, `index, follow`.
+- [ ] Sticky translucent navy header (`#0A192F/95`) with logo, anchor links, `Ctrl K` search modal (`#cmd-modal`), `Start Free CBT` CTA, mobile hamburger + dropdown, and breadcrumb bar.
+- [ ] Hero band (`.hero-mesh` + `.hero-dot-grid`): exam alert badge, H1, highlight banner, countdown timer (`#cd-days`, `#cd-hours`, `#cd-mins`, `#cd-secs`), dual CTAs, and interactive 5-question bilingual diagnostic card (`#diag-active` / `#diag-done`).
+- [ ] Official Notification Hub tabs (`#notification-hub`: Important Dates, Vacancies/Pay/Medical, What Changed, Eligibility/DOB Checker & Fee Refund).
+- [ ] 4-Stage Selection Stepper, Exam Pattern tabs (`#ptab-cbt1`, `#ptab-cbt2`, `#ptab-compare`), and interactive 90-minute Time-Allocation Planner (`#pl-ga`, `#pl-re`, `#pl-ma`, `#pl-buf`).
+- [ ] Free Mock Test & Shift-Wise PYQ Explorer (`#mock-explorer`: filter pills, `#test-search`, `#tests-grid` backed by DB tests; ISR).
+- [ ] Two `ClsSafeAdSlot` leaderboard bands, interactive Negative Marking & Raw Score Calculator (`#score-calculator`), Chapter-Wise Syllabus Explorer (`#syllabus`), SEO FAQ Accordion (`#faqs`), and 4-column navy footer (`#0A192F`) rendered from `src/config/exams.ts`.
 
 ## 5. ATTEMPT / CBT (`design/attempt-cbt.html`)
 
-Stage 1, instructions (before the timer starts):
-- [ ] Top bar: logo, "← Back to {Exam} Hub", exam name + "Bilingual: English & हिंदी".
-- [ ] Title + subtitle; 4 summary tiles (Total Duration, Questions/Marks, Correct +2.00, Negative −0.25).
-- [ ] Exam Pattern & Covered Syllabus table (section, Qs/Marks, key topics, Hindi + English topics for Part D).
-- [ ] Palette status legend with all **5** symbols.
-- [ ] Choose Default Language: English / हिंदी (note: switchable per question later).
-- [ ] **Agree checkbox** gates the "I am Ready to Begin →" button.
+Stage 1, test blueprint landing view (before launching the CBT overlay):
+- [ ] `noindex, nofollow` metadata, **no ad slots** (AGENTS.md Rule 7 compliance).
+- [ ] Sticky navy header (`#09182E/95`) with logo, quick section anchor links (`#blueprint-overview`, `#chapter-breakdown`, `#instructions`, `#faqs`), `[data-launch-cbt]` CTA, and breadcrumb bar (`Home › {Exam} › {Test}`).
+- [ ] Hero `#blueprint-overview` with `.hero-bg` + `.dot-grid`, status pills, H1 title, summary text, and 6-metric proof grid (Questions, Max Marks, Duration, Marking Scheme, Sections/Blueprint, Bilingual/Level).
+- [ ] Right Readiness Card (`#hero-attempt-badge`, `#hero-saved-box` showing zero-OTP start or resume/last score, `#hero-lang-toggle` default EN/HI toggle, Part D selector when applicable, `[data-launch-cbt]` primary CTA, `#chapter-breakdown` anchor).
+- [ ] `#chapter-breakdown` section: section split bar, filter toolbar (section tabs, `#chap-search`, priority chips), desktop table (`#chapter-tbody`, `#chapter-tfoot`), mobile cards (`#chapter-mobile-cards`, `#chapter-mobile-totals`), `#open-json-btn` opening `#json-modal` (`#json-code-box`, `#copy-json-btn`, `#close-json-btn`). Populated from `PaperPayload` sections/topics (zero chapter-answer or `chapterId` leakage).
+- [ ] `#instructions` panel (marking scheme, duration & free navigation, cutoff/rules) and `#faqs` accordion (`#faq-container`).
+- [ ] Dark navy footer (`#09182E`) and mobile bottom sticky CTA (`[data-launch-cbt]`).
 
-Stage 2, live runner:
-- [ ] Header: logo + test title, "Syllabus & Info" button (opens modal), EN / हिं switcher, "Time Left" timer (amber, turns rose at ≤ 02:00), mobile "Palette" button.
-- [ ] Section tabs.
-- [ ] Sub-header: "Question No. X of N", section badge, per-question "Time: mm:ss", marks chip (`+2.0` / `−0.25`).
-- [ ] Scrollable question body (rich text), 4 options A–D (selected = blue border, ring, filled badge).
-- [ ] Bottom action bar: Mark for Review & Next, Clear Response, ← Previous, Save & Next →.
-- [ ] Right sidebar: candidate strip ("Guest Aspirant" / avatar initials, or the signed-in name; "Auto-Save Active"), live counts (Answered / Not Answered / Not Visited / Marked), palette grid (rectangles for answered / not answered, circle for marked, emerald dot for answered + marked, ring on current), Submit Test.
-- [ ] Mobile palette drawer with close button.
-- [ ] Submit modal: summary table by state, "Resume Test" / "Yes, Submit Now".
-- [ ] Syllabus modal ("SSC GD Syllabus & Marking Rules").
-- [ ] Auto-save to `localStorage`; clear on submit.
+Stage 2, full-screen live CBT overlay (`#cbt-overlay` -> `#cbt-runner-view`):
+- [ ] Header (`#09182E`): `TCS-iON CBT` badge, test title, marking subtitle, `#cbt-header-controls` with `#cbt-lang-btn` (`EN / हिंदी`), `#cbt-countdown` (derived from `startedAt + durationSec * 1000 - now`, turns rose at `≤ 120s`, `aria-live` at 10/5/1 min), `#cbt-open-submit` (`Submit Test`), `#cbt-exit-btn` (`✕ Exit`).
+- [ ] Section tabs (`.cbt-subj-tab`), question metadata bar (`#cbt-q-num`, `#cbt-q-chap`, `#cbt-q-diff`, `#cbt-q-stopwatch`, `+marksCorrect`, `-marksWrong`).
+- [ ] Scrollable question body (`#cbt-q-subtopic` optional passage, `#cbt-q-text` via `<RichText>`, optional question image, `#cbt-options` radio group with 44px+ buttons).
+- [ ] Bottom action bar: `#cbt-mark-next` (`Mark for Review & Next`), `#cbt-clear` (`Clear Response`), Previous, `#cbt-save-next` (`Save & Next →`).
+- [ ] Right sidebar: candidate strip (signed-in name or `Guest Aspirant (Zero-OTP)`), 5-state legend counts (`#leg-ans`, `#leg-notans`, `#leg-notvis`, `#leg-mark`, `#leg-ansmark`), `#cbt-palette` grid, `#cbt-submit-side` button.
+- [ ] `#submit-confirm-modal` (`#confirm-summary-text`, `#cancel-submit-btn`, `#confirm-submit-btn`) + `#toast` + auto-save to `localStorage` (`omt:attempt:<testSlug>`), saving result to `omt:result:<testSlug>` and guest attempt to `omt:unsynced`, then navigating to `/result/[testSlug]/`.
 
-Stage 3 (inline scorecard) is **replaced by `/result/[testSlug]/`**. Carry over its two actions to the result hero: **Re-Attempt Test** and **More {Exam} Tests →**.
-
-**Mock-only (do not ship):** the "Demo Note", the 8-question sample bank, the client-side scoring code.
+`#cbt-result-view` (inline scorecard) is **replaced by `/result/[testSlug]/`**.
+**Mock-only (do not ship):** AdSense leaderboard banner on CBT routes (Rule 7), the 15-Q/32-chapter hardcoded sample bank, the preview route toast (`[data-preview-link]`), and client-side scoring.
 
 ## 6. RESULT (`design/result.html`)
 
@@ -142,5 +133,5 @@ Stage 3 (inline scorecard) is **replaced by `/result/[testSlug]/`**. Carry over 
 
 So tests render the same content as the mockups, extract these into `tests/fixtures/`:
 - `home.json`: `HERO_QUESTIONS`, `DAILY_QUESTIONS`, `TYPING_PASSAGE`, `EXAM_HUBS`, FAQ items.
-- `attempt.json`: the `QUESTIONS` bank.
+- `attempt.json`: `CHAPTER_BLUEPRINT`, `CBT_QUESTIONS`, and `FAQS` from `design/attempt-cbt.html`.
 - `result.json`: `CHAPTERS`, `PROFILES.balanced` (58 right / 10 wrong / 12 skipped → 113.50 net), and the sample question list.

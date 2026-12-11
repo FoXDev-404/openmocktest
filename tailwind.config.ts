@@ -17,9 +17,9 @@ const config: Config = {
       },
       colors: {
         navy: {
-          700: '#1E4376',
-          800: '#1E293B',
-          900: '#0F172A',
+          700: '#16345E',
+          800: '#0F2544',
+          900: '#0F2544',
           950: '#0B1120',
         },
         brand: {
@@ -35,6 +35,11 @@ const config: Config = {
           500: '#F59E0B',
           600: '#D97706',
         },
+      },
+      boxShadow: {
+        glass: '0 24px 60px -15px rgba(3, 10, 24, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.12)',
+        card: '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+        'card-hover': '0 20px 40px -14px rgba(15, 23, 42, 0.14)',
       },
     },
   },

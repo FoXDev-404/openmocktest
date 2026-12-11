@@ -1,205 +1,853 @@
 {
-  "questions": [
+  "chapters": [
     {
       "id": 1,
-      "section": "Reasoning",
-      "en": {
-        "q": "Select the option that is related to the third word in the same way as the second word is related to the first word: <br><strong>Doctor : Hospital :: Teacher : ?</strong>",
-        "options": [
-          "Court",
-          "School",
-          "Laboratory",
-          "Factory"
-        ],
-        "exp": "A Doctor works in a Hospital; similarly, a Teacher works in a School."
-      },
-      "hi": {
-        "q": "उस विकल्प का चयन करें जो तीसरे शब्द से उसी प्रकार संबंधित है जिस प्रकार दूसरा शब्द पहले शब्द से संबंधित है: <br><strong>डॉक्टर : अस्पताल :: शिक्षक : ?</strong>",
-        "options": [
-          "न्यायालय",
-          "विद्यालय",
-          "प्रयोगशाला",
-          "कारखाना"
-        ],
-        "exp": "जिस प्रकार डॉक्टर अस्पताल में कार्य करता है, उसी प्रकार शिक्षक विद्यालय में कार्य करता है।"
-      },
-      "answer": 1
+      "subject": "General Awareness",
+      "chapter": "Current Affairs (2025–26 National, Sports & Railways)",
+      "qs": 11,
+      "qRange": "Q1–Q11",
+      "e": 4,
+      "m": 5,
+      "h": 2,
+      "time": 5,
+      "priority": "High-Yield",
+      "subtopics": "South Coast Railway HQ (Visakhapatnam), Union Budget 2026, National Sports Awards, International Summits, Govt Schemes",
+      "tip": "Finish in under 5 min; skip doubtful 2025 dates to protect against -0.33 penalty.",
+      "sampleQIndex": 0
     },
     {
       "id": 2,
-      "section": "Reasoning",
-      "en": {
-        "q": "Find the missing number in the series: <strong>7, 14, 28, 56, ?</strong>",
-        "options": [
-          "84",
-          "98",
-          "112",
-          "120"
-        ],
-        "exp": "Each term is multiplied by 2: 56 × 2 = 112."
-      },
-      "hi": {
-        "q": "दी गई श्रृंखला में लुप्त संख्या ज्ञात कीजिए: <strong>7, 14, 28, 56, ?</strong>",
-        "options": [
-          "84",
-          "98",
-          "112",
-          "120"
-        ],
-        "exp": "प्रत्येक पद को 2 से गुणा किया गया है: 56 × 2 = 112।"
-      },
-      "answer": 2
+      "subject": "General Awareness",
+      "chapter": "Biology & Life Science (Class 10 NCERT)",
+      "qs": 4,
+      "qRange": "Q12–Q15",
+      "e": 2,
+      "m": 2,
+      "h": 0,
+      "time": 2,
+      "priority": "High-Yield",
+      "subtopics": "Vitamins & Deficiency, Human Digestive/Circulatory System, Cell Organelles, Plant Photosynthesis",
+      "tip": "Direct NCERT Class 9–10 facts; highest accuracy-to-time ratio in GA.",
+      "sampleQIndex": 1
     },
     {
       "id": 3,
-      "section": "GK",
-      "en": {
-        "q": "Which Article of the Indian Constitution deals with the 'Abolition of Untouchability'?",
-        "options": [
-          "Article 15",
-          "Article 17",
-          "Article 19",
-          "Article 21"
-        ],
-        "exp": "Article 17 of the Indian Constitution abolishes untouchability and forbids its practice in any form."
-      },
-      "hi": {
-        "q": "भारतीय संविधान का कौन सा अनुच्छेद 'अस्पृश्यता के उन्मूलन' से संबंधित है?",
-        "options": [
-          "अनुच्छेद 15",
-          "अनुच्छेद 17",
-          "अनुच्छेद 19",
-          "अनुच्छेद 21"
-        ],
-        "exp": "भारतीय संविधान का अनुच्छेद 17 अस्पृश्यता को समाप्त करता है और किसी भी रूप में इसके आचरण को निषिद्ध करता है।"
-      },
-      "answer": 1
+      "subject": "General Awareness",
+      "chapter": "Physics & Chemistry (Class 10 NCERT)",
+      "qs": 4,
+      "qRange": "Q16–Q19",
+      "e": 1,
+      "m": 2,
+      "h": 1,
+      "time": 2.5,
+      "priority": "High-Yield",
+      "subtopics": "SI Units & Optics, Ohm's Law, Periodic Table Trends, Acids-Bases & Chemical Formulae",
+      "tip": "Revise mirror/lens sign conventions and common chemical names.",
+      "sampleQIndex": null
     },
     {
       "id": 4,
-      "section": "GK",
-      "en": {
-        "q": "Sattriya is a classical dance form originating from which Indian state?",
-        "options": [
-          "Manipur",
-          "Odisha",
-          "Assam",
-          "Kerala"
-        ],
-        "exp": "Sattriya was introduced in the 15th century AD by Mahapurusha Srimanta Sankardev in Assam."
-      },
-      "hi": {
-        "q": "सत्त्रिया किस भारतीय राज्य से उत्पन्न एक शास्त्रीय नृत्य शैली है?",
-        "options": [
-          "मणिपुर",
-          "ओडिशा",
-          "असम",
-          "केरल"
-        ],
-        "exp": "सत्त्रिया नृत्य की शुरुआत 15वीं शताब्दी में असम के महापुरुष श्रीमंत शंकरदेव द्वारा की गई थी।"
-      },
-      "answer": 2
+      "subject": "General Awareness",
+      "chapter": "Modern History & Freedom Struggle",
+      "qs": 4,
+      "qRange": "Q20–Q23",
+      "e": 1,
+      "m": 2,
+      "h": 1,
+      "time": 2,
+      "priority": "High-Yield",
+      "subtopics": "1857 Revolt, INC Sessions, Gandhian Movements (1917–1942), Governor-Generals",
+      "tip": "Chronology of 1919–1942 events is frequently tested by TCS.",
+      "sampleQIndex": 3
     },
     {
       "id": 5,
-      "section": "Maths",
-      "en": {
-        "q": "If the cost price of an article is ₹800 and it is sold at a profit of 15%, what is the selling price?",
-        "options": [
-          "₹880",
-          "₹900",
-          "₹920",
-          "₹940"
-        ],
-        "exp": "SP = 800 + (15% of 800) = 800 + 120 = ₹920."
-      },
-      "hi": {
-        "q": "यदि किसी वस्तु का क्रय मूल्य ₹800 है और इसे 15% के लाभ पर बेचा जाता है, तो विक्रय मूल्य क्या है?",
-        "options": [
-          "₹880",
-          "₹900",
-          "₹920",
-          "₹940"
-        ],
-        "exp": "विक्रय मूल्य = 800 + (800 का 15%) = 800 + 120 = ₹920।"
-      },
-      "answer": 2
+      "subject": "General Awareness",
+      "chapter": "Ancient & Medieval Indian History",
+      "qs": 2,
+      "qRange": "Q24–Q25",
+      "e": 0,
+      "m": 2,
+      "h": 0,
+      "time": 1,
+      "priority": "Standard",
+      "subtopics": "Indus Valley & Buddhism, Delhi Sultanate & Mughal Architecture",
+      "tip": "Focus on Buddhist councils and architectural monuments.",
+      "sampleQIndex": null
     },
     {
       "id": 6,
-      "section": "Maths",
-      "en": {
-        "q": "A train 150 meters long crosses a pole in 15 seconds. What is the speed of the train in km/h?",
-        "options": [
-          "30 km/h",
-          "36 km/h",
-          "40 km/h",
-          "45 km/h"
-        ],
-        "exp": "Speed = 150 / 15 = 10 m/s. In km/h = 10 × (18/5) = 36 km/h."
-      },
-      "hi": {
-        "q": "150 मीटर लंबी एक ट्रेन एक खंभे को 15 सेकंड में पार करती है। ट्रेन की गति किमी/घंटा में क्या है?",
-        "options": [
-          "30 किमी/घंटा",
-          "36 किमी/घंटा",
-          "40 किमी/घंटा",
-          "45 किमी/घंटा"
-        ],
-        "exp": "गति = 150 / 15 = 10 मीटर/सेकंड। किमी/घंटा में = 10 × (18/5) = 36 किमी/घंटा।"
-      },
-      "answer": 1
+      "subject": "General Awareness",
+      "chapter": "Indian Polity & Constitution",
+      "qs": 4,
+      "qRange": "Q26–Q29",
+      "e": 2,
+      "m": 2,
+      "h": 0,
+      "time": 2,
+      "priority": "High-Yield",
+      "subtopics": "Fundamental Rights (Art. 12–35), Constitutional Amendments, Parliament & President, Panchayati Raj",
+      "tip": "Articles 12–51A, 42nd/44th/73rd Amendments are guaranteed marks.",
+      "sampleQIndex": 2
     },
     {
       "id": 7,
-      "section": "Language",
-      "en": {
-        "q": "दिए गए शब्द का विलोम चुनें: <strong>'आलोक'</strong>",
-        "options": [
-          "अंधकार",
-          "प्रकाश",
-          "उजाला",
-          "किरण"
-        ],
-        "exp": "'आलोक' का अर्थ प्रकाश होता है, अतः इसका सही विलोम 'अंधकार' है।"
-      },
-      "hi": {
-        "q": "दिए गए शब्द का विलोम चुनें: <strong>'आलोक'</strong>",
-        "options": [
-          "अंधकार",
-          "प्रकाश",
-          "उजाला",
-          "किरण"
-        ],
-        "exp": "'आलोक' का अर्थ प्रकाश होता है, अतः इसका सही विलोम 'अंधकार' है।"
-      },
-      "answer": 0
+      "subject": "General Awareness",
+      "chapter": "Indian & World Geography",
+      "qs": 3,
+      "qRange": "Q30–Q32",
+      "e": 1,
+      "m": 2,
+      "h": 0,
+      "time": 2,
+      "priority": "Scoring",
+      "subtopics": "Himalayan & Peninsular Rivers, National Parks & Biosphere Reserves, Mountain Passes & Soils",
+      "tip": "Pair river tributaries with their originating states.",
+      "sampleQIndex": null
     },
     {
       "id": 8,
-      "section": "Language",
-      "en": {
-        "q": "Select the most appropriate synonym of the word: <strong>ABUNDANT</strong>",
-        "options": [
-          "Scarce",
-          "Plentiful",
-          "Rare",
-          "Empty"
-        ],
-        "exp": "'Abundant' means existing in large quantities; 'Plentiful' is its exact synonym."
-      },
-      "hi": {
-        "q": "Select the most appropriate synonym of the word: <strong>ABUNDANT</strong>",
-        "options": [
-          "Scarce",
-          "Plentiful",
-          "Rare",
-          "Empty"
-        ],
-        "exp": "'Abundant' का अर्थ प्रचुर मात्रा में होता है; 'Plentiful' इसका सही पर्यायवाची है।"
-      },
-      "answer": 1
+      "subject": "General Awareness",
+      "chapter": "Indian Economy & Flagship Programs",
+      "qs": 2,
+      "qRange": "Q33–Q34",
+      "e": 0,
+      "m": 1,
+      "h": 1,
+      "time": 1.5,
+      "priority": "Standard",
+      "subtopics": "RBI Monetary Policy & Inflation, Five-Year Plans, NITI Aayog & GST",
+      "tip": "Know Repo/Reverse Repo impact on liquidity and Five-Year Plan models.",
+      "sampleQIndex": 4
+    },
+    {
+      "id": 9,
+      "subject": "General Awareness",
+      "chapter": "Static GK (Art, Culture, Monuments & UN)",
+      "qs": 3,
+      "qRange": "Q35–Q37",
+      "e": 1,
+      "m": 2,
+      "h": 0,
+      "time": 2,
+      "priority": "Scoring",
+      "subtopics": "Classical Dances & Festivals, UNESCO World Heritage Sites, UN Agencies & HQs",
+      "tip": "Memorize UN agency headquarters and 8 classical dances.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 10,
+      "subject": "General Awareness",
+      "chapter": "Space, Nuclear & Science-Tech",
+      "qs": 2,
+      "qRange": "Q38–Q39",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 1,
+      "priority": "Scoring",
+      "subtopics": "ISRO Missions (Gaganyaan, Aditya-L1), Indian Nuclear Power Plants, DRDO Missiles",
+      "tip": "Track launch vehicles (LVM3, PSLV) and orbital points (L1).",
+      "sampleQIndex": 5
+    },
+    {
+      "id": 11,
+      "subject": "General Awareness",
+      "chapter": "Basics of Computers & Abbreviations",
+      "qs": 1,
+      "qRange": "Q40",
+      "e": 1,
+      "m": 0,
+      "h": 0,
+      "time": 1,
+      "priority": "Quick-Win",
+      "subtopics": "Networking Protocols, Memory Hierarchy, Shortcut Keys & Full Forms",
+      "tip": "Easy 1 mark in under 20 seconds.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 12,
+      "subject": "Mathematics",
+      "chapter": "Number System, Decimals & Fractions",
+      "qs": 4,
+      "qRange": "Q41–Q44",
+      "e": 2,
+      "m": 2,
+      "h": 0,
+      "time": 4,
+      "priority": "High-Yield",
+      "subtopics": "Divisibility Rules, Unit Digit, Recurring Decimals, Remainder Theorem",
+      "tip": "Use divisibility of 8, 9, and 11 for instant option elimination.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 13,
+      "subject": "Mathematics",
+      "chapter": "LCM, HCF & Simplification (BODMAS)",
+      "qs": 3,
+      "qRange": "Q45–Q47",
+      "e": 2,
+      "m": 1,
+      "h": 0,
+      "time": 3,
+      "priority": "Quick-Win",
+      "subtopics": "Prime Factorization, Word Problems on Bells/Traffic Lights, Surds & BODMAS",
+      "tip": "Apply Product = LCM × HCF directly.",
+      "sampleQIndex": 6
+    },
+    {
+      "id": 14,
+      "subject": "Mathematics",
+      "chapter": "Percentage & Ratio–Proportion",
+      "qs": 4,
+      "qRange": "Q48–Q51",
+      "e": 1,
+      "m": 3,
+      "h": 0,
+      "time": 4.5,
+      "priority": "High-Yield",
+      "subtopics": "Election/Population % Change, Successive %, Partnership & Mixture Ratios",
+      "tip": "Convert percentages to fractions (e.g., 12.5% = 1/8) to save 30s/Q.",
+      "sampleQIndex": 9
+    },
+    {
+      "id": 15,
+      "subject": "Mathematics",
+      "chapter": "Profit, Loss & Discount",
+      "qs": 3,
+      "qRange": "Q52–Q54",
+      "e": 1,
+      "m": 1,
+      "h": 1,
+      "time": 4,
+      "priority": "High-Yield",
+      "subtopics": "Successive Discounts, Dishonest Shopkeeper, Marked Price vs Cost Price",
+      "tip": "Use CP/MP = (100 - D%) / (100 + P%) for 1-line solutions.",
+      "sampleQIndex": 8
+    },
+    {
+      "id": 16,
+      "subject": "Mathematics",
+      "chapter": "Simple & Compound Interest (SI / CI)",
+      "qs": 3,
+      "qRange": "Q55–Q57",
+      "e": 1,
+      "m": 1,
+      "h": 1,
+      "time": 4,
+      "priority": "High-Yield",
+      "subtopics": "2-Year & 3-Year CI–SI Difference, Half-Yearly Compounding, Installments",
+      "tip": "Use PR²/100² for 2-year CI-SI difference.",
+      "sampleQIndex": 7
+    },
+    {
+      "id": 17,
+      "subject": "Mathematics",
+      "chapter": "Time, Work & Pipes–Cisterns",
+      "qs": 3,
+      "qRange": "Q58–Q60",
+      "e": 1,
+      "m": 2,
+      "h": 0,
+      "time": 3.5,
+      "priority": "Scoring",
+      "subtopics": "Efficiency Ratio, Alternate-Day Work, Inlet & Outlet Leak Pipes",
+      "tip": "Always assume Total Work = LCM of given days.",
+      "sampleQIndex": 10
+    },
+    {
+      "id": 18,
+      "subject": "Mathematics",
+      "chapter": "Time, Speed, Distance & Trains",
+      "qs": 2,
+      "qRange": "Q61–Q62",
+      "e": 0,
+      "m": 1,
+      "h": 1,
+      "time": 3,
+      "priority": "Speed-Check",
+      "subtopics": "Relative Speed (Trains Crossing Platforms), Boat & Stream",
+      "tip": "Multiply km/h by 5/18 immediately for m/s.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 19,
+      "subject": "Mathematics",
+      "chapter": "Mensuration (2D & 3D)",
+      "qs": 2,
+      "qRange": "Q63–Q64",
+      "e": 0,
+      "m": 1,
+      "h": 1,
+      "time": 3,
+      "priority": "Formula-Based",
+      "subtopics": "Area/Perimeter of Circle & Rhombus, Cylinder/Cone/Sphere Volume Melting",
+      "tip": "Check divisibility by 11 when π = 22/7 is involved.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 20,
+      "subject": "Mathematics",
+      "chapter": "Elementary Algebra",
+      "qs": 2,
+      "qRange": "Q65–Q66",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 2,
+      "priority": "Scoring",
+      "subtopics": "Linear Equations in 2 Variables, Algebraic Identities (x + 1/x)",
+      "tip": "Value-putting works on 70% of NTPC algebra items.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 21,
+      "subject": "Mathematics",
+      "chapter": "Geometry & Trigonometry",
+      "qs": 2,
+      "qRange": "Q67–Q68",
+      "e": 0,
+      "m": 1,
+      "h": 1,
+      "time": 2.5,
+      "priority": "Standard",
+      "subtopics": "Triangle Angle Sum & Circle Chords, Standard Trig Identities & Heights",
+      "tip": "Memorize standard angle values (0°–90°) and Pythagorean triplets.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 22,
+      "subject": "Mathematics",
+      "chapter": "Elementary Statistics & Data Interpretation",
+      "qs": 2,
+      "qRange": "Q69–Q70",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 2.5,
+      "priority": "Quick-Win",
+      "subtopics": "Mean-Median-Mode Empirical Relation, Bar/Pie Chart Percentage Reading",
+      "tip": "Mode = 3 Median - 2 Mean is a classic Railway favorite.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 23,
+      "subject": "Reasoning",
+      "chapter": "Coding–Decoding & Letter Shifting",
+      "qs": 4,
+      "qRange": "Q71–Q74",
+      "e": 2,
+      "m": 2,
+      "h": 0,
+      "time": 4,
+      "priority": "High-Yield",
+      "subtopics": "Place Value Shifting, Opposite Letters, Number/Symbol Substitution",
+      "tip": "Write A–Z (1–26) on rough sheet before starting.",
+      "sampleQIndex": 11
+    },
+    {
+      "id": 24,
+      "subject": "Reasoning",
+      "chapter": "Analogies & Classification (Odd One Out)",
+      "qs": 4,
+      "qRange": "Q75–Q78",
+      "e": 2,
+      "m": 2,
+      "h": 0,
+      "time": 3,
+      "priority": "Quick-Win",
+      "subtopics": "Number-Pair Logic, Word/GK Analogies, Letter-Cluster Classification",
+      "tip": "Check squares, cubes, and prime differences first.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 25,
+      "subject": "Reasoning",
+      "chapter": "Number & Alphabetical Series",
+      "qs": 4,
+      "qRange": "Q79–Q82",
+      "e": 1,
+      "m": 2,
+      "h": 1,
+      "time": 4,
+      "priority": "High-Yield",
+      "subtopics": "Double-Difference Number Series, Prime/Square Patterns, Continuous Letter Series",
+      "tip": "If a series doesn't click in 45s, mark for review and move on.",
+      "sampleQIndex": 12
+    },
+    {
+      "id": 26,
+      "subject": "Reasoning",
+      "chapter": "Syllogism & Venn Diagrams",
+      "qs": 3,
+      "qRange": "Q83–Q85",
+      "e": 1,
+      "m": 2,
+      "h": 0,
+      "time": 3,
+      "priority": "Scoring",
+      "subtopics": "2-Statement & 3-Statement Syllogisms, Logical 3-Circle Venn Diagrams",
+      "tip": "Draw basic Venn diagrams cleanly; watch for 'Either-Or' cases.",
+      "sampleQIndex": 13
+    },
+    {
+      "id": 27,
+      "subject": "Reasoning",
+      "chapter": "Seating Arrangement & Puzzles",
+      "qs": 4,
+      "qRange": "Q86–Q89",
+      "e": 0,
+      "m": 2,
+      "h": 2,
+      "time": 6,
+      "priority": "Speed-Check",
+      "subtopics": "6-Person Circular Facing Center, Linear North-Facing Row, Floor/Box Puzzle",
+      "tip": "Attempt after completing quick reasoning Qs so you don't lose momentum.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 28,
+      "subject": "Reasoning",
+      "chapter": "Mathematical Operations & Sign Interchange",
+      "qs": 3,
+      "qRange": "Q90–Q92",
+      "e": 1,
+      "m": 2,
+      "h": 0,
+      "time": 3,
+      "priority": "Scoring",
+      "subtopics": "Interchanging Two Signs/Numbers, Equation Balancing via BODMAS",
+      "tip": "Test the division (÷) sign placement first to eliminate options.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 29,
+      "subject": "Reasoning",
+      "chapter": "Blood Relations",
+      "qs": 2,
+      "qRange": "Q93–Q94",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 2,
+      "priority": "Scoring",
+      "subtopics": "Pointing-to-Photograph Problems, Coded Family Tree (A+B means...)",
+      "tip": "Use + for male, - for female, and = for married couples.",
+      "sampleQIndex": 14
+    },
+    {
+      "id": 30,
+      "subject": "Reasoning",
+      "chapter": "Direction Sense & Ordering/Ranking",
+      "qs": 2,
+      "qRange": "Q95–Q96",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 2,
+      "priority": "Quick-Win",
+      "subtopics": "Shortest Distance (Pythagoras), Shadow Direction, Row Rank Calculation",
+      "tip": "Total = Left + Right - 1.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 31,
+      "subject": "Reasoning",
+      "chapter": "Statement–Conclusion & Data Sufficiency",
+      "qs": 2,
+      "qRange": "Q97–Q98",
+      "e": 0,
+      "m": 1,
+      "h": 1,
+      "time": 3,
+      "priority": "Standard",
+      "subtopics": "Logical Course of Action, 2-Statement Data Sufficiency Check",
+      "tip": "Never assume facts outside the given statement.",
+      "sampleQIndex": null
+    },
+    {
+      "id": 32,
+      "subject": "Reasoning",
+      "chapter": "Non-Verbal Reasoning",
+      "qs": 2,
+      "qRange": "Q99–Q100",
+      "e": 1,
+      "m": 1,
+      "h": 0,
+      "time": 2,
+      "priority": "Quick-Win",
+      "subtopics": "Mirror/Water Image, Paper Folding & Cutting, Embedded Figures",
+      "tip": "Eliminate options by tracking one asymmetric corner.",
+      "sampleQIndex": null
     }
   ],
-  "totalDurationSec": 3600
+  "questions": [
+    {
+      "id": 1,
+      "subject": "General Awareness",
+      "chapter": "Current Affairs (2025–26 National, Sports & Railways)",
+      "subtopic": "South Coast Railway Zone",
+      "diff": "Easy",
+      "qEn": "Where is the headquarters of India's newest railway zone, the South Coast Railway (SCoR), located?",
+      "qHi": "भारत के सबसे नए रेलवे जोन, दक्षिण तटीय रेलवे (SCoR) का मुख्यालय कहाँ स्थित है?",
+      "optsEn": [
+        "Vijayawada",
+        "Visakhapatnam",
+        "Secunderabad",
+        "Guntur"
+      ],
+      "optsHi": [
+        "विजयवाड़ा",
+        "विशाखापत्तनम",
+        "सिकंदराबाद",
+        "गुंटूर"
+      ],
+      "ans": 1,
+      "exp": "The South Coast Railway (SCoR) zone, India's 18th railway zone, has its headquarters at Visakhapatnam, Andhra Pradesh."
+    },
+    {
+      "id": 2,
+      "subject": "General Awareness",
+      "chapter": "Biology & Life Science (Class 10 NCERT)",
+      "subtopic": "Vitamins & Deficiency",
+      "diff": "Easy",
+      "qEn": "Which vitamin is essential for blood clotting in the human body?",
+      "qHi": "मानव शरीर में रक्त का थक्का जमाने के लिए कौन सा विटामिन आवश्यक है?",
+      "optsEn": [
+        "Vitamin A",
+        "Vitamin B12",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "optsHi": [
+        "विटामिन A",
+        "विटामिन B12",
+        "विटामिन D",
+        "विटामिन K"
+      ],
+      "ans": 3,
+      "exp": "Vitamin K (Phylloquinone) helps synthesize prothrombin and other proteins required for blood clotting."
+    },
+    {
+      "id": 3,
+      "subject": "General Awareness",
+      "chapter": "Indian Polity & Constitution",
+      "subtopic": "Fundamental Rights",
+      "diff": "Moderate",
+      "qEn": "Which Article of the Indian Constitution is described by Dr. B.R. Ambedkar as the 'Heart and Soul of the Constitution'?",
+      "qHi": "डॉ. बी.आर. अम्बेडकर ने भारतीय संविधान के किस अनुच्छेद को 'संविधान का हृदय और आत्मा' कहा है?",
+      "optsEn": [
+        "Article 14",
+        "Article 19",
+        "Article 32",
+        "Article 226"
+      ],
+      "optsHi": [
+        "अनुच्छेद 14",
+        "अनुच्छेद 19",
+        "अनुच्छेद 32",
+        "अनुच्छेद 226"
+      ],
+      "ans": 2,
+      "exp": "Article 32 grants the Right to Constitutional Remedies, allowing citizens to move the Supreme Court directly for enforcement of Fundamental Rights."
+    },
+    {
+      "id": 4,
+      "subject": "General Awareness",
+      "chapter": "Modern History & Freedom Struggle",
+      "subtopic": "INC Sessions",
+      "diff": "Moderate",
+      "qEn": "In which session of the Indian National Congress was the 'Purna Swaraj' (Complete Independence) resolution passed?",
+      "qHi": "भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में 'पूर्ण स्वराज' का प्रस्ताव पारित किया गया था?",
+      "optsEn": [
+        "Calcutta Session, 1928",
+        "Lahore Session, 1929",
+        "Karachi Session, 1931",
+        "Lucknow Session, 1916"
+      ],
+      "optsHi": [
+        "कलकत्ता अधिवेशन, 1928",
+        "लाहौर अधिवेशन, 1929",
+        "कराची अधिवेशन, 1931",
+        "लखनऊ अधिवेशन, 1916"
+      ],
+      "ans": 1,
+      "exp": "The Lahore Session of December 1929, presided over by Jawaharlal Nehru, passed the historic Purna Swaraj resolution."
+    },
+    {
+      "id": 5,
+      "subject": "General Awareness",
+      "chapter": "Indian Economy & Flagship Programs",
+      "subtopic": "RBI Monetary Policy",
+      "diff": "Hard",
+      "qEn": "When the Reserve Bank of India (RBI) increases the Repo Rate, what is the immediate intended effect on the economy?",
+      "qHi": "जब भारतीय रिजर्व बैंक (RBI) रेपो रेट बढ़ाता है, तो अर्थव्यवस्था पर इसका तात्कालिक अपेक्षित प्रभाव क्या होता है?",
+      "optsEn": [
+        "Increases money supply & inflation",
+        "Reduces liquidity to control inflation",
+        "Lowers commercial bank lending rates",
+        "Eliminates Cash Reserve Ratio"
+      ],
+      "optsHi": [
+        "मुद्रा आपूर्ति और मुद्रास्फीति बढ़ती है",
+        "मुद्रास्फीति को नियंत्रित करने के लिए तरलता कम होती है",
+        "वाणिज्यिक बैंकों की ऋण दरें कम होती हैं",
+        "नकद आरक्षित अनुपात समाप्त होता है"
+      ],
+      "ans": 1,
+      "exp": "A higher Repo Rate makes borrowing from the RBI costlier for commercial banks, absorbing excess liquidity and curbing inflation."
+    },
+    {
+      "id": 6,
+      "subject": "General Awareness",
+      "chapter": "Space, Nuclear & Science-Tech",
+      "subtopic": "ISRO Missions",
+      "diff": "Easy",
+      "qEn": "India's first dedicated solar observatory mission, Aditya-L1, is positioned in a halo orbit around which point?",
+      "qHi": "भारत का पहला समर्पित सौर वेधशाला मिशन, आदित्य-L1, किस बिंदु के चारों ओर हेलो कक्षा में स्थित है?",
+      "optsEn": [
+        "Sun–Earth Lagrange Point 1",
+        "Earth–Moon Lagrange Point 2",
+        "Geostationary Transfer Orbit",
+        "Low Earth Polar Orbit"
+      ],
+      "optsHi": [
+        "सूर्य-पृथ्वी लैग्रेंज बिंदु 1",
+        "पृथ्वी-चंद्रमा लैग्रेंज बिंदु 2",
+        "भूस्थिर स्थानांतरण कक्षा",
+        "निम्न पृथ्वी ध्रुवीय कक्षा"
+      ],
+      "ans": 0,
+      "exp": "Aditya-L1 orbits Sun–Earth Lagrange Point 1 (L1), about 1.5 million km from Earth, providing an uninterrupted view of the Sun."
+    },
+    {
+      "id": 7,
+      "subject": "Mathematics",
+      "chapter": "LCM, HCF & Simplification (BODMAS)",
+      "subtopic": "LCM × HCF Relation",
+      "diff": "Easy",
+      "qEn": "The LCM of two numbers is 180 and their HCF is 15. If one of the numbers is 45, what is the other number?",
+      "qHi": "दो संख्याओं का LCM 180 और HCF 15 है। यदि एक संख्या 45 है, तो दूसरी संख्या क्या है?",
+      "optsEn": [
+        "50",
+        "55",
+        "60",
+        "75"
+      ],
+      "optsHi": [
+        "50",
+        "55",
+        "60",
+        "75"
+      ],
+      "ans": 2,
+      "exp": "First Number × Second Number = LCM × HCF ⇒ 45 × y = 180 × 15 ⇒ y = (180 × 15) / 45 = 60."
+    },
+    {
+      "id": 8,
+      "subject": "Mathematics",
+      "chapter": "Simple & Compound Interest (SI / CI)",
+      "subtopic": "Simple Interest",
+      "diff": "Easy",
+      "qEn": "A sum of ₹8,000 earns ₹2,400 as Simple Interest in 3 years. What is the annual rate of interest?",
+      "qHi": "₹8,000 की राशि पर 3 वर्षों में ₹2,400 साधारण ब्याज प्राप्त होता है। वार्षिक ब्याज दर क्या है?",
+      "optsEn": [
+        "8%",
+        "10%",
+        "12%",
+        "12.5%"
+      ],
+      "optsHi": [
+        "8%",
+        "10%",
+        "12%",
+        "12.5%"
+      ],
+      "ans": 1,
+      "exp": "Rate = (SI × 100) / (P × T) = (2400 × 100) / (8000 × 3) = 10% per annum."
+    },
+    {
+      "id": 9,
+      "subject": "Mathematics",
+      "chapter": "Profit, Loss & Discount",
+      "subtopic": "Cost Price & Profit %",
+      "diff": "Moderate",
+      "qEn": "By selling a smartwatch for ₹2,760, a shopkeeper gains 15%. At what price should he sell it to gain 25%?",
+      "qHi": "एक स्मार्टवॉच को ₹2,760 में बेचने पर एक दुकानदार को 15% का लाभ होता है। 25% लाभ कमाने के लिए उसे इसे किस मूल्य पर बेचना चाहिए?",
+      "optsEn": [
+        "₹2,900",
+        "₹3,000",
+        "₹3,120",
+        "₹3,200"
+      ],
+      "optsHi": [
+        "₹2,900",
+        "₹3,000",
+        "₹3,120",
+        "₹3,200"
+      ],
+      "ans": 1,
+      "exp": "115% of CP = ₹2,760 ⇒ CP = 2760 / 1.15 = ₹2,400. Required SP for 25% gain = 2400 × 1.25 = ₹3,000."
+    },
+    {
+      "id": 10,
+      "subject": "Mathematics",
+      "chapter": "Percentage & Ratio–Proportion",
+      "subtopic": "Ratio of Triangle Angles",
+      "diff": "Moderate",
+      "qEn": "The angles of a triangle are in the ratio 2 : 3 : 4. What is the difference between the largest and smallest angle?",
+      "qHi": "एक त्रिभुज के कोण 2 : 3 : 4 के अनुपात में हैं। सबसे बड़े और सबसे छोटे कोण के बीच का अंतर क्या है?",
+      "optsEn": [
+        "20°",
+        "30°",
+        "40°",
+        "60°"
+      ],
+      "optsHi": [
+        "20°",
+        "30°",
+        "40°",
+        "60°"
+      ],
+      "ans": 2,
+      "exp": "Sum of ratio parts = 2 + 3 + 4 = 9 parts = 180° ⇒ 1 part = 20°. Difference = (4 - 2) parts = 2 × 20° = 40°."
+    },
+    {
+      "id": 11,
+      "subject": "Mathematics",
+      "chapter": "Time, Work & Pipes–Cisterns",
+      "subtopic": "Combined Efficiency",
+      "diff": "Moderate",
+      "qEn": "A can complete a project in 15 days and B can complete the same project in 20 days. In how many days will they finish 7/12 of the project working together?",
+      "qHi": "A एक प्रोजेक्ट को 15 दिनों में और B उसी प्रोजेक्ट को 20 दिनों में पूरा कर सकता है। एक साथ मिलकर वे प्रोजेक्ट का 7/12 भाग कितने दिनों में पूरा करेंगे?",
+      "optsEn": [
+        "4 days",
+        "5 days",
+        "6 days",
+        "7 days"
+      ],
+      "optsHi": [
+        "4 दिन",
+        "5 दिन",
+        "6 दिन",
+        "7 दिन"
+      ],
+      "ans": 1,
+      "exp": "Total work = LCM(15, 20) = 60 units. A = 4 u/day, B = 3 u/day ⇒ Combined = 7 u/day. 7/12 of 60 = 35 units ⇒ Time = 35 / 7 = 5 days."
+    },
+    {
+      "id": 12,
+      "subject": "Reasoning",
+      "chapter": "Coding–Decoding & Letter Shifting",
+      "subtopic": "Place Value Shifting",
+      "diff": "Easy",
+      "qEn": "In a certain code language, 'RAIL' is written as 'SCMP'. How will 'MOCK' be written in that language?",
+      "qHi": "एक निश्चित कूट भाषा में, 'RAIL' को 'SCMP' लिखा जाता है। उसी भाषा में 'MOCK' को कैसे लिखा जाएगा?",
+      "optsEn": [
+        "NQFO",
+        "NPFO",
+        "NQEO",
+        "NQFP"
+      ],
+      "optsHi": [
+        "NQFO",
+        "NPFO",
+        "NQEO",
+        "NQFP"
+      ],
+      "ans": 0,
+      "exp": "Pattern is +1, +2, +3, +4: M(+1)=N, O(+2)=Q, C(+3)=F, K(+4)=O ⇒ NQFO."
+    },
+    {
+      "id": 13,
+      "subject": "Reasoning",
+      "chapter": "Number & Alphabetical Series",
+      "subtopic": "Double-Difference Series",
+      "diff": "Moderate",
+      "qEn": "Find the missing number in the series: 5, 11, 23, 47, 95, ?",
+      "qHi": "श्रृंखला में लुप्त संख्या ज्ञात कीजिए: 5, 11, 23, 47, 95, ?",
+      "optsEn": [
+        "189",
+        "190",
+        "191",
+        "193"
+      ],
+      "optsHi": [
+        "189",
+        "190",
+        "191",
+        "193"
+      ],
+      "ans": 2,
+      "exp": "Each term follows (Previous × 2 + 1): 95 × 2 + 1 = 191."
+    },
+    {
+      "id": 14,
+      "subject": "Reasoning",
+      "chapter": "Syllogism & Venn Diagrams",
+      "subtopic": "2-Statement Syllogism",
+      "diff": "Moderate",
+      "qEn": "Statements: All trains are engines. Some engines are electric. Conclusions: (I) Some trains are electric. (II) Some electric are engines.",
+      "qHi": "कथन: सभी ट्रेनें इंजन हैं। कुछ इंजन इलेक्ट्रिक हैं। निष्कर्ष: (I) कुछ ट्रेनें इलेक्ट्रिक हैं। (II) कुछ इलेक्ट्रिक इंजन हैं।",
+      "optsEn": [
+        "Only Conclusion I follows",
+        "Only Conclusion II follows",
+        "Both I and II follow",
+        "Neither I nor II follows"
+      ],
+      "optsHi": [
+        "केवल निष्कर्ष I अनुसरण करता है",
+        "केवल निष्कर्ष II अनुसरण करता है",
+        "I और II दोनों अनुसरण करते हैं",
+        "न तो I और न ही II अनुसरण करता है"
+      ],
+      "ans": 1,
+      "exp": "'Some engines are electric' directly implies 'Some electric are engines' (II follows). There is no definite link between trains and electric (I does not follow)."
+    },
+    {
+      "id": 15,
+      "subject": "Reasoning",
+      "chapter": "Blood Relations",
+      "subtopic": "Pointing-to-Photograph",
+      "diff": "Easy",
+      "qEn": "Pointing to a woman in a photograph, Arjun says, 'She is the daughter of my grandfather's only son.' How is the woman related to Arjun?",
+      "qHi": "एक तस्वीर में एक महिला की ओर इशारा करते हुए अर्जुन कहता है, 'वह मेरे दादा के इकलौते बेटे की बेटी है।' वह महिला अर्जुन से कैसे संबंधित है?",
+      "optsEn": [
+        "Mother",
+        "Aunt",
+        "Sister",
+        "Cousin"
+      ],
+      "optsHi": [
+        "माँ",
+        "चाची/बुआ",
+        "बहन",
+        "चचेरी बहन"
+      ],
+      "ans": 2,
+      "exp": "Grandfather's only son = Arjun's Father. Father's daughter = Arjun's Sister."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the exact chapter-wise weightage in RRB NTPC Graduate 2026 CBT-1 Mock Test #01?",
+      "a": "CBT-1 Mock Test #01 covers 32 chapters summing to 100 questions: General Awareness (40 Qs across 11 chapters, led by Current Affairs with 11 Qs), Mathematics (30 Qs across 11 chapters), and General Intelligence & Reasoning (30 Qs across 10 chapters)."
+    },
+    {
+      "q": "How is negative marking calculated in RRB NTPC CBT-1?",
+      "a": "Each correct answer awards +1 mark, each wrong answer deducts 1/3 mark (-0.33), and unattempted questions carry zero penalty. Net Score = Correct - (Wrong / 3)."
+    },
+    {
+      "q": "Is this RRB NTPC CBT-1 Mock Test available in both English and Hindi?",
+      "a": "Yes. You can switch instantly between English and Hindi at any point inside the TCS-iON CBT interface and in the post-test solution review."
+    },
+    {
+      "q": "Do I need to register or verify an OTP to attempt tests on OpenMockTest.com?",
+      "a": "No. OpenMockTest.com is 100% Free and Zero-OTP. Your best score and attempt history are saved locally in your browser via localStorage."
+    },
+    {
+      "q": "Is there a Typing Skill Test (CBTST) in RRB NTPC Graduate 2026 (CEN 06/2026)?",
+      "a": "Under CEN 06/2026, Railways dispensed with the Computer-Based Typing Skill Test (CBTST) for selection; typing proficiency for clerical posts is assessed after joining."
+    }
+  ]
 }

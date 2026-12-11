@@ -155,8 +155,9 @@ writeFixture('home.json', {
 
 const attempt = readDesign('attempt-cbt.html');
 writeFixture('attempt.json', {
-  questions: extract<unknown>(attempt, 'QUESTIONS'),
-  totalDurationSec: extract<number>(attempt, 'TOTAL_DURATION_SEC'),
+  chapters: extract<unknown>(attempt, 'CHAPTER_BLUEPRINT'),
+  questions: extract<unknown>(attempt, 'CBT_QUESTIONS'),
+  faqs: extract<unknown>(attempt, 'FAQS'),
 });
 
 const result = readDesign('result.html');

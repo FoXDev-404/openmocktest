@@ -1,0 +1,191 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildSectionBreakdownRows,
+  computePaperHash,
+  filterQuestionsForPartD,
+  formatCountdown,
+  formatQuestionStopwatch,
+  paletteCounts,
+  paletteState,
+  remainingSeconds,
+} from '@/lib/cbt';
+import type { PaperPayload, PublicQuestion } from '@/types/domain';
+
+function makeQuestion(id: string, sectionCode = 'A', partDVariant: 'hindi' | 'english' | null = null): PublicQuestion {
+  return {
+    id,
+    externalId: id,
+    sectionCode,
+    textEn: `Question ${id}`,
+    textHi: null,
+    optionsEn: ['A', 'B', 'C', 'D'],
+    optionsHi: null,
+    passageEn: null,
+    passageHi: null,
+    imageUrl: null,
+    partDVariant,
+  };
+}
+
+describe('paletteState', () => {
+  it('returns all five CBT palette states accurately including option 0', () => {
+    expect(paletteState(undefined, false)).toBe('not_visited');
+    expect(paletteState({ sel: null, t: 0, m: false }, false)).toBe('not_visited');
+    expect(paletteState(undefined, true)).toBe('not_answered');
+    expect(paletteState({ sel: null, t: 5, m: false }, true)).toBe('not_answered');
+    expect(paletteState({ sel: 0, t: 3, m: false }, true)).toBe('answered');
+    expect(paletteState({ sel: null, t: 4, m: true }, true)).toBe('marked');
+    expect(paletteState({ sel: 2, t: 9, m: true }, true)).toBe('answered_marked');
+  });
+});
+
+describe('remainingSeconds and formatters', () => {
+  it('derives remaining seconds from startedAt + durationSec and clamps at zero', () => {
+    const start = 1_000_000;
+    expect(remainingSeconds(null, 900, start + 50_000)).toBe(900);
+    expect(remainingSeconds(start, 900, start)).toBe(900);
+    expect(remainingSeconds(start, 900, start + 125_400)).toBe(774);
+    expect(remainingSeconds(start, 900, start + 900_000)).toBe(0);
+    expect(remainingSeconds(start, 900, start + 950_000)).toBe(0);
+  });
+
+  it('formats countdown MM:SS and stopwatch seconds cleanly', () => {
+    expect(formatCountdown(5400)).toBe('90:00');
+    expect(formatCountdown(120)).toBe('02:00');
+    expect(formatCountdown(5)).toBe('00:05');
+    expect(formatCountdown(-4)).toBe('00:00');
+    expect(formatQuestionStopwatch(0)).toBe('00s');
+    expect(formatQuestionStopwatch(7)).toBe('07s');
+    expect(formatQuestionStopwatch(85)).toBe('85s');
+  });
+});
+
+describe('paletteCounts', () => {
+  it('partitions all questions across the 5 states and tracks totals', () => {
+    const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].map((id) => makeQuestion(id));
+    const counts = paletteCounts(
+      questions,
+      {
+        q1: { sel: 0, t: 5, m: false },
+        q2: { sel: 1, t: 8, m: true },
+        q3: { sel: null, t: 4, m: true },
+        q4: { sel: null, t: 2, m: false },
+      },
+      { q1: true, q2: true, q3: true, q4: true, q5: true },
+    );
+
+    expect(counts).toEqual({
+      total: 6,
+      answered: 1,
+      answeredMarked: 1,
+      marked: 1,
+      notAnswered: 2,
+      notVisited: 1,
+      totalAnswered: 2,
+      totalMarked: 2,
+    });
+  });
+});
+
+describe('Part D filtering, paper hash, and section breakdown', () => {
+  const samplePaper: PaperPayload = {
+    test: {
+      slug: 'ssc-gd-set-1',
+      setSlug: 'set-1',
+      examSlug: 'ssc-gd',
+      examNameEn: 'SSC GD',
+      examNameHi: 'एसएससी जीडी',
+      titleEn: 'Set 1',
+      titleHi: 'सेट 1',
+      kind: 'full',
+      durationSec: 3600,
+      totalQuestions: 2,
+      totalMarks: 4,
+      marksCorrect: 2,
+      marksWrong: 0.25,
+      cutoff: null,
+      youtubeUrl: null,
+      sourceLabel: null,
+      startsAt: null,
+    },
+    sections: [
+      {
+        code: 'A',
+        subjectKey: 'reasoning',
+        nameEn: 'Reasoning',
+        nameHi: 'तर्कशक्ति',
+        topicsEn: 'Analogy, Series',
+        topicsHi: 'सादृश्यता',
+        questionCount: 1,
+        sortOrder: 0,
+      },
+      {
+        code: 'D',
+        subjectKey: 'hindi',
+        nameEn: 'Part D',
+        nameHi: 'भाग D',
+        topicsEn: 'Grammar',
+        topicsHi: 'व्याकरण',
+        questionCount: 1,
+        sortOrder: 1,
+      },
+    ],
+    questions: [
+      makeQuestion('q1', 'A', null),
+      makeQuestion('q2', 'D', 'hindi'),
+      makeQuestion('q3', 'D', 'english'),
+    ],
+  };
+
+  it('filters Part D variants cleanly when variants exist', () => {
+    expect(filterQuestionsForPartD(samplePaper.questions, 'hindi').map((q) => q.id)).toEqual([
+      'q1',
+      'q2',
+    ]);
+    expect(filterQuestionsForPartD(samplePaper.questions, 'english').map((q) => q.id)).toEqual([
+      'q1',
+      'q3',
+    ]);
+    const singleTrack = [makeQuestion('q1', 'A', null)];
+    expect(filterQuestionsForPartD(singleTrack, null)).toHaveLength(1);
+  });
+
+  it('computes stable paper hashes that change when questions change', () => {
+    const hash1 = computePaperHash(samplePaper);
+    const hash2 = computePaperHash({
+      ...samplePaper,
+      test: { ...samplePaper.test, durationSec: 5400 },
+    });
+    expect(hash1).toMatch(/^[0-9a-f]{8}$/);
+    expect(hash2).not.toBe(hash1);
+  });
+
+  it('builds sequential section breakdown rows from PaperPayload sections', () => {
+    const active = filterQuestionsForPartD(samplePaper.questions, 'english');
+    const rows = buildSectionBreakdownRows(samplePaper.sections, active, 3600, 'en');
+    expect(rows).toEqual([
+      {
+        code: 'A',
+        subjectKey: 'reasoning',
+        name: 'Reasoning',
+        qs: 1,
+        qRange: 'Q1',
+        idealMin: 30,
+        topics: 'Analogy, Series',
+        pct: 50,
+        firstQuestionIndex: 0,
+      },
+      {
+        code: 'D',
+        subjectKey: 'hindi',
+        name: 'Part D',
+        qs: 1,
+        qRange: 'Q2',
+        idealMin: 30,
+        topics: 'Grammar',
+        pct: 50,
+        firstQuestionIndex: 1,
+      },
+    ]);
+  });
+});

@@ -1,0 +1,169 @@
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import { useStore } from 'zustand';
+import { CbtBlueprintLanding } from '@/components/cbt/CbtBlueprintLanding';
+import { API_ROUTES, examHubPath } from '@/config/routes';
+import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
+import { browserClient } from '@/lib/supabase/client';
+import { getCbtStore, loadResultFromStorage, type StoredResultPayload } from '@/store/useCbtStore';
+import type { PaperPayload, PartDChoice } from '@/types/domain';
+
+type CbtPageClientProps = {
+  examSlug: string;
+  testSlug: string;
+};
+
+type ApiPaperEnvelope =
+  | { ok: true; data: PaperPayload }
+  | { ok: false; error: { code: string; message: string } };
+
+async function fetchPaper(testSlug: string): Promise<PaperPayload> {
+  const response = await fetch(API_ROUTES.mockPaper(testSlug), {
+    headers: { accept: 'application/json' },
+  });
+  const body = (await response.json()) as ApiPaperEnvelope;
+  if (!response.ok || !body.ok) {
+    throw new Error(body.ok ? 'Unable to load paper.' : body.error.message);
+  }
+  return body.data;
+}
+
+export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
+  const store = useMemo(() => getCbtStore(testSlug), [testSlug]);
+  const lang = useStore(store, (state) => state.lang);
+  const partD = useStore(store, (state) => state.partD);
+  const startedAt = useStore(store, (state) => state.startedAt);
+  const storedPaperHash = useStore(store, (state) => state.paperHash);
+  const setLang = useStore(store, (state) => state.setLang);
+  const setPartD = useStore(store, (state) => state.setPartD);
+  const startTest = useStore(store, (state) => state.startTest);
+  const restartTest = useStore(store, (state) => state.restartTest);
+
+  const [hydrated, setHydrated] = useState(false);
+  const [previousResult, setPreviousResult] = useState<StoredResultPayload | null>(null);
+  const [, setCandidateName] = useState<string | null>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+    setPreviousResult(loadResultFromStorage(testSlug));
+  }, [testSlug]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadUser() {
+      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+        return;
+      }
+      try {
+        const {
+          data: { user },
+        } = await browserClient().auth.getUser();
+        if (!active || !user) return;
+        const fullName =
+          typeof user.user_metadata?.full_name === 'string'
+            ? user.user_metadata.full_name
+            : user.email ?? null;
+        if (fullName) setCandidateName(fullName);
+      } catch {
+        // Guest fallback stays active if auth cannot be initialized.
+      }
+    }
+    void loadUser();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const paperQuery = useQuery({
+    queryKey: ['mock-paper', testSlug],
+    queryFn: () => fetchPaper(testSlug),
+  });
+
+  if (paperQuery.isPending) {
+    return (
+      <div className="min-h-screen bg-[#09182E] flex items-center justify-center px-4 text-white">
+        <div className="w-full max-w-md rounded-3xl border border-white/15 bg-slate-900/80 p-6 text-center shadow-2xl">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-amber-400 border-t-transparent" />
+          <h1 className="mt-4 font-display text-lg font-bold">Loading CBT Paper…</h1>
+          <p className="mt-1 text-xs text-slate-300">
+            Preparing bilingual questions and exam timer.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (paperQuery.isError || !paperQuery.data) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 text-slate-900">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+          <h1 className="font-display text-xl font-extrabold text-[#0F2544]">
+            Mock Test Unavailable
+          </h1>
+          <p className="mt-2 text-sm text-slate-600">
+            {paperQuery.error instanceof Error
+              ? paperQuery.error.message
+              : 'This paper could not be loaded.'}
+          </p>
+          <div className="mt-5 flex justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => void paperQuery.refetch()}
+              className="rounded-xl bg-[#0F2544] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
+            >
+              Retry
+            </button>
+            <Link
+              href={examHubPath(examSlug)}
+              prefetch={false}
+              className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+            >
+              Back to Exam Hub
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const paper = paperQuery.data;
+  const paperHash = computePaperHash(paper);
+  const hasVariants = paperHasPartDVariants(paper.questions);
+  const effectivePartD: PartDChoice | null = hasVariants ? (partD ?? 'hindi') : null;
+  const activeQuestions = filterQuestionsForPartD(paper.questions, effectivePartD);
+  const hasInProgressAttempt = hydrated && startedAt !== null && storedPaperHash === paperHash;
+  const paperMismatch =
+    hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
+
+  function handleLaunchCbt(startIndex = 0) {
+    const targetQuestion = activeQuestions[startIndex] ?? activeQuestions[0];
+    if (hasVariants && !partD) setPartD(effectivePartD);
+    startTest(paperHash, targetQuestion?.id, startIndex);
+  }
+
+  function handleRestartFresh() {
+    const firstQuestion = activeQuestions[0];
+    if (hasVariants && !partD) setPartD(effectivePartD);
+    restartTest(paperHash, firstQuestion?.id, 0);
+  }
+
+  return (
+    <CbtBlueprintLanding
+      paper={paper}
+      activeQuestions={activeQuestions}
+      lang={hydrated ? lang : 'en'}
+      partD={effectivePartD}
+      hasPartDVariants={hasVariants}
+      hasInProgressAttempt={hasInProgressAttempt}
+      paperMismatch={paperMismatch}
+      previousResult={hydrated ? previousResult : null}
+      onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+      onChangePartD={(choice) => setPartD(choice)}
+      onLaunchCbt={handleLaunchCbt}
+      onRestartFresh={handleRestartFresh}
+    />
+  );
+}
