@@ -137,10 +137,8 @@ export type ChapterSummary = {
   status: ChapterStatus;
 };
 
-export type GradeResult = {
-  testSlug: string;
-  lang: Lang;
-  partD: PartDChoice | null;
+/** Values derived from the paper and selected options alone. */
+export type AttemptGrade = {
   score: number;
   totalMarks: number;
   correct: number;
@@ -148,9 +146,15 @@ export type GradeResult = {
   attempted: number;
   unattempted: number;
   accuracy: number;
-  timeTakenSec: number;
   chapters: ChapterSummary[];
   scoreBand: ScoreBand;
+};
+
+export type GradeResult = AttemptGrade & {
+  testSlug: string;
+  lang: Lang;
+  partD: PartDChoice | null;
+  timeTakenSec: number;
   cutoff: Record<string, number> | null;
   percentile: number | null;
 };

@@ -7,7 +7,7 @@
 | 12a Home page (pulled forward) | done | Ported `design/home.html` section by section at the user's request, before Steps 2–11. Parity: 63 ids, 31 headings, 83 texts, 35 hrefs, 0 missing. Visual: 0.11% @ 1440x900, 0.08% @ 390x844. Static `/` build: 26 kB page / 129 kB first load. Added `vitest.config.mts` + home-config unit tests (4 passing). |
 | 2 Schema | done | 15 tables, request-scoped postgres.js client, and `0001_init.sql` with RLS, grants, the signup trigger, and the score bucket function. Typecheck, Drizzle generate and check, lint, and unit tests passed. The migration and permissions passed an isolated Postgres smoke test using PGlite with Supabase-compatible roles and Auth stubs. |
 | 3 Dataset importer | done | Version 1 validation and sanitization, transactional import and dry run, and authenticated cache revalidation. Fixture has 25 records for 20 questions per attempt. Required checks and lint passed. Isolated Postgres verified reimports, publishing, ordered links, and rollback. Local Next.js verified admin authentication, request size limits, and cache tag revalidation. |
-| 4 Grading engine | todo | |
+| 4 Grading engine | done | Added pure attempt grading, chapter rankings, score bands, histogram percentiles, and typing results. Both Part D variants matched the balanced fixture (113.50/160, 85.29% accuracy). Three NTPC mistakes across three chapters deducted 1.00 overall. All 51 unit tests, typecheck, and lint passed. |
 | 5 Auth + middleware | todo | |
 | 6 API routes | todo | |
 | 7 CBT page | todo | |
