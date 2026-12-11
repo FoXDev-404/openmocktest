@@ -9,7 +9,7 @@
 | 3 Dataset importer | done | Version 1 validation and sanitization, transactional import and dry run, and authenticated cache revalidation. Fixture has 25 records for 20 questions per attempt. Required checks and lint passed. Isolated Postgres verified reimports, publishing, ordered links, and rollback. Local Next.js verified admin authentication, request size limits, and cache tag revalidation. |
 | 4 Grading engine | done | Added pure attempt grading, chapter rankings, score bands, histogram percentiles, and typing results. Both Part D variants matched the balanced fixture (113.50/160, 85.29% accuracy). Three NTPC mistakes across three chapters deducted 1.00 overall. All 51 unit tests, typecheck, and lint passed. |
 | 5 Auth + middleware | done | Added Supabase SSR/PKCE clients (`client`, `server`, `admin`), narrow-matcher `middleware.ts` with `/dashboard/*` → `/login/?next=` redirect, `safeNext()`, `/login/` (`noindex`), `/auth/callback/`, `requireUser()`, `ResultHeader`/`ResultFooter`, and `docs/DEPLOY.md`. Typecheck, lint, unit tests (68 passed), and `next build` passed. |
-| 6 API routes | todo | |
+| 6 API routes | done | Added `src/server/{http,papers,attempts,daily-quiz,dashboard,user-data}.ts` and all 12 API routes (`/api/mocks/[slug]/paper`, `/api/attempts/{grade,submit,sync,[id]}`, `/api/dashboard/summary`, `/api/bookmarks`, `/api/profile`, `/api/typing/score`, `/api/daily-quiz/{,check,record}`). Typecheck, lint, unit tests (75 passed, incl. payload leak & role-update guards), and `next build` passed; `tests/integration/attempts.test.ts` skips clearly without `TEST_DATABASE_URL`. |
 | 7 CBT page | todo | |
 | 8 Result: core | todo | |
 | 9 Result: analysis | todo | |

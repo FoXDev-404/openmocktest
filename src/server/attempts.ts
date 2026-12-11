@@ -1,0 +1,523 @@
+import 'server-only';
+
+import { and, eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { DbClient } from '@/db/client';
+import { mockTests, profiles, scoreHistogram, testAttempts, userChapterStats } from '@/db/schema';
+import { gradeAttempt, percentileFromHistogram } from '@/lib/grading';
+import { datasetSlug } from '@/lib/validators/dataset';
+import { withDb } from '@/server/http';
+import { loadGradingPaperBySlug, toPublicQuestion, type GradingPaper } from '@/server/papers';
+import type {
+  AttemptResponses,
+  ChapterSummary,
+  GradeResponse,
+  Lang,
+  PartDChoice,
+  SolutionQuestion,
+  SubmitAttemptResponse,
+  SyncAttemptResponse,
+} from '@/types/domain';
+
+const optionIndexSchema = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]);
+
+export const responseEntrySchema = z.strictObject({
+  sel: optionIndexSchema.nullable(),
+  t: z.number().finite().min(0).max(86400).transform((seconds) => Math.round(seconds)),
+  m: z.boolean(),
+});
+
+export const attemptPayloadSchema = z.strictObject({
+  testSlug: datasetSlug,
+  lang: z.enum(['en', 'hi']),
+  partD: z.enum(['hindi', 'english']).nullable().optional().default(null),
+  responses: z.record(z.uuid(), responseEntrySchema),
+  timeTakenSec: z.number().int().min(0).max(86400),
+  clientAttemptUid: z.uuid(),
+});
+
+export const syncAttemptPayloadSchema = attemptPayloadSchema.extend({
+  submittedAt: z.iso.datetime({ offset: true }),
+});
+
+export type AttemptPayloadInput = z.infer<typeof attemptPayloadSchema>;
+export type SyncAttemptPayloadInput = z.infer<typeof syncAttemptPayloadSchema>;
+
+export type HistogramBucket = { bucket: number; count: number };
+
+export type BuiltAttemptGrade = {
+  response: GradeResponse;
+  normalizedResponses: AttemptResponses;
+  bucket: number;
+  resolvedPartD: PartDChoice | null;
+  clampedTimeTakenSec: number;
+};
+
+export type ServiceResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; status: number; code: string; message: string };
+
+/** Pure grading orchestration shared by guest grade, submit, sync, and attempt review. */
+export function gradeAndBuild({
+  paper,
+  lang,
+  partD,
+  responses,
+  timeTakenSec,
+  buckets,
+}: {
+  paper: GradingPaper;
+  lang: Lang;
+  partD: PartDChoice | null;
+  responses: Readonly<AttemptResponses>;
+  timeTakenSec: number;
+  buckets: readonly HistogramBucket[];
+}): ServiceResult<BuiltAttemptGrade> {
+  const hasVariants = paper.questions.some((question) => question.partDVariant !== null);
+  let resolvedPartD: PartDChoice | null = null;
+  if (hasVariants) {
+    if (partD !== 'hindi' && partD !== 'english') {
+      return {
+        ok: false,
+        status: 400,
+        code: 'INVALID_PART_D',
+        message: 'Part D variant (hindi or english) is required for this test.',
+      };
+    }
+    resolvedPartD = partD;
+  }
+
+  const activeQuestions = hasVariants
+    ? paper.questions.filter((q) => q.partDVariant === null || q.partDVariant === resolvedPartD)
+    : paper.questions;
+
+  const normalizedResponses: AttemptResponses = {};
+  for (const question of activeQuestions) {
+    const entry = responses[question.id];
+    if (entry) normalizedResponses[question.id] = entry;
+  }
+
+  const grade = gradeAttempt({
+    questions: activeQuestions.map((question) => ({
+      id: question.id,
+      correct_index: question.correctIndex,
+      chapterId: question.chapterId,
+      section: question.sectionCode,
+      partDVariant: question.partDVariant,
+    })),
+    responses: normalizedResponses,
+    marks: { correct: paper.marksCorrect, wrong: paper.marksWrong },
+    chapters: paper.chapters,
+  });
+
+  const bucket = Math.round(grade.score);
+  const percentile = percentileFromHistogram(buckets, bucket);
+  const clampedTimeTakenSec = Math.max(0, Math.min(86400, Math.round(timeTakenSec)));
+
+  const solutions: SolutionQuestion[] = activeQuestions.map((question) => ({
+    ...toPublicQuestion(question),
+    correctIndex: question.correctIndex,
+    explanationEn: question.explanationEn,
+    explanationHi: question.explanationHi,
+    chapterId: question.chapterId,
+    chapterSlug: question.chapterSlug,
+    chapterNameEn: question.chapterNameEn,
+    chapterNameHi: question.chapterNameHi,
+    links: question.links,
+  }));
+
+  return {
+    ok: true,
+    data: {
+      response: {
+        ...grade,
+        testSlug: paper.testSlug,
+        lang,
+        partD: resolvedPartD,
+        timeTakenSec: clampedTimeTakenSec,
+        cutoff: paper.cutoff,
+        percentile,
+        solutions,
+        chapterLinks: paper.chapterLinks,
+      },
+      normalizedResponses,
+      bucket,
+      resolvedPartD,
+      clampedTimeTakenSec,
+    },
+  };
+}
+
+type SqlExecutor = Pick<DbClient, 'select' | 'insert' | 'execute'>;
+
+async function readHistogram(db: SqlExecutor, testId: string): Promise<HistogramBucket[]> {
+  return db
+    .select({ bucket: scoreHistogram.bucket, count: scoreHistogram.count })
+    .from(scoreHistogram)
+    .where(eq(scoreHistogram.testId, testId));
+}
+
+async function bumpScoreBucket(db: SqlExecutor, testId: string, bucket: number): Promise<void> {
+  await db.execute(sql`select public.bump_score_bucket(${testId}::uuid, ${bucket}::integer)`);
+}
+
+async function upsertChapterStats(
+  db: SqlExecutor,
+  userId: string,
+  summaries: readonly ChapterSummary[],
+  now: Date,
+): Promise<void> {
+  for (const chapter of summaries) {
+    await db
+      .insert(userChapterStats)
+      .values({
+        userId,
+        chapterId: chapter.chapterId,
+        attempted: chapter.attempted,
+        correct: chapter.right,
+        wrong: chapter.wrong,
+        unattempted: chapter.unattempted,
+        updatedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: [userChapterStats.userId, userChapterStats.chapterId],
+        set: {
+          attempted: sql`${userChapterStats.attempted} + ${chapter.attempted}`,
+          correct: sql`${userChapterStats.correct} + ${chapter.right}`,
+          wrong: sql`${userChapterStats.wrong} + ${chapter.wrong}`,
+          unattempted: sql`${userChapterStats.unattempted} + ${chapter.unattempted}`,
+          updatedAt: now,
+        },
+      });
+  }
+}
+
+async function lockProfileAndNextAttemptNo(
+  tx: SqlExecutor,
+  userId: string,
+  testId: string,
+): Promise<number | null> {
+  const [profile] = await tx
+    .select({ id: profiles.id })
+    .from(profiles)
+    .where(eq(profiles.id, userId))
+    .for('update');
+  if (!profile) return null;
+
+  const [agg] = await tx
+    .select({ maxNo: sql<number>`coalesce(max(${testAttempts.attemptNo}), 0)::int` })
+    .from(testAttempts)
+    .where(and(eq(testAttempts.userId, userId), eq(testAttempts.testId, testId)));
+  return (agg?.maxNo ?? 0) + 1;
+}
+
+async function insertAttemptIdempotently(
+  tx: SqlExecutor,
+  {
+    userId,
+    paper,
+    input,
+    built,
+    attemptNo,
+    submittedAt,
+  }: {
+    userId: string;
+    paper: GradingPaper;
+    input: AttemptPayloadInput;
+    built: BuiltAttemptGrade;
+    attemptNo: number;
+    submittedAt: Date;
+  },
+): Promise<{
+  inserted: boolean;
+  id: string;
+  attemptNo: number;
+  submittedAt: Date;
+  conflict: boolean;
+}> {
+  const { response, normalizedResponses, resolvedPartD, clampedTimeTakenSec } = built;
+  const [inserted] = await tx
+    .insert(testAttempts)
+    .values({
+      userId,
+      testId: paper.testId,
+      clientAttemptUid: input.clientAttemptUid,
+      lang: input.lang,
+      partD: resolvedPartD,
+      responsesJson: normalizedResponses,
+      chapterSummaryJson: response.chapters,
+      score: response.score.toFixed(2),
+      correct: response.correct,
+      wrong: response.wrong,
+      unattempted: response.unattempted,
+      accuracy: response.accuracy.toFixed(2),
+      timeTakenSec: clampedTimeTakenSec,
+      attemptNo,
+      submittedAt,
+    })
+    .onConflictDoNothing({
+      target: [testAttempts.userId, testAttempts.clientAttemptUid],
+    })
+    .returning({
+      id: testAttempts.id,
+      attemptNo: testAttempts.attemptNo,
+      submittedAt: testAttempts.submittedAt,
+    });
+
+  if (inserted) {
+    return {
+      inserted: true,
+      id: inserted.id,
+      attemptNo: inserted.attemptNo,
+      submittedAt: inserted.submittedAt,
+      conflict: false,
+    };
+  }
+
+  const [existing] = await tx
+    .select({
+      id: testAttempts.id,
+      testId: testAttempts.testId,
+      attemptNo: testAttempts.attemptNo,
+      submittedAt: testAttempts.submittedAt,
+    })
+    .from(testAttempts)
+    .where(
+      and(
+        eq(testAttempts.userId, userId),
+        eq(testAttempts.clientAttemptUid, input.clientAttemptUid),
+      ),
+    );
+  if (!existing || existing.testId !== paper.testId) {
+    return { inserted: false, id: '', attemptNo: 0, submittedAt, conflict: true };
+  }
+  return {
+    inserted: false,
+    id: existing.id,
+    attemptNo: existing.attemptNo,
+    submittedAt: existing.submittedAt,
+    conflict: false,
+  };
+}
+
+export async function gradeGuestAttempt(
+  input: AttemptPayloadInput,
+  dbOverride?: DbClient,
+): Promise<ServiceResult<GradeResponse>> {
+  return withDb(async (db) => {
+    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    if (!paper) {
+      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+    }
+
+    const initial = gradeAndBuild({
+      paper,
+      lang: input.lang,
+      partD: input.partD,
+      responses: input.responses,
+      timeTakenSec: input.timeTakenSec,
+      buckets: [],
+    });
+    if (!initial.ok) return initial;
+
+    await bumpScoreBucket(db, paper.testId, initial.data.bucket);
+    const buckets = await readHistogram(db, paper.testId);
+    const percentile = percentileFromHistogram(buckets, initial.data.bucket);
+
+    return {
+      ok: true,
+      data: {
+        ...initial.data.response,
+        percentile,
+      },
+    };
+  }, dbOverride);
+}
+
+export async function submitUserAttempt(
+  userId: string,
+  input: AttemptPayloadInput,
+  dbOverride?: DbClient,
+): Promise<ServiceResult<SubmitAttemptResponse>> {
+  return withDb(async (db) => {
+    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    if (!paper) {
+      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+    }
+
+    const built = gradeAndBuild({
+      paper,
+      lang: input.lang,
+      partD: input.partD,
+      responses: input.responses,
+      timeTakenSec: input.timeTakenSec,
+      buckets: [],
+    });
+    if (!built.ok) return built;
+
+    const now = new Date();
+    return db.transaction(async (tx) => {
+      const nextAttemptNo = await lockProfileAndNextAttemptNo(tx, userId, paper.testId);
+      if (nextAttemptNo === null) {
+        return {
+          ok: false,
+          status: 404,
+          code: 'PROFILE_NOT_FOUND',
+          message: 'User profile not found.',
+        } as const;
+      }
+
+      const saved = await insertAttemptIdempotently(tx, {
+        userId,
+        paper,
+        input,
+        built: built.data,
+        attemptNo: nextAttemptNo,
+        submittedAt: now,
+      });
+      if (saved.conflict) {
+        return {
+          ok: false,
+          status: 409,
+          code: 'ATTEMPT_CONFLICT',
+          message: 'Attempt ID already belongs to a different test.',
+        } as const;
+      }
+
+      if (saved.inserted) {
+        await upsertChapterStats(tx, userId, built.data.response.chapters, now);
+        await bumpScoreBucket(tx, paper.testId, built.data.bucket);
+      }
+
+      const buckets = await readHistogram(tx, paper.testId);
+      const percentile = percentileFromHistogram(buckets, built.data.bucket);
+
+      return {
+        ok: true,
+        data: {
+          ...built.data.response,
+          percentile,
+          attemptId: saved.id,
+          attemptNo: saved.attemptNo,
+          submittedAt: saved.submittedAt.toISOString(),
+        },
+      } as const;
+    });
+  }, dbOverride);
+}
+
+export async function syncUserAttempt(
+  userId: string,
+  input: SyncAttemptPayloadInput,
+  dbOverride?: DbClient,
+): Promise<ServiceResult<SyncAttemptResponse>> {
+  return withDb(async (db) => {
+    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    if (!paper) {
+      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+    }
+
+    const built = gradeAndBuild({
+      paper,
+      lang: input.lang,
+      partD: input.partD,
+      responses: input.responses,
+      timeTakenSec: input.timeTakenSec,
+      buckets: [],
+    });
+    if (!built.ok) return built;
+
+    const now = new Date();
+    const parsedSubmittedAt = new Date(input.submittedAt);
+    const clampedSubmittedAt = parsedSubmittedAt.getTime() > now.getTime() ? now : parsedSubmittedAt;
+
+    return db.transaction(async (tx) => {
+      const nextAttemptNo = await lockProfileAndNextAttemptNo(tx, userId, paper.testId);
+      if (nextAttemptNo === null) {
+        return {
+          ok: false,
+          status: 404,
+          code: 'PROFILE_NOT_FOUND',
+          message: 'User profile not found.',
+        } as const;
+      }
+
+      const saved = await insertAttemptIdempotently(tx, {
+        userId,
+        paper,
+        input,
+        built: built.data,
+        attemptNo: nextAttemptNo,
+        submittedAt: clampedSubmittedAt,
+      });
+      if (saved.conflict) {
+        return {
+          ok: false,
+          status: 409,
+          code: 'ATTEMPT_CONFLICT',
+          message: 'Attempt ID already belongs to a different test.',
+        } as const;
+      }
+
+      if (saved.inserted) {
+        await upsertChapterStats(tx, userId, built.data.response.chapters, now);
+      }
+
+      return { ok: true, data: { synced: saved.inserted, attemptId: saved.id } } as const;
+    });
+  }, dbOverride);
+}
+
+export async function getUserAttemptById(
+  userId: string,
+  attemptId: string,
+  dbOverride?: DbClient,
+): Promise<ServiceResult<SubmitAttemptResponse>> {
+  return withDb(async (db) => {
+    const [attempt] = await db
+      .select({
+        id: testAttempts.id,
+        testId: testAttempts.testId,
+        testSlug: mockTests.slug,
+        lang: testAttempts.lang,
+        partD: testAttempts.partD,
+        responsesJson: testAttempts.responsesJson,
+        timeTakenSec: testAttempts.timeTakenSec,
+        attemptNo: testAttempts.attemptNo,
+        submittedAt: testAttempts.submittedAt,
+      })
+      .from(testAttempts)
+      .innerJoin(mockTests, eq(testAttempts.testId, mockTests.id))
+      .where(and(eq(testAttempts.id, attemptId), eq(testAttempts.userId, userId)));
+
+    if (!attempt) {
+      return { ok: false, status: 404, code: 'ATTEMPT_NOT_FOUND', message: 'Attempt not found.' };
+    }
+
+    const paper = await loadGradingPaperBySlug(attempt.testSlug, db);
+    if (!paper) {
+      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+    }
+
+    const buckets = await readHistogram(db, attempt.testId);
+    const built = gradeAndBuild({
+      paper,
+      lang: attempt.lang,
+      partD: attempt.partD,
+      responses: attempt.responsesJson,
+      timeTakenSec: attempt.timeTakenSec,
+      buckets,
+    });
+    if (!built.ok) return built;
+
+    return {
+      ok: true,
+      data: {
+        ...built.data.response,
+        attemptId: attempt.id,
+        attemptNo: attempt.attemptNo,
+        submittedAt: attempt.submittedAt.toISOString(),
+      },
+    };
+  }, dbOverride);
+}

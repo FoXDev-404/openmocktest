@@ -18,6 +18,18 @@ export const ROUTES = {
 
 export const API_ROUTES = {
   adminRevalidate: '/api/admin/revalidate/',
+  mockPaper: (slug: string) => `/api/mocks/${segment(slug)}/paper/`,
+  attemptsGrade: '/api/attempts/grade/',
+  attemptsSubmit: '/api/attempts/submit/',
+  attemptsSync: '/api/attempts/sync/',
+  attemptById: (id: string) => `/api/attempts/${segment(id)}/`,
+  dashboardSummary: '/api/dashboard/summary/',
+  bookmarks: '/api/bookmarks/',
+  profile: '/api/profile/',
+  typingScore: '/api/typing/score/',
+  dailyQuiz: '/api/daily-quiz/',
+  dailyQuizCheck: '/api/daily-quiz/check/',
+  dailyQuizRecord: '/api/daily-quiz/record/',
 } as const;
 
 export const SOCIAL_ROUTES = {

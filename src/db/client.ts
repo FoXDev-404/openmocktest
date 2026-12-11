@@ -6,3 +6,5 @@ export function createDb(databaseUrl: string) {
   const client = postgres(databaseUrl, { prepare: false, max: 1 });
   return drizzle(client, { schema });
 }
+
+export type DbClient = ReturnType<typeof createDb>;

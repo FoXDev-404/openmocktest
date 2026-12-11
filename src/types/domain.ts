@@ -57,6 +57,11 @@ export type QuestionLinks = {
   doubt?: string;
 };
 
+export type ChapterLink = {
+  yt_t?: number;
+  drill_url?: string;
+};
+
 export type TestSummary = {
   slug: string;
   setSlug: string;
@@ -161,6 +166,133 @@ export type GradeResult = AttemptGrade & {
 
 export type GradeResponse = GradeResult & {
   solutions: SolutionQuestion[];
+  chapterLinks: Record<string, ChapterLink> | null;
+};
+
+export type SubmitAttemptResponse = GradeResponse & {
+  attemptId: string;
+  attemptNo: number;
+  submittedAt: string;
+};
+
+export type SyncAttemptResponse = {
+  synced: boolean;
+  attemptId: string;
+};
+
+export type DashboardAttemptSummary = {
+  id: string;
+  testSlug: string;
+  setSlug: string;
+  examSlug: string;
+  kind: MockTestKind;
+  titleEn: string;
+  titleHi: string;
+  score: number;
+  totalMarks: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  accuracy: number;
+  timeTakenSec: number;
+  attemptNo: number;
+  lang: Lang;
+  partD: PartDChoice | null;
+  submittedAt: string;
+};
+
+export type DashboardBestScore = {
+  testSlug: string;
+  setSlug: string;
+  examSlug: string;
+  kind: MockTestKind;
+  titleEn: string;
+  titleHi: string;
+  bestScore: number;
+  totalMarks: number;
+  attemptsCount: number;
+  latestSubmittedAt: string;
+};
+
+export type DashboardChapterStat = {
+  chapterId: string;
+  chapterSlug: string;
+  subjectKey: SubjectKey;
+  nameEn: string;
+  nameHi: string;
+  attempted: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  accuracy: number;
+  updatedAt: string;
+};
+
+export type DashboardSummary = {
+  recentAttempts: DashboardAttemptSummary[];
+  bestScores: DashboardBestScore[];
+  chapterStats: DashboardChapterStat[];
+};
+
+export type DailyQuizPublicQuestion = {
+  id: string;
+  textEn: string;
+  textHi: string | null;
+  optionsEn: string[];
+  optionsHi: string[] | null;
+  passageEn: string | null;
+  passageHi: string | null;
+  imageUrl: string | null;
+  chapterNameEn: string | null;
+  chapterNameHi: string | null;
+  subjectKey: SubjectKey | null;
+};
+
+export type DailyQuizPayload = {
+  quizDate: string;
+  questions: DailyQuizPublicQuestion[];
+};
+
+export type DailyQuizCheckResult = {
+  questionId: string;
+  selected: OptionIndex;
+  isCorrect: boolean;
+  correctIndex: OptionIndex;
+  explanationEn: string | null;
+  explanationHi: string | null;
+};
+
+export type DailyQuizRecordResult = {
+  quizDate: string;
+  score: number;
+  alreadyRecorded: boolean;
+};
+
+export type BookmarkRecord = {
+  id: string;
+  questionId: string;
+  note: string | null;
+  createdAt: string;
+};
+
+export type UserProfile = {
+  id: string;
+  displayName: string | null;
+  state: string | null;
+  category: Category | null;
+  targetExamSlug: string | null;
+  preferredLang: Lang;
+  partDChoice: PartDChoice | null;
+  role: 'user' | 'admin';
+  createdAt: string;
+};
+
+export type TypingScoreRecord = {
+  id: string;
+  wpm: number;
+  accuracy: number;
+  durationSec: number;
+  createdAt: string;
 };
 
 export type TypingResult = {
