@@ -10,7 +10,7 @@
 | 4 Grading engine | done | Added pure attempt grading, chapter rankings, score bands, histogram percentiles, and typing results. Both Part D variants matched the balanced fixture (113.50/160, 85.29% accuracy). Three NTPC mistakes across three chapters deducted 1.00 overall. All 51 unit tests, typecheck, and lint passed. |
 | 5 Auth + middleware | done | Added Supabase SSR/PKCE clients (`client`, `server`, `admin`), narrow-matcher `middleware.ts` with `/dashboard/*` → `/login/?next=` redirect, `safeNext()`, `/login/` (`noindex`), `/auth/callback/`, `requireUser()`, `ResultHeader`/`ResultFooter`, and `docs/DEPLOY.md`. Typecheck, lint, unit tests (68 passed), and `next build` passed. |
 | 6 API routes | done | Added `src/server/{http,papers,attempts,daily-quiz,dashboard,user-data}.ts` and all 12 API routes (`/api/mocks/[slug]/paper`, `/api/attempts/{grade,submit,sync,[id]}`, `/api/dashboard/summary`, `/api/bookmarks`, `/api/profile`, `/api/typing/score`, `/api/daily-quiz/{,check,record}`). Typecheck, lint, unit tests (75 passed, incl. payload leak & role-update guards), and `next build` passed; `tests/integration/attempts.test.ts` skips clearly without `TEST_DATABASE_URL`. |
-| 7 CBT page | todo | |
+| 7 CBT page | done | Synced `design/{attempt-cbt,exam-hub}.html` from `Theme To Use UI/` (excluded from git); added `src/lib/cbt.ts`, `useCbtStore` (`omt:attempt:<testSlug>`), React Query `Providers`, `CbtBlueprintLanding`, `CbtRunnerOverlay`, `CbtSubmitModal`, and both `noindex`/ad-free CBT routes (`/[examSlug]/mock-test/[setSlug]/`, `/[examSlug]/previous-year-question-papers/[paperSlug]/`). Unit tests (96 passed, 3 integration skipped), typecheck, lint, `next build`, parity (62 ids, 45 headings, 57 texts, 11 hrefs, 0 missing), and visual (`1.48%` / `1.06%` desktop, `1.86%` / `1.62%` mobile, limit 2%) all passed. |
 | 8 Result: core | todo | |
 | 9 Result: analysis | todo | |
 | 10 Dashboard | todo | |
@@ -31,8 +31,7 @@
   own page. Skips are declared at `describe` level so unbuilt pages never need a browser.
 - Playwright's Chromium/headless-shell binaries are installed locally (not repo files); run
   `npx playwright install chromium` once on a new machine before `npm run parity` / `npm run visual`.
-- The home port was pulled ahead of Steps 2–11 at the user's request. Home parity/visual are enabled
-  (`built: true`); the other three pages remain skipped.
+- The home port was pulled ahead of Steps 2–11 at the user's request (`home` `built: true`), and Step 7 enabled `attempt-cbt` (`built: true`) using the updated mockups in `design/{attempt-cbt,exam-hub}.html`; `exam-hub` and `result` remain skipped.
 - Home exam counts and the daily/typing widget content are static copies of the mockup until the
   DB/API steps land. They are logged in `DEVIATIONS.md`; do not treat them as final data.
 - The weekly countdown targets the next Sunday 21:00 IST. Both home ad slots render the mockup

@@ -207,7 +207,7 @@ export function CbtBlueprintLanding({
             <div>
               <span className="font-display text-base font-extrabold tracking-tight text-white">
                 OpenMockTest<span className="text-amber-400">.com</span>
-              </span>
+              </span>{' '}
               <span className="block text-[10px] font-medium uppercase tracking-widest text-slate-400">
                 Zero-OTP Free CBT
               </span>
@@ -247,7 +247,7 @@ export function CbtBlueprintLanding({
             onClick={() => onLaunchCbt(0)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:from-amber-400 hover:to-amber-500"
           >
-            <span>{hasInProgressAttempt ? 'Resume Test' : 'Start Free Test'}</span>
+            <span>{hasInProgressAttempt ? 'Resume Test' : 'Start Free Test'}</span>{' '}
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -294,6 +294,9 @@ export function CbtBlueprintLanding({
                   <span className="rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200">
                     Bilingual EN / HI
                   </span>
+                  <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                    {test.startsAt ?? 'No Sectional Lock'}
+                  </span>
                 </div>
 
                 <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
@@ -304,11 +307,12 @@ export function CbtBlueprintLanding({
                 </h1>
 
                 <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-300">
-                  Mirrors the real TCS-iON CBT interface (
+                  Mirrors the exact TCS-iON CBT pattern (
                   <strong>
                     {totalQs} Qs, {durationMin} Min, +{mcLabel} / -{mwLabel}, no sectional timer
                   </strong>
-                  ). Review the exam pattern and syllabus topics below before launching the timer.
+                  ). Every section and syllabus topic tested in this paper is listed below so you
+                  can plan your attempt and track chapter-level accuracy.
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -541,8 +545,9 @@ export function CbtBlueprintLanding({
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Exact distribution of all <strong>{totalQs} questions</strong> and{' '}
-                <strong>{durationMin} minutes</strong> across sections. Click any section to inspect
-                covered syllabus topics.
+                <strong>{durationMin} minutes</strong> across {breakdownRows.length} sections (
+                {breakdownRows.map((row) => row.name).join(', ')}). Click any section row below to
+                inspect covered syllabus topics.
               </p>
             </div>
 
@@ -552,7 +557,7 @@ export function CbtBlueprintLanding({
               onClick={() => setJsonModalOpen(true)}
               className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-sm transition hover:border-navy-900 hover:bg-slate-50"
             >
-              <span className="font-mono text-amber-600">&lt;/&gt;</span>
+              <span className="font-mono text-amber-600">&lt;/&gt;</span>{' '}
               <span>View Test Blueprint JSON</span>
             </button>
           </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import { CbtBlueprintLanding } from '@/components/cbt/CbtBlueprintLanding';
+import { CbtRunnerOverlay } from '@/components/cbt/CbtRunnerOverlay';
 import { API_ROUTES, examHubPath } from '@/config/routes';
 import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
 import { browserClient } from '@/lib/supabase/client';
@@ -33,18 +34,35 @@ async function fetchPaper(testSlug: string): Promise<PaperPayload> {
 
 export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
   const store = useMemo(() => getCbtStore(testSlug), [testSlug]);
+  const clientAttemptUid = useStore(store, (state) => state.clientAttemptUid);
+  const stage = useStore(store, (state) => state.stage);
   const lang = useStore(store, (state) => state.lang);
   const partD = useStore(store, (state) => state.partD);
+  const currentIndex = useStore(store, (state) => state.currentIndex);
+  const responses = useStore(store, (state) => state.responses);
+  const visited = useStore(store, (state) => state.visited);
   const startedAt = useStore(store, (state) => state.startedAt);
   const storedPaperHash = useStore(store, (state) => state.paperHash);
+  const submitting = useStore(store, (state) => state.submitting);
+
   const setLang = useStore(store, (state) => state.setLang);
   const setPartD = useStore(store, (state) => state.setPartD);
   const startTest = useStore(store, (state) => state.startTest);
   const restartTest = useStore(store, (state) => state.restartTest);
+  const exitOverlay = useStore(store, (state) => state.exitOverlay);
+  const goToQuestion = useStore(store, (state) => state.goToQuestion);
+  const selectOption = useStore(store, (state) => state.selectOption);
+  const clearResponse = useStore(store, (state) => state.clearResponse);
+  const markAndAdvance = useStore(store, (state) => state.markAndAdvance);
+  const saveAndAdvance = useStore(store, (state) => state.saveAndAdvance);
+  const addQuestionSeconds = useStore(store, (state) => state.addQuestionSeconds);
+  const setSubmitting = useStore(store, (state) => state.setSubmitting);
+  const resetAttempt = useStore(store, (state) => state.resetAttempt);
 
   const [hydrated, setHydrated] = useState(false);
   const [previousResult, setPreviousResult] = useState<StoredResultPayload | null>(null);
-  const [, setCandidateName] = useState<string | null>(null);
+  const [candidateName, setCandidateName] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     setHydrated(true);
@@ -62,6 +80,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
           data: { user },
         } = await browserClient().auth.getUser();
         if (!active || !user) return;
+        setIsAuthenticated(true);
         const fullName =
           typeof user.user_metadata?.full_name === 'string'
             ? user.user_metadata.full_name
@@ -150,20 +169,51 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     restartTest(paperHash, firstQuestion?.id, 0);
   }
 
+  const effectiveLang = hydrated ? lang : 'en';
+  const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
+
   return (
-    <CbtBlueprintLanding
-      paper={paper}
-      activeQuestions={activeQuestions}
-      lang={hydrated ? lang : 'en'}
-      partD={effectivePartD}
-      hasPartDVariants={hasVariants}
-      hasInProgressAttempt={hasInProgressAttempt}
-      paperMismatch={paperMismatch}
-      previousResult={hydrated ? previousResult : null}
-      onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
-      onChangePartD={(choice) => setPartD(choice)}
-      onLaunchCbt={handleLaunchCbt}
-      onRestartFresh={handleRestartFresh}
-    />
+    <>
+      <CbtBlueprintLanding
+        paper={paper}
+        activeQuestions={activeQuestions}
+        lang={effectiveLang}
+        partD={effectivePartD}
+        hasPartDVariants={hasVariants}
+        hasInProgressAttempt={hasInProgressAttempt}
+        paperMismatch={paperMismatch}
+        previousResult={hydrated ? previousResult : null}
+        onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+        onChangePartD={(choice) => setPartD(choice)}
+        onLaunchCbt={handleLaunchCbt}
+        onRestartFresh={handleRestartFresh}
+      />
+
+      <CbtRunnerOverlay
+        paper={paper}
+        activeQuestions={activeQuestions}
+        stage={activeStage}
+        lang={effectiveLang}
+        partD={effectivePartD}
+        currentIndex={hydrated ? currentIndex : 0}
+        responses={hydrated ? responses : {}}
+        visited={hydrated ? visited : {}}
+        startedAt={hydrated ? startedAt : null}
+        clientAttemptUid={clientAttemptUid}
+        submitting={submitting}
+        candidateName={candidateName}
+        isAuthenticated={isAuthenticated}
+        onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+        onGoToQuestion={goToQuestion}
+        onSelectOption={selectOption}
+        onClearResponse={clearResponse}
+        onMarkAndAdvance={markAndAdvance}
+        onSaveAndAdvance={saveAndAdvance}
+        onAddQuestionSeconds={addQuestionSeconds}
+        onExit={exitOverlay}
+        onSetSubmitting={setSubmitting}
+        onResetAttempt={resetAttempt}
+      />
+    </>
   );
 }
