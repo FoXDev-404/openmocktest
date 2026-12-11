@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenMockTest.com — Free CBT Mock Tests, PYQs &amp; Weekly GS Quiz</title>
+  <meta name="description" content="Practice 100% free Indian government exam CBT mock tests, shift-wise previous year papers, typing speed tests, and weekly current affairs quizzes for SSC, Railways, UP &amp; Bihar Police, and Banking with zero login." />
+  <link rel="canonical" href="https://openmocktest.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#071226" />
+
+  <!-- Featured Image & Open Graph Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenMockTest.com" />
+  <meta property="og:title" content="OpenMockTest.com — Free CBT Mock Tests, PYQs &amp; Weekly GS Quiz" />
+  <meta property="og:description" content="Attempt free SSC, Railway, UP Police &amp; Banking CBT mock tests, weekly news quizzes, and typing drills with zero login and instant chapter-wise analysis." />
+  <meta property="og:url" content="https://openmocktest.com/" />
+  <meta property="og:image" content="https://openmocktest.com/assets/openmocktest-featured.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="OpenMockTest.com CBT Mock Test Interface, Question Palette and Performance Analytics" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenMockTest.com — Free CBT Mock Tests, PYQs &amp; Weekly GS Quiz" />
+  <meta name="twitter:description" content="100% free government exam CBT mock tests, weekly current affairs quizzes, and 30-second typing speed tests with zero signup friction." />
+  <meta name="twitter:image" content="https://openmocktest.com/assets/openmocktest-featured.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#071226',
+              900: '#0B1B36',
+              800: '#0F2544',
+              700: '#16345E',
+            },
+          },
+          boxShadow: {
+            'glass': '0 24px 64px -16px rgba(2, 8, 22, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+            'card': '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+            'card-hover': '0 20px 42px -14px rgba(15, 23, 42, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styling for Mesh Hero, Dot Grid, Animations & Scrollbars -->
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .hero-mesh {
+      background-color: #071226;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(59, 130, 246, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 16%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 74% 86%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        linear-gradient(155deg, #071226 0%, #0A1B35 50%, #0F2544 100%);
+    }
+
+    .hero-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14px, -18px, 0) scale(1.05); }
+    }
+    .orb-float {
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+    .orb-float-delayed {
+      animation: floatSlow 15s ease-in-out 3s infinite reverse;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    @keyframes caretPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .typing-caret {
+      animation: caretPulse 1s ease-in-out infinite;
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data: WebSite, Organization & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://openmocktest.com/#website",
+        "name": "OpenMockTest.com",
+        "url": "https://openmocktest.com/",
+        "description": "100% free Indian government exam CBT mock test platform for SSC, Railways, UP & Bihar Police, and Banking aspirants with weekly current affairs quizzes and typing speed tests.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://openmocktest.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://openmocktest.com/#organization",
+        "name": "OpenMockTest.com",
+        "url": "https://openmocktest.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://openmocktest.com/assets/openmocktest-featured.png",
+          "width": 1200,
+          "height": 675
+        },
+        "sameAs": [
+          "https://t.me/openmocktest",
+          "https://www.youtube.com/@openmocktest",
+          "https://www.facebook.com/groups/openmocktest"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://openmocktest.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is OpenMockTest.com completely free for all 16 government exam hubs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every full-length CBT mock test, shift-wise previous year paper, Weekly General Studies Quiz, and typing speed test across all 16 exam hubs on OpenMockTest.com is 100% free with zero paywalls or locked solutions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up or verify an OTP to attempt a mock test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No signup, email registration, or mobile OTP is required. Choose your target exam hub, launch a CBT mock test in one click, and view your complete chapter-wise score and cutoff analysis immediately after submitting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often is the Weekly General Studies Quiz updated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Weekly General Studies Quiz is updated every week with 5 fresh exam-oriented MCQs curated directly from verified national, economic, science, and appointment headlines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the test screen match the actual TCS-style Computer-Based Test (CBT) interface?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Our CBT interface mirrors the official exam screen used in SSC, RRB, and IBPS exams—complete with a live countdown timer, color-coded question palette, Mark for Review flags, and exact negative marking rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the 30-second Typing Speed Test for SSC CHSL, SSC CGL, and CPCT preparation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Our built-in 30-second Typing Speed Test measures real-time Words Per Minute (WPM), live accuracy percentage, and character-level errors across exam-grade passages on both desktop keyboards and mobile devices."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white">
+
+  <!-- =========================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ========================================================================= -->
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#071226]/85 backdrop-blur-xl transition-colors duration-300">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#top" class="group flex items-center gap-2.5 focus:outline-none">
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-emerald-500 p-[1px] shadow-lg shadow-blue-500/20">
+          <div class="flex h-full w-full items-center justify-center rounded-[11px] bg-[#091830]">
+            <svg class="h-5 w-5 text-blue-400 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-base font-extrabold tracking-tight text-white leading-none">
+            OpenMockTest<span class="text-blue-400">.com</span>
+          </span>
+          <span class="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-slate-400">Free CBT Platform</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <a href="#exams" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">Exam Hubs</a>
+        <a href="#weekly-gs" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">Weekly GS Quiz</a>
+        <a href="#typing-tool" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">Typing Tool</a>
+        <a href="/study-guides/" data-internal-link="true" data-link-title="Exam Syllabus, Cutoffs & Study Guides" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">Study Guides</a>
+      </nav>
+
+      <!-- Right Controls: Ctrl+K Quick Search, Primary CTA & Mobile Drawer Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-cmd-palette"
+          type="button"
+          class="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-400/40 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400/60"
+          aria-label="Open Quick Search (Ctrl + K)"
+        >
+          <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="hidden sm:inline">Quick Search</span>
+          <kbd class="hidden sm:inline-flex items-center rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-200">Ctrl + K</kbd>
+        </button>
+
+        <a
+          href="/ssc-gd/"
+          data-internal-link="true"
+          data-link-title="SSC GD Constable Free CBT Mock Tests"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:from-blue-400 hover:to-blue-500 active:scale-[0.98]"
+        >
+          <span>Start Free Mock</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="inline-flex lg:hidden items-center justify-center rounded-xl border border-white/15 bg-white/5 p-2.5 text-slate-200 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Toggle Navigation Menu"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu-panel" class="hidden lg:hidden border-t border-white/10 bg-[#08152C]/95 backdrop-blur-xl">
+      <div class="mx-auto max-w-7xl space-y-1 px-4 py-4">
+        <a href="#exams" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white">Exam Hubs (16)</a>
+        <a href="#weekly-gs" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white">Weekly GS Quiz</a>
+        <a href="#typing-tool" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white">Typing Tool (30s)</a>
+        <a href="/study-guides/" data-internal-link="true" data-link-title="Exam Syllabus, Cutoffs & Study Guides" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white">Study Guides</a>
+        <div class="pt-2">
+          <a
+            href="/ssc-gd/"
+            data-internal-link="true"
+            data-link-title="SSC GD Constable Free CBT Mock Tests"
+            class="mobile-nav-link flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25"
+          >
+            <span>Start Free CBT Mock</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =======================================================================
+         2. DEEP NAVY MESH HERO (#071226 to #0F2544) + WEEKLY GS QUIZ
+         ======================================================================= -->
+    <section class="hero-mesh relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-24">
+      <!-- Subtle Dot-Grid Texture -->
+      <div class="hero-dot-grid pointer-events-none absolute inset-0"></div>
+
+      <!-- Ambient Glowing Orbs -->
+      <div class="orb-float pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]"></div>
+      <div class="orb-float-delayed pointer-events-none absolute top-16 right-[8%] h-72 w-72 rounded-full bg-amber-400/12 blur-[110px]"></div>
+      <div class="orb-float pointer-events-none absolute -bottom-24 right-[32%] h-72 w-72 rounded-full bg-emerald-500/15 blur-[110px]"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+
+          <!-- LEFT COLUMN: Hero Value Proposition -->
+          <div class="lg:col-span-6 flex flex-col justify-center lg:pt-3">
+            <!-- Status Badge -->
+            <div class="inline-flex w-fit items-center gap-2 rounded-full border border-blue-400/25 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-200 shadow-[0_0_24px_rgba(59,130,246,0.2)] backdrop-blur-md">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              <span>Updated for 2026–27 Exam Cycle</span>
+            </div>
+
+            <!-- Bold Headline -->
+            <h1 class="mt-6 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.15rem] lg:leading-[1.1]">
+              Practice Real Exam CBT Mocks &amp; Weekly News Quizzes —
+              <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+                100% Free
+              </span>
+            </h1>
+
+            <!-- Subtext emphasizing zero login/OTP friction -->
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Jump straight into full-length SSC, Railways, UP &amp; Bihar Police, and Banking papers with zero login, zero phone OTP, and zero paywalls—paired with fresh weekly current affairs questions from the news.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#exams"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-blue-600/30 transition hover:-translate-y-0.5 hover:from-blue-400 hover:to-indigo-500 active:translate-y-0"
+              >
+                <span>Explore 16 Exam Hubs</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a
+                href="#typing-tool"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 active:translate-y-0"
+              >
+                <svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="M6 8h.001"></path><path d="M10 8h.001"></path><path d="M14 8h.001"></path><path d="M18 8h.001"></path>
+                  <path d="M8 12h.001"></path><path d="M12 12h.001"></path><path d="M16 12h.001"></path>
+                  <path d="M7 16h10"></path>
+                </svg>
+                <span>Try Typing Speed Test</span>
+              </a>
+            </div>
+
+            <!-- 3 Trust Pills -->
+            <div class="mt-9 flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+                16 Govt Exams
+              </span>
+              <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                Real CBT Timer &amp; Negative Marking
+              </span>
+              <span class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Instant Chapter-Wise Analysis
+              </span>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Interactive Dark-Glass Weekly General Studies Quiz -->
+          <div id="weekly-gs" class="lg:col-span-6 scroll-mt-24">
+            <div class="relative rounded-3xl border border-white/15 bg-slate-900/75 p-5 sm:p-6 shadow-glass backdrop-blur-xl">
+              <div class="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/70 to-transparent"></div>
+
+              <!-- Card Header -->
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                      <span class="relative flex h-1.5 w-1.5">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-80"></span>
+                        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                      </span>
+                      LIVE THIS WEEK
+                    </span>
+                    <span id="quiz-week-badge" class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+                      Week 49 &bull; Dec 1–6, 2026
+                    </span>
+                  </div>
+                  <h2 class="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+                    Weekly General Studies Quiz
+                  </h2>
+                  <p id="quiz-week-subtitle" class="mt-0.5 text-xs text-slate-400">
+                    Fresh Current Affairs from This Week's News
+                  </p>
+                </div>
+
+                <!-- Live Score Pill -->
+                <div class="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Score</span>
+                  <span id="quiz-score-counter" class="font-mono text-sm font-bold text-white">0 / 5</span>
+                </div>
+              </div>
+
+              <!-- Active Quiz State -->
+              <div id="quiz-active-view" class="mt-4">
+                <!-- 5-Step Progress Bar -->
+                <div id="quiz-progress-segments" class="grid grid-cols-5 gap-1.5" role="progressbar" aria-label="Weekly quiz progress"></div>
+
+                <!-- Question Counter + Category & Date Tags -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <span id="quiz-q-pill" class="rounded-lg bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">
+                    Q1 of 5
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="quiz-category-tag" class="rounded-lg border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                      Economy
+                    </span>
+                    <span id="quiz-date-tag" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                      Dec 4, 2026
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Question Text & Options -->
+                <div class="mt-3.5">
+                  <h3 id="quiz-question-text" class="text-[15px] font-semibold leading-relaxed text-white sm:text-base">
+                    Loading weekly question...
+                  </h3>
+
+                  <div id="quiz-options-container" class="mt-4 space-y-2.5"></div>
+
+                  <!-- Expandable News Explanation Box -->
+                  <div id="quiz-explanation-box" class="mt-4 hidden rounded-2xl border border-blue-400/25 bg-blue-950/55 p-3.5 text-xs leading-relaxed text-slate-200 animate-fade-slide">
+                    <div class="flex items-center gap-1.5 font-semibold text-blue-300">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                      </svg>
+                      <span>News Context &amp; Exam Note</span>
+                    </div>
+                    <p id="quiz-explanation-text" class="mt-1.5 text-slate-300"></p>
+                  </div>
+                </div>
+
+                <!-- Quiz Navigation Footer -->
+                <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <button
+                    id="quiz-prev-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                    <span>Previous</span>
+                  </button>
+
+                  <span id="quiz-next-update" class="hidden sm:inline text-[11px] text-slate-400">
+                    Next update: Dec 13, 2026
+                  </span>
+
+                  <button
+                    id="quiz-next-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500 active:scale-[0.98]"
+                  >
+                    <span id="quiz-next-label">Next Question</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Completion State View -->
+              <div id="quiz-complete-view" class="mt-5 hidden animate-fade-slide">
+                <div class="flex flex-col items-center text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
+                  <!-- Circular SVG Score Ring -->
+                  <div class="relative flex h-28 w-28 shrink-0 items-center justify-center">
+                    <svg class="h-28 w-28 -rotate-90" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"></circle>
+                      <circle
+                        id="quiz-score-ring"
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="#10B981"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                        stroke-dasharray="263.89"
+                        stroke-dashoffset="263.89"
+                        style="transition: stroke-dashoffset 0.7s ease-out;"
+                      ></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="quiz-final-score" class="font-display text-2xl font-extrabold text-white">0/5</span>
+                      <span id="quiz-final-accuracy" class="font-mono text-[11px] font-semibold text-emerald-300">0%</span>
+                    </div>
+                  </div>
+
+                  <!-- Rank Badge & Summary -->
+                  <div class="mt-4 sm:mt-0">
+                    <span id="quiz-rank-badge" class="inline-flex items-center rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">
+                      Exam Ready!
+                    </span>
+                    <h3 id="quiz-rank-heading" class="mt-2 font-display text-lg font-bold text-white">
+                      Sharp awareness of this week's headlines!
+                    </h3>
+                    <p id="quiz-rank-subtext" class="mt-1 text-xs leading-relaxed text-slate-300">
+                      Review all news explanations below or share your weekly GS score on WhatsApp.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Action Buttons: Answer Review Drawer, Retake, WhatsApp Share -->
+                <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <button
+                    id="quiz-review-toggle"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/15"
+                  >
+                    <svg class="h-3.5 w-3.5 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="quiz-review-btn-label">Review Answers</span>
+                  </button>
+
+                  <button
+                    id="quiz-retake-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
+                  >
+                    <svg class="h-3.5 w-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                      <path d="M3 3v5h5"></path>
+                    </svg>
+                    <span>Retake Quiz</span>
+                  </button>
+
+                  <a
+                    id="quiz-whatsapp-share"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-500"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.95 9.95 0 0 0 12.03 22c5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .42-.07.66.5.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/>
+                    </svg>
+                    <span>Share on WhatsApp</span>
+                  </a>
+                </div>
+
+                <!-- Answer Review Drawer -->
+                <div id="quiz-review-list" class="mt-4 hidden max-h-64 space-y-2.5 overflow-y-auto pr-1 thin-scroll"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-50 to-transparent"></div>
+    </section>
+
+    <!-- =======================================================================
+         3. CLS-SAFE ADSENSE SLOT 1 (min-height: 96px)
+         ======================================================================= -->
+    <section aria-label="Advertisement Slot 1" class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+      <div class="flex min-h-[96px] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/85 px-4 py-3 text-center">
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Advertisement</span>
+        <span class="mt-1 text-xs text-slate-400">Responsive Display Ad Slot &bull; CLS-Safe Reserved Height (96px)</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. 16-EXAM HUB EXPLORER (#exams)
+         ======================================================================= -->
+    <section id="exams" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 scroll-mt-20">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <span>All 16 Exam Silos</span>
+          </div>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Explore 16 Government Exam Hubs
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Filter by recruitment category or search directly for your exam to open full-length CBT sets, shift-wise previous year papers, and topic drills.
+          </p>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="w-full lg:w-80">
+          <label for="exam-search-input" class="sr-only">Search across all 16 exam hubs</label>
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="exam-search-input"
+              type="text"
+              placeholder="Search exams (e.g. SSC GD, NTPC, PET)..."
+              class="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="exam-category-tabs" class="mt-7 flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter exam hubs by category">
+        <button type="button" data-category="all" class="exam-tab rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition">
+          All 16 Exams
+        </button>
+        <button type="button" data-category="SSC" class="exam-tab rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
+          SSC
+        </button>
+        <button type="button" data-category="Railways" class="exam-tab rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
+          Railways
+        </button>
+        <button type="button" data-category="UP & Bihar Police/PET" class="exam-tab rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
+          UP &amp; Bihar Police/PET
+        </button>
+        <button type="button" data-category="Banking" class="exam-tab rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
+          Banking
+        </button>
+      </div>
+
+      <!-- 8 Primary Exam Cards -->
+      <div id="featured-exams-grid" class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+      <!-- 8 Secondary Exam Pills -->
+      <div id="secondary-exams-wrapper" class="mt-8 rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-card">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-900">More Free Exam Hubs (8 Additional Series)</h3>
+            <p class="text-xs text-slate-500">Direct one-click access to specialist SSC, Railway, State Police, and Banking CBT test series</p>
+          </div>
+          <span class="font-mono text-[11px] font-semibold text-slate-400">INSTANT ACCESS</span>
+        </div>
+        <div id="secondary-exams-strip" class="mt-4 flex flex-wrap gap-2.5"></div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="exams-empty-state" class="mt-8 hidden rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-card">
+        <p class="font-display text-base font-bold text-slate-900">No exam hub matched your search</p>
+        <p class="mt-1 text-sm text-slate-500">Try searching for SSC, RRB, UP Police, Bihar Police, PET, IBPS, or SBI.</p>
+        <button
+          id="reset-exam-filters"
+          type="button"
+          class="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. ASYMMETRIC BENTO SHOWCASE (4 CARDS WITH INLINE CBT DASHBOARD MOCKUP)
+         ======================================================================= -->
+    <section id="features" class="border-y border-slate-200/80 bg-white py-16 sm:py-20 scroll-mt-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            Engineered for Exam Accuracy
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Built Like the Real Exam Hall, Analyzed Like a Mentor
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Every mock test combines an authentic computer-based test interface with deep post-exam diagnostics and zero signup friction.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+          <!-- Bento Card (a): Real TCS-Style CBT Interface + Inline Visual Dashboard Mockup (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-[#071226] via-[#0B1D3B] to-[#0F2544] p-6 sm:p-8 text-white shadow-xl">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold text-blue-300">
+                  Official CBT Simulation
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">OpenMockTest CBT Engine v2.6</span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                Real TCS-Style CBT Interface
+              </h3>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
+                Experience the exact timer countdown, color-coded question palette, section tabs, and live accuracy telemetry before your actual exam day.
+              </p>
+            </div>
+
+            <!-- Inline Visual Dashboard Mockup (Timer, Green/Red Question Palette, Accuracy Chart) -->
+            <div class="mt-6 rounded-2xl border border-white/15 bg-slate-950/75 p-4 shadow-inner">
+              <!-- Mock Browser Top Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-1.5 font-mono text-[11px] font-semibold text-slate-300">SSC GD Full Set 01 &bull; Live CBT Screen</span>
+                </div>
+                <div class="flex items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 font-mono text-xs font-bold text-amber-300">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>38:42 Left</span>
+                </div>
+              </div>
+
+              <!-- Split Dashboard Interior: Question Palette + Mini Accuracy Trend Chart -->
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <!-- Question Palette Grid (7 cols) -->
+                <div class="sm:col-span-7 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                    <span>Question Palette</span>
+                    <span class="font-mono text-emerald-400">14 Solved</span>
+                  </div>
+                  <div class="mt-2.5 grid grid-cols-6 gap-1.5">
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">01</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">02</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-rose-500 font-mono text-[11px] font-bold text-white">03</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">04</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">05</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-rose-500 font-mono text-[11px] font-bold text-white">06</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">07</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">08</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-amber-500 font-mono text-[11px] font-bold text-slate-950">09</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-emerald-500 font-mono text-[11px] font-bold text-white">10</span>
+                    <span class="flex h-7 items-center justify-center rounded-md bg-blue-500 ring-2 ring-blue-300 font-mono text-[11px] font-bold text-white">11</span>
+                    <span class="flex h-7 items-center justify-center rounded-md border border-white/15 bg-white/5 font-mono text-[11px] text-slate-400">12</span>
+                  </div>
+                  <div class="mt-2.5 flex flex-wrap gap-3 text-[10px] text-slate-400">
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-emerald-500"></span>Right</span>
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-rose-500"></span>Skipped/Wrong</span>
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-amber-500"></span>Review</span>
+                  </div>
+                </div>
+
+                <!-- Live Accuracy SVG Chart (5 cols) -->
+                <div class="sm:col-span-5 flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-slate-300">Accuracy Curve</span>
+                    <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">86.4%</span>
+                  </div>
+                  <svg class="mt-2 h-16 w-full" viewBox="0 0 180 64" fill="none" aria-label="Accuracy progression chart">
+                    <defs>
+                      <linearGradient id="cbtChartFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M4 52 L38 44 L72 48 L106 28 L140 22 L174 10 L174 60 L4 60 Z" fill="url(#cbtChartFill)" />
+                    <path d="M4 52 L38 44 L72 48 L106 28 L140 22 L174 10" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="106" cy="28" r="3" fill="#F59E0B" />
+                    <circle cx="140" cy="22" r="3" fill="#F59E0B" />
+                    <circle cx="174" cy="10" r="3.5" fill="#10B981" stroke="#071226" stroke-width="1.5" />
+                  </svg>
+                  <div class="flex justify-between font-mono text-[10px] text-slate-400">
+                    <span>Set 1</span>
+                    <span>Set 3</span>
+                    <span class="text-amber-300">Current</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Card (b): Chapter-Wise Result & Cutoff Breakdown (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 shadow-card">
+            <div>
+              <span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-700">
+                Smart Result Table
+              </span>
+              <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900">
+                Chapter-Wise Result &amp; Cutoff Breakdown
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Immediately see attempted, right, and wrong counts for every chapter alongside expected category cutoff benchmarks so you know exact weak areas to revise.
+              </p>
+            </div>
+
+            <div class="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-800">Percentage &amp; Profit-Loss</span>
+                  <span class="font-mono text-emerald-600">92% Accuracy</span>
+                </div>
+                <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="h-full w-[92%] rounded-full bg-emerald-500"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-800">Polity &amp; Current Affairs</span>
+                  <span class="font-mono text-blue-600">76% Accuracy</span>
+                </div>
+                <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="h-full w-[76%] rounded-full bg-blue-500"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-800">Mensuration &amp; Geometry</span>
+                  <span class="font-mono text-rose-600">38% Needs Focus</span>
+                </div>
+                <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="h-full w-[38%] rounded-full bg-rose-500"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Card (c): Shift-Wise Previous Year Papers (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/60 p-6 sm:p-8 shadow-card">
+            <div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/25">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" x2="8" y1="13" y2="13"></line>
+                  <line x1="16" x2="8" y1="17" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-slate-900">
+                Shift-Wise Previous Year Papers
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Attempt authentic memory-based and official shift papers from 2024–2026 cycles in timed CBT mode—complete with step-by-step solutions for every question.
+              </p>
+            </div>
+            <div class="mt-6">
+              <a
+                href="/previous-year-papers/"
+                data-internal-link="true"
+                data-link-title="Shift-Wise Previous Year Question Papers Archive"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition hover:text-blue-900"
+              >
+                <span>Browse Shift-Wise PYQ Sets</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bento Card (d): Zero-Login Instant Access (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+              <div class="max-w-lg">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold tracking-tight text-slate-900">
+                  Zero-Login Instant Access
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  No phone number verification, no forced app downloads, and no spam calls. Click any mock test across all 16 exam hubs and start solving in under two seconds—even on mobile data.
+                </p>
+              </div>
+              <div class="shrink-0 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-center sm:w-44">
+                <div class="font-mono text-2xl font-extrabold text-emerald-700">0 OTP</div>
+                <div class="mt-0.5 text-xs font-semibold text-emerald-900">Zero Registration</div>
+                <div class="mt-2 text-[11px] text-emerald-700">100% Free Forever</div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+                No Signup Required
+              </div>
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+                All Solutions Unlocked
+              </div>
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-700 col-span-2 sm:col-span-1">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+                Fast Mobile &amp; Desktop UI
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. LIVE 30-SECOND TYPING SPEED TEST (#typing-tool)
+         ======================================================================= -->
+    <section id="typing-tool" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 scroll-mt-20">
+      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-200 bg-slate-900 px-6 py-6 text-white sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              SSC CHSL &bull; SSC CGL &bull; CPCT Skill Test
+            </div>
+            <h2 class="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Live 30-Second Typing Speed Test
+            </h2>
+            <p class="mt-1 text-xs text-slate-300 sm:text-sm">
+              Measure your Words Per Minute (WPM), live accuracy, and error count across 3 exam-grade passages.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:items-end">
+            <label for="typing-passage-select" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Exam Passage</label>
+            <select
+              id="typing-passage-select"
+              class="rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30"
+            >
+              <option value="0">1. Constitutional Governance &amp; Institutions</option>
+              <option value="1">2. Digital Public Infrastructure &amp; Economy</option>
+              <option value="2">3. Indian Railways &amp; Freight Corridors</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live WPM, Accuracy & Error Metrics -->
+        <div class="grid grid-cols-2 gap-3 border-b border-slate-100 bg-slate-50/70 px-6 py-4 sm:grid-cols-4 sm:px-8">
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Time Left</div>
+            <div id="typing-timer" class="mt-1 font-mono text-2xl font-bold text-blue-600">30s</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Speed (WPM)</div>
+            <div id="typing-wpm" class="mt-1 font-mono text-2xl font-bold text-slate-900">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Accuracy %</div>
+            <div id="typing-accuracy" class="mt-1 font-mono text-2xl font-bold text-emerald-600">100%</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Errors</div>
+            <div id="typing-errors" class="mt-1 font-mono text-2xl font-bold text-rose-600">0</div>
+          </div>
+        </div>
+
+        <!-- Passage Display + Input + Reset -->
+        <div class="p-6 sm:p-8">
+          <div
+            id="typing-display-box"
+            tabindex="0"
+            class="relative cursor-text rounded-2xl border-2 border-slate-200 bg-slate-50/60 p-5 font-mono text-base leading-8 tracking-wide text-slate-500 transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10 sm:p-6 sm:text-lg sm:leading-9"
+          >
+            <div id="typing-passage-render" class="select-none break-words"></div>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div class="relative flex-1">
+              <label for="typing-input" class="sr-only">Type the exam passage here</label>
+              <input
+                id="typing-input"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Click here or tap the passage above to start the 30-second countdown..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm outline-none transition placeholder:font-sans placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              />
+            </div>
+            <button
+              id="typing-restart-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Reset Test</span>
+            </button>
+          </div>
+
+          <div id="typing-result-banner" class="mt-5 hidden rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 sm:p-5 animate-fade-slide">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold uppercase text-white">30s Run Complete</span>
+                  <span id="typing-benchmark-badge" class="text-xs font-semibold text-emerald-800"></span>
+                </div>
+                <p id="typing-result-summary" class="mt-1.5 text-sm font-medium text-slate-800"></p>
+              </div>
+              <button
+                id="typing-retry-inline"
+                type="button"
+                class="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500"
+              >
+                Reset &amp; Try Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. CLS-SAFE ADSENSE SLOT 2 (min-height: 96px)
+         ======================================================================= -->
+    <section aria-label="Advertisement Slot 2" class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div class="flex min-h-[96px] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/85 px-4 py-3 text-center">
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Advertisement</span>
+        <span class="mt-1 text-xs text-slate-400">Responsive Display Ad Slot &bull; CLS-Safe Reserved Height (96px)</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. INTERLINKED COMMUNITY & DAILY LOOP STRIP
+         ======================================================================= -->
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071226] via-[#0F2544] to-[#132C52] p-6 sm:p-10 text-white shadow-xl">
+        <div class="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-blue-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-16 left-12 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-200">
+              Daily Prep Loop
+            </span>
+            <h2 class="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Stay Connected Across Solutions, PDFs &amp; Cutoff Discussions
+            </h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Watch chapter-wise video shortcuts, grab printable weekly GS capsules, and compare state-wise mock scores with fellow aspirants.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:w-[490px] shrink-0">
+            <!-- YouTube Video Solutions -->
+            <a
+              href="/community/youtube/"
+              data-internal-link="true"
+              data-link-title="OpenMockTest YouTube — Timestamped Video Solutions"
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-rose-400/40 hover:bg-white/10"
+            >
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-rose-300 transition">YouTube</div>
+                <div class="text-[11px] text-slate-300">Video Solutions</div>
+              </div>
+            </a>
+
+            <!-- Telegram Daily PDFs & Polls -->
+            <a
+              href="/community/telegram/"
+              data-internal-link="true"
+              data-link-title="OpenMockTest Telegram — Daily PDFs & Polls"
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/10"
+            >
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-sky-300 transition">Telegram</div>
+                <div class="text-[11px] text-slate-300">Daily PDFs &amp; Polls</div>
+              </div>
+            </a>
+
+            <!-- WhatsApp Channel Alerts -->
+            <a
+              href="/community/whatsapp/"
+              data-internal-link="true"
+              data-link-title="OpenMockTest WhatsApp Channel — New Mock Alerts"
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-emerald-400/40 hover:bg-white/10"
+            >
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.95 9.95 0 0 0 12.03 22c5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .42-.07.66.5.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-emerald-300 transition">WhatsApp Channel</div>
+                <div class="text-[11px] text-slate-300">Alerts &amp; Weekly Quiz</div>
+              </div>
+            </a>
+
+            <!-- Facebook Score Discussions -->
+            <a
+              href="/community/facebook/"
+              data-internal-link="true"
+              data-link-title="OpenMockTest Facebook Group — Score Discussions"
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-white/10"
+            >
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-blue-300 transition">Facebook</div>
+                <div class="text-[11px] text-slate-300">Score Discussions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. CRAWL-FRIENDLY FAQ ACCORDION (MATCHING FAQPAGE JSON-LD SCHEMA)
+         ======================================================================= -->
+    <section id="faq" class="border-t border-slate-200/80 bg-white py-16 sm:py-20 scroll-mt-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+            Platform FAQ
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 sm:text-base">
+            Everything you need to know about practicing on OpenMockTest.com.
+          </p>
+        </div>
+
+        <div id="faq-accordion" class="mt-10 space-y-3">
+          <!-- FAQ 1 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/60 transition">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-slate-900 sm:px-6 sm:text-base" aria-expanded="true">
+              <span>Is OpenMockTest.com completely free for all 16 government exam hubs?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
+              Yes. Every full-length CBT mock test, shift-wise previous year paper, Weekly General Studies Quiz, and typing speed test across all 16 exam hubs on OpenMockTest.com is 100% free with zero paywalls or locked solutions.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white transition">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-slate-900 sm:px-6 sm:text-base" aria-expanded="false">
+              <span>Do I need to sign up or verify an OTP to attempt a mock test?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
+              No signup, email registration, or mobile OTP is required. Choose your target exam hub, launch a CBT mock test in one click, and view your complete chapter-wise score and cutoff analysis immediately after submitting.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white transition">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-slate-900 sm:px-6 sm:text-base" aria-expanded="false">
+              <span>How often is the Weekly General Studies Quiz updated?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
+              The Weekly General Studies Quiz is updated every week with 5 fresh exam-oriented MCQs curated directly from verified national, economic, science, and appointment headlines.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white transition">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-slate-900 sm:px-6 sm:text-base" aria-expanded="false">
+              <span>Does the test screen match the actual TCS-style Computer-Based Test (CBT) interface?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
+              Yes. Our CBT interface mirrors the official exam screen used in SSC, RRB, and IBPS exams—complete with a live countdown timer, color-coded question palette, Mark for Review flags, and exact negative marking rules.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white transition">
+            <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold text-slate-900 sm:px-6 sm:text-base" aria-expanded="false">
+              <span>Can I use the 30-second Typing Speed Test for SSC CHSL, SSC CGL, and CPCT preparation?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
+              Yes. Our built-in 30-second Typing Speed Test measures real-time Words Per Minute (WPM), live accuracy percentage, and character-level errors across exam-grade passages on both desktop keyboards and mobile devices.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       10. 4-COLUMN SEO SILO FOOTER (ALL 16 EXAM HUBS + TRUST PAGES)
+       ========================================================================= -->
+  <footer class="border-t border-slate-800 bg-[#071226] text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Column 1: Brand + SSC Exam Silo (6 Hubs) -->
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2.5">
+            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <span class="font-display text-base font-extrabold text-white">OpenMockTest<span class="text-blue-400">.com</span></span>
+          </a>
+          <p class="mt-3 text-xs leading-relaxed text-slate-400">
+            100% free Indian government exam CBT practice platform with real timers, chapter-wise score breakdowns, and weekly current affairs quizzes.
+          </p>
+
+          <h3 class="mt-6 font-display text-xs font-bold uppercase tracking-wider text-white">SSC Exam Hubs (6)</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="/ssc-gd/" data-internal-link="true" data-link-title="SSC GD Constable Hub" class="hover:text-blue-400 transition">SSC GD Constable</a></li>
+            <li><a href="/ssc-cgl/" data-internal-link="true" data-link-title="SSC CGL Hub" class="hover:text-blue-400 transition">SSC CGL</a></li>
+            <li><a href="/ssc-chsl/" data-internal-link="true" data-link-title="SSC CHSL Hub" class="hover:text-blue-400 transition">SSC CHSL</a></li>
+            <li><a href="/ssc-mts/" data-internal-link="true" data-link-title="SSC MTS Hub" class="hover:text-blue-400 transition">SSC MTS</a></li>
+            <li><a href="/ssc-cpo/" data-internal-link="true" data-link-title="SSC CPO Hub" class="hover:text-blue-400 transition">SSC CPO</a></li>
+            <li><a href="/ssc-steno/" data-internal-link="true" data-link-title="SSC Stenographer Hub" class="hover:text-blue-400 transition">SSC Stenographer</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Railways (4 Hubs) & Banking (3 Hubs) -->
+        <div>
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white">Railways Exam Hubs (4)</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="/rrb-ntpc/" data-internal-link="true" data-link-title="RRB NTPC Hub" class="hover:text-blue-400 transition">RRB NTPC</a></li>
+            <li><a href="/rrb-group-d/" data-internal-link="true" data-link-title="RRB Group D Hub" class="hover:text-blue-400 transition">RRB Group D</a></li>
+            <li><a href="/rrb-alp/" data-internal-link="true" data-link-title="RRB ALP Hub" class="hover:text-blue-400 transition">RRB ALP</a></li>
+            <li><a href="/rrb-technician/" data-internal-link="true" data-link-title="RRB Technician Hub" class="hover:text-blue-400 transition">RRB Technician</a></li>
+          </ul>
+
+          <h3 class="mt-7 font-display text-xs font-bold uppercase tracking-wider text-white">Banking Exam Hubs (3)</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="/ibps-clerk/" data-internal-link="true" data-link-title="IBPS Clerk Hub" class="hover:text-blue-400 transition">IBPS Clerk</a></li>
+            <li><a href="/ibps-po/" data-internal-link="true" data-link-title="IBPS PO Hub" class="hover:text-blue-400 transition">IBPS PO</a></li>
+            <li><a href="/sbi-clerk/" data-internal-link="true" data-link-title="SBI Clerk Hub" class="hover:text-blue-400 transition">SBI Clerk</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: UP & Bihar Police / PET (3 Hubs) & Tools -->
+        <div>
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white">Police &amp; PET Hubs (3)</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="/up-police-constable/" data-internal-link="true" data-link-title="UP Police Constable Hub" class="hover:text-blue-400 transition">UP Police Constable</a></li>
+            <li><a href="/upsssc-pet/" data-internal-link="true" data-link-title="UPSSSC PET Hub" class="hover:text-blue-400 transition">UPSSSC PET</a></li>
+            <li><a href="/bihar-police-constable/" data-internal-link="true" data-link-title="Bihar Police Constable Hub" class="hover:text-blue-400 transition">Bihar Police Constable</a></li>
+          </ul>
+
+          <h3 class="mt-7 font-display text-xs font-bold uppercase tracking-wider text-white">Free Prep Tools</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="#weekly-gs" class="hover:text-blue-400 transition">Weekly General Studies Quiz</a></li>
+            <li><a href="#typing-tool" class="hover:text-blue-400 transition">30-Second Typing Speed Test</a></li>
+            <li><a href="/study-guides/" data-internal-link="true" data-link-title="Study Guides & Syllabus" class="hover:text-blue-400 transition">Exam Study Guides</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Mandatory Trust & Legal Pages -->
+        <div>
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-white">Trust &amp; Legal</h3>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a href="/about/" data-internal-link="true" data-link-title="About OpenMockTest.com" class="hover:text-blue-400 transition">About Us</a></li>
+            <li><a href="/contact/" data-internal-link="true" data-link-title="Contact OpenMockTest.com" class="hover:text-blue-400 transition">Contact Us</a></li>
+            <li><a href="/privacy-policy/" data-internal-link="true" data-link-title="Privacy Policy" class="hover:text-blue-400 transition">Privacy Policy</a></li>
+            <li><a href="/terms/" data-internal-link="true" data-link-title="Terms of Service" class="hover:text-blue-400 transition">Terms of Service</a></li>
+            <li><a href="/disclaimer/" data-internal-link="true" data-link-title="Exam Disclaimer" class="hover:text-blue-400 transition">Disclaimer</a></li>
+          </ul>
+
+          <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-[11px] leading-relaxed text-slate-400">
+            OpenMockTest.com is an independent educational practice platform and is not affiliated with SSC, RRB, IBPS, UPPRPB, CSBC, or any government agency.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p>&copy; 2026 OpenMockTest.com. All rights reserved.</p>
+        <p class="font-mono text-[11px] text-slate-500">16 Exam Hubs &bull; Zero Signup Forever</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       11. CTRL + K QUICK-SEARCH COMMAND PALETTE MODAL
+       ========================================================================= -->
+  <div
+    id="cmd-palette-modal"
+    class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/70 p-4 pt-[12vh] backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cmd-palette-label"
+  >
+    <div class="w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl animate-fade-slide">
+      <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
+        <svg class="h-5 w-5 shrink-0 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <label id="cmd-palette-label" for="cmd-palette-input" class="sr-only">Search exams, subjects, and tools</label>
+        <input
+          id="cmd-palette-input"
+          type="text"
+          placeholder="Search 16 exams, subjects, or tools (e.g. SSC GD, Reasoning, Typing)..."
+          class="w-full bg-transparent text-sm font-medium text-slate-900 outline-none placeholder:text-slate-400"
+        />
+        <button
+          id="close-cmd-palette"
+          type="button"
+          class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[10px] font-semibold text-slate-500 hover:bg-slate-100"
+        >
+          ESC
+        </button>
+      </div>
+
+      <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2 thin-scroll"></div>
+
+      <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-[11px] text-slate-500">
+        <div class="flex items-center gap-3">
+          <span><kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px]">↑↓</kbd> Navigate</span>
+          <span><kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px]">Enter</kbd> Open</span>
+        </div>
+        <span>OpenMockTest Quick Search</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CLEAN PREVIEW TOAST FOR INTERNAL LINKS IN SANDBOX
+       ========================================================================= -->
+  <div
+    id="preview-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm translate-y-4 items-start gap-3 rounded-2xl border border-slate-700 bg-slate-900/95 px-4 py-3.5 text-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300"
+  >
+    <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div id="preview-toast-title" class="text-xs font-bold text-white">Route Preview</div>
+      <div id="preview-toast-desc" class="mt-0.5 break-all font-mono text-[11px] text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN VANILLA JAVASCRIPT ENGINE
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+     * WEEKLY GENERAL STUDIES QUIZ CONFIG — EDIT THIS OBJECT EVERY WEEK!
+     * -------------------------------------------------------------------------
+     * Update `weekBadge`, `weekSubtitle`, `nextUpdateText`, and replace the 5
+     * question objects below with fresh news MCQs each week.
+     * `correctIndex`: 0 = Option A, 1 = Option B, 2 = Option C, 3 = Option D.
+     * ========================================================================= */
+    const WEEKLY_GS_QUIZ = {
+      weekBadge: "Week 49 • Dec 1–6, 2026",
+      weekSubtitle: "Fresh Current Affairs from This Week's News",
+      nextUpdateText: "Next update: Dec 13, 2026",
+      questions: [
+        {
+          id: 1,
+          category: "Economy",
+          newsDate: "Dec 4, 2026",
+          question: "In its December 2026 Monetary Policy Committee (MPC) review, the RBI hiked the policy repo rate by 50 basis points to what level?",
+          options: ["5.50%", "5.75%", "6.00%", "6.25%"],
+          correctIndex: 2,
+          explanation: "On December 4, 2026, the RBI Monetary Policy Committee raised the benchmark repo rate by 50 bps from 5.50% to 6.00% (SDF at 5.75%, MSF at 6.25%) to anchor retail inflation."
+        },
+        {
+          id: 2,
+          category: "Space & Tech",
+          newsDate: "Dec 3, 2026",
+          question: "Which navigation satellite did ISRO operationalise in December 2026 to restore standalone positioning services for India's NavIC constellation?",
+          options: ["NVS-01", "NVS-02", "NVS-03", "IRNSS-1J"],
+          correctIndex: 2,
+          explanation: "ISRO operationalised NVS-03 on December 3, 2026 after completing orbital trials, restoring the minimum four active satellites required for independent NavIC positioning."
+        },
+        {
+          id: 3,
+          category: "Appointments",
+          newsDate: "Dec 5, 2026",
+          question: "Who was elected unopposed as President of the Indian Olympic Association (IOA) for the 2026–2030 term, succeeding P.T. Usha?",
+          options: ["Abhinav Bindra", "Gagan Narang", "Anju Bobby George", "Neeraj Chopra"],
+          correctIndex: 1,
+          explanation: "Olympic bronze medallist Gagan Narang was elected unopposed as IOA President for 2026–2030, while Anju Bobby George was elected unopposed as Female Vice President."
+        },
+        {
+          id: 4,
+          category: "Environment",
+          newsDate: "Nov–Dec 2026",
+          question: "The UN Climate Change Conference COP31 (November 2026), co-hosted by Türkiye and Australia, was held in which city?",
+          options: ["Baku, Azerbaijan", "Belém, Brazil", "Antalya, Türkiye", "Adelaide, Australia"],
+          correctIndex: 2,
+          explanation: "COP31 took place in Antalya, Türkiye in November 2026 under joint Türkiye–Australia presidency arrangements."
+        },
+        {
+          id: 5,
+          category: "National",
+          newsDate: "Dec 2, 2026",
+          question: "India's first Toda Embroidery Cluster to preserve traditional tribal handcraft was inaugurated in December 2026 in which district?",
+          options: ["Wayanad, Kerala", "The Nilgiris, Tamil Nadu", "Kodagu, Karnataka", "Bastar, Chhattisgarh"],
+          correctIndex: 1,
+          explanation: "On December 2, 2026, the Ministry of Tribal Affairs inaugurated India's first Toda Embroidery Cluster in The Nilgiris district of Tamil Nadu."
+        }
+      ]
+    };
+
+    /* =========================================================================
+     * 16 EXAM HUBS DIRECTORY (8 Primary Cards + 8 Secondary Pills)
+     * ========================================================================= */
+    const EXAM_HUBS = [
+      // 8 Primary Exam Cards
+      {
+        name: "SSC GD",
+        slug: "/ssc-gd/",
+        category: "SSC",
+        featured: true,
+        tests: "65+ Free Tests",
+        tag: "Most Attempted",
+        accent: "blue",
+        desc: "80-question 60-min CBT mocks with +2/-0.25 marking & chapter-wise analysis."
+      },
+      {
+        name: "SSC CGL",
+        slug: "/ssc-cgl/",
+        category: "SSC",
+        featured: true,
+        tests: "50+ Free Tests",
+        tag: "Tier-1 & 2",
+        accent: "indigo",
+        desc: "Full-length Quant, Reasoning, English & GA sets built on the latest TCS pattern."
+      },
+      {
+        name: "SSC CHSL",
+        slug: "/ssc-chsl/",
+        category: "SSC",
+        featured: true,
+        tests: "45+ Free Tests",
+        tag: "10+2 CBT",
+        accent: "sky",
+        desc: "100-question Tier-1 full papers paired with 35 WPM skill-test typing passages."
+      },
+      {
+        name: "SSC MTS",
+        slug: "/ssc-mts/",
+        category: "SSC",
+        featured: true,
+        tests: "40+ Free Tests",
+        tag: "Session 1 & 2",
+        accent: "cyan",
+        desc: "Session-1 qualifying Maths/Reasoning and merit-deciding GA & English mocks."
+      },
+      {
+        name: "RRB NTPC",
+        slug: "/rrb-ntpc/",
+        category: "Railways",
+        featured: true,
+        tests: "55+ Free Tests",
+        tag: "CBT-1 & 2",
+        accent: "emerald",
+        desc: "Graduate & Undergraduate railway papers with exact 1/3rd negative marking."
+      },
+      {
+        name: "RRB Group D",
+        slug: "/rrb-group-d/",
+        category: "Railways",
+        featured: true,
+        tests: "45+ Free Tests",
+        tag: "Level-1 CBT",
+        accent: "teal",
+        desc: "High-yield General Science, Maths & Reasoning mocks with instant solutions."
+      },
+      {
+        name: "UP Police Constable",
+        slug: "/up-police-constable/",
+        category: "UP & Bihar Police/PET",
+        featured: true,
+        tests: "40+ Free Tests",
+        tag: "State Police",
+        accent: "amber",
+        desc: "150-question 300-mark practice sets covering UP GK, Mental Aptitude & Hindi."
+      },
+      {
+        name: "UPSSSC PET",
+        slug: "/upsssc-pet/",
+        category: "UP & Bihar Police/PET",
+        featured: true,
+        tests: "35+ Free Tests",
+        tag: "UP Eligibility",
+        accent: "orange",
+        desc: "100-question syllabus-mapped sets covering Data Interpretation, History & GS."
+      },
+
+      // 8 Secondary Exam Pills
+      { name: "SSC CPO", slug: "/ssc-cpo/", category: "SSC", featured: false, tests: "25+ Tests" },
+      { name: "SSC Stenographer", slug: "/ssc-steno/", category: "SSC", featured: false, tests: "20+ Tests" },
+      { name: "RRB ALP", slug: "/rrb-alp/", category: "Railways", featured: false, tests: "30+ Tests" },
+      { name: "RRB Technician", slug: "/rrb-technician/", category: "Railways", featured: false, tests: "25+ Tests" },
+      { name: "Bihar Police Constable", slug: "/bihar-police-constable/", category: "UP & Bihar Police/PET", featured: false, tests: "30+ Tests" },
+      { name: "IBPS Clerk", slug: "/ibps-clerk/", category: "Banking", featured: false, tests: "35+ Tests" },
+      { name: "IBPS PO", slug: "/ibps-po/", category: "Banking", featured: false, tests: "30+ Tests" },
+      { name: "SBI Clerk", slug: "/sbi-clerk/", category: "Banking", featured: false, tests: "30+ Tests" }
+    ];
+
+    /* =========================================================================
+     * 3 EXAM-GRADE PASSAGES FOR THE 30-SECOND TYPING SPEED TEST
+     * ========================================================================= */
+    const TYPING_PASSAGES = [
+      "The Constitution of India establishes a sovereign, socialist, secular, and democratic republic committed to justice, liberty, equality, and fraternity for every citizen. Independent institutions such as the Election Commission, the Supreme Court, and the Comptroller and Auditor General protect democratic accountability across central and state governance.",
+      "India's Digital Public Infrastructure has transformed everyday financial inclusion through open standards such as Unified Payments Interface, Aadhaar verification, and DigiLocker. Small merchants, rural citizens, and government welfare agencies now settle billions of secure digital transactions every month with near-zero cost and real-time transparency.",
+      "Indian Railways operates one of the world's largest rail networks, connecting metropolitan hubs with remote towns across every region of the country. Rapid electrification of broad-gauge routes, semi-high-speed Vande Bharat corridors, and automated signalling upgrades are steadily improving passenger safety, punctuality, and freight capacity."
+    ];
+
+    /* =========================================================================
+     * PREVIEW TOAST UTILITY FOR INTERNAL LINKS IN SANDBOX
+     * ========================================================================= */
+    let toastTimer = null;
+    function showPreviewToast(title, route) {
+      const toast = document.getElementById("preview-toast");
+      const toastTitle = document.getElementById("preview-toast-title");
+      const toastDesc = document.getElementById("preview-toast-desc");
+      if (!toast || !toastTitle || !toastDesc) return;
+
+      toastTitle.textContent = title || "Internal Route Preview";
+      toastDesc.textContent = `Sandbox Preview → https://openmocktest.com${route}`;
+
+      toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 3200);
+    }
+
+    function bindInternalLinks(root = document) {
+      root.querySelectorAll('a[data-internal-link="true"]').forEach((link) => {
+        if (link.dataset.bound === "1") return;
+        link.dataset.bound = "1";
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const route = link.getAttribute("href") || "/";
+          const title = link.dataset.linkTitle || link.textContent.trim();
+          showPreviewToast(title, route);
+        });
+      });
+    }
+
+    /* =========================================================================
+     * MODULE 1: LIVE WEEKLY GENERAL STUDIES QUIZ
+     * ========================================================================= */
+    function initWeeklyQuiz() {
+      const questions = WEEKLY_GS_QUIZ.questions;
+      const total = questions.length;
+      const optionLabels = ["A", "B", "C", "D"];
+
+      let currentIdx = 0;
+      let userAnswers = new Array(total).fill(null);
+      let isReviewOpen = false;
+
+      const weekBadgeEl = document.getElementById("quiz-week-badge");
+      const weekSubtitleEl = document.getElementById("quiz-week-subtitle");
+      const nextUpdateEl = document.getElementById("quiz-next-update");
+      const scoreCounterEl = document.getElementById("quiz-score-counter");
+      const progressSegmentsEl = document.getElementById("quiz-progress-segments");
+      const qPillEl = document.getElementById("quiz-q-pill");
+      const categoryTagEl = document.getElementById("quiz-category-tag");
+      const dateTagEl = document.getElementById("quiz-date-tag");
+      const questionTextEl = document.getElementById("quiz-question-text");
+      const optionsContainerEl = document.getElementById("quiz-options-container");
+      const explanationBoxEl = document.getElementById("quiz-explanation-box");
+      const explanationTextEl = document.getElementById("quiz-explanation-text");
+      const prevBtn = document.getElementById("quiz-prev-btn");
+      const nextBtn = document.getElementById("quiz-next-btn");
+      const nextLabel = document.getElementById("quiz-next-label");
+
+      const activeView = document.getElementById("quiz-active-view");
+      const completeView = document.getElementById("quiz-complete-view");
+      const scoreRing = document.getElementById("quiz-score-ring");
+      const finalScoreEl = document.getElementById("quiz-final-score");
+      const finalAccuracyEl = document.getElementById("quiz-final-accuracy");
+      const rankBadgeEl = document.getElementById("quiz-rank-badge");
+      const rankHeadingEl = document.getElementById("quiz-rank-heading");
+      const rankSubtextEl = document.getElementById("quiz-rank-subtext");
+      const reviewToggleBtn = document.getElementById("quiz-review-toggle");
+      const reviewBtnLabel = document.getElementById("quiz-review-btn-label");
+      const reviewListEl = document.getElementById("quiz-review-list");
+      const retakeBtn = document.getElementById("quiz-retake-btn");
+      const whatsappShareEl = document.getElementById("quiz-whatsapp-share");
+
+      weekBadgeEl.textContent = WEEKLY_GS_QUIZ.weekBadge;
+      weekSubtitleEl.textContent = WEEKLY_GS_QUIZ.weekSubtitle;
+      nextUpdateEl.textContent = WEEKLY_GS_QUIZ.nextUpdateText;
+
+      function getCorrectCount() {
+        return userAnswers.reduce((acc, ans, idx) => acc + (ans === questions[idx].correctIndex ? 1 : 0), 0);
+      }
+
+      function renderProgressBar() {
+        progressSegmentsEl.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const seg = document.createElement("button");
+          seg.type = "button";
+          seg.setAttribute("aria-label", `Jump to question ${idx + 1}`);
+          let colorClass = "bg-white/15 hover:bg-white/25";
+          if (userAnswers[idx] !== null) {
+            colorClass = userAnswers[idx] === q.correctIndex ? "bg-emerald-400" : "bg-rose-400";
+          } else if (idx === currentIdx) {
+            colorClass = "bg-blue-400";
+          }
+          const activeRing = idx === currentIdx ? "ring-2 ring-white/50" : "";
+          seg.className = `h-2 w-full rounded-full transition-all duration-200 ${colorClass} ${activeRing}`;
+          seg.addEventListener("click", () => {
+            currentIdx = idx;
+            renderQuestion();
+          });
+          progressSegmentsEl.appendChild(seg);
+        });
+      }
+
+      function renderQuestion() {
+        const q = questions[currentIdx];
+        const chosen = userAnswers[currentIdx];
+        const isAnswered = chosen !== null;
+
+        scoreCounterEl.textContent = `${getCorrectCount()} / ${total}`;
+        qPillEl.textContent = `Q${currentIdx + 1} of ${total}`;
+        categoryTagEl.textContent = q.category;
+        dateTagEl.textContent = q.newsDate;
+        questionTextEl.textContent = q.question;
+
+        renderProgressBar();
+
+        optionsContainerEl.innerHTML = "";
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isAnswered;
+
+          let cardStyles = "border-white/10 bg-white/[0.04] text-slate-200 hover:border-blue-400/50 hover:bg-blue-500/10";
+          let badgeStyles = "border-white/15 bg-white/10 text-slate-300";
+          let statusIcon = "";
+
+          if (isAnswered) {
+            if (optIdx === q.correctIndex) {
+              cardStyles = "border-emerald-400/70 bg-emerald-500/15 text-white";
+              badgeStyles = "border-emerald-400 bg-emerald-500 text-white";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-300">✓ Correct</span>`;
+            } else if (optIdx === chosen && chosen !== q.correctIndex) {
+              cardStyles = "border-rose-400/70 bg-rose-500/15 text-rose-100";
+              badgeStyles = "border-rose-400 bg-rose-500 text-white";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-300">✕ Incorrect</span>`;
+            } else {
+              cardStyles = "border-white/5 bg-white/[0.02] text-slate-400 opacity-70";
+              badgeStyles = "border-white/10 bg-white/5 text-slate-500";
+            }
+          }
+
+          btn.className = `flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium transition-all duration-150 ${cardStyles} ${isAnswered ? "cursor-default" : "cursor-pointer active:scale-[0.99]"}`;
+          btn.innerHTML = `
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${badgeStyles}">
+              ${optionLabels[optIdx]}
+            </span>
+            <span class="leading-snug">${optText}</span>
+            ${statusIcon}
+          `;
+
+          if (!isAnswered) {
+            btn.addEventListener("click", () => {
+              userAnswers[currentIdx] = optIdx;
+              renderQuestion();
+            });
+          }
+
+          optionsContainerEl.appendChild(btn);
+        });
+
+        if (isAnswered) {
+          explanationTextEl.textContent = q.explanation;
+          explanationBoxEl.classList.remove("hidden");
+        } else {
+          explanationBoxEl.classList.add("hidden");
+        }
+
+        prevBtn.disabled = currentIdx === 0;
+        const allAnswered = userAnswers.every((a) => a !== null);
+        if (currentIdx === total - 1) {
+          nextLabel.textContent = allAnswered ? "View Final Score" : "Finish Quiz";
+        } else {
+          nextLabel.textContent = "Next Question";
+        }
+      }
+
+      function showCompletionScreen() {
+        const score = getCorrectCount();
+        const accuracy = Math.round((score / total) * 100);
+        const circumference = 2 * Math.PI * 42;
+        const offset = circumference - (accuracy / 100) * circumference;
+
+        activeView.classList.add("hidden");
+        completeView.classList.remove("hidden");
+
+        scoreCounterEl.textContent = `${score} / ${total}`;
+        finalScoreEl.textContent = `${score}/${total}`;
+        finalAccuracyEl.textContent = `${accuracy}%`;
+
+        let rankLabel = "Brush Up Weekly News";
+        let rankHeading = "Good attempt — review the news notes below!";
+        let ringColor = "#F59E0B";
+        let badgeClass = "bg-amber-500/20 text-amber-300";
+
+        if (score >= 4) {
+          rankLabel = "Topper Pace!";
+          rankHeading = "Sharp command over this week's headlines!";
+          ringColor = "#10B981";
+          badgeClass = "bg-emerald-500/20 text-emerald-300";
+        } else if (score === 3) {
+          rankLabel = "Strong Grip";
+          rankHeading = "Solid awareness — one quick review gets you to 5/5!";
+          ringColor = "#3B82F6";
+          badgeClass = "bg-blue-500/20 text-blue-300";
+        }
+
+        rankBadgeEl.textContent = rankLabel;
+        rankBadgeEl.className = `inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${badgeClass}`;
+        rankHeadingEl.textContent = rankHeading;
+        rankSubtextEl.textContent = `You scored ${score} out of ${total} (${accuracy}% accuracy) on ${WEEKLY_GS_QUIZ.weekBadge}.`;
+
+        scoreRing.setAttribute("stroke", ringColor);
+        scoreRing.style.strokeDashoffset = circumference;
+        requestAnimationFrame(() => {
+          scoreRing.style.strokeDashoffset = offset;
+        });
+
+        const shareText = `I scored ${score}/${total} (${accuracy}% - ${rankLabel}) on the OpenMockTest.com Weekly General Studies Quiz (${WEEKLY_GS_QUIZ.weekBadge})! Attempt this week's free current affairs quiz: https://openmocktest.com/`;
+        whatsappShareEl.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+        reviewListEl.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const picked = userAnswers[idx];
+          const isRight = picked === q.correctIndex;
+          const pickedText = picked !== null ? q.options[picked] : "Skipped";
+          const item = document.createElement("div");
+          item.className = "rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-left text-xs";
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-slate-300">Q${idx + 1} • ${q.category} (${q.newsDate})</span>
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${isRight ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">
+                ${isRight ? "Correct" : picked === null ? "Skipped" : "Incorrect"}
+              </span>
+            </div>
+            <p class="mt-1.5 font-semibold text-white">${q.question}</p>
+            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+              <span class="text-slate-400">Your answer: <strong class="${isRight ? "text-emerald-300" : "text-rose-300"}">${pickedText}</strong></span>
+              <span class="text-slate-400">Correct: <strong class="text-emerald-300">${q.options[q.correctIndex]}</strong></span>
+            </div>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-slate-300">${q.explanation}</p>
+          `;
+          reviewListEl.appendChild(item);
+        });
+
+        isReviewOpen = false;
+        reviewListEl.classList.add("hidden");
+        reviewBtnLabel.textContent = "Review Answers";
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (currentIdx > 0) {
+          currentIdx--;
+          renderQuestion();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentIdx < total - 1) {
+          currentIdx++;
+          renderQuestion();
+        } else {
+          showCompletionScreen();
+        }
+      });
+
+      reviewToggleBtn.addEventListener("click", () => {
+        isReviewOpen = !isReviewOpen;
+        reviewListEl.classList.toggle("hidden", !isReviewOpen);
+        reviewBtnLabel.textContent = isReviewOpen ? "Hide Review" : "Review Answers";
+      });
+
+      retakeBtn.addEventListener("click", () => {
+        currentIdx = 0;
+        userAnswers = new Array(total).fill(null);
+        isReviewOpen = false;
+        completeView.classList.add("hidden");
+        activeView.classList.remove("hidden");
+        renderQuestion();
+      });
+
+      renderQuestion();
+    }
+
+    /* =========================================================================
+     * MODULE 2: 16-EXAM HUB EXPLORER
+     * ========================================================================= */
+    function initExamExplorer() {
+      const featuredGrid = document.getElementById("featured-exams-grid");
+      const secondaryWrapper = document.getElementById("secondary-exams-wrapper");
+      const secondaryStrip = document.getElementById("secondary-exams-strip");
+      const emptyState = document.getElementById("exams-empty-state");
+      const searchInput = document.getElementById("exam-search-input");
+      const resetBtn = document.getElementById("reset-exam-filters");
+      const tabButtons = document.querySelectorAll(".exam-tab");
+
+      let activeCategory = "all";
+      let searchTerm = "";
+
+      const accentStyles = {
+        blue: { iconBg: "bg-blue-50 text-blue-600 border-blue-100", tag: "bg-blue-50 text-blue-700" },
+        indigo: { iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100", tag: "bg-indigo-50 text-indigo-700" },
+        sky: { iconBg: "bg-sky-50 text-sky-600 border-sky-100", tag: "bg-sky-50 text-sky-700" },
+        cyan: { iconBg: "bg-cyan-50 text-cyan-600 border-cyan-100", tag: "bg-cyan-50 text-cyan-700" },
+        emerald: { iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100", tag: "bg-emerald-50 text-emerald-700" },
+        teal: { iconBg: "bg-teal-50 text-teal-600 border-teal-100", tag: "bg-teal-50 text-teal-700" },
+        amber: { iconBg: "bg-amber-50 text-amber-600 border-amber-100", tag: "bg-amber-50 text-amber-700" },
+        orange: { iconBg: "bg-orange-50 text-orange-600 border-orange-100", tag: "bg-orange-50 text-orange-700" }
+      };
+
+      function getCategorySvg(category) {
+        if (category === "Railways") {
+          return `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>`;
+        }
+        if (category === "UP & Bihar Police/PET") {
+          return `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
+        }
+        if (category === "Banking") {
+          return `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`;
+        }
+        return `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
+      }
+
+      function renderExams() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = EXAM_HUBS.filter((exam) => {
+          const matchesCat = activeCategory === "all" || exam.category === activeCategory;
+          const matchesSearch =
+            !q ||
+            exam.name.toLowerCase().includes(q) ||
+            exam.category.toLowerCase().includes(q) ||
+            exam.slug.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        const primaryList = filtered.filter((e) => e.featured);
+        const secondaryList = filtered.filter((e) => !e.featured);
+
+        featuredGrid.innerHTML = "";
+        secondaryStrip.innerHTML = "";
+
+        if (filtered.length === 0) {
+          featuredGrid.classList.add("hidden");
+          secondaryWrapper.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        featuredGrid.classList.toggle("hidden", primaryList.length === 0);
+        secondaryWrapper.classList.toggle("hidden", secondaryList.length === 0);
+
+        primaryList.forEach((exam) => {
+          const style = accentStyles[exam.accent] || accentStyles.blue;
+          const card = document.createElement("a");
+          card.href = exam.slug;
+          card.dataset.internalLink = "true";
+          card.dataset.linkTitle = `${exam.name} Mock Test Hub`;
+          card.className =
+            "group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-card-hover";
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl border ${style.iconBg}">
+                  ${getCategorySvg(exam.category)}
+                </div>
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${style.tag}">${exam.tag}</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">${exam.name}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-500">${exam.desc}</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5">
+              <span class="font-mono text-xs font-semibold text-slate-700">${exam.tests}</span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 group-hover:translate-x-0.5 transition">
+                Start
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          `;
+          featuredGrid.appendChild(card);
+        });
+
+        secondaryList.forEach((exam) => {
+          const pill = document.createElement("a");
+          pill.href = exam.slug;
+          pill.dataset.internalLink = "true";
+          pill.dataset.linkTitle = `${exam.name} Mock Test Hub`;
+          pill.className =
+            "group inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-700";
+          pill.innerHTML = `
+            <span>${exam.name}</span>
+            <span class="rounded-lg bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-500 border border-slate-200 group-hover:border-blue-200 group-hover:text-blue-600">${exam.tests}</span>
+          `;
+          secondaryStrip.appendChild(pill);
+        });
+
+        bindInternalLinks(featuredGrid);
+        bindInternalLinks(secondaryStrip);
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          tabButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.className = isSelected
+              ? "exam-tab rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition"
+              : "exam-tab rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900";
+          });
+          renderExams();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderExams();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        activeCategory = "all";
+        searchTerm = "";
+        searchInput.value = "";
+        tabButtons[0].click();
+      });
+
+      renderExams();
+    }
+
+    /* =========================================================================
+     * MODULE 3: LIVE 30-SECOND TYPING SPEED TEST
+     * ========================================================================= */
+    function initTypingTest() {
+      const DURATION = 30;
+      const passageSelect = document.getElementById("typing-passage-select");
+      const displayBox = document.getElementById("typing-display-box");
+      const passageRender = document.getElementById("typing-passage-render");
+      const inputEl = document.getElementById("typing-input");
+      const timerEl = document.getElementById("typing-timer");
+      const wpmEl = document.getElementById("typing-wpm");
+      const accuracyEl = document.getElementById("typing-accuracy");
+      const errorsEl = document.getElementById("typing-errors");
+      const restartBtn = document.getElementById("typing-restart-btn");
+      const retryInlineBtn = document.getElementById("typing-retry-inline");
+      const resultBanner = document.getElementById("typing-result-banner");
+      const benchmarkBadge = document.getElementById("typing-benchmark-badge");
+      const resultSummary = document.getElementById("typing-result-summary");
+
+      let currentText = TYPING_PASSAGES[0];
+      let timeLeft = DURATION;
+      let timerId = null;
+      let started = false;
+      let finished = false;
+      let startTimeMs = null;
+
+      function renderCharacters(typed) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < currentText.length; i++) {
+          const span = document.createElement("span");
+          const ch = currentText[i];
+          span.textContent = ch;
+
+          if (i < typed.length) {
+            if (typed[i] === ch) {
+              span.className = "text-emerald-600 font-semibold";
+            } else {
+              span.className = "rounded bg-rose-100 text-rose-600 underline decoration-rose-400";
+            }
+          } else if (i === typed.length && !finished) {
+            span.className = "rounded bg-blue-100 text-blue-800 border-b-2 border-blue-600 typing-caret";
+          } else {
+            span.className = "text-slate-400";
+          }
+          frag.appendChild(span);
+        }
+        passageRender.innerHTML = "";
+        passageRender.appendChild(frag);
+      }
+
+      function computeMetrics(typed) {
+        let correctChars = 0;
+        let errorChars = 0;
+        for (let i = 0; i < typed.length && i < currentText.length; i++) {
+          if (typed[i] === currentText[i]) correctChars++;
+          else errorChars++;
+        }
+
+        const elapsedSec = startTimeMs ? Math.max((Date.now() - startTimeMs) / 1000, 1) : 1;
+        const elapsedMin = Math.min(elapsedSec, DURATION) / 60;
+        const wpm = typed.length === 0 ? 0 : Math.round((correctChars / 5) / elapsedMin);
+        const accuracy = typed.length === 0 ? 100 : Math.round((correctChars / typed.length) * 100);
+
+        wpmEl.textContent = String(wpm);
+        accuracyEl.textContent = `${accuracy}%`;
+        errorsEl.textContent = String(errorChars);
+
+        return { wpm, accuracy, errorChars };
+      }
+
+      function finishTest() {
+        finished = true;
+        clearInterval(timerId);
+        inputEl.disabled = true;
+
+        const { wpm, accuracy, errorChars } = computeMetrics(inputEl.value);
+        renderCharacters(inputEl.value);
+
+        const meetsSSC = wpm >= 35 && accuracy >= 93;
+        benchmarkBadge.textContent = meetsSSC
+          ? "Clears SSC CHSL 35 WPM Skill Benchmark!"
+          : "Goal: 35+ WPM with 93%+ Accuracy for SSC Skill Tests";
+        resultSummary.textContent = `Speed: ${wpm} WPM • Accuracy: ${accuracy}% • Total Errors: ${errorChars}`;
+        resultBanner.classList.remove("hidden");
+      }
+
+      function resetTest() {
+        clearInterval(timerId);
+        currentText = TYPING_PASSAGES[Number(passageSelect.value)] || TYPING_PASSAGES[0];
+        timeLeft = DURATION;
+        started = false;
+        finished = false;
+        startTimeMs = null;
+
+        inputEl.disabled = false;
+        inputEl.value = "";
+        timerEl.textContent = `${DURATION}s`;
+        wpmEl.textContent = "0";
+        accuracyEl.textContent = "100%";
+        errorsEl.textContent = "0";
+        resultBanner.classList.add("hidden");
+        renderCharacters("");
+      }
+
+      function startTimer() {
+        started = true;
+        startTimeMs = Date.now();
+        timerId = setInterval(() => {
+          timeLeft--;
+          timerEl.textContent = `${Math.max(timeLeft, 0)}s`;
+          computeMetrics(inputEl.value);
+          if (timeLeft <= 0) {
+            finishTest();
+          }
+        }, 1000);
+      }
+
+      inputEl.addEventListener("input", () => {
+        if (finished) return;
+        const typed = inputEl.value;
+        if (!started && typed.length > 0) {
+          startTimer();
+        }
+        renderCharacters(typed);
+        computeMetrics(typed);
+
+        if (typed.length >= currentText.length) {
+          finishTest();
+        }
+      });
+
+      displayBox.addEventListener("click", () => {
+        if (!finished) inputEl.focus();
+      });
+
+      passageSelect.addEventListener("change", () => {
+        resetTest();
+        inputEl.focus();
+      });
+
+      restartBtn.addEventListener("click", () => {
+        resetTest();
+        inputEl.focus();
+      });
+
+      retryInlineBtn.addEventListener("click", () => {
+        resetTest();
+        inputEl.focus();
+      });
+
+      resetTest();
+    }
+
+    /* =========================================================================
+     * MODULE 4: FAQ ACCORDION
+     * ========================================================================= */
+    function initFaqAccordion() {
+      const items = document.querySelectorAll(".faq-item");
+      items.forEach((item) => {
+        const trigger = item.querySelector(".faq-trigger");
+        const content = item.querySelector(".faq-content");
+        const chevron = item.querySelector(".faq-chevron");
+
+        trigger.addEventListener("click", () => {
+          const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+          items.forEach((other) => {
+            other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            other.querySelector(".faq-content").classList.add("hidden");
+            other.querySelector(".faq-chevron").classList.remove("rotate-180");
+            other.classList.remove("bg-slate-50/60");
+            other.classList.add("bg-white");
+          });
+
+          if (!isOpen) {
+            trigger.setAttribute("aria-expanded", "true");
+            content.classList.remove("hidden");
+            chevron.classList.add("rotate-180");
+            item.classList.add("bg-slate-50/60");
+            item.classList.remove("bg-white");
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+     * MODULE 5: CTRL + K QUICK-SEARCH COMMAND PALETTE
+     * ========================================================================= */
+    function initCommandPalette() {
+      const modal = document.getElementById("cmd-palette-modal");
+      const openBtn = document.getElementById("open-cmd-palette");
+      const closeBtn = document.getElementById("close-cmd-palette");
+      const inputEl = document.getElementById("cmd-palette-input");
+      const resultsEl = document.getElementById("cmd-palette-results");
+
+      const subjectsAndTools = [
+        { name: "Weekly General Studies Quiz", type: "Tool", target: "#weekly-gs", meta: WEEKLY_GS_QUIZ.weekBadge, internal: false },
+        { name: "30-Second Typing Speed Test", type: "Tool", target: "#typing-tool", meta: "WPM & Accuracy", internal: false },
+        { name: "Quantitative Aptitude Drills", type: "Subject", target: "/subjects/quantitative-aptitude/", meta: "Maths CBT", internal: true },
+        { name: "General Intelligence & Reasoning", type: "Subject", target: "/subjects/reasoning/", meta: "Reasoning CBT", internal: true },
+        { name: "General Knowledge & Current Affairs", type: "Subject", target: "/subjects/general-awareness/", meta: "GS & Static GK", internal: true },
+        { name: "General Hindi & English Comprehension", type: "Subject", target: "/subjects/language-comprehension/", meta: "Language Sets", internal: true },
+        { name: "Exam Study Guides & Cutoff Tables", type: "Guide", target: "/study-guides/", meta: "Syllabus & PDFs", internal: true }
+      ];
+
+      const allItems = [
+        ...EXAM_HUBS.map((e) => ({
+          name: e.name,
+          type: e.category,
+          target: e.slug,
+          meta: e.tests,
+          internal: true
+        })),
+        ...subjectsAndTools
+      ];
+
+      let activeIndex = 0;
+      let currentResults = allItems;
+
+      function openModal() {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        inputEl.value = "";
+        activeIndex = 0;
+        renderResults("");
+        setTimeout(() => inputEl.focus(), 20);
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function executeItem(item) {
+        if (!item) return;
+        closeModal();
+        if (item.internal) {
+          showPreviewToast(`${item.name}`, item.target);
+        } else {
+          const targetEl = document.querySelector(item.target);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function renderResults(query) {
+        const q = query.trim().toLowerCase();
+        currentResults = allItems.filter(
+          (item) =>
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.type.toLowerCase().includes(q) ||
+            item.meta.toLowerCase().includes(q) ||
+            item.target.toLowerCase().includes(q)
+        );
+
+        if (activeIndex >= currentResults.length) activeIndex = 0;
+        resultsEl.innerHTML = "";
+
+        if (currentResults.length === 0) {
+          resultsEl.innerHTML = `<div class="px-4 py-8 text-center text-xs text-slate-500">No exam hub, subject, or tool matched "<strong>${q}</strong>".</div>`;
+          return;
+        }
+
+        currentResults.forEach((item, idx) => {
+          const row = document.createElement("button");
+          row.type = "button";
+          const isSelected = idx === activeIndex;
+          row.className = `flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
+            isSelected ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-50"
+          }`;
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase ${
+                item.internal ? "bg-slate-100 text-slate-600" : "bg-blue-100 text-blue-700"
+              }">${item.type}</span>
+              <span class="truncate text-sm font-semibold">${item.name}</span>
+            </div>
+            <span class="shrink-0 font-mono text-[11px] text-slate-400">${item.meta}</span>
+          `;
+          row.addEventListener("mouseenter", () => {
+            activeIndex = idx;
+          });
+          row.addEventListener("click", () => executeItem(item));
+          resultsEl.appendChild(row);
+        });
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      inputEl.addEventListener("input", (e) => {
+        activeIndex = 0;
+        renderResults(e.target.value);
+      });
+
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (currentResults.length) {
+            activeIndex = (activeIndex + 1) % currentResults.length;
+            renderResults(inputEl.value);
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (currentResults.length) {
+            activeIndex = (activeIndex - 1 + currentResults.length) % currentResults.length;
+            renderResults(inputEl.value);
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          executeItem(currentResults[activeIndex]);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (modal.classList.contains("hidden")) openModal();
+          else closeModal();
+        } else if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+    }
+
+    /* =========================================================================
+     * MODULE

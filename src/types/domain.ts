@@ -1,0 +1,161 @@
+export type Lang = 'en' | 'hi';
+
+export type OptionIndex = 0 | 1 | 2 | 3;
+
+export type ResponseEntry = {
+  /** Selected option, or null when the question is unanswered. */
+  sel: OptionIndex | null;
+  /** Seconds spent on the question. */
+  t: number;
+  /** Marked for review. */
+  m: boolean;
+};
+
+/** Keyed by question id. */
+export type AttemptResponses = Record<string, ResponseEntry>;
+
+export type ExamCategory = 'ssc' | 'railways' | 'police' | 'banking';
+
+export type ExamGroup = 'SSC' | 'Railways' | 'Police' | 'Banking';
+
+export type SubjectKey = 'reasoning' | 'gk' | 'maths' | 'english' | 'hindi';
+
+export type Category = 'UR' | 'OBC' | 'EWS' | 'SC' | 'ST';
+
+export type PartDChoice = 'hindi' | 'english';
+
+export type MockTestKind =
+  | 'full'
+  | 'subject'
+  | 'pyq_shift'
+  | 'pyq_subject'
+  | 'pyq_chapter';
+
+export type ChapterStatus = 'strong' | 'average' | 'needs_focus';
+
+export type ScoreBand = 'low' | 'mid' | 'high';
+
+export type ExamHub = {
+  id: string;
+  name: string;
+  url: string;
+  category: ExamCategory;
+  categoryLabel: string;
+  featured: boolean;
+  subtitle: string;
+  keywords: string;
+  monogram: string;
+  badgeBg: string;
+};
+
+export type QuestionLinks = {
+  short?: string;
+  doubt?: string;
+};
+
+export type TestSummary = {
+  slug: string;
+  setSlug: string;
+  examSlug: string;
+  examNameEn: string;
+  examNameHi: string;
+  titleEn: string;
+  titleHi: string;
+  kind: MockTestKind;
+  durationSec: number;
+  totalQuestions: number;
+  totalMarks: number;
+  marksCorrect: number;
+  marksWrong: number;
+  cutoff: Record<string, number> | null;
+  youtubeUrl: string | null;
+  sourceLabel: string | null;
+  startsAt: string | null;
+};
+
+export type ExamPatternSection = {
+  code: string;
+  subjectKey: SubjectKey;
+  nameEn: string;
+  nameHi: string;
+  topicsEn: string;
+  topicsHi: string;
+  questionCount: number;
+  sortOrder: number;
+};
+
+/** Safe to send to the browser: never contains answers or explanations. */
+export type PublicQuestion = {
+  id: string;
+  externalId: string;
+  sectionCode: string;
+  textEn: string;
+  textHi: string | null;
+  optionsEn: string[];
+  optionsHi: string[] | null;
+  passageEn: string | null;
+  passageHi: string | null;
+  imageUrl: string | null;
+  partDVariant: PartDChoice | null;
+};
+
+export type SolutionQuestion = PublicQuestion & {
+  correctIndex: OptionIndex;
+  explanationEn: string | null;
+  explanationHi: string | null;
+  chapterId: string | null;
+  chapterSlug: string | null;
+  chapterNameEn: string | null;
+  chapterNameHi: string | null;
+  links: QuestionLinks | null;
+};
+
+export type PaperPayload = {
+  test: TestSummary;
+  sections: ExamPatternSection[];
+  questions: PublicQuestion[];
+};
+
+export type ChapterSummary = {
+  chapterId: string;
+  chapterSlug: string;
+  nameEn: string;
+  nameHi: string;
+  sectionCode: string;
+  total: number;
+  attempted: number;
+  right: number;
+  wrong: number;
+  unattempted: number;
+  maxMarks: number;
+  netMarks: number;
+  accuracy: number;
+  status: ChapterStatus;
+};
+
+export type GradeResult = {
+  testSlug: string;
+  lang: Lang;
+  partD: PartDChoice | null;
+  score: number;
+  totalMarks: number;
+  correct: number;
+  wrong: number;
+  attempted: number;
+  unattempted: number;
+  accuracy: number;
+  timeTakenSec: number;
+  chapters: ChapterSummary[];
+  scoreBand: ScoreBand;
+  cutoff: Record<string, number> | null;
+  percentile: number | null;
+};
+
+export type GradeResponse = GradeResult & {
+  solutions: SolutionQuestion[];
+};
+
+export type TypingResult = {
+  wpm: number;
+  accuracy: number;
+};
