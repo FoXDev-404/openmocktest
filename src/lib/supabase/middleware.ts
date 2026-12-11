@@ -1,0 +1,37 @@
+import { createServerClient, type SetAllCookies } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+import { ROUTES } from '@/config/routes';
+import { publicAuthConfig } from './config';
+
+export async function updateSession(request: NextRequest) {
+  const { url, key } = publicAuthConfig();
+  const changes: Parameters<SetAllCookies>[0] = [];
+  const headers = new Headers({ 'Cache-Control': 'private, no-store' });
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(cookies, cacheHeaders) {
+        for (const cookie of cookies) {
+          request.cookies.set(cookie.name, cookie.value);
+          changes.push(cookie);
+        }
+        for (const [name, value] of Object.entries(cacheHeaders)) headers.set(name, value);
+      },
+    },
+  });
+
+  const { data: { user } } = await supabase.auth.getUser();
+  const { pathname, search } = request.nextUrl;
+  const dashboard = pathname === ROUTES.dashboard.slice(0, -1) || pathname.startsWith(ROUTES.dashboard);
+  let response: NextResponse;
+  if (dashboard && !user) {
+    const login = new URL(ROUTES.login, request.url);
+    login.searchParams.set('next', pathname + search);
+    response = NextResponse.redirect(login);
+  } else {
+    response = NextResponse.next({ request: { headers: request.headers } });
+  }
+  for (const { name, value, options } of changes) response.cookies.set(name, value, options);
+  for (const [name, value] of headers) response.headers.set(name, value);
+  return response;
+}

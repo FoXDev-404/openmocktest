@@ -1,5 +1,14 @@
 // The 16 exam hubs from design/home.html. Footers and the command palette read this file.
 import type { ExamHub } from '@/types/domain';
+import { ROUTES } from './routes';
+
+export const SITE_NAV = [
+  { href: ROUTES.home, label: 'navHome' },
+  { href: ROUTES.mockTests, label: 'navMocks' },
+  { href: ROUTES.previousYearQuestionPapers, label: 'navPyqs' },
+  { href: ROUTES.dailyQuiz, label: 'navDailyQuiz' },
+  { href: ROUTES.typingTool, label: 'navTyping' },
+] as const;
 
 export const EXAM_HUBS: readonly ExamHub[] = [
   {

@@ -7,6 +7,8 @@ export const ROUTES = {
   dailyQuiz: '/daily-quiz/',
   typingTool: '/typing-tool/',
   login: '/login/',
+  dashboard: '/dashboard/',
+  authCallback: '/auth/callback/',
   about: '/about/',
   contact: '/contact/',
   privacyPolicy: '/privacy-policy/',

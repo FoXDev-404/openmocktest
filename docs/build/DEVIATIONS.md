@@ -3,6 +3,13 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 5 — Login
+
+| Page | Deviation | Reason |
+|---|---|---|
+| `/login/` | No mockup. The Google button, guest link, and retry message use a compact card with the result page's navy accent stripe, typography, and borders. Login-specific copy is in the EN/HI dictionary. | Step 5 adds an optional sign-in flow. |
+| Login navigation and footer | The Sign In link points to the form. Navigation uses the result header's mobile menu and language switcher. The footer lists the configured exam hubs and omits the example result route. | The login page serves all exams. Exam-specific highlights and the sample scorecard URL belong to the result mockup. |
+
 ## Step 1 — design tokens
 
 | File | Deviation | Reason |
