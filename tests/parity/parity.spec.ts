@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import parityMapJson from '../../design/parity-map.json';
 import { mockAttemptPaperRoute } from '../support/attempt-fixture';
 import { hrefKey, normalizeText, openMockup } from '../support/mockup';
+import { seedResultRouteMocks } from '../support/result-fixture';
 
 type ViewportSize = { width: number; height: number };
 
@@ -93,11 +94,15 @@ for (const spec of pages) {
 
       if (spec.id === 'attempt-cbt') {
         await mockAttemptPaperRoute(page);
+      } else if (spec.id === 'result') {
+        await seedResultRouteMocks(page);
       }
 
       await page.goto(spec.route, { waitUntil: 'load' });
       if (spec.id === 'attempt-cbt') {
         await page.waitForSelector('#blueprint-overview');
+      } else if (spec.id === 'result') {
+        await page.waitForSelector('#kpi-score-val');
       }
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const app = await collectFacts(page);

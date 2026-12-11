@@ -21,7 +21,7 @@ export function ResultFooter({ lang }: { lang: Lang }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {groups.map(({ title, categories }) => (
             <div key={title}>
-              <h3 className="text-xs font-extrabold text-[#F59E0B] uppercase tracking-wider mb-3.5">{t(lang, title)}</h3>
+              <h3 className="text-xs font-extrabold text-[#F59E0B] uppercase tracking-wider mb-3.5" data-i18n={title}>{t(lang, title)}</h3>
               <ul className="space-y-2 text-sm">
                 {EXAM_HUBS.filter((exam) => categories.includes(exam.category)).map((exam) => (
                   <li key={exam.id}><Link href={examHubPath(exam.id)} prefetch={false} className="hover:text-white transition-colors">{exam.name}</Link></li>
@@ -30,16 +30,16 @@ export function ResultFooter({ lang }: { lang: Lang }) {
             </div>
           ))}
           <div>
-            <h3 className="text-xs font-extrabold text-[#F59E0B] uppercase tracking-wider mb-3.5">{t(lang, 'ftCol4')}</h3>
+            <h3 className="text-xs font-extrabold text-[#F59E0B] uppercase tracking-wider mb-3.5" data-i18n="ftCol4">{t(lang, 'ftCol4')}</h3>
             <ul className="space-y-2 text-sm">
               {legalAndTools.map(([href, label]) => (
-                <li key={href}><Link href={href} prefetch={false} className="hover:text-white transition-colors">{t(lang, label)}</Link></li>
+                <li key={href}><Link href={href} prefetch={false} data-i18n={label} className="hover:text-white transition-colors">{t(lang, label)}</Link></li>
               ))}
             </ul>
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getUTCFullYear()} <strong className="text-white">OpenMockTest.com</strong> — {t(lang, 'ftTagline')}</p>
+          <p>© {new Date().getUTCFullYear()} <strong className="text-white">OpenMockTest.com</strong> — <span data-i18n="ftTagline">{t(lang, 'ftTagline')}</span></p>
         </div>
       </div>
     </footer>

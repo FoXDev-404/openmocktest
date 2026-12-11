@@ -1,4 +1,5 @@
 import type { SocialRouteKey } from '@/config/routes';
+import { buildUtm, type UtmParams } from '@/lib/utm';
 
 /**
  * Canonical social destinations live here only. Components link to the
@@ -13,18 +14,8 @@ export const SOCIAL_LINKS: Record<SocialRouteKey | 'instagram', string> = {
   instagram: 'https://instagram.com/openmocktest',
 };
 
-export type UtmParams = {
-  source?: string;
-  medium?: string;
-  campaign?: string;
-  content?: string;
-  term?: string;
-};
+export type { UtmParams };
 
 export function withUtm(url: string, params: UtmParams): string {
-  const target = new URL(url);
-  for (const [key, value] of Object.entries(params)) {
-    if (value) target.searchParams.set(`utm_${key}`, value);
-  }
-  return target.toString();
+  return buildUtm(url, params);
 }

@@ -142,6 +142,31 @@ export function saveUnsyncedAttempt(attempt: UnsyncedAttempt): void {
   safeLocalStorage.setItem(UNSYNCED_ATTEMPT_KEY, JSON.stringify(attempt));
 }
 
+export function loadUnsyncedAttempt(): UnsyncedAttempt | null {
+  const raw = safeLocalStorage.getItem(UNSYNCED_ATTEMPT_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<UnsyncedAttempt>;
+    if (
+      typeof parsed.testSlug !== 'string' ||
+      typeof parsed.clientAttemptUid !== 'string' ||
+      typeof parsed.submittedAt !== 'string' ||
+      typeof parsed.timeTakenSec !== 'number' ||
+      typeof parsed.responses !== 'object' ||
+      parsed.responses === null
+    ) {
+      return null;
+    }
+    return parsed as UnsyncedAttempt;
+  } catch {
+    return null;
+  }
+}
+
+export function clearUnsyncedAttempt(): void {
+  safeLocalStorage.removeItem(UNSYNCED_ATTEMPT_KEY);
+}
+
 const storeCache = new Map<string, StoreApi<CbtStoreState>>();
 
 export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {

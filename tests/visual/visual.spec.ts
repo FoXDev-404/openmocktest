@@ -6,6 +6,7 @@ import { PNG } from 'pngjs';
 import parityMapJson from '../../design/parity-map.json';
 import { mockAttemptPaperRoute } from '../support/attempt-fixture';
 import { APP_ORIGIN, openMockup } from '../support/mockup';
+import { seedResultRouteMocks } from '../support/result-fixture';
 
 type ViewportSize = { width: number; height: number };
 
@@ -40,15 +41,29 @@ async function screenshot(
   file: string,
   mask: import('@playwright/test').Locator[],
   fullPage = true,
+  clip?: { x: number; y: number; width: number; height: number },
 ): Promise<Buffer> {
-  const buffer = await page.screenshot({
+  return page.screenshot({
     path: file,
     fullPage,
+    clip,
     animations: 'disabled',
     caret: 'hide',
     mask,
   });
-  return buffer;
+}
+
+async function screenshotLocator(
+  locator: import('@playwright/test').Locator,
+  file: string,
+  mask: import('@playwright/test').Locator[],
+): Promise<Buffer> {
+  return locator.screenshot({
+    path: file,
+    animations: 'disabled',
+    caret: 'hide',
+    mask,
+  });
 }
 
 function compareDiff(options: {
@@ -187,6 +202,54 @@ for (const spec of pages) {
               appShot: appStage2Shot,
             }),
           );
+          continue;
+        }
+
+        if (spec.id === 'result') {
+          const bands: readonly { name: string; selector: string }[] = [
+            { name: 'header', selector: 'header' },
+            { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
+            { name: 'social', selector: 'section[aria-labelledby="social-loop-heading"]' },
+            { name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' },
+          ];
+
+          await page.setViewportSize(viewport);
+          await openMockup(page, spec.mockup);
+          const mockupShots = new Map<string, Buffer>();
+          for (const band of bands) {
+            const loc = page.locator(band.selector).first();
+            await loc.scrollIntoViewIfNeeded();
+            mockupShots.set(
+              band.name,
+              await screenshotLocator(loc, `${base}-${band.name}-mockup.png`, []),
+            );
+          }
+
+          await seedResultRouteMocks(page);
+          await page.setViewportSize(viewport);
+          await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
+          await page.waitForSelector('#kpi-score-val');
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+          for (const band of bands) {
+            const loc = page.locator(band.selector).first();
+            await loc.scrollIntoViewIfNeeded();
+            const appShot = await screenshotLocator(loc, `${base}-${band.name}-app.png`, []);
+            const mockupShot = mockupShots.get(band.name);
+            if (!mockupShot) {
+              record(`Missing mockup shot for ${band.name}`);
+              continue;
+            }
+            record(
+              compareDiff({
+                specId: `${spec.id} (${band.name})`,
+                label,
+                base: `${base}-${band.name}`,
+                mockupShot,
+                appShot,
+              }),
+            );
+          }
           continue;
         }
 
