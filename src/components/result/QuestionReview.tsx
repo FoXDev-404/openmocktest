@@ -228,7 +228,7 @@ function ReviewCard({
           >
             {letters[idx]}
           </span>
-          <RichText html={opt} />
+          <RichText html={opt} questionProse />
         </div>
         {tag}
       </div>
@@ -253,7 +253,7 @@ function ReviewCard({
       </div>
 
       <RichText html={passage ?? ''} className="mt-3 text-sm" />
-      <RichText html={qText} className="mt-3 text-sm sm:text-base font-bold text-[var(--site-navy)] leading-relaxed" />
+      <RichText html={qText} questionProse className="mt-3 text-sm sm:text-base font-bold text-[var(--site-navy)] leading-relaxed" />
       {q.imageUrl && (
         <Image
           src={q.imageUrl}

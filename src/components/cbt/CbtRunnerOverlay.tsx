@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RichText } from '@/components/RichText';
+import { BrandLockup } from '@/components/BrandLockup';
 import { CbtSubmitModal } from '@/components/cbt/CbtSubmitModal';
 import { API_ROUTES, resultPath } from '@/config/routes';
 import {
@@ -133,6 +134,13 @@ export function CbtRunnerOverlay({
   const safeIndex =
     totalQuestions === 0 ? 0 : Math.min(Math.max(0, currentIndex), totalQuestions - 1);
   const currentQuestion = activeQuestions[safeIndex] ?? null;
+  const runnerScrollRef = useRef<HTMLDivElement>(null);
+  const questionScrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (runnerScrollRef.current) runnerScrollRef.current.scrollTop = 0;
+    if (questionScrollRef.current) questionScrollRef.current.scrollTop = 0;
+  }, [currentQuestion?.id]);
 
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -240,9 +248,9 @@ export function CbtRunnerOverlay({
         });
       }
 
-      const body = (await response.json()) as ApiSubmitEnvelope;
-      if (!response.ok || !body.ok) {
-        throw new Error(body.ok ? 'Unable to submit test.' : body.error.message);
+      const body = (await response.json().catch(() => null)) as ApiSubmitEnvelope | null;
+      if (!response.ok || !body?.ok) {
+        throw new Error(body && !body.ok ? body.error.message : 'Unable to submit test. Please try again.');
       }
 
       saveResultToStorage(paper.test.slug, body.data);
@@ -367,12 +375,6 @@ export function CbtRunnerOverlay({
       : currentSection.nameEn
     : currentQuestion?.sectionCode ?? 'Section';
 
-  const sectionTopics = currentSection
-    ? lang === 'hi' && currentSection.topicsHi
-      ? currentSection.topicsHi
-      : currentSection.topicsEn
-    : '';
-
   const questionHtml = currentQuestion
     ? lang === 'hi' && currentQuestion.textHi
       ? currentQuestion.textHi
@@ -446,23 +448,13 @@ export function CbtRunnerOverlay({
           {timerAnnouncement}
         </span>
 
-        {/* Top TCS-iON Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 site-on-navy px-4 py-3 shadow-md">
-          <div className="flex items-center gap-3">
-            <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">
-              TCS-iON CBT
-            </span>
-            <div>
-              <div className="font-display text-xs sm:text-sm font-bold leading-tight">
-                {`${examName} — ${testTitle}`}
-              </div>
-              <div className="text-[10px] text-slate-400">
-                {`Zero-OTP • +${marksRight} / -${marksWrong} Marking`}
-              </div>
-            </div>
+        <div className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 site-on-navy px-3 py-2 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-4">
+          <div className="max-[359px]:col-span-2"><BrandLockup size="compact" /></div>
+          <div className="min-w-0 break-words font-display text-xs font-bold leading-snug max-[359px]:col-span-2 sm:text-sm">
+            {paper.test.kind === 'pyq_chapter' ? `${examName} — ${testTitle}` : testTitle}
           </div>
 
-          <div id="cbt-header-controls" className="flex items-center gap-2">
+          <div id="cbt-header-controls" className="col-span-2 flex flex-wrap items-center gap-1.5 max-[359px]:grid max-[359px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] max-[359px]:gap-1 sm:gap-2 lg:col-span-1">
             <button
               id="cbt-lang-btn"
               type="button"
@@ -476,7 +468,7 @@ export function CbtRunnerOverlay({
                     : 'Switched CBT language to English',
                 );
               }}
-              className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70"
+              className="min-h-[44px] min-w-0 rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 text-xs font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70 max-[359px]:px-1"
             >
               {paper.test.language === 'hi'
                 ? t(lang, 'cbtHindiOnly')
@@ -493,7 +485,7 @@ export function CbtRunnerOverlay({
                   : 'rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-extrabold text-amber-300 tabular'
               }
             >
-              ⏱ <span id="cbt-countdown">{formatCountdown(secondsLeft)}</span>
+              <span className="whitespace-nowrap">⏱ <span id="cbt-countdown">{formatCountdown(secondsLeft)}</span></span>
             </div>
             <button
               id="cbt-open-submit"
@@ -502,7 +494,7 @@ export function CbtRunnerOverlay({
                 setSubmitError(null);
                 setSubmitModalOpen(true);
               }}
-              className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+              className="min-h-[44px] whitespace-nowrap rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500 max-[359px]:px-2"
             >
               Submit Test
             </button>
@@ -510,7 +502,7 @@ export function CbtRunnerOverlay({
               id="cbt-exit-btn"
               type="button"
               onClick={onExit}
-              className="rounded-lg border border-white/20 px-2.5 py-1.5 text-xs font-bold hover:bg-white/10"
+              className="min-h-[44px] rounded-lg border border-white/20 px-2 text-xs font-bold hover:bg-white/10"
             >
               ✕ Exit
             </button>
@@ -520,10 +512,11 @@ export function CbtRunnerOverlay({
         {/* ACTIVE RUNNER VIEW */}
         <div
           id="cbt-runner-view"
+          ref={runnerScrollRef}
           className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden"
         >
           {/* Left: Subject Tabs + Question Area */}
-          <div className="flex shrink-0 flex-col bg-white lg:flex-1 lg:overflow-hidden lg:border-r lg:border-slate-200">
+          <div className="flex min-w-0 shrink-0 flex-col bg-white lg:flex-1 lg:overflow-hidden lg:border-r lg:border-slate-200">
             {/* Subject Tabs */}
             <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-4 py-2.5">
               {sectionTabs.map(({ section, firstIndex, count }) => {
@@ -561,7 +554,7 @@ export function CbtRunnerOverlay({
                   id="cbt-q-chap"
                   className="rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-800"
                 >
-                  {`Section: ${sectionLabel}`}
+                  {`${lang === 'hi' ? 'अनुभाग' : 'Section'}: ${sectionLabel}`}
                 </span>
                 <span
                   id="cbt-q-diff"
@@ -583,13 +576,15 @@ export function CbtRunnerOverlay({
             </div>
 
             {/* Question Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-5 thin-scroll">
-              <div
+            <div ref={questionScrollRef} className="flex-1 overflow-y-auto break-words px-4 py-4 thin-scroll sm:px-5">
+              <span
                 id="cbt-q-subtopic"
-                className="text-[11px] font-semibold uppercase tracking-wider text-slate-400"
+                className={paper.test.kind === 'pyq_chapter'
+                  ? 'mb-2 inline-block rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-800'
+                  : 'hidden'}
               >
-                {sectionTopics}
-              </div>
+                {paper.test.kind === 'pyq_chapter' ? `${lang === 'hi' ? 'विषय' : 'Topic'}: ${testTitle}` : null}
+              </span>
 
               {passageHtml ? (
                 <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
@@ -599,9 +594,9 @@ export function CbtRunnerOverlay({
 
               <div
                 id="cbt-q-text"
-                className="mt-2 text-sm sm:text-base font-semibold leading-relaxed text-slate-900"
+                className="text-base font-semibold leading-relaxed text-slate-900"
               >
-                <RichText html={questionHtml} />
+                <RichText html={questionHtml} questionProse />
               </div>
 
               {currentQuestion?.imageUrl ? (
@@ -610,7 +605,7 @@ export function CbtRunnerOverlay({
                   <img
                     src={currentQuestion.imageUrl}
                     alt={`Question ${safeIndex + 1} visual diagram`}
-                    className="max-h-64 rounded-xl border border-slate-200 bg-white object-contain"
+                    className="max-h-64 max-w-full rounded-xl border border-slate-200 bg-white object-contain"
                   />
                 </div>
               ) : null}
@@ -649,7 +644,7 @@ export function CbtRunnerOverlay({
                       >
                         {OPTION_LETTERS[optionIndex]}
                       </span>
-                      <RichText html={optHtml} className="min-w-0 flex-1" />
+                      <RichText html={optHtml} questionProse className="min-w-0 flex-1" />
                     </button>
                   );
                 })}

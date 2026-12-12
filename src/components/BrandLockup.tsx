@@ -4,15 +4,16 @@ import type { ReactNode } from 'react';
 type BrandLockupProps = {
   href?: string;
   tagline?: ReactNode;
-  size?: 'header' | 'footer';
+  size?: 'header' | 'footer' | 'compact';
 };
 
 export function BrandLockup({ href, tagline, size = 'header' }: BrandLockupProps) {
-  const wordmarkSize = size === 'footer' ? 'text-xl' : 'text-base sm:text-lg';
+  const wordmarkSize = size === 'footer' ? 'text-xl' : size === 'compact' ? 'text-sm' : 'text-base sm:text-lg';
+  const markSize = size === 'compact' ? 'h-7 w-7' : 'h-9 w-9';
   const content = (
     <>
       <span
-        className="site-brand-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--site-brand)] text-white shadow-sm ring-1 ring-white/20"
+        className={`site-brand-mark flex ${markSize} shrink-0 items-center justify-center rounded-xl bg-[var(--site-brand)] text-white shadow-sm ring-1 ring-white/20`}
         aria-hidden="true"
       >
         <svg

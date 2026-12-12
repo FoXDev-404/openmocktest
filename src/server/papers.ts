@@ -190,7 +190,7 @@ export async function loadPublishedPaperFromDb(
 
     if (!testRow) return null;
 
-    const sectionRows = await db
+    const sectionsQuery = db
       .select({
         code: examSections.code,
         subjectKey: examSections.subjectKey,
@@ -205,7 +205,7 @@ export async function loadPublishedPaperFromDb(
       .where(eq(examSections.examId, testRow.examId))
       .orderBy(asc(examSections.sortOrder));
 
-    const questionRows = await db
+    const questionsQuery = db
       .select({
         id: questions.id,
         externalId: questions.externalId,
@@ -225,8 +225,16 @@ export async function loadPublishedPaperFromDb(
       .where(and(eq(mockTestQuestions.testId, testRow.id), eq(questions.status, 'published')))
       .orderBy(asc(mockTestQuestions.position));
 
-    const previews = await loadResultPreviews(db, testRow.examId, slug);
-    return { ...buildPaperPayload(testRow, sectionRows, questionRows), previews };
+    const [sectionRows, questionRows, previews] = await Promise.all([
+      sectionsQuery, questionsQuery, loadResultPreviews(db, testRow.examId, slug),
+    ]);
+    const paperSections = testRow.kind === 'pyq_chapter'
+      ? sectionRows.flatMap((section) => {
+          const count = questionRows.filter((question) => question.sectionCode === section.code).length;
+          return count ? [{ ...section, questionCount: count, topicsEn: testRow.titleEn, topicsHi: testRow.titleHi }] : [];
+        })
+      : sectionRows;
+    return { ...buildPaperPayload(testRow, paperSections, questionRows), previews };
   }, dbOverride);
 }
 
@@ -238,14 +246,15 @@ async function loadResultPreviews(db: DbClient, examId: string, currentSlug: str
     totalMarks: mockTests.totalMarks, durationSec: mockTests.durationSec,
   };
   const publishedPeers = and(eq(mockTests.examId, examId), eq(mockTests.isPublished, true), ne(mockTests.slug, currentSlug));
-  const papers = await db.selectDistinctOn([mockTests.kind], fields).from(mockTests)
+  const papersQuery = db.selectDistinctOn([mockTests.kind], fields).from(mockTests)
     .where(and(publishedPeers, inArray(mockTests.kind, ['full','pyq_shift'])))
     .orderBy(mockTests.kind, sql`case when ${mockTests.slug} > ${currentSlug} then 0 else 1 end`, mockTests.slug);
-  const subjects = await db.selectDistinctOn([examSections.code], { ...fields, section: examSections.code })
+  const subjectsQuery = db.selectDistinctOn([examSections.code], { ...fields, section: examSections.code })
     .from(mockTests).innerJoin(mockTestQuestions, eq(mockTestQuestions.testId, mockTests.id))
     .innerJoin(examSections, eq(examSections.id, mockTestQuestions.sectionId))
     .where(and(publishedPeers, eq(mockTests.kind,'subject')))
     .orderBy(examSections.code, mockTests.slug);
+  const [papers, subjects] = await Promise.all([papersQuery, subjectsQuery]);
   const previews: ResultPreviews = { subjects: {} };
   for (const paper of papers) {
     previews[paper.kind === 'full' ? 'full' : 'shift'] = { ...paper, totalMarks: Number(paper.totalMarks) };

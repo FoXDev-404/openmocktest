@@ -3,6 +3,13 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## CBT chapter practice and readability
+
+- The running exam uses the shared OpenMockTest wordmark and a two-row toolbar on narrow screens. The controls stay in view while the question and palette scroll. Question navigation returns to the question panel.
+- Timed shift papers omit the section syllabus above each question. Chapter drills display the selected chapter in the exam language. The question and answer renderer rejoins single extraction breaks in running prose while preserving paragraph breaks and lists.
+- Chapter practice offers the published English and Hindi drills on one page. There was no mockup for the language chooser.
+- The retained CBT mockup reports a 2.84% desktop runner difference against the 2% threshold. The mobile fixture toolbar is 94 px high with the new branding and 107 px high in the mockup. The visual assertions and threshold are unchanged.
+
 ## Step 5 — Login
 
 | Page | Deviation | Reason |

@@ -23,15 +23,25 @@ type ApiPaperEnvelope =
   | { ok: true; data: PaperPayload }
   | { ok: false; error: { code: string; message: string } };
 
-async function fetchPaper(testSlug: string): Promise<PaperPayload> {
+class PaperLoadError extends Error {
+  constructor(message: string, readonly retryable: boolean) {
+    super(message);
+  }
+}
+
+async function fetchPaper(testSlug: string, signal: AbortSignal): Promise<PaperPayload> {
   const response = await fetch(API_ROUTES.mockPaper(testSlug), {
     headers: { accept: 'application/json' },
+    signal: typeof AbortSignal.any === 'function'
+      ? AbortSignal.any([signal, AbortSignal.timeout(20_000)])
+      : signal,
   });
-  const body = (await response.json()) as ApiPaperEnvelope;
-  if (!response.ok || !body.ok) {
-    throw new Error(body.ok ? 'Unable to load paper.' : body.error.message);
-  }
-  return body.data;
+  const body = (await response.json().catch(() => null)) as ApiPaperEnvelope | null;
+  if (response.ok && body?.ok) return body.data;
+  throw new PaperLoadError(
+    body && !body.ok ? body.error.message : 'The paper could not load. Please try again.',
+    response.status >= 500 || response.status === 429 || response.ok,
+  );
 }
 
 export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
@@ -100,7 +110,9 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
 
   const paperQuery = useQuery({
     queryKey: ['mock-paper', testSlug],
-    queryFn: () => fetchPaper(testSlug),
+    queryFn: ({ signal }) => fetchPaper(testSlug, signal),
+    retry: (failures, error) => failures < 2 && (!(error instanceof PaperLoadError) || error.retryable),
+    staleTime: 5 * 60 * 1000,
   });
   const paperLanguage = paperQuery.data?.test.language;
   useEffect(() => {
@@ -130,14 +142,14 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     );
   }
 
-  if (paperQuery.isError || !paperQuery.data) {
+  if (!paperQuery.data) {
     return pageChrome(
       <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
         <h1 className="font-display text-xl font-extrabold text-[var(--site-navy)]">
           Mock Test Unavailable
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          {paperQuery.error instanceof Error
+          {paperQuery.error instanceof PaperLoadError
             ? paperQuery.error.message
             : 'This paper could not be loaded.'}
         </p>

@@ -55,3 +55,5 @@
 - The hosted database had two typing passages and 15 valid daily quizzes covering 11–25 December 2026 inclusive. The live practice API returned an English passage, and the daily quiz API returned the 12 December quiz. Schedule new quizzes for 26 December onward.
 
 - The isolated local preview loaded all 48 reviewed NTPC papers with 100 questions each and 262 reachable image assets. The home feature strip opens the English paper for 16 March 2026, Shift 1. The narrow CBT layout shows the question before the palette. The local typing passage and daily quiz were database entries for preview and are outside this commit.
+
+- The chapter practice follow-up generated 946 drills from existing question IDs in the isolated database. A repeat run added zero rows. Local concurrent checks returned all 48 shift papers and 262 diagrams, and a chapter attempt with one correct and one wrong answer scored 0.67 out of 20. Production publication and repeat load verification are pending.

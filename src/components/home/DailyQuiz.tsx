@@ -222,6 +222,7 @@ function QuizAttempt({
             className="text-slate-900 font-semibold text-sm sm:text-base leading-relaxed mb-4 min-h-[3rem]"
           >
             <RichText
+              questionProse
               html={(hindi
                 ? question.textHi ?? question.textEn
                 : question.textEn ?? question.textHi) ?? ''}
@@ -259,7 +260,7 @@ function QuizAttempt({
                     <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0">
                       {OPTION_LETTERS[optionIndex]}
                     </span>{' '}
-                    <RichText html={option} />
+                    <RichText html={option} questionProse />
                   </button>
                 );
               },

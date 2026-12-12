@@ -183,6 +183,10 @@ npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed --pu
 
 ## 4. Cloudflare Workers, Hyperdrive & Zone Rules
 
+### NTPC Chapter Practice
+
+After publishing the reviewed NTPC shift papers and verifying the chapter labels, run `npx tsx data/scripts/publish-ntpc-chapter-drills.ts` to preview drill and question counts for the selected `DATABASE_URL`. The `--apply` flag publishes the chapter drills in one transaction. It reuses question IDs and leaves existing attempts, published drills and shift papers intact. Revalidate the catalog after publication and check both languages at `/rrb-ntpc/previous-year-question-papers/chapter/ratio-and-proportion/`.
+
 ### Hyperdrive & Worker Deploy
 
 `wrangler.jsonc` already declares the production Hyperdrive binding:

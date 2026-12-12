@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import { ResultPageClient } from '@/components/result/ResultPageClient';
 import { resultPath } from '@/config/routes';
 import { datasetSlug } from '@/lib/validators/dataset';
-
-const inter = Inter({ subsets: ['latin'], weight: ['400','500','600','700','800'], display: 'swap', variable: '--result-inter' });
-const hindi = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400','500','600','700','800'], display: 'swap', variable: '--result-hindi' });
 
 export async function generateMetadata({
   params,
@@ -43,11 +39,9 @@ export default async function ResultPage({
     : resolvedSearch.attempt;
 
   return (
-    <div className={`${inter.variable} ${hindi.variable}`} style={{fontFamily: 'var(--result-inter), var(--result-hindi), system-ui, sans-serif'}}>
-      <ResultPageClient
+    <ResultPageClient
       testSlug={parsedSlug.data}
       attemptId={rawAttempt && rawAttempt.trim() ? rawAttempt.trim() : null}
-      />
-    </div>
+    />
   );
 }

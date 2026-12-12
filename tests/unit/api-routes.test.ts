@@ -172,6 +172,21 @@ describe('Step 6 API route handlers', () => {
       expect(missing.headers.get('cache-control')).toBe('no-store');
     });
 
+    it('returns a retryable JSON response when the paper store is unavailable', async () => {
+      mocks.getCachedPaperBySlug.mockRejectedValueOnce(new Error('database timeout'));
+      const response = await mockPaperGet(
+        new Request('http://localhost/api/mocks/ssc-gd-full-practice-set-1/paper/'),
+        { params: Promise.resolve({ slug: 'ssc-gd-full-practice-set-1' }) },
+      );
+      expect(response.status).toBe(503);
+      expect(response.headers.get('retry-after')).toBe('2');
+      expect(response.headers.get('cache-control')).toBe('no-store');
+      expect(await response.json()).toMatchObject({
+        ok: false,
+        error: { code: 'PAPER_TEMPORARILY_UNAVAILABLE' },
+      });
+    });
+
     it('returns cached paper with ETag and responds 304 when If-None-Match matches', async () => {
       mocks.getCachedPaperBySlug.mockResolvedValue(samplePaper);
 

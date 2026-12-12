@@ -1,6 +1,7 @@
 import { datasetSlug } from '@/lib/validators/dataset';
 import { fail, NO_STORE_HEADERS, ok } from '@/server/http';
 import { computeEtag, getCachedPaperBySlug } from '@/server/papers';
+import type { PaperPayload } from '@/types/domain';
 
 const PAPER_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
@@ -24,7 +25,15 @@ export async function GET(
     return fail(404, 'TEST_NOT_FOUND', 'Mock test not found.', NO_STORE_HEADERS);
   }
 
-  const paper = await getCachedPaperBySlug(parsedSlug.data);
+  let paper: PaperPayload | null;
+  try {
+    paper = await getCachedPaperBySlug(parsedSlug.data);
+  } catch {
+    return fail(503, 'PAPER_TEMPORARILY_UNAVAILABLE', 'The paper could not load. Please try again.', {
+      ...NO_STORE_HEADERS,
+      'Retry-After': '2',
+    });
+  }
   if (!paper) {
     return fail(404, 'TEST_NOT_FOUND', 'Mock test not found.', NO_STORE_HEADERS);
   }
