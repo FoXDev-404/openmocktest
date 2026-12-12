@@ -31,7 +31,7 @@ export function QuestionReview({
   return (
     <section
       id="question-review-section"
-      className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+      className="site-card overflow-hidden"
       aria-labelledby="review-heading"
     >
       <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -44,7 +44,7 @@ export function QuestionReview({
           </span>
           <h2
             id="review-heading"
-            className="text-lg sm:text-xl font-extrabold text-[#0F2544]"
+            className="text-lg sm:text-xl font-extrabold text-[var(--site-navy)]"
             data-i18n="reviewTitle"
           >
             {t(lang, 'reviewTitle').split(' (')[0]}
@@ -64,7 +64,7 @@ export function QuestionReview({
             aria-pressed={filter === 'all'}
             className={
               filter === 'all'
-                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2544] text-white border border-[#0F2544]'
+                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
                 : 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200'
             }
           >
@@ -78,7 +78,7 @@ export function QuestionReview({
             aria-pressed={filter === 'right'}
             className={
               filter === 'right'
-                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2544] text-white border border-[#0F2544]'
+                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
                 : 'q-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
             }
           >
@@ -92,7 +92,7 @@ export function QuestionReview({
             aria-pressed={filter === 'wrong'}
             className={
               filter === 'wrong'
-                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2544] text-white border border-[#0F2544]'
+                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
                 : 'q-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200'
             }
           >
@@ -106,7 +106,7 @@ export function QuestionReview({
             aria-pressed={filter === 'unattempted'}
             className={
               filter === 'unattempted'
-                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2544] text-white border border-[#0F2544]'
+                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
                 : 'q-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200'
             }
           >
@@ -238,10 +238,10 @@ function ReviewCard({
     <article className="print-break-avoid bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-lg bg-[#0F2544] text-white text-xs font-extrabold">
+          <span className="px-2.5 py-0.5 rounded-lg bg-[var(--site-navy)] text-white text-xs font-extrabold">
             Q.{index + 1}
           </span>
-          <span className="text-xs font-bold text-[#1D4ED8]">{partLabel(lang, q.sectionCode)}</span>
+          <span className="text-xs font-bold text-[var(--site-brand)]">{partLabel(lang, q.sectionCode)}</span>
           <span className="text-xs font-semibold text-slate-500">• {chap}</span>
         </div>
         <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ function ReviewCard({
       </div>
 
       <RichText html={passage ?? ''} className="mt-3 text-sm" />
-      <RichText html={qText} className="mt-3 text-sm sm:text-base font-bold text-[#0F2544] leading-relaxed" />
+      <RichText html={qText} className="mt-3 text-sm sm:text-base font-bold text-[var(--site-navy)] leading-relaxed" />
       {q.imageUrl && (
         <Image
           src={q.imageUrl}
@@ -269,7 +269,7 @@ function ReviewCard({
 
       {sol && (
         <details className="mt-4 p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
-          <summary className="text-[11px] font-extrabold uppercase tracking-wider text-[#1D4ED8] mb-1">
+          <summary className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--site-brand)] mb-1">
             {t(lang, 'solTitle')}
           </summary>
           <RichText className="text-xs sm:text-sm text-slate-700 leading-relaxed" html={sol} />

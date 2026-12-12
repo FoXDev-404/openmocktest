@@ -15,7 +15,7 @@ import { TestCard } from './TestCard';
 import { Ntpc } from './Ntpc';
 
 const shell = 'mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-6';
-const card = 'rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card space-y-4';
+const card = 'site-card p-5 sm:p-6 shadow-card space-y-4';
 const title = 'font-display text-2xl font-extrabold tracking-tight sm:text-3xl';
 type View = 'hub' | 'mock' | 'pyq';
 export type ExamProps = { params: Promise<{ examSlug: string }> };
@@ -145,7 +145,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
           {view === 'hub' && catalog && catalog.sections.length > 0 && (
             <section className={card}>
               <h2 className={title}>{c.pattern}</h2>
-              <table className="w-full text-left">
+              <table className="site-table w-full text-left">
                 <tbody>
                   {catalog.sections.map((row) => (
                     <tr key={row.id} className="border-t">

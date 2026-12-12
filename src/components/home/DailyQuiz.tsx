@@ -36,7 +36,7 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
     return (
       <div
         id="daily-quiz"
-        className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7"
+        className="scroll-mt-24 site-card p-6 sm:p-7"
       >
         <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
         <p role="status" className="my-4">
@@ -152,7 +152,7 @@ function QuizAttempt({
   return (
     <div
       id="daily-quiz"
-      className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7 flex flex-col justify-between"
+      className="scroll-mt-24 site-card p-6 sm:p-7 flex flex-col justify-between"
     >
       <div>
         <div className="flex items-center justify-between gap-3 mb-5">
@@ -330,7 +330,7 @@ function QuizAttempt({
         <button
           id="dailyNextBtn"
           type="button"
-          className={`${answered && !finished ? '' : 'hidden '}px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors`}
+          className={`${answered && !finished ? '' : 'hidden '}px-4 py-2 site-button text-xs font-semibold transition-colors`}
           onClick={next}
         >
           {nextLabel}

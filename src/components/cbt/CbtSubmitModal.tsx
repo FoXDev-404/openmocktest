@@ -47,7 +47,7 @@ export function CbtSubmitModal({
       aria-modal="true"
       aria-label="Confirm Test Submission"
     >
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl fade-in">
+      <div className="w-full max-w-md site-dialog p-6 fade-in">
         <h3 className="font-display text-lg font-extrabold text-slate-900">
           {`Submit ${examName} Mock Test?`}
         </h3>

@@ -87,7 +87,7 @@ export function GuestSyncBanner({
     return (
       <div className="no-print rounded-2xl border border-blue-200 bg-blue-50/80 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs sm:text-sm font-extrabold text-[#0F2544]">
+          <p className="text-xs sm:text-sm font-extrabold text-[var(--site-navy)]">
             {lang === 'hi'
               ? 'इस परिणाम को अपने खाते में सहेजने के लिए Google से साइन इन करें'
               : 'Sign in with Google to save this result'}
@@ -101,7 +101,7 @@ export function GuestSyncBanner({
         <Link
           href={loginHref}
           prefetch={false}
-          className="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#1D4ED8] hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors"
+          className="shrink-0 inline-flex items-center justify-center rounded-xl bg-[var(--site-brand)] hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors"
         >
           {lang === 'hi' ? 'Google से साइन इन करें →' : 'Sign in with Google to save'}
         </Link>

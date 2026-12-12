@@ -93,3 +93,30 @@ There is no dashboard HTML baseline. The isolated browser test captures all four
 | Typing records | The user approved replacing client-reported WPM with passageId, text and elapsedMs. The server checks length and duration, computes metrics from the stored passage and enforces the existing speed ceiling. Only the metrics, user and timestamp persist. Guest text stays local. The elapsed time remains browser-reported. |
 | Standalone pages (no mockup) | Both tools reuse the home cards with hub navigation and footer. The typing portal link returns home on the standalone page. Missing content, retry and failed-save states replace demo data. |
 | Verification | Playwright supplies quiz, passage and catalog data from home.json. The browser reference uses exact counts, a 30-second label and wrapping spaces. The original HTML stays unchanged. Tests compare the full page at both widths and check for horizontal overflow. |
+
+## Shared site chrome — Cross-page theme request
+
+| Area | Deviation | Reason |
+|---|---|---|
+| Home, exam hub, CBT blueprint, and result header/footer | Shared `BrandLockup`, navy header/footer surfaces, and cobalt primary header actions replace the page-specific logo marks and chrome colors. Page-specific hero, assessment, and secondary accent colors remain intact. | The user requested consistent branding, headers, footers, and theme colors across pages. Mockups remain unchanged; visual tests are not masked and their 2% threshold is not altered. |
+| Home header | Desktop controls and navigation switch at the same `lg` breakpoint; the drawer is available below it. | Keeps navigation reachable at tablet widths. |
+| CBT blueprint and unavailable/loading screens | The active breadcrumb and mobile start bar use blue. The loading and unavailable states reuse the shared result header/footer around a light status card. | Keeps CBT entry points visually consistent even when a paper is missing or still loading. |
+
+Structural parity passed on all four mockups. The built-in browser confirmed the shared colors and
+65 px header on ten routes and the home drawer at 856 px. The unchanged visual test still reports
+these differences against the original mockups; screenshots are saved in `design/diffs/`.
+
+| Screenshot | 1440×900 | 390×844 |
+|---|---:|---:|
+| Home, full page (primarily footer) | 7.20% | 9.59% |
+| Exam hub header | 10.55% | 10.74% |
+| Result header | 6.01% | 9.08% |
+| CBT blueprint (header and mobile start bar) | 2.02% | 7.17% |
+
+The subsequent site-wide UI audit consolidated the public, account, result and CBT blueprint chrome into `SiteHeader` and `SiteFooter`. The shared footer uses one set of groups and labels across pages. Search, language selection, sign-in, dashboard links and CBT entry controls remain in their existing page flows. The live CBT uses the same navy in its compact toolbar. The shared surface tokens apply to cards, controls, tables and dialogs, and the error and 404 views use the same chrome. The mockups remain unchanged. See [the site UI audit](SITE_UI_AUDIT.md) for coverage and screenshot locations.
+
+The CBT runner and all individually compared content sections stayed below 2%.
+
+- The CBT runner uses a single vertical scroll area below the desktop breakpoint. The question and answer controls appear before the palette, which previously consumed the narrow viewport.
+
+- The home feature strip links to the RRB NTPC Graduate CBT-1 English paper for 16 March 2026, Shift 1. The SSC GD event countdown and rank claim are removed because the strip now features a previous-year practice paper.

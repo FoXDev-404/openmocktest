@@ -15,7 +15,7 @@ import { adaptNtpcPaper, type AdaptedNtpcPaper } from '@/lib/dataset-adapter';
 import { validateDataset } from '@/lib/validators/dataset';
 import type { SubjectKey } from '@/types/domain';
 
-const DEFAULT_DATASET = 'data/RRB-NTPC-Graduate-CBT1-Dataset-CEN-06-2025-With-Explanations';
+const DEFAULT_DATASET = 'data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed';
 const SOURCE_PAPER_PATH = /^papers[\\/](English|Hindi)[\\/].+\.json$/i;
 
 type CliOptions = {

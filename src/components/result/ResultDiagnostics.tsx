@@ -55,7 +55,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
   const cards = [
     {
       tag: hi ? 'अगला फुल मॉक' : 'Next Full Mock',
-      tagCls: 'bg-blue-50 text-[#1D4ED8] border-blue-200',
+      tagCls: 'bg-blue-50 text-[var(--site-brand)] border-blue-200',
       title: full ? paperTitle(full) : examName + ' ' + t(lang, 'navMocks'),
       meta: full ? paperMeta(full) : hi ? 'अगला सेट चुनें' : 'Choose a practice set',
       url: full ? paperUrl(full) : examMockTestsPath(test.examSlug),
@@ -95,9 +95,9 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
   return (
     <section className="space-y-5" aria-label="Diagnostics and Next Steps">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="print-break-avoid bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="print-break-avoid site-card overflow-hidden">
           <div className="px-5 py-3.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-extrabold text-[#0F2544]" data-i18n="topChaptersTitle">
+            <h3 className="text-sm sm:text-base font-extrabold text-[var(--site-navy)]" data-i18n="topChaptersTitle">
               {t(lang, 'topChaptersTitle')}
             </h3>
             <span
@@ -114,7 +114,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                 className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-emerald-50/40"
               >
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-[#0F2544] truncate">
+                  <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
                     {lang === 'hi' ? r.nameHi : r.nameEn}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -129,9 +129,9 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
           </div>
         </div>
 
-        <div className="print-break-avoid bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="print-break-avoid site-card overflow-hidden">
           <div className="px-5 py-3.5 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-extrabold text-[#0F2544]" data-i18n="weakChaptersTitle">
+            <h3 className="text-sm sm:text-base font-extrabold text-[var(--site-navy)]" data-i18n="weakChaptersTitle">
               {t(lang, 'weakChaptersTitle')}
             </h3>
             <span
@@ -148,7 +148,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                 className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-rose-50/40"
               >
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-[#0F2544] truncate">
+                  <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
                     {lang === 'hi' ? r.nameHi : r.nameEn}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -176,7 +176,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
         {w1 && (
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F59E0B] text-[#0F2544]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F59E0B] text-[var(--site-navy)]">
                 {lang === 'hi' ? '#1 सुधार प्राथमिकता' : '#1 Priority Diagnostic'}
               </span>
               <h3 className="text-base sm:text-lg font-extrabold">
@@ -194,7 +194,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
               <a
                 href={practice(w1)}
                 data-internal-route={practice(w1)}
-                className="px-3.5 py-2 rounded-xl bg-white text-[#0F2544] hover:bg-blue-50 text-xs font-extrabold transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white text-[var(--site-navy)] hover:bg-blue-50 text-xs font-extrabold transition-colors"
               >
                 {lang === 'hi' ? 'अध्याय मॉक प्रीव्यू' : 'Chapter Mock Preview'} →
               </a>
@@ -220,7 +220,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
         )}
       </div>
 
-      <div className="no-print bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6">
+      <div className="no-print site-card p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
           <div>
             <span
@@ -229,13 +229,13 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
             >
               {t(lang, 'streakEyebrow')}
             </span>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2544]" data-i18n="streakTitle">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[var(--site-navy)]" data-i18n="streakTitle">
               {t(lang, 'streakTitle')}
             </h2>
           </div>
           <a
             href={examHubPath(test.examSlug)}
-            className="text-xs font-bold text-[#1D4ED8] hover:underline"
+            className="text-xs font-bold text-[var(--site-brand)] hover:underline"
             data-i18n="streakHubLink"
           >
             {t(lang, 'streakHubLink').replace('SSC GD', examName).replace('एसएससी जीडी', examName)}
@@ -247,7 +247,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
               key={c.tag}
               href={c.url}
               data-internal-route={c.url}
-              className="group rounded-xl border border-slate-200 hover:border-[#1D4ED8] bg-slate-50/60 hover:bg-white p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
+              className="group rounded-xl border border-slate-200 hover:border-[var(--site-brand)] bg-slate-50/60 hover:bg-white p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
             >
               <div>
                 <span
@@ -255,12 +255,12 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                 >
                   {c.tag}
                 </span>{' '}
-                <h3 className="text-sm font-extrabold text-[#0F2544] group-hover:text-[#1D4ED8] leading-snug">
+                <h3 className="text-sm font-extrabold text-[var(--site-navy)] group-hover:text-[var(--site-brand)] leading-snug">
                   {c.title}
                 </h3>{' '}
                 <p className="text-[11px] text-slate-500 mt-1">{c.meta}</p>{' '}
               </div>
-              <span className="text-xs font-bold text-[#1D4ED8] inline-flex items-center gap-1">
+              <span className="text-xs font-bold text-[var(--site-brand)] inline-flex items-center gap-1">
                 {lang === 'hi' ? 'प्रीव्यू खोलें' : 'Open Preview'}{' '}
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </span>

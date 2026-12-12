@@ -142,14 +142,14 @@ export function ChapterTable({
   return (
     <section
       id="chapterwise-section"
-      className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
+      className="site-card overflow-hidden"
       aria-labelledby="chapter-table-heading"
     >
       <div className="p-5 sm:p-6 border-b border-slate-200">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#1D4ED8] border border-blue-200 mb-1.5"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[var(--site-brand)] border border-blue-200 mb-1.5"
               data-i18n="coreBadge"
             >
               {t(lang, 'coreBadge')
@@ -158,7 +158,7 @@ export function ChapterTable({
             </span>
             <h2
               id="chapter-table-heading"
-              className="text-lg sm:text-xl font-extrabold text-[#0F2544]"
+              className="text-lg sm:text-xl font-extrabold text-[var(--site-navy)]"
               data-i18n="tableTitle"
             >
               {t(lang, 'tableTitle')}
@@ -172,7 +172,7 @@ export function ChapterTable({
             <button
               type="button"
               onClick={copyCleanTable}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--site-brand)] hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
@@ -215,7 +215,7 @@ export function ChapterTable({
                 data-sec={code}
                 aria-pressed={section === code}
                 onClick={() => setSection(code)}
-                className={`sec-tab px-3 py-1.5 rounded-xl text-xs border transition-all ${section === code ? 'font-bold bg-[#0F2544] text-white border-[#0F2544]' : 'font-semibold bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}`}
+                className={`sec-tab px-3 py-1.5 rounded-xl text-xs border transition-all ${section === code ? 'font-bold bg-[var(--site-navy)] text-white border-[var(--site-navy)]' : 'font-semibold bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}`}
               >
                 <span
                   id={code === 'D' ? 'tab-part-d-label' : undefined}
@@ -236,7 +236,7 @@ export function ChapterTable({
                 aria-pressed={status === 'all'}
                 className={
                   status === 'all'
-                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2544] text-white'
+                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--site-navy)] text-white'
                     : 'status-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }
                 data-i18n="stAll"
@@ -250,7 +250,7 @@ export function ChapterTable({
                 aria-pressed={status === 'strong'}
                 className={
                   status === 'strong'
-                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2544] text-white'
+                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--site-navy)] text-white'
                     : 'status-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }
                 data-i18n="stStrong"
@@ -264,7 +264,7 @@ export function ChapterTable({
                 aria-pressed={status === 'average'}
                 className={
                   status === 'average'
-                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2544] text-white'
+                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--site-navy)] text-white'
                     : 'status-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }
                 data-i18n="stAverage"
@@ -278,7 +278,7 @@ export function ChapterTable({
                 aria-pressed={status === 'weak'}
                 className={
                   status === 'weak'
-                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2544] text-white'
+                    ? 'status-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--site-navy)] text-white'
                     : 'status-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }
                 data-i18n="stWeak"
@@ -315,7 +315,7 @@ export function ChapterTable({
       </div>
 
       <div className="overflow-x-auto table-scroll">
-        <table id="chapterwise-result-table" className="w-full text-left border-collapse min-w-[1040px]">
+        <table id="chapterwise-result-table" className="site-table w-full text-left border-collapse min-w-[1040px]">
           <thead>
             <tr className="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600 select-none">
               <th
@@ -325,7 +325,7 @@ export function ChapterTable({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') sortBy('index');
                 }}
-                className="py-3.5 pl-5 pr-3 w-[25%] cursor-pointer hover:text-[#1D4ED8]"
+                className="py-3.5 pl-5 pr-3 w-[25%] cursor-pointer hover:text-[var(--site-brand)]"
               >
                 <span data-i18n="thChapter">{t(lang, 'thChapter')}</span>{' '}
                 <span id="sort-ind-index" className="text-[10px]">
@@ -339,7 +339,7 @@ export function ChapterTable({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') sortBy('total');
                 }}
-                className="py-3.5 px-2 text-center cursor-pointer hover:text-[#1D4ED8]"
+                className="py-3.5 px-2 text-center cursor-pointer hover:text-[var(--site-brand)]"
               >
                 <span data-i18n="thTotal">{t(lang, 'thTotal')}</span>{' '}
                 <span id="sort-ind-total" className="text-[10px]">
@@ -353,7 +353,7 @@ export function ChapterTable({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') sortBy('attempted');
                 }}
-                className="py-3.5 px-2 text-center cursor-pointer hover:text-[#1D4ED8]"
+                className="py-3.5 px-2 text-center cursor-pointer hover:text-[var(--site-brand)]"
               >
                 <span data-i18n="thAttempted">{t(lang, 'thAttempted')}</span>{' '}
                 <span id="sort-ind-attempted" className="text-[10px]">
@@ -409,7 +409,7 @@ export function ChapterTable({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') sortBy('netMarks');
                 }}
-                className="py-3.5 px-2.5 text-right cursor-pointer hover:text-[#1D4ED8]"
+                className="py-3.5 px-2.5 text-right cursor-pointer hover:text-[var(--site-brand)]"
               >
                 <span data-i18n="thMarks">{t(lang, 'thMarks')}</span>{' '}
                 <span id="sort-ind-netMarks" className="text-[10px]">
@@ -423,7 +423,7 @@ export function ChapterTable({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') sortBy('accuracy');
                 }}
-                className="py-3.5 px-3 w-[15%] cursor-pointer hover:text-[#1D4ED8]"
+                className="py-3.5 px-3 w-[15%] cursor-pointer hover:text-[var(--site-brand)]"
               >
                 <span data-i18n="thAccuracy">{t(lang, 'thAccuracy')}</span>{' '}
                 <span id="sort-ind-accuracy" className="text-[10px]">
@@ -450,7 +450,7 @@ export function ChapterTable({
               <tr>
                 <td colSpan={10} className="py-10 text-center text-slate-500 text-sm">
                   {lang === 'hi' ? 'कोई अध्याय नहीं मिला।' : 'No chapters match your filter.'}{' '}
-                  <button onClick={reset} className="text-[#1D4ED8] font-bold underline ml-1">
+                  <button onClick={reset} className="text-[var(--site-brand)] font-bold underline ml-1">
                     Reset
                   </button>
                 </td>
@@ -459,7 +459,7 @@ export function ChapterTable({
           </tbody>
           <tfoot
             id="chapterwise-tfoot"
-            className="bg-[#0F2544] text-white font-bold text-xs sm:text-sm border-t-2 border-slate-300"
+            className="bg-[var(--site-navy)] text-white font-bold text-xs sm:text-sm border-t-2 border-slate-300"
           >
             {rows.length > 0 && (
               <tr>
@@ -558,7 +558,7 @@ function ChapterRow({
             >
               {partLabel(lang, r.sectionCode)}
             </span>
-            <p className="text-xs sm:text-sm font-bold text-[#0F2544] leading-snug">{primary}</p>
+            <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] leading-snug">{primary}</p>
             {secondary && <p className="text-[11px] text-slate-500">{secondary}</p>}
           </div>
         </div>
@@ -584,7 +584,7 @@ function ChapterRow({
       </td>
       <td className="py-3 px-2.5 text-right tabular-nums whitespace-nowrap">
         <span
-          className={`text-xs sm:text-sm font-extrabold ${r.netMarks < 0 ? 'text-rose-700' : 'text-[#0F2544]'}`}
+          className={`text-xs sm:text-sm font-extrabold ${r.netMarks < 0 ? 'text-rose-700' : 'text-[var(--site-navy)]'}`}
         >
           {formatSigned(r.netMarks)}
         </span>
@@ -620,7 +620,7 @@ function ChapterRow({
           <a
             href={practice}
             data-internal-route={practice}
-            className="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] border border-blue-200 text-[11px] font-bold transition-colors"
+            className="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[var(--site-brand)] border border-blue-200 text-[11px] font-bold transition-colors"
           >
             {t(lang, 'practiceBtn')} →
           </a>

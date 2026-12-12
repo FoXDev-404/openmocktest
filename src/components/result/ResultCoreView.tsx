@@ -291,7 +291,7 @@ export function ResultCoreView({
           >
             <Link
               href={ROUTES.home}
-              className="hover:text-[#1D4ED8] transition-colors"
+              className="hover:text-[var(--site-brand)] transition-colors"
               data-i18n="bcHome"
             >
               {t(lang, 'bcHome')}
@@ -300,7 +300,7 @@ export function ResultCoreView({
             <Link
               href={examHubPath(test.examSlug)}
               prefetch={false}
-              className="hover:text-[#1D4ED8] transition-colors"
+              className="hover:text-[var(--site-brand)] transition-colors"
               data-i18n="bcSscGd"
             >
               {examName}
@@ -309,13 +309,13 @@ export function ResultCoreView({
             <Link
               href={canonicalTestPath}
               prefetch={false}
-              className="hover:text-[#1D4ED8] transition-colors"
+              className="hover:text-[var(--site-brand)] transition-colors"
               data-i18n="bcSet1"
             >
               {testTitle}
             </Link>
             <span className="text-slate-300">/</span>
-            <span className="font-semibold text-[#0F2544]" data-i18n="bcResult">
+            <span className="font-semibold text-[var(--site-navy)]" data-i18n="bcResult">
               {t(lang, 'bcResult')}
             </span>
           </nav>
@@ -325,7 +325,7 @@ export function ResultCoreView({
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
           >
             <svg
-              className="w-3.5 h-3.5 text-[#1D4ED8]"
+              className="w-3.5 h-3.5 text-[var(--site-brand)]"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -355,14 +355,14 @@ export function ResultCoreView({
         />
 
         {/* 2. SCORECARD HERO, LIVE CONTROLS & 5 KPIs */}
-        <section className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <section className="site-card overflow-hidden">
           <div className="h-1.5 bg-gradient-to-r from-[#0F2544] via-[#1D4ED8] to-[#F59E0B]" />
 
           <div className="p-5 sm:p-6 lg:p-7 border-b border-slate-200 bg-gradient-to-br from-white via-blue-50/30 to-slate-50">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#0F2544] text-white">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--site-navy)] text-white">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                     <span data-i18n="badgeFree">{t(lang, 'badgeFree')}</span>
                   </span>
@@ -389,7 +389,7 @@ export function ResultCoreView({
                 </div>
 
                 <h1
-                  className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#0F2544]"
+                  className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[var(--site-navy)]"
                   data-i18n="heroTitle"
                 >
                   {heroTitleText}
@@ -425,11 +425,11 @@ export function ResultCoreView({
 
               {/* Primary Hero Action Bar */}
               <div className="no-print flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-                <div className="inline-flex rounded-xl shadow-sm overflow-hidden border border-[#0F2544]">
+                <div className="inline-flex rounded-xl shadow-sm overflow-hidden border border-[var(--site-navy)]">
                   <button
                     type="button"
                     onClick={() => void studio.current?.download()}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F2544] hover:bg-[#16335B] text-white text-xs sm:text-sm font-bold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[var(--site-navy)] hover:bg-[#16335B] text-white text-xs sm:text-sm font-bold transition-colors"
                   >
                     <svg
                       className="w-4 h-4 text-[#F59E0B]"
@@ -484,7 +484,7 @@ export function ResultCoreView({
                 <Link
                   href={canonicalTestPath}
                   prefetch={false}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-[#1D4ED8] text-white border-[#1D4ED8] shadow-sm hover:bg-blue-700"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-[var(--site-brand)] text-white border-[var(--site-brand)] shadow-sm hover:bg-blue-700"
                 >
                   {lang === 'hi' ? 'टेस्ट पुनः दें' : 'Re-Attempt Test'}
                 </Link>
@@ -513,7 +513,7 @@ export function ResultCoreView({
                       onClick={() => onPartDChange('hindi')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         (result.partD ?? 'hindi') === 'hindi'
-                          ? 'bg-[#0F2544] text-white shadow-sm'
+                          ? 'bg-[var(--site-navy)] text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                       data-i18n="partDHindiBtn"
@@ -527,7 +527,7 @@ export function ResultCoreView({
                       onClick={() => onPartDChange('english')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         result.partD === 'english'
-                          ? 'bg-[#0F2544] text-white shadow-sm'
+                          ? 'bg-[var(--site-navy)] text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                       data-i18n="partDEnglishBtn"
@@ -572,7 +572,7 @@ export function ResultCoreView({
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span
                       id="kpi-score-pct"
-                      className="text-xs font-extrabold text-[#0F2544]"
+                      className="text-xs font-extrabold text-[var(--site-navy)]"
                     >
                       {`${scorePct.toFixed(1)}%`}
                     </span>
@@ -585,7 +585,7 @@ export function ResultCoreView({
                   >
                     {t(lang, 'kpiTotalScore')}
                   </p>
-                  <p className="mt-0.5 text-xl font-extrabold text-[#0F2544] tabular-nums">
+                  <p className="mt-0.5 text-xl font-extrabold text-[var(--site-navy)] tabular-nums">
                     <span id="kpi-score-val">{result.score.toFixed(2)}</span>
                     <span className="text-xs font-semibold text-slate-400">
                       {` / ${formatMarkNumber(totalMarks)}`}
@@ -616,7 +616,7 @@ export function ResultCoreView({
                 <div className="my-1.5">
                   <p
                     id="kpi-acc-val"
-                    className="text-2xl font-extrabold text-[#0F2544] tabular-nums"
+                    className="text-2xl font-extrabold text-[var(--site-navy)] tabular-nums"
                   >
                     {`${result.accuracy.toFixed(2)}%`}
                   </p>
@@ -644,7 +644,7 @@ export function ResultCoreView({
                   >
                     {t(lang, 'kpiAttempts')}
                   </p>
-                  <span className="text-xs font-extrabold text-[#0F2544] tabular-nums">
+                  <span className="text-xs font-extrabold text-[var(--site-navy)] tabular-nums">
                     <span id="kpi-att-val">{result.attempted}</span>
                     {`/${totalQuestions}`}
                   </span>
@@ -705,7 +705,7 @@ export function ResultCoreView({
                     {t(lang, 'kpiTime')}
                   </p>
                   <svg
-                    className="w-4 h-4 text-[#1D4ED8]"
+                    className="w-4 h-4 text-[var(--site-brand)]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -720,7 +720,7 @@ export function ResultCoreView({
                   </svg>
                 </div>
                 <div className="my-1.5">
-                  <p className="text-xl font-extrabold text-[#0F2544] tabular-nums">
+                  <p className="text-xl font-extrabold text-[var(--site-navy)] tabular-nums">
                     <span id="kpi-time-val">
                       {formatDurationMinutesSeconds(result.timeTakenSec)}
                     </span>
@@ -740,7 +740,7 @@ export function ResultCoreView({
                 <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                   <div
                     id="kpi-time-bar"
-                    className="h-full bg-[#1D4ED8] rounded-full bar-transition"
+                    className="h-full bg-[var(--site-brand)] rounded-full bar-transition"
                     style={{ width: `${timeBarPct}%` }}
                   />
                 </div>
@@ -758,7 +758,7 @@ export function ResultCoreView({
                   {result.percentile !== null ? (
                     <span
                       id="kpi-percentile"
-                      className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[#1D4ED8] border border-blue-200 tabular-nums"
+                      className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[var(--site-brand)] border border-blue-200 tabular-nums"
                     >
                       {`${result.percentile.toFixed(1)}%ile`}
                     </span>
@@ -801,13 +801,13 @@ export function ResultCoreView({
                     />
                   </div>
                   <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-[#0F2544]"
+                    className="absolute top-0 bottom-0 w-0.5 bg-[var(--site-navy)]"
                     style={{ left: `${markerPct}%` }}
                     title={`Expected UR Cutoff Benchmark: ${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}`}
                   />
                   <div className="flex justify-between text-[10px] font-semibold text-slate-400 mt-1 tabular-nums">
                     <span>0</span>
-                    <span className="text-[#0F2544] font-bold" data-i18n="cutoffMarkLbl">
+                    <span className="text-[var(--site-navy)] font-bold" data-i18n="cutoffMarkLbl">
                       {`UR: ${formatMarkNumber(urBenchmark)}`}
                     </span>
                     <span>{formatMarkNumber(totalMarks)}</span>
@@ -820,7 +820,7 @@ export function ResultCoreView({
 
         {/* 3. INTERLINKED SOCIAL LOOP BAR */}
         <section
-          className="no-print bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6"
+          className="no-print site-card p-5 sm:p-6"
           aria-labelledby="social-loop-heading"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -833,7 +833,7 @@ export function ResultCoreView({
               </span>
               <h2
                 id="social-loop-heading"
-                className="text-base sm:text-lg font-extrabold text-[#0F2544]"
+                className="text-base sm:text-lg font-extrabold text-[var(--site-navy)]"
                 data-i18n="loopTitle"
               >
                 {t(lang, 'loopTitle')}
@@ -845,7 +845,7 @@ export function ResultCoreView({
               className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
             >
               <svg
-                className="w-3.5 h-3.5 text-[#1D4ED8]"
+                className="w-3.5 h-3.5 text-[var(--site-brand)]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -871,7 +871,7 @@ export function ResultCoreView({
                     f
                   </span>
                   <span
-                    className="text-xs font-extrabold text-[#0F2544]"
+                    className="text-xs font-extrabold text-[var(--site-navy)]"
                     data-i18n="fbCardTitle"
                   >
                     {t(lang, 'fbCardTitle')}
@@ -915,7 +915,7 @@ export function ResultCoreView({
                     WA
                   </span>
                   <span
-                    className="text-xs font-extrabold text-[#0F2544]"
+                    className="text-xs font-extrabold text-[var(--site-navy)]"
                     data-i18n="waCardTitle"
                   >
                     {t(lang, 'waCardTitle')}
@@ -944,7 +944,7 @@ export function ResultCoreView({
                     TG
                   </span>
                   <span
-                    className="text-xs font-extrabold text-[#0F2544]"
+                    className="text-xs font-extrabold text-[var(--site-navy)]"
                     data-i18n="tgCardTitle"
                   >
                     {t(lang, 'tgCardTitle')}
@@ -972,7 +972,7 @@ export function ResultCoreView({
                     ▶
                   </span>
                   <span
-                    className="text-xs font-extrabold text-[#0F2544]"
+                    className="text-xs font-extrabold text-[var(--site-navy)]"
                     data-i18n="ytCardTitle"
                   >
                     {t(lang, 'ytCardTitle')}
@@ -1081,7 +1081,7 @@ export function ResultCoreView({
         aria-live="polite"
       >
         {toastMessage ? (
-          <div className="toast-animate pointer-events-auto rounded-xl bg-[#0F2544] text-white px-4 py-2.5 text-xs font-bold shadow-lg border border-white/15">
+          <div className="toast-animate pointer-events-auto rounded-xl bg-[var(--site-navy)] text-white px-4 py-2.5 text-xs font-bold shadow-lg border border-white/15">
             {toastMessage}
           </div>
         ) : null}

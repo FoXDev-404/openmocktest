@@ -114,7 +114,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                   <button
                     id="heroSearchGoBtn"
                     type="button"
-                    className="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all"
+                    className="shrink-0 px-4 sm:px-5 py-2.5 site-button text-sm font-semibold transition-all"
                     onClick={onSearchGo}
                   >
                     Find Mocks

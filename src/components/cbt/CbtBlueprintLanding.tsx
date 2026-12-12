@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { EXAM_HUBS } from '@/config/exams';
-import { ROUTES, SOCIAL_ROUTES, examHubPath } from '@/config/routes';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { ROUTES, examHubPath } from '@/config/routes';
 import {
   buildSectionBreakdownRows,
   formatMarkNumber,
@@ -31,21 +32,21 @@ type CbtBlueprintLandingProps = {
 type ChipFilter = 'all' | 'high' | 'multi';
 
 const SPLIT_BAR_COLORS = [
-  'bg-[#0F2544]',
+  'bg-[var(--site-navy)]',
   'bg-amber-500',
   'bg-emerald-500',
   'bg-blue-600',
 ] as const;
 
 const SPLIT_DOT_COLORS = [
-  { dot: 'bg-[#0F2544]', text: 'text-[#0F2544]' },
+  { dot: 'bg-[var(--site-navy)]', text: 'text-[var(--site-navy)]' },
   { dot: 'bg-amber-500', text: 'text-amber-700' },
   { dot: 'bg-emerald-500', text: 'text-emerald-700' },
   { dot: 'bg-blue-600', text: 'text-blue-700' },
 ] as const;
 
 function subjectBadgeClass(subjectKey: SectionBreakdownRow['subjectKey']): string {
-  if (subjectKey === 'gk') return 'bg-[#0F2544]/10 text-[#0F2544]';
+  if (subjectKey === 'gk') return 'bg-[var(--site-navy)]/10 text-[var(--site-navy)]';
   if (subjectKey === 'maths') return 'bg-amber-100 text-amber-900';
   if (subjectKey === 'reasoning') return 'bg-emerald-100 text-emerald-800';
   return 'bg-blue-100 text-blue-800';
@@ -185,75 +186,9 @@ export function CbtBlueprintLanding({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-0 selection:bg-amber-400 selection:text-slate-950">
       {/* 1. TOP NAVIGATION BAR */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09182E]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href={ROUTES.home} prefetch={false} className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-[1.5px] shadow-lg shadow-amber-500/20">
-              <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#0F2544]">
-                <svg
-                  className="h-5 w-5 text-amber-400"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 11l3 3L22 4" />
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                </svg>
-              </div>
-            </div>
-            <div>
-              <span className="font-display text-base font-extrabold tracking-tight text-white">
-                OpenMockTest<span className="text-amber-400">.com</span>
-              </span>{' '}
-              <span className="block text-[10px] font-medium uppercase tracking-widest text-slate-400">
-                Zero-OTP Free CBT
-              </span>
-            </div>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-1" aria-label="Test Page Sections">
-            <a
-              href="#blueprint-overview"
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              Blueprint
-            </a>
-            <a
-              href="#chapter-breakdown"
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              Section Breakdown
-            </a>
-            <a
-              href="#instructions"
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              Instructions
-            </a>
-            <a
-              href="#faqs"
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              FAQs
-            </a>
-          </nav>
-
-          <button
-            type="button"
-            data-launch-cbt
-            onClick={() => onLaunchCbt(0)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:from-amber-400 hover:to-amber-500"
-          >
-            <span>{hasInProgressAttempt ? 'Resume Test' : 'Start Free Test'}</span>{' '}
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-
-        <div className="border-t border-white/10 bg-[#071326]">
+      <SiteHeader brandHref={ROUTES.home} tagline="Zero-OTP Free CBT"
+        below={(
+        <div className="site-header-panel border-t">
           <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 py-2 text-xs text-slate-400 sm:px-6 lg:px-8">
             <Link href={ROUTES.home} prefetch={false} className="hover:text-white transition">
               Home
@@ -267,12 +202,51 @@ export function CbtBlueprintLanding({
               {examName}
             </Link>
             <span className="text-slate-600">›</span>
-            <span className="font-semibold text-amber-300" aria-current="page">
+            <span className="font-semibold text-blue-200" aria-current="page">
               {testTitle}
             </span>
           </div>
         </div>
-      </header>
+        )}
+      >
+
+          <nav className="hidden md:flex items-center gap-1" aria-label="Test Page Sections">
+            <a
+              href="#blueprint-overview"
+              className="site-header-nav-link"
+            >
+              Blueprint
+            </a>
+            <a
+              href="#chapter-breakdown"
+              className="site-header-nav-link"
+            >
+              Section Breakdown
+            </a>
+            <a
+              href="#instructions"
+              className="site-header-nav-link"
+            >
+              Instructions
+            </a>
+            <a
+              href="#faqs"
+              className="site-header-nav-link"
+            >
+              FAQs
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            data-launch-cbt
+            onClick={() => onLaunchCbt(0)}
+            className="site-header-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition"
+          >
+            <span>{hasInProgressAttempt ? 'Resume Test' : 'Start Free Test'}</span>{' '}
+            <span aria-hidden="true">→</span>
+          </button>
+      </SiteHeader>
 
       <main id="main-content">
         {/* 2. GLASSMORPHIC HERO & TEST SUMMARY CARD */}
@@ -578,7 +552,7 @@ export function CbtBlueprintLanding({
 
           {/* Visual Section Split Bar & Palette Rules Strip */}
           <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="lg:col-span-7 site-card p-5 shadow-sm">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                 <span>
                   Section-Wise Question Split ({totalQs} Qs / {durationMin} Min)
@@ -617,7 +591,7 @@ export function CbtBlueprintLanding({
             </div>
 
             {/* 5-State Palette Legend Card */}
-            <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between">
+            <div className="lg:col-span-5 site-card p-5 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                 <span>CBT Question Palette Symbols</span>
                 <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] text-amber-800">
@@ -660,7 +634,7 @@ export function CbtBlueprintLanding({
           </div>
 
           {/* Interactive Filter Toolbar */}
-          <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+          <div className="mt-6 site-card p-4 sm:p-5 shadow-sm">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap gap-2" role="tablist">
                 <button
@@ -669,7 +643,7 @@ export function CbtBlueprintLanding({
                   onClick={() => setSectionFilter('all')}
                   className={
                     sectionFilter === 'all'
-                      ? 'subj-tab-btn rounded-xl bg-[#0F2544] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
+                      ? 'subj-tab-btn rounded-xl bg-[var(--site-navy)] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
                       : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
                   }
                 >
@@ -683,7 +657,7 @@ export function CbtBlueprintLanding({
                     onClick={() => setSectionFilter(row.code)}
                     className={
                       sectionFilter === row.code
-                        ? 'subj-tab-btn rounded-xl bg-[#0F2544] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
+                        ? 'subj-tab-btn rounded-xl bg-[var(--site-navy)] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
                         : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
                     }
                   >
@@ -744,7 +718,7 @@ export function CbtBlueprintLanding({
 
             {/* Desktop Table */}
             <div className="mt-5 hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="site-table w-full text-left text-xs">
                 <thead className="border-y border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-3 py-3 font-bold">Section &amp; Part</th>
@@ -785,7 +759,7 @@ export function CbtBlueprintLanding({
                             {isOpen && (
                               <div className="mt-2.5 flex flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center">
                                 <div className="text-xs text-slate-800">
-                                  <strong className="text-[#0F2544]">Syllabus Topics: </strong>
+                                  <strong className="text-[var(--site-navy)]">Syllabus Topics: </strong>
                                   {row.topics}
                                 </div>
                                 <button
@@ -794,7 +768,7 @@ export function CbtBlueprintLanding({
                                     event.stopPropagation();
                                     onLaunchCbt(row.firstQuestionIndex);
                                   }}
-                                  className="shrink-0 rounded-xl bg-[#0F2544] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
+                                  className="shrink-0 rounded-xl bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
                                 >
                                   Start at {row.qRange.split('–')[0]} →
                                 </button>
@@ -842,7 +816,7 @@ export function CbtBlueprintLanding({
                     <td className="px-3 py-3">
                       Filtered Sections: {filteredRows.length} / {breakdownRows.length}
                     </td>
-                    <td className="px-3 py-3 text-[#0F2544]">{filteredTotalQs} Qs</td>
+                    <td className="px-3 py-3 text-[var(--site-navy)]">{filteredTotalQs} Qs</td>
                     <td className="px-3 py-3">—</td>
                     <td className="px-3 py-3">
                       {formatMarkNumber(filteredTotalQs * test.marksCorrect)} M
@@ -879,7 +853,7 @@ export function CbtBlueprintLanding({
                           Part {row.code}. {row.name}
                         </h3>
                       </div>
-                      <span className="shrink-0 rounded-lg bg-[#0F2544] px-2.5 py-1 text-xs font-extrabold text-amber-300 tabular">
+                      <span className="shrink-0 rounded-lg bg-[var(--site-navy)] px-2.5 py-1 text-xs font-extrabold text-amber-300 tabular">
                         {row.qs} Qs
                       </span>
                     </div>
@@ -896,7 +870,7 @@ export function CbtBlueprintLanding({
                     <button
                       type="button"
                       onClick={() => onLaunchCbt(row.firstQuestionIndex)}
-                      className="mt-3 w-full rounded-xl bg-[#0F2544] py-2 text-xs font-bold text-white"
+                      className="mt-3 w-full rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white"
                     >
                       Start at {row.qRange.split('–')[0]} in CBT →
                     </button>
@@ -906,7 +880,7 @@ export function CbtBlueprintLanding({
             </div>
             <div
               id="chapter-mobile-totals"
-              className="mt-4 rounded-2xl bg-[#0F2544] p-4 text-xs text-white md:hidden tabular"
+              className="mt-4 rounded-2xl bg-[var(--site-navy)] p-4 text-xs text-white md:hidden tabular"
             >
               <div className="flex justify-between font-bold">
                 <span>Filtered: {filteredRows.length} Sections</span>
@@ -923,7 +897,7 @@ export function CbtBlueprintLanding({
           id="instructions"
           className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 scroll-mt-24"
         >
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <div className="site-card p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center">
               <div>
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
@@ -937,7 +911,7 @@ export function CbtBlueprintLanding({
                 type="button"
                 data-launch-cbt
                 onClick={() => onLaunchCbt(0)}
-                className="rounded-xl bg-[#0F2544] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
+                className="rounded-xl bg-[var(--site-navy)] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
               >
                 Launch CBT Interface →
               </button>
@@ -993,7 +967,7 @@ export function CbtBlueprintLanding({
               return (
                 <div
                   key={faq.q}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                  className="overflow-hidden site-card shadow-sm"
                 >
                   <button
                     type="button"
@@ -1017,99 +991,7 @@ export function CbtBlueprintLanding({
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-slate-800 bg-[#09182E] text-slate-300">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <span className="font-display text-base font-extrabold text-white">
-                OpenMockTest<span className="text-amber-400">.com</span>
-              </span>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                100% Free, Zero-OTP Computer-Based Testing platform with transparent section
-                blueprints and instant diagnostic scorecards.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
-                Exam Hubs
-              </h3>
-              <ul className="mt-3 space-y-2 text-xs">
-                {EXAM_HUBS.slice(0, 5).map((hub) => (
-                  <li key={hub.id}>
-                    <Link
-                      href={hub.url}
-                      prefetch={false}
-                      className="hover:text-amber-400 transition"
-                    >
-                      {hub.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
-                Study Loop
-              </h3>
-              <ul className="mt-3 space-y-2 text-xs">
-                <li>
-                  <Link
-                    href={SOCIAL_ROUTES.telegram}
-                    prefetch={false}
-                    className="text-sky-300 hover:underline"
-                  >
-                    Telegram — Daily Chapter PDFs
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={SOCIAL_ROUTES.whatsapp}
-                    prefetch={false}
-                    className="text-emerald-300 hover:underline"
-                  >
-                    WhatsApp — Exam &amp; Mock Alerts
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={SOCIAL_ROUTES.youtube}
-                    prefetch={false}
-                    className="text-rose-300 hover:underline"
-                  >
-                    YouTube — Video Solutions
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
-                Platform
-              </h3>
-              <ul className="mt-3 space-y-2 text-xs">
-                <li>
-                  <Link href={ROUTES.mockTests} prefetch={false} className="hover:text-amber-400 transition">
-                    All Mock Tests
-                  </Link>
-                </li>
-                <li>
-                  <Link href={ROUTES.privacyPolicy} prefetch={false} className="hover:text-amber-400 transition">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href={ROUTES.disclaimer} prefetch={false} className="hover:text-amber-400 transition">
-                    Disclaimer
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="mt-8 border-t border-white/10 pt-5 text-center text-xs text-slate-400">
-            &copy; {new Date().getUTCFullYear()} OpenMockTest.com. Independent exam preparation
-            platform; not affiliated with any government exam body.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
 
       {/* Sticky Mobile Bottom CTA Bar */}
       <div className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden">
@@ -1117,7 +999,7 @@ export function CbtBlueprintLanding({
           type="button"
           data-launch-cbt
           onClick={() => onLaunchCbt(0)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 py-3 text-xs font-extrabold text-slate-950 shadow-lg"
+          className="site-header-cta flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
         >
           <span>{hasInProgressAttempt ? 'Resume CBT Test' : `Start Free CBT Test (${totalQs} Qs)`}</span>
           <span aria-hidden="true">→</span>
@@ -1132,8 +1014,8 @@ export function CbtBlueprintLanding({
         aria-modal="true"
         aria-label="Test Blueprint JSON"
       >
-        <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl fade-in">
-          <div className="flex items-center justify-between bg-[#0F2544] px-5 py-3.5 text-white">
+        <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden site-card shadow-2xl fade-in">
+          <div className="flex items-center justify-between bg-[var(--site-navy)] px-5 py-3.5 text-white">
             <div className="font-display text-sm font-bold">
               OpenMockTest Blueprint JSON ({breakdownRows.length} Sections • {totalQs} Qs)
             </div>

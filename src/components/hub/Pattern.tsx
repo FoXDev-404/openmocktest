@@ -59,7 +59,7 @@ export function Pattern() {
           </h3>
           <p className="mt-1 text-xs text-slate-600">{c.cbatForStationMasterAndTraffic}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card">
+        <div className="site-card p-4 shadow-card">
           <div className="flex items-center justify-between">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-800 font-mono text-xs font-bold text-white">
               04
@@ -75,7 +75,7 @@ export function Pattern() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-card">
+      <div className="mt-6 site-card p-5 sm:p-6 shadow-card">
         <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center">
           <h3 className="font-display text-lg font-bold text-slate-900">{c.cbt1Cbt2PatternQualifying}</h3>
           <div className="flex flex-wrap gap-2">
@@ -122,7 +122,7 @@ export function Pattern() {
         </div>
 
         <div id="ptab-cbt1" className={tab === 'cbt1' ? 'ptab-panel mt-4 overflow-x-auto' : 'hidden'}>
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="site-table w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">{c.subject}</th>
@@ -161,7 +161,7 @@ export function Pattern() {
         </div>
 
         <div id="ptab-cbt2" className={tab === 'cbt2' ? 'ptab-panel mt-4 overflow-x-auto' : 'hidden'}>
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="site-table w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">{c.subject}</th>
@@ -200,7 +200,7 @@ export function Pattern() {
         </div>
 
         <div id="ptab-compare" className={tab === 'compare' ? 'ptab-panel mt-4 overflow-x-auto' : 'hidden'}>
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="site-table w-full text-left text-xs sm:text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">{c.feature}</th>

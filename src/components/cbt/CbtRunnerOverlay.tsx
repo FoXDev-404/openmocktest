@@ -447,7 +447,7 @@ export function CbtRunnerOverlay({
         </span>
 
         {/* Top TCS-iON Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#09182E] px-4 py-3 text-white shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-2 site-on-navy px-4 py-3 shadow-md">
           <div className="flex items-center gap-3">
             <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">
               TCS-iON CBT
@@ -520,10 +520,10 @@ export function CbtRunnerOverlay({
         {/* ACTIVE RUNNER VIEW */}
         <div
           id="cbt-runner-view"
-          className="flex flex-1 flex-col overflow-hidden lg:flex-row"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden"
         >
           {/* Left: Subject Tabs + Question Area */}
-          <div className="flex flex-1 flex-col overflow-hidden bg-white lg:border-r lg:border-slate-200">
+          <div className="flex shrink-0 flex-col bg-white lg:flex-1 lg:overflow-hidden lg:border-r lg:border-slate-200">
             {/* Subject Tabs */}
             <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-4 py-2.5">
               {sectionTabs.map(({ section, firstIndex, count }) => {
@@ -538,7 +538,7 @@ export function CbtRunnerOverlay({
                     onClick={() => onGoToQuestion(firstIndex, activeQuestions[firstIndex]?.id)}
                     className={
                       active
-                        ? 'cbt-subj-tab rounded-lg bg-[#0F2544] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap'
+                        ? 'cbt-subj-tab rounded-lg bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap'
                         : 'cbt-subj-tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 whitespace-nowrap'
                     }
                   >
@@ -636,14 +636,14 @@ export function CbtRunnerOverlay({
                       onKeyDown={(event) => handleOptionKeyDown(event, idx)}
                       className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition ${
                         selected
-                          ? 'border-[#0F2544] bg-blue-50/80 text-[#0F2544] font-semibold'
+                          ? 'border-[var(--site-navy)] bg-blue-50/80 text-[var(--site-navy)] font-semibold'
                           : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                       }`}
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
                           selected
-                            ? 'border-[#0F2544] bg-[#0F2544] text-white'
+                            ? 'border-[var(--site-navy)] bg-[var(--site-navy)] text-white'
                             : 'border-slate-300 text-slate-500'
                         }`}
                       >
@@ -690,7 +690,7 @@ export function CbtRunnerOverlay({
                   id="cbt-save-next"
                   type="button"
                   onClick={handleSaveAndNext}
-                  className="min-h-[44px] rounded-xl bg-[#0F2544] px-5 py-2 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
+                  className="min-h-[44px] site-button px-5 py-2 text-xs font-bold transition"
                 >
                   {safeIndex < totalQuestions - 1 ? 'Save & Next →' : 'Save & Submit'}
                 </button>
@@ -699,11 +699,11 @@ export function CbtRunnerOverlay({
           </div>
 
           {/* Right: Candidate & 5-State Question Palette */}
-          <aside className="w-full lg:w-80 flex flex-col justify-between bg-slate-50 p-4 overflow-y-auto border-t lg:border-t-0 border-slate-200 thin-scroll">
+          <aside className="w-full shrink-0 lg:w-80 flex flex-col justify-between bg-slate-50 p-4 lg:overflow-y-auto border-t lg:border-t-0 border-slate-200 thin-scroll">
             <div>
               {/* Candidate Strip */}
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F2544] font-display text-sm font-extrabold text-amber-400">
+              <div className="flex items-center gap-3 site-card p-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--site-navy)] font-display text-sm font-extrabold text-amber-400">
                   {initialsFromName(candidateName)}
                 </div>
                 <div className="min-w-0">

@@ -270,9 +270,9 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
           userName={userName}
         />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#1D4ED8] border-t-transparent" />
-            <h1 className="mt-4 text-lg font-extrabold text-[#0F2544]">
+          <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
+            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[var(--site-brand)] border-t-transparent" />
+            <h1 className="mt-4 text-lg font-extrabold text-[var(--site-navy)]">
               {lang === 'hi' ? 'परिणाम लोड हो रहा है…' : 'Loading Scorecard…'}
             </h1>
             <p className="mt-1 text-xs text-slate-500">
@@ -305,8 +305,8 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
           userName={userName}
         />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm">
-            <h1 className="text-xl font-extrabold text-[#0F2544]">
+          <div className="w-full max-w-lg site-card p-6 sm:p-8 text-center shadow-sm">
+            <h1 className="text-xl font-extrabold text-[var(--site-navy)]">
               {isUnauth
                 ? lang === 'hi'
                   ? 'यह सहेजा गया परिणाम देखने के लिए साइन इन करें'
@@ -321,7 +321,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
                 <Link
                   href={signInHref}
                   prefetch={false}
-                  className="rounded-xl bg-[#1D4ED8] hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white"
+                  className="rounded-xl bg-[var(--site-brand)] hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white"
                 >
                   {lang === 'hi' ? 'Google से साइन इन करें' : 'Sign In'}
                 </Link>
@@ -329,7 +329,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
                 <button
                   type="button"
                   onClick={() => void attemptQuery.refetch()}
-                  className="rounded-xl bg-[#0F2544] hover:bg-[#16335B] px-4 py-2 text-xs font-bold text-white"
+                  className="rounded-xl bg-[var(--site-navy)] hover:bg-[#16335B] px-4 py-2 text-xs font-bold text-white"
                 >
                   {lang === 'hi' ? 'पुनः प्रयास करें' : 'Retry'}
                 </button>
@@ -359,11 +359,11 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
           userName={userName}
         />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-center justify-center">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm">
+          <div className="w-full max-w-lg site-card p-6 sm:p-8 text-center shadow-sm">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
               {lang === 'hi' ? 'कोई स्थानीय स्कोरकार्ड नहीं मिला' : 'No Result Saved Yet'}
             </span>
-            <h1 className="mt-3 text-xl sm:text-2xl font-extrabold text-[#0F2544]">
+            <h1 className="mt-3 text-xl sm:text-2xl font-extrabold text-[var(--site-navy)]">
               {`${resolvedTest.examNameEn} — ${resolvedTest.titleEn}`}
             </h1>
             <p className="mt-2 text-sm text-slate-600">
@@ -375,7 +375,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
               <Link
                 href={mockTestPath(resolvedTest.examSlug, resolvedTest.setSlug)}
                 prefetch={false}
-                className="rounded-xl bg-[#0F2544] hover:bg-[#16335B] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm"
+                className="rounded-xl bg-[var(--site-navy)] hover:bg-[#16335B] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm"
               >
                 {lang === 'hi' ? 'अभी मुफ्त टेस्ट दें →' : 'Attempt Free CBT Now →'}
               </Link>

@@ -235,7 +235,7 @@ select tablename, policyname, roles, cmd from pg_policies where schemaname='publ
 
 **Verify**
 ```bash
-npm run test && npm run import:dry -- data/RRB-NTPC-Graduate-CBT1-Dataset-CEN-06-2025-With-Explanations && npm run typecheck
+npm run test && npm run import:dry -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed && npm run typecheck
 ```
 
 ---

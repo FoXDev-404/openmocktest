@@ -20,7 +20,7 @@ export function Calculator() {
 
   return (
     <section id="score-calculator" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 scroll-mt-20">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
+      <div className="site-card p-6 sm:p-8 shadow-card">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
           <div>
             <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">
@@ -116,7 +116,7 @@ export function Calculator() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl bg-[#0A192F] p-5 text-white">
+          <div className="lg:col-span-6 rounded-2xl bg-[var(--site-navy)] p-5 text-white">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-wider text-slate-400">{c.netRawScore}</span>
               <span

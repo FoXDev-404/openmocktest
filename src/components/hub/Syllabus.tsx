@@ -77,7 +77,7 @@ export function Syllabus() {
         {topics[subject].map((topic) => (
           <div
             key={topic.name}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+            className="flex flex-col justify-between site-card p-4 shadow-card"
           >
             <div>
               <span

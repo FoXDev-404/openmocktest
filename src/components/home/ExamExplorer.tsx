@@ -255,7 +255,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
           <button
             id="resetAllFiltersBtn"
             type="button"
-            className="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
+            className="mt-4 px-4 py-2 site-button text-sm font-semibold transition-colors"
             onClick={() => {
               onCategoryChange('all');
               onQueryChange('');

@@ -7,7 +7,7 @@ import { validateDataset } from '@/lib/validators/dataset';
 const datasetRoot = resolve(
   process.cwd(),
   'data',
-  'RRB-NTPC-Graduate-CBT1-Dataset-CEN-06-2025-With-Explanations',
+  'RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed',
 );
 
 function readPaper(language: 'English' | 'Hindi', filename: string): unknown {

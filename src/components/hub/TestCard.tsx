@@ -8,7 +8,7 @@ export function group(test: CatalogTest) {
 }
 export function TestCard({ test }: { test: CatalogTest }) {
   return (
-    <article className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-blue-300">
+    <article className="flex flex-col justify-between site-card p-4 shadow-card transition hover:-translate-y-0.5 hover:border-blue-300">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-lg bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold text-blue-700">
@@ -26,7 +26,7 @@ export function TestCard({ test }: { test: CatalogTest }) {
         </p>
       </div>
       <a
-        className="mt-4 w-full rounded-xl bg-navy-800 hover:bg-blue-600 py-2 text-center text-xs font-bold text-white transition"
+        className="mt-4 w-full site-button py-2 text-center text-xs font-bold text-white transition"
         href={testPath(test)}
       >
         {test.isFree ? c.start : c.open}

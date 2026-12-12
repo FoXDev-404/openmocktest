@@ -18,7 +18,7 @@ export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
     return (
       <div
         id="typing"
-        className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7"
+        className="scroll-mt-24 site-card p-6 sm:p-7"
       >
         <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.typingTitle}</h3>
         <p className="my-4" role="status">
@@ -124,7 +124,7 @@ function TypingRun({
   return (
     <div
       id="typing"
-      className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7 flex flex-col justify-between"
+      className="scroll-mt-24 site-card p-6 sm:p-7 flex flex-col justify-between"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -206,7 +206,7 @@ function TypingRun({
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
-          className="w-full p-3.5 rounded-2xl bg-white border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none resize-none transition-all"
+          className="w-full p-3.5 site-field focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none resize-none transition-all"
           aria-label="Type passage here"
           value={text}
           disabled={finished}
@@ -222,7 +222,7 @@ function TypingRun({
         <span className="text-xs text-slate-500">{c.timed}</span>
         <a
           href={standalone ? ROUTES.home : ROUTES.typingTool}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-2 site-button text-xs font-semibold transition-colors whitespace-nowrap"
         >
           <span>{standalone ? c.home : 'Open Full Typing Portal'}</span>{' '}
           <span aria-hidden="true">&rarr;</span>

@@ -2,11 +2,13 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { CbtBlueprintLanding } from '@/components/cbt/CbtBlueprintLanding';
 import { CbtRunnerOverlay } from '@/components/cbt/CbtRunnerOverlay';
-import { API_ROUTES, examHubPath } from '@/config/routes';
+import { ResultFooter } from '@/components/ResultFooter';
+import { ResultHeader } from '@/components/ResultHeader';
+import { API_ROUTES, ROUTES, examHubPath } from '@/config/routes';
 import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
 import { browserClient } from '@/lib/supabase/client';
 import { getCbtStore, loadResultFromStorage, type StoredResultPayload } from '@/store/useCbtStore';
@@ -107,50 +109,55 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     }
   }, [paperLanguage, lang, setLang]);
 
+  const signInHref = `${ROUTES.login}?next=${encodeURIComponent(examHubPath(examSlug))}`;
+  const pageChrome = (body: ReactNode) => (
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <ResultHeader lang={lang} onLanguageChange={setLang} signInHref={signInHref} />
+      <main className="flex flex-1 items-center justify-center px-4 py-16">{body}</main>
+      <ResultFooter lang={lang} />
+    </div>
+  );
+
   if (paperQuery.isPending) {
-    return (
-      <div className="min-h-screen bg-[#09182E] flex items-center justify-center px-4 text-white">
-        <div className="w-full max-w-md rounded-3xl border border-white/15 bg-slate-900/80 p-6 text-center shadow-2xl">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-amber-400 border-t-transparent" />
-          <h1 className="mt-4 font-display text-lg font-bold">Loading CBT Paper…</h1>
-          <p className="mt-1 text-xs text-slate-300">
-            Preparing bilingual questions and exam timer.
-          </p>
-        </div>
-      </div>
+    return pageChrome(
+      <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[var(--site-brand)] border-t-transparent" />
+        <h1 className="mt-4 font-display text-lg font-bold text-[var(--site-navy)]">Loading CBT Paper…</h1>
+        <p className="mt-1 text-xs text-slate-600">
+          Preparing bilingual questions and exam timer.
+        </p>
+      </div>,
     );
   }
 
   if (paperQuery.isError || !paperQuery.data) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 text-slate-900">
-        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-          <h1 className="font-display text-xl font-extrabold text-[#0F2544]">
-            Mock Test Unavailable
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            {paperQuery.error instanceof Error
-              ? paperQuery.error.message
-              : 'This paper could not be loaded.'}
-          </p>
-          <div className="mt-5 flex justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => void paperQuery.refetch()}
-              className="rounded-xl bg-[#0F2544] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
-            >
-              Retry
-            </button>
-            <Link
-              href={examHubPath(examSlug)}
-              prefetch={false}
-              className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
-            >
-              Back to Exam Hub
-            </Link>
-          </div>
+    return pageChrome(
+      <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
+        <h1 className="font-display text-xl font-extrabold text-[var(--site-navy)]">
+          Mock Test Unavailable
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          {paperQuery.error instanceof Error
+            ? paperQuery.error.message
+            : 'This paper could not be loaded.'}
+        </p>
+        <div className="mt-5 flex justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => void paperQuery.refetch()}
+            className="rounded-xl bg-[var(--site-brand)] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600"
+          >
+            Retry
+          </button>
+          <Link
+            href={examHubPath(examSlug)}
+            prefetch={false}
+            className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+          >
+            Back to Exam Hub
+          </Link>
         </div>
-      </div>
+      </div>,
     );
   }
 

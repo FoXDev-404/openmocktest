@@ -14,10 +14,10 @@ import type { Lang } from '@/types/domain';
 
 type Overview = Extract<DashboardData, { view: 'dashboard' }>;
 type Bookmark = Extract<DashboardData, { view: 'bookmarks' }>['bookmarks'][number];
-const card = 'bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden p-5 space-y-4';
-const field = 'block w-full mt-1.5 rounded-lg border border-slate-300 bg-white p-2.5 font-normal';
+const card = 'site-card overflow-hidden p-5 space-y-4';
+const field = 'block w-full mt-1.5 site-field p-2.5 font-normal';
 const button =
-  'rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50';
+  'site-button px-5 py-2.5 text-sm font-bold disabled:opacity-50';
 const heading = 'text-lg font-extrabold text-slate-900';
 const tabs = ['dashboard', 'weakChapters', 'bookmarks', 'settings'] as const;
 
