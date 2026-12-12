@@ -20,6 +20,7 @@ export const ROUTES = {
 } as const;
 
 export const API_ROUTES = {
+  diagnostic: '/api/diagnostic/',
   adminRevalidate: '/api/admin/revalidate/',
   mockPaper: (slug: string) => `/api/mocks/${segment(slug)}/paper/`,
   attemptsGrade: '/api/attempts/grade/',

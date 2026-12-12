@@ -61,8 +61,15 @@ async function screenshotLocator(
   // A fractional page offset rounds the same 130px element to 130 or 131 screenshot pixels.
   // Align the capture origin on both pages and retain the full element and strict dimension check.
   const previous = await locator.evaluate((el: HTMLElement) => {
-    const original = el.style.translate;
+    const original = {translate:el.style.translate,position:el.style.position,top:el.style.top};
     const rect = el.getBoundingClientRect();
+    // Round the hub band's layout origin before text rasterization. Translating
+    // already-painted text can shift glyphs by a pixel on a fractional baseline.
+    if(el.closest('#syllabus, #exam-pattern, #score-calculator') && getComputedStyle(el).position==='static'){
+      el.style.position='relative';
+      el.style.top=Math.round(rect.y)-rect.y+'px';
+      return original;
+    }
     el.style.translate = `${Math.round(rect.x) - rect.x}px ${Math.round(rect.y) - rect.y}px`;
     return original;
   });
@@ -74,7 +81,7 @@ async function screenshotLocator(
     mask,
     });
   } finally {
-    await locator.evaluate((el: HTMLElement, original) => { el.style.translate = original; }, previous);
+    await locator.evaluate((el: HTMLElement, original) => { Object.assign(el.style,original); }, previous);
   }
 }
 
@@ -217,8 +224,15 @@ for (const spec of pages) {
           continue;
         }
 
-        if (spec.id === 'result') {
-          const bands: readonly { name: string; selector: string }[] = [
+        if (spec.id === 'result' || spec.id === 'exam-hub') {
+          const bands: readonly { name: string; selector: string }[] = spec.id === 'exam-hub' ? [
+            { name: 'header', selector: 'header' },
+            { name: 'diagnostic', selector: '.hero-mesh .shadow-glass' },
+            { name: 'pattern', selector: '#ptab-cbt1' },
+            { name: 'planner', selector: '#exam-pattern > div:last-child' },
+            { name: 'calculator', selector: '#score-calculator > div > div:first-child' },
+            { name: 'syllabus', selector: '#syllabus-grid' },
+          ] : [
             { name: 'header', selector: 'header' },
             { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
             { name: 'social', selector: 'section[aria-labelledby="social-loop-heading"]' },
@@ -243,12 +257,13 @@ for (const spec of pages) {
             );
           }
 
-          await seedResultRouteMocks(page);
+          if (spec.id === 'result') await seedResultRouteMocks(page);
           await page.setViewportSize(viewport);
           await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
-          await page.waitForSelector('#kpi-score-val');
+          await page.waitForSelector(spec.id === 'result' ? '#kpi-score-val' : '#diag-active');
           await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
+          if (spec.id === 'exam-hub') await screenshot(page, `${base}-app.png`, []);
           for (const band of bands) {
             const loc = page.locator(band.selector).first();
             await loc.scrollIntoViewIfNeeded();
