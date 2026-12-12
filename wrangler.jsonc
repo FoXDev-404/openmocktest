@@ -19,7 +19,13 @@
   ],
   "images": {
     "binding": "IMAGES"
-  }
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "20424d0734754b78b769cdf662cc123c"
+    }
+  ]
   // Add the R2 incremental cache binding once the bucket exists:
   // "r2_buckets": [
   //   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "openmocktest-cache" }

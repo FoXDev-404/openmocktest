@@ -66,4 +66,9 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-initOpenNextCloudflareForDev();
+// Plain Next.js development uses DATABASE_URL. Enable Cloudflare's local
+// bindings only when the developer explicitly supplies a Hyperdrive URL.
+if (process.env.NODE_ENV === 'development' &&
+    process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE) {
+  initOpenNextCloudflareForDev();
+}
