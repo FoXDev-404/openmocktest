@@ -6,6 +6,8 @@ export const revalidate = 3600;
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ROUTES.home,
+    ROUTES.dailyQuiz,
+    ROUTES.typingTool,
     ROUTES.mockTests,
     ROUTES.previousYearQuestionPapers,
     ...legalLinks.map(([, href]) => href),

@@ -168,7 +168,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               : filteredItems.map((item, index) => (
                   <Link
                     key={`${item.url}-${item.name}`}
-                    prefetch={false}
+
                     href={item.url}
                     id={`cmd-option-${index}`}
                     data-cmd-index={index}

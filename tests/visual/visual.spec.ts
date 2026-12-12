@@ -1,3 +1,4 @@
+import { homeReference,seedPractice,waitForPractice } from '../support/home-fixture';
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -288,12 +289,17 @@ for (const spec of pages) {
 
         await page.setViewportSize(viewport);
         await openMockup(page, spec.mockup);
+        if(spec.id==='home'){
+          await homeReference(page);
+          await seedPractice(page);
+        }
         const mockupMasks = await visibleMasks(page, spec.mask);
         const mockupShot = await screenshot(page, `${base}-mockup.png`, mockupMasks);
 
         await page.setViewportSize(viewport);
         await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        if(spec.id==='home') await waitForPractice(page);
         const appMasks = await visibleMasks(page, spec.mask);
         const appShot = await screenshot(page, `${base}-app.png`, appMasks);
 

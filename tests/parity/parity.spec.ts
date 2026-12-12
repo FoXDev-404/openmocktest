@@ -1,3 +1,4 @@
+import { homeReference,seedPractice,waitForPractice } from '../support/home-fixture';
 import { expect, test } from '@playwright/test';
 import parityMapJson from '../../design/parity-map.json';
 import { mockAttemptPaperRoute } from '../support/attempt-fixture';
@@ -92,7 +93,9 @@ for (const spec of pages) {
 
       await openMockup(page, spec.mockup);
       if(spec.id==='exam-hub') await hubReference(page);
+      if(spec.id==='home') await homeReference(page);
       const mockup = await collectFacts(page);
+      if(spec.id==='home') await seedPractice(page);
 
       if (spec.id === 'attempt-cbt') {
         await mockAttemptPaperRoute(page);
@@ -101,6 +104,7 @@ for (const spec of pages) {
       }
 
       await page.goto(spec.route, { waitUntil: 'load' });
+      if(spec.id==='home') await waitForPractice(page);
       if(spec.id==='exam-hub') await checkHub(page);
       if (spec.id === 'attempt-cbt') {
         await page.waitForSelector('#blueprint-overview');

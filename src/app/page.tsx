@@ -39,14 +39,8 @@ export default function HomeRoute() {
   return (
     <>
       <HomePage />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <script type="application/ld+json">{JSON.stringify(websiteJsonLd).replaceAll('<', '\\u003c')}</script>
+      <script type="application/ld+json">{JSON.stringify(faqJsonLd).replaceAll('<', '\\u003c')}</script>
     </>
   );
 }

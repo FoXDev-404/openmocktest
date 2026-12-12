@@ -15,7 +15,7 @@
 | 9 Result: analysis | done | Chapter report, filtered CSV and printable HTML, diagnostics, published paper previews, bilingual answer review, bookmarks and 1080×1080 scorecard. Unit tests (102 passed, 3 DB tests skipped), typecheck, lint, build, parity and visual checks passed. Production-build browser checks covered guest exports and Hindi PNG download. Result visual differences ranged from 0.00% to 1.96% (limit 2%). |
 | 10 Dashboard | done | Protected overview, same-test changes, weak chapters, bookmark notes, settings and confirmed account deletion. Unit tests (107 passed, 3 DB tests skipped), typecheck, lint, production build, dashboard browser tests, parity and visual checks passed. Local Auth and REST fixtures covered the signed-in views at 1440 and 390 px. Deletion was tested with a mocked admin client. No live data was changed. |
 | 11 Hub, lists, SEO, legal | done | Interactive CEN 06/2025 NTPC hub, four-card hubs for other exams, published listings, chapter CBTs, SEO, informational pages and social redirects. Typecheck, lint and build passed. Unit tests 110 passed, 3 DB skips. Browser tests 4 passed, isolated dashboard test skipped. All 4 parity and 4 visual checks passed. NTPC bands 0.00%–1.41%. |
-| 12 Home + tool pages | partial | Home done in 12a. `/daily-quiz/` and `/typing-tool/` standalone pages and the API-backed widgets still pending. |
+| 12 Home + tool pages | done | Static Daily Quiz and Typing Tool routes share guest-first home widgets. Catalog counts and typing passages use the practice API. The server grades quiz answers and recalculates signed-in typing metrics. Unit tests 114 passed, 3 DB skips. Typecheck, lint, production build, 9 browser tests, 4 parity and 4 visual checks passed. Full-page home differences were 0.12% desktop and 0.16% mobile. |
 | 13 Tests + deploy docs | todo | |
 
 ## Decisions
@@ -32,8 +32,7 @@
 - Playwright's Chromium/headless-shell binaries are installed locally (not repo files); run
   `npx playwright install chromium` once on a new machine before `npm run parity` / `npm run visual`.
 - The home port was pulled ahead of Steps 2–11 at the user's request (`home` `built: true`), Step 7 enabled `attempt-cbt` (`built: true`), and Step 8 enabled `result` (`built: true`). Step 11 enabled `exam-hub` at `/rrb-ntpc/`.
-- Home exam counts and the daily/typing widget content are static copies of the mockup until the
-  DB/API steps land. They are logged in `DEVIATIONS.md`; do not treat them as final data.
+- Step 12 replaced static exam counts and quiz and typing examples with public API reads. The three marketing questions in the hero remain static by design.
 - The weekly countdown targets the next Sunday 21:00 IST. Both home ad slots render the mockup
   placeholder when `NEXT_PUBLIC_ADSENSE_CLIENT` is unset, so layout stays CLS-safe in dev and CI.
 - `npm run test` runs Vitest against `tests/unit` + `tests/integration` only. Playwright owns
@@ -45,7 +44,4 @@
 - The corrected NTPC test pair uses a different JSON layout and an exact one-third penalty. It still needs a dataset adapter and fractional penalty storage before import.
 - Step 11 used isolated fixtures and a local build without a database. Confirm the published catalog and chapter links against a migrated test DB before launch.
 - Set the publisher ID in public/ads.txt and configure both hub ad slots before enabling ads. Contact currently uses the configured Facebook group.
-- Home internal links use `prefetch={false}` until those routes exist; restore prefetch after Steps 11–12.
-- Home exam counts ("45+ Mocks", etc.) and the daily-quiz/typing content are mockup bridge data,
-  not DB-backed. Replace them in Steps 2–6/12 (see `DEVIATIONS.md`).
-- The root `/` page is fully ported; standalone `/daily-quiz/` and `/typing-tool/` pages remain.
+- Step 12 verification used isolated API fixtures. Check the migrated DB for a scheduled set of three published questions per IST day and an English typing passage before launch. The signed-in score endpoint accepts passageId, text and elapsedMs. It stores only the derived score metrics and duration.

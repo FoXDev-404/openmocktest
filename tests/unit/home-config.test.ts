@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { EXAM_HUBS } from '@/config/exams';
-import { DAILY_QUIZ_QUESTIONS, HOME_FAQS } from '@/config/home';
+import { HOME_FOOTER_HUBS, EXAM_HUBS } from '@/config/exams';
+import fixture from '../fixtures/home.json';
+import { HOME_FAQS } from '@/config/home';
 import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
 import { mockTestPath } from '@/config/routes';
 
@@ -10,6 +11,11 @@ describe('home config', () => {
     expect(new Set(EXAM_HUBS.map((exam) => exam.id)).size).toBe(EXAM_HUBS.length);
     expect(EXAM_HUBS.filter((exam) => exam.featured)).toHaveLength(8);
     expect(EXAM_HUBS.every((exam) => /^\/[a-z0-9-]+\/$/.test(exam.url))).toBe(true);
+  });
+
+  it('uses published hub routes for every footer link', () => {
+    const ids = new Set(EXAM_HUBS.map((h) => h.id));
+    for (const [slug] of Object.values(HOME_FOOTER_HUBS).flat()) expect(ids.has(slug)).toBe(true);
   });
 
   it('keeps the hero preview at three four-option questions with answers', () => {
@@ -23,8 +29,8 @@ describe('home config', () => {
   });
 
   it('keeps the daily quiz at three four-option questions and five FAQs', () => {
-    expect(DAILY_QUIZ_QUESTIONS).toHaveLength(3);
-    for (const question of DAILY_QUIZ_QUESTIONS) {
+    expect(fixture.dailyQuestions).toHaveLength(3);
+    for (const question of fixture.dailyQuestions) {
       expect(question.options).toHaveLength(4);
       expect(question.explanation.length).toBeGreaterThan(0);
     }
@@ -32,8 +38,6 @@ describe('home config', () => {
   });
 
   it('builds the weekly mock URL used by the live banner', () => {
-    expect(mockTestPath('ssc-gd', 'full-practice-set-1')).toBe(
-      '/ssc-gd/mock-test/full-practice-set-1/',
-    );
+    expect(mockTestPath('ssc-gd', 'full-practice-set-1')).toBe('/ssc-gd/mock-test/full-practice-set-1/');
   });
 });

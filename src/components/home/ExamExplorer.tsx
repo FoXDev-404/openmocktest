@@ -1,5 +1,7 @@
 'use client';
 
+import { usePractice } from './usePractice';
+import { practiceCopy } from '@/lib/i18n';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { EXAM_HUBS } from '@/config/exams';
@@ -26,12 +28,12 @@ function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
   return category === 'all' || exam.category === category;
 }
 
-export function ExamExplorer({
-  query,
-  onQueryChange,
-  category,
-  onCategoryChange,
-}: ExamExplorerProps) {
+export function ExamExplorer({ query, onQueryChange, category, onCategoryChange }: ExamExplorerProps) {
+  const { data } = usePractice();
+  function countLabel(exam: ExamHub) {
+    const entry = data?.counts[exam.id];
+    return entry?.mocks ? entry.mocks + ' ' + practiceCopy.mocks : null;
+  }
   const filteredExams = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return EXAM_HUBS.filter((exam) => {
@@ -122,8 +124,7 @@ export function ExamExplorer({
                 className={classes}
                 onClick={() => onCategoryChange(filter.value)}
               >
-                {filter.label}{' '}
-                <span className="ml-1 font-mono opacity-80">({count})</span>
+                {filter.label} <span className="ml-1 font-mono opacity-80">({count})</span>
               </button>
             );
           })}
@@ -137,7 +138,6 @@ export function ExamExplorer({
           {featuredMatches.map((exam) => (
             <Link
               key={exam.id}
-              prefetch={false}
               href={exam.url}
               className="exam-card group relative rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between shadow-sm"
             >
@@ -165,9 +165,20 @@ export function ExamExplorer({
               </div>{' '}
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono font-semibold text-slate-700">{exam.mockCount}</span>{' '}
-                  <span className="text-slate-300">&bull;</span>{' '}
-                  <span className="text-emerald-600 font-semibold">{exam.pyqTag}</span>
+                  {countLabel(exam) && (
+                    <span className="font-mono font-semibold text-slate-700">{countLabel(exam)}</span>
+                  )}
+                  {Boolean(data?.counts[exam.id]?.pyqs) && (
+                    <>
+                      {countLabel(exam) && (
+                        <>
+                          {' '}
+                          <span className="text-slate-300">&bull;</span>{' '}
+                        </>
+                      )}
+                      <span className="text-emerald-600 font-semibold">{exam.pyqTag}</span>
+                    </>
+                  )}
                 </div>{' '}
                 <span className="font-semibold text-blue-600 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
                   Explore &rarr;
@@ -190,7 +201,6 @@ export function ExamExplorer({
             {moreMatches.map((exam) => (
               <Link
                 key={exam.id}
-                prefetch={false}
                 href={exam.url}
                 className="exam-card group rounded-xl bg-white border border-slate-200/90 px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm"
               >
@@ -205,7 +215,8 @@ export function ExamExplorer({
                       {exam.name}
                     </div>{' '}
                     <div className="text-[11px] text-slate-500 truncate">
-                      {exam.mockCount} &bull; {exam.subtitle}
+                      {countLabel(exam) && countLabel(exam) + ' • '}
+                      {exam.subtitle}
                     </div>
                   </div>
                 </div>

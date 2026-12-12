@@ -429,7 +429,7 @@ describe('Step 6 API route handlers', () => {
       const typingOk = await typingScorePost(
         new Request('http://localhost/api/typing/score/', {
           method: 'POST',
-          body: JSON.stringify({ wpm: 42.5, accuracy: 97, duration_sec: 30 }),
+          body: JSON.stringify({passageId:'00000000-0000-4000-8000-000000000001',text:'practice',elapsedMs:30000}),
         }),
       );
       expect(typingOk.status).toBe(200);

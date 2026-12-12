@@ -298,7 +298,12 @@ describe('API validation and security guards', () => {
   });
 
   it('enforces typing score bounds', () => {
-    expect(typingScoreSchema.safeParse({ wpm: 45, accuracy: 96.5, duration_sec: 30 }).success).toBe(true);
+    const attempt={passageId:'00000000-0000-4000-8000-000000000001', text:'practice', elapsedMs:30000}
+    expect(typingScoreSchema.safeParse(attempt).success).toBe(true)
+    for(const invalid of [{wpm:45},{accuracy:96},{text:'x'.repeat(2001)},{elapsedMs:30001},{elapsedMs:0},{passageId:'x'}]){
+      expect(typingScoreSchema.safeParse({...attempt,...invalid}).success).toBe(false)
+    }
+    expect(typingScoreSchema.safeParse({ wpm: 45, accuracy: 96.5, duration_sec: 30 }).success).toBe(false);
     expect(typingScoreSchema.safeParse({ wpm: 251, accuracy: 96.5, duration_sec: 30 }).success).toBe(false);
     expect(typingScoreSchema.safeParse({ wpm: 45, accuracy: 101, duration_sec: 30 }).success).toBe(false);
     expect(typingScoreSchema.safeParse({ wpm: 45, accuracy: 96, duration_sec: 0 }).success).toBe(false);

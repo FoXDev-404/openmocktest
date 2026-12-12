@@ -3,6 +3,7 @@ import 'server-only';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { DbClient } from '@/db/client';
 import { chapters, dailyQuizzes, questions, userDailyQuizAttempts } from '@/db/schema';
+import { gradeAttempt } from '@/lib/grading';
 import { withDb } from '@/server/http';
 import type { ServiceResult } from '@/server/attempts';
 import type {
@@ -26,14 +27,7 @@ export function istDateString(now = new Date()): string {
 
 export function secondsUntilMidnightIst(now = new Date()): number {
   const ist = new Date(now.getTime() + IST_OFFSET_MS);
-  const nextMidnightIst = Date.UTC(
-    ist.getUTCFullYear(),
-    ist.getUTCMonth(),
-    ist.getUTCDate() + 1,
-    0,
-    0,
-    0,
-  );
+  const nextMidnightIst = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + 1, 0, 0, 0);
   const nextMidnightUtcMs = nextMidnightIst - IST_OFFSET_MS;
   return Math.max(1, Math.min(86400, Math.floor((nextMidnightUtcMs - now.getTime()) / 1000)));
 }
@@ -87,6 +81,7 @@ export async function loadDailyQuiz(
   now = new Date(),
   dbOverride?: DbClient,
 ): Promise<DailyQuizPayload | null> {
+  if (!dbOverride && !process.env.DATABASE_URL) return null;
   const quizDate = istDateString(now);
   return withDb(async (db) => {
     const [quiz] = await db
@@ -94,7 +89,7 @@ export async function loadDailyQuiz(
       .from(dailyQuizzes)
       .where(eq(dailyQuizzes.quizDate, quizDate));
 
-    if (!quiz || quiz.questionIds.length === 0) return null;
+    if (!quiz || quiz.questionIds.length !== 3) return null;
 
     const rows = await db
       .select({
@@ -119,6 +114,23 @@ export async function loadDailyQuiz(
   }, dbOverride);
 }
 
+function gradeQuiz(
+  rows: readonly { id: string; correctIndex: OptionIndex }[],
+  answers: Readonly<Record<string, OptionIndex | null>>,
+) {
+  return gradeAttempt({
+    questions: rows.map((row) => ({
+      id: row.id,
+      correct_index: row.correctIndex,
+      chapterId: null,
+      section: 'daily',
+      partDVariant: null,
+    })),
+    responses: Object.fromEntries(rows.map((row) => [row.id, { sel: answers[row.id] }])),
+    marks: { correct: 2, wrong: 0 },
+    chapters: [],
+  });
+}
 export async function checkDailyQuizAnswer(
   { questionId, selected }: { questionId: string; selected: OptionIndex },
   dbOverride?: DbClient,
@@ -127,7 +139,12 @@ export async function checkDailyQuizAnswer(
     const [quizHit] = await db
       .select({ quizDate: dailyQuizzes.quizDate })
       .from(dailyQuizzes)
-      .where(sql`${questionId}::uuid = any(${dailyQuizzes.questionIds})`)
+      .where(
+        and(
+          eq(dailyQuizzes.quizDate, istDateString()),
+          sql`${questionId}::uuid = any(${dailyQuizzes.questionIds})`,
+        ),
+      )
       .limit(1);
 
     if (!quizHit) {
@@ -163,7 +180,7 @@ export async function checkDailyQuizAnswer(
       data: {
         questionId: question.id,
         selected,
-        isCorrect: selected === question.correctIndex,
+        isCorrect: gradeQuiz([question], { [questionId]: selected }).correct === 1,
         correctIndex: question.correctIndex,
         explanationEn: question.explanationEn,
         explanationHi: question.explanationHi,
@@ -191,7 +208,7 @@ export async function recordDailyQuizAttempt(
       .from(dailyQuizzes)
       .where(eq(dailyQuizzes.quizDate, quizDate));
 
-    if (!quiz || quiz.questionIds.length === 0) {
+    if (!quiz || quiz.questionIds.length !== 3) {
       return {
         ok: false,
         status: 404,
@@ -205,10 +222,19 @@ export async function recordDailyQuizAttempt(
       .from(questions)
       .where(and(inArray(questions.id, quiz.questionIds), eq(questions.status, 'published')));
 
-    let score = 0;
-    for (const question of questionRows) {
-      if (answers[question.id] === question.correctIndex) score += 2;
+    if (
+      questionRows.length !== 3 ||
+      Object.keys(answers).length !== 3 ||
+      questionRows.some((q) => answers[q.id] == null)
+    ) {
+      return {
+        ok: false,
+        status: 400,
+        code: 'INVALID_QUIZ_ANSWERS',
+        message: 'Answer all three questions in today’s quiz.',
+      };
     }
+    const { score } = gradeQuiz(questionRows, answers);
 
     const [inserted] = await db
       .insert(userDailyQuizAttempts)
@@ -229,10 +255,7 @@ export async function recordDailyQuizAttempt(
       .select({ quizDate: userDailyQuizAttempts.quizDate, score: userDailyQuizAttempts.score })
       .from(userDailyQuizAttempts)
       .where(
-        and(
-          eq(userDailyQuizAttempts.userId, userId),
-          eq(userDailyQuizAttempts.quizDate, quiz.quizDate),
-        ),
+        and(eq(userDailyQuizAttempts.userId, userId), eq(userDailyQuizAttempts.quizDate, quiz.quizDate)),
       );
 
     return {

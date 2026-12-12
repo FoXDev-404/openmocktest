@@ -3,7 +3,8 @@ import 'server-only';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DbClient } from '@/db/client';
-import { profiles, questions, userBookmarks, userTypingScores } from '@/db/schema';
+import { profiles, questions, userBookmarks, typingPassages, userTypingScores } from '@/db/schema';
+import { measureTyping, TYPING_DURATION } from '@/lib/practice';
 import { datasetSlug } from '@/lib/validators/dataset';
 import type { ServiceResult } from '@/server/attempts';
 import { withDb } from '@/server/http';
@@ -30,9 +31,12 @@ export const profilePatchSchema = z
   .refine((value) => Object.keys(value).length > 0, 'Provide at least one profile field to update.');
 
 export const typingScoreSchema = z.strictObject({
-  wpm: z.number().finite().min(0).max(250),
-  accuracy: z.number().finite().min(0).max(100),
-  duration_sec: z.number().int().min(1).max(3600),
+  passageId: z.uuid(),
+  text: z.string().max(2000),
+  elapsedMs: z
+    .int()
+    .min(1000)
+    .max(TYPING_DURATION * 1000),
 });
 
 export type BookmarkUpsertInput = z.infer<typeof bookmarkUpsertSchema>;
@@ -132,21 +136,17 @@ export async function updateProfileFields(
   if (input.part_d_choice !== undefined) updates.partDChoice = input.part_d_choice;
 
   return withDb(async (db) => {
-    const [updated] = await db
-      .update(profiles)
-      .set(updates)
-      .where(eq(profiles.id, userId))
-      .returning({
-        id: profiles.id,
-        displayName: profiles.displayName,
-        state: profiles.state,
-        category: profiles.category,
-        targetExamSlug: profiles.targetExamSlug,
-        preferredLang: profiles.preferredLang,
-        partDChoice: profiles.partDChoice,
-        role: profiles.role,
-        createdAt: profiles.createdAt,
-      });
+    const [updated] = await db.update(profiles).set(updates).where(eq(profiles.id, userId)).returning({
+      id: profiles.id,
+      displayName: profiles.displayName,
+      state: profiles.state,
+      category: profiles.category,
+      targetExamSlug: profiles.targetExamSlug,
+      preferredLang: profiles.preferredLang,
+      partDChoice: profiles.partDChoice,
+      role: profiles.role,
+      createdAt: profiles.createdAt,
+    });
 
     if (!updated) {
       return {
@@ -173,13 +173,37 @@ export async function recordTypingScore(
   dbOverride?: DbClient,
 ): Promise<ServiceResult<TypingScoreRecord>> {
   return withDb(async (db) => {
+    const [passage] = await db
+      .select({ text: typingPassages.text })
+      .from(typingPassages)
+      .where(eq(typingPassages.id, input.passageId));
+    if (!passage)
+      return { ok: false, status: 404, code: 'PASSAGE_NOT_FOUND', message: 'Typing passage not found.' };
+    if (
+      input.text.length > passage.text.length ||
+      (input.text.length < passage.text.length && input.elapsedMs < TYPING_DURATION * 1000)
+    )
+      return {
+        ok: false,
+        status: 400,
+        code: 'INVALID_TYPING_LENGTH',
+        message: 'Invalid passage length or duration.',
+      };
+    const { wpm, accuracy } = measureTyping(passage.text, input.text, input.elapsedMs);
+    if (wpm > 250)
+      return {
+        ok: false,
+        status: 400,
+        code: 'INVALID_TYPING_SPEED',
+        message: 'Typing speed exceeds the allowed range.',
+      };
     const [saved] = await db
       .insert(userTypingScores)
       .values({
         userId,
-        wpm: input.wpm.toFixed(1),
-        accuracy: input.accuracy.toFixed(2),
-        durationSec: input.duration_sec,
+        wpm: wpm.toFixed(1),
+        accuracy: accuracy.toFixed(2),
+        durationSec: Math.ceil(input.elapsedMs / 1000),
       })
       .returning({
         id: userTypingScores.id,

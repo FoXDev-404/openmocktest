@@ -1,3 +1,4 @@
+import { HOME_FOOTER_HUBS } from '@/config/exams';
 import Link from 'next/link';
 import { ROUTES, SOCIAL_ROUTES, examHubPath } from '@/config/routes';
 
@@ -29,8 +30,7 @@ export function SiteFooter() {
             </a>
 
             <p className="text-sm text-slate-400 leading-relaxed">
-              100% free exam practice built for Indian government exam aspirants. Zero logins, zero
-              paywalls.
+              100% free exam practice built for Indian government exam aspirants. Zero logins, zero paywalls.
             </p>
 
             {/* Social Icon Links */}
@@ -80,36 +80,13 @@ export function SiteFooter() {
               SSC &amp; Railway Hubs
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <Link prefetch={false} href={examHubPath('ssc-gd')} className="hover:text-white transition-colors">
-                  SSC GD Constable Mocks
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('ssc-cgl')} className="hover:text-white transition-colors">
-                  SSC CGL Tier 1 &amp; 2
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('ssc-chsl')} className="hover:text-white transition-colors">
-                  SSC CHSL (10+2) Sets
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('ssc-mts')} className="hover:text-white transition-colors">
-                  SSC MTS Practice Sets
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('rrb-ntpc')} className="hover:text-white transition-colors">
-                  RRB NTPC CBT 1 &amp; 2
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('rrb-group-d')} className="hover:text-white transition-colors">
-                  RRB Group D Mock Tests
-                </Link>
-              </li>
+              {HOME_FOOTER_HUBS.sscRailway.map(([slug, label]) => (
+                <li key={slug}>
+                  <Link href={examHubPath(slug)} className="hover:text-white transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -119,36 +96,13 @@ export function SiteFooter() {
               Police, State &amp; Banking
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <Link prefetch={false} href={examHubPath('up-police')} className="hover:text-white transition-colors">
-                  UP Police Constable
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('bihar-police')} className="hover:text-white transition-colors">
-                  Bihar Police Constable
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('delhi-police')} className="hover:text-white transition-colors">
-                  Delhi Police Executive
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('upsssc-pet')} className="hover:text-white transition-colors">
-                  UPSSSC PET Practice
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('ibps-po')} className="hover:text-white transition-colors">
-                  IBPS PO &amp; Clerk
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href={examHubPath('sbi-clerk')} className="hover:text-white transition-colors">
-                  SBI PO &amp; Clerk
-                </Link>
-              </li>
+              {HOME_FOOTER_HUBS.policeBanking.map(([slug, label]) => (
+                <li key={slug}>
+                  <Link href={examHubPath(slug)} className="hover:text-white transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -159,37 +113,37 @@ export function SiteFooter() {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link prefetch={false} href={ROUTES.typingTool} className="hover:text-white transition-colors">
+                <Link href={ROUTES.typingTool} className="hover:text-white transition-colors">
                   Free Typing Speed Test
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.dailyQuiz} className="hover:text-white transition-colors">
+                <Link href={ROUTES.dailyQuiz} className="hover:text-white transition-colors">
                   Daily Current Affairs Quiz
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.about} className="hover:text-white transition-colors">
+                <Link href={ROUTES.about} className="hover:text-white transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.contact} className="hover:text-white transition-colors">
+                <Link href={ROUTES.contact} className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.privacyPolicy} className="hover:text-white transition-colors">
+                <Link href={ROUTES.privacyPolicy} className="hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.terms} className="hover:text-white transition-colors">
+                <Link href={ROUTES.terms} className="hover:text-white transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={ROUTES.disclaimer} className="hover:text-white transition-colors">
+                <Link href={ROUTES.disclaimer} className="hover:text-white transition-colors">
                   Disclaimer
                 </Link>
               </li>

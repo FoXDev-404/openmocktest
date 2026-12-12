@@ -1,7 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { DAILY_QUIZ_QUESTIONS } from '@/config/home';
+import Image from 'next/image';
+import { useQuery } from '@tanstack/react-query';
+import { practiceCopy as c } from '@/lib/i18n';
+import { RichText } from '@/components/RichText';
+import { API_ROUTES, ROUTES } from '@/config/routes';
+import type { DailyQuizPayload, DailyQuizRecordResult, DailyQuizCheckResult } from '@/types/domain';
+import { requestData, saveIfSignedIn } from './usePractice';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -11,43 +17,110 @@ const INITIAL_SHARE_HREF =
 const DEFAULT_HEADLINE = 'Drill Completed!';
 const DEFAULT_SUBTEXT = 'Great warm-up. Challenge your study partner to beat your score.';
 
-export function DailyQuiz() {
-  const [index, setIndex] = useState(0);
-  const [marks, setMarks] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [finished, setFinished] = useState(false);
-  const [nextLabel, setNextLabel] = useState('Next Question →');
-
-  const question = DAILY_QUIZ_QUESTIONS[index] ?? DAILY_QUIZ_QUESTIONS[0];
-  if (!question) return null;
-  const answered = selected !== null;
-  const correctIndex = question.correctIndex;
-
-  function choose(optionIndex: number) {
-    if (answered) return;
-    setSelected(optionIndex);
-    if (optionIndex === correctIndex) setMarks((value) => value + 2);
-    setNextLabel(
-      index === DAILY_QUIZ_QUESTIONS.length - 1 ? 'View Final Score →' : 'Next Question →',
+export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
+  const quiz = useQuery({
+    queryKey: ['daily-quiz'],
+    queryFn: async () => {
+      try {
+        return await requestData<DailyQuizPayload>(API_ROUTES.dailyQuiz);
+      } catch (error) {
+        if (error instanceof Error && error.message === '404') return null;
+        throw error;
+      }
+    },
+    retry: false,
+    refetchOnMount: 'always',
+  });
+  const [attempt, setAttempt] = useState(0);
+  if (!quiz.data || quiz.data.questions.length !== 3)
+    return (
+      <div
+        id="daily-quiz"
+        className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7"
+      >
+        <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
+        <p role="status" className="my-4">
+          {quiz.isFetching ? c.loading : quiz.isError ? c.failed : c.noQuiz}
+        </p>
+        {!quiz.isFetching && (
+          <button className="font-bold text-blue-700" onClick={() => void quiz.refetch()}>
+            {c.retry}
+          </button>
+        )}
+      </div>
     );
-  }
+  return (
+    <QuizAttempt
+      key={quiz.data.quizDate + '-' + attempt}
+      questions={quiz.data.questions}
+      standalone={standalone}
+      reset={() => setAttempt((n) => n + 1)}
+      reload={() => void quiz.refetch()}
+    />
+  );
+}
 
-  function next() {
-    if (index < DAILY_QUIZ_QUESTIONS.length - 1) {
-      setIndex((value) => value + 1);
-      setSelected(null);
-      setNextLabel('Next Question →');
-    } else {
-      setFinished(true);
+function QuizAttempt({
+  questions,
+  standalone,
+  reset,
+  reload,
+}: {
+  questions: DailyQuizPayload['questions'];
+  standalone: boolean;
+  reset: () => void;
+  reload: () => void;
+}) {
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<DailyQuizCheckResult[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [message, setMessage] = useState('');
+  const [hi, setHi] = useState(false);
+  const question = questions[index];
+  if (!question) return null;
+  const result = answers[index];
+  const answered = !!result;
+  const selected = result?.selected;
+  const marks = answers.filter((answer) => answer.isCorrect).length * 2;
+  const nextLabel = index === questions.length - 1 ? c.finish : c.next;
+  const hindi = hi && question.textHi && question.optionsHi;
+  const passage = hindi ? (question.passageHi ?? question.passageEn) : question.passageEn;
+  const explanation = hi ? (result?.explanationHi ?? result?.explanationEn) : result?.explanationEn;
+
+  async function choose(questionId: string, optionIndex: number) {
+    if (answered || busy) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const check = await requestData<DailyQuizCheckResult>(API_ROUTES.dailyQuizCheck, {
+        questionId,
+        selected: optionIndex,
+      });
+      if (check.questionId !== questionId || check.selected !== optionIndex) throw new Error();
+      setAnswers([...answers, check]);
+    } catch (error) {
+      setMessage(c.checkFailed);
+      if (error instanceof Error && error.message === '404') reload();
+    } finally {
+      setBusy(false);
     }
   }
-
-  function reset() {
-    setIndex(0);
-    setMarks(0);
-    setSelected(null);
-    setFinished(false);
-    setNextLabel('Next Question →');
+  async function next() {
+    if (!answered || finished) return;
+    if (index < questions.length - 1) {
+      setIndex(index + 1);
+      return;
+    }
+    setFinished(true);
+    try {
+      const saved = await saveIfSignedIn<DailyQuizRecordResult>(API_ROUTES.dailyQuizRecord, {
+        answers: Object.fromEntries(answers.map((a) => [a.questionId, a.selected])),
+      });
+      if (saved?.alreadyRecorded) setMessage(c.already);
+    } catch {
+      setMessage(c.notSaved);
+    }
   }
 
   const finalHeadline = !finished
@@ -68,7 +141,7 @@ export function DailyQuiz() {
 
   const shareHref = finished
     ? `https://wa.me/?text=${encodeURIComponent(
-        `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: https://openmocktest.com/#daily-quiz`,
+        `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: https://openmocktest.com${ROUTES.dailyQuiz}`,
       )}`
     : INITIAL_SHARE_HREF;
 
@@ -82,97 +155,120 @@ export function DailyQuiz() {
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
               <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-              Daily 3-Question Rapid Quiz
+              {c.quizTitle}
             </span>
-            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
-              Can You Score 6 / 6 Today?
-            </h3>
+            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">Can You Score 6 / 6 Today?</h3>
           </div>
 
           {/* Progress Dots */}
           <div id="dailyQuizDots" className="flex items-center gap-1.5" aria-label="Quiz progress">
-            {DAILY_QUIZ_QUESTIONS.map((item, dotIndex) => {
+            {questions.map((item, dotIndex) => {
               let dotClass = 'w-2.5 h-2.5 rounded-full bg-slate-200 transition-all';
               if (finished || dotIndex < index) {
                 dotClass = 'w-2.5 h-2.5 rounded-full bg-emerald-500 transition-all';
               } else if (dotIndex === index) {
                 dotClass = 'w-6 h-2.5 rounded-full bg-blue-600 transition-all';
               }
-              return <span key={item.text} className={dotClass}></span>;
+              return <span key={item.id} className={dotClass}></span>;
             })}
           </div>
         </div>
 
+        {standalone && (
+          <button
+            type="button"
+            aria-pressed={hi}
+            onClick={() => setHi(!hi)}
+            className="mb-3 rounded-lg bg-slate-100 px-3 py-1 text-sm font-bold"
+          >
+            EN / हिंदी
+          </button>
+        )}
+        {message && (
+          <p className="mb-3 text-sm text-amber-800" role="status">
+            {message}
+          </p>
+        )}
         {/* Quiz Active View */}
         <div id="dailyQuizBody" className={finished ? 'hidden' : ''}>
           <div className="flex items-center justify-between text-xs mb-3">
-            <span
-              id="dailyQTag"
-              className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold"
-            >
-              {question.tag}
+            <span id="dailyQTag" className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+              {hi
+                ? (question.chapterNameHi ?? question.chapterNameEn ?? question.subjectKey ?? c.quiz)
+                : (question.chapterNameEn ?? question.subjectKey ?? c.quiz)}
             </span>
             <span id="dailyQCounter" className="font-mono font-semibold text-slate-500">
-              Question {index + 1} of {DAILY_QUIZ_QUESTIONS.length}
+              Question {index + 1} of {questions.length}
             </span>
           </div>
 
-          <p
+          {passage && <RichText html={passage} className="mb-3 text-sm" />}
+          {question.imageUrl && (
+            <Image
+              src={question.imageUrl}
+              alt={c.diagram}
+              width={480}
+              height={270}
+              unoptimized
+              className="mb-3 h-auto max-w-full"
+            />
+          )}
+          <div
             id="dailyQText"
             className="text-slate-900 font-semibold text-sm sm:text-base leading-relaxed mb-4 min-h-[3rem]"
           >
-            {question.text}
-          </p>
+            <RichText html={hindi ? (question.textHi ?? question.textEn) : question.textEn} />
+          </div>
 
           <div id="dailyQOptions" className="space-y-2.5">
-            {question.options.map((option, optionIndex) => {
-              let classes =
-                'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
-              if (answered) {
-                if (optionIndex === question.correctIndex) {
-                  classes =
-                    'w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
-                } else if (optionIndex === selected) {
-                  classes =
-                    'w-full text-left px-3.5 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
-                } else {
-                  classes =
-                    'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-400 text-sm font-medium flex items-center gap-3';
+            {(hindi ? (question.optionsHi ?? question.optionsEn) : question.optionsEn).map(
+              (option, optionIndex) => {
+                let classes =
+                  'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
+                if (answered) {
+                  if (optionIndex === result?.correctIndex) {
+                    classes =
+                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
+                  } else if (optionIndex === selected) {
+                    classes =
+                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
+                  } else {
+                    classes =
+                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-400 text-sm font-medium flex items-center gap-3';
+                  }
                 }
-              }
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  className={classes}
-                  disabled={answered}
-                  onClick={() => choose(optionIndex)}
-                >
-                  <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0">
-                    {OPTION_LETTERS[optionIndex]}
-                  </span>{' '}
-                  <span>{option}</span>
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={optionIndex}
+                    type="button"
+                    className={classes}
+                    disabled={answered || busy}
+                    onClick={() => choose(question.id, optionIndex)}
+                  >
+                    <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      {OPTION_LETTERS[optionIndex]}
+                    </span>{' '}
+                    <RichText html={option} />
+                  </button>
+                );
+              },
+            )}
           </div>
 
           <div
             id="dailyQFeedback"
             className={
-              answered
-                ? selected === question.correctIndex
+              answered && (result.isCorrect || explanation)
+                ? selected === result?.correctIndex
                   ? 'mt-4 p-3 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900'
                   : 'mt-4 p-3 rounded-xl text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900'
                 : 'hidden mt-4 p-3 rounded-xl text-xs leading-relaxed border'
             }
           >
-            {answered ? (
+            {answered && (result.isCorrect || explanation) ? (
               <>
-                <strong>
-                  {selected === question.correctIndex ? 'Spot on (+2 Marks)!' : 'Explanation:'}
-                </strong>{' '}
-                {question.explanation}
+                <strong>{selected === result?.correctIndex ? 'Spot on (+2 Marks)!' : 'Explanation:'}</strong>{' '}
+                {explanation && <RichText html={explanation} className="inline" />}
               </>
             ) : null}
           </div>

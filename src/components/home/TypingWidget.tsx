@@ -1,131 +1,126 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { TYPING_PASSAGE } from '@/config/home';
-import { ROUTES } from '@/config/routes';
+import { measureTyping, TYPING_DURATION } from '@/lib/practice';
+import { practiceCopy as c } from '@/lib/i18n';
+import { usePractice, saveIfSignedIn } from './usePractice';
+import { ROUTES, API_ROUTES } from '@/config/routes';
 
-const TYPING_DURATION = 30;
 const DEFAULT_STATUS_CLASS = 'text-xs text-slate-500 mt-2';
 const FINISHED_STATUS_CLASS = 'text-xs font-semibold text-emerald-700 mt-2';
 const DEFAULT_STATUS = 'Target benchmark: 35 WPM for SSC CGL/CHSL & 30 WPM for RRB NTPC.';
 
-type TypingMetrics = {
-  wpm: number;
-  accuracy: number;
-};
-
-function calculateMetrics(value: string, elapsedSeconds: number): TypingMetrics {
-  let correctChars = 0;
-  for (let index = 0; index < value.length; index++) {
-    if (value[index] === TYPING_PASSAGE[index]) correctChars++;
-  }
-  const accuracy = value.length > 0 ? Math.round((correctChars / value.length) * 100) : 100;
-  const wpm = value.length > 0 ? Math.round(correctChars / 5 / (elapsedSeconds / 60)) : 0;
-  return { wpm, accuracy };
+export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
+  const practice = usePractice();
+  const [run, setRun] = useState(0);
+  const passage = practice.data?.passage;
+  if (!passage)
+    return (
+      <div
+        id="typing"
+        className="scroll-mt-24 rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7"
+      >
+        <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.typingTitle}</h3>
+        <p className="my-4" role="status">
+          {practice.isFetching ? c.loading : practice.isError ? c.failed : c.noPassage}
+        </p>
+        {!practice.isFetching && (
+          <button className="text-blue-700 font-bold" onClick={() => void practice.refetch()}>
+            {c.retry}
+          </button>
+        )}
+      </div>
+    );
+  return (
+    <TypingRun
+      key={passage.id + '-' + run}
+      passage={passage.text}
+      id={passage.id}
+      standalone={standalone}
+      restart={() => setRun((n) => n + 1)}
+      focus={run > 0}
+    />
+  );
 }
 
-export function TypingWidget() {
+const LIMIT = TYPING_DURATION * 1000;
+function TypingRun({
+  passage,
+  id,
+  standalone,
+  restart,
+  focus,
+}: {
+  passage: string;
+  id: string;
+  standalone: boolean;
+  restart: () => void;
+  focus: boolean;
+}) {
   const [text, setText] = useState('');
-  const [metrics, setMetrics] = useState<TypingMetrics>({ wpm: 0, accuracy: 100 });
-  const [timeLeft, setTimeLeft] = useState(TYPING_DURATION);
+  const [elapsed, setElapsed] = useState(0);
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
-  const [status, setStatus] = useState(DEFAULT_STATUS);
-  const [statusClass, setStatusClass] = useState(DEFAULT_STATUS_CLASS);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const [failed, setFailed] = useState(false);
+  const start = useRef<number | null>(null);
   const textRef = useRef('');
-  const startRef = useRef<number | null>(null);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const metrics = measureTyping(passage, text, elapsed);
+  const timeLeft = Math.ceil((LIMIT - elapsed) / 1000);
+  const statusClass = finished ? FINISHED_STATUS_CLASS : DEFAULT_STATUS_CLASS;
+  const status = !finished
+    ? DEFAULT_STATUS
+    : text.length === passage.length
+      ? `Passage completed! Final Speed: ${metrics.wpm} WPM at ${metrics.accuracy}% accuracy.`
+      : `Time's up! Final Speed: ${metrics.wpm} WPM at ${metrics.accuracy}% accuracy. Click Restart to try again.`;
 
-  const finishTyping = useCallback((completed: boolean, value: string) => {
-    if (timerRef.current !== null) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-    const elapsedSeconds = startRef.current
-      ? Math.max(1, (Date.now() - startRef.current) / 1000)
-      : 1;
-    const finalMetrics = calculateMetrics(value, elapsedSeconds);
-    setMetrics(finalMetrics);
-    setFinished(true);
-    setStatusClass(FINISHED_STATUS_CLASS);
-    setStatus(
-      completed
-        ? `Passage completed! Final Speed: ${finalMetrics.wpm} WPM at ${finalMetrics.accuracy}% accuracy.`
-        : `Time's up! Final Speed: ${finalMetrics.wpm} WPM at ${finalMetrics.accuracy}% accuracy. Click Restart to try again.`,
-    );
-  }, []);
+  const finish = useCallback(
+    (value: string, elapsedMs: number) => {
+      if (start.current === null) return;
+      start.current = null;
+      setFinished(true);
+      setElapsed(elapsedMs);
+      void saveIfSignedIn(API_ROUTES.typingScore, {
+        passageId: id,
+        text: value,
+        elapsedMs: Math.max(1000, elapsedMs),
+      }).catch(() => setFailed(true));
+    },
+    [id],
+  );
 
+  useEffect(() => {
+    if (focus) inputRef.current?.focus();
+  }, [focus]);
   useEffect(() => {
     if (!started || finished) return;
-
-    timerRef.current = setInterval(() => {
-      const value = textRef.current;
-      if (startRef.current !== null) {
-        const elapsedSeconds = Math.max(1, (Date.now() - startRef.current) / 1000);
-        setMetrics(calculateMetrics(value, elapsedSeconds));
-      }
-      setTimeLeft((remaining) => Math.max(0, remaining - 1));
-    }, 1000);
-
-    return () => {
-      if (timerRef.current !== null) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [started, finished]);
-
-  useEffect(() => {
-    if (started && !finished && timeLeft === 0) {
-      finishTyping(false, textRef.current);
-    }
-  }, [finishTyping, started, finished, timeLeft]);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) clearInterval(timerRef.current);
-    };
-  }, []);
+    const timer = setInterval(() => {
+      if (start.current === null) return;
+      const ms = Date.now() - start.current;
+      if (ms >= LIMIT) finish(textRef.current, LIMIT);
+      else setElapsed(ms);
+    }, 200);
+    return () => clearInterval(timer);
+  }, [started, finished, finish]);
 
   function handleInput(event: ChangeEvent<HTMLTextAreaElement>) {
     if (finished) return;
-    const value = event.target.value;
-
-    if (!started && value.length > 0) {
-      startRef.current = Date.now();
+    const value = event.target.value.slice(0, passage.length);
+    if (start.current === null) {
+      if (!value) return;
+      start.current = Date.now();
       setStarted(true);
     }
-
+    const ms = Date.now() - start.current;
+    if (ms >= LIMIT) {
+      finish(textRef.current, LIMIT);
+      return;
+    }
     textRef.current = value;
     setText(value);
-    const elapsedSeconds = startRef.current
-      ? Math.max(1, (Date.now() - startRef.current) / 1000)
-      : 1;
-    setMetrics(calculateMetrics(value, elapsedSeconds));
-
-    if (value.length >= TYPING_PASSAGE.length) {
-      finishTyping(true, value);
-    }
+    setElapsed(ms);
+    if (value.length === passage.length) finish(value, ms);
   }
-
-  function resetTyping() {
-    if (timerRef.current !== null) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-    setText('');
-    textRef.current = '';
-    setMetrics({ wpm: 0, accuracy: 100 });
-    setTimeLeft(TYPING_DURATION);
-    setStarted(false);
-    setFinished(false);
-    setStatus(DEFAULT_STATUS);
-    setStatusClass(DEFAULT_STATUS_CLASS);
-    startRef.current = null;
-    inputRef.current?.focus();
-  }
-
   return (
     <div
       id="typing"
@@ -138,17 +133,15 @@ export function TypingWidget() {
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               SSC CHSL / CGL / RRB NTPC Skill Test
             </span>
-            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
-              Free Exam Typing Speed Test
-            </h3>
+            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.typingTitle}</h3>
           </div>
           <button
             id="typingRestartBtn"
             type="button"
             className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
-            onClick={resetTyping}
+            onClick={restart}
           >
-            Restart
+            {c.restart}
           </button>
         </div>
 
@@ -162,18 +155,14 @@ export function TypingWidget() {
             </div>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 text-center">
-            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">
-              Accuracy
-            </div>
+            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Accuracy</div>
             <div className="font-mono font-bold text-xl text-emerald-600 mt-0.5">
               <span id="typingAccuracy">{metrics.accuracy}</span>
               <span className="text-xs font-medium text-slate-400">%</span>
             </div>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 text-center">
-            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">
-              Time Left
-            </div>
+            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Time Left</div>
             <div className="font-mono font-bold text-xl text-slate-900 mt-0.5">
               <span id="typingTimer">{timeLeft}</span>
               <span className="text-xs font-medium text-slate-400">s</span>
@@ -184,10 +173,10 @@ export function TypingWidget() {
         {/* Displayed Exam Passage */}
         <div
           id="typingPassageDisplay"
-          className="p-4 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-500 select-none mb-3.5"
+          className="whitespace-pre-wrap break-words p-4 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-500 select-none mb-3.5"
           aria-label="Typing test passage"
         >
-          {TYPING_PASSAGE.split('').map((character, index) => {
+          {passage.split('').map((character, index) => {
             const typedCharacter = text[index];
             let spanClass: string | undefined;
             if (typedCharacter !== undefined) {
@@ -200,7 +189,7 @@ export function TypingWidget() {
             }
             return (
               <span key={index} className={spanClass}>
-                {character === ' ' ? '\u00A0' : character}
+                {character}
               </span>
             );
           })}
@@ -211,7 +200,8 @@ export function TypingWidget() {
           id="typingInputArea"
           ref={inputRef}
           rows={3}
-          placeholder="Start typing the passage above — timer begins on your first keystroke..."
+          maxLength={passage.length}
+          placeholder={c.start}
           spellCheck="false"
           autoComplete="off"
           autoCorrect="off"
@@ -224,17 +214,17 @@ export function TypingWidget() {
         ></textarea>
 
         <p id="typingStatusMsg" className={statusClass}>
-          {status}
+          {status} {failed && c.notSaved}
         </p>
       </div>
 
       <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-        <span className="text-xs text-slate-500">Includes 10-min &amp; 15-min exam modes</span>
+        <span className="text-xs text-slate-500">{c.timed}</span>
         <a
-          href={ROUTES.typingTool}
+          href={standalone ? ROUTES.home : ROUTES.typingTool}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors whitespace-nowrap"
         >
-          <span>Open Full Typing Portal</span>{' '}
+          <span>{standalone ? c.home : 'Open Full Typing Portal'}</span>{' '}
           <span aria-hidden="true">&rarr;</span>
         </a>
       </div>

@@ -690,7 +690,7 @@ export const legalPages = {
   ],
   privacyPolicy: [
     'Privacy Policy',
-    'Guest practice uses browser storage for progress and unsynced attempts. We send answers to the server for grading. Google sign-in uses Supabase authentication and session cookies. Your profile, saved attempts, bookmarks and chapter statistics are associated with your account. Delete your account in Dashboard settings and clear site data to remove local copies. When advertising is enabled, Google and its partners may use cookies to serve and measure ads.',
+    'Guest practice uses browser storage for progress and unsynced attempts. We send answers to the server for grading. For signed-in typing practice, the server compares your typed text with the passage. We save speed, accuracy and duration and discard the typed text. Guest typing stays in your browser. Google sign-in uses Supabase authentication and session cookies. Your profile, saved attempts, bookmarks and chapter statistics are associated with your account. Delete your account in Dashboard settings and clear site data to remove local copies. When advertising is enabled, Google and its partners may use cookies to serve and measure ads.',
   ],
   terms: [
     'Terms',
@@ -728,4 +728,26 @@ export const catalogCopy = {
   cbt2: 'CBT 2',
   minutes: 'minutes',
   questions: 'Questions',
+};
+
+export const practiceCopy = {
+  quizTitle: 'Daily 3-Question Rapid Quiz',
+  typingTitle: 'Free Exam Typing Speed Test',
+  loading: 'Loading…',
+  noQuiz: 'No daily quiz is scheduled for today.',
+  noPassage: 'No typing passage is available.',
+  failed: 'Could not load practice data.',
+  checkFailed: 'Could not check that answer. Try again.',
+  retry: 'Try again',
+  notSaved: 'Your result could not be saved.',
+  already: 'Your first attempt for today is already saved.',
+  quiz: 'Daily Quiz',
+  diagram: 'Question diagram',
+  mocks: 'Mocks',
+  restart: 'Restart',
+  timed: '30-second typing practice',
+  home: 'Home',
+  next: 'Next Question →',
+  finish: 'View Final Score →',
+  start: 'Start typing the passage above — timer begins on your first keystroke...',
 };

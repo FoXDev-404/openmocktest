@@ -129,7 +129,7 @@ export function WeeklyBanner() {
             </div>
 
             <Link
-              prefetch={false}
+
               href={mockTestPath('ssc-gd', 'full-practice-set-1')}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
             >

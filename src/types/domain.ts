@@ -43,8 +43,6 @@ export type ExamHub = {
   categoryLabel: string;
   featured: boolean;
   subtitle: string;
-  /** Card footer label until real per-hub counts come from the DB (Step 12). */
-  mockCount?: string;
   pyqTag?: string;
   trending?: boolean;
   keywords: string;
