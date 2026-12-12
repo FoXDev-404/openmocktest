@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { GuestSyncBanner } from '@/components/result/GuestSyncBanner';
@@ -13,13 +13,20 @@ import { scoreBand } from '@/lib/grading';
 import { t } from '@/lib/i18n';
 import { buildUtm } from '@/lib/utm';
 import type { UnsyncedAttempt } from '@/store/useCbtStore';
-import type { GradeResponse, Lang, PartDChoice, TestSummary } from '@/types/domain';
+import type { ExamPatternSection, GradeResponse, Lang, PartDChoice, ResultPreviews, TestSummary } from '@/types/domain';
+
+import { ChapterTable } from './ChapterTable';
+import { ResultDiagnostics } from './ResultDiagnostics';
+import { QuestionReview } from './QuestionReview';
+import { ScorecardStudio, type StudioActions } from './ScorecardStudio';
 
 export type ResultSource = 'local' | 'cloud' | 'fixture';
 
 type ResultCoreViewProps = {
   test: TestSummary;
   result: GradeResponse;
+  sections: ExamPatternSection[];
+  previews?: ResultPreviews;
   resultSource: ResultSource;
   submittedAt: string | null;
   lang: Lang;
@@ -61,6 +68,8 @@ function formatIstTimestamp(iso: string | null): string {
  */
 export function ResultCoreView({
   test,
+  sections,
+  previews,
   result,
   resultSource,
   submittedAt,
@@ -75,6 +84,8 @@ export function ResultCoreView({
   onPartDChange,
   onUnsyncedSynced,
 }: ResultCoreViewProps) {
+  const studio = useRef<StudioActions>(null);
+  const analysis = {lang,test,result,sections,previews};
   const [utmOpen, setUtmOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -417,13 +428,7 @@ export function ResultCoreView({
                 <div className="inline-flex rounded-xl shadow-sm overflow-hidden border border-[#0F2544]">
                   <button
                     type="button"
-                    onClick={() =>
-                      showToast(
-                        lang === 'hi'
-                          ? 'प्रिंट / PDF सेव बटन से स्कोरकार्ड डाउनलोड करें'
-                          : 'Use Print / Save PDF to export now; PNG studio lands in Step 9.',
-                      )
-                    }
+                    onClick={() => void studio.current?.download()}
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0F2544] hover:bg-[#16335B] text-white text-xs sm:text-sm font-bold transition-colors"
                   >
                     <svg
@@ -444,13 +449,7 @@ export function ResultCoreView({
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      showToast(
-                        lang === 'hi'
-                          ? 'कस्टमाइज़ PNG विकल्प अगले चरण में उपलब्ध होगा।'
-                          : 'Custom scorecard modal will be enabled in Step 9.',
-                      )
-                    }
+                    onClick={() => studio.current?.open()}
                     title="Customize Name, State & Preview PNG"
                     className="px-3 py-2.5 bg-[#16335B] hover:bg-[#1E4376] text-amber-300 text-xs font-bold border-l border-white/15 transition-colors"
                     data-i18n="btnCustomizePng"
@@ -1066,6 +1065,12 @@ export function ResultCoreView({
 
         {/* 4. CLS-SAFE ADSENSE SLOT #1 */}
         <ResultAdSlot lang={lang} />
+        <ChapterTable {...analysis} onToast={showToast} />
+        <ResultDiagnostics {...analysis} />
+        <ResultAdSlot lang={lang} slot="2222222222" label="Advertisement Slot 2" />
+        <QuestionReview solutions={result.solutions} lang={lang} test={test} authenticated={isAuthenticated} onToast={showToast} />
+        <ScorecardStudio {...analysis} ref={studio} authenticated={isAuthenticated} caption={fbCaption}
+          copyCaption={text => copyText(text, lang === 'hi' ? 'कैप्शन कॉपी हो गया।' : 'Caption copied.')} onToast={showToast} />
       </main>
 
       <ResultFooter lang={lang} />

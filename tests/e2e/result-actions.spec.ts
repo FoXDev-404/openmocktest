@@ -1,0 +1,50 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import { PNG } from 'pngjs';
+import { seedResultRouteMocks } from '../support/result-fixture';
+
+test('filters a result, exports the visible chapters, reviews answers and downloads a Hindi scorecard', async ({
+  page,
+}) => {
+  await seedResultRouteMocks(page);
+  await page.goto('/result/ssc-gd-full-practice-set-1/');
+  const table = page.locator('#chapterwise-tbody');
+  await expect(table.locator('tr')).toHaveCount(37);
+  await page.locator('[data-sec="B"]').click();
+  await page.locator('#chapter-search-input').fill('economy');
+  await expect(table.locator('tr')).toHaveCount(1);
+  await expect(table).toContainText('Indian Economy');
+  await expect(page.locator('#chapterwise-tfoot')).toContainText(/filtered total/i);
+  const exported = page.waitForEvent('download');
+  await page.locator('[data-i18n="btnExportCsv"]').click();
+  const csvPath = await (await exported).path();
+  if (!csvPath) throw new Error('CSV download failed');
+  const csv = await readFile(csvPath, 'utf8');
+  expect(csv.split('\r\n')).toHaveLength(3);
+  expect(csv).toContain('Indian Economy');
+  await page.locator('[data-qfilter="wrong"]').click();
+  const cards = page.locator('#question-review-list article');
+  await expect(cards).toHaveCount(4);
+  await expect(cards.first()).toContainText(/your answer/i);
+  const explanation = cards.first().locator('details');
+  await expect(explanation).not.toHaveAttribute('open', '');
+  await explanation.locator('summary').click();
+  await expect(explanation).toHaveAttribute('open', '');
+  await cards.first().getByRole('button', { name: 'Bookmark', exact: true }).click();
+  await expect(page.locator('#toast-container')).toContainText('Sign in');
+  await page.locator('#lang-btn-hi').click();
+  await page.locator('[data-i18n="btnCustomizePng"]').click();
+  await expect(page.locator('#png-modal')).toBeVisible();
+  await page.locator('#png-name-input').fill('सीमा');
+  await page.locator('#png-state-input').selectOption('Bihar');
+  await page.locator('#png-cat-input').selectOption('UR');
+  const downloading = page.waitForEvent('download');
+  await page.locator('[data-i18n="btnSavePngFile"]').click();
+  const pngPath = await (await downloading).path();
+  if (!pngPath) throw new Error('PNG download failed');
+  const png = PNG.sync.read(await readFile(pngPath));
+  expect([png.width, png.height]).toEqual([1080, 1080]);
+  expect(new Set(png.data).size).toBeGreaterThan(10);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#png-modal')).toBeHidden();
+});

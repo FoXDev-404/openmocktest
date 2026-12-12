@@ -120,7 +120,7 @@ function deriveFallbackTestSummary(
     totalQuestions,
     totalMarks,
     marksCorrect,
-    marksWrong: Number((marksCorrect * 0.25).toFixed(2)),
+    marksWrong: result?.wrong ? Number(((result.correct * marksCorrect - result.score) / result.wrong).toFixed(2)) : 0,
     cutoff: result?.cutoff ?? null,
     youtubeUrl: null,
     sourceLabel: null,
@@ -138,7 +138,6 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authLoaded, setAuthLoaded] = useState(false);
   const [partDBusy, setPartDBusy] = useState(false);
-  const [partDOverride, setPartDOverride] = useState<PartDChoice | null>(null);
 
   useEffect(() => {
     setHydrated(true);
@@ -217,7 +216,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
 
   async function handlePartDChange(choice: PartDChoice) {
     if (!activeResult || partDBusy) return;
-    if ((partDOverride ?? activeResult.partD) === choice) return;
+    if (activeResult.partD === choice) return;
 
     if (unsynced && unsynced.testSlug === testSlug && !attemptId) {
       setPartDBusy(true);
@@ -245,17 +244,15 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
           };
           saveUnsyncedAttempt(updatedUnsynced);
           setUnsynced(updatedUnsynced);
-          setPartDOverride(choice);
           return;
         }
       } catch {
-        // Fall back to local UI selection when offline.
+        // Keep the completed result when its alternate paper cannot be graded.
       } finally {
         setPartDBusy(false);
       }
     }
 
-    setPartDOverride(choice);
   }
 
   const signInHref = attemptId
@@ -396,11 +393,6 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
     );
   }
 
-  const effectiveResult: GradeResponse =
-    partDOverride !== null && partDOverride !== activeResult.partD
-      ? { ...activeResult, partD: partDOverride }
-      : activeResult;
-
   const submittedAt =
     attemptId && attemptQuery.data
       ? attemptQuery.data.submittedAt
@@ -415,7 +407,9 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
   return (
     <ResultCoreView
       test={resolvedTest}
-      result={effectiveResult}
+      sections={paperQuery.data?.sections ?? []}
+      previews={paperQuery.data?.previews}
+      result={activeResult}
       resultSource={resultSource}
       submittedAt={submittedAt}
       lang={lang}

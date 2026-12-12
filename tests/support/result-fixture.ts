@@ -3,6 +3,7 @@ import resultFixture from '../fixtures/result.json';
 import type { StoredResultPayload } from '../../src/store/useCbtStore';
 import type {
   ChapterStatus,
+  OptionIndex,
   ChapterSummary,
   ExamPatternSection,
   PaperPayload,
@@ -44,12 +45,7 @@ export function buildResultFixtureData(): {
   };
 
   const balanced = profiles.balanced;
-  const activeChapters: FixtureChapter[] = [
-    ...chapters.A,
-    ...chapters.B,
-    ...chapters.C,
-    ...chapters.D_hindi,
-  ];
+  const activeChapters: FixtureChapter[] = [...chapters.A, ...chapters.B, ...chapters.C, ...chapters.D_hindi];
 
   const marksCorrect = 2;
   const marksWrong = 0.25;
@@ -94,8 +90,7 @@ export function buildResultFixtureData(): {
   const score = Number((rightTotal * marksCorrect - wrongTotal * marksWrong).toFixed(2)) || 0;
   const totalQuestions = rightTotal + wrongTotal + unattemptedTotal;
   const totalMarks = totalQuestions * marksCorrect;
-  const accuracy =
-    attemptedTotal > 0 ? Math.round((rightTotal * 10_000) / attemptedTotal) / 100 : 0;
+  const accuracy = attemptedTotal > 0 ? Math.round((rightTotal * 10_000) / attemptedTotal) / 100 : 0;
 
   const sections: ExamPatternSection[] = [
     {
@@ -176,6 +171,40 @@ export function buildResultFixtureData(): {
       sourceLabel: 'SSC GD Latest Pattern',
       startsAt: null,
     },
+    previews: {
+      full: {
+        slug: 'ssc-gd-full-practice-set-2',
+        setSlug: 'full-practice-set-2',
+        kind: 'full',
+        titleEn: 'SSC GD Full Practice Set 2',
+        titleHi: 'SSC GD फुल प्रैक्टिस सेट 2',
+        totalQuestions: 80,
+        totalMarks: 160,
+        durationSec: 3600,
+      },
+      subjects: {
+        B: {
+          slug: 'ssc-gd-gk-sectional-set-1',
+          setSlug: 'gk-sectional-set-1',
+          kind: 'subject',
+          titleEn: 'SSC GD GK & GA Sectional Set 1 (10 Min)',
+          titleHi: 'SSC GD सामान्य ज्ञान सेक्शनल सेट 1',
+          totalQuestions: 20,
+          totalMarks: 40,
+          durationSec: 600,
+        },
+      },
+      shift: {
+        slug: 'ssc-gd-2026-feb-14-shift-1',
+        setSlug: '2026-feb-14-shift-1',
+        kind: 'pyq_shift',
+        titleEn: 'SSC GD 14 Feb 2026 Shift 1 Solved Paper',
+        titleHi: 'SSC GD 14 फरवरी 2026 शिफ्ट 1 पेपर',
+        totalQuestions: 80,
+        totalMarks: 160,
+        durationSec: 3600,
+      },
+    },
     sections,
     questions,
   };
@@ -196,8 +225,34 @@ export function buildResultFixtureData(): {
     percentile: balanced.percentile,
     scoreBand: 'mid',
     chapters: chapterSummaries,
-    solutions: [],
-    chapterLinks: null,
+    solutions: resultFixture.sampleQuestions
+      .filter((q) => !q.partDVariant || q.partDVariant === 'hindi')
+      .map((q) => ({
+        id: '00000000-0000-4000-8000-' + String(q.qNo).padStart(12, '0'),
+        externalId: String(q.qNo),
+        sectionCode: q.sec,
+        selectedIndex: q.userChoice as OptionIndex | null,
+        correctIndex: q.correctChoice as OptionIndex,
+        timeSpentSec: parseInt(q.timeSpent, 10),
+        textEn: q.textEn,
+        textHi: q.textHi,
+        optionsEn: q.optionsEn,
+        optionsHi: q.optionsHi,
+        passageEn: null,
+        passageHi: null,
+        imageUrl: null,
+        chapterNameEn: q.chapterEn,
+        chapterNameHi: q.chapterHi,
+        chapterId: null,
+        chapterSlug: null,
+        partDVariant: q.partDVariant === 'hindi' ? 'hindi' : null,
+        explanationEn: q.solEn,
+        explanationHi: q.solHi,
+        links: { short: q.ytShortUrl, doubt: q.fbDoubtUrl },
+      })),
+    chapterLinks: Object.fromEntries(
+      activeChapters.map((ch) => [ch.id, { yt_t: ch.ytSec, drill_url: ch.previewUrl }]),
+    ),
     savedAt: '2026-12-01T10:30:00.000Z',
   };
 

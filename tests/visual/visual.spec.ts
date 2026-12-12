@@ -58,12 +58,24 @@ async function screenshotLocator(
   file: string,
   mask: import('@playwright/test').Locator[],
 ): Promise<Buffer> {
-  return locator.screenshot({
+  // A fractional page offset rounds the same 130px element to 130 or 131 screenshot pixels.
+  // Align the capture origin on both pages and retain the full element and strict dimension check.
+  const previous = await locator.evaluate((el: HTMLElement) => {
+    const original = el.style.translate;
+    const rect = el.getBoundingClientRect();
+    el.style.translate = `${Math.round(rect.x) - rect.x}px ${Math.round(rect.y) - rect.y}px`;
+    return original;
+  });
+  try {
+    return await locator.screenshot({
     path: file,
     animations: 'disabled',
     caret: 'hide',
     mask,
-  });
+    });
+  } finally {
+    await locator.evaluate((el: HTMLElement, original) => { el.style.translate = original; }, previous);
+  }
 }
 
 function compareDiff(options: {
@@ -211,6 +223,12 @@ for (const spec of pages) {
             { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
             { name: 'social', selector: 'section[aria-labelledby="social-loop-heading"]' },
             { name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' },
+            { name: 'chapters', selector: '#chapterwise-section' },
+            { name: 'rankings', selector: 'section[aria-label="Diagnostics and Next Steps"] > div:first-child' },
+            { name: 'diagnostic', selector: '#weakest-diagnostic-banner' },
+            { name: 'streak', selector: '#continue-streak-grid' },
+            { name: 'ad2', selector: '[aria-label="Advertisement Slot 2"]' },
+            { name: 'review-options', selector: '#question-review-list article:first-child .grid' },
           ];
 
           await page.setViewportSize(viewport);

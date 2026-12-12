@@ -109,6 +109,9 @@ export type PublicQuestion = {
 };
 
 export type SolutionQuestion = PublicQuestion & {
+  /** Older guest results may lack the per-question response. */
+  selectedIndex?: OptionIndex | null;
+  timeSpentSec?: number;
   correctIndex: OptionIndex;
   explanationEn: string | null;
   explanationHi: string | null;
@@ -119,10 +122,16 @@ export type SolutionQuestion = PublicQuestion & {
   links: QuestionLinks | null;
 };
 
+export type PaperPreview = Pick<TestSummary, 'slug' | 'setSlug' | 'kind' | 'titleEn' | 'titleHi' | 'totalQuestions' | 'durationSec'> & {
+  totalMarks: number;
+};
+export type ResultPreviews = { full?: PaperPreview; shift?: PaperPreview; subjects: Record<string, PaperPreview> };
+
 export type PaperPayload = {
   test: TestSummary;
   sections: ExamPatternSection[];
   questions: PublicQuestion[];
+  previews?: ResultPreviews;
 };
 
 export type ChapterSummary = {

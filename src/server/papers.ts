@@ -2,7 +2,7 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 import { unstable_cache } from 'next/cache';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm';
 import type { DbClient } from '@/db/client';
 import { chapters, examSections, exams, mockTestQuestions, mockTests, questions } from '@/db/schema';
 import { withDb } from '@/server/http';
@@ -15,6 +15,7 @@ import type {
   PartDChoice,
   PublicQuestion,
   QuestionLinks,
+  ResultPreviews,
   SubjectKey,
   TestSummary,
 } from '@/types/domain';
@@ -221,8 +222,33 @@ export async function loadPublishedPaperFromDb(
       .where(and(eq(mockTestQuestions.testId, testRow.id), eq(questions.status, 'published')))
       .orderBy(asc(mockTestQuestions.position));
 
-    return buildPaperPayload(testRow, sectionRows, questionRows);
+    const previews = await loadResultPreviews(db, testRow.examId, slug);
+    return { ...buildPaperPayload(testRow, sectionRows, questionRows), previews };
   }, dbOverride);
+}
+
+/** Small, public catalog suggestions cached with the paper and invalidated on import. */
+async function loadResultPreviews(db: DbClient, examId: string, currentSlug: string): Promise<ResultPreviews> {
+  const fields = {
+    slug: mockTests.slug, setSlug: mockTests.setSlug, kind: mockTests.kind, titleEn: mockTests.titleEn,
+    titleHi: mockTests.titleHi, totalQuestions: mockTests.totalQuestions,
+    totalMarks: mockTests.totalMarks, durationSec: mockTests.durationSec,
+  };
+  const publishedPeers = and(eq(mockTests.examId, examId), eq(mockTests.isPublished, true), ne(mockTests.slug, currentSlug));
+  const papers = await db.selectDistinctOn([mockTests.kind], fields).from(mockTests)
+    .where(and(publishedPeers, inArray(mockTests.kind, ['full','pyq_shift'])))
+    .orderBy(mockTests.kind, sql`case when ${mockTests.slug} > ${currentSlug} then 0 else 1 end`, mockTests.slug);
+  const subjects = await db.selectDistinctOn([examSections.code], { ...fields, section: examSections.code })
+    .from(mockTests).innerJoin(mockTestQuestions, eq(mockTestQuestions.testId, mockTests.id))
+    .innerJoin(examSections, eq(examSections.id, mockTestQuestions.sectionId))
+    .where(and(publishedPeers, eq(mockTests.kind,'subject')))
+    .orderBy(examSections.code, mockTests.slug);
+  const previews: ResultPreviews = { subjects: {} };
+  for (const paper of papers) {
+    previews[paper.kind === 'full' ? 'full' : 'shift'] = { ...paper, totalMarks: Number(paper.totalMarks) };
+  }
+  for (const paper of subjects) previews.subjects[paper.section] = { ...paper, totalMarks: Number(paper.totalMarks) };
+  return previews;
 }
 
 export function getCachedPaperBySlug(slug: string): Promise<PaperPayload | null> {

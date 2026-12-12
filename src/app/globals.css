@@ -280,3 +280,17 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+#weakest-diagnostic-banner {
+  font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+section[aria-label="Diagnostics and Next Steps"] h3 {
+  font-family: system-ui, var(--font-devanagari), sans-serif;
+}
+
+@media print {
+  .print-chapters main > :not(#chapterwise-section),
+  .print-chapters header, .print-chapters footer { display: none !important; }
+  .print-chapters #chapterwise-result-table { min-width: 0; }
+}

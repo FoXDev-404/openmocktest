@@ -116,6 +116,8 @@ export function gradeAndBuild({
 
   const solutions: SolutionQuestion[] = activeQuestions.map((question) => ({
     ...toPublicQuestion(question),
+    selectedIndex: normalizedResponses[question.id]?.sel ?? null,
+    timeSpentSec: normalizedResponses[question.id]?.t ?? 0,
     correctIndex: question.correctIndex,
     explanationEn: question.explanationEn,
     explanationHi: question.explanationHi,

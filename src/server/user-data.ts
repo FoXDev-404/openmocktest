@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DbClient } from '@/db/client';
 import { profiles, questions, userBookmarks, userTypingScores } from '@/db/schema';
@@ -65,7 +65,7 @@ export async function upsertBookmark(
       .values({ userId, questionId: input.questionId, note })
       .onConflictDoUpdate({
         target: [userBookmarks.userId, userBookmarks.questionId],
-        set: { note },
+        set: { note: input.note === undefined ? sql`${userBookmarks.note}` : note },
       })
       .returning({
         id: userBookmarks.id,
