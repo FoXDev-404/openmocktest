@@ -4,6 +4,7 @@ import {
   computePaperHash,
   filterQuestionsForPartD,
   formatCountdown,
+  formatMarkNumber,
   formatQuestionStopwatch,
   paletteCounts,
   paletteState,
@@ -57,6 +58,8 @@ describe('remainingSeconds and formatters', () => {
     expect(formatQuestionStopwatch(0)).toBe('00s');
     expect(formatQuestionStopwatch(7)).toBe('07s');
     expect(formatQuestionStopwatch(85)).toBe('85s');
+    expect(formatMarkNumber(1 / 3)).toBe('1/3');
+    expect(formatMarkNumber(0.25)).toBe('0.25');
   });
 });
 
@@ -93,6 +96,7 @@ describe('Part D filtering, paper hash, and section breakdown', () => {
       slug: 'ssc-gd-set-1',
       setSlug: 'set-1',
       examSlug: 'ssc-gd',
+      language: null,
       examNameEn: 'SSC GD',
       examNameHi: 'एसएससी जीडी',
       titleEn: 'Set 1',
@@ -158,6 +162,10 @@ describe('Part D filtering, paper hash, and section breakdown', () => {
     });
     expect(hash1).toMatch(/^[0-9a-f]{8}$/);
     expect(hash2).not.toBe(hash1);
+    expect(computePaperHash({
+      ...samplePaper,
+      test: { ...samplePaper.test, language: 'hi' },
+    })).not.toBe(hash1);
   });
 
   it('builds sequential section breakdown rows from PaperPayload sections', () => {

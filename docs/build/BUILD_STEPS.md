@@ -226,16 +226,16 @@ select tablename, policyname, roles, cmd from pg_policies where schemaname='publ
 **Build**
 - `src/lib/validators/dataset.ts` (zod). Reject with a list of `path: message` errors. Rules: exactly 4 options per language present; `correct_index` 0..3; `external_id` unique in file; every `section` and `chapter_slug` exists; per-section counts match `count` (per variant when `variants` is set); `part_d_variant` only in sections with `variants`; `image_url` must be https on the R2 host; Hindi optional except where the section's subject is `hindi`.
 - `src/lib/sanitize.ts`: sanitize-html with the AGENTS.md allow-list, applied to text, options, passage, explanation.
-- `data/scripts/import-dataset.ts` (run with `tsx`): `npm run import -- <file>` and `npm run import:dry -- <file>` (validate + sanitize + summary, no DB writes). One transaction. Upsert chapters by slug and questions by `external_id` (`ON CONFLICT (external_id) DO UPDATE`). Rebuild `mock_test_questions` for that test. Status becomes `published` only with `--publish`.
+- `data/scripts/import-dataset.ts` (run with `tsx`): accepts one normalized v1 JSON file or the CEN 06/2025 NTPC dataset folder. Folder mode validates every native paper, preserves source order and answer indices, keeps English and Hindi papers separate, and imports the collection in one transaction. Upsert chapters by slug and questions by `external_id`; rebuild `mock_test_questions` in source order. New imports are drafts unless `--publish` is supplied. The old sample dataset under `data/datasets/` was removed; its validator fixture is now `tests/fixtures/valid-dataset.json`.
+- The NTPC adapter stores a paper's fixed language on `mock_tests`, permits question content to be null for the other language, and stores the one-third penalty at 10 decimal places. Apply `src/db/migrations/0002_ntpc_language_and_precision.sql` before importing.
 - After a real import, call `POST $NEXT_PUBLIC_SITE_URL/api/admin/revalidate` (header `x-admin-secret`) with tags `catalog` and `mock:<slug>`. If the env is missing, warn and continue.
 - `src/app/api/admin/revalidate/route.ts`: constant-time secret check, then `revalidateTag`. The only admin route; it keeps sanitize-html and the importer out of the Worker bundle.
-- Seed fixture `data/datasets/ssc-gd-full-set-1.json`: **20 original sample questions you write yourself** (5 each for Parts A to D, both languages, Part D in both variants). Test fixtures only, `source` = null. Double-check each `correct_index` by hand. Do not copy from any book or website.
-- `data/datasets/README.md`: the format above, in short.
-- `tests/unit/dataset-validator.test.ts`: valid file passes; one failing case per rule; sanitizer strips `<script>`, `onclick`, and `style`.
+- `tests/fixtures/valid-dataset.json`: a minimal test-only normalized dataset; it is not published/imported.
+- `tests/unit/dataset-validator.test.ts` and `tests/unit/dataset-adapter.test.ts`: validate the normalized schema and representative real English/Hindi source papers.
 
 **Verify**
 ```bash
-npm run test && npm run import:dry -- ./data/datasets/ssc-gd-full-set-1.json && npm run typecheck
+npm run test && npm run import:dry -- data/RRB-NTPC-Graduate-CBT1-Dataset-CEN-06-2025-With-Explanations && npm run typecheck
 ```
 
 ---

@@ -398,11 +398,11 @@ export function ResultCoreView({
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
                   <span className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200">
                     <span className="text-emerald-700 font-bold" data-i18n="schemeRight">
-                      {`+${test.marksCorrect.toFixed(2)} ${lang === 'hi' ? 'सही' : 'Right'}`}
+                      {`+${formatMarkNumber(test.marksCorrect)} ${lang === 'hi' ? 'सही' : 'Right'}`}
                     </span>
                     <span className="text-slate-300">|</span>
                     <span className="text-rose-700 font-bold" data-i18n="schemeWrong">
-                      {`-${test.marksWrong.toFixed(2)} ${lang === 'hi' ? 'गलत' : 'Wrong'}`}
+                      {`-${formatMarkNumber(test.marksWrong)} ${lang === 'hi' ? 'गलत' : 'Wrong'}`}
                     </span>
                     <span className="text-slate-300">|</span>
                     <span data-i18n="schemeQs">

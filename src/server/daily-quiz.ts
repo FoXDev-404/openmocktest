@@ -34,9 +34,9 @@ export function secondsUntilMidnightIst(now = new Date()): number {
 
 export type DailyQuizQuestionRow = {
   id: string;
-  textEn: string;
+  textEn: string | null;
   textHi: string | null;
-  optionsEn: string[];
+  optionsEn: string[] | null;
   optionsHi: string[] | null;
   passageEn: string | null;
   passageHi: string | null;

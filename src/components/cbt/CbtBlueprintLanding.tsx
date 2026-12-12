@@ -9,6 +9,7 @@ import {
   formatMarkNumber,
   type SectionBreakdownRow,
 } from '@/lib/cbt';
+import { t } from '@/lib/i18n';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
 
@@ -463,16 +464,29 @@ export function CbtBlueprintLanding({
                     <span className="font-medium text-slate-300">
                       Exam Language:{' '}
                       <strong id="hero-lang-label" className="text-white">
-                        {lang === 'hi' ? 'Hindi + English' : 'English + Hindi'}
+                        {test.language === 'hi'
+                          ? t(lang, 'cbtHindiOnly')
+                          : test.language === 'en'
+                            ? t(lang, 'cbtEnglishOnly')
+                            : lang === 'hi'
+                              ? 'Hindi + English'
+                              : 'English + Hindi'}
                       </strong>
                     </span>
                     <button
                       id="hero-lang-toggle"
                       type="button"
+                      disabled={test.language !== null}
                       onClick={onToggleLang}
-                      className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25"
+                      className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {lang === 'en' ? 'Default: EN ⇄ HI' : 'Default: हिंदी ⇄ EN'}
+                      {test.language === 'hi'
+                        ? t(lang, 'cbtHindiOnly')
+                        : test.language === 'en'
+                          ? t(lang, 'cbtEnglishOnly')
+                          : lang === 'en'
+                            ? 'Default: EN ⇄ HI'
+                            : 'Default: हिंदी ⇄ EN'}
                     </button>
                   </div>
 

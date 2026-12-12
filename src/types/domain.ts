@@ -64,6 +64,7 @@ export type TestSummary = {
   slug: string;
   setSlug: string;
   examSlug: string;
+  language: Lang | null;
   examNameEn: string;
   examNameHi: string;
   titleEn: string;
@@ -96,9 +97,9 @@ export type PublicQuestion = {
   id: string;
   externalId: string;
   sectionCode: string;
-  textEn: string;
+  textEn: string | null;
   textHi: string | null;
-  optionsEn: string[];
+  optionsEn: string[] | null;
   optionsHi: string[] | null;
   passageEn: string | null;
   passageHi: string | null;
@@ -243,9 +244,9 @@ export type DashboardSummary = {
 
 export type DailyQuizPublicQuestion = {
   id: string;
-  textEn: string;
+  textEn: string | null;
   textHi: string | null;
-  optionsEn: string[];
+  optionsEn: string[] | null;
   optionsHi: string[] | null;
   passageEn: string | null;
   passageHi: string | null;

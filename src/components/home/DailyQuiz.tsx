@@ -84,9 +84,13 @@ function QuizAttempt({
   const selected = result?.selected;
   const marks = answers.filter((answer) => answer.isCorrect).length * 2;
   const nextLabel = index === questions.length - 1 ? c.finish : c.next;
-  const hindi = hi && question.textHi && question.optionsHi;
-  const passage = hindi ? (question.passageHi ?? question.passageEn) : question.passageEn;
-  const explanation = hi ? (result?.explanationHi ?? result?.explanationEn) : result?.explanationEn;
+  const hindi = hi && Boolean(question.textHi && question.optionsHi);
+  const passage = hindi
+    ? question.passageHi ?? question.passageEn
+    : question.passageEn ?? question.passageHi;
+  const explanation = hi
+    ? result?.explanationHi ?? result?.explanationEn
+    : result?.explanationEn ?? result?.explanationHi;
 
   async function choose(questionId: string, optionIndex: number) {
     if (answered || busy) return;
@@ -217,11 +221,18 @@ function QuizAttempt({
             id="dailyQText"
             className="text-slate-900 font-semibold text-sm sm:text-base leading-relaxed mb-4 min-h-[3rem]"
           >
-            <RichText html={hindi ? (question.textHi ?? question.textEn) : question.textEn} />
+            <RichText
+              html={(hindi
+                ? question.textHi ?? question.textEn
+                : question.textEn ?? question.textHi) ?? ''}
+            />
           </div>
 
           <div id="dailyQOptions" className="space-y-2.5">
-            {(hindi ? (question.optionsHi ?? question.optionsEn) : question.optionsEn).map(
+            {(hindi
+              ? question.optionsHi ?? question.optionsEn
+              : question.optionsEn ?? question.optionsHi ?? []
+            )?.map(
               (option, optionIndex) => {
                 let classes =
                   'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';

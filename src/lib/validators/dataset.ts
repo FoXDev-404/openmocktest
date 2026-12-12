@@ -10,8 +10,8 @@ const variant = z.enum(['hindi', 'english']);
 const webUrl = z.url({ protocol: /^https?$/ });
 const whole = z.int().min(1).max(32767);
 const marks = z.number().min(0).max(99.99).refine(
-  (value) => value === Number(value.toFixed(2)),
-  'The current database stores marks to two decimal places. Supply an exact value at that precision.',
+  (value) => value === Number(value.toFixed(10)),
+  'Marks may have at most ten decimal places.',
 );
 const richText = z.string().transform(sanitizeRichText);
 const requiredRichText = richText.refine(
@@ -43,8 +43,8 @@ const question = z.strictObject({
   external_id: label,
   section: code,
   chapter_slug: datasetSlug,
-  text: z.strictObject({ en: requiredRichText, hi: requiredRichText.nullish() }),
-  options: z.strictObject({ en: options, hi: options.nullish() }),
+  text: z.strictObject({ en: requiredRichText.nullish(), hi: requiredRichText.nullish() }),
+  options: z.strictObject({ en: options.nullish(), hi: options.nullish() }),
   correct_index: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   explanation: optionalTranslation.nullish(),
   passage: optionalTranslation.nullish(),
@@ -71,6 +71,7 @@ const dataset = z.strictObject({
     title_en: label,
     title_hi: label,
     duration_sec: z.int().min(1).max(2147483647),
+    language: z.enum(['en', 'hi']).nullish(),
     marks_correct: marks.refine((value) => value > 0, 'Correct marks must be positive.'),
     marks_wrong: marks,
     cutoff: z.record(z.string(), z.number().nonnegative()).nullish(),
@@ -140,8 +141,18 @@ export function validateDataset(input: unknown, r2PublicBaseUrl?: string) {
       const countKey = `${item.section}:${item.part_d_variant ?? ''}`;
       counts.set(countKey, (counts.get(countKey) ?? 0) + 1);
       const hindiRequired = definition.subject_key === 'hindi';
-      if (!item.text.hi && (hindiRequired || item.options.hi)) issue([...path, 'text', 'hi'], 'Hindi question text is required.');
-      if (!item.options.hi && (hindiRequired || item.text.hi)) issue([...path, 'options', 'hi'], 'Four Hindi options are required.');
+      const requiredLanguage = file.test.language ?? (hindiRequired ? 'hi' : 'en');
+      if (!item.text[requiredLanguage]) {
+        issue([...path, 'text', requiredLanguage], `${requiredLanguage.toUpperCase()} question text is required for this test.`);
+      }
+      if (!item.options[requiredLanguage]) {
+        issue([...path, 'options', requiredLanguage], `Four ${requiredLanguage.toUpperCase()} options are required for this test.`);
+      }
+      for (const lang of ['en', 'hi'] as const) {
+        if (Boolean(item.text[lang]) !== Boolean(item.options[lang])) {
+          issue([...path, 'options', lang], `Text and four options must both be supplied for ${lang.toUpperCase()}.`);
+        }
+      }
     }
 
     for (const [index, item] of file.test.sections.entries()) {

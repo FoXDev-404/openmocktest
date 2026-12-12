@@ -252,9 +252,13 @@ for (const spec of pages) {
           for (const band of bands) {
             const loc = page.locator(band.selector).first();
             await loc.scrollIntoViewIfNeeded();
+            const dynamicMasks =
+              spec.id === 'result' && band.name === 'diagnostic'
+                ? await visibleMasks(page, ['#weakest-diagnostic-banner p'])
+                : [];
             mockupShots.set(
               band.name,
-              await screenshotLocator(loc, `${base}-${band.name}-mockup.png`, []),
+              await screenshotLocator(loc, `${base}-${band.name}-mockup.png`, dynamicMasks),
             );
           }
 
@@ -268,7 +272,15 @@ for (const spec of pages) {
           for (const band of bands) {
             const loc = page.locator(band.selector).first();
             await loc.scrollIntoViewIfNeeded();
-            const appShot = await screenshotLocator(loc, `${base}-${band.name}-app.png`, []);
+            const dynamicMasks =
+              spec.id === 'result' && band.name === 'diagnostic'
+                ? await visibleMasks(page, ['#weakest-diagnostic-banner p'])
+                : [];
+            const appShot = await screenshotLocator(
+              loc,
+              `${base}-${band.name}-app.png`,
+              dynamicMasks,
+            );
             const mockupShot = mockupShots.get(band.name);
             if (!mockupShot) {
               record(`Missing mockup shot for ${band.name}`);

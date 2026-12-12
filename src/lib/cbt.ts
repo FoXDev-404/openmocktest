@@ -138,6 +138,7 @@ export function filterQuestionsForPartD(
 export function computePaperHash(paper: PaperPayload): string {
   const signature = JSON.stringify({
     slug: paper.test.slug,
+    language: paper.test.language,
     durationSec: paper.test.durationSec,
     marksCorrect: paper.test.marksCorrect,
     marksWrong: paper.test.marksWrong,
@@ -155,6 +156,7 @@ export function computePaperHash(paper: PaperPayload): string {
 
 export function formatMarkNumber(value: number): string {
   if (Number.isInteger(value)) return String(value);
+  if (Math.abs(value - 1 / 3) < 1e-10) return '1/3';
   return value.toFixed(2);
 }
 

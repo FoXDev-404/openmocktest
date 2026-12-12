@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "exam_slug": "fixture-exam",
+  "chapters": [
+    {
+      "slug": "basic-reasoning",
+      "subject_key": "reasoning",
+      "name_en": "Basic Reasoning",
+      "name_hi": "सामान्य तर्कशक्ति"
+    }
+  ],
+  "test": {
+    "slug": "fixture-exam-full-set-1",
+    "set_slug": "full-set-1",
+    "kind": "full",
+    "title_en": "Fixture Exam Set 1",
+    "title_hi": "परीक्षा सेट 1",
+    "duration_sec": 3600,
+    "marks_correct": 2,
+    "marks_wrong": 0.25,
+    "sections": [
+      {
+        "code": "A",
+        "subject_key": "reasoning",
+        "name_en": "Reasoning",
+        "name_hi": "तर्कशक्ति",
+        "topics_en": "Basic Reasoning",
+        "topics_hi": "सामान्य तर्कशक्ति",
+        "count": 1
+      }
+    ]
+  },
+  "questions": [
+    {
+      "external_id": "fixture-question-001",
+      "section": "A",
+      "chapter_slug": "basic-reasoning",
+      "text": {
+        "en": "Which number comes next: 2, 4, 6, ?",
+        "hi": "अगली संख्या कौन सी है: 2, 4, 6, ?"
+      },
+      "options": {
+        "en": ["7", "8", "9", "10"],
+        "hi": ["7", "8", "9", "10"]
+      },
+      "correct_index": 1,
+      "source": null
+    }
+  ]
+}

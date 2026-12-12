@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import fixture from '../../data/datasets/ssc-gd-full-set-1.json';
+import fixture from '../fixtures/valid-dataset.json';
 import { validateDataset } from '@/lib/validators/dataset';
 
 const r2Base = 'https://assets.openmocktest.example/questions/';
@@ -18,14 +18,12 @@ function issuePaths(input: unknown, imageBase?: string) {
 }
 
 describe('dataset validator', () => {
-  it('validates the fixture and counts both Part D variants separately', () => {
+  it('validates a bilingual dataset fixture', () => {
     const parsed = validateDataset(fixture);
     expect(parsed.success).toBe(true);
     if (!parsed.success) throw parsed.error;
-    expect(parsed.data.questions).toHaveLength(25);
-    expect(parsed.data.test.sections.reduce((total, section) => total + section.count, 0)).toBe(20);
-    expect(parsed.data.questions.filter((item) => item.part_d_variant === 'hindi')).toHaveLength(5);
-    expect(parsed.data.questions.filter((item) => item.part_d_variant === 'english')).toHaveLength(5);
+    expect(parsed.data.questions).toHaveLength(1);
+    expect(parsed.data.test.sections.reduce((total, section) => total + section.count, 0)).toBe(1);
   });
 
   it.each([
@@ -33,14 +31,10 @@ describe('dataset validator', () => {
     [updateQuestion({ options: { en: ['a', 'b', 'c'] } }), 'questions.0.options.en'],
     [updateQuestion({ options: { en: ['a', 'b', 'c', 'd'], hi: ['क', 'ख', 'ग', 'घ', 'ङ'] } }), 'questions.0.options.hi'],
     [updateQuestion({ correct_index: 4 }), 'questions.0.correct_index'],
-    [updateQuestion({ external_id: 'ssc-gd-fixture-002' }), 'questions.1.external_id'],
+    [{ ...fixture, questions: [...fixture.questions, { ...fixture.questions[0], external_id: 'fixture-question-001' }] }, 'questions.1.external_id'],
     [updateQuestion({ section: 'C' }), 'test.sections.0.count'],
     [updateQuestion({ chapter_slug: 'missing-chapter' }), 'questions.0.chapter_slug'],
     [updateQuestion({ part_d_variant: 'hindi' }), 'questions.0.part_d_variant'],
-    [updateQuestion({ part_d_variant: null }, 15), 'questions.15.part_d_variant'],
-    [updateQuestion({ part_d_variant: 'english' }, 15), 'test.sections.3.count'],
-    [updateQuestion({ text: { en: 'Text' } }, 15), 'questions.15.text.hi'],
-    [updateQuestion({ options: { en: ['a', 'b', 'c', 'd'] } }, 15), 'questions.15.options.hi'],
     [updateQuestion({ image_url: 'not a URL' }), 'questions.0.image_url'],
     [updateQuestion({ image_url: 'http://assets.openmocktest.example/q.png' }), 'questions.0.image_url'],
     [updateQuestion({ image_url: 'https://different.example/q.png' }), 'questions.0.image_url'],
@@ -55,8 +49,44 @@ describe('dataset validator', () => {
   });
 
   it('accepts a question without Hindi outside Hindi sections', () => {
-    const file = updateQuestion({ text: { en: 'Example' }, options: { en: ['a', 'b', 'c', 'd'] } });
+    const file = updateQuestion({
+      text: { en: 'Example', hi: null },
+      options: { en: ['a', 'b', 'c', 'd'], hi: null },
+    });
     expect(validateDataset(file).success).toBe(true);
+  });
+
+  it('requires Hindi content in Hindi subject sections', () => {
+    const file = {
+      ...fixture,
+      test: {
+        ...fixture.test,
+        sections: fixture.test.sections.map((section) => ({ ...section, subject_key: 'hindi' })),
+      },
+      questions: fixture.questions.map((question) => ({
+        ...question,
+        text: { en: 'Example', hi: null },
+        options: { en: ['a', 'b', 'c', 'd'], hi: null },
+      })),
+    };
+    expect(issuePaths(file)).toContain('questions.0.text.hi');
+  });
+
+  it('accepts one-language papers when the test language is declared', () => {
+    const file = {
+      ...fixture,
+      test: { ...fixture.test, language: 'hi' },
+      questions: fixture.questions.map((question) => ({
+        ...question,
+        text: { en: null, hi: question.text.hi },
+        options: { en: null, hi: question.options.hi },
+      })),
+    };
+    expect(validateDataset(file).success).toBe(true);
+    expect(issuePaths({
+      ...file,
+      questions: [{ ...file.questions[0], text: { en: null, hi: null }, options: { en: null, hi: null } }],
+    })).toContain('questions.0.text.hi');
   });
 
   it('accepts images on the configured HTTPS host and rejects images without a configured host', () => {
@@ -65,9 +95,10 @@ describe('dataset validator', () => {
     expect(issuePaths(file)).toContain('questions.0.image_url');
   });
 
-  it('rejects penalties the database would round', () => {
-    const test = { ...fixture.test, marks_wrong: 1 / 3 };
-    expect(issuePaths({ ...fixture, test })).toContain('test.marks_wrong');
+  it('accepts one-third penalties at database precision and rejects excess precision', () => {
+    const test = { ...fixture.test, marks_wrong: Number((1 / 3).toFixed(10)) };
+    expect(validateDataset({ ...fixture, test }).success).toBe(true);
+    expect(issuePaths({ ...fixture, test: { ...test, marks_wrong: 1 / 3 } })).toContain('test.marks_wrong');
   });
 
   it('sanitizes question text, both option lists, passage, and explanation', () => {
@@ -82,14 +113,14 @@ describe('dataset validator', () => {
     if (!parsed.success) throw parsed.error;
     const [item] = parsed.data.questions;
     expect(item?.text).toEqual({ en: '<strong>Text</strong>', hi: '<strong>Text</strong>' });
-    expect(item?.options.en[0]).toBe('<strong>Text</strong>');
+    expect(item?.options.en?.[0]).toBe('<strong>Text</strong>');
     expect(item?.options.hi?.[0]).toBe('<strong>Text</strong>');
     expect(item?.passage).toEqual({ en: '<strong>Text</strong>', hi: null });
     expect(item?.explanation).toEqual({ en: '<strong>Text</strong>', hi: '' });
   });
 
   it('rejects a required question stem emptied by sanitization', () => {
-    const file = updateQuestion({ text: { en: '<script>only code</script>' } });
+    const file = updateQuestion({ text: { en: '<script>only code</script>', hi: 'हिंदी' } });
     expect(issuePaths(file)).toContain('questions.0.text.en');
   });
 });

@@ -81,6 +81,7 @@ describe('public payload stripping', () => {
         slug: 'ssc-gd-full-practice-set-1',
         setSlug: 'full-practice-set-1',
         examSlug: 'ssc-gd',
+        language: null,
         examNameEn: 'SSC GD',
         examNameHi: 'एसएससी जीडी',
         titleEn: 'SSC GD Set 1',
@@ -119,6 +120,50 @@ describe('public payload stripping', () => {
     expect(serialized).not.toContain('correct_index');
     expect(serialized).not.toContain('explanation');
     expect(serialized).not.toContain('2 + 2 = 4');
+  });
+
+  it('preserves a paper language and nullable single-language question fields', () => {
+    const payload = buildPaperPayload(
+      {
+        slug: 'rrb-ntpc-graduate-2026-03-16-shift-1-hi',
+        setSlug: 'graduate-2026-03-16-shift-1-hi',
+        examSlug: 'rrb-ntpc',
+        language: 'hi',
+        examNameEn: 'RRB NTPC',
+        examNameHi: 'RRB NTPC',
+        titleEn: 'RRB NTPC Shift 1 Hindi',
+        titleHi: 'आरआरबी एनटीपीसी शिफ्ट 1 हिंदी',
+        kind: 'pyq_shift',
+        durationSec: 5400,
+        totalQuestions: 1,
+        totalMarks: '100.00',
+        marksCorrect: '1.00',
+        marksWrong: '0.3333333333',
+        cutoffJson: null,
+        youtubeUrl: null,
+        sourceLabel: null,
+        startsAt: null,
+      },
+      [],
+      [{
+        id: '44444444-4444-4444-8444-444444444444',
+        externalId: 'ntpc-hi-q1',
+        sectionCode: 'A',
+        textEn: null,
+        textHi: 'अगली संख्या कौन सी है?',
+        optionsEn: null,
+        optionsHi: ['7', '8', '9', '10'],
+        passageEn: null,
+        passageHi: null,
+        imageUrl: null,
+        partDVariant: null,
+      }],
+    );
+
+    expect(payload.test.language).toBe('hi');
+    expect(payload.test.marksWrong).toBe(0.3333333333);
+    expect(payload.questions[0]?.textEn).toBeNull();
+    expect(payload.questions[0]?.optionsEn).toBeNull();
   });
 
   it('never leaks correct_index or explanation in DailyQuizPayload', () => {

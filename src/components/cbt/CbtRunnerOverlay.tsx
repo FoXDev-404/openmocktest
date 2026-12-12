@@ -14,6 +14,7 @@ import {
   remainingSeconds,
   type PaletteStatus,
 } from '@/lib/cbt';
+import { t } from '@/lib/i18n';
 import {
   saveResultToStorage,
   saveUnsyncedAttempt,
@@ -375,7 +376,7 @@ export function CbtRunnerOverlay({
   const questionHtml = currentQuestion
     ? lang === 'hi' && currentQuestion.textHi
       ? currentQuestion.textHi
-      : currentQuestion.textEn
+      : currentQuestion.textEn ?? currentQuestion.textHi ?? ''
     : '';
 
   const passageHtml = currentQuestion
@@ -387,7 +388,7 @@ export function CbtRunnerOverlay({
   const optionsHtml = currentQuestion
     ? lang === 'hi' && currentQuestion.optionsHi && currentQuestion.optionsHi.length === 4
       ? currentQuestion.optionsHi
-      : currentQuestion.optionsEn
+    : currentQuestion.optionsEn ?? currentQuestion.optionsHi ?? []
     : [];
 
   const isPyqTest =
@@ -465,7 +466,9 @@ export function CbtRunnerOverlay({
             <button
               id="cbt-lang-btn"
               type="button"
+              disabled={paper.test.language !== null}
               onClick={() => {
+                if (paper.test.language) return;
                 onToggleLang();
                 showToast(
                   lang === 'en'
@@ -473,9 +476,15 @@ export function CbtRunnerOverlay({
                     : 'Switched CBT language to English',
                 );
               }}
-              className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25"
+              className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {lang === 'en' ? 'EN / हिंदी' : 'हिंदी / EN'}
+              {paper.test.language === 'hi'
+                ? t(lang, 'cbtHindiOnly')
+                : paper.test.language === 'en'
+                  ? t(lang, 'cbtEnglishOnly')
+                  : lang === 'en'
+                    ? 'EN / हिंदी'
+                    : 'हिंदी / EN'}
             </button>
             <div
               className={

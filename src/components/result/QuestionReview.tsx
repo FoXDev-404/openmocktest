@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { API_ROUTES } from '@/config/routes';
 import { RichText } from '@/components/RichText';
+import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
 import type { Lang, SolutionQuestion, TestSummary } from '@/types/domain';
 import { partLabel } from './ChapterTable';
@@ -145,22 +146,22 @@ function ReviewCard({
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const hi = lang === 'hi';
-  const qText = (hi && q.textHi) || q.textEn;
-  const opts = hi ? (q.optionsHi ?? q.optionsEn) : q.optionsEn;
-  const sol = hi ? q.explanationHi : q.explanationEn;
-  const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn;
+  const qText = (hi ? q.textHi ?? q.textEn : q.textEn ?? q.textHi) ?? '';
+  const opts = (hi ? q.optionsHi ?? q.optionsEn : q.optionsEn ?? q.optionsHi) ?? [];
+  const sol = hi ? q.explanationHi ?? q.explanationEn : q.explanationEn ?? q.explanationHi;
+  const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn ?? q.passageHi;
   const chap = hi ? q.chapterNameHi : q.chapterNameEn;
   const kind = status(q);
   const pill =
     kind === 'right'
       ? [
           'bg-emerald-50 text-emerald-700 border-emerald-200',
-          '✓ ' + t(lang, 'lblRight') + ' (+' + test.marksCorrect.toFixed(2) + ')',
+          '✓ ' + t(lang, 'lblRight') + ' (+' + formatMarkNumber(test.marksCorrect) + ')',
         ]
       : kind === 'wrong'
         ? [
             'bg-rose-50 text-rose-700 border-rose-200',
-            '✗ ' + t(lang, 'lblWrong') + ' (-' + test.marksWrong.toFixed(2) + ')',
+            '✗ ' + t(lang, 'lblWrong') + ' (-' + formatMarkNumber(test.marksWrong) + ')',
           ]
         : [
             'bg-slate-100 text-slate-600 border-slate-200',

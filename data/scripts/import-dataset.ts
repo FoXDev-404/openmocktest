@@ -1,250 +1,457 @@
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
-import { parseArgs } from 'node:util';
-import { eq, sql } from 'drizzle-orm';
-import { API_ROUTES } from '@/config/routes';
-import { createDb } from '@/db/client';
-import { chapters, examSections, exams, mockTestQuestions, mockTests, questions } from '@/db/schema';
-import { validateDataset, type ImportDataset } from '@/lib/validators/dataset';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { dirname, relative, resolve, sep } from 'node:path';
+import { and, eq, inArray, sql } from 'drizzle-orm';
+import { createDb, type DbClient } from '@/db/client';
+import {
+  chapters,
+  examSections,
+  exams,
+  mockTestQuestions,
+  mockTests,
+  questions,
+} from '@/db/schema';
+import { adaptNtpcPaper, type AdaptedNtpcPaper } from '@/lib/dataset-adapter';
+import { validateDataset } from '@/lib/validators/dataset';
+import type { SubjectKey } from '@/types/domain';
 
-function* batches<T>(items: readonly T[]) {
-  const batchSize = 500;
-  for (let start = 0; start < items.length; start += batchSize) {
-    yield items.slice(start, start + batchSize);
+const DEFAULT_DATASET = 'data/RRB-NTPC-Graduate-CBT1-Dataset-CEN-06-2025-With-Explanations';
+const SOURCE_PAPER_PATH = /^papers[\\/](English|Hindi)[\\/].+\.json$/i;
+
+type CliOptions = {
+  dryRun: boolean;
+  publish: boolean;
+  inputPath: string;
+};
+
+function parseArgs(args: string[]): CliOptions {
+  const dryRun = args.includes('--dry-run');
+  const publish = args.includes('--publish');
+  const inputPath = args.find((arg) => !arg.startsWith('-')) ?? DEFAULT_DATASET;
+  if (dryRun && publish) throw new Error('--dry-run and --publish cannot be used together.');
+  return { dryRun, publish, inputPath };
+}
+
+async function findDatasetRoot(startPath: string): Promise<string | null> {
+  let current = (await stat(startPath)).isDirectory() ? startPath : dirname(startPath);
+  while (true) {
+    if (existsSync(resolve(current, 'papers')) && existsSync(resolve(current, 'images'))) {
+      return current;
+    }
+    const parent = dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+  return null;
+}
+
+async function collectJsonFiles(directory: string): Promise<string[]> {
+  const files: string[] = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...await collectJsonFiles(path));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.json')) {
+      files.push(path);
+    }
+  }
+  return files;
+}
+
+async function resolvePaperFiles(inputPath: string, root: string | null): Promise<string[]> {
+  const input = resolve(inputPath);
+  const details = await stat(input);
+  if (!details.isDirectory()) return [input];
+  if (!root) throw new Error('Pass a dataset root directory or one dataset JSON file.');
+  const files = await collectJsonFiles(input);
+  const paperFiles = files
+    .filter((file) => SOURCE_PAPER_PATH.test(relative(root, file)))
+    .sort((a, b) => a.localeCompare(b));
+  if (paperFiles.length === 0) {
+    throw new Error(`No source papers found under ${inputPath}; expected JSON files under papers\\English\\ or papers\\Hindi\\.`);
+  }
+  return paperFiles;
+}
+
+function checkImagePath(root: string, imageKey: string): void {
+  const fullPath = resolve(root, imageKey);
+  const fromRoot = relative(root, fullPath);
+  if (fromRoot.startsWith(`..${sep}`) || fromRoot === '..' || !existsSync(fullPath)) {
+    throw new Error(`Image referenced by the dataset is missing or outside its root: ${imageKey}`);
   }
 }
 
-function requiredId(ids: ReadonlyMap<string, string>, key: string): string {
-  const id = ids.get(key);
-  if (!id) throw new Error(`Could not resolve database ID for ${key}.`);
-  return id;
+function validateCollection(papers: readonly AdaptedNtpcPaper[]): {
+  questionCount: number;
+  imageKeys: Set<string>;
+} {
+  const externalIds = new Set<string>();
+  const chapterSubjects = new Map<string, string>();
+  const testSlugs = new Set<string>();
+  const imageKeys = new Set<string>();
+  let questionCount = 0;
+
+  for (const { dataset, imageKeys: paperImages } of papers) {
+    if (testSlugs.has(dataset.test.slug)) throw new Error(`Duplicate test slug: ${dataset.test.slug}`);
+    testSlugs.add(dataset.test.slug);
+    for (const chapter of dataset.chapters) {
+      const previousSubject = chapterSubjects.get(chapter.slug);
+      if (previousSubject && previousSubject !== chapter.subject_key) {
+        throw new Error(`Chapter ${chapter.slug} is assigned to conflicting subjects: ${previousSubject}, ${chapter.subject_key}.`);
+      }
+      chapterSubjects.set(chapter.slug, chapter.subject_key);
+    }
+    for (const question of dataset.questions) {
+      if (externalIds.has(question.external_id)) throw new Error(`Duplicate external question ID: ${question.external_id}`);
+      externalIds.add(question.external_id);
+      questionCount += 1;
+    }
+    for (const imageKey of paperImages) imageKeys.add(imageKey);
+  }
+
+  return { questionCount, imageKeys };
 }
 
-async function importDataset(file: ImportDataset, databaseUrl: string, publish: boolean, total: number) {
-  const db = createDb(databaseUrl);
-  const now = new Date();
-  try {
-    return await db.transaction(async (tx) => {
-      // Imports for this exam share a catalog and may rebuild the same paper.
-      const [exam] = await tx.select({ id: exams.id }).from(exams)
-        .where(eq(exams.slug, file.exam_slug)).for('update');
-      if (!exam) throw new Error(`Exam ${file.exam_slug} must exist in the catalog before importing.`);
+async function loadPapers(root: string | null, files: readonly string[], imageBaseUrl?: string) {
+  const papers: AdaptedNtpcPaper[] = [];
+  for (const file of files) {
+    let input: unknown;
+    try {
+      input = JSON.parse(await readFile(file, 'utf8')) as unknown;
+    } catch (error) {
+      throw new Error(`Unable to parse ${relative(root ?? process.cwd(), file)}: ${error instanceof Error ? error.message : String(error)}`);
+    }
 
-      const { test } = file;
-      const sectionIds = new Map<string, string>();
-      const catalogSections = await tx.select().from(examSections).where(eq(examSections.examId, exam.id));
-      for (const [index, section] of test.sections.entries()) {
-        const matching = catalogSections.filter((existing) => existing.code === section.code);
-        const [existing] = matching;
-        if (matching.length > 1 || (existing && existing.subjectKey !== section.subject_key)) {
-          throw new Error(`Conflicting catalog section ${section.code} for ${file.exam_slug}.`);
-        }
-        if (existing) {
-          sectionIds.set(section.code, existing.id);
-          continue;
-        }
-        const [created] = await tx.insert(examSections).values({
-          examId: exam.id,
-          code: section.code,
-          subjectKey: section.subject_key,
-          nameEn: section.name_en,
-          nameHi: section.name_hi,
-          topicsEn: section.topics_en,
-          topicsHi: section.topics_hi,
-          sortOrder: index,
-          questionCount: section.count,
-        }).returning({ id: examSections.id });
-        if (!created) throw new Error(`Could not create section ${section.code}.`);
-        sectionIds.set(section.code, created.id);
+    const sourcePaper = input !== null
+      && typeof input === 'object'
+      && 'test_slug' in input;
+    let adapted: AdaptedNtpcPaper;
+    if (sourcePaper) {
+      if (!root) throw new Error(`${relative(process.cwd(), file)} is a native paper; its dataset root is required to verify image files.`);
+      adapted = adaptNtpcPaper(input, imageBaseUrl);
+    } else {
+      const normalized = validateDataset(input, imageBaseUrl);
+      if (!normalized.success) {
+        const errors = normalized.error.issues.map((issue) =>
+          `${issue.path.join('.') || '$'}: ${issue.message}`);
+        throw new Error(`${relative(process.cwd(), file)} failed normalized validation:\n${errors.join('\n')}`);
       }
-
-      const chapterIds = new Map<string, string>();
-      const chapterRows = file.chapters.map((chapter, index) => ({
-        slug: chapter.slug,
-        subjectKey: chapter.subject_key,
-        nameEn: chapter.name_en,
-        nameHi: chapter.name_hi,
-        sortOrder: index,
-      })).sort((a, b) => a.slug.localeCompare(b.slug));
-      for (const rows of batches(chapterRows)) {
-        const saved = await tx.insert(chapters).values(rows).onConflictDoUpdate({
-          target: chapters.slug,
-          set: {
-            subjectKey: sql`excluded.subject_key`,
-            nameEn: sql`excluded.name_en`,
-            nameHi: sql`excluded.name_hi`,
-          },
-        }).returning({ id: chapters.id, slug: chapters.slug });
-        for (const row of saved) chapterIds.set(row.slug, row.id);
-      }
-
-      const testFields = {
-        setSlug: test.set_slug,
-        titleEn: test.title_en,
-        titleHi: test.title_hi,
-        kind: test.kind,
-        durationSec: test.duration_sec,
-        totalQuestions: total,
-        totalMarks: (total * Math.round(test.marks_correct * 100) / 100).toFixed(2),
-        marksCorrect: test.marks_correct.toFixed(2),
-        marksWrong: test.marks_wrong.toFixed(2),
-        cutoffJson: test.cutoff ?? null,
-        youtubeUrl: test.youtube_url ?? null,
-        chapterLinksJson: test.chapter_links ?? null,
+      adapted = {
+        dataset: normalized.data,
+        language: normalized.data.test.language ?? null,
+        imageKeys: [],
       };
-      const [paper] = await tx.insert(mockTests).values({
-        ...testFields,
+    }
+    const validation = validateDataset(adapted.dataset, imageBaseUrl);
+    if (!validation.success) {
+      const errors = validation.error.issues.map((issue) =>
+        `${issue.path.join('.') || '$'}: ${issue.message}`);
+      throw new Error(`${relative(root ?? process.cwd(), file)} failed normalized validation:\n${errors.join('\n')}`);
+    }
+    if (root) {
+      for (const imageKey of adapted.imageKeys) checkImagePath(root, imageKey);
+    }
+    papers.push({ ...adapted, dataset: validation.data });
+  }
+  return papers;
+}
+
+async function ensureSections(
+  tx: Parameters<Parameters<DbClient['transaction']>[0]>[0],
+  examId: string,
+  paper: AdaptedNtpcPaper,
+): Promise<Map<string, string>> {
+  const ids = new Map<string, string>();
+  for (const [sortOrder, section] of paper.dataset.test.sections.entries()) {
+    const found = await tx.select({
+      id: examSections.id,
+      subjectKey: examSections.subjectKey,
+    }).from(examSections).where(and(
+      eq(examSections.examId, examId),
+      eq(examSections.code, section.code),
+    ));
+    if (found.length > 1) {
+      throw new Error(`Multiple existing exam sections use code ${section.code} for RRB NTPC.`);
+    }
+    const [existing] = found;
+    if (existing && existing.subjectKey !== section.subject_key) {
+      throw new Error(`Existing RRB NTPC section ${section.code} has subject ${existing.subjectKey}, expected ${section.subject_key}.`);
+    }
+    if (existing) {
+      await tx.update(examSections).set({
+        subjectKey: section.subject_key,
+        nameEn: section.name_en,
+        nameHi: section.name_hi,
+        topicsEn: section.topics_en,
+        topicsHi: section.topics_hi,
+        questionCount: section.count,
+        sortOrder,
+      }).where(eq(examSections.id, existing.id));
+      ids.set(section.code, existing.id);
+    } else {
+      const [created] = await tx.insert(examSections).values({
+        examId,
+        code: section.code,
+        subjectKey: section.subject_key,
+        nameEn: section.name_en,
+        nameHi: section.name_hi,
+        topicsEn: section.topics_en,
+        topicsHi: section.topics_hi,
+        questionCount: section.count,
+        sortOrder,
+      }).returning({ id: examSections.id });
+      if (!created) throw new Error(`Could not create exam section ${section.code}.`);
+      ids.set(section.code, created.id);
+    }
+  }
+  return ids;
+}
+
+async function importPapers(
+  db: ReturnType<typeof createDb>,
+  papers: readonly AdaptedNtpcPaper[],
+  publish: boolean,
+): Promise<void> {
+  await db.transaction(async (tx) => {
+    const [exam] = await tx.select({ id: exams.id })
+      .from(exams)
+      .where(eq(exams.slug, papers[0]?.dataset.exam_slug ?? 'rrb-ntpc'))
+      .for('update');
+    if (!exam) throw new Error('RRB NTPC exam row is missing; create the catalog entry before importing.');
+
+    const sectionIds = await ensureSections(tx, exam.id, papers[0]!);
+    const allChapters = new Map<string, { subjectKey: SubjectKey; nameEn: string; nameHi: string }>();
+    for (const paper of papers) {
+      for (const chapter of paper.dataset.chapters) {
+        if (!allChapters.has(chapter.slug)) {
+          allChapters.set(chapter.slug, {
+            subjectKey: chapter.subject_key,
+            nameEn: chapter.name_en,
+            nameHi: chapter.name_hi,
+          });
+        }
+      }
+    }
+    const chapterEntries = [...allChapters.entries()];
+    const chapterSlugs = chapterEntries.map(([slug]) => slug);
+    const existingChapters = chapterSlugs.length
+      ? await tx.select({
+        id: chapters.id,
+        slug: chapters.slug,
+        subjectKey: chapters.subjectKey,
+      }).from(chapters).where(inArray(chapters.slug, chapterSlugs))
+      : [];
+    const existingBySlug = new Map(existingChapters.map((chapter) => [chapter.slug, chapter]));
+    for (const [slug, chapter] of chapterEntries) {
+      const existing = existingBySlug.get(slug);
+      if (existing && existing.subjectKey !== chapter.subjectKey) {
+        throw new Error(`Existing chapter ${slug} has subject ${existing.subjectKey}, expected ${chapter.subjectKey}.`);
+      }
+    }
+
+    const missingChapters = chapterEntries.filter(([slug]) => !existingBySlug.has(slug))
+      .map(([slug, chapter], sortOrder) => ({
+        slug,
+        subjectKey: chapter.subjectKey,
+        nameEn: chapter.nameEn,
+        nameHi: chapter.nameHi,
+        sortOrder,
+      }));
+    if (missingChapters.length) {
+      await tx.insert(chapters).values(missingChapters).onConflictDoNothing({ target: chapters.slug });
+    }
+    const chapterRows = await tx.select({
+      id: chapters.id,
+      slug: chapters.slug,
+    }).from(chapters).where(inArray(chapters.slug, chapterSlugs));
+    const chapterIds = new Map(chapterRows.map((chapter) => [chapter.slug, chapter.id]));
+
+    for (const paper of papers) {
+      const dataset = paper.dataset;
+      const questionCount = dataset.questions.length;
+      const totalMarks = questionCount * dataset.test.marks_correct;
+      const timestamp = new Date();
+      const testValues = {
         examId: exam.id,
-        slug: test.slug,
+        slug: dataset.test.slug,
+        setSlug: dataset.test.set_slug,
+        language: dataset.test.language ?? null,
+        titleEn: dataset.test.title_en,
+        titleHi: dataset.test.title_hi,
+        kind: dataset.test.kind,
+        durationSec: dataset.test.duration_sec,
+        totalQuestions: questionCount,
+        totalMarks: totalMarks.toFixed(2),
+        marksCorrect: dataset.test.marks_correct.toFixed(2),
+        marksWrong: dataset.test.marks_wrong.toFixed(10),
+        cutoffJson: dataset.test.cutoff ?? null,
+        youtubeUrl: dataset.test.youtube_url ?? null,
+        chapterLinksJson: dataset.test.chapter_links ?? null,
+        sourceLabel: 'RRB NTPC Graduate CBT-1 (CEN 06/2025)',
+      };
+      const testUpdate = {
+        ...testValues,
+        ...(publish ? {
+          isPublished: true,
+          publishedAt: sql`coalesce(${mockTests.publishedAt}, excluded.published_at)`,
+        } : {}),
+      };
+      const [test] = await tx.insert(mockTests).values({
+        ...testValues,
         isPublished: publish,
-        publishedAt: publish ? now : null,
+        publishedAt: publish ? timestamp : null,
       }).onConflictDoUpdate({
         target: mockTests.slug,
         setWhere: eq(mockTests.examId, exam.id),
-        set: {
-          ...testFields,
-          ...(publish ? {
-            isPublished: true,
-            publishedAt: sql`coalesce(${mockTests.publishedAt}, excluded.published_at)`,
-          } : {}),
-        },
+        set: testUpdate,
       }).returning({ id: mockTests.id, isPublished: mockTests.isPublished });
-      if (!paper) throw new Error(`Test slug ${test.slug} belongs to a different exam.`);
+      if (!test) throw new Error(`Could not save paper ${dataset.test.slug}.`);
 
-      const questionRows = file.questions.map((item) => ({
-        externalId: item.external_id,
-        chapterId: requiredId(chapterIds, item.chapter_slug),
-        textEn: item.text.en,
-        textHi: item.text.hi ?? null,
-        optionsEn: item.options.en,
-        optionsHi: item.options.hi ?? null,
-        passageEn: item.passage?.en ?? null,
-        passageHi: item.passage?.hi ?? null,
-        explanationEn: item.explanation?.en ?? null,
-        explanationHi: item.explanation?.hi ?? null,
-        correctIndex: item.correct_index,
-        imageUrl: item.image_url ?? null,
-        difficulty: item.difficulty ?? null,
-        partDVariant: item.part_d_variant ?? null,
-        linksJson: item.links?.short || item.links?.doubt ? {
-          short: item.links.short ?? undefined,
-          doubt: item.links.doubt ?? undefined,
-        } : null,
-        sourceExam: item.source?.exam ?? null,
-        sourceDate: item.source?.date ?? null,
-        sourceShift: item.source?.shift ?? null,
-        status: publish ? 'published' as const : 'draft' as const,
-      })).sort((a, b) => a.externalId.localeCompare(b.externalId));
-
-      const questionIds = new Map<string, string>();
-      for (const rows of batches(questionRows)) {
-        const saved = await tx.insert(questions).values(rows).onConflictDoUpdate({
-          target: questions.externalId,
-          set: {
-            chapterId: sql`excluded.chapter_id`,
-            textEn: sql`excluded.text_en`,
-            textHi: sql`excluded.text_hi`,
-            optionsEn: sql`excluded.options_en`,
-            optionsHi: sql`excluded.options_hi`,
-            passageEn: sql`excluded.passage_en`,
-            passageHi: sql`excluded.passage_hi`,
-            explanationEn: sql`excluded.explanation_en`,
-            explanationHi: sql`excluded.explanation_hi`,
-            correctIndex: sql`excluded.correct_index`,
-            imageUrl: sql`excluded.image_url`,
-            difficulty: sql`excluded.difficulty`,
-            partDVariant: sql`excluded.part_d_variant`,
-            linksJson: sql`excluded.links_json`,
-            sourceExam: sql`excluded.source_exam`,
-            sourceDate: sql`excluded.source_date`,
-            sourceShift: sql`excluded.source_shift`,
-            updatedAt: now,
-            ...(publish ? { status: 'published' as const } : {}),
-          },
-        }).returning({ id: questions.id, externalId: questions.externalId, status: questions.status });
-        if (paper.isPublished && saved.some((row) => row.status === 'draft')) {
-          throw new Error('Adding draft questions to a published paper requires --publish.');
-        }
-        for (const row of saved) questionIds.set(row.externalId, row.id);
+      const sectionIdByExternalId = new Map<string, string>();
+      const insertRows = dataset.questions.map((question) => {
+        const chapterId = chapterIds.get(question.chapter_slug);
+        const sectionId = sectionIds.get(question.section);
+        if (!chapterId) throw new Error(`Chapter ${question.chapter_slug} was not resolved.`);
+        if (!sectionId) throw new Error(`Section ${question.section} was not resolved.`);
+        sectionIdByExternalId.set(question.external_id, sectionId);
+        const shortLink = question.links?.short;
+        const doubtLink = question.links?.doubt;
+        return {
+          externalId: question.external_id,
+          chapterId,
+          textEn: question.text.en ?? null,
+          textHi: question.text.hi ?? null,
+          optionsEn: question.options.en ?? null,
+          optionsHi: question.options.hi ?? null,
+          passageEn: question.passage?.en ?? null,
+          passageHi: question.passage?.hi ?? null,
+          correctIndex: question.correct_index,
+          explanationEn: question.explanation?.en ?? null,
+          explanationHi: question.explanation?.hi ?? null,
+          imageUrl: question.image_url ?? null,
+          difficulty: question.difficulty ?? null,
+          partDVariant: question.part_d_variant ?? null,
+          sourceExam: question.source?.exam ?? null,
+          sourceDate: question.source?.date ?? null,
+          sourceShift: question.source?.shift ?? null,
+          linksJson: shortLink || doubtLink
+            ? {
+              ...(shortLink ? { short: shortLink } : {}),
+              ...(doubtLink ? { doubt: doubtLink } : {}),
+            }
+            : null,
+          status: publish ? 'published' as const : 'draft' as const,
+          updatedAt: timestamp,
+        };
+      });
+      const savedQuestions = await tx.insert(questions).values(insertRows).onConflictDoUpdate({
+        target: questions.externalId,
+        set: {
+          chapterId: sql`excluded.chapter_id`,
+          textEn: sql`excluded.text_en`,
+          textHi: sql`excluded.text_hi`,
+          optionsEn: sql`excluded.options_en`,
+          optionsHi: sql`excluded.options_hi`,
+          passageEn: sql`excluded.passage_en`,
+          passageHi: sql`excluded.passage_hi`,
+          correctIndex: sql`excluded.correct_index`,
+          explanationEn: sql`excluded.explanation_en`,
+          explanationHi: sql`excluded.explanation_hi`,
+          imageUrl: sql`excluded.image_url`,
+          difficulty: sql`excluded.difficulty`,
+          partDVariant: sql`excluded.part_d_variant`,
+          sourceExam: sql`excluded.source_exam`,
+          sourceDate: sql`excluded.source_date`,
+          sourceShift: sql`excluded.source_shift`,
+          linksJson: sql`excluded.links_json`,
+          updatedAt: sql`excluded.updated_at`,
+          ...(publish ? { status: sql`excluded.status` } : {}),
+        },
+      }).returning({ id: questions.id, externalId: questions.externalId, status: questions.status });
+      const questionIds = new Map(savedQuestions.map((question) => [question.externalId, question.id]));
+      if (test.isPublished && savedQuestions.some((question) => question.status === 'draft')) {
+        throw new Error('Adding draft questions to a published paper requires --publish.');
       }
 
-      await tx.delete(mockTestQuestions).where(eq(mockTestQuestions.testId, paper.id));
-      const links = file.questions.map((item, index) => ({
-        testId: paper.id,
-        questionId: requiredId(questionIds, item.external_id),
-        sectionId: requiredId(sectionIds, item.section),
-        position: index + 1,
-      }));
-      for (const rows of batches(links)) await tx.insert(mockTestQuestions).values(rows);
-      return paper.isPublished;
-    });
-  } finally {
-    await db.$client.end();
-  }
-}
-
-async function revalidateCatalog(slug: string) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  const secret = process.env.ADMIN_IMPORT_SECRET;
-  if (!siteUrl || !secret) {
-    process.stderr.write('Warning: cache revalidation skipped. NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET are required.\n');
-    return;
-  }
-  try {
-    const url = new URL(API_ROUTES.adminRevalidate, siteUrl);
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-admin-secret': secret },
-      body: JSON.stringify({ tags: ['catalog', `mock:${slug}`] }),
-      redirect: 'error',
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) process.stderr.write(`Warning: cache revalidation returned HTTP ${response.status}.\n`);
-  } catch {
-    process.stderr.write('Warning: cache revalidation failed. The database import has committed.\n');
-  }
+      await tx.delete(mockTestQuestions).where(eq(mockTestQuestions.testId, test.id));
+      const links = dataset.questions.map((question, index) => {
+        const savedId = questionIds.get(dataset.questions[index]?.external_id ?? '');
+        const sectionId = sectionIdByExternalId.get(question.external_id);
+        if (!savedId) throw new Error(`Could not resolve question at position ${index + 1} in ${dataset.test.slug}.`);
+        if (!sectionId) throw new Error(`Could not resolve section for question at position ${index + 1} in ${dataset.test.slug}.`);
+        return { testId: test.id, questionId: savedId, sectionId, position: index + 1 };
+      });
+      await tx.insert(mockTestQuestions).values(links);
+    }
+  });
 }
 
 async function main() {
-  const { positionals, values } = parseArgs({
-    options: { 'dry-run': { type: 'boolean' }, publish: { type: 'boolean' }, help: { type: 'boolean' } },
-    allowPositionals: true,
-  });
-  const usage = 'Usage: npm run import -- <dataset.json> [--dry-run] [--publish]';
-  if (values.help) {
-    process.stdout.write(`${usage}\n`);
-    return;
-  }
-  const [path] = positionals;
-  if (!path || positionals.length !== 1) throw new Error(usage);
-
   if (existsSync('.env.local')) process.loadEnvFile('.env.local');
-  const input: unknown = JSON.parse(await readFile(path, 'utf8'));
-  const parsed = validateDataset(input, process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL);
-  if (!parsed.success) {
-    for (const issue of parsed.error.issues) {
-      process.stderr.write(`${issue.path.join('.') || '$'}: ${issue.message}\n`);
-    }
-    process.exitCode = 1;
-    return;
+  if (existsSync('.env')) process.loadEnvFile('.env');
+
+  const options = parseArgs(process.argv.slice(2));
+  const inputPath = resolve(options.inputPath);
+  const root = await findDatasetRoot(inputPath);
+  const files = await resolvePaperFiles(inputPath, root);
+  const imageBaseUrl = process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL;
+  const papers = await loadPapers(root, files, imageBaseUrl);
+  const collection = validateCollection(papers);
+
+  console.info(`Preflight passed: ${papers.length} papers, ${collection.questionCount} questions, ${collection.imageKeys.size} unique image assets.`);
+  if (papers.some((paper) => paper.language !== null)) {
+    console.info(`Source language keys are kept in separate tests; wrong answers retain the source index and use ${papers[0]?.dataset.test.marks_wrong} stored penalty marks.`);
   }
 
-  const file = parsed.data;
-  const total = file.test.sections.reduce((sum, section) => sum + section.count, 0);
-  const summary = `${file.test.slug}: ${file.questions.length} records, ${total} questions per attempt, ${file.chapters.length} chapters`;
-  if (values['dry-run']) {
-    process.stdout.write(`Dry run passed for ${summary}.\n`);
+  if (options.dryRun) {
+    console.info('Dry run only: no database writes performed.');
+    if (collection.imageKeys.size && !imageBaseUrl) {
+      console.info('Image URLs are not configured; upload the referenced assets to R2 and set NEXT_PUBLIC_R2_PUBLIC_BASE_URL before importing.');
+    } else if (collection.imageKeys.size) {
+      console.info('Image files exist locally; this preflight does not verify that they have been uploaded to R2.');
+    }
     return;
   }
 
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required for a real import.');
-  const published = await importDataset(file, databaseUrl, values.publish === true, total);
-  process.stdout.write(`Imported ${summary} (${published ? 'published' : 'draft'}).\n`);
-  await revalidateCatalog(file.test.slug);
+  if (collection.imageKeys.size && !imageBaseUrl) {
+    throw new Error('NEXT_PUBLIC_R2_PUBLIC_BASE_URL is required to import papers that reference images.');
+  }
+
+  const db = createDb(databaseUrl);
+  try {
+    await importPapers(db, papers, options.publish);
+  } finally {
+    await db.$client.end();
+  }
+  console.info(`Imported ${papers.length} papers transactionally${options.publish ? ' and published them' : ' as drafts'}.`);
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const adminSecret = process.env.ADMIN_IMPORT_SECRET;
+  if (!siteUrl || !adminSecret) {
+    console.warn('Set NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET to revalidate the imported catalog and paper caches.');
+    return;
+  }
+  const revalidateUrl = new URL('/api/admin/revalidate', siteUrl);
+  const results = await Promise.all(papers.map(async ({ dataset }) => {
+    const response = await fetch(revalidateUrl, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-admin-secret': adminSecret,
+      },
+      body: JSON.stringify({ tags: ['catalog', `mock:${dataset.test.slug}`] }),
+    });
+    if (!response.ok) {
+      throw new Error(`Cache revalidation failed for ${dataset.test.slug} (HTTP ${response.status}).`);
+    }
+    return dataset.test.slug;
+  }));
+  console.info(`Revalidated cache tags for ${results.length} papers.`);
 }
 
 main().catch((error: unknown) => {
-  process.stderr.write(`${error instanceof Error ? error.message : 'Dataset import failed.'}\n`);
+  console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
 });

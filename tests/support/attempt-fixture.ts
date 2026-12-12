@@ -49,7 +49,7 @@ const SUBJECT_TO_SECTION: Readonly<
  * Build a safe PaperPayload (no answer keys) from tests/fixtures/attempt.json
  * so parity and visual specs can exercise the real CBT page without a live DB.
  */
-export function buildAttemptPaperPayload(): PaperPayload {
+export function buildAttemptPaperPayload(language: 'en' | 'hi' | null = null): PaperPayload {
   const rawQuestions = attemptFixture.questions as FixtureQuestion[];
   const rawChapters = attemptFixture.chapters as FixtureChapter[];
 
@@ -87,10 +87,10 @@ export function buildAttemptPaperPayload(): PaperPayload {
       id: `00000000-0000-4000-8000-${String(q.id).padStart(12, '0')}`,
       externalId: `ntpc-q-${q.id}`,
       sectionCode,
-      textEn: q.qEn,
-      textHi: q.qHi,
-      optionsEn: q.optsEn,
-      optionsHi: q.optsHi,
+      textEn: language === 'hi' ? null : q.qEn,
+      textHi: language === 'en' ? null : q.qHi,
+      optionsEn: language === 'hi' ? null : q.optsEn,
+      optionsHi: language === 'en' ? null : q.optsHi,
       passageEn: null,
       passageHi: null,
       imageUrl: null,
@@ -103,6 +103,7 @@ export function buildAttemptPaperPayload(): PaperPayload {
       slug: 'rrb-ntpc-cbt-1-mock-test-01',
       setSlug: 'cbt-1-mock-test-01',
       examSlug: 'rrb-ntpc',
+      language,
       examNameEn: 'RRB NTPC Graduate 2026',
       examNameHi: 'RRB NTPC स्नातक 2026',
       titleEn: 'CBT-1 Full Mock Test #01',

@@ -24,6 +24,7 @@ export type PaperTestRow = {
   slug: string;
   setSlug: string;
   examSlug: string;
+  language: 'en' | 'hi' | null;
   examNameEn: string;
   examNameHi: string;
   titleEn: string;
@@ -55,9 +56,9 @@ export type PaperQuestionRow = {
   id: string;
   externalId: string;
   sectionCode: string;
-  textEn: string;
+  textEn: string | null;
   textHi: string | null;
-  optionsEn: string[];
+  optionsEn: string[] | null;
   optionsHi: string[] | null;
   passageEn: string | null;
   passageHi: string | null;
@@ -120,6 +121,7 @@ export function buildPaperPayload(
     slug: testRow.slug,
     setSlug: testRow.setSlug,
     examSlug: testRow.examSlug,
+    language: testRow.language,
     examNameEn: testRow.examNameEn,
     examNameHi: testRow.examNameHi,
     titleEn: testRow.titleEn,
@@ -165,6 +167,7 @@ export async function loadPublishedPaperFromDb(
         examId: exams.id,
         slug: mockTests.slug,
         setSlug: mockTests.setSlug,
+        language: mockTests.language,
         examSlug: exams.slug,
         examNameEn: exams.nameEn,
         examNameHi: exams.nameHi,

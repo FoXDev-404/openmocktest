@@ -165,12 +165,14 @@ function SavedQuestion({ item, lang }: { item: Bookmark; lang: Lang }) {
         <p>{item.note}</p>
       </article>
     );
-  const hi = lang === 'hi' && q.textHi;
-  const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn;
+  const hi = lang === 'hi' && Boolean(q.textHi);
+  const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn ?? q.passageHi;
+  const questionText = hi ? q.textHi ?? q.textEn : q.textEn ?? q.textHi;
+  const options = hi ? (q.optionsHi ?? q.optionsEn) : q.optionsEn ?? q.optionsHi;
   return (
     <article className={card}>
       {passage && <RichText html={passage} />}
-      <RichText html={hi || q.textEn} className="font-bold" />
+      <RichText html={questionText ?? ''} className="font-bold" />
       {q.imageUrl && (
         <Image
           unoptimized
@@ -182,7 +184,7 @@ function SavedQuestion({ item, lang }: { item: Bookmark; lang: Lang }) {
         />
       )}
       <ol className="list-decimal pl-6 space-y-2">
-        {(hi ? (q.optionsHi ?? q.optionsEn) : q.optionsEn).map((option, i) => (
+        {(options ?? []).map((option, i) => (
           <li key={i}>
             <RichText html={option} />
           </li>

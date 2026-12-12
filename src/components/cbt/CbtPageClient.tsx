@@ -100,6 +100,12 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     queryKey: ['mock-paper', testSlug],
     queryFn: () => fetchPaper(testSlug),
   });
+  const paperLanguage = paperQuery.data?.test.language;
+  useEffect(() => {
+    if (paperLanguage && lang !== paperLanguage) {
+      setLang(paperLanguage);
+    }
+  }, [paperLanguage, lang, setLang]);
 
   if (paperQuery.isPending) {
     return (
@@ -169,7 +175,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     restartTest(paperHash, firstQuestion?.id, 0);
   }
 
-  const effectiveLang = hydrated ? lang : 'en';
+  const effectiveLang = paper.test.language ?? (hydrated ? lang : 'en');
   const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
 
   return (
@@ -183,7 +189,9 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
         hasInProgressAttempt={hasInProgressAttempt}
         paperMismatch={paperMismatch}
         previousResult={hydrated ? previousResult : null}
-        onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+        onToggleLang={() => {
+          if (!paper.test.language) setLang(lang === 'en' ? 'hi' : 'en');
+        }}
         onChangePartD={(choice) => setPartD(choice)}
         onLaunchCbt={handleLaunchCbt}
         onRestartFresh={handleRestartFresh}
@@ -203,7 +211,9 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
         submitting={submitting}
         candidateName={candidateName}
         isAuthenticated={isAuthenticated}
-        onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+        onToggleLang={() => {
+          if (!paper.test.language) setLang(lang === 'en' ? 'hi' : 'en');
+        }}
         onGoToQuestion={goToQuestion}
         onSelectOption={selectOption}
         onClearResponse={clearResponse}

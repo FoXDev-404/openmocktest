@@ -111,6 +111,7 @@ function deriveFallbackTestSummary(
     slug: testSlug,
     setSlug,
     examSlug,
+    language: null,
     examNameEn,
     examNameHi: examNameEn,
     titleEn: titleCaseSlug(setSlug),

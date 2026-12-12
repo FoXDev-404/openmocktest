@@ -77,6 +77,7 @@ export const mockTests = pgTable('mock_tests', {
   examId: uuid('exam_id').notNull().references(() => exams.id),
   slug: text('slug').notNull().unique(),
   setSlug: text('set_slug').notNull(),
+  language: language('language'),
   titleEn: text('title_en').notNull(),
   titleHi: text('title_hi').notNull(),
   kind: mockTestKind('kind').notNull(),
@@ -84,7 +85,7 @@ export const mockTests = pgTable('mock_tests', {
   totalQuestions: smallint('total_questions').notNull(),
   totalMarks: numeric('total_marks', { precision: 6, scale: 2 }).notNull(),
   marksCorrect: numeric('marks_correct', { precision: 4, scale: 2 }).notNull(),
-  marksWrong: numeric('marks_wrong', { precision: 4, scale: 2 }).notNull(),
+  marksWrong: numeric('marks_wrong', { precision: 12, scale: 10 }).notNull(),
   cutoffJson: jsonb('cutoff_json').$type<Record<string, number>>(),
   youtubeUrl: text('youtube_url'),
   chapterLinksJson: jsonb('chapter_links_json').$type<Record<string, ChapterLink>>(),
@@ -101,9 +102,9 @@ export const questions = pgTable('questions', {
   id: uuid('id').defaultRandom().primaryKey(),
   externalId: text('external_id').notNull().unique(),
   chapterId: uuid('chapter_id').references(() => chapters.id),
-  textEn: text('text_en').notNull(),
+  textEn: text('text_en'),
   textHi: text('text_hi'),
-  optionsEn: jsonb('options_en').$type<string[]>().notNull(),
+  optionsEn: jsonb('options_en').$type<string[]>(),
   optionsHi: jsonb('options_hi').$type<string[]>(),
   passageEn: text('passage_en'),
   passageHi: text('passage_hi'),
@@ -122,6 +123,11 @@ export const questions = pgTable('questions', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   check('questions_correct_index_range', sql`${table.correctIndex} between 0 and 3`),
+  check('questions_language_content_present', sql`
+    (${table.textEn} is null) = (${table.optionsEn} is null)
+    and (${table.textHi} is null) = (${table.optionsHi} is null)
+    and (${table.textEn} is not null or ${table.textHi} is not null)
+  `),
   index('questions_chapter_id_idx').on(table.chapterId),
 ]);
 

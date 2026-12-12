@@ -141,7 +141,9 @@ export const en = {
   "secShortA": "Part A",
   "secShortB": "Part B",
   "secShortC": "Part C",
-  "secShortD": "Part D"
+  "secShortD": "Part D",
+  "cbtEnglishOnly": "English only",
+  "cbtHindiOnly": "Hindi only"
 };
 
 export type Dictionary = typeof en;
@@ -286,7 +288,9 @@ export const hi: Dictionary = {
   "secShortA": "भाग A",
   "secShortB": "भाग B",
   "secShortC": "भाग C",
-  "secShortD": "भाग D"
+  "secShortD": "भाग D",
+  "cbtEnglishOnly": "केवल अंग्रेज़ी",
+  "cbtHindiOnly": "केवल हिंदी"
 };
 
 export const dictionaries: Record<Lang, Dictionary> = { en, hi };

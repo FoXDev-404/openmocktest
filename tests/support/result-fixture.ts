@@ -156,6 +156,7 @@ export function buildResultFixtureData(): {
       slug: RESULT_TEST_SLUG,
       setSlug: 'full-practice-set-1',
       examSlug: 'ssc-gd',
+      language: null,
       examNameEn: 'SSC GD Constable',
       examNameHi: 'SSC GD कांस्टेबल',
       titleEn: 'Full Practice Set 1',
