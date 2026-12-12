@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 const APP_ORIGIN = process.env.APP_ORIGIN ?? 'http://127.0.0.1:3000';
 const DESIGN_ORIGIN = process.env.DESIGN_ORIGIN ?? 'http://127.0.0.1:3100';
+const production = process.env.PLAYWRIGHT_PRODUCTION === '1';
 
 export default defineConfig({
   testDir: './tests',
@@ -22,7 +23,8 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'npm run dev',
+      command: production ? 'npm run start -- --hostname 127.0.0.1' : 'npm run dev',
+      env: { PORT: new URL(APP_ORIGIN).port || '3000' },
       url: APP_ORIGIN,
       reuseExistingServer: true,
       timeout: 180_000,

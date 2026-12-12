@@ -64,3 +64,9 @@ Unlogged deviations are bugs.
 | Review | Uses the submitted questions with rich text and optional diagrams, collapsible explanations, and a bookmark action. Older saved results without answer selections show an unavailable label. | Review supports full papers, guest sign-in prompts and blank explanations. |
 | Scorecard | A native dialog provides focus management and Escape dismissal. Guest profile fields start blank. The canvas adapts the title, benchmark, totals, and sections to the graded test. | The sample profile and fixed marks apply only to the mockup. |
 | Typography and verification | The result route loads the mockup font weights. Diagnostics use system headings and the banner uses the mockup font stack. Visual tests align fractional screenshot origins and compare the table, rankings, diagnostic, streak, second ad and review options. | Prevents inherited home heading styles and one-pixel capture rounding differences. The second ad uses the same development spacer as the first. |
+
+## Step 10 — Dashboard (no mockup)
+
+The four protected pages reuse the result header, footer, main container, colors and card styles. The dashboard adds bilingual navigation, a score chart, lists, editable notes, profile fields and a native confirmation dialog for permanent deletion. The chart shows percentage scores for the latest 20 attempts on visible papers, oldest first. The list shows raw marks and same-paper changes, newest first. Summary cards and comparisons include older attempts.
+
+There is no dashboard HTML baseline. The isolated browser test captures all four views at 1440 and 390 pixels in `design/diffs/` and checks for horizontal overflow. Existing mockup thresholds are unchanged.

@@ -92,7 +92,7 @@ export function topStrongest(chapters: readonly ChapterSummary[], limit = 3): Ch
     .slice(0, limit);
 }
 
-function weakness(chapter: ChapterSummary): number {
+export function weakness(chapter: Pick<ChapterSummary, 'wrong' | 'unattempted'>): number {
   // Ten times the specified weight keeps exact ties equal in the comparator.
   return chapter.wrong * 25 + chapter.unattempted * 14;
 }

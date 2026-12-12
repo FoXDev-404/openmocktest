@@ -4,6 +4,7 @@ vi.mock('server-only', () => ({}));
 
 const mocks = vi.hoisted(() => ({
   requireUser: vi.fn(),
+  deleteUser: vi.fn(),
   revalidateTag: vi.fn(),
   getCachedPaperBySlug: vi.fn(),
   gradeGuestAttempt: vi.fn(),
@@ -18,6 +19,10 @@ const mocks = vi.hoisted(() => ({
   loadDailyQuiz: vi.fn(),
   checkDailyQuizAnswer: vi.fn(),
   recordDailyQuizAttempt: vi.fn(),
+}));
+
+vi.mock('@/lib/supabase/admin', () => ({
+  adminClient: () => ({ auth: { admin: { deleteUser: mocks.deleteUser } } }),
 }));
 
 vi.mock('next/cache', () => ({
@@ -84,7 +89,7 @@ import { POST as dailyQuizRecordPost } from '@/app/api/daily-quiz/record/route';
 import { GET as dailyQuizGet } from '@/app/api/daily-quiz/route';
 import { GET as dashboardSummaryGet } from '@/app/api/dashboard/summary/route';
 import { GET as mockPaperGet } from '@/app/api/mocks/[slug]/paper/route';
-import { PATCH as profilePatch } from '@/app/api/profile/route';
+import { DELETE as deleteAccount, PATCH as profilePatch } from '@/app/api/profile/route';
 import { POST as typingScorePost } from '@/app/api/typing/score/route';
 
 const Q_UUID = '11111111-1111-4111-8111-111111111111';
@@ -368,6 +373,32 @@ describe('Step 6 API route handlers', () => {
         }),
       );
       expect(deleteViaBody.status).toBe(200);
+    });
+
+    const remove = (body: object, origin = 'http://localhost') => deleteAccount(
+      new Request('http://localhost/api/profile/', {
+        method: 'DELETE', headers: { origin }, body: JSON.stringify(body),
+      }),
+    );
+
+    it('rejects anonymous, cross-origin, unconfirmed and targeted account deletion', async () => {
+      mocks.requireUser.mockResolvedValueOnce({ ok: false, response: unauthResponse() });
+      expect((await remove({ confirm: true })).status).toBe(401);
+      expect((await remove({ confirm: true }, 'https://foreign.example')).status).toBe(403);
+      expect((await remove({ confirm: false })).ok).toBe(false);
+      expect((await remove({ confirm: true, id: 'someone-else' })).ok).toBe(false);
+      expect(mocks.deleteUser).not.toHaveBeenCalled();
+    });
+
+    it('only deletes the verified account and signs out after success', async () => {
+      const signOut = vi.fn();
+      mocks.requireUser.mockResolvedValue({ ok: true, user: { id: 'self' }, supabase: { auth: { signOut } } });
+      mocks.deleteUser.mockResolvedValueOnce({ error: {} }).mockResolvedValueOnce({ error: null });
+      expect((await remove({ confirm: true })).status).toBe(502);
+      expect(signOut).not.toHaveBeenCalled();
+      expect((await remove({ confirm: true })).status).toBe(200);
+      expect(mocks.deleteUser).toHaveBeenCalledWith('self');
+      expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
     });
 
     it('requires at least one allow-listed field on PATCH /api/profile and updates cleanly', async () => {
