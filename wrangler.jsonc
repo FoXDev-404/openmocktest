@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
   "name": "openmocktest",
+  "placement": {
+    "region": "aws:ap-south-1"
+  },
   "compatibility_date": "2025-03-01",
   "compatibility_flags": [
     "nodejs_compat",
