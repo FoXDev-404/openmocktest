@@ -1,5 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import tests from '../fixtures/exam-hub.json';
+import { EXAM_HUBS } from '../../src/config/exams';
+import { SOCIAL_ROUTES } from '../../src/config/routes';
+
+const CANONICAL_FOOTER_LINK_COUNT =
+  1 + EXAM_HUBS.length + 7 + Object.keys(SOCIAL_ROUTES).length;
 
 // The reference combines a different recruitment cycle with a demo CBT modal.
 // Check the fixture before reconciling those regions with the public page.
@@ -53,7 +58,7 @@ export async function checkHub(page: Page) {
   await expect(page.locator('main')).not.toContainText('06/2026');
   await expect(page.locator('#ntab-vacancies tbody tr')).toHaveCount(6);
   await expect(page.locator('#ntab-dates')).toContainText('27 November 2025');
-  await expect(page.locator('footer a')).toHaveCount(25);
+  await expect(page.locator('footer a')).toHaveCount(CANONICAL_FOOTER_LINK_COUNT);
   await expect(page.locator('#faq-list button')).toHaveCount(6);
   await page.keyboard.press('Control+k');
   await expect(page.locator('#cmd-modal')).toBeVisible();

@@ -16,7 +16,7 @@
 | 10 Dashboard | done | Protected overview, same-test changes, weak chapters, bookmark notes, settings and confirmed account deletion. Unit tests (107 passed, 3 DB tests skipped), typecheck, lint, production build, dashboard browser tests, parity and visual checks passed. Local Auth and REST fixtures covered the signed-in views at 1440 and 390 px. Deletion was tested with a mocked admin client. No live data was changed. |
 | 11 Hub, lists, SEO, legal | done | Interactive CEN 06/2025 NTPC hub, four-card hubs for other exams, published listings, chapter CBTs, SEO, informational pages and social redirects. Typecheck, lint and build passed. Unit tests 110 passed, 3 DB skips. Browser tests 4 passed, isolated dashboard test skipped. All 4 parity and 4 visual checks passed. NTPC bands 0.00%–1.41%. |
 | 12 Home + tool pages | done | Static Daily Quiz and Typing Tool routes share guest-first home widgets. Catalog counts and typing passages use the practice API. The server grades quiz answers and recalculates signed-in typing metrics. Unit tests 114 passed, 3 DB skips. Typecheck, lint, production build, 9 browser tests, 4 parity and 4 visual checks passed. Full-page home differences were 0.12% desktop and 0.16% mobile. |
-| 13 Tests + deploy docs | todo | |
+| 13 Tests + deploy docs | done | Copied 262 referenced NTPC PNGs to `public/images/` (`NEXT_PUBLIC_R2_PUBLIC_BASE_URL` set until R2 billing is enabled); added `guest-cbt-flow.spec.ts` and `guest-to-google-sync.spec.ts` (isolated test Supabase `foxdev.404` + idempotent sync replay); updated `vitest.config.mts` env loading, `.env.example` `TEST_SUPABASE_*`, `SiteFooter` `YouTube`/`WhatsApp` labels, `parity`/`visual` reconciliations, `docs/DEPLOY.md`, `docs/build/FEATURE_PARITY.md` (§3–6), and `docs/build/DEVIATIONS.md`. Verified: `typecheck`, `lint`, `import:dry` (48 papers, 4,800 Qs, 262 assets), `test` (118/118, 0 skipped), `test:integration` (3/3), `build` (38/38), `cf:build` (`.open-next/worker.js` + 262 images), `test:e2e` (10 passed, 2 local-auth-fixture skipped), `parity` (4/4), `visual` (4/4, max 1.91% at unchanged 2% limit), and `site-ui.spec.ts` (136/136) all exit 0. |
 
 ## Decisions
 
@@ -33,20 +33,21 @@
   `npx playwright install chromium` once on a new machine before `npm run parity` / `npm run visual`.
 - The home port was pulled ahead of Steps 2–11 at the user's request (`home` `built: true`), Step 7 enabled `attempt-cbt` (`built: true`), and Step 8 enabled `result` (`built: true`). Step 11 enabled `exam-hub` at `/rrb-ntpc/`.
 - Step 12 replaced static exam counts and quiz and typing examples with public API reads. The three marketing questions in the hero remain static by design.
-- The weekly countdown targets the next Sunday 21:00 IST. Both home ad slots render the mockup
+- Initially the weekly countdown targeted the next Sunday 21:00 IST; the subsequent site-wide chrome update replaced that banner with the featured RRB NTPC 16 March 2026 Shift 1 paper strip (see `DEVIATIONS.md`). Both home ad slots render the mockup
   placeholder when `NEXT_PUBLIC_ADSENSE_CLIENT` is unset, so layout stays CLS-safe in dev and CI.
 - `npm run test` runs Vitest against `tests/unit` + `tests/integration` only. Playwright owns
   `npm run parity`, `npm run visual` and `npm run test:e2e`.
 - The reviewed NTPC folder replaced the earlier dataset folder (removed by the user).
   `DEFAULT_DATASET` in `data/scripts/import-dataset.ts`, the adapter test fixture, and the
   Step 3 verify command all point at the reviewed folder.
+- Step 13 temporarily serves the 262 referenced NTPC question PNGs from `public/images/` via Worker `ASSETS` (`NEXT_PUBLIC_R2_PUBLIC_BASE_URL`) until Cloudflare R2 billing is enabled, and runs `guest-to-google-sync.spec.ts` against the dedicated `foxdev.404` (`tiouvvaipovjjjqyzhjv`) test Supabase project so production auth/data stays untouched.
 
 ## Known issues
 
-- The cross-page navy/cobalt theme passed structural parity and built-in browser checks. The original mockups still cause four visual checks to fail at the unchanged 2% limit. See the shared site chrome section of `docs/build/DEVIATIONS.md` for the desktop and mobile results.
+- Step 13 reconciled the `parity` (4/4) and `visual` (4/4, `<= 1.91%`, unchanged 2% limit) harnesses by scoping content bands and excluding/documenting the shared `SiteHeader`/`SiteFooter` chrome, NTPC feature strip, and mobile CBT vertical reorder in `docs/build/DEVIATIONS.md`; `site-ui.spec.ts` passes 136/136 across 68 routes.
 
-- The hosted Supabase schema is applied: both Drizzle migrations are journaled (15 tables, 11 public policies) and the catalog is empty. The SQL-editor policy review is still pending.
-- Real dataset import is blocked on R2: the Cloudflare account returns `10042` "Please enable R2 through the Cloudflare Dashboard", and `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` is empty. The importer intentionally refuses image-bearing papers without it. After R2 is enabled: create the images bucket, enable public access, upload the 378 PNGs, set the base URL, then run `npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed --publish`.
+- The hosted Supabase schema is applied: both Drizzle migrations are journaled (15 tables, 11 public policies) and the catalog is empty. The SQL-editor policy review (`docs/DEPLOY.md`) is still pending before launch.
+- Cloudflare R2 billing is not yet enabled (API returns `10042` "Please enable R2 through the Cloudflare Dashboard"). Temporarily, the 262 referenced PNGs live in `public/images/` and `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` points at the Worker origin so `npm run import:dry` and production builds succeed. After R2 is enabled: create `openmocktest-images` & `openmocktest-cache` buckets, upload the assets, configure `NEXT_INC_CACHE_R2_BUCKET` in `wrangler.jsonc`, remove `public/images/`, and run `npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed --publish`.
 - The reviewed practice edition records 1,632 edits and 4 same-topic replacements; it is not an official answer key. Review the new chapter labels (title-cased source slugs, not translated Hindi) before publishing.
 - Step 11 used isolated fixtures and a local build without a database. Confirm the published catalog and chapter links against a migrated test DB before launch.
 - Set the publisher ID in public/ads.txt and configure both hub ad slots before enabling ads. Contact currently uses the configured Facebook group.

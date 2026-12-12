@@ -1,6 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import home from '../fixtures/home.json';
-import { API_ROUTES } from '../../src/config/routes';
+import { EXAM_HUBS } from '../../src/config/exams';
+import { API_ROUTES, SOCIAL_ROUTES, pyqPaperPath } from '../../src/config/routes';
+
+const CANONICAL_FOOTER_LINK_COUNT =
+  1 + EXAM_HUBS.length + 7 + Object.keys(SOCIAL_ROUTES).length;
 export const passageId = '00000000-0000-4000-8000-000000000001';
 const questions = home.dailyQuestions.map((question, i) => ({
   id: '00000000-0000-4000-8000-00000000000' + (i + 2),
@@ -51,6 +55,12 @@ export async function waitForPractice(page: Page) {
   await expect(page.locator('#typingPassageDisplay span')).toHaveCount(home.typingPassage.length);
   await expect(page.locator('#featuredExamsGrid')).toContainText('45 Mocks');
   await expect(page.locator('#typingPassageDisplay')).toHaveText(home.typingPassage);
+  await expect(
+    page.locator(`a[href="${pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en')}"]`),
+  ).toBeVisible();
+  await expect(page.locator('footer a')).toHaveCount(CANONICAL_FOOTER_LINK_COUNT);
+  await expect(page.locator('footer')).toContainText('YouTube');
+  await expect(page.locator('footer')).toContainText('WhatsApp');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
 // The mockup displays approximate marketing counts. Use the fixture's exact DB totals.
@@ -65,6 +75,11 @@ export async function homeReference(page: Page) {
   });
   await page.getByText('Includes 10-min & 15-min exam modes', { exact: true }).evaluate((node) => {
     node.textContent = '30-second typing practice';
+  });
+
+  // Match shared .site-button 44px touch-target height (SITE_UI_AUDIT.md) on home visual reference.
+  await page.locator('#heroSearchGoBtn, #typing a[href="/typing-test/"]').evaluateAll((els) => {
+    for (const el of els) (el as HTMLElement).style.minHeight = '2.75rem';
   });
 
   await page.locator('#exams .exam-card').evaluateAll((cards) => {

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrandLockup } from '@/components/BrandLockup';
 import { EXAM_HUBS } from '@/config/exams';
-import { ROUTES, SOCIAL_ROUTES, examHubPath } from '@/config/routes';
+import { ROUTES, SOCIAL_ROUTES, examHubPath, type SocialRouteKey } from '@/config/routes';
 import { t } from '@/lib/i18n';
 import type { ExamCategory, Lang } from '@/types/domain';
 
@@ -18,6 +18,12 @@ const legalAndTools = [
   [ROUTES.typingTool, 'ftTyping'],
   [ROUTES.dailyQuiz, 'navDailyQuiz'],
 ] as const;
+const SOCIAL_LABELS: Record<SocialRouteKey, string> = {
+  telegram: 'Telegram',
+  youtube: 'YouTube',
+  whatsapp: 'WhatsApp',
+  facebook: 'Facebook',
+};
 
 export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
   return (
@@ -58,10 +64,10 @@ export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
               </li>
             </ul>
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Social channels">
-              {Object.entries(SOCIAL_ROUTES).map(([label, href]) => (
+              {(Object.entries(SOCIAL_ROUTES) as [SocialRouteKey, string][]).map(([key, href]) => (
                 <li key={href}>
-                  <Link className="capitalize" href={href} prefetch={false}>
-                    {label}
+                  <Link href={href} prefetch={false}>
+                    {SOCIAL_LABELS[key]}
                   </Link>
                 </li>
               ))}

@@ -1,0 +1,250 @@
+import { expect, test, type Page } from '@playwright/test';
+import { API_ROUTES, mockTestPath } from '../../src/config/routes';
+import { gradeAttempt } from '../../src/lib/grading';
+import type {
+  AttemptResponses,
+  GradeResponse,
+  Lang,
+  OptionIndex,
+  PartDChoice,
+  SolutionQuestion,
+} from '../../src/types/domain';
+import attemptFixture from '../fixtures/attempt.json';
+import { buildAttemptPaperPayload } from '../support/attempt-fixture';
+
+type FixtureQuestion = {
+  id: number;
+  subject: string;
+  chapter: string;
+  subtopic: string;
+  diff: string;
+  qEn: string;
+  qHi: string;
+  optsEn: string[];
+  optsHi: string[];
+  ans: number;
+  exp: string;
+};
+
+type GradeRequestBody = {
+  testSlug: string;
+  lang: Lang;
+  partD: PartDChoice | null;
+  responses: AttemptResponses;
+  timeTakenSec: number;
+  clientAttemptUid: string;
+};
+
+function chapterSlugFor(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+async function setupEmptyCatalogMocks(page: Page): Promise<string> {
+  const paper = buildAttemptPaperPayload();
+  const fixtureQuestions = attemptFixture.questions as FixtureQuestion[];
+
+  await page.route(`**${API_ROUTES.mockPaper(paper.test.slug)}**`, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, data: paper }),
+    });
+  });
+
+  await page.route(`**${API_ROUTES.attemptsGrade}**`, async (route) => {
+    const body = route.request().postDataJSON() as GradeRequestBody;
+    const chapterMap = new Map<string, { id: string; slug: string; nameEn: string; nameHi: string }>();
+
+    const gradingQuestions = paper.questions.map((publicQ, index) => {
+      const src = fixtureQuestions[index];
+      const chapterName = src?.chapter ?? 'General';
+      const chapterSlug = chapterSlugFor(chapterName);
+      if (!chapterMap.has(chapterSlug)) {
+        chapterMap.set(chapterSlug, {
+          id: chapterSlug,
+          slug: chapterSlug,
+          nameEn: chapterName,
+          nameHi: chapterName,
+        });
+      }
+      return {
+        id: publicQ.id,
+        correct_index: ((src?.ans ?? 0) as OptionIndex),
+        chapterId: chapterSlug,
+        section: publicQ.sectionCode,
+        partDVariant: publicQ.partDVariant,
+      };
+    });
+
+    const graded = gradeAttempt({
+      questions: gradingQuestions,
+      responses: body.responses,
+      marks: { correct: paper.test.marksCorrect, wrong: paper.test.marksWrong },
+      chapters: [...chapterMap.values()],
+    });
+
+    const solutions: SolutionQuestion[] = paper.questions.map((publicQ, index) => {
+      const src = fixtureQuestions[index];
+      const chapterName = src?.chapter ?? 'General';
+      const chapterSlug = chapterSlugFor(chapterName);
+      const entry = body.responses[publicQ.id];
+      return {
+        ...publicQ,
+        selectedIndex: entry?.sel ?? null,
+        timeSpentSec: entry?.t ?? 0,
+        correctIndex: ((src?.ans ?? 0) as OptionIndex),
+        explanationEn: src?.exp ?? null,
+        explanationHi: src?.exp ?? null,
+        chapterId: chapterSlug,
+        chapterSlug,
+        chapterNameEn: chapterName,
+        chapterNameHi: chapterName,
+        links: null,
+      };
+    });
+
+    const gradeResponse: GradeResponse = {
+      ...graded,
+      testSlug: paper.test.slug,
+      lang: body.lang,
+      partD: null,
+      timeTakenSec: body.timeTakenSec,
+      cutoff: paper.test.cutoff,
+      percentile: null,
+      solutions,
+      chapterLinks: null,
+    };
+
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, data: gradeResponse }),
+    });
+  });
+
+  return paper.test.slug;
+}
+
+function deriveTestSlugFromPathname(pathname: string): string {
+  const parts = pathname.split('/').filter(Boolean);
+  const examSlug = parts[0] ?? 'rrb-ntpc';
+  const lastSlug = parts[parts.length - 1] ?? '';
+  return `${examSlug}-${lastSlug}`;
+}
+
+async function assertNoLoginOrOtpGate(page: Page): Promise<void> {
+  await expect(page).not.toHaveURL(/\/login/);
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+  await expect(page.locator('input[autocomplete="one-time-code"]')).toHaveCount(0);
+}
+
+test('guest completes full CBT flow with localStorage resume and zero login/OTP prompts', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const authSubmitRequests: string[] = [];
+  page.on('request', (req) => {
+    if (req.url().includes(API_ROUTES.attemptsSubmit)) {
+      authSubmitRequests.push(req.url());
+    }
+  });
+
+  await page.goto('/rrb-ntpc/');
+  await expect(page.locator('h1')).toContainText('RRB NTPC Graduate');
+  await assertNoLoginOrOtpGate(page);
+
+  const hubTestLinks = page.locator(
+    '#tests-grid a[href*="/mock-test/"], #tests-grid a[href*="/previous-year-question-papers/"]',
+  );
+
+  let testSlug: string;
+  if ((await hubTestLinks.count()) > 0) {
+    const firstLink = hubTestLinks.first();
+    const href = await firstLink.getAttribute('href');
+    if (!href) throw new Error('Expected test link href on hub.');
+    testSlug = deriveTestSlugFromPathname(new URL(href, 'http://127.0.0.1').pathname);
+    await firstLink.click();
+  } else {
+    testSlug = await setupEmptyCatalogMocks(page);
+    await page.goto(mockTestPath('rrb-ntpc', 'cbt-1-mock-test-01'));
+  }
+
+  await assertNoLoginOrOtpGate(page);
+
+  const launchButton = page.locator('[data-launch-cbt]:visible').first();
+  await expect(launchButton).toBeVisible();
+  await launchButton.click();
+
+  const overlay = page.locator('#cbt-overlay');
+  await expect(overlay).toBeVisible();
+  await expect(page.locator('#cbt-q-num')).toContainText(/^Q1 \/ \d+/);
+  await assertNoLoginOrOtpGate(page);
+
+  // Answer Q1 (option 0) and advance to Q2
+  const options = page.locator('#cbt-options button[role="radio"]');
+  await options.nth(0).click();
+  await expect(options.nth(0)).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('#leg-ans')).toHaveText('1');
+  await page.locator('#cbt-save-next').click();
+
+  // Mark Q2 for review and advance
+  await expect(page.locator('#cbt-q-num')).toContainText(/^Q2 \/ \d+/);
+  await page.locator('#cbt-mark-next').click();
+  await expect(page.locator('#cbt-q-num')).toContainText(/^Q3 \/ \d+/);
+  await expect(page.locator('#leg-mark')).toHaveText('1');
+
+  // Return to Q1 via palette, clear response, then re-answer with option 1
+  const paletteButtons = page.locator('#cbt-palette button');
+  await paletteButtons.nth(0).click();
+  await expect(page.locator('#cbt-q-num')).toContainText(/^Q1 \/ \d+/);
+  await expect(options.nth(0)).toHaveAttribute('aria-checked', 'true');
+
+  await page.locator('#cbt-clear').click();
+  await expect(options.nth(0)).toHaveAttribute('aria-checked', 'false');
+  await expect(page.locator('#leg-ans')).toHaveText('0');
+  // Q1 (cleared) + Q3 (visited on Mark & Next from Q2) are both visited & unanswered
+  await expect(page.locator('#leg-notans')).toHaveText('2');
+
+  await options.nth(1).click();
+  await expect(options.nth(1)).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('#leg-ans')).toHaveText('1');
+  await expect(page.locator('#leg-notans')).toHaveText('1');
+
+  // Confirm state persisted in localStorage (`omt:attempt:<slug>`) before reload
+  const persistedBeforeReload = await page.evaluate((slug) => {
+    const raw = window.localStorage.getItem(`omt:attempt:${slug}`);
+    return raw ? (JSON.parse(raw) as { state?: Record<string, unknown> }) : null;
+  }, testSlug);
+  expect(persistedBeforeReload?.state).toBeTruthy();
+  expect(persistedBeforeReload?.state?.stage).toBe('runner');
+
+  // Reload mid-test and verify CBT resumes cleanly from localStorage
+  await page.reload();
+  await assertNoLoginOrOtpGate(page);
+  await expect(overlay).toBeVisible();
+  await expect(page.locator('#cbt-q-num')).toContainText(/^Q1 \/ \d+/);
+  await expect(options.nth(1)).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('#leg-ans')).toHaveText('1');
+  await expect(page.locator('#leg-mark')).toHaveText('1');
+  await expect(paletteButtons.nth(1)).toHaveAttribute('aria-label', /Question 2, marked/);
+
+  // Submit test as guest
+  await page.locator('#cbt-open-submit').click();
+  await expect(page.locator('#submit-confirm-modal')).toBeVisible();
+  await expect(page.locator('#confirm-summary-text')).toContainText('1 out of');
+  await page.locator('#confirm-submit-btn').click();
+
+  await expect(page).toHaveURL(new RegExp(`/result/${testSlug}/$`), { timeout: 45_000 });
+  await assertNoLoginOrOtpGate(page);
+  expect(authSubmitRequests).toEqual([]);
+
+  await expect(page.locator('#kpi-score-val')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#kpi-score-val')).toHaveText(/^-?\d+\.\d{2}$/);
+
+  const chapterRows = page.locator('#chapterwise-tbody tr');
+  expect(await chapterRows.count()).toBeGreaterThan(0);
+  await expect(chapterRows.first()).toBeVisible();
+});

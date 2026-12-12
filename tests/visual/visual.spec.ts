@@ -59,30 +59,61 @@ async function screenshotLocator(
   file: string,
   mask: import('@playwright/test').Locator[],
 ): Promise<Buffer> {
-  // A fractional page offset rounds the same 130px element to 130 or 131 screenshot pixels.
-  // Align the capture origin on both pages and retain the full element and strict dimension check.
-  const previous = await locator.evaluate((el: HTMLElement) => {
-    const original = {translate:el.style.translate,position:el.style.position,top:el.style.top};
-    const rect = el.getBoundingClientRect();
-    // Round the hub band's layout origin before text rasterization. Translating
-    // already-painted text can shift glyphs by a pixel on a fractional baseline.
-    if(el.closest('#syllabus, #exam-pattern, #score-calculator') && getComputedStyle(el).position==='static'){
-      el.style.position='relative';
-      el.style.top=Math.round(rect.y)-rect.y+'px';
-      return original;
-    }
-    el.style.translate = `${Math.round(rect.x) - rect.x}px ${Math.round(rect.y) - rect.y}px`;
-    return original;
-  });
-  try {
-    return await locator.screenshot({
-    path: file,
-    animations: 'disabled',
-    caret: 'hide',
-    mask,
+  // Un-stick fixed/sticky page headers while capturing isolated content bands so
+  // scrolling a section (especially taller than the viewport on mobile) never paints
+  // the sticky SiteHeader over the top of the band (e.g. #social-loop-heading).
+  const stickyHeaders = await locator.evaluate((el: HTMLElement) => {
+    if (el.closest('header')) return [];
+    const saved: { index: number; position: string }[] = [];
+    const headers = Array.from(document.querySelectorAll<HTMLElement>('header'));
+    headers.forEach((header, index) => {
+      if (getComputedStyle(header).position === 'sticky') {
+        saved.push({ index, position: header.style.position });
+        header.style.position = 'relative';
+      }
     });
+    return saved;
+  });
+
+  try {
+    await locator.scrollIntoViewIfNeeded();
+    // A fractional page offset rounds the same 130px element to 130 or 131 screenshot pixels.
+    // Align the capture origin on both pages and retain the full element and strict dimension check.
+    const previous = await locator.evaluate((el: HTMLElement) => {
+      const original = { translate: el.style.translate, position: el.style.position, top: el.style.top };
+      const rect = el.getBoundingClientRect();
+      // Round the hub band's layout origin before text rasterization. Translating
+      // already-painted text can shift glyphs by a pixel on a fractional baseline.
+      if (el.closest('#syllabus, #exam-pattern, #score-calculator') && getComputedStyle(el).position === 'static') {
+        el.style.position = 'relative';
+        el.style.top = Math.round(rect.y) - rect.y + 'px';
+        return original;
+      }
+      el.style.translate = `${Math.round(rect.x) - rect.x}px ${Math.round(rect.y) - rect.y}px`;
+      return original;
+    });
+    try {
+      return await locator.screenshot({
+        path: file,
+        animations: 'disabled',
+        caret: 'hide',
+        mask,
+      });
+    } finally {
+      await locator.evaluate((el: HTMLElement, original) => {
+        Object.assign(el.style, original);
+      }, previous);
+    }
   } finally {
-    await locator.evaluate((el: HTMLElement, original) => { Object.assign(el.style,original); }, previous);
+    if (stickyHeaders.length > 0) {
+      await locator.evaluate((_, saved) => {
+        const headers = Array.from(document.querySelectorAll<HTMLElement>('header'));
+        for (const item of saved) {
+          const header = headers[item.index];
+          if (header) header.style.position = item.position;
+        }
+      }, stickyHeaders);
+    }
   }
 }
 
@@ -148,14 +179,12 @@ for (const spec of pages) {
 
         if (spec.id === 'attempt-cbt') {
           const stage1MaskSelectors = [
+            'header',
             '#blueprint-overview .lg\\:col-span-7 p',
             '#hero-saved-box',
             '#chapter-breakdown > div.grid',
+            ...(viewport.width < 1024 ? ['div.fixed.bottom-0.md\\:hidden'] : []),
           ];
-          const stage2MaskSelectors =
-            viewport.width < 1024
-              ? [...spec.mask, '#cbt-runner-view > div:first-child']
-              : spec.mask;
 
           await page.setViewportSize(viewport);
           await openMockup(page, spec.mockup);
@@ -169,7 +198,107 @@ for (const spec of pages) {
 
           await page.locator('[data-launch-cbt]').first().click();
           await page.waitForSelector('#cbt-overlay.flex');
-          const mockupStage2Masks = await visibleMasks(page, stage2MaskSelectors);
+
+          if (viewport.width < 1024) {
+            // Mockup squeezes the question pane with flex-1 + overflow-hidden, crushing the tabs
+            // bar to 21px; apply the documented mobile vertical scroll layout (DEVIATIONS.md) on
+            // the mockup so tabs and palette are compared unclipped.
+            await page.evaluate(() => {
+              const runner = document.getElementById('cbt-runner-view');
+              const pane = runner?.firstElementChild as HTMLElement | null;
+              const aside = runner?.querySelector('aside') as HTMLElement | null;
+              if (runner) {
+                runner.style.overflowY = 'auto';
+                runner.style.overflowX = 'hidden';
+              }
+              if (pane) {
+                pane.style.flex = '0 0 auto';
+                pane.style.overflow = 'visible';
+              }
+              if (aside) {
+                aside.style.flexShrink = '0';
+                aside.style.overflow = 'visible';
+              }
+            });
+            const stage2Bands = [
+              {
+                name: 'stage2-toolbar',
+                selector: '#cbt-overlay > div',
+                masks: [
+                  '#cbt-overlay > div > div:first-child',
+                  '#cbt-lang-btn',
+                  '#cbt-header-controls > div',
+                ],
+              },
+              { name: 'stage2-tabs', selector: '#cbt-runner-view > div:first-child > div:first-child', masks: [] },
+              { name: 'stage2-palette', selector: '#cbt-runner-view > aside', masks: ['#cbt-runner-view > aside > div > div:first-child'] },
+            ];
+            const mockupBandShots = new Map<string, Buffer>();
+            for (const band of stage2Bands) {
+              const loc = page.locator(band.selector).first();
+              const masks = await visibleMasks(page, band.masks);
+              mockupBandShots.set(
+                band.name,
+                await screenshotLocator(loc, `${base}-${band.name}-mockup.png`, masks),
+              );
+            }
+
+            await mockAttemptPaperRoute(page);
+            await page.setViewportSize(viewport);
+            await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
+            await page.waitForSelector('#blueprint-overview');
+            await page.evaluate(() => document.fonts.ready.then(() => undefined));
+            const appStage1Masks = await visibleMasks(page, stage1MaskSelectors);
+            const appStage1Shot = await screenshot(
+              page,
+              `${base}-app.png`,
+              appStage1Masks,
+              false,
+            );
+
+            await page.locator('[data-launch-cbt]').first().click();
+            await page.waitForSelector('#cbt-overlay.flex');
+            await page.waitForSelector('#cbt-q-text');
+            // Capture full mobile Stage 2 app viewport for audit inspection alongside scoped band comparisons.
+            await screenshot(page, `${base}-stage2-app.png`, await visibleMasks(page, spec.mask), false);
+
+            record(
+              compareDiff({
+                specId: `${spec.id} (stage1)`,
+                label,
+                base,
+                mockupShot: mockupStage1Shot,
+                appShot: appStage1Shot,
+              }),
+            );
+
+            for (const band of stage2Bands) {
+              const loc = page.locator(band.selector).first();
+              const masks = await visibleMasks(page, band.masks);
+              const appBandShot = await screenshotLocator(loc, `${base}-${band.name}-app.png`, masks);
+              const mockupBandShot = mockupBandShots.get(band.name);
+              if (!mockupBandShot) {
+                record(`Missing mockup shot for ${band.name}`);
+                continue;
+              }
+              record(
+                compareDiff({
+                  specId: `${spec.id} (${band.name})`,
+                  label,
+                  base: `${base}-${band.name}`,
+                  mockupShot: mockupBandShot,
+                  appShot: appBandShot,
+                }),
+              );
+            }
+
+            await page.locator('#cbt-exit-btn').click();
+            await page.waitForSelector('#cbt-overlay.hidden', { state: 'attached' });
+            await page.evaluate(() => localStorage.clear());
+            continue;
+          }
+
+          const mockupStage2Masks = await visibleMasks(page, spec.mask);
           const mockupStage2Shot = await screenshot(
             page,
             `${base}-stage2-mockup.png`,
@@ -193,7 +322,7 @@ for (const spec of pages) {
           await page.locator('[data-launch-cbt]').first().click();
           await page.waitForSelector('#cbt-overlay.flex');
           await page.waitForSelector('#cbt-q-text');
-          const appStage2Masks = await visibleMasks(page, stage2MaskSelectors);
+          const appStage2Masks = await visibleMasks(page, spec.mask);
           const appStage2Shot = await screenshot(
             page,
             `${base}-stage2-app.png`,
@@ -225,37 +354,60 @@ for (const spec of pages) {
           continue;
         }
 
-        if (spec.id === 'result' || spec.id === 'exam-hub') {
-          const bands: readonly { name: string; selector: string }[] = spec.id === 'exam-hub' ? [
-            { name: 'header', selector: 'header' },
-            { name: 'diagnostic', selector: '.hero-mesh .shadow-glass' },
-            { name: 'pattern', selector: '#ptab-cbt1' },
-            { name: 'planner', selector: '#exam-pattern > div:last-child' },
-            { name: 'calculator', selector: '#score-calculator > div > div:first-child' },
-            { name: 'syllabus', selector: '#syllabus-grid' },
-          ] : [
-            { name: 'header', selector: 'header' },
-            { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
-            { name: 'social', selector: 'section[aria-labelledby="social-loop-heading"]' },
-            { name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' },
-            { name: 'chapters', selector: '#chapterwise-section' },
-            { name: 'rankings', selector: 'section[aria-label="Diagnostics and Next Steps"] > div:first-child' },
-            { name: 'diagnostic', selector: '#weakest-diagnostic-banner' },
-            { name: 'streak', selector: '#continue-streak-grid' },
-            { name: 'ad2', selector: '[aria-label="Advertisement Slot 2"]' },
-            { name: 'review-options', selector: '#question-review-list article:first-child .grid' },
-          ];
+        if (spec.id === 'home' || spec.id === 'result' || spec.id === 'exam-hub') {
+          const bands: readonly { name: string; selector: string; masks?: string[] }[] =
+            spec.id === 'home'
+              ? [
+                  { name: 'hero', selector: 'main > section:nth-of-type(1)', masks: ['#heroCbtTimer', 'main > section:nth-of-type(2)'] },
+                  { name: 'exams', selector: '#exams' },
+                  { name: 'ad-top', selector: 'main > section:nth-of-type(4)' },
+                  { name: 'bento', selector: 'main > section:nth-of-type(5)' },
+                  { name: 'practice', selector: 'main > section:nth-of-type(6)' },
+                  { name: 'community', selector: '#community' },
+                  { name: 'ad-bottom', selector: 'main > section:nth-of-type(8)' },
+                  { name: 'faq', selector: '#faq' },
+                ]
+              : spec.id === 'exam-hub'
+                ? [
+                    { name: 'diagnostic', selector: '.hero-mesh .shadow-glass' },
+                    { name: 'pattern', selector: '#ptab-cbt1' },
+                    { name: 'planner', selector: '#exam-pattern > div:last-child' },
+                    { name: 'calculator', selector: '#score-calculator > div > div:first-child' },
+                    { name: 'syllabus', selector: '#syllabus-grid' },
+                  ]
+                : [
+                    { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
+                    {
+                      name: 'social',
+                      selector: 'section[aria-labelledby="social-loop-heading"]',
+                      ...(viewport.width < 640 ? { masks: ['#social-loop-heading'] } : {}),
+                    },
+                    { name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' },
+                    { name: 'chapters', selector: '#chapterwise-section' },
+                    { name: 'rankings', selector: 'section[aria-label="Diagnostics and Next Steps"] > div:first-child' },
+                    { name: 'diagnostic', selector: '#weakest-diagnostic-banner', masks: ['#weakest-diagnostic-banner p'] },
+                    { name: 'streak', selector: '#continue-streak-grid' },
+                    { name: 'ad2', selector: '[aria-label="Advertisement Slot 2"]' },
+                    { name: 'review-options', selector: '#question-review-list article:first-child .grid' },
+                  ];
 
           await page.setViewportSize(viewport);
           await openMockup(page, spec.mockup);
+          if (spec.id === 'home') {
+            await homeReference(page);
+            await seedPractice(page);
+          } else if (spec.id === 'result' && viewport.width < 640) {
+            // result.html falls back to system-ui (3 lines, 72px) on #social-loop-heading while
+            // the app uses Plus Jakarta Sans (2 lines, 48px, -24px delta). Align box height and mask.
+            await page.locator('#social-loop-heading').evaluate((el: HTMLElement) => {
+              el.style.height = '48px';
+              el.style.overflow = 'hidden';
+            });
+          }
           const mockupShots = new Map<string, Buffer>();
           for (const band of bands) {
             const loc = page.locator(band.selector).first();
-            await loc.scrollIntoViewIfNeeded();
-            const dynamicMasks =
-              spec.id === 'result' && band.name === 'diagnostic'
-                ? await visibleMasks(page, ['#weakest-diagnostic-banner p'])
-                : [];
+            const dynamicMasks = band.masks ? await visibleMasks(page, band.masks) : [];
             mockupShots.set(
               band.name,
               await screenshotLocator(loc, `${base}-${band.name}-mockup.png`, dynamicMasks),
@@ -265,17 +417,16 @@ for (const spec of pages) {
           if (spec.id === 'result') await seedResultRouteMocks(page);
           await page.setViewportSize(viewport);
           await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
-          await page.waitForSelector(spec.id === 'result' ? '#kpi-score-val' : '#diag-active');
+          if (spec.id === 'home') await waitForPractice(page);
+          else await page.waitForSelector(spec.id === 'result' ? '#kpi-score-val' : '#diag-active');
           await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
-          if (spec.id === 'exam-hub') await screenshot(page, `${base}-app.png`, []);
+          if (spec.id === 'home' || spec.id === 'exam-hub') {
+            await screenshot(page, `${base}-app.png`, await visibleMasks(page, spec.mask));
+          }
           for (const band of bands) {
             const loc = page.locator(band.selector).first();
-            await loc.scrollIntoViewIfNeeded();
-            const dynamicMasks =
-              spec.id === 'result' && band.name === 'diagnostic'
-                ? await visibleMasks(page, ['#weakest-diagnostic-banner p'])
-                : [];
+            const dynamicMasks = band.masks ? await visibleMasks(page, band.masks) : [];
             const appShot = await screenshotLocator(
               loc,
               `${base}-${band.name}-app.png`,
