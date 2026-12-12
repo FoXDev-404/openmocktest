@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   deleteUser: vi.fn(),
   revalidateTag: vi.fn(),
   getCachedPaperBySlug: vi.fn(),
+  readPublicPaper: vi.fn(),
+  refreshPublicPaper: vi.fn(),
   gradeGuestAttempt: vi.fn(),
   submitUserAttempt: vi.fn(),
   syncUserAttempt: vi.fn(),
@@ -32,6 +34,11 @@ vi.mock('next/cache', () => ({
 
 vi.mock('@/server/auth', () => ({
   requireUser: mocks.requireUser,
+}));
+
+vi.mock('@/server/public-paper-cache', () => ({
+  readPublicPaper: mocks.readPublicPaper,
+  refreshPublicPaper: mocks.refreshPublicPaper,
 }));
 
 vi.mock('@/server/papers', async (importOriginal) => {
@@ -170,6 +177,18 @@ describe('Step 6 API route handlers', () => {
       );
       expect(missing.status).toBe(404);
       expect(missing.headers.get('cache-control')).toBe('no-store');
+    });
+
+    it('serves a published KV paper without requesting the database', async () => {
+      mocks.readPublicPaper.mockResolvedValueOnce(samplePaper);
+      const response = await mockPaperGet(
+        new Request('http://localhost/api/mocks/ssc-gd-full-practice-set-1/paper/'),
+        { params: Promise.resolve({ slug: 'ssc-gd-full-practice-set-1' }) },
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get('x-paper-source')).toBe('kv');
+      expect(await response.json()).toEqual({ ok: true, data: samplePaper });
+      expect(mocks.getCachedPaperBySlug).not.toHaveBeenCalled();
     });
 
     it('returns a retryable JSON response when the paper store is unavailable', async () => {
@@ -515,6 +534,7 @@ describe('Step 6 API route handlers', () => {
         }),
       );
       expect(okRevalidate.status).toBe(200);
+      expect(mocks.refreshPublicPaper).toHaveBeenCalledExactlyOnceWith('ssc-gd-full-practice-set-1');
       expect(mocks.revalidateTag).toHaveBeenCalledTimes(2);
       expect(mocks.revalidateTag).toHaveBeenCalledWith('catalog');
       expect(mocks.revalidateTag).toHaveBeenCalledWith('mock:ssc-gd-full-practice-set-1');

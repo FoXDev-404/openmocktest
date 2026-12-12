@@ -1,36 +1,48 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
-  "name": "openmocktest",
-  "placement": {
-    "region": "aws:ap-south-1"
-  },
-  "compatibility_date": "2025-03-01",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
-  ],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "openmocktest",
+	"placement": {
+		"region": "aws:ap-south-1"
+	},
+	"compatibility_date": "2025-03-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+  "kv_namespaces": [
     {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "openmocktest"
+      "binding": "PUBLIC_PAPERS",
+      "id": "e17fcfd1ce9f47af95c2a257eb9908fb"
     }
   ],
-  "images": {
-    "binding": "IMAGES"
-  },
-  "hyperdrive": [
-    {
-      "binding": "HYPERDRIVE",
-      "id": "20424d0734754b78b769cdf662cc123c"
-    }
-  ]
-  // Add the R2 incremental cache binding once the bucket exists:
-  // "r2_buckets": [
-  //   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "openmocktest-cache" }
-  // ]
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "openmocktest"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "20424d0734754b78b769cdf662cc123c"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "PUBLIC_PAPERS",
+			"id": "e17fcfd1ce9f47af95c2a257eb9908fb"
+		}
+	]
+	// Add the R2 incremental cache binding once the bucket exists:
+	// "r2_buckets": [
+	//   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "openmocktest-cache" }
+	// ]
 }

@@ -189,6 +189,8 @@ After publishing the reviewed NTPC shift papers and verifying the chapter labels
 
 ### Hyperdrive & Worker Deploy
 
+The `PUBLIC_PAPERS` KV binding serves public paper payloads for the reviewed NTPC shift collection. The authenticated revalidation endpoint refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
+
 `wrangler.jsonc` already declares the production Hyperdrive binding:
 - **Name / Binding:** `HYPERDRIVE` (`openmocktest-postgres`)
 - **ID:** `20424d0734754b78b769cdf662cc123c`
