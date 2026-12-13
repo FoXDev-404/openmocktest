@@ -110,6 +110,7 @@ There is no dashboard HTML baseline. The isolated browser test captures all four
 | Area | Deviation | Reason |
 |---|---|---|
 | Home, exam hub, CBT blueprint, and result header/footer | Shared `BrandLockup`, navy header/footer surfaces, and cobalt primary header actions replace the page-specific logo marks and chrome colors. Page-specific hero, assessment, and secondary accent colors remain intact. | The user requested consistent branding, headers, footers, and theme colors across pages. Mockups remain unchanged; visual tests are not masked and their 2% threshold is not altered. |
+| Shared brand mark | The supplied home HTML header's blue checkmark, dark inset, and blue-to-emerald border are reused as an SVG in all `BrandLockup` sizes, including the CBT toolbar. | The user requested the logo from the supplied HTML. |
 | Home header | Desktop controls and navigation switch at the same `lg` breakpoint; the drawer is available below it. | Keeps navigation reachable at tablet widths. |
 | CBT blueprint and unavailable/loading screens | The active breadcrumb and mobile start bar use blue. The loading and unavailable states reuse the shared result header/footer around a light status card. | Keeps CBT entry points visually consistent even when a paper is missing or still loading. |
 
