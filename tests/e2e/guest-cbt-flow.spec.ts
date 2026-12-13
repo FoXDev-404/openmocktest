@@ -229,12 +229,16 @@ test('guest completes full CBT flow with localStorage resume and zero login/OTP 
   await expect(options.nth(1)).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('#leg-ans')).toHaveText('1');
   await expect(page.locator('#leg-mark')).toHaveText('1');
-  await expect(paletteButtons.nth(1)).toHaveAttribute('aria-label', /Question 2, marked/);
+  const hindi = await overlay.getAttribute('lang') === 'hi';
+  await expect(paletteButtons.nth(1)).toHaveAttribute(
+    'aria-label',
+    hindi ? 'प्रश्न 2, समीक्षा के लिए चिह्नित' : 'Question 2, marked',
+  );
 
   // Submit test as guest
   await page.locator('#cbt-open-submit').click();
   await expect(page.locator('#submit-confirm-modal')).toBeVisible();
-  await expect(page.locator('#confirm-summary-text')).toContainText('1 out of');
+  await expect(page.locator('#confirm-summary-text')).toContainText(hindi ? '1 प्रश्नों के उत्तर' : '1 out of');
   await page.locator('#confirm-submit-btn').click();
 
   await expect(page).toHaveURL(new RegExp(`/result/${testSlug}/$`), { timeout: 45_000 });

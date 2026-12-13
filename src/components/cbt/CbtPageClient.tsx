@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { CbtBlueprintLanding } from '@/components/cbt/CbtBlueprintLanding';
 import { CbtRunnerOverlay } from '@/components/cbt/CbtRunnerOverlay';
@@ -10,9 +10,10 @@ import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { API_ROUTES, ROUTES, examHubPath } from '@/config/routes';
 import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
+import { cbtCopy } from '@/lib/i18n';
 import { browserClient } from '@/lib/supabase/client';
 import { getCbtStore, loadResultFromStorage, type StoredResultPayload } from '@/store/useCbtStore';
-import type { PaperPayload, PartDChoice } from '@/types/domain';
+import type { PaperPayload } from '@/types/domain';
 
 type CbtPageClientProps = {
   examSlug: string;
@@ -22,6 +23,8 @@ type CbtPageClientProps = {
 type ApiPaperEnvelope =
   | { ok: true; data: PaperPayload }
   | { ok: false; error: { code: string; message: string } };
+
+const CbtOverview = memo(CbtBlueprintLanding);
 
 class PaperLoadError extends Error {
   constructor(message: string, readonly retryable: boolean) {
@@ -37,9 +40,11 @@ async function fetchPaper(testSlug: string, signal: AbortSignal): Promise<PaperP
       : signal,
   });
   const body = (await response.json().catch(() => null)) as ApiPaperEnvelope | null;
-  if (response.ok && body?.ok) return body.data;
+  if (response.ok && body?.ok && body.data?.test && Array.isArray(body.data.questions) && Array.isArray(body.data.sections)) {
+    return body.data;
+  }
   throw new PaperLoadError(
-    body && !body.ok ? body.error.message : 'The paper could not load. Please try again.',
+    (body?.ok === false ? body.error?.message : null) ?? 'The paper could not load. Please try again.',
     response.status >= 500 || response.status === 429 || response.ok,
   );
 }
@@ -113,8 +118,34 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     queryFn: ({ signal }) => fetchPaper(testSlug, signal),
     retry: (failures, error) => failures < 2 && (!(error instanceof PaperLoadError) || error.retryable),
     staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: stage !== 'runner',
+    refetchOnReconnect: stage !== 'runner',
   });
-  const paperLanguage = paperQuery.data?.test.language;
+  const paper = paperQuery.data;
+  const paperLanguage = paper?.test.language;
+  const paperHash = useMemo(() => paper ? computePaperHash(paper) : null, [paper]);
+  const hasVariants = paper ? paperHasPartDVariants(paper.questions) : false;
+  const effectivePartD = hasVariants ? (partD ?? 'hindi') : null;
+  const activeQuestions = useMemo(
+    () => paper ? filterQuestionsForPartD(paper.questions, effectivePartD) : [],
+    [paper, effectivePartD],
+  );
+  const toggleLanguage = useCallback(() => {
+    if (!paperLanguage) setLang(lang === 'en' ? 'hi' : 'en');
+  }, [paperLanguage, setLang, lang]);
+  const handleLaunchCbt = useCallback((requestedIndex?: number) => {
+    if (!paperHash) return;
+    if (hasVariants && !partD) setPartD(effectivePartD);
+    const canResume = startedAt !== null && storedPaperHash === paperHash;
+    const startIndex = requestedIndex ?? (canResume ? currentIndex : 0);
+    const target = activeQuestions[startIndex] ?? activeQuestions[0];
+    startTest(paperHash, target?.id, startIndex);
+  }, [activeQuestions, currentIndex, effectivePartD, hasVariants, paperHash, partD, setPartD, startTest, startedAt, storedPaperHash]);
+  const handleRestartFresh = useCallback(() => {
+    if (!paperHash) return;
+    if (hasVariants && !partD) setPartD(effectivePartD);
+    restartTest(paperHash, activeQuestions[0]?.id, 0);
+  }, [activeQuestions, effectivePartD, hasVariants, paperHash, partD, restartTest, setPartD]);
   useEffect(() => {
     if (paperLanguage && lang !== paperLanguage) {
       setLang(paperLanguage);
@@ -122,8 +153,9 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
   }, [paperLanguage, lang, setLang]);
 
   const signInHref = `${ROUTES.login}?next=${encodeURIComponent(examHubPath(examSlug))}`;
+  const copy = cbtCopy[lang];
   const pageChrome = (body: ReactNode) => (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div lang={lang} className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <ResultHeader lang={lang} onLanguageChange={setLang} signInHref={signInHref} />
       <main className="flex flex-1 items-center justify-center px-4 py-16">{body}</main>
       <ResultFooter lang={lang} />
@@ -132,26 +164,26 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
 
   if (paperQuery.isPending) {
     return pageChrome(
-      <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
-        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[var(--site-brand)] border-t-transparent" />
-        <h1 className="mt-4 font-display text-lg font-bold text-[var(--site-navy)]">Loading CBT Paper…</h1>
+      <div role="status" className="w-full max-w-md site-card p-6 text-center shadow-sm">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[var(--site-brand)] border-t-transparent motion-reduce:animate-none" />
+        <h1 className="mt-4 font-display text-lg font-bold text-[var(--site-navy)]">{copy.loading}</h1>
         <p className="mt-1 text-xs text-slate-600">
-          Preparing bilingual questions and exam timer.
+          {copy.preparing}
         </p>
       </div>,
     );
   }
 
-  if (!paperQuery.data) {
+  if (!paper) {
     return pageChrome(
       <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
         <h1 className="font-display text-xl font-extrabold text-[var(--site-navy)]">
-          Mock Test Unavailable
+          {copy.unavailable}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          {paperQuery.error instanceof PaperLoadError
+          {lang === 'en' && paperQuery.error instanceof PaperLoadError
             ? paperQuery.error.message
-            : 'This paper could not be loaded.'}
+            : copy.loadError}
         </p>
         <div className="mt-5 flex justify-center gap-3">
           <button
@@ -159,62 +191,45 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
             onClick={() => void paperQuery.refetch()}
             className="rounded-xl bg-[var(--site-brand)] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600"
           >
-            Retry
+            {copy.retry}
           </button>
           <Link
             href={examHubPath(examSlug)}
             prefetch={false}
             className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
           >
-            Back to Exam Hub
+            {copy.backToHub}
           </Link>
         </div>
       </div>,
     );
   }
 
-  const paper = paperQuery.data;
-  const paperHash = computePaperHash(paper);
-  const hasVariants = paperHasPartDVariants(paper.questions);
-  const effectivePartD: PartDChoice | null = hasVariants ? (partD ?? 'hindi') : null;
-  const activeQuestions = filterQuestionsForPartD(paper.questions, effectivePartD);
   const hasInProgressAttempt = hydrated && startedAt !== null && storedPaperHash === paperHash;
   const paperMismatch =
     hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
-
-  function handleLaunchCbt(startIndex = 0) {
-    const targetQuestion = activeQuestions[startIndex] ?? activeQuestions[0];
-    if (hasVariants && !partD) setPartD(effectivePartD);
-    startTest(paperHash, targetQuestion?.id, startIndex);
-  }
-
-  function handleRestartFresh() {
-    const firstQuestion = activeQuestions[0];
-    if (hasVariants && !partD) setPartD(effectivePartD);
-    restartTest(paperHash, firstQuestion?.id, 0);
-  }
 
   const effectiveLang = paper.test.language ?? (hydrated ? lang : 'en');
   const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
 
   return (
     <>
-      <CbtBlueprintLanding
-        paper={paper}
-        activeQuestions={activeQuestions}
-        lang={effectiveLang}
-        partD={effectivePartD}
-        hasPartDVariants={hasVariants}
-        hasInProgressAttempt={hasInProgressAttempt}
-        paperMismatch={paperMismatch}
-        previousResult={hydrated ? previousResult : null}
-        onToggleLang={() => {
-          if (!paper.test.language) setLang(lang === 'en' ? 'hi' : 'en');
-        }}
-        onChangePartD={(choice) => setPartD(choice)}
-        onLaunchCbt={handleLaunchCbt}
-        onRestartFresh={handleRestartFresh}
-      />
+      <div inert={activeStage === 'runner'}>
+        <CbtOverview
+          paper={paper}
+          activeQuestions={activeQuestions}
+          lang={effectiveLang}
+          partD={effectivePartD}
+          hasPartDVariants={hasVariants}
+          hasInProgressAttempt={hasInProgressAttempt}
+          paperMismatch={paperMismatch}
+          previousResult={hydrated ? previousResult : null}
+          onToggleLang={toggleLanguage}
+          onChangePartD={setPartD}
+          onLaunchCbt={handleLaunchCbt}
+          onRestartFresh={handleRestartFresh}
+        />
+      </div>
 
       <CbtRunnerOverlay
         paper={paper}
@@ -230,9 +245,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
         submitting={submitting}
         candidateName={candidateName}
         isAuthenticated={isAuthenticated}
-        onToggleLang={() => {
-          if (!paper.test.language) setLang(lang === 'en' ? 'hi' : 'en');
-        }}
+        onToggleLang={toggleLanguage}
         onGoToQuestion={goToQuestion}
         onSelectOption={selectOption}
         onClearResponse={clearResponse}

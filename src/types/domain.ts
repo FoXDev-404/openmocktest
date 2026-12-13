@@ -105,6 +105,7 @@ export type PublicQuestion = {
   passageHi: string | null;
   imageUrl: string | null;
   partDVariant: PartDChoice | null;
+  topic?: { nameEn: string | null; nameHi: string | null };
 };
 
 export type SolutionQuestion = PublicQuestion & {

@@ -60,7 +60,7 @@ export function remainingSeconds(
   if (durationSec <= 0) return 0;
   if (startedAtMs === null) return Math.round(durationSec);
   const endMs = startedAtMs + durationSec * 1000;
-  return Math.max(0, Math.floor((endMs - nowMs) / 1000));
+  return Math.max(0, Math.ceil((endMs - nowMs) / 1000));
 }
 
 export function formatCountdown(totalSeconds: number): string {

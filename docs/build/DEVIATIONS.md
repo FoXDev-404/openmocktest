@@ -9,6 +9,10 @@ Unlogged deviations are bugs.
 - Timed shift papers omit the section syllabus above each question. Chapter drills display the selected chapter in the exam language. The question and answer renderer rejoins single extraction breaks in running prose while preserving paragraph breaks and lists.
 - Chapter practice offers the published English and Hindi drills on one page. There was no mockup for the language chooser.
 - The retained CBT mockup reports a 2.84% desktop runner difference against the 2% threshold. The mobile fixture toolbar is 94 px high with the new branding and 107 px high in the mockup. The visual assertions and threshold are unchanged.
+- The CBT brief follow-up keeps the branded toolbar visible, adds viewport and safe-area spacing, and puts the mobile palette behind an explicit control. Expanded palette buttons and confirmation actions use 44 px minimum touch targets. Confirmation dialogs use native modal focus, and leaving a running test requires confirmation. Practice topic chips read the active question's chapter label. Timed papers keep the label hidden. The baseline mockup and visual assertions are retained.
+- The blueprint badge, language summary and language FAQ show the actual published language when a paper is available only in Hindi or English. The bilingual mockup copy still applies to the bilingual English view.
+- The narrow CBT uses a native section selector to keep long section names inside the viewport. At larger widths, section buttons wrap as needed.
+- The previous-year paper and drill metadata row shows the active question's chapter in the requested language in the old section chip position. The subject stays in the section navigation. A missing chapter label leaves the chip hidden, and full mock simulations keep chapter hints hidden.
 
 ## Step 5 — Login
 

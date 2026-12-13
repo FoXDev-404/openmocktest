@@ -10,7 +10,7 @@ import {
   formatMarkNumber,
   type SectionBreakdownRow,
 } from '@/lib/cbt';
-import { t } from '@/lib/i18n';
+import { cbtCopy, t } from '@/lib/i18n';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
 
@@ -67,6 +67,7 @@ export function CbtBlueprintLanding({
   onRestartFresh,
 }: CbtBlueprintLandingProps) {
   const { test, sections } = paper;
+  const copy = cbtCopy[lang];
   const [sectionFilter, setSectionFilter] = useState<string>('all');
   const [chipFilter, setChipFilter] = useState<ChipFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -121,6 +122,9 @@ export function CbtBlueprintLanding({
   const mwLabel = formatMarkNumber(test.marksWrong);
   const examName = lang === 'hi' ? test.examNameHi : test.examNameEn;
   const testTitle = lang === 'hi' ? test.titleHi : test.titleEn;
+  const fixedLanguageLabel = test.language
+    ? t(lang, test.language === 'hi' ? 'cbtHindiOnly' : 'cbtEnglishOnly')
+    : null;
 
   const blueprintJson = useMemo(
     () =>
@@ -162,15 +166,15 @@ export function CbtBlueprintLanding({
         a: `Each correct answer awards +${mcLabel} mark${test.marksCorrect === 1 ? '' : 's'}, each wrong answer deducts ${mwLabel} mark${test.marksWrong === 1 ? '' : 's'}, and unattempted questions carry zero penalty.`,
       },
       {
-        q: 'Can I switch between English and Hindi during the CBT?',
-        a: 'Yes. You can toggle between English and हिंदी at any point inside the live CBT interface without losing your current question or saved responses.',
+        q: fixedLanguageLabel ? copy.fixedLanguageQuestion : copy.switchLanguageQuestion,
+        a: fixedLanguageLabel ?? copy.switchLanguageAnswer,
       },
       {
         q: 'Do I need to register or verify an OTP to attempt this mock test?',
         a: 'No. OpenMockTest.com is 100% Free and Zero-OTP. Your in-progress attempt auto-saves locally in your browser so a page reload never loses your answers.',
       },
     ],
-    [test, breakdownRows, totalQs, durationMin, mcLabel, mwLabel],
+    [test, breakdownRows, totalQs, durationMin, mcLabel, mwLabel, copy, fixedLanguageLabel],
   );
 
   async function copyBlueprintJson() {
@@ -240,10 +244,10 @@ export function CbtBlueprintLanding({
           <button
             type="button"
             data-launch-cbt
-            onClick={() => onLaunchCbt(0)}
+            onClick={() => onLaunchCbt()}
             className="site-header-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition"
           >
-            <span>{hasInProgressAttempt ? 'Resume Test' : 'Start Free Test'}</span>{' '}
+            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
             <span aria-hidden="true">→</span>
           </button>
       </SiteHeader>
@@ -267,7 +271,7 @@ export function CbtBlueprintLanding({
                     100% Free • Zero OTP
                   </span>
                   <span className="rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200">
-                    Bilingual EN / HI
+                    {fixedLanguageLabel ?? (lang === 'en' ? 'Bilingual EN / HI' : copy.bilingual)}
                   </span>
                   <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-200">
                     {test.startsAt ?? 'No Sectional Lock'}
@@ -336,7 +340,7 @@ export function CbtBlueprintLanding({
                       Interface
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-white">
-                      EN / हिंदी
+                      {fixedLanguageLabel ?? 'EN / हिंदी'}
                     </div>
                   </div>
                 </div>
@@ -390,17 +394,16 @@ export function CbtBlueprintLanding({
                           onClick={onRestartFresh}
                           className="mt-2.5 rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-amber-400"
                         >
-                          Restart Fresh Attempt
+                          {copy.restart}
                         </button>
                       </div>
                     ) : hasInProgressAttempt ? (
                       <div>
                         <div className="text-xs font-bold text-amber-300">
-                          Saved Attempt Active — Auto-Save Ready
+                          {copy.savedTitle}
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
-                          Your timer and saved answers remain intact. Resume right where you left
-                          off or start fresh.
+                          {copy.savedBody}
                         </p>
                       </div>
                     ) : previousResult ? (
@@ -426,8 +429,7 @@ export function CbtBlueprintLanding({
                           Not Attempted Yet — Zero OTP Instant Start
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
-                          Launch the bilingual TCS-iON CBT interface with live timer, auto-save,
-                          and instant chapter-wise scorecard.
+                          {fixedLanguageLabel ? copy.fixedLanguageLaunch : copy.bilingualLaunch}
                         </p>
                       </>
                     )}
@@ -436,15 +438,9 @@ export function CbtBlueprintLanding({
                   {/* Language Toggle */}
                   <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs">
                     <span className="font-medium text-slate-300">
-                      Exam Language:{' '}
+                      {copy.examLanguage}:{' '}
                       <strong id="hero-lang-label" className="text-white">
-                        {test.language === 'hi'
-                          ? t(lang, 'cbtHindiOnly')
-                          : test.language === 'en'
-                            ? t(lang, 'cbtEnglishOnly')
-                            : lang === 'hi'
-                              ? 'Hindi + English'
-                              : 'English + Hindi'}
+                        {fixedLanguageLabel ?? copy.bilingual}
                       </strong>
                     </span>
                     <button
@@ -454,13 +450,7 @@ export function CbtBlueprintLanding({
                       onClick={onToggleLang}
                       className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {test.language === 'hi'
-                        ? t(lang, 'cbtHindiOnly')
-                        : test.language === 'en'
-                          ? t(lang, 'cbtEnglishOnly')
-                          : lang === 'en'
-                            ? 'Default: EN ⇄ HI'
-                            : 'Default: हिंदी ⇄ EN'}
+                      {fixedLanguageLabel ?? (lang === 'en' ? 'Default: EN ⇄ HI' : 'डिफ़ॉल्ट: हिंदी ⇄ अंग्रेज़ी')}
                     </button>
                   </div>
 
@@ -494,13 +484,13 @@ export function CbtBlueprintLanding({
                     <button
                       type="button"
                       data-launch-cbt
-                      onClick={() => onLaunchCbt(0)}
+                      onClick={() => onLaunchCbt()}
                       className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-500"
                     >
                       <span>
                         {hasInProgressAttempt
-                          ? 'Resume Live CBT Test'
-                          : `Start Live CBT Test (${totalQs} Qs)`}
+                          ? copy.resumeLive
+                          : `${copy.startLive} (${totalQs} ${copy.questionCount})`}
                       </span>
                       <span aria-hidden="true">→</span>
                     </button>
@@ -910,7 +900,7 @@ export function CbtBlueprintLanding({
               <button
                 type="button"
                 data-launch-cbt
-                onClick={() => onLaunchCbt(0)}
+                onClick={() => onLaunchCbt()}
                 className="rounded-xl bg-[var(--site-navy)] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
               >
                 Launch CBT Interface →
@@ -998,10 +988,10 @@ export function CbtBlueprintLanding({
         <button
           type="button"
           data-launch-cbt
-          onClick={() => onLaunchCbt(0)}
+          onClick={() => onLaunchCbt()}
           className="site-header-cta flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
         >
-          <span>{hasInProgressAttempt ? 'Resume CBT Test' : `Start Free CBT Test (${totalQs} Qs)`}</span>
+          <span>{hasInProgressAttempt ? copy.resumeCbt : `${copy.startFreeCbt} (${totalQs} ${copy.questionCount})`}</span>
           <span aria-hidden="true">→</span>
         </button>
       </div>

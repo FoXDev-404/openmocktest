@@ -11,6 +11,16 @@ import {
   remainingSeconds,
 } from '@/lib/cbt';
 import type { PaperPayload, PublicQuestion } from '@/types/domain';
+import { reflowQuestionProse } from '@/lib/question-prose';
+
+describe('question prose rendering', () => {
+  it('joins extracted text in both languages while preserving structure and symbols', () => {
+    expect(reflowQuestionProse('A teacher divided the class<br>into three groups.')).toBe('A teacher divided the class into three groups.');
+    expect(reflowQuestionProse('इस<br>प्रकार एक समूह था।<br><br>कुल कितने छात्र हैं?')).toBe('इस प्रकार एक समूह था।<br><br>कुल कितने छात्र हैं?');
+    const structured = 'Statements:<br>(I) a² + b² = c²<br>(II) x = ½<br><ul><li>first<br>second</li></ul>';
+    expect(reflowQuestionProse(structured)).toBe(structured);
+  });
+});
 
 function makeQuestion(id: string, sectionCode = 'A', partDVariant: 'hindi' | 'english' | null = null): PublicQuestion {
   return {
@@ -45,7 +55,8 @@ describe('remainingSeconds and formatters', () => {
     const start = 1_000_000;
     expect(remainingSeconds(null, 900, start + 50_000)).toBe(900);
     expect(remainingSeconds(start, 900, start)).toBe(900);
-    expect(remainingSeconds(start, 900, start + 125_400)).toBe(774);
+    expect(remainingSeconds(start, 900, start + 125_400)).toBe(775);
+    expect(remainingSeconds(start, 900, start + 899_999)).toBe(1);
     expect(remainingSeconds(start, 900, start + 900_000)).toBe(0);
     expect(remainingSeconds(start, 900, start + 950_000)).toBe(0);
   });

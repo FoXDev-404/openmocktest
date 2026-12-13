@@ -53,7 +53,7 @@ const forbiddenKeys = [
 ];
 
 describe('public payload stripping', () => {
-  it('never leaks correct_index, explanation, or chapter data in PaperPayload', () => {
+  it('never leaks answer keys, explanations, or internal chapter identifiers in PaperPayload', () => {
     const rawQuestionWithSecrets = {
       id: '11111111-1111-4111-8111-111111111111',
       externalId: 'ssc-gd-1',
@@ -122,7 +122,7 @@ describe('public payload stripping', () => {
     expect(serialized).not.toContain('2 + 2 = 4');
   });
 
-  it('preserves a paper language and nullable single-language question fields', () => {
+  it('preserves the language, display chapter and nullable fields of a Hindi shift paper', () => {
     const payload = buildPaperPayload(
       {
         slug: 'rrb-ntpc-graduate-2026-03-16-shift-1-hi',
@@ -157,6 +157,7 @@ describe('public payload stripping', () => {
         passageHi: null,
         imageUrl: null,
         partDVariant: null,
+        topic: { nameEn: 'Number Series', nameHi: 'संख्या श्रृंखला' },
       }],
     );
 
@@ -164,6 +165,7 @@ describe('public payload stripping', () => {
     expect(payload.test.marksWrong).toBe(0.3333333333);
     expect(payload.questions[0]?.textEn).toBeNull();
     expect(payload.questions[0]?.optionsEn).toBeNull();
+    expect(payload.questions[0]?.topic?.nameHi).toBe('संख्या श्रृंखला');
   });
 
   it('never leaks correct_index or explanation in DailyQuizPayload', () => {

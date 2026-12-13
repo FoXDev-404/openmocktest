@@ -23,3 +23,29 @@ The original HTML mockups remain available for reference. Chrome and footer diff
 - Legacy structural parity exited 1. The result page passed. The home, hub and CBT references still expect their former page-specific footer copy or link count.
 - Legacy visual comparison exited 1. Home has different full-page heights at both widths. The hub and result headers exceed 2% at both widths, and the CBT blueprint exceeds 2% on mobile. The active CBT screenshots stayed within 2% at both widths.
 - The audit used a guest session on the published pages. Signed-in dashboard views, the CBT papers and result details were checked with isolated fixtures locally. The chapter drill was checked as an empty-catalog 404.
+
+## CBT brief follow-up
+
+| Area | Cause and change |
+| --- | --- |
+| Question prose | The imported PDF text includes single hard breaks inside sentences. Shared rich-text rendering rejoins alphabetic continuations in questions and options across CBT, result review, the daily quiz and saved questions. It preserves explicit paragraphs, lists, numbered statements and mathematical symbols. |
+| Chapter labels | The old question chip read the section syllabus and then showed the subject. Previous-year papers and drills now show the active question's existing chapter in the question metadata row, with separate English and Hindi labels. The section picker still shows the subject. The chapter chip is hidden if its translation is unavailable or the user is taking a full mock simulation. |
+| Mobile layout | The expanded palette occupied the page even during answer entry. It can now be opened on demand. The narrow layout uses a section selector so long section names do not force horizontal scrolling. The branded toolbar accounts for viewport changes and safe areas. Question and option text wraps within the card. |
+| Session controls | Exit previously returned to the overview immediately, and the generic Resume button reopened Question 1. Submit and exit now use native confirmation dialogs, and Resume returns to the saved question. Language changes keep the selected answers and the running deadline. |
+| Language labels | The blueprint advertised a bilingual paper even when the dataset only supplied one language. The language badge, summary and FAQ now use the published paper's language. The live CBT localizes the controls and question metadata. |
+| Loading and timing | The app validates the paper envelope, keeps the active paper stable while the user switches tabs, and resynchronizes the timer on visibility changes. The overview is memoized so question timing updates do not re-render its syllabus and navigation. |
+
+The same published 27 March 2026, Shift 3 Hindi paper was used for the before and after screenshots. The screen captures are in `design/diffs/cbt-brief-{before,after}-{390,844,1440}.png`.
+
+### Changed files
+
+- CBT screens and controls use `src/components/cbt/{CbtBlueprintLanding,CbtPageClient,CbtRunnerOverlay,CbtSubmitModal}.tsx`, `src/lib/{cbt,i18n}.ts` and `src/app/globals.css`.
+- Shared rendering uses `src/components/RichText.tsx`, `src/components/dashboard/Dashboard.tsx` and `src/lib/question-prose.ts`.
+- The public practice payload reads the existing chapter fields through `src/server/papers.ts` and `src/types/domain.ts`. There are no schema, data or grading changes.
+- Verification uses `tests/e2e/{cbt-usability,guest-cbt-flow,ntpc-language}.spec.ts`, `tests/unit/cbt.test.ts` and `tests/visual/visual.spec.ts`.
+- The visual deviations and status are recorded in `docs/build/DEVIATIONS.md` and `docs/build/PROGRESS.md`.
+
+### Final checks
+
+- Browser interaction tests covered widths of 320, 360, 375, 390, 414, 768, 844 in landscape and 1440 pixels. Chromium and WebKit verified keyboard navigation, confirmation focus, language switching, resume, and practice topic visibility. The same published Hindi paper rendered without console or page errors at the three screenshot sizes, and a linked diagram loaded.
+- Three of four legacy visual comparisons passed. The CBT desktop comparison measured 2.98% against the 2% threshold. At 390 px the toolbar measured 99 px against the reference's 107 px, the section selector measured 61 px against 51 px, and the expanded palette measured 521 px against 445 px.

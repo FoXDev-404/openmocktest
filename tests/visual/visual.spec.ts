@@ -274,6 +274,7 @@ for (const spec of pages) {
 
             for (const band of stage2Bands) {
               const loc = page.locator(band.selector).first();
+              if (band.name === 'stage2-palette') await page.locator('#cbt-palette-toggle').click();
               const masks = await visibleMasks(page, band.masks);
               const appBandShot = await screenshotLocator(loc, `${base}-${band.name}-app.png`, masks);
               const mockupBandShot = mockupBandShots.get(band.name);
@@ -293,6 +294,7 @@ for (const spec of pages) {
             }
 
             await page.locator('#cbt-exit-btn').click();
+            await page.locator('#confirm-exit-btn').click();
             await page.waitForSelector('#cbt-overlay.hidden', { state: 'attached' });
             await page.evaluate(() => localStorage.clear());
             continue;
@@ -330,6 +332,7 @@ for (const spec of pages) {
             false,
           );
           await page.locator('#cbt-exit-btn').click();
+          await page.locator('#confirm-exit-btn').click();
           await page.waitForSelector('#cbt-overlay.hidden', { state: 'attached' });
           await page.evaluate(() => localStorage.clear());
 

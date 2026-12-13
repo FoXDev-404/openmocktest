@@ -1,9 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { cbtCopy } from '@/lib/i18n';
+import type { Lang } from '@/types/domain';
 
 type CbtSubmitModalProps = {
   open: boolean;
+  mode: 'submit' | 'exit';
+  lang: Lang;
   examName: string;
   answeredCount: number;
   totalQuestions: number;
@@ -13,9 +17,11 @@ type CbtSubmitModalProps = {
   onConfirm: () => void;
 };
 
-/** Confirmation modal shown before finalizing and grading the live CBT session. */
+/** Confirm a deliberate exit or final submission. */
 export function CbtSubmitModal({
   open,
+  mode,
+  lang,
   examName,
   answeredCount,
   totalQuestions,
@@ -24,35 +30,47 @@ export function CbtSubmitModal({
   onCancel,
   onConfirm,
 }: CbtSubmitModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (!open || submitting) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        onCancel();
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const previousFocus = document.activeElement;
+    dialog.showModal();
+    cancelRef.current?.focus();
+    return () => {
+      dialog.close();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
       }
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, submitting, onCancel]);
+    };
+  }, [open]);
 
+  const copy = cbtCopy[lang];
+  const exiting = mode === 'exit';
   const unattemptedCount = Math.max(0, totalQuestions - answeredCount);
 
   return (
-    <div
-      id="submit-confirm-modal"
-      className={`fixed inset-0 z-[60] ${
-        open ? 'flex' : 'hidden'
-      } items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Confirm Test Submission"
+    <dialog
+      ref={dialogRef}
+      id={exiting ? 'exit-confirm-modal' : 'submit-confirm-modal'}
+      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-auto rounded-2xl p-0 backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm"
+      aria-labelledby="cbt-confirm-title"
+      aria-describedby="confirm-summary-text"
+      lang={lang}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!submitting) onCancel();
+      }}
     >
       <div className="w-full max-w-md site-dialog p-6 fade-in">
-        <h3 className="font-display text-lg font-extrabold text-slate-900">
-          {`Submit ${examName} Mock Test?`}
+        <h3 id="cbt-confirm-title" className="font-display text-lg font-extrabold text-slate-900">
+          {exiting ? copy.exitTitle : lang === 'hi' ? `क्या ${examName} परीक्षा जमा करें?` : `Submit ${examName} Mock Test?`}
         </h3>
         <p id="confirm-summary-text" className="mt-2 text-xs leading-relaxed text-slate-600">
-          {`You have answered ${answeredCount} out of ${totalQuestions} questions (${unattemptedCount} unattempted). Once submitted, your chapter-wise diagnostic scorecard and bilingual solutions will be generated.`}
+          {exiting ? copy.exitDetail : lang === 'hi'
+            ? `आपने ${totalQuestions} में से ${answeredCount} प्रश्नों के उत्तर दिए हैं। ${unattemptedCount} प्रश्न अनुत्तरित हैं। जमा करने पर आपका स्कोर और विश्लेषण दिखेगा।`
+            : `You have answered ${answeredCount} out of ${totalQuestions} questions (${unattemptedCount} unattempted). Once submitted, your chapter-wise diagnostic scorecard and bilingual solutions will be generated.`}
         </p>
 
         {submitError ? (
@@ -62,32 +80,33 @@ export function CbtSubmitModal({
           >
             <p>{submitError}</p>
             <p className="mt-1 text-[11px] text-rose-700">
-              Your answers are still saved locally on this device. Retry without losing progress.
+              {copy.savedError}
             </p>
           </div>
         ) : null}
 
-        <div className="mt-5 flex justify-end gap-2.5">
+        <div className="mt-5 flex flex-wrap justify-end gap-2.5">
           <button
-            id="cancel-submit-btn"
+            ref={cancelRef}
+            id={exiting ? 'cancel-exit-btn' : 'cancel-submit-btn'}
             type="button"
             disabled={submitting}
             onClick={onCancel}
-            className="min-h-[40px] rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="min-h-[44px] rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
           >
-            Resume Test
+            {copy.resume}
           </button>
           <button
-            id="confirm-submit-btn"
+            id={exiting ? 'confirm-exit-btn' : 'confirm-submit-btn'}
             type="button"
             disabled={submitting}
             onClick={onConfirm}
-            className="min-h-[40px] rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-60"
+            className="min-h-[44px] rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-600 disabled:opacity-60"
           >
-            {submitting ? 'Submitting…' : submitError ? 'Retry Submit' : 'Yes, Submit Now'}
+            {exiting ? copy.confirmExit : submitting ? copy.submitting : submitError ? copy.retrySubmit : copy.confirmSubmit}
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

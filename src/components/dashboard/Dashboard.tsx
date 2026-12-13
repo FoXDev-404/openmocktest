@@ -172,7 +172,7 @@ function SavedQuestion({ item, lang }: { item: Bookmark; lang: Lang }) {
   return (
     <article className={card}>
       {passage && <RichText html={passage} />}
-      <RichText html={questionText ?? ''} className="font-bold" />
+      <RichText html={questionText ?? ''} questionProse className="font-bold" />
       {q.imageUrl && (
         <Image
           unoptimized
@@ -186,7 +186,7 @@ function SavedQuestion({ item, lang }: { item: Bookmark; lang: Lang }) {
       <ol className="list-decimal pl-6 space-y-2">
         {(options ?? []).map((option, i) => (
           <li key={i}>
-            <RichText html={option} />
+            <RichText html={option} questionProse />
           </li>
         ))}
       </ol>

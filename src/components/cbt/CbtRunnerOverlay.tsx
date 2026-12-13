@@ -15,7 +15,7 @@ import {
   remainingSeconds,
   type PaletteStatus,
 } from '@/lib/cbt';
-import { t } from '@/lib/i18n';
+import { cbtCopy, t } from '@/lib/i18n';
 import {
   saveResultToStorage,
   saveUnsyncedAttempt,
@@ -71,12 +71,6 @@ type ApiSubmitEnvelope =
   | { ok: false; error: { code: string; message: string } };
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
-const TIMER_MILESTONES: Readonly<Record<number, string>> = {
-  600: '10 minutes remaining',
-  300: '5 minutes remaining',
-  60: '1 minute remaining',
-};
-
 function initialsFromName(name: string | null): string {
   if (!name) return 'OM';
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -98,7 +92,7 @@ function paletteButtonClass(status: PaletteStatus, isCurrent: boolean): string {
   } else if (status === 'not_answered') {
     cls = 'bg-rose-500 text-white';
   }
-  return `h-9 rounded-lg text-xs font-bold ${cls}${
+  return `min-h-[44px] rounded-lg text-xs font-bold ${cls}${
     isCurrent ? ' outline outline-2 outline-offset-1 outline-amber-500' : ''
   }`;
 }
@@ -130,19 +124,25 @@ export function CbtRunnerOverlay({
 }: CbtRunnerOverlayProps) {
   const router = useRouter();
   const isOpen = stage === 'runner';
+  const copy = cbtCopy[lang];
   const totalQuestions = activeQuestions.length;
   const safeIndex =
     totalQuestions === 0 ? 0 : Math.min(Math.max(0, currentIndex), totalQuestions - 1);
   const currentQuestion = activeQuestions[safeIndex] ?? null;
   const runnerScrollRef = useRef<HTMLDivElement>(null);
   const questionScrollRef = useRef<HTMLDivElement>(null);
+  const questionHeadingRef = useRef<HTMLDivElement>(null);
+  const paletteToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
     if (runnerScrollRef.current) runnerScrollRef.current.scrollTop = 0;
     if (questionScrollRef.current) questionScrollRef.current.scrollTop = 0;
-  }, [currentQuestion?.id]);
+    questionHeadingRef.current?.focus({ preventScroll: true });
+  }, [currentQuestion?.id, isOpen]);
 
-  const [submitModalOpen, setSubmitModalOpen] = useState(false);
+  const [confirmation, setConfirmation] = useState<'submit' | 'exit' | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(() =>
@@ -269,7 +269,7 @@ export function CbtRunnerOverlay({
           ? error.message
           : 'Network error while submitting your test.';
       setSubmitError(message);
-      setSubmitModalOpen(true);
+      setConfirmation('submit');
       onSetSubmitting(false);
       submitLockRef.current = false;
     }
@@ -307,15 +307,15 @@ export function CbtRunnerOverlay({
           (prev > milestone || next === milestone)
         ) {
           announcedMilestonesRef.current.add(milestone);
-          const text = TIMER_MILESTONES[milestone];
-          if (text) setTimerAnnouncement(text);
+          const minutes = milestone / 60;
+          setTimerAnnouncement(minutes === 1 && lang === 'en' ? '1 minute remaining' : `${minutes} ${copy.remaining}`);
         }
       }
 
       prevSecondsRef.current = next;
 
-      if (!submittingRef.current && next > 0 && currentQuestionIdRef.current) {
-        onAddQuestionSeconds(currentQuestionIdRef.current, 1);
+      if (!submittingRef.current && next > 0 && next < prev && currentQuestionIdRef.current) {
+        onAddQuestionSeconds(currentQuestionIdRef.current, prev - next);
       }
 
       if (next <= 0 && !autoSubmittedRef.current) {
@@ -334,24 +334,23 @@ export function CbtRunnerOverlay({
     }
 
     const intervalId = window.setInterval(tick, 1000);
-    return () => window.clearInterval(intervalId);
-  }, [isOpen, startedAt, paper.test.durationSec, onAddQuestionSeconds]);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [isOpen, startedAt, paper.test.durationSec, onAddQuestionSeconds, copy.remaining, lang]);
 
   const sectionTabs = useMemo(() => {
     return paper.sections
       .map((section) => {
         const firstIndex = activeQuestions.findIndex((q) => q.sectionCode === section.code);
         const count = activeQuestions.filter((q) => q.sectionCode === section.code).length;
-        return { section, firstIndex, count };
+        const name = lang === 'hi' && section.nameHi ? section.nameHi : section.nameEn;
+        return { section, firstIndex, count, label: `${name} (${count})` };
       })
       .filter((tab) => tab.count > 0 && tab.firstIndex !== -1);
-  }, [paper.sections, activeQuestions]);
-
-  const currentSection = useMemo(
-    () =>
-      paper.sections.find((section) => section.code === currentQuestion?.sectionCode) ?? null,
-    [paper.sections, currentQuestion?.sectionCode],
-  );
+  }, [paper.sections, activeQuestions, lang]);
 
   const counts = useMemo(
     () => paletteCounts(activeQuestions, responses, visited),
@@ -368,12 +367,6 @@ export function CbtRunnerOverlay({
     lang === 'hi' && paper.test.titleHi ? paper.test.titleHi : paper.test.titleEn;
   const examName =
     lang === 'hi' && paper.test.examNameHi ? paper.test.examNameHi : paper.test.examNameEn;
-
-  const sectionLabel = currentSection
-    ? lang === 'hi' && currentSection.nameHi
-      ? currentSection.nameHi
-      : currentSection.nameEn
-    : currentQuestion?.sectionCode ?? 'Section';
 
   const questionHtml = currentQuestion
     ? lang === 'hi' && currentQuestion.textHi
@@ -397,6 +390,7 @@ export function CbtRunnerOverlay({
     paper.test.kind === 'pyq_shift' ||
     paper.test.kind === 'pyq_subject' ||
     paper.test.kind === 'pyq_chapter';
+  const chapterLabel = paper.test.kind === 'full' ? null : currentQuestion?.topic?.[lang === 'hi' ? 'nameHi' : 'nameEn'];
 
   function handlePrev() {
     if (safeIndex <= 0) return;
@@ -410,15 +404,20 @@ export function CbtRunnerOverlay({
     onMarkAndAdvance(currentQuestion.id, nextIndex, activeQuestions[nextIndex]?.id);
   }
 
-  function handleSaveAndNext() {
+  function openConfirmation(mode: 'submit' | 'exit', trigger: HTMLButtonElement) {
+    trigger.focus({ preventScroll: true });
+    setSubmitError(null);
+    setConfirmation(mode);
+  }
+
+  function handleSaveAndNext(event: React.MouseEvent<HTMLButtonElement>) {
     if (!currentQuestion) return;
     if (safeIndex < totalQuestions - 1) {
       const nextIndex = safeIndex + 1;
       onSaveAndAdvance(currentQuestion.id, nextIndex, activeQuestions[nextIndex]?.id);
     } else {
       onSaveAndAdvance(currentQuestion.id, safeIndex, currentQuestion.id);
-      setSubmitError(null);
-      setSubmitModalOpen(true);
+      openConfirmation('submit', event.currentTarget);
     }
   }
 
@@ -442,16 +441,20 @@ export function CbtRunnerOverlay({
     <>
       <div
         id="cbt-overlay"
-        className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} flex-col bg-slate-100`}
+        lang={lang}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cbt-live-title"
+        className={`cbt-screen fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} flex-col bg-slate-100`}
       >
         <span className="sr-only" role="status" aria-live="polite">
           {timerAnnouncement}
         </span>
 
-        <div className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 site-on-navy px-3 py-2 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-4">
+        <div className="cbt-toolbar grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 site-on-navy px-3 py-2 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-4">
           <div className="max-[359px]:col-span-2"><BrandLockup size="compact" /></div>
-          <div className="min-w-0 break-words font-display text-xs font-bold leading-snug max-[359px]:col-span-2 sm:text-sm">
-            {paper.test.kind === 'pyq_chapter' ? `${examName} — ${testTitle}` : testTitle}
+          <div id="cbt-live-title" className="min-w-0 break-words font-display text-xs font-bold leading-snug max-[359px]:col-span-2 sm:text-sm">
+            {paper.test.kind === 'pyq_shift' ? testTitle : `${examName} — ${testTitle}`}
           </div>
 
           <div id="cbt-header-controls" className="col-span-2 flex flex-wrap items-center gap-1.5 max-[359px]:grid max-[359px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] max-[359px]:gap-1 sm:gap-2 lg:col-span-1">
@@ -490,21 +493,18 @@ export function CbtRunnerOverlay({
             <button
               id="cbt-open-submit"
               type="button"
-              onClick={() => {
-                setSubmitError(null);
-                setSubmitModalOpen(true);
-              }}
+              onClick={(event) => openConfirmation('submit', event.currentTarget)}
               className="min-h-[44px] whitespace-nowrap rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500 max-[359px]:px-2"
             >
-              Submit Test
+              {copy.submit}
             </button>
             <button
               id="cbt-exit-btn"
               type="button"
-              onClick={onExit}
+              onClick={(event) => openConfirmation('exit', event.currentTarget)}
               className="min-h-[44px] rounded-lg border border-white/20 px-2 text-xs font-bold hover:bg-white/10"
             >
-              ✕ Exit
+              <span aria-hidden="true">✕ </span>{copy.exit}
             </button>
           </div>
         </div>
@@ -513,16 +513,29 @@ export function CbtRunnerOverlay({
         <div
           id="cbt-runner-view"
           ref={runnerScrollRef}
-          className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-hidden"
         >
           {/* Left: Subject Tabs + Question Area */}
           <div className="flex min-w-0 shrink-0 flex-col bg-white lg:flex-1 lg:overflow-hidden lg:border-r lg:border-slate-200">
             {/* Subject Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-              {sectionTabs.map(({ section, firstIndex, count }) => {
+            <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 sm:hidden">
+              <select
+                aria-label={copy.section}
+                className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[var(--site-navy)]"
+                value={currentQuestion?.sectionCode ?? ''}
+                onChange={(event) => {
+                  const tab = sectionTabs.find(({ section }) => section.code === event.target.value);
+                  if (tab) onGoToQuestion(tab.firstIndex, activeQuestions[tab.firstIndex]?.id);
+                }}
+              >
+                {sectionTabs.map(({ section, label }) => (
+                  <option key={section.code} value={section.code}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="hidden flex-wrap items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5 sm:flex">
+              {sectionTabs.map(({ section, firstIndex, label }) => {
                 const active = currentQuestion?.sectionCode === section.code;
-                const tabLabel =
-                  lang === 'hi' && section.nameHi ? section.nameHi : section.nameEn;
                 return (
                   <button
                     key={section.code}
@@ -535,7 +548,7 @@ export function CbtRunnerOverlay({
                         : 'cbt-subj-tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 whitespace-nowrap'
                     }
                   >
-                    {`${tabLabel} (${count})`}
+                    {label}
                   </button>
                 );
               })}
@@ -552,20 +565,21 @@ export function CbtRunnerOverlay({
                 </span>
                 <span
                   id="cbt-q-chap"
+                  hidden={!chapterLabel}
                   className="rounded-md bg-amber-50 px-2 py-0.5 font-semibold text-amber-800"
                 >
-                  {`${lang === 'hi' ? 'अनुभाग' : 'Section'}: ${sectionLabel}`}
+                  {chapterLabel ? `${copy.chapter}: ${chapterLabel}` : null}
                 </span>
                 <span
                   id="cbt-q-diff"
                   className="rounded-md bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700"
                 >
-                  {isPyqTest ? 'PYQ' : 'CBT Live'}
+                  {isPyqTest ? copy.pyq : copy.live}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500 tabular">
                 <span>
-                  Q-Timer:{' '}
+                  {copy.questionTimer}:{' '}
                   <strong id="cbt-q-stopwatch" className="text-slate-900">
                     {formatQuestionStopwatch(qTimeSeconds)}
                   </strong>
@@ -573,27 +587,37 @@ export function CbtRunnerOverlay({
                 <span className="text-emerald-600">{`+${marksRight}`}</span>
                 <span className="text-rose-600">{`-${marksWrong}`}</span>
               </div>
+              <button
+                type="button"
+                className="min-h-[44px] rounded-lg border border-slate-300 px-2 font-bold text-blue-800 lg:hidden"
+                aria-controls="cbt-mobile-palette-content"
+                aria-expanded={paletteOpen}
+                onClick={() => {
+                  setPaletteOpen(true);
+                  requestAnimationFrame(() => {
+                    paletteToggleRef.current?.scrollIntoView({ block: 'start' });
+                    paletteToggleRef.current?.focus({ preventScroll: true });
+                  });
+                }}
+              >
+                {copy.palette}
+              </button>
             </div>
 
             {/* Question Body */}
             <div ref={questionScrollRef} className="flex-1 overflow-y-auto break-words px-4 py-4 thin-scroll sm:px-5">
-              <span
+              <div
                 id="cbt-q-subtopic"
-                className={paper.test.kind === 'pyq_chapter'
-                  ? 'mb-2 inline-block rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-800'
-                  : 'hidden'}
+                hidden={!passageHtml}
+                className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700 sm:text-sm"
               >
-                {paper.test.kind === 'pyq_chapter' ? `${lang === 'hi' ? 'विषय' : 'Topic'}: ${testTitle}` : null}
-              </span>
-
-              {passageHtml ? (
-                <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-                  <RichText html={passageHtml} />
-                </div>
-              ) : null}
+                {passageHtml && <RichText html={passageHtml} />}
+              </div>
 
               <div
                 id="cbt-q-text"
+                ref={questionHeadingRef}
+                tabIndex={-1}
                 className="text-base font-semibold leading-relaxed text-slate-900"
               >
                 <RichText html={questionHtml} questionProse />
@@ -604,7 +628,7 @@ export function CbtRunnerOverlay({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={currentQuestion.imageUrl}
-                    alt={`Question ${safeIndex + 1} visual diagram`}
+                    alt={lang === 'hi' ? `प्रश्न ${safeIndex + 1} का चित्र` : `Question ${safeIndex + 1} visual diagram`}
                     className="max-h-64 max-w-full rounded-xl border border-slate-200 bg-white object-contain"
                   />
                 </div>
@@ -613,7 +637,7 @@ export function CbtRunnerOverlay({
               <div
                 id="cbt-options"
                 role="radiogroup"
-                aria-label={`Options for Question ${safeIndex + 1}`}
+                aria-label={`${copy.options} · ${copy.question} ${safeIndex + 1}`}
                 className="mt-5 space-y-2.5 max-w-2xl"
               >
                 {optionsHtml.map((optHtml, idx) => {
@@ -625,6 +649,7 @@ export function CbtRunnerOverlay({
                       type="button"
                       role="radio"
                       aria-checked={selected}
+                      tabIndex={optionIndex === (currentResponse?.sel ?? 0) ? 0 : -1}
                       onClick={() =>
                         currentQuestion && onSelectOption(currentQuestion.id, optionIndex)
                       }
@@ -660,7 +685,7 @@ export function CbtRunnerOverlay({
                   onClick={handleMarkAndNext}
                   className="min-h-[44px] rounded-xl border border-violet-300 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100"
                 >
-                  Mark for Review &amp; Next
+                  {copy.reviewNext}
                 </button>
                 <button
                   id="cbt-clear"
@@ -668,7 +693,7 @@ export function CbtRunnerOverlay({
                   onClick={() => currentQuestion && onClearResponse(currentQuestion.id)}
                   className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                 >
-                  Clear Response
+                  {copy.clear}
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -679,7 +704,7 @@ export function CbtRunnerOverlay({
                   onClick={handlePrev}
                   className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
                 >
-                  ← Previous
+                  ← {copy.previous}
                 </button>
                 <button
                   id="cbt-save-next"
@@ -687,7 +712,7 @@ export function CbtRunnerOverlay({
                   onClick={handleSaveAndNext}
                   className="min-h-[44px] site-button px-5 py-2 text-xs font-bold transition"
                 >
-                  {safeIndex < totalQuestions - 1 ? 'Save & Next →' : 'Save & Submit'}
+                  {safeIndex < totalQuestions - 1 ? `${copy.saveNext} →` : copy.saveSubmit}
                 </button>
               </div>
             </div>
@@ -695,6 +720,18 @@ export function CbtRunnerOverlay({
 
           {/* Right: Candidate & 5-State Question Palette */}
           <aside className="w-full shrink-0 lg:w-80 flex flex-col justify-between bg-slate-50 p-4 lg:overflow-y-auto border-t lg:border-t-0 border-slate-200 thin-scroll">
+            <button
+              id="cbt-palette-toggle"
+              ref={paletteToggleRef}
+              type="button"
+              className="site-button-secondary mb-2 w-full px-3 text-sm font-bold lg:hidden"
+              aria-controls="cbt-mobile-palette-content"
+              aria-expanded={paletteOpen}
+              onClick={() => setPaletteOpen((open) => !open)}
+            >
+              {copy.palette} · {counts.totalAnswered}/{totalQuestions}
+            </button>
+            <div id="cbt-mobile-palette-content" className={paletteOpen ? 'lg:flex lg:flex-col lg:justify-between lg:flex-1' : 'hidden lg:flex lg:flex-col lg:justify-between lg:flex-1'}>
             <div>
               {/* Candidate Strip */}
               <div className="flex items-center gap-3 site-card p-3">
@@ -703,12 +740,10 @@ export function CbtRunnerOverlay({
                 </div>
                 <div className="min-w-0">
                   <div className="truncate text-xs font-bold text-slate-900">
-                    {candidateName ?? 'Guest Aspirant (Zero-OTP)'}
+                    {candidateName ?? copy.guest}
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    {candidateName
-                      ? 'Cloud Sync Active • Bilingual'
-                      : 'Auto-Save Active • Bilingual'}
+                    {candidateName ? `${copy.account} • ${copy.autoSave}` : copy.autoSave}
                   </div>
                 </div>
               </div>
@@ -722,7 +757,7 @@ export function CbtRunnerOverlay({
                   >
                     {counts.answered}
                   </span>
-                  Answered
+                  {copy.answered}
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
                   <span
@@ -731,7 +766,7 @@ export function CbtRunnerOverlay({
                   >
                     {counts.notAnswered}
                   </span>
-                  Not Answered
+                  {copy.not_answered}
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
                   <span
@@ -740,7 +775,7 @@ export function CbtRunnerOverlay({
                   >
                     {counts.notVisited}
                   </span>
-                  Not Visited
+                  {copy.not_visited}
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
                   <span
@@ -749,7 +784,7 @@ export function CbtRunnerOverlay({
                   >
                     {counts.marked}
                   </span>
-                  Marked
+                  {copy.marked}
                 </div>
                 <div className="col-span-2 flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
                   <span
@@ -758,13 +793,13 @@ export function CbtRunnerOverlay({
                   >
                     {counts.answeredMarked}
                   </span>
-                  Answered &amp; Marked for Review
+                  {copy.answered_marked}
                 </div>
               </div>
 
               {/* Palette */}
               <div className="mt-4 text-xs font-bold text-slate-800">
-                {`Question Palette (1–${totalQuestions})`}
+                {`${copy.palette} (1–${totalQuestions})`}
               </div>
               <div id="cbt-palette" className="mt-2 grid grid-cols-5 gap-2 tabular">
                 {activeQuestions.map((question, idx) => {
@@ -777,7 +812,7 @@ export function CbtRunnerOverlay({
                       key={question.id}
                       type="button"
                       onClick={() => onGoToQuestion(idx, question.id)}
-                      aria-label={`Question ${idx + 1}, ${status.replace('_', ' ')}`}
+                      aria-label={`${copy.question} ${idx + 1}, ${copy[status].toLowerCase()}`}
                       aria-current={idx === safeIndex ? 'step' : undefined}
                       className={paletteButtonClass(status, idx === safeIndex)}
                     >
@@ -791,20 +826,20 @@ export function CbtRunnerOverlay({
             <button
               id="cbt-submit-side"
               type="button"
-              onClick={() => {
-                setSubmitError(null);
-                setSubmitModalOpen(true);
-              }}
+              onClick={(event) => openConfirmation('submit', event.currentTarget)}
               className="mt-5 w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition"
             >
-              Submit &amp; View Chapter Analysis
+              {copy.submitAnalysis}
             </button>
+            </div>
           </aside>
         </div>
       </div>
 
       <CbtSubmitModal
-        open={submitModalOpen}
+        open={isOpen && confirmation !== null}
+        mode={confirmation ?? 'submit'}
+        lang={lang}
         examName={examName}
         answeredCount={counts.totalAnswered}
         totalQuestions={counts.total}
@@ -812,11 +847,19 @@ export function CbtRunnerOverlay({
         submitError={submitError}
         onCancel={() => {
           if (!submitting) {
-            setSubmitModalOpen(false);
+            setConfirmation(null);
             setSubmitError(null);
           }
         }}
-        onConfirm={() => void handleConfirmSubmit()}
+        onConfirm={() => {
+          if (confirmation === 'exit') {
+            setConfirmation(null);
+            onExit();
+            requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-launch-cbt]')?.focus());
+          } else {
+            void handleConfirmSubmit();
+          }
+        }}
       />
 
       <div

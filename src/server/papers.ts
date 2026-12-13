@@ -64,6 +64,7 @@ export type PaperQuestionRow = {
   passageHi: string | null;
   imageUrl: string | null;
   partDVariant: PartDChoice | null;
+  topic?: PublicQuestion['topic'];
 };
 
 export type GradingPaperChapter = {
@@ -109,6 +110,7 @@ export function toPublicQuestion(row: PaperQuestionRow): PublicQuestion {
     passageHi: row.passageHi,
     imageUrl: row.imageUrl,
     partDVariant: row.partDVariant,
+    ...(row.topic ? { topic: row.topic } : {}),
   };
 }
 
@@ -218,10 +220,13 @@ export async function loadPublishedPaperFromDb(
         passageHi: questions.passageHi,
         imageUrl: questions.imageUrl,
         partDVariant: questions.partDVariant,
+        chapterNameEn: chapters.nameEn,
+        chapterNameHi: chapters.nameHi,
       })
       .from(mockTestQuestions)
       .innerJoin(questions, eq(mockTestQuestions.questionId, questions.id))
       .innerJoin(examSections, eq(mockTestQuestions.sectionId, examSections.id))
+      .leftJoin(chapters, eq(questions.chapterId, chapters.id))
       .where(and(eq(mockTestQuestions.testId, testRow.id), eq(questions.status, 'published')))
       .orderBy(asc(mockTestQuestions.position));
 
@@ -234,7 +239,14 @@ export async function loadPublishedPaperFromDb(
           return count ? [{ ...section, questionCount: count, topicsEn: testRow.titleEn, topicsHi: testRow.titleHi }] : [];
         })
       : sectionRows;
-    return { ...buildPaperPayload(testRow, paperSections, questionRows), previews };
+    const paperQuestions = testRow.kind === 'full' ? questionRows : questionRows.map((row) => {
+      const { chapterNameEn, chapterNameHi, ...question } = row;
+      const nameHi = chapterNameHi === chapterNameEn ? null : chapterNameHi;
+      return chapterNameEn || nameHi
+        ? { ...question, topic: { nameEn: chapterNameEn, nameHi } }
+        : question;
+    });
+    return { ...buildPaperPayload(testRow, paperSections, paperQuestions), previews };
   }, dbOverride);
 }
 

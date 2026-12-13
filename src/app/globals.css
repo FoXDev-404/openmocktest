@@ -540,3 +540,22 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
   outline-offset: 3px;
 }
 .site-header :focus-visible, .site-footer :focus-visible, .site-on-navy :focus-visible { outline-color: var(--site-footer-heading); }
+
+.cbt-screen {
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.question-prose {
+  overflow-wrap: anywhere;
+}
+
+.question-prose :where(p + p, ul, ol) { margin-block: 0.5em; }
+.question-prose :where(ul, ol) { padding-inline-start: 1.35em; }
+.question-prose ul { list-style: disc; }
+.question-prose ol { list-style: decimal; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .cbt-toolbar { padding-block: 0.25rem; }
+}
