@@ -27,9 +27,14 @@ const sourceQuestion = z.object({
   fb_doubt_url: z.url().nullable(),
 });
 
+const sourceLabels = {
+  'rrb-ntpc-graduate': 'RRB NTPC Graduate CBT-1 (CEN 06/2025)',
+  'rrb-ntpc-undergraduate': 'RRB NTPC Undergraduate CBT-1 (CEN 06/2024)',
+} as const;
+
 const sourcePaper = z.object({
-  exam_slug: z.literal('rrb-ntpc-graduate'),
-  test_slug: z.string().regex(/^rrb-ntpc-graduate-\d{4}-\d{2}-\d{2}-shift-[1-3]-(en|hi)$/),
+  exam_slug: z.enum(['rrb-ntpc-graduate', 'rrb-ntpc-undergraduate']),
+  test_slug: z.string().regex(/^rrb-ntpc-(?:graduate|undergraduate)-\d{4}-\d{2}-\d{2}-shift-[1-3]-(en|hi)$/),
   title_en: z.string().trim().min(1),
   title_hi: z.string().trim().min(1),
   total_questions: z.literal(100),
@@ -41,6 +46,9 @@ const sourcePaper = z.object({
   yt_full_solution_url: z.url().nullable(),
   ur_cutoff_benchmark: z.record(z.string(), z.number().nonnegative()).nullable(),
   questions: z.array(sourceQuestion).length(100),
+}).refine((paper) => paper.test_slug.startsWith(`${paper.exam_slug}-${paper.exam_shift_date}-`), {
+  path: ['test_slug'],
+  message: 'The paper slug must match its source exam and shift date.',
 });
 
 const sectionInfo = {
@@ -79,6 +87,7 @@ export type AdaptedNtpcPaper = {
   dataset: ImportDataset;
   language: 'en' | 'hi' | null;
   imageKeys: string[];
+  sourceLabel?: string;
 };
 
 export function adaptNtpcPaper(
@@ -203,5 +212,5 @@ export function adaptNtpcPaper(
     }),
   };
 
-  return { dataset, language, imageKeys };
+  return { dataset, language, imageKeys, sourceLabel: sourceLabels[paper.exam_slug] };
 }

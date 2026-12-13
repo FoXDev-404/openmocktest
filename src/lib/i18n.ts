@@ -532,6 +532,8 @@ export const hubCopy = {
   frequentlyAskedQuestions2026: 'Frequently Asked Questions (2026)',
   zeroOtpFreePractice: 'Zero OTP • Free Practice',
   freeRrbNtpcGraduateMocksShift: 'Free RRB NTPC Graduate Mocks & Shift-Wise PYQs',
+  freeRrbNtpcMocksShift: 'Free RRB NTPC Mocks & Shift-Wise PYQs',
+  undergraduatePyqs: 'Undergraduate PYQs',
   home: 'Home',
   railwayExams: 'Railway Exams',
   rrbNtpcGraduate2026Cen06: 'RRB NTPC Graduate 2026 (CEN 06/2025)',

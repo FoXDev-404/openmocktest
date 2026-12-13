@@ -41,7 +41,7 @@ function parseArgs(args: string[]): CliOptions {
 async function findDatasetRoot(startPath: string): Promise<string | null> {
   let current = (await stat(startPath)).isDirectory() ? startPath : dirname(startPath);
   while (true) {
-    if (existsSync(resolve(current, 'papers')) && existsSync(resolve(current, 'images'))) {
+    if (existsSync(resolve(current, 'papers'))) {
       return current;
     }
     const parent = dirname(current);
@@ -204,6 +204,8 @@ async function ensureSections(
       throw new Error(`Existing RRB NTPC section ${section.code} has subject ${existing.subjectKey}, expected ${section.subject_key}.`);
     }
     if (existing) {
+      ids.set(section.code, existing.id);
+      if (paper.dataset.test.slug.startsWith('rrb-ntpc-undergraduate-')) continue;
       await tx.update(examSections).set({
         subjectKey: section.subject_key,
         nameEn: section.name_en,
@@ -213,7 +215,6 @@ async function ensureSections(
         questionCount: section.count,
         sortOrder,
       }).where(eq(examSections.id, existing.id));
-      ids.set(section.code, existing.id);
     } else {
       const [created] = await tx.insert(examSections).values({
         examId,
@@ -314,7 +315,7 @@ async function importPapers(
         cutoffJson: dataset.test.cutoff ?? null,
         youtubeUrl: dataset.test.youtube_url ?? null,
         chapterLinksJson: dataset.test.chapter_links ?? null,
-        sourceLabel: 'RRB NTPC Graduate CBT-1 (CEN 06/2025)',
+        sourceLabel: paper.sourceLabel ?? 'RRB NTPC Graduate CBT-1 (CEN 06/2025)',
       };
       const testUpdate = {
         ...testValues,

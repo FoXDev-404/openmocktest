@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "rrb-ntpc-undergraduate",
+  "test_slug": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en",
+  "test_type": "full_pyq",
+  "title_en": "RRB NTPC Undergraduate CBT-1 | 13 Aug 2025 | Shift 3 | English",
+  "title_hi": "आरआरबी एनटीपीसी स्नातक-पूर्व CBT-1 | 2025-08-13 | शिफ्ट 3 | अंग्रेज़ी",
+  "total_questions": 100,
+  "duration_minutes": 90,
+  "marks_correct": 1.0,
+  "marks_wrong": 0.3333333333333333,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-08-13",
+  "exam_shift_label": "13 Aug 2025 — 4:30 PM (Shift-3)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "B",
+      "chapter_slug": "divisibility-rules",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following numbers is divisible by 5?",
+        "options": [
+          "71,32,954",
+          "61,75,753",
+          "65,67,359",
+          "70,48,030"
+        ],
+        "explanation": "Concept: A number is a multiple of five if its units digit is zero or five.<br>Step-by-step solution: Look at the last digit, ignoring place-value grouping commas. 70,48,030 ends in 0, which guarantees it is divisible by 5.<br>Why the other options are wrong: 71,32,954; 61,75,753; 65,67,359: Their units digits are 4, 3 and 9, which rule out divisibility by five."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "B",
+      "chapter_slug": "partnership",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "M and N start a business. M invests ₹35,000 more than N<br>for 7 months and N invests for 5 months. M's share is ₹372<br>more than that of N, out of a total profit of ₹1,860. Find the<br>capital contributed by M.",
+        "options": [
+          "₹5,25,000",
+          "₹5,35,000",
+          "₹6,25,000",
+          "₹6,00,000"
+        ],
+        "explanation": "Concept: A partnership splits profit in proportion to capital multiplied by the duration invested.<br>Step-by-step solution: Profits are (1,860 + 372)/2 = ₹1,116 and ₹744, ratio 3:2. Hence 7M:5N = 3:2 and M:N = 15:14. Their difference is one part worth ₹35,000. M contributes 15 parts, or ₹5,25,000.<br>Why the other options are wrong: ₹5,35,000; ₹6,25,000; ₹6,00,000: Subtracting ₹35,000 from any of these candidates to obtain N fails to produce the 15:14 capital ratio."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "B",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "How many identical, uncut square tiles are needed at minimum to cover a 12.15 m by 11.34 m rectangular floor in rows parallel to its sides?",
+        "options": [
+          "250",
+          "210",
+          "150",
+          "230"
+        ],
+        "explanation": "Concept: Using the largest square side that divides both sides gives the smallest tile count.<br>Step-by-step solution: Convert to 1,215 cm and 1,134 cm. Their difference is 81 cm, and each dimension is a multiple of 81, so the greatest common divisor is 81. The floor takes 15 × 14 = 210 such tiles.<br>Why the other options are wrong: 250; 150; 230: 150 is too few with uncut tiles no bigger than 81 cm; 230 and 250 exceed the minimum already achieved."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "B",
+      "chapter_slug": "statistics",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the median of the following data?<br>57, 96, 60, 91, 69, 50, 72, 16, 78, 73, 55",
+        "options": [
+          "69.5",
+          "68.5",
+          "69",
+          "70"
+        ],
+        "explanation": "Concept: The median of an odd-sized sorted list is its single central member.<br>Step-by-step solution: Sort to 16, 50, 55, 57, 60, 69, 72, 73, 78, 91, 96. With eleven values, there are five on either side of the sixth value. That value is 69.<br>Why the other options are wrong: 69.5; 68.5; 70: 69.5, 68.5 and 70 are not the sixth sorted value; no pair of middle entries needs averaging."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "B",
+      "chapter_slug": "triangles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Find the area of a triangle whose base is 28 cm and<br>corresponding altitude is 15 cm.",
+        "options": [
+          "280 cm²",
+          "260 cm²",
+          "210 cm²",
+          "240 cm²"
+        ],
+        "explanation": "Concept: A triangle's area is half the product of its base and perpendicular altitude.<br>Step-by-step solution: The product of 28 cm and 15 cm is 420 cm². Divide by two because the figure is a triangle, giving 210 cm².<br>Why the other options are wrong: 280 cm²; 260 cm²; 240 cm²: The other listed areas are not half of 420 cm²."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "B",
+      "chapter_slug": "discounts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The marked price of a watch is ₹2,860. A man bought the<br>watch for ₹2,390.96, after getting two successive<br>discounts, one of which is 12%. What is rate of the other<br>discount?",
+        "options": [
+          "7%",
+          "5%",
+          "8%",
+          "6%"
+        ],
+        "explanation": "Concept: Each successive discount applies to the price remaining before that discount.<br>Step-by-step solution: After the 12% discount, the price is ₹2,860 × 0.88 = ₹2,516.80. The amount paid, ₹2,390.96, equals 0.95 of that. The other discount is therefore 1 − 0.95 = 5%.<br>Why the other options are wrong: 7%; 8%; 6%: The 7%, 8% and 6% choices leave 93%, 92% and 94% rather than the required 95%."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "B",
+      "chapter_slug": "simple-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Sapna invested ₹22,400 on simple interest, partly at 13%<br>per annum and partly at 3% per annum. If she earns equal<br>interests from the two investments after 7 years, then find<br>the sum invested at 13% per annum (in ₹).",
+        "options": [
+          "4,197",
+          "4,198",
+          "4,203",
+          "4,200"
+        ],
+        "explanation": "Concept: When simple interests and durations are equal, equate annual rates times their principals.<br>Step-by-step solution: Let x be invested at 13%, leaving ₹22,400 − x at 3%. Cancel seven years on both sides: 13x = 3(22,400 − x). Thus 16x = 67,200 and x = ₹4,200.<br>Why the other options are wrong: 4,197; 4,198; 4,203: None of the nearby amounts solves 16x = 67,200, so those investments do not earn equal interest."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "B",
+      "chapter_slug": "problems-on-ages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "2 years ago, the age of a father was 22 years more than<br>twice his son's age. After how many years, from now, will<br>he be twice his son's age?",
+        "options": [
+          "16",
+          "20",
+          "21",
+          "17"
+        ],
+        "explanation": "Concept: The gap between father's age and twice son's age falls one year per passing year.<br>Step-by-step solution: Two years ago the gap was 22. The father has aged two while twice the son's age has risen by four, making the current gap 20. It then takes 20 more years to reach zero.<br>Why the other options are wrong: 16; 21; 17: 16 and 17 leave positive gaps; by 21 years the zero has already been passed."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "B",
+      "chapter_slug": "lines-and-angles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In △ABC, BD ⟂ AC at D and ∠DBC = 39°. E is a point on BC<br>such that ∠CAE = 16°. What is the measure of ∠AEB? Here D lies on segment AC.",
+        "options": [
+          "74°",
+          "66°",
+          "82°",
+          "67°"
+        ],
+        "explanation": "Concept: An exterior angle equals the sum of the two remote interior angles.<br>Step-by-step solution: In right triangle BDC, angle C is 90° − 39° = 51°. D lies on AC, so this is also ∠ACE because E is on BC. The exterior angle ∠AEB equals 16° + 51° = 67°.<br>Why the other options are wrong: 74°; 66°; 82°: The other angles do not equal the required sum of the two remote interior angles."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In an election between two candidates 80% of the<br>registered voters cast their vote and 15% of the votes<br>polled were found invalid. The winning candidate got 60%<br>of the valid votes and won the election by a margin of 1394<br>votes. How many voters were registered?",
+        "options": [
+          "10252",
+          "10251",
+          "10248",
+          "10250"
+        ],
+        "explanation": "Concept: The vote margin is the difference of the candidates' valid-vote shares, not a share of all registrants.<br>Step-by-step solution: 80% vote and 85% of ballots are valid, giving 0.68N valid votes. With two candidates, the shares are 60% and 40%, so the margin is 0.20 × 0.68N = 0.136N. Solve 0.136N = 1,394 to get 10,250.<br>Why the other options are wrong: 10252; 10251; 10248: Multiplying the neighbouring totals by 0.136 will not reproduce the stated margin 1,394."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "B",
+      "chapter_slug": "discounts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "An item is marked at ₹8,000. Two successive discounts of<br>10% and 15% are allowed. Find the equivalent single<br>discount rate.",
+        "options": [
+          "23.5%",
+          "22.5%",
+          "24.5%",
+          "25.5%"
+        ],
+        "explanation": "Concept: Successive discount rates act on different prices, so multiply the remaining factors.<br>Step-by-step solution: After 10% off, ₹8,000 becomes ₹7,200. A further 15% off leaves ₹6,120. The saving is ₹1,880 and 1,880/8,000 × 100 = 23.5%.<br>Why the other options are wrong: 22.5%; 24.5%; 25.5%: 22.5%, 24.5% and 25.5% do not represent the ₹1,880 saving on ₹8,000."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "B",
+      "chapter_slug": "partnership",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Aarti, Anil, and Naveen invest ₹1,110, ₹1,760, and ₹1,230<br>respectively to start a business. If the profit at the end of<br>the year is ₹1,620, then what is the share of Naveen in the<br>profit?",
+        "options": [
+          "₹486",
+          "₹488",
+          "₹483",
+          "₹487"
+        ],
+        "explanation": "Concept: For the same investment term, divide total profit by capital shares.<br>Step-by-step solution: The total capital is ₹1,110 + ₹1,760 + ₹1,230 = ₹4,100. Naveen's ₹1,230 is 30% of that total. His share is 30% of ₹1,620, or ₹486.<br>Why the other options are wrong: ₹488; ₹483; ₹487: These are not 30% of the ₹1,620 profit pool."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "One-third of a journey is covered at a speed of 2 km/hr, the<br>next one-third of the journey is covered at a speed of 87<br>km/hr and the remaining journey is covered at a speed of<br>53 km/hr. The average speed (in km/hr, rounded off to 1<br>decimal place) for the entire journey is:",
+        "options": [
+          "8.3",
+          "2.7",
+          "5",
+          "5.7"
+        ],
+        "explanation": "Concept: Equal distances at different speeds require averaging through elapsed times, not the arithmetic mean.<br>Step-by-step solution: Let each part be 1 km. The total distance is 3 km and the elapsed time is 1/2 + 1/87 + 1/53 hours. Dividing gives about 5.656 km/h, which rounds to 5.7.<br>Why the other options are wrong: 8.3; 2.7; 5: 8.3, 2.7 and 5 are not the one-decimal rounding of the distance-over-time result."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "B",
+      "chapter_slug": "averages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The average runs scored by a batsman in 23 matches is 41.<br>In the next 10 matches, the batsman scored an average of<br>15 runs. Find his average runs scored (rounded off to two<br>decimal places) in all the 33 matches.",
+        "options": [
+          "35.12",
+          "34.12",
+          "32.12",
+          "33.12"
+        ],
+        "explanation": "Concept: Group averages must be weighted by the size of each group.<br>Step-by-step solution: The first total is 23 × 41 = 943 runs, and the second is 10 × 15 = 150 runs. Overall 1,093 runs in 33 matches gives 1,093/33 ≈ 33.12.<br>Why the other options are wrong: 35.12; 34.12; 32.12: Each alternative differs from the two-decimal result of 1,093 divided by 33."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "B",
+      "chapter_slug": "quadratic-equations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The sum of the squares of two consecutive even natural<br>numbers is 2180. The sum of the numbers is:",
+        "options": [
+          "66",
+          "74",
+          "82",
+          "72"
+        ],
+        "explanation": "Concept: Consecutive even integers are two apart and can be placed symmetrically around their midpoint.<br>Step-by-step solution: Set the numbers as m − 1 and m + 1. Their squares sum to 2m² + 2 = 2,180, so m² = 1,089 and m = 33. Their sum is 2m = 66.<br>Why the other options are wrong: 74; 82; 72: Each alternative gives a midpoint other than 33 and a squared sum other than 2,180."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "I bought two speakers for ₹1,200. I sold the first one at a<br>loss of 8% and the second at a gain of 22%. If, on the<br>whole I made neither a loss nor a gain, find the cost price<br>(in ₹) of the first speaker.",
+        "options": [
+          "864",
+          "880",
+          "904",
+          "900"
+        ],
+        "explanation": "Concept: Neither profit nor loss means that the two gains and losses cancel in money terms.<br>Step-by-step solution: Let the first speaker cost x and the second ₹(1,200 − x). Equalise 8% loss on the first and 22% gain on the second: 0.08x = 0.22(1,200 − x). Then 0.30x = 264 and x = ₹880.<br>Why the other options are wrong: 864; 904; 900: These prices produce unequal loss and gain when substituted into the balance equation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "B",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "If the third proportional of 9 and 57 be x, then what is the<br>value of x?",
+        "options": [
+          "363",
+          "361",
+          "364",
+          "358"
+        ],
+        "explanation": "Concept: The third proportional is the missing second term in a chain of two equal ratios.<br>Step-by-step solution: Write 9/57 = 57/x. Cross-multiply to get 9x = 57² = 3,249. Divide by 9 to obtain x = 361.<br>Why the other options are wrong: 363; 364; 358: Multiplication by 9 of these values does not give the required 3,249."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "B",
+      "chapter_slug": "divisibility-rules",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The number 814242541 is divisible by which of the<br>following?",
+        "options": [
+          "15",
+          "12",
+          "8",
+          "7"
+        ],
+        "explanation": "Concept: Exact divisibility requires zero remainder from whole-number division.<br>Step-by-step solution: Multiply 116,320,363 by 7. The result is 814,242,541 exactly, so 7 is a divisor. Quick checks eliminate the other three options.<br>Why the other options are wrong: 15; 12; 8: 15 requires ending in 0 or 5; 12 requires evenness; 8 does not divide the final three digits, 541."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "A number, when increased by 100%, gives 2790. The<br>number is:",
+        "options": [
+          "2790",
+          "697.5",
+          "1395",
+          "4185"
+        ],
+        "explanation": "Concept: A 100% increase adds one full copy of the original number.<br>Step-by-step solution: If the original is x, after the increase it is x + x = 2x. Thus 2x = 2,790 and x = 1,395.<br>Why the other options are wrong: 2790; 697.5; 4185: Doubling any of the other proposed starting numbers does not reproduce 2,790."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "A man driving a car at a speed of 84 km/hr crosses a<br>bridge in 1.6 minutes. Find the length of the bridge.",
+        "options": [
+          "2.24 km",
+          "1.81 km",
+          "1.82 km",
+          "2.46 km"
+        ],
+        "explanation": "Concept: Convert minutes to match the kilometre-per-hour speed before applying distance equals speed times time.<br>Step-by-step solution: 84 km/h is 84/60 = 1.4 km/min. In 1.6 minutes the distance is 1.4 × 1.6 = 2.24 km, treated as the bridge length.<br>Why the other options are wrong: 1.81 km; 1.82 km; 2.46 km: The other distances are not the product of 1.4 kilometres per minute and 1.6 minutes."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Selling an article for 4/14 of its usual selling price gives Akash a 30% loss. What percentage profit does he make if he sells it for 54% of the usual selling price?",
+        "options": [
+          "32.3%",
+          "34.8%",
+          "33.8%",
+          "32.6%"
+        ],
+        "explanation": "Concept: Convert both sale prices to a fraction of the same cost price before calculating gain.<br>Step-by-step solution: Let normal sale price be S and cost be C. (4/14)S = 0.70C implies S = 0.70C × 14/4 = 2.45C. Then 54% of S is 0.54 × 2.45C = 1.323C. Profit is 32.3%.<br>Why the other options are wrong: 34.8%; 33.8%; 32.6%: These percentages would require a different sale-price multiplier than the actual 1.323 times cost."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Pipes A, B and C can fill the same tank alone in 17, 21 and 19 hours, respectively. How long do they take when opened together?",
+        "options": [
+          "5 309/1079 hours",
+          "13 309/1079 hours",
+          "11 309/1079 hours",
+          "6 309/1079 hours"
+        ],
+        "explanation": "Concept: Pipes filling together add their hourly shares, and time is the reciprocal of that combined rate.<br>Step-by-step solution: Their rates are 1/17, 1/21 and 1/19 tank per hour. With denominator 6,783, the numerator sum is 399 + 323 + 357 = 1,079. Inverting gives 6,783/1,079 = 6 309/1,079 hours.<br>Why the other options are wrong: 5 309/1079 hours; 13 309/1079 hours; 11 309/1079 hours: 5 309/1079 is shorter than a full tank; the 11 and 13 mixed-number choices are longer than the reciprocal rate."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The outer curved surface area of a cylindrical rod of length 68 cm is 1500 cm². Find the outer radius to two decimal places. Use π=22/7.",
+        "options": [
+          "6.61",
+          "3.51",
+          "3.87",
+          "3.69"
+        ],
+        "explanation": "Concept: Curved surface area equals circumference times length, excluding the end faces.<br>Step-by-step solution: The formula is 2πrh. Rearrange with h = 68 and area 1,500: r = 1,500/(2 × 22/7 × 68) ≈ 3.509… cm. To two decimal places this is 3.51 cm.<br>Why the other options are wrong: 6.61; 3.87; 3.69: The other radii would produce curved areas above 1,500 cm² with the same length and π."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "roots-and-surds",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Evaluate √196 + √0.0324 − √6.76.",
+        "options": [
+          "2.41",
+          "6.44",
+          "11.58",
+          "4.64"
+        ],
+        "explanation": "Concept: Compute each positive square root separately before combining the values.<br>Step-by-step solution: The roots are 14, 0.18 and 2.6, since their squares are the three radicands. Substitute in order: 14 + 0.18 − 2.6 = 11.58.<br>Why the other options are wrong: 2.41; 6.44; 4.64: They do not equal the calculation 14 plus 0.18 minus 2.6."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "indices-and-exponents",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Evaluate 5⁻²³ × 16⁻²³ × 21⁻²³.",
+        "options": [
+          "1/(1726²³)",
+          "1/(1634²³)",
+          "1/(1680²³)",
+          "1/(1725²³)"
+        ],
+        "explanation": "Concept: Factors with the same exponent can be combined into one product before applying the exponent.<br>Step-by-step solution: 5 × 16 = 80 and 80 × 21 = 1,680. So the expression is 1680⁻²³. A negative exponent gives the reciprocal, 1/(1680²³).<br>Why the other options are wrong: 1/(1726²³); 1/(1634²³); 1/(1725²³): The other denominators use a base different from the exact product 1,680."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "algebraic-identities",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Simplify: 2[(3/2)x² − 25x + 14] − 3[x² + 4x − 13].",
+        "options": [
+          "−62x − 67",
+          "−62x + 67",
+          "62x + 67",
+          "62x − 67"
+        ],
+        "explanation": "Concept: Distribute the minus sign through every term of the second bracket before adding.<br>Step-by-step solution: The first product is 3x² − 50x + 28. The second adds −3x² − 12x + 39. Squared terms cancel, leaving −62x + 67.<br>Why the other options are wrong: −62x − 67; 62x + 67; 62x − 67: The +62x options reverse the linear sign; the −67 choices reverse the sum of constants 28 + 39."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Anjani can do a job in 24 days. Anjani and Khushbu together take 20 days. With Sushmita, all three finish in 8 days. How many days do Anjani and Sushmita take together?",
+        "options": [
+          "54/9",
+          "61/8",
+          "60/7",
+          "57/7"
+        ],
+        "explanation": "Concept: The contribution of the worker added to a team is the difference between the team rates.<br>Step-by-step solution: Sushmita contributes 1/8 − 1/20 = 3/40 work per day. Add Anjani's rate of 1/24 using denominator 120: 9/120 + 5/120 = 7/60. The completion time is 60/7 days.<br>Why the other options are wrong: 54/9; 61/8; 57/7: These durations are all shorter than the reciprocal of the actual rate 7/60."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Evaluate (sin²40° + sin²50°)/(cos²40° + cos²50°) − (sec²50° − cot²40°)/(cos²20° + cos²70°).",
+        "options": [
+          "0",
+          "−1",
+          "−2",
+          "2"
+        ],
+        "explanation": "Concept: Complementary-angle identities convert the paired sine and cosine terms to sums of squares.<br>Step-by-step solution: Because 40° and 50° are complementary, both first-fraction sums equal 1. Also sec²50° = cosec²40°, and cosec²40° − cot²40° = 1. The second denominator is 1 from complementary 20° and 70°. Then 1 − 1 = 0.<br>Why the other options are wrong: −1; −2; 2: The alternatives would require the two fractions to differ, but both simplify to exactly 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "order-of-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Evaluate 5/4 + 1/(1 + 4/7) − 3/4.",
+        "options": [
+          "35/12",
+          "25/22",
+          "29/32",
+          "28/19"
+        ],
+        "explanation": "Concept: When a fraction appears in a denominator, simplify that entire denominator before taking its reciprocal.<br>Step-by-step solution: 5/4 − 3/4 = 1/2. The middle denominator is 1 + 4/7 = 11/7, so its reciprocal is 7/11. On denominator 22, the sum is (11 + 14)/22 = 25/22.<br>Why the other options are wrong: 35/12; 29/32; 28/19: They do not equal the sum of the two simplified parts, 1/2 and 7/11."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "compound-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "A sum of ₹625 amounts to ₹841 in 2 years at a certain rate of interest per annum, compounded annually. The rate of interest per<br>annum is:",
+        "options": [
+          "18%",
+          "19%",
+          "17%",
+          "16%"
+        ],
+        "explanation": "Concept: Two years of annual compound interest give the square of the one-year growth factor.<br>Step-by-step solution: The two-year factor is 841/625 = 29²/25². Its positive square root is 29/25 = 1.16, so interest grows the amount by 16% each year.<br>Why the other options are wrong: 18%; 19%; 17%: Rates of 18%, 19% and 17% would yield values above ₹841 after two years."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Based on the English alphabetical order, three of the<br>following four letter-cluster pairs are alike in a certain way<br>and thus form a group. Which letter-cluster pair DOES NOT<br>belong to that group?<br>(Note: The odd one out is not based on the number of<br>consonants/vowels or their position in the letter-cluster.)",
+        "options": [
+          "FL - PG",
+          "HN - RI",
+          "DJ - NE",
+          "BH - LD"
+        ],
+        "explanation": "Concept: The odd pair departs from one of the fixed shifts that the other pairs share.<br>Step-by-step solution: FL→PG, HN→RI and DJ→NE move the first letter ten forward and the second five back. B→L is +10, but H→D is only −4, so BH→LD differs.<br>Why the other options are wrong: FL - PG; HN - RI; DJ - NE: The other three pairs all match +10 and −5 at the two positions."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What should come in place of the question mark (?) in the<br>given series?<br>76 , 87 , 101 , 118 , 138 , ?",
+        "options": [
+          "164",
+          "159",
+          "161",
+          "162"
+        ],
+        "explanation": "Concept: Look at how the sequence of increments changes before calculating the next term.<br>Step-by-step solution: The gaps are 11, 14, 17 and 20. Each rises by 3, so next is 23. Add that to 138 to obtain 161.<br>Why the other options are wrong: 164; 159; 162: These alternatives would add 26, 21 and 24, not 23."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "A",
+      "chapter_slug": "linear-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Seven boxes C, D, E, M, N, O and P are kept one over the<br>other but not necessarily in the same order.<br>Only D is kept above N. Only two boxes are kept between N<br>and O. Only P is kept below C. E is not kept immediately<br>above O.<br>How many boxes are kept between M and P?",
+        "options": [
+          "Three",
+          "One",
+          "Two",
+          "Four"
+        ],
+        "explanation": "Concept: Pin the boxes with end-based clues first, then use the restriction on adjacent positions.<br>Step-by-step solution: Only D above N gives D first, N second. With two boxes in between, O is fifth. Only P below C makes C sixth and P seventh. E cannot be fourth just above O, so M is fourth. O and C are between M and P.<br>Why the other options are wrong: Three; One; Four: One omits an intervening box; three and four include boxes not between the fourth and seventh positions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "A",
+      "chapter_slug": "circular-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "H, I, J, P, Q, R and S are sitting around a circular table<br>facing the centre of the table. I is an immediate neighbour<br>of both Q and H. H sits third to the left of P. R sits to the<br>immediate left of P. J is not an immediate neighbour of H.<br>Who sits third to the left of S?",
+        "options": [
+          "P",
+          "Q",
+          "H",
+          "J"
+        ],
+        "explanation": "Concept: Set an orientation once and read every leftward clue using that same circular order.<br>Step-by-step solution: Take P at 0 leftward, with R at 1 and H at 3. I must be at 4: placing I at 2 would require Q at the occupied seat 1. Q sits at 5; J cannot be next to H, so J is at 6 and S at 2. Left of S are H, I and Q.<br>Why the other options are wrong: P; H; J: H is first to the left of S, J is fourth and P is fifth, not third."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Based on the English alphabetical order, three of the<br>following four letter-cluster pairs are alike in a certain way<br>and thus form a group. Which letter-cluster pair DOES NOT<br>belong to that group?<br>(Note: The odd one out is not based on the number of<br>consonants/vowels or their position in the letter-cluster.)",
+        "options": [
+          "SL-NQ",
+          "VO-QT",
+          "TM-OS",
+          "XQ-SV"
+        ],
+        "explanation": "Concept: Compare the two letter changes separately; one mismatched shift is enough to identify the exception.<br>Step-by-step solution: SL→NQ, VO→QT and XQ→SV use −5 then +5. T→O uses −5, but M→S uses +6. Thus TM→OS does not follow the group rule.<br>Why the other options are wrong: SL-NQ; VO-QT; XQ-SV: The other three match a five-place decrease followed by a five-place increase."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Each letter is represented by a distinct digit, but code digits can be rearranged. WIRE is coded as 4726 and EAST as 5173. What is the code for E?",
+        "options": [
+          "3",
+          "7",
+          "6",
+          "5"
+        ],
+        "explanation": "Concept: The identical digit in two scrambled codes corresponds to their shared letter.<br>Step-by-step solution: WIRE and EAST have only E in common. In 4726 and 5173 only digit 7 is shared, so E must be represented by 7.<br>Why the other options are wrong: 3; 6; 5: 3 and 5 occur only in EAST's code; 6 occurs solely in WIRE's."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In a row of people all facing North, Navya is 12th from the<br>left end. Uma is 19th from the left end. Uma is exactly<br>between Navya and Dilip. If Dilip is 13th from the right end<br>of the line, how many people are there in the row?",
+        "options": [
+          "34",
+          "38",
+          "35",
+          "37"
+        ],
+        "explanation": "Concept: The middle person's distances from the other two are equal.<br>Step-by-step solution: Uma is 19 − 12 = 7 positions right of Navya. Dilip is another seven right, position 26 from the left. He is also 13th from the right, so total is 26 + 13 − 1 = 38.<br>Why the other options are wrong: 34; 35; 37: All give different totals once Dilip is counted exactly once from both ends."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the triad that follows the same pattern as that<br>followed by the two triads given below. Both triads follow<br>the same pattern.<br>MT-OV-QS<br>OV-QX-SU",
+        "options": [
+          "HO-JQ-LM",
+          "GO-JQ-LM",
+          "GO-IQ-LM",
+          "HO-JQ-LN"
+        ],
+        "explanation": "Concept: In a triad, trace each column from the first group to the second and then the third.<br>Step-by-step solution: The first letters advance two each time: M→O→Q and O→Q→S. The second letters go +2 then −3: T→V→S and V→X→U. HO→JQ→LN preserves H→J→L and O→Q→N.<br>Why the other options are wrong: HO-JQ-LM; GO-JQ-LM; GO-IQ-LM: HO–JQ–LM ends its second column incorrectly; GO–JQ–LM starts with a +3 first-column shift; GO–IQ–LM reaches L via +3."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "A is H’s sister. H is E’s father and is married to N, who is also E’s parent. M is N’s mother. How is A related to N?",
+        "options": [
+          "Daughter's husband's sister",
+          "Daughter's husband's mother",
+          "Husband's mother",
+          "Husband's sister"
+        ],
+        "explanation": "Concept: Follow the stated marriage link before assigning an in-law relationship.<br>Step-by-step solution: H is married to N. A is H's sister. Therefore, from N's point of view, A is the sister of N's husband.<br>Why the other options are wrong: Daughter's husband's sister; Daughter's husband's mother; Husband's mother: Husband's mother gives the wrong generation; the daughter's-husband choices add a daughter relationship that is not in the path from N to A."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "A",
+      "chapter_slug": "circular-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Rajesh, Heera, Neetu, Santosh, Pooja and Arti are sitting<br>around a circle, facing the centre Rajesh sits second to the<br>left of Arti. Arti sits third to the right of Pooja. Neetu sits<br>second to the left of Santosh. Who sits to the immediate<br>right of Santosh?",
+        "options": [
+          "Pooja",
+          "Heera",
+          "Arti",
+          "Rajesh"
+        ],
+        "explanation": "Concept: A fixed seat and direction allow all circular clues to be laid out consistently.<br>Step-by-step solution: Place Pooja at 0 to the right, Arti at 3 and Rajesh at 1. The open spots are 2, 4 and 5. With Neetu two left of Santosh, Neetu takes 2 and Santosh 4; Heera takes 5. Thus Heera is immediately to Santosh's right.<br>Why the other options are wrong: Pooja; Arti; Rajesh: Arti sits immediately to Santosh's left, while Pooja and Rajesh are farther around the circle."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What should come in place of the question mark (?) in the<br>given series?<br>1500, 3005, 6015, 12035, 24075, ?",
+        "options": [
+          "48015",
+          "48155",
+          "48105",
+          "48200"
+        ],
+        "explanation": "Concept: A sequence can be built by applying the same multiply-and-add rule to each term.<br>Step-by-step solution: 1,500 × 2 + 5 = 3,005 and 3,005 × 2 + 5 = 6,015, with the same pattern through 24,075. Apply it again: 24,075 × 2 + 5 = 48,155.<br>Why the other options are wrong: 48015; 48105; 48200: They are not exactly double 24,075 plus 5."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What will come in place of the question mark (?) in the<br>following equation, if ‘+’ and ‘−’ are interchanged and ‘×’<br>and ‘÷’ are interchanged?<br>28 + 42 × 2 − 4 ÷ 3 = ?",
+        "options": [
+          "19",
+          "37",
+          "31",
+          "24"
+        ],
+        "explanation": "Concept: Translate the swapped signs before evaluating the real operations in precedence order.<br>Step-by-step solution: The new expression is 28 − 42 ÷ 2 + 4 × 3. Divide and multiply first, giving 28 − 21 + 12. The resulting value is 19.<br>Why the other options are wrong: 37; 31; 24: The other numbers do not equal 28 − 21 + 12."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What should come in place of the question mark (?) in the<br>given series based on the English alphabetical order?<br>YTQ UPM QLI MHE ?",
+        "options": [
+          "IEA",
+          "IDB",
+          "IDA",
+          "IEB"
+        ],
+        "explanation": "Concept: Compare like positions in successive groups rather than mixing letters across columns.<br>Step-by-step solution: YTQ→UPM moves each position back four. Applying the same to MHE gives M→I, H→D and E→A. The next cluster is IDA.<br>Why the other options are wrong: IEA; IDB; IEB: IEA has the wrong middle, IDB the wrong last, and IEB both."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What should come in place of the question mark (?) in the<br>given series?<br>35 50 70 95 125 ?",
+        "options": [
+          "170",
+          "175",
+          "160",
+          "165"
+        ],
+        "explanation": "Concept: The gaps can rise uniformly even though the sequence's terms do not.<br>Step-by-step solution: The increments are 15, 20, 25 and 30, increasing by 5 each time. The next is 35, so 125 + 35 = 160.<br>Why the other options are wrong: 170; 175; 165: 170, 175 and 165 would require increases of 45, 50 and 40 instead of 35."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Each letter is represented by a distinct digit, but code digits can be rearranged. FATE is coded as 2357 and TURN as 4126. What is the code for T?",
+        "options": [
+          "5",
+          "4",
+          "2",
+          "6"
+        ],
+        "explanation": "Concept: Shared letters retain their code digits even when their written positions are rearranged.<br>Step-by-step solution: FATE and TURN share only T. Codes 2357 and 4126 share only 2. Thus T must be represented by 2.<br>Why the other options are wrong: 5; 4; 6: 5 is unique to FATE's code; 4 and 6 are unique to TURN's code."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "A",
+      "chapter_slug": "symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Refer to the following number and symbol series and<br>answer the question that follows. Counting to be done from<br>left to right only.<br>(Left) @ 7 8 % * Ω 2 1 # 4 3 0 π 9 μ 7 8 Ω # 9 β (Right)<br>How many such symbols are there, which are immediately<br>preceded by an odd number and also immediately followed<br>by an even number?",
+        "options": [
+          "Three",
+          "Four",
+          "One",
+          "None"
+        ],
+        "explanation": "Concept: The symbol must have an odd digit immediately left and an even digit immediately right.<br>Step-by-step solution: Inspect the boundary of each symbol. The number 1 is odd and 4 is even in 1 # 4, so that # qualifies. The other marks either lack a digit on one side or have the wrong parity.<br>Why the other options are wrong: Three; Four; None: None misses the qualifying #; three and four include marks without both required neighbours."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "If 1 is added to each odd digit and 2 is subtracted from<br>each even digit in the number 7431856, which of the<br>following digits will be second from the right in the new<br>number thus formed?",
+        "options": [
+          "8",
+          "4",
+          "6",
+          "2"
+        ],
+        "explanation": "Concept: The rule changes each digit's value but the position asked for stays the same.<br>Step-by-step solution: From the right, the first original digit is 6 and the second is 5. The second is odd, so add 1 to get 6. It remains the second digit from the right.<br>Why the other options are wrong: 8; 4; 2: 8, 4 and 2 are not the result of the applicable operation 5 + 1 at this position."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "A",
+      "chapter_slug": "symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Refer to the following number and symbol series and<br>answer the question that follows. Counting to be done from<br>left to right only.<br>(NOTE: All numbers are single digit numbers only.)<br>(Left) 1 $ 2 6 7 3 * &amp; 4 β μ 2 5 % 9 0 2 3 6 # @ 8 (Right)<br>If all the symbols are dropped from the series, which of the<br>following numbers will be the fifth from the left?",
+        "options": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "explanation": "Concept: Discard every symbol before counting the digit positions requested.<br>Step-by-step solution: After removing symbols, the beginning is 1, 2, 6, 7, 3, 4. Count five from the left to reach 3.<br>Why the other options are wrong: 4; 2; 1: 4 is sixth in the filtered list, 2 second, and 1 first."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "If 2 is added to each odd digit and 1 is subtracted from<br>each even digit in the number 3851764, what will be the<br>sum of the digits which are third from the left and third from<br>the right in the new number thus formed?",
+        "options": [
+          "10",
+          "16",
+          "7",
+          "8"
+        ],
+        "explanation": "Concept: Only the two queried positions need the odd/even digit transformation.<br>Step-by-step solution: The third digit from the left is 5; the third from the right is 7. Both are odd, so they become 7 and 9. The requested total is 16.<br>Why the other options are wrong: 10; 7; 8: 10, 7 and 8 do not equal the sum of both transformed digits, 7 + 9."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the set in which the numbers are related in the same<br>way as are the numbers of the following sets.<br>(NOTE: Operations should be performed on the whole<br>numbers, without breaking down the numbers into their<br>constituent digits. E.g. 13 – Operations on 13 such as<br>adding to/subtracting from/multiplying with 13 can be<br>performed. Breaking down 13 into 1 and 3 and then<br>performing mathematical operations on 1 and 3 is not<br>allowed.)<br>(2, 49, 15)<br>(29, 112, 18)",
+        "options": [
+          "(11, 63, 15)",
+          "(30, 75, 5)",
+          "(28, 106, 18)",
+          "(39, 134, 20)"
+        ],
+        "explanation": "Concept: Use an operation on the whole first and last numbers to recreate the middle number.<br>Step-by-step solution: 2×2 + 3×15 = 49 and 2×29 + 3×18 = 112. Thus the middle is twice the first plus three times the last. With 30 and 5, that gives 60 + 15 = 75.<br>Why the other options are wrong: (11, 63, 15); (28, 106, 18); (39, 134, 20): The three alternative middles should be 67, 110 and 138, respectively, not 63, 106 and 134."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "A",
+      "chapter_slug": "direction-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Gyamel starts from Point A and drives 20 km towards West.<br>He then takes a left turn, drives 18 km, turns left and drives<br>23 km. He then takes a left turn and drives 25 km. He takes<br>a final left turn, drives 3 km and stops at Point P. How far<br>(shortest distance) and towards which direction should he<br>drive in order to reach Point A again? (All turns are 90°<br>turns only unless specified.)",
+        "options": [
+          "4 km to the South",
+          "6 km to the North",
+          "7 km to the South",
+          "5 km to the West"
+        ],
+        "explanation": "Concept: Cancel equal movements in opposite directions to get the shortest route back.<br>Step-by-step solution: West 20 plus west 3 equals east 23, so there is no horizontal change. The vertical result is 25 north minus 18 south = 7 km north. The start is therefore 7 km south.<br>Why the other options are wrong: 4 km to the South; 6 km to the North; 5 km to the West: Four south is short; north moves farther away; west is unnecessary because the horizontal legs cancel."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What should come in place of the question mark (?) in the<br>given series based on the English alphabetical order?<br>KPV RWC YDJ FKQ ?",
+        "options": [
+          "MXR",
+          "MUY",
+          "MYU",
+          "MRX"
+        ],
+        "explanation": "Concept: A cyclic letter shift wraps from the end of the alphabet to its beginning.<br>Step-by-step solution: KPV→RWC advances each letter seven places. In FKQ the same rule gives F→M, K→R and Q→X. Thus MRX is the next group.<br>Why the other options are wrong: MXR; MUY; MYU: MXR swaps the last two, while MUY and MYU do not contain the correct R and X in their places."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "If 3 is added to each odd digit and 1 is subtracted from<br>each even digit in the number 6243514, how many digits<br>will appear more than once in the new number thus<br>formed?",
+        "options": [
+          "Three",
+          "Two",
+          "None",
+          "One"
+        ],
+        "explanation": "Concept: Apply the odd and even rules to each digit, then count repeats in the transformed result only.<br>Step-by-step solution: 6243514 becomes 5136843: 6→5, 2→1, 4→3, 3→6, 5→8, 1→4, 4→3. Only 3 occurs twice, so one distinct value repeats.<br>Why the other options are wrong: Three; Two; None: None overlooks 3; two and three count other values, which each appear once."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following triad, each group of letters is related to the<br>subsequent one following a certain logic. Select from the<br>given options, the one that follows the same logic.<br>MARK - MKRA - KRAM<br>PLAY - PYAL - YALP",
+        "options": [
+          "BUSH - BHSU - HSUB",
+          "TRAY - TRYA - RAYT",
+          "GATE - GTAE - ETAG",
+          "FIRE - IFRE - EIRF"
+        ],
+        "explanation": "Concept: Compare the two outputs to fixed position orders relative to the original word.<br>Step-by-step solution: MARK→MKRA keeps the first, then takes fourth, third, second; KRAM reverses the word. For BUSH, these orders give BHSU and HSUB.<br>Why the other options are wrong: TRAY - TRYA - RAYT; GATE - GTAE - ETAG; FIRE - IFRE - EIRF: TRAY should give TYAR and YART; GATE gives GETA and ETAG; FIRE gives FERI and ERIF. Each alternative fails at least one step."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the given statements and conclusions carefully.<br>Assuming that the information given in the statements is<br>true, even if it appears to be at variance with commonly<br>known facts, decide which of the given conclusions<br>logically follow(s) from the statements.<br>Statements:<br>Some pepper are spicy.<br>All spicy are chilly.<br>Conclusions:<br>(I): Some pepper are chilly.<br>(II): All chilly are spicy.",
+        "options": [
+          "Only conclusion (I) follows.",
+          "Neither conclusion (I) nor (II) follows.",
+          "Only conclusion (II) follows.",
+          "Both conclusions (I) and (II) follow."
+        ],
+        "explanation": "Concept: An existing member of a subset also belongs to any larger group containing that subset.<br>Step-by-step solution: Some peppers are spicy, and every spicy item is chilly. Those particular peppers are therefore chilly, establishing I. The statements do not say that all chilly items are spicy, so II is not guaranteed.<br>Why the other options are wrong: Neither conclusion (I) nor (II) follows.; Only conclusion (II) follows.; Both conclusions (I) and (II) follow.: Neither ignores conclusion I; both and only II incorrectly reverse the spicy-to-chilly inclusion."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the given statement(s) and conclusions carefully.<br>Assuming that the information given in the statement(s) is<br>true, even if it appears to be at variance with commonly<br>known facts, decide which of the given conclusions<br>logically follow(s) from the statement(s).<br>Statements:<br>Some trucks are cars.<br>Some cars are bottles.<br>Conclusions:<br>(I) Some trucks are bottles.<br>(II) All bottles are cars.",
+        "options": [
+          "Neither conclusion (I) nor (II) follows.",
+          "Only conclusion (II) follows.",
+          "Only conclusion (I) follows.",
+          "Both conclusions (I) and (II) follow."
+        ],
+        "explanation": "Concept: Two statements with some do not guarantee that a single object satisfies both overlaps.<br>Step-by-step solution: The cars shared with trucks need not be the cars shared with bottles, so I is not forced. The second statement concerns some cars, not every bottle, so II is also not forced.<br>Why the other options are wrong: Only conclusion (II) follows.; Only conclusion (I) follows.; Both conclusions (I) and (II) follow.: Only I and both assume a necessary overlap; only II and both change a limited overlap into full inclusion."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "A",
+      "chapter_slug": "direction-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Darshan starts from Point Y and drives 6 km towards west.<br>He then takes a right turn and drives 8 km. He then turns<br>right and drives 11 km. He takes a final right turn, drives 8<br>km and stops at Point Z. How far (shortest distance) and<br>towards which direction should he drive in order to reach<br>Point Y again? (All turns are 90-degree turns only, unless<br>specified.)",
+        "options": [
+          "6 km towards south",
+          "4 km towards north",
+          "5 km towards west",
+          "4 km towards east"
+        ],
+        "explanation": "Concept: Opposite legs cancel on the north–south and east–west axes separately.<br>Step-by-step solution: The path is west 6, north 8, east 11, south 8. North and south cancel. Z is 11 − 6 = 5 km east of Y, so return five kilometres west.<br>Why the other options are wrong: 6 km towards south; 4 km towards north; 4 km towards east: South and north are unnecessary vertical travel; east would go farther away from Y."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following triad, each group of letters is related to the<br>subsequent one following a certain logic. Select from the<br>given options, the one which follows the same logic.<br>GAIN - AIGN - NIAG<br>SINE - INSE - ENIS",
+        "options": [
+          "GAME - AMGE - AMEG",
+          "MONK - OMNK - KONM",
+          "RICE - ICRE - ECIR",
+          "SEAT - SAET - TAES"
+        ],
+        "explanation": "Concept: Check both new groups against the original word's letter positions.<br>Step-by-step solution: GAIN becomes AIGN by choosing positions 2, 3, 1, 4; NIAG chooses 4, 3, 2, 1. With RICE these yield ICRE and ECIR. Both transformations match.<br>Why the other options are wrong: GAME - AMGE - AMEG; MONK - OMNK - KONM; SEAT - SAET - TAES: GAME should end EMAG; MONK should give ONMK then KNOM; SEAT should give EAST as its middle group."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "All 30 students in a class are standing in a row facing north.<br>Alok is 12th from the right end while Aman is 16th from the<br>left end. How many students stand between Alok and<br>Aman?",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "3"
+        ],
+        "explanation": "Concept: Use ranks from the same end before counting people strictly between.<br>Step-by-step solution: Alok's left rank is 30 − 12 + 1 = 19. Aman is 16th from the left. The positions strictly between are 17 and 18, so two people stand between them.<br>Why the other options are wrong: 4; 5; 3: 3 is the position difference without excluding the endpoint; 4 and 5 overcount further."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Based on the English alphabetical order, three of the<br>following four letter-clusters are alike in a certain way and<br>thus form a group. Which letter-cluster DOES NOT belong<br>to that group?<br>(Note: The odd one out is not based on the number of<br>consonants/vowels or their position in the letter-cluster.)",
+        "options": [
+          "GKF",
+          "PTN",
+          "MQK",
+          "JNH"
+        ],
+        "explanation": "Concept: A cluster belongs only if both of its letter-to-letter changes match the shared pattern.<br>Step-by-step solution: PTN, MQK and JNH advance four and then retreat six. G→K is +4 but K→F is −5. Thus GKF is different.<br>Why the other options are wrong: PTN; MQK; JNH: The other three clusters all follow the +4, −6 pattern and are part of the group."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "current-affairs-2025",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In which Indian city was the First International Research<br>Conference on Pension (IRCP) inaugurated in April 2025?",
+        "options": [
+          "Kerala",
+          "Mumbai",
+          "Uttar Pradesh",
+          "New Delhi"
+        ],
+        "explanation": "Concept: A conference venue should be identified by the announced city, not by a broad state name.<br>Step-by-step solution: The first International Research Conference on Pension was inaugurated in April 2025 in New Delhi. That city is the required venue.<br>Why the other options are wrong: Kerala; Mumbai; Uttar Pradesh: Mumbai is another city but not the venue; Kerala and Uttar Pradesh are states and do not match the named city."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "international-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "On 23 April 2025, which treaty with Pakistan did India announce it would hold in abeyance?",
+        "options": [
+          "Simla Agreement",
+          "Indus Waters Treaty",
+          "Non-Nuclear Aggression Agreement",
+          "Tashkent Declaration"
+        ],
+        "explanation": "Concept: A treaty about a river system can be distinguished from agreements on security or diplomatic settlement.<br>Step-by-step solution: The 23 April 2025 announcement said the Indus Waters Treaty would be held in abeyance. Its subject is the allocation and use of waters in the Indus river system.<br>Why the other options are wrong: Simla Agreement; Non-Nuclear Aggression Agreement; Tashkent Declaration: Simla and Tashkent concern broader bilateral settlements, and the Non-Nuclear Aggression Agreement concerns nuclear installations, not river-water sharing."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "states-of-matter",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In their 1995 experiment producing a Bose–Einstein condensate in a dilute atomic gas, which isotope did Eric Cornell and Carl Wieman use?",
+        "options": [
+          "Sodium-23",
+          "Thorium-232",
+          "Rubidium-87",
+          "Caesium-133"
+        ],
+        "explanation": "Concept: Isotopes of the same or different elements are distinct experimental materials.<br>Step-by-step solution: Cornell and Wieman's 1995 dilute-gas Bose–Einstein condensation experiment used rubidium-87. The exact element and mass number identify the material used in their experiment.<br>Why the other options are wrong: Sodium-23; Thorium-232; Caesium-133: Sodium-23 was used by another early experiment, while thorium-232 and caesium-133 were not the isotope used by this team in the 1995 result."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "environmental-agreements",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The Stockholm Convention on Persistent Organic Pollutants<br>was adopted at a Conference of Plenipotentiaries in which<br>year?",
+        "options": [
+          "2001",
+          "2002",
+          "2003",
+          "2000"
+        ],
+        "explanation": "Concept: Adopting a treaty text and bringing it into force are distinct legal events.<br>Step-by-step solution: The Stockholm Convention on persistent organic pollutants was adopted in 2001. It entered into force in 2004, so use the adoption year specifically asked for.<br>Why the other options are wrong: 2002; 2003; 2000: 2000 precedes adoption; 2002 and 2003 follow adoption but are not its adoption year."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "indian-agriculture",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the primary reason for overexploitation of<br>groundwater in Punjab and Haryana?",
+        "options": [
+          "Government restrictions on surface water use",
+          "Cultivation of water-intensive crops like paddy",
+          "Presence of sandy soils with poor water retention",
+          "Excessive use of water for domestic consumption"
+        ],
+        "explanation": "Concept: Overexploitation occurs when groundwater withdrawals exceed the quantity being replenished.<br>Step-by-step solution: Paddy needs substantial irrigation, and it is grown over large areas in Punjab and Haryana. Frequent pumping for this water-intensive crop is the primary cause among the available choices.<br>Why the other options are wrong: Government restrictions on surface water use; Presence of sandy soils with poor water retention; Excessive use of water for domestic consumption: Domestic use and sandy soils do not explain the large irrigation withdrawals, and the question does not attribute them to restrictions on surface water."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "operating-systems",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In a Windows application with a traditional menu bar that shows underlined access keys, how do you open a particular menu from the keyboard?",
+        "options": [
+          "Press Ctrl + M to open the menu.",
+          "Right-click on the title bar to open the menu bar.",
+          "Press Alt and the letter underlined in the menu<br>title to access a menu.",
+          "Press F5 to open the menu bar."
+        ],
+        "explanation": "Concept: An underlined menu letter is an access key for keyboard navigation.<br>Step-by-step solution: In a traditional Windows menu bar, hold Alt and press the underlined letter for the desired menu. For example, where F is underlined in File, Alt+F opens that menu.<br>Why the other options are wrong: Press Ctrl + M to open the menu.; Right-click on the title bar to open the menu bar.; Press F5 to open the menu bar.: Ctrl+M and F5 are not the standard access-key method, and right-clicking is mouse input rather than keyboard access."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "international-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "JD Vance was sworn in as the ________ Vice President of<br>the United States in 2025.",
+        "options": [
+          "50th",
+          "48th",
+          "51st",
+          "49th"
+        ],
+        "explanation": "Concept: The ordinal number of a vice president is determined by the official succession sequence.<br>Step-by-step solution: JD Vance was sworn in in January 2025, succeeding the previous vice president. In the historical sequence he is the 50th holder of the office.<br>Why the other options are wrong: 48th; 51st; 49th: 48th and 49th identify earlier places in the sequence; 51st is one place after Vance."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geomorphology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which drainage pattern resembles the branches of a tree<br>and is common in rivers of the northern plains?",
+        "options": [
+          "Trellis",
+          "Dendritic",
+          "Centripetal",
+          "Radial"
+        ],
+        "explanation": "Concept: Drainage patterns describe how streams join one another across a landscape.<br>Step-by-step solution: In a dendritic network, smaller streams join larger ones like twigs joining branches. This tree-like pattern matches the geometry in the question.<br>Why the other options are wrong: Trellis; Centripetal; Radial: Trellis looks grid-like, centripetal streams converge inward, and radial streams extend outward from a centre."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "delhi-sultanate",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which department, headed by Dabir-i-Khas, handled royal<br>correspondence and official communication during the<br>Delhi Sultanate?",
+        "options": [
+          "Diwan-i-Arz",
+          "Diwan-i-Insha",
+          "Barid-i-Mumalik",
+          "Diwan-i-Riyasat"
+        ],
+        "explanation": "Concept: Sultanate departments can be distinguished by whether they handled letters, military administration or market control.<br>Step-by-step solution: Diwan-i-Insha, led by the Dabir-i-Khas, supervised royal documents and official correspondence. The title and the communication role point to the same department.<br>Why the other options are wrong: Diwan-i-Arz; Barid-i-Mumalik; Diwan-i-Riyasat: Arz handled military matters, Barid-i-Mumalik concerned intelligence and reports, and Riyasat is associated with market regulation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "indian-national-movement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What key emotion did the Extremists aim to arouse in<br>people against British colonial rule?",
+        "options": [
+          "Sympathy",
+          "Loyalty",
+          "Fear",
+          "Indignation"
+        ],
+        "explanation": "Concept: Indignation means anger at perceived injustice, distinct from fear or sympathy.<br>Step-by-step solution: Assertive nationalists sought to awaken public anger at unjust colonial policies and turn it into pressure for self-rule. Indignation best describes that response.<br>Why the other options are wrong: Sympathy; Loyalty; Fear: Sympathy is concern, fear is anxiety, and loyalty implies allegiance rather than protest against colonial rule."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "mixtures-and-solutions",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Why are alloys commonly classified as mixtures rather than pure compounds?",
+        "options": [
+          "The proportions of their constituent elements can generally vary.",
+          "It contains only one type of element in vapor form.",
+          "It is formed only by non-metals.",
+          "Alloys are always magnetic because they contain<br>metals with a fixed composition."
+        ],
+        "explanation": "Concept: A pure compound has fixed elemental proportions, whereas many alloys can be made over a composition range.<br>Step-by-step solution: For example, the relative amounts of metal components in an alloy can vary while it is still considered that alloy family. This variable composition is why school chemistry commonly classifies alloys as mixtures.<br>Why the other options are wrong: It contains only one type of element in vapor form.; It is formed only by non-metals.; Alloys are always magnetic because they contain metals with a fixed composition.: They contain more than one element, not just vapour; alloys normally involve a metal; magnetism and fixed composition are not universal properties."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "constitutional-history",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In which year did Parliament enact the Government of India Act that implemented the Montagu–Chelmsford constitutional reforms?",
+        "options": [
+          "1944",
+          "1923",
+          "1931",
+          "1919"
+        ],
+        "explanation": "Concept: A constitutional reform proposal and the Act implementing it must be linked by chronology.<br>Step-by-step solution: The Montagu–Chelmsford proposals were implemented through the Government of India Act 1919. One result was dyarchy, dividing provincial functions into reserved and transferred subjects.<br>Why the other options are wrong: 1944; 1923; 1931: 1923, 1931 and 1944 are not the enactment year of the Act that introduced these reforms."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "health-and-disease",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the name of the medical instrument used to listen<br>to internal body sounds, especially from the heart and<br>lungs?",
+        "options": [
+          "Stethoscope",
+          "Colonoscope",
+          "Endoscope",
+          "Barometer"
+        ],
+        "explanation": "Concept: Auscultation means listening to internal body sounds rather than viewing an organ.<br>Step-by-step solution: A stethoscope transmits sounds such as the heartbeat and breathing to the listener's ears. It therefore matches the listening instrument in the question.<br>Why the other options are wrong: Colonoscope; Endoscope; Barometer: A colonoscope and endoscope are mainly for viewing internal structures; a barometer measures atmospheric pressure."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "e-governance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The National eCourts Project, launched by the Department<br>of Justice, is primarily aimed at:",
+        "options": [
+          "establishing a nationwide telecom system for police",
+          "creating new Central Administrative Tribunals",
+          "digitising and upgrading district and subordinate<br>courts",
+          "building new court complexes in rural areas"
+        ],
+        "explanation": "Concept: Court digitisation modernises records, case workflows and access to electronic services.<br>Step-by-step solution: The National eCourts Project provides technology to courts, including computerisation in district and subordinate courts. The aim is improved digital justice administration, not creating a new class of tribunals.<br>Why the other options are wrong: establishing a nationwide telecom system for police; creating new Central Administrative Tribunals; building new court complexes in rural areas: A police telecom network, administrative tribunals and building rural court complexes are different interventions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "awards-and-honours",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which eminent violinist from Karnataka was awarded the<br>Padma Vibhushan in 2025 for his outstanding contributions<br>to Indian classical music?",
+        "options": [
+          "Lakshminarayana Subramaniam",
+          "Anant Nag",
+          "Gangubai Hangal",
+          "Ricky Kej"
+        ],
+        "explanation": "Concept: Award identification requires matching both the recipient's art form and the honours list.<br>Step-by-step solution: Lakshminarayana Subramaniam is a prominent classical violinist from Karnataka and appears in the 2025 Padma Vibhushan list for Art. The instrument and award level both fit.<br>Why the other options are wrong: Anant Nag; Gangubai Hangal; Ricky Kej: Anant Nag is known for acting, Gangubai Hangal for classical singing, and Ricky Kej for composition. They do not fit the stated violinist honour."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "C",
+      "chapter_slug": "health-schemes",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "When was the National Rural Health Mission (NRHM)<br>launched by the Government of India?",
+        "options": [
+          "12 April 2005",
+          "26 January 2006",
+          "12 April 2004",
+          "8 March 2004"
+        ],
+        "explanation": "Concept: A scheme's first launch date differs from later expansion or integration into other programmes.<br>Step-by-step solution: The National Rural Health Mission launched on 12 April 2005. Its goal was to strengthen rural access to public healthcare and health services.<br>Why the other options are wrong: 26 January 2006; 12 April 2004; 8 March 2004: The 2004 dates precede launch and 26 January 2006 is later than the start date."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "C",
+      "chapter_slug": "european-trading-companies",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "According to IGNOU’s account of European trading companies, where did the Dutch East India Company open a trading post on the North Coromandel coast in 1606?",
+        "options": [
+          "Calicut",
+          "Pondicherry",
+          "Petapuli",
+          "Goa"
+        ],
+        "explanation": "Concept: Colonial trading posts should be matched to the date and historical source named in the question.<br>Step-by-step solution: IGNOU's account places a Dutch East India Company post at Petapuli on the North Coromandel coast in 1606. This is source-specific and not a claim that every account lists the same first Dutch post.<br>Why the other options are wrong: Calicut; Pondicherry; Goa: Calicut, Pondicherry and Goa do not match IGNOU's Petapuli location for 1606."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "C",
+      "chapter_slug": "banking-and-finance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "When was the Monetary Policy Framework Agreement<br>(MPFA) signed between the Government of India and the<br>Reserve Bank?",
+        "options": [
+          "14 August 2010",
+          "20 February 2015",
+          "20 April 2018",
+          "8 December 2007"
+        ],
+        "explanation": "Concept: A monetary policy agreement can formally define how the central bank pursues inflation stability.<br>Step-by-step solution: The Government of India and RBI signed the Monetary Policy Framework Agreement on 20 February 2015. It marked adoption of flexible inflation targeting.<br>Why the other options are wrong: 14 August 2010; 20 April 2018; 8 December 2007: 2010 and 2007 are before the framework agreement; 2018 is after the specified signing."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "C",
+      "chapter_slug": "buddhism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following Buddhist texts is often called the<br>'Gita of Buddhism' for its importance and teachings?",
+        "options": [
+          "Dhammapada",
+          "Mahayana Sutra",
+          "Saddharmapundarīka Sūtra",
+          "Vamsathapakasini"
+        ],
+        "explanation": "Concept: A comparative nickname can highlight a text's prominence without making it literally another religion's scripture.<br>Step-by-step solution: The Dhammapada is a widely read collection of concise verses on Buddhist teaching and conduct in the Pali Canon. Its prominence explains the comparative nickname in the question.<br>Why the other options are wrong: Mahayana Sutra; Saddharmapundarīka Sūtra; Vamsathapakasini: Mahayana Sutra is a broad label, Saddharmapundarīka is the Lotus Sutra, and Vamsathapakasini is a different work."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "C",
+      "chapter_slug": "education-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Indian institute introduced two new BTech programs<br>in Computational Engineering and Mechanics and<br>Instrumentation and Biomedical Engineering, starting from<br>the academic year 2025-26?",
+        "options": [
+          "Indian Institute of Technology Madras",
+          "Indian Institute of Technology Kanpur",
+          "Indian Institute of Technology Bombay",
+          "Indian Institute of Technology Kharagpur"
+        ],
+        "explanation": "Concept: New academic programmes should be matched to the announcing institute and intake year.<br>Step-by-step solution: IIT Madras introduced both Computational Engineering and Mechanics and Instrumentation and Biomedical Engineering for the 2025–26 B.Tech. intake. This exact pair identifies Madras.<br>Why the other options are wrong: Indian Institute of Technology Kanpur; Indian Institute of Technology Bombay; Indian Institute of Technology Kharagpur: IIT Kanpur, Bombay and Kharagpur did not announce this pair for the specified intake."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q081",
+      "question_no": 81,
+      "section_code": "C",
+      "chapter_slug": "indian-irrigation",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following projects is designed to provide<br>irrigation to Rajasthan’s desert areas?",
+        "options": [
+          "Indira Gandhi Canal",
+          "Chambal Project",
+          "Kosi Project",
+          "Hirakud Project"
+        ],
+        "explanation": "Concept: An irrigation project is identified by the region that receives its water.<br>Step-by-step solution: The Indira Gandhi Canal carries water into the arid northwestern districts of Rajasthan. Its purpose includes supplying irrigation water where local rainfall cannot support extensive cultivation.<br>Why the other options are wrong: Chambal Project; Kosi Project; Hirakud Project: Chambal is a separate interstate river-valley project; Kosi is associated with Bihar; Hirakud is on the Mahanadi in Odisha."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q082",
+      "question_no": 82,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following Indian naval platforms took part in<br>the Indo-Oman naval exercise Naseem-Al-Bahr held in<br>October 2024?",
+        "options": [
+          "INS Trikand and Dornier Maritime Patrol Aircraft",
+          "INS Vikrant and MiG-29K fighter jets",
+          "INS Kolkata and Sea Guardian drone",
+          "INS Shivalik and P-8I aircraft"
+        ],
+        "explanation": "Concept: Match the public participant list to the named edition rather than assuming participation from a platform's fame.<br>Step-by-step solution: The Ministry of Defence announcement for the October 2024 edition identified INS Trikand and a Dornier maritime patrol aircraft as India's participants. That exact published pairing is the answer.<br>Why the other options are wrong: INS Vikrant and MiG-29K fighter jets; INS Kolkata and Sea Guardian drone; INS Shivalik and P-8I aircraft: The Vikrant, Kolkata and Shivalik pairings were not the listed pairing in the announcement for this edition."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q083",
+      "question_no": 83,
+      "section_code": "C",
+      "chapter_slug": "ancient-indian-history",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The Vardhan dynasty, was also known by which of the<br>following names?",
+        "options": [
+          "Pushyabhuti dynasty",
+          "Gupta dynasty",
+          "Nanda dynasty",
+          "Maurya dynasty"
+        ],
+        "explanation": "Concept: Historical dynasties may have a second name based on their early lineage.<br>Step-by-step solution: The Vardhana dynasty, which ruled from Thanesar and later became prominent under Harshavardhana, is also called the Pushyabhuti dynasty. The two names refer to this same line.<br>Why the other options are wrong: Gupta dynasty; Nanda dynasty; Maurya dynasty: Guptas, Nandas and Mauryas are distinct dynasties, not alternative names for the Vardhanas."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q084",
+      "question_no": 84,
+      "section_code": "C",
+      "chapter_slug": "computer-fundamentals",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In most desktop applications, what does Ctrl + S normally do after the current document has already been saved to a file?",
+        "options": [
+          "Reverts the document",
+          "Saves a new copy each time",
+          "Updates the saved file without creating a new<br>one",
+          "Deletes the previous version"
+        ],
+        "explanation": "Concept: Save updates the linked file, while Save As normally chooses a separate filename or location.<br>Step-by-step solution: For a document that already has a saved file, Ctrl+S normally writes the latest changes into that same file. It need not create a second file or roll back changes.<br>Why the other options are wrong: Reverts the document; Saves a new copy each time; Deletes the previous version: Revert reloads an earlier state, saving a new copy is normally Save As, and deleting a previous version is not the stated shortcut's purpose."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q085",
+      "question_no": 85,
+      "section_code": "C",
+      "chapter_slug": "indian-constitution",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Article of the Constitution states, 'no person shall be<br>deprived of his property save by authority of law'?",
+        "options": [
+          "Article 368",
+          "Article 300A",
+          "Article 2",
+          "Article 111"
+        ],
+        "explanation": "Concept: A constitutional right against deprivation of property is distinct from the old fundamental property right.<br>Step-by-step solution: Article 300A provides that property cannot be taken away without authority of law. The wording in the question is the key phrase from this article.<br>Why the other options are wrong: Article 368; Article 2; Article 111: 368 relates to amendments, 2 to admission or establishment of new states, and 111 to the President's assent to bills."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q086",
+      "question_no": 86,
+      "section_code": "C",
+      "chapter_slug": "international-organizations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "India has been a World Trade Organization (WTO) member<br>since _____.",
+        "options": [
+          "1990",
+          "1995",
+          "2000",
+          "2005"
+        ],
+        "explanation": "Concept: WTO membership dates should not be confused with prior participation in the predecessor trading framework.<br>Step-by-step solution: India joined the World Trade Organization at its establishment on 1 January 1995. Its earlier GATT membership does not change the WTO starting date.<br>Why the other options are wrong: 1990; 2000; 2005: 1990 predates the WTO, while 2000 and 2005 came after India's original membership."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q087",
+      "question_no": 87,
+      "section_code": "C",
+      "chapter_slug": "local-government",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "As per the first Panchayat Advancement Index (PAI) report<br>released in April 2025, which two states are leading with<br>the highest number of “front runner” panchayats?",
+        "options": [
+          "Meghalaya and Nagaland",
+          "Gujarat and Telangana",
+          "Assam and West Bengal",
+          "Chhattisgarh and Uttar Pradesh"
+        ],
+        "explanation": "Concept: This ranking concerns the count of top-classified panchayats, not a state's average score.<br>Step-by-step solution: The April 2025 baseline identified 346 Front Runner panchayats in Gujarat and 270 in Telangana. These were the two largest counts, making them the required pair.<br>Why the other options are wrong: Meghalaya and Nagaland; Assam and West Bengal; Chhattisgarh and Uttar Pradesh: The other pairings do not consist of the two states with the largest reported counts."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q088",
+      "question_no": 88,
+      "section_code": "C",
+      "chapter_slug": "judiciary",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following correctly describes a key function<br>of Subordinate Courts in India?",
+        "options": [
+          "Resolve civil and criminal disputes at the district<br>level",
+          "Interpret international treaties",
+          "Review decisions of High Courts",
+          "Draft laws for the State"
+        ],
+        "explanation": "Concept: Subordinate courts are trial-level or local courts with jurisdiction defined by law.<br>Step-by-step solution: They hear civil and criminal matters at district or lower levels, depending on the nature and location of the dispute. They operate under the High Court's supervisory framework.<br>Why the other options are wrong: Interpret international treaties; Review decisions of High Courts; Draft laws for the State: They do not review High Court decisions or draft legislation; international treaty interpretation is not their defining district-level role."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q089",
+      "question_no": 89,
+      "section_code": "C",
+      "chapter_slug": "environment-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which state piloted an AI-based real-time forest alert system in divisions including Guna and Shivpuri in 2025?",
+        "options": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Madhya Pradesh",
+          "Jharkhand"
+        ],
+        "explanation": "Concept: Known district names help locate the state behind a technology pilot.<br>Step-by-step solution: Guna and Shivpuri are divisions in Madhya Pradesh. The AI-based real-time forest alert system was piloted there to flag changes in forest cover.<br>Why the other options are wrong: Tamil Nadu; Karnataka; Jharkhand: Tamil Nadu, Karnataka and Jharkhand do not contain the named Guna and Shivpuri locations."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q090",
+      "question_no": 90,
+      "section_code": "C",
+      "chapter_slug": "indian-climate",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "The western cyclonic disturbances that enter the Indian<br>subcontinent from the west and the northwest during the<br>winter months originate from which of the following<br>regions?",
+        "options": [
+          "North Atlantic Ocean",
+          "Baltic Sea",
+          "Mediterranean Sea",
+          "Black Sea"
+        ],
+        "explanation": "Concept: Western disturbances are weather systems carried eastwards by mid-latitude winds.<br>Step-by-step solution: They most commonly originate in or around the Mediterranean region and travel towards South Asia in the westerlies. Their winter arrival is associated with precipitation over parts of northwestern India.<br>Why the other options are wrong: North Atlantic Ocean; Baltic Sea; Black Sea: North Atlantic, Baltic and Black Sea are not the standard origin named for these winter disturbances."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q091",
+      "question_no": 91,
+      "section_code": "C",
+      "chapter_slug": "current-affairs-2025",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In 2025, which region in India witnessed Kuki groups<br>demanding the maintenance of buffer zones to manage<br>ethnic tensions?",
+        "options": [
+          "Manipur",
+          "Nagaland",
+          "Mizoram",
+          "Assam"
+        ],
+        "explanation": "Concept: A fact question about a group's demand asks for the location of the specific reported dispute.<br>Step-by-step solution: The demand to maintain buffer zones amid ethnic tensions was reported in Manipur. It concerned local separation arrangements between communities in that state.<br>Why the other options are wrong: Nagaland; Mizoram; Assam: Nagaland, Mizoram and Assam are neighbouring or regional alternatives, not the location of the stated demand."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q092",
+      "question_no": 92,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "In which of the following cities was the Army Commanders<br>Conference held in April 2025?",
+        "options": [
+          "Pune",
+          "Chandigarh",
+          "Jodhpur",
+          "New Delhi"
+        ],
+        "explanation": "Concept: A recurring conference should be matched to the city announced for the specified edition.<br>Step-by-step solution: The Ministry of Defence identified New Delhi as the location of the April 2025 Army Commanders' Conference. Matching both the month and title avoids confusing it with other events.<br>Why the other options are wrong: Pune; Chandigarh; Jodhpur: Pune, Chandigarh and Jodhpur are not the venue named for that April meeting."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q093",
+      "question_no": 93,
+      "section_code": "C",
+      "chapter_slug": "seismology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the correct order of arrival of seismic waves at a<br>seismograph after an earthquake?",
+        "options": [
+          "P-waves, S-waves, surface waves",
+          "P-waves, surface waves, S-waves",
+          "S-waves, P-waves, surface waves",
+          "Surface waves, P-waves, S-waves"
+        ],
+        "explanation": "Concept: The order in which earthquake waves arrive reflects their different travel speeds.<br>Step-by-step solution: Primary waves travel fastest through the Earth and arrive first. Secondary waves follow them. The slower waves travelling near the surface generally arrive last.<br>Why the other options are wrong: P-waves, surface waves, S-waves; S-waves, P-waves, surface waves; Surface waves, P-waves, S-waves: Options starting with S or surface waves miss the fastest P waves; placing surface waves before S reverses the last two arrivals."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q094",
+      "question_no": 94,
+      "section_code": "C",
+      "chapter_slug": "government-schemes",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which platform provides online learning for civil servants<br>under Mission Karmayogi in India?",
+        "options": [
+          "SWAYAM",
+          "iGOT Karmayogi",
+          "ePathshala",
+          "NISG Portal"
+        ],
+        "explanation": "Concept: A digital training platform for government employees has a different audience from school or open university learning platforms.<br>Step-by-step solution: Mission Karmayogi uses iGOT Karmayogi for capacity building, online courses and learning by government personnel. The platform name matches the mission.<br>Why the other options are wrong: SWAYAM; ePathshala; NISG Portal: SWAYAM and ePathshala serve broader or different learning needs; NISG Portal is not the platform specified for this mission."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q095",
+      "question_no": 95,
+      "section_code": "C",
+      "chapter_slug": "sports-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Indian mountaineer completed the Seven Summits challenge at age 16 after summiting Everest in 2025?",
+        "options": [
+          "Malavath Purna",
+          "Krushnaa Patil",
+          "Arjun Vajpai",
+          "Vishwanath Padakanti"
+        ],
+        "explanation": "Concept: The Seven Summits challenge requires completing seven continental high points, not merely climbing Everest.<br>Step-by-step solution: Vishwanath Karthikey Padakanti had worked through the Seven Summits and reached Everest in 2025 at age 16, completing the challenge. The achievement concerns finishing the full set.<br>Why the other options are wrong: Malavath Purna; Krushnaa Patil; Arjun Vajpai: Malavath Purna, Krushnaa Patil and Arjun Vajpai have recognised mountaineering achievements, but this age-and-completion milestone does not refer to them."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q096",
+      "question_no": 96,
+      "section_code": "C",
+      "chapter_slug": "indian-temple-architecture",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Chandela ruler is credited with the construction of<br>the Kandariya Mahadev Temple situated in Khajuraho,<br>Madhya Pradesh, India?",
+        "options": [
+          "Vidyadhara",
+          "Dhanga",
+          "Yashovarman",
+          "Kirttivarman"
+        ],
+        "explanation": "Concept: Temple attribution depends on the patron's reign and the monument's historical dating.<br>Step-by-step solution: The Kandariya Mahadeva at Khajuraho is traditionally placed in the early eleventh century and linked with the Chandela ruler Vidyadhara. This is the attribution asked for.<br>Why the other options are wrong: Dhanga; Yashovarman; Kirttivarman: Dhanga, Yashovarman and Kirttivarman were Chandela rulers but are not the rulers to whom this particular temple is generally attributed."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q097",
+      "question_no": 97,
+      "section_code": "C",
+      "chapter_slug": "media-and-technology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "What declaration was made at the 2025 Global Media<br>Dialogue on media ethics and AI?",
+        "options": [
+          "AI-TRUST Code",
+          "TRUTH Pact",
+          "NEUTRALITY Charter",
+          "WAVES Declaration"
+        ],
+        "explanation": "Concept: A conference declaration has an official name, not any plausible ethical slogan.<br>Step-by-step solution: The Global Media Dialogue in 2025 adopted the WAVES Declaration. It addressed issues including responsible technology, media ethics and digital inclusion.<br>Why the other options are wrong: AI-TRUST Code; TRUTH Pact; NEUTRALITY Charter: AI-TRUST, TRUTH Pact and NEUTRALITY Charter are not the official declaration named at this dialogue."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q098",
+      "question_no": 98,
+      "section_code": "C",
+      "chapter_slug": "fundamental-rights",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Which fundamental right contains the constitutional prohibition on human trafficking and forced labour?",
+        "options": [
+          "Right to Equality",
+          "Right to Freedom",
+          "Right to Constitutional Remedies",
+          "Right against Exploitation"
+        ],
+        "explanation": "Concept: The Constitution groups trafficking and forced labour under a specific protection against exploitation.<br>Step-by-step solution: Article 23 prohibits trafficking, begar and similar forced labour. It is one of the provisions making up the Right against Exploitation.<br>Why the other options are wrong: Right to Equality; Right to Freedom; Right to Constitutional Remedies: Equality, Freedom and Constitutional Remedies have different primary scopes and are not the group under which Article 23 is placed."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q099",
+      "question_no": 99,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "Who took charge as the Vice Chief of the Air Staff of the<br>Indian Air Force on 2 May 2025?",
+        "options": [
+          "Air Marshal Rakesh Kumar Singh Bhadauria",
+          "Air Marshal Narmdeshwar Tiwari",
+          "Air Marshal SP Dharkar",
+          "Air Marshal Anil Chopra"
+        ],
+        "explanation": "Concept: A dated posting is identified by the role actually assumed that day.<br>Step-by-step solution: Air Marshal Narmdeshwar Tiwari took charge as Vice Chief of the Air Staff on 2 May 2025. The title and exact date fix whose appointment is asked about.<br>Why the other options are wrong: Air Marshal Rakesh Kumar Singh Bhadauria; Air Marshal SP Dharkar; Air Marshal Anil Chopra: Bhadauria, Dharkar and Chopra are not the officer who took charge of that post on the stated date."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-en-q100",
+      "question_no": 100,
+      "section_code": "C",
+      "chapter_slug": "indian-infrastructure",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": {
+        "question": "India's highway network is one of the largest in the world.<br>Which scheme focuses on the development of highways,<br>particularly in economic corridors?",
+        "options": [
+          "PM Gram Sadak Yojana",
+          "Sagarmala",
+          "BharatNet",
+          "Bharatmala Pariyojana"
+        ],
+        "explanation": "Concept: Infrastructure programmes differ by whether they build highways, rural roads, ports or broadband.<br>Step-by-step solution: Bharatmala Pariyojana upgrades road links including economic corridors and their feeder routes. The highway and economic-corridor emphasis is the decisive clue.<br>Why the other options are wrong: PM Gram Sadak Yojana; Sagarmala; BharatNet: PM Gram Sadak focuses on rural roads, Sagarmala on port-led development, and BharatNet on broadband connectivity."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

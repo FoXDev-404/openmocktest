@@ -11,8 +11,10 @@ const datasetRoot = resolve(
   'RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean',
 );
 
-function readPaper(language: 'English' | 'Hindi', filename: string): unknown {
-  const path = resolve(datasetRoot, 'papers', language, filename);
+const undergraduateRoot = resolve(process.cwd(), 'data', 'RRB-NTPC-UG-CBT1-CEN-06-2024-Clean');
+
+function readPaper(language: 'English' | 'Hindi', filename: string, root = datasetRoot): unknown {
+  const path = resolve(root, 'papers', language, filename);
   return JSON.parse(readFileSync(path, 'utf8')) as unknown;
 }
 
@@ -39,6 +41,26 @@ describe('NTPC dataset adapter', () => {
     expect(adapted.dataset.test.marks_wrong).toBe(0.3333333333);
     expect(validateDataset(adapted.dataset).success).toBe(true);
   });
+
+  it.each([['English', 'en', 'Concept:'], ['Hindi', 'hi', 'अवधारणा:']] as const)(
+    'imports %s UG answers and explanations under a distinct NTPC route', (folder, language, heading) => {
+      const setSlug = `undergraduate-2025-08-07-shift-1-${language}`;
+      const source = readPaper(folder, `rrb-ntpc-${setSlug}.json`, undergraduateRoot) as {
+        questions: Array<{ correct_index: number }>;
+      };
+      const adapted = adaptNtpcPaper(source);
+      const result = validateDataset(adapted.dataset);
+      expect(result.success).toBe(true);
+      expect(adapted.sourceLabel).toContain('CEN 06/2024');
+      expect(adapted.imageKeys).toEqual([]);
+      expect(result.data?.test).toMatchObject({ set_slug: setSlug, language, marks_wrong: 0.3333333333 });
+      expect(result.data?.questions.map((q) => q.correct_index)).toEqual(source.questions.map((q) => q.correct_index));
+      const first = result.data?.questions[0];
+      expect(first?.image_url).toBeNull();
+      expect(first?.explanation?.[language]).toContain(heading);
+      expect(first?.explanation?.[language]).toContain('<br');
+    },
+  );
 
   it('keeps intentional breaks and literal inequalities as safe text', () => {
     const source = readPaper('English', 'rrb-ntpc-graduate-2026-03-16-shift-1-en.json') as {

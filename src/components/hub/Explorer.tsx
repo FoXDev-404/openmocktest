@@ -3,17 +3,27 @@ import { useState } from 'react';
 import { hubCopy as c } from '@/lib/i18n';
 import { TestCard, group } from './TestCard';
 import type { CatalogTest } from '@/server/catalog';
+
+function isUndergraduatePyq(test: CatalogTest) {
+  return test.kind === 'pyq_shift' && test.slug.startsWith('rrb-ntpc-undergraduate-');
+}
+
+function matchesFilter(test: CatalogTest, filter: string) {
+  return filter === 'undergraduate' ? isUndergraduatePyq(test) : filter === 'all' || group(test) === filter;
+}
+
 export function Explorer({ tests }: { tests: CatalogTest[] }) {
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('all');
   const shown = tests.filter(
     (test) =>
-      (filter === 'all' || group(test) === filter) &&
+      matchesFilter(test, filter) &&
       [test.titleEn, test.titleHi, test.slug].some((value) =>
         value.toLowerCase().includes(query.trim().toLowerCase()),
       ),
   );
-  const count = (key: string) => tests.filter((test) => key === 'all' || group(test) === key).length;
+  const count = (key: string) => tests.filter((test) => matchesFilter(test, key)).length;
+  const undergraduateCount = count('undergraduate');
   return (
     <section id="mock-explorer" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 scroll-mt-20">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -22,7 +32,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
             {c.zeroOtpFreePractice}
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            {c.freeRrbNtpcGraduateMocksShift}
+            {undergraduateCount ? c.freeRrbNtpcMocksShift : c.freeRrbNtpcGraduateMocksShift}
           </h2>
         </div>
 
@@ -99,6 +109,19 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
         >
           {c.filters.pyq} ({count('pyq')})
         </button>
+        {undergraduateCount > 0 && (
+          <button
+            type="button"
+            data-filter="undergraduate"
+            onClick={() => setFilter('undergraduate')}
+            aria-pressed={filter === 'undergraduate'}
+            className={filter === 'undergraduate'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'}
+          >
+            {c.undergraduatePyqs} ({undergraduateCount})
+          </button>
+        )}
         <button
           type="button"
           data-filter="sectional"

@@ -113,6 +113,7 @@ There is no dashboard HTML baseline. The isolated browser test captures all four
 | Shared brand mark | The supplied home HTML header's blue checkmark, dark inset, and blue-to-emerald border are reused as an SVG in all `BrandLockup` sizes, including the CBT toolbar. | The user requested the logo from the supplied HTML. |
 | Home header | Desktop controls and navigation switch at the same `lg` breakpoint; the drawer is available below it. | Keeps navigation reachable at tablet widths. |
 | CBT blueprint and unavailable/loading screens | The active breadcrumb and mobile start bar use blue. The loading and unavailable states reuse the shared result header/footer around a light status card. | Keeps CBT entry points visually consistent even when a paper is missing or still loading. |
+| NTPC exam explorer | With published Undergraduate papers, the explorer uses a shared NTPC heading and shows an Undergraduate PYQs filter. | CEN 06/2024 has its own papers and uses the existing NTPC hub alongside CEN 06/2025. |
 
 Structural parity passed on all four mockups. The built-in browser confirmed the shared colors and
 65 px header on ten routes and the home drawer at 856 px. The unchanged visual test still reports

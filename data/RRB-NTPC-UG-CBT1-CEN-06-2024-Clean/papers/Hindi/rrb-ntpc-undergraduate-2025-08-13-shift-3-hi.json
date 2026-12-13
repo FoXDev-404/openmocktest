@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "rrb-ntpc-undergraduate",
+  "test_slug": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi",
+  "test_type": "full_pyq",
+  "title_en": "RRB NTPC Undergraduate CBT-1 | 13 Aug 2025 | Shift 3 | Hindi",
+  "title_hi": "आरआरबी एनटीपीसी स्नातक-पूर्व CBT-1 | 2025-08-13 | शिफ्ट 3 | हिंदी",
+  "total_questions": 100,
+  "duration_minutes": 90,
+  "marks_correct": 1.0,
+  "marks_wrong": 0.3333333333333333,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-08-13",
+  "exam_shift_label": "13 Aug 2025 — 4:30 PM (Shift-3)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q001",
+      "question_no": 1,
+      "section_code": "B",
+      "chapter_slug": "divisibility-rules",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन-सी संख्या 5 से विभाज्य है?",
+        "options": [
+          "65,67,359",
+          "70,48,030",
+          "61,75,753",
+          "71,32,954"
+        ],
+        "explanation": "अवधारणा: इकाई अंक शून्य या पाँच हो तो संख्या पाँच से विभाज्य होती है।<br>चरण-दर-चरण समाधान: अल्पविराम छोड़कर आखिरी अंक देखें। 70,48,030 का अंतिम अंक 0 है, इसलिए 5 से विभाज्य है।<br>अन्य विकल्प गलत क्यों हैं: 65,67,359; 61,75,753; 71,32,954: इनमें इकाई अंक 4, 3 और 9 हैं, इसलिए पाँच से विभाज्य नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q002",
+      "question_no": 2,
+      "section_code": "B",
+      "chapter_slug": "partnership",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "M और N एक व्यवसाय शुरू करते हैं। M, 7 महीने के लिए N से<br>₹35,000 अधिक निवेश करता है और N, 5 महीने के लिए निवेश करता<br>है। कुल ₹1,860 के लाभ में से M का शेयर N के शेयर से ₹372 अधिक<br>है। M द्वारा निवेशित पूँजी ज्ञात कीजिए।",
+        "options": [
+          "₹5,25,000",
+          "₹6,25,000",
+          "₹5,35,000",
+          "₹6,00,000"
+        ],
+        "explanation": "अवधारणा: साझेदारी का लाभ पूँजी और निवेश समय के गुणनफल के अनुपात में बँटता है।<br>चरण-दर-चरण समाधान: M का लाभ (1,860 + 372)/2 = ₹1,116 और N का ₹744; अनुपात 3:2। 7M:5N = 3:2 से M:N = 15:14। अंतर एक भाग ₹35,000 है। M के 15 भाग ₹5,25,000।<br>अन्य विकल्प गलत क्यों हैं: ₹6,25,000; ₹5,35,000; ₹6,00,000: इनसे ₹35,000 घटाकर N निकालें तो पूँजी का 15:14 अनुपात नहीं मिलता।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q003",
+      "question_no": 3,
+      "section_code": "B",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "12.15 मीटर × 11.34 मीटर के आयताकार फ़र्श को उसकी भुजाओं के समांतर पंक्तियों में एक जैसी बिना काटी वर्गाकार टाइलों से ढकने के लिए न्यूनतम कितनी टाइलें चाहिए?",
+        "options": [
+          "230",
+          "250",
+          "150",
+          "210"
+        ],
+        "explanation": "अवधारणा: दोनों भुजाओं को बाँटने वाला सबसे बड़ा वर्ग लेने पर टाइलों की गिनती न्यूनतम होती है।<br>चरण-दर-चरण समाधान: माप 1,215 सेमी और 1,134 सेमी हैं। अंतर 81 सेमी है और दोनों इसके गुणज हैं, इसलिए म.स. 81 है। कुल टाइलें 15 × 14 = 210।<br>अन्य विकल्प गलत क्यों हैं: 230; 250; 150: 81 सेमी से बड़ी न कटी टाइल नहीं लग सकती, इसलिए 150 कम हैं। 230 और 250 प्राप्त न्यूनतम से अधिक हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q004",
+      "question_no": 4,
+      "section_code": "B",
+      "chapter_slug": "statistics",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित आंकड़ों की माध्यिका ज्ञात कीजिए।<br>57, 96, 60, 91, 69, 50, 72, 16, 78, 73, 55",
+        "options": [
+          "70",
+          "69.5",
+          "69",
+          "68.5"
+        ],
+        "explanation": "अवधारणा: विषम संख्या वाले क्रमबद्ध समूह की माध्यिका उसका अकेला मध्य मान है।<br>चरण-दर-चरण समाधान: क्रम 16, 50, 55, 57, 60, 69, 72, 73, 78, 91, 96 है। 11 में छठे के दोनों ओर पाँच मान हैं। छठा 69 है।<br>अन्य विकल्प गलत क्यों हैं: 70; 69.5; 68.5: 69.5, 68.5 और 70 छठे मान नहीं हैं। यहाँ बीच के दो मानों का औसत नहीं लेना।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q005",
+      "question_no": 5,
+      "section_code": "B",
+      "chapter_slug": "triangles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि किसी त्रिभुज का आधार 28 cm है और संगत ऊँचाई 15 cm है, तो<br>उसका क्षेत्रफल ज्ञात कीजिए।",
+        "options": [
+          "280 cm²",
+          "240 cm²",
+          "260 cm²",
+          "210 cm²"
+        ],
+        "explanation": "अवधारणा: त्रिभुज का क्षेत्रफल आधार और लंबवत ऊँचाई के गुणनफल का आधा होता है।<br>चरण-दर-चरण समाधान: 28 सेमी और 15 सेमी का गुणनफल 420 सेमी² है। त्रिभुज के लिए आधा 210 सेमी²।<br>अन्य विकल्प गलत क्यों हैं: 280 cm²; 240 cm²; 260 cm²: बाकी कोई क्षेत्रफल 420 सेमी² का आधा नहीं है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q006",
+      "question_no": 6,
+      "section_code": "B",
+      "chapter_slug": "discounts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "एक घड़ीी का अंकित मूल्य ₹2,860 है। एक व्यक्ति ने दो क्रमिक छूट प्राप्त<br>करने के बाद घड़ीी ₹2,390.96 में खरीदी, जिनमें से एक छूट 12% है।<br>दूसरी छूट की दर क्या है?",
+        "options": [
+          "6%",
+          "7%",
+          "8%",
+          "5%"
+        ],
+        "explanation": "अवधारणा: हर अगली छूट उससे पहले बची कीमत पर लगती है।<br>चरण-दर-चरण समाधान: 12% के बाद ₹2,860 × 0.88 = ₹2,516.80 बचता है। चुकाए ₹2,390.96 उसका 0.95 हैं। दूसरी छूट 1 − 0.95 = 5%।<br>अन्य विकल्प गलत क्यों हैं: 6%; 7%; 8%: 7%, 8% और 6% पर क्रमशः 93%, 92%, 94% बचते हैं; चाहिए 95%।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q007",
+      "question_no": 7,
+      "section_code": "B",
+      "chapter_slug": "simple-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "सपना ने ₹22,400 की धनराशि में से कुछ धनराशि 13% वार्षिक साधारण<br>ब्याज की दर से और शेष धनराशि 3% वार्षिक साधारण ब्याज की दर से<br>निवेश की। यदि उसे 7 वर्षों के बाद दोनों निवेशों से बराबर ब्याज प्राप्त होता<br>है, तो 13% वार्षिक साधारण ब्याज की दर से निवेश की गई धनराशि (₹ में)<br>ज्ञात कीजिए।",
+        "options": [
+          "4,200",
+          "4,203",
+          "4,198",
+          "4,197"
+        ],
+        "explanation": "अवधारणा: साधारण ब्याज और अवधि समान हों तो दर और मूलधन के गुणनफल बराबर रखें।<br>चरण-दर-चरण समाधान: 13% पर x, तो 3% पर ₹22,400 − x है। सात वर्ष कटने से 13x = 3(22,400 − x)। 16x = 67,200, इसलिए x = ₹4,200।<br>अन्य विकल्प गलत क्यों हैं: 4,203; 4,198; 4,197: बाकी पास की राशियाँ 16x = 67,200 का हल नहीं हैं, इसलिए ब्याज बराबर नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q008",
+      "question_no": 8,
+      "section_code": "B",
+      "chapter_slug": "problems-on-ages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "2 वर्षष पहले, एक पिता की आयु उसके पुत्र की आयु के दोगुने से 22 वर्षष<br>अधिक थी। अब से कितने वर्षष बाद, उसकी आयु उसके पुत्र की आयु की<br>दोगुनी हो जाएगी?",
+        "options": [
+          "16",
+          "21",
+          "20",
+          "17"
+        ],
+        "explanation": "अवधारणा: पिता की उम्र और बेटे की दोगुनी उम्र का अंतर प्रति वर्ष एक कम होता है।<br>चरण-दर-चरण समाधान: दो वर्ष पहले 22 था। पिता की उम्र 2 और बेटे की दोगुनी उम्र 4 बढ़ी, इसलिए अब अंतर 20 है। शून्य तक 20 वर्ष लगेंगे।<br>अन्य विकल्प गलत क्यों हैं: 16; 21; 17: 16 और 17 पर अभी अंतर बचता है। 21 तक शून्य की स्थिति बीत चुकी होगी।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q009",
+      "question_no": 9,
+      "section_code": "B",
+      "chapter_slug": "lines-and-angles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "△ABC में, D पर BD ⟂ AC और ∠DBC = 39° है। E, BC पर एक<br>बिंदु इस प्रकार है कि ∠CAE = 16° है। ∠AEB की माप ज्ञात कीजिए। यहाँ D रेखाखंड AC पर है।",
+        "options": [
+          "82°",
+          "74°",
+          "67°",
+          "66°"
+        ],
+        "explanation": "अवधारणा: बाहरी कोण अपने दो दूरस्थ अंदरूनी कोणों के योग के बराबर है।<br>चरण-दर-चरण समाधान: समकोण BDC में C का कोण 90° − 39° = 51° है। D, AC पर और E, BC पर हैं, इसलिए यही ∠ACE है। बाहरी ∠AEB = 16° + 51° = 67°।<br>अन्य विकल्प गलत क्यों हैं: 82°; 74°; 66°: बाकी कोण दोनों दूरस्थ अंदर के कोणों के सही योग के बराबर नहीं हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q010",
+      "question_no": 10,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दो उम्मीदवारों के बीच हुए एक चुनाव में, 80% पंजीकृत मतदाताओं ने<br>मतदान किया और 15% मत अवैध पाए गए। विजयी उम्मीदवार को वैध<br>मतों के 60% मत प्राप्त हुए तथा उसने 1394 मतों के अंतर से चुनाव जीत<br>लिया। कुल कितने मतदाता पंजीकृत थे?",
+        "options": [
+          "10252",
+          "10250",
+          "10251",
+          "10248"
+        ],
+        "explanation": "अवधारणा: मत-अंतर दोनों उम्मीदवारों के वैध मत हिस्सों का अंतर है, कुल पंजीकरण का सीधा हिस्सा नहीं।<br>चरण-दर-चरण समाधान: 80% ने मत दिया और 85% मत वैध हैं, इसलिए 0.68N वैध मत। दोनों हिस्से 60% और 40% हैं। अंतर 0.20 × 0.68N = 0.136N = 1,394 से N = 10,250।<br>अन्य विकल्प गलत क्यों हैं: 10252; 10251; 10248: आसपास के कुल को 0.136 से गुणा करने पर बताया 1,394 का अंतर नहीं आता।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q011",
+      "question_no": 11,
+      "section_code": "B",
+      "chapter_slug": "discounts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "एक वस्तु का अंकित मूल्य ₹8,000 है। इस पर 10% और 15% की दो<br>क्रमिक छूटें दी जाती हैं। समतुल्य एकल छूट की दर ज्ञात कीजिए।",
+        "options": [
+          "22.5%",
+          "25.5%",
+          "23.5%",
+          "24.5%"
+        ],
+        "explanation": "अवधारणा: क्रमिक छूटें अलग कीमतों पर लगती हैं, इसलिए बचे मूल्य के गुणक गुणा करें।<br>चरण-दर-चरण समाधान: 10% के बाद ₹8,000 से ₹7,200। फिर 15% के बाद ₹6,120 है। बचत ₹1,880 है, और 1,880/8,000 × 100 = 23.5%।<br>अन्य विकल्प गलत क्यों हैं: 22.5%; 25.5%; 24.5%: 22.5%, 24.5% और 25.5% में से कोई ₹8,000 पर ₹1,880 की छूट नहीं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q012",
+      "question_no": 12,
+      "section_code": "B",
+      "chapter_slug": "partnership",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "आरती, अनिल और नवीन ने एक व्यवसाय शुरू करने के लिए क्रमशः<br>₹1,110, ₹1,760 और ₹1,230 का निवेश किया। यदि वर्षष के अंत में लाभ<br>₹1,620 है, तो लाभ में नवीन का हिस्सा कितना है?",
+        "options": [
+          "₹483",
+          "₹486",
+          "₹488",
+          "₹487"
+        ],
+        "explanation": "अवधारणा: निवेश अवधि समान हो तो कुल लाभ पूँजी के अनुपात में बाँटें।<br>चरण-दर-चरण समाधान: कुल ₹1,110 + ₹1,760 + ₹1,230 = ₹4,100 है। नवीन की ₹1,230 कुल का 30% है। ₹1,620 का 30% ₹486 है।<br>अन्य विकल्प गलत क्यों हैं: ₹483; ₹488; ₹487: ये ₹1,620 के कुल लाभ का 30% नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q013",
+      "question_no": 13,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "किसी यात्रा का एक-तिहाई भाग 2 km/hr की चाल से तय किया जाता है,<br>अगला एक-तिहाई भाग 87 km/hr की चाल से तय किया जाता है और<br>शेष यात्रा 53 km/hr की चाल से तय की जाती है। संपूर्णण यात्रा की औसत<br>चाल (km/hr में, दशमलव के 1 स्थान तक पूर्णांकित) ज्ञात कीजिए।",
+        "options": [
+          "5.7",
+          "5",
+          "8.3",
+          "2.7"
+        ],
+        "explanation": "अवधारणा: अलग चाल पर बराबर दूरी में औसत के लिए कुल समय लें, चालों का साधारण माध्य नहीं।<br>चरण-दर-चरण समाधान: हर हिस्सा 1 किमी लें। कुल 3 किमी और समय 1/2 + 1/87 + 1/53 घंटे। भाग देने पर लगभग 5.656, एक दशमलव पर 5.7 किमी/घंटा।<br>अन्य विकल्प गलत क्यों हैं: 5; 8.3; 2.7: 8.3, 2.7 और 5 कुल दूरी/समय के सही एक-दशमलव मान नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q014",
+      "question_no": 14,
+      "section_code": "B",
+      "chapter_slug": "averages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "एक बल्लेबाज द्वारा 23 मैचों में बनाए गए औसत रन 41 हैं। अगले 10 मैचों<br>में, बल्लेबाज ने औसतन 15 रन बनाए। सभी 33 मैचों में उसके द्वारा बनाए<br>गए औसत रन (दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए।",
+        "options": [
+          "33.12",
+          "34.12",
+          "35.12",
+          "32.12"
+        ],
+        "explanation": "अवधारणा: समूह औसत में हर समूह को उसकी संख्या के अनुसार भार दें।<br>चरण-दर-चरण समाधान: पहले 23 × 41 = 943 और फिर 10 × 15 = 150 रन। कुल 33 मैच में 1,093 रन। 1,093/33 ≈ 33.12।<br>अन्य विकल्प गलत क्यों हैं: 34.12; 35.12; 32.12: बाकी मान 1,093/33 के सही दो-दशमलव औसत नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q015",
+      "question_no": 15,
+      "section_code": "B",
+      "chapter_slug": "quadratic-equations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दो क्रमागत सम प्राकृत संख्याओं के वर्गों का योग 2180 है। संख्याओं का<br>योग ज्ञात कीजिए।",
+        "options": [
+          "82",
+          "72",
+          "66",
+          "74"
+        ],
+        "explanation": "अवधारणा: क्रमागत सम पूर्णांक दो दूर हैं और मध्यबिंदु के दोनों ओर एक-एक दूर रखे जा सकते हैं।<br>चरण-दर-चरण समाधान: संख्याएँ m − 1 और m + 1 लें। वर्ग योग 2m² + 2 = 2,180, अतः m² = 1,089 और m = 33। उनका योग 2m = 66।<br>अन्य विकल्प गलत क्यों हैं: 82; 72; 74: बाकी योगों का मध्य 33 नहीं और वर्ग योग 2,180 नहीं आता।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q016",
+      "question_no": 16,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "मैंने ₹1,200 में दो स्पीकर खरीदे। मैंने पहले स्पीकर को 8% की हानि पर<br>और दूसरे स्पीकर को 22% के लाभ पर बेच दिया। यदि, कुल मिलाकर मुझे<br>न तो हानि हुई और न ही लाभ हुआ, तो पहले स्पीकर का क्रय मूल्य (₹ में)<br>ज्ञात कीजिए।",
+        "options": [
+          "904",
+          "880",
+          "864",
+          "900"
+        ],
+        "explanation": "अवधारणा: न लाभ न हानि का अर्थ दोनों का पैसा बराबर होकर कटना है।<br>चरण-दर-चरण समाधान: पहली लागत x और दूसरी ₹(1,200 − x)। पहली की 8% हानि और दूसरी का 22% लाभ बराबर हैं: 0.08x = 0.22(1,200 − x)। 0.30x = 264 और x = ₹880।<br>अन्य विकल्प गलत क्यों हैं: 904; 864; 900: बाकी कीमतों पर हानि और लाभ बराबर नहीं होते।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q017",
+      "question_no": 17,
+      "section_code": "B",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि 9 और 57 का तृतीयानुपाती x हो, तो x का मान ज्ञात कीजिए।",
+        "options": [
+          "363",
+          "361",
+          "364",
+          "358"
+        ],
+        "explanation": "अवधारणा: तृतीयानुपाती दो बराबर अनुपातों की कड़ी का अंतिम अज्ञात पद है।<br>चरण-दर-चरण समाधान: 9/57 = 57/x लिखें। तिर्यक गुणन पर 9x = 57² = 3,249। 9 से भाग पर x = 361।<br>अन्य विकल्प गलत क्यों हैं: 363; 364; 358: बाकी मानों को 9 से गुणा करने पर 3,249 नहीं मिलता।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q018",
+      "question_no": 18,
+      "section_code": "B",
+      "chapter_slug": "divisibility-rules",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "संख्या 814242541 निम्नलिखित में से किससे विभाज्य है?",
+        "options": [
+          "12",
+          "7",
+          "8",
+          "15"
+        ],
+        "explanation": "अवधारणा: सटीक विभाज्यता में पूर्णांक भाग का शेष शून्य होना चाहिए।<br>चरण-दर-चरण समाधान: 116,320,363 को 7 से गुणा करने पर ठीक 814,242,541 आता है। इसलिए 7 भाजक है। विभाज्यता नियम बाकी को हटाते हैं।<br>अन्य विकल्प गलत क्यों हैं: 12; 8; 15: 15 को अंतिम 0 या 5 चाहिए, 12 के लिए सम संख्या चाहिए, और 541 को 8 नहीं बाँटता।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q019",
+      "question_no": 19,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "किसी संख्या में 100% की वृद्धि करने पर 2790 प्राप्त होता है। संख्या<br>ज्ञात कीजिए।",
+        "options": [
+          "697.5",
+          "2790",
+          "1395",
+          "4185"
+        ],
+        "explanation": "अवधारणा: 100% बढ़ने में मूल संख्या की एक और पूरी प्रति जुड़ती है।<br>चरण-दर-चरण समाधान: मूल x है तो बढ़ने के बाद x + x = 2x। 2x = 2,790 से x = 1,395।<br>अन्य विकल्प गलत क्यों हैं: 697.5; 2790; 4185: बाकी शुरुआती विकल्पों को दोगुना करने पर 2,790 नहीं मिलता।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q020",
+      "question_no": 20,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "एक व्यक्ति 84 km/hr की चाल से कार चलाकर एक पुल को 1.6 मिनट में<br>पार करता है। पुल की लंबाई ज्ञात कीजिए।",
+        "options": [
+          "1.82 km",
+          "2.24 km",
+          "2.46 km",
+          "1.81 km"
+        ],
+        "explanation": "अवधारणा: दूरी = चाल × समय लगाने से पहले मिनट और किमी/घंटा की इकाइयाँ मिलाएँ।<br>चरण-दर-चरण समाधान: 84 किमी/घंटा = 84/60 = 1.4 किमी/मिनट। 1.6 मिनट में 1.4 × 1.6 = 2.24 किमी है, यही पुल की लंबाई है।<br>अन्य विकल्प गलत क्यों हैं: 1.82 km; 2.46 km; 1.81 km: बाकी दूरियाँ 1.4 किमी/मिनट और 1.6 मिनट का सही गुणनफल नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "किसी वस्तु को उसके सामान्य विक्रय मूल्य के 4/14 पर बेचने से आकाश को 30% हानि होती है। सामान्य विक्रय मूल्य के 54% पर बेचने से उसे कितना प्रतिशत लाभ होगा?",
+        "options": [
+          "32.3%",
+          "32.6%",
+          "34.8%",
+          "33.8%"
+        ],
+        "explanation": "अवधारणा: लाभ निकालने से पहले दोनों विक्रय मूल्यों को उसी क्रय मूल्य के अनुपात में लिखें।<br>चरण-दर-चरण समाधान: सामान्य विक्रय S और लागत C है। (4/14)S = 0.70C से S = 2.45C। उसका 54% = 0.54 × 2.45C = 1.323C है। लाभ 32.3%।<br>अन्य विकल्प गलत क्यों हैं: 32.6%; 34.8%; 33.8%: बाकी प्रतिशतों में लागत के 1.323 गुने के बजाय अलग विक्रय गुणक होगा।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "A, B और C नल अकेले उसी टंकी को क्रमशः 17, 21 और 19 घंटे में भरते हैं। तीनों साथ खोलने पर टंकी कितने समय में भरेगी?",
+        "options": [
+          "6 309/1079 घंटे",
+          "5 309/1079 घंटे",
+          "11 309/1079 घंटे",
+          "13 309/1079 घंटे"
+        ],
+        "explanation": "अवधारणा: साथ भरने वाले पाइपों की प्रति घंटे दरें जुड़ती हैं; समय संयुक्त दर का व्युत्क्रम है।<br>चरण-दर-चरण समाधान: दरें 1/17, 1/21 और 1/19 हैं। हर 6,783 पर अंश 399 + 323 + 357 = 1,079 है। व्युत्क्रम 6,783/1,079 = 6 309/1,079 घंटे।<br>अन्य विकल्प गलत क्यों हैं: 5 309/1079 घंटे; 11 309/1079 घंटे; 13 309/1079 घंटे: 5 309/1079 कम है; 11 और 13 वाले मिश्रित मान सटीक भराव समय से ज्यादा हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "68 सेमी लंबी बेलनाकार छड़ का बाहरी वक्र पृष्ठीय क्षेत्रफल 1500 सेमी² है। बाहरी त्रिज्या दो दशमलव स्थान तक ज्ञात कीजिए। π=22/7 लीजिए।",
+        "options": [
+          "6.61",
+          "3.51",
+          "3.69",
+          "3.87"
+        ],
+        "explanation": "अवधारणा: वक्र क्षेत्रफल परिधि और लंबाई का गुणनफल है; अंतिम वृत्ताकार फलक शामिल नहीं हैं।<br>चरण-दर-चरण समाधान: सूत्र 2πrh है। h = 68 और क्षेत्रफल 1,500 पर r = 1,500/(2 × 22/7 × 68) ≈ 3.509… सेमी। दो दशमलव पर 3.51 सेमी।<br>अन्य विकल्प गलत क्यों हैं: 6.61; 3.69; 3.87: बाकी त्रिज्याओं से उसी लंबाई पर 1,500 सेमी² से अधिक वक्र क्षेत्रफल आएगा।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "roots-and-surds",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "√196 + √0.0324 − √6.76 का मान ज्ञात कीजिए।",
+        "options": [
+          "11.58",
+          "4.64",
+          "6.44",
+          "2.41"
+        ],
+        "explanation": "अवधारणा: मान जोड़ने या घटाने से पहले हर धनात्मक वर्गमूल अलग निकालें।<br>चरण-दर-चरण समाधान: मूल क्रम से 14, 0.18 और 2.6 हैं क्योंकि इनके वर्ग दिए मान हैं। रखने पर 14 + 0.18 − 2.6 = 11.58।<br>अन्य विकल्प गलत क्यों हैं: 4.64; 6.44; 2.41: ये 14 में 0.18 जोड़कर 2.6 घटाने के सही मान नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "indices-and-exponents",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "5⁻²³ × 16⁻²³ × 21⁻²³ का मान ज्ञात कीजिए।",
+        "options": [
+          "1/(1634²³)",
+          "1/(1725²³)",
+          "1/(1726²³)",
+          "1/(1680²³)"
+        ],
+        "explanation": "अवधारणा: समान घात वाले गुणकों के आधार पहले गुणा करके उन पर एक ही घात लगा सकते हैं।<br>चरण-दर-चरण समाधान: 5 × 16 = 80 और 80 × 21 = 1,680 है। इसलिए 1680⁻²³। ऋणात्मक घात से व्युत्क्रम 1/(1680²³) है।<br>अन्य विकल्प गलत क्यों हैं: 1/(1634²³); 1/(1725²³); 1/(1726²³): बाकी हरों का आधार सही गुणनफल 1,680 से अलग है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "algebraic-identities",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "सरल कीजिए: 2[(3/2)x² − 25x + 14] − 3[x² + 4x − 13]।",
+        "options": [
+          "−62x + 67",
+          "−62x − 67",
+          "62x + 67",
+          "62x − 67"
+        ],
+        "explanation": "अवधारणा: जोड़ने से पहले दूसरे कोष्ठक के हर पद पर ऋण चिह्न लगाएँ।<br>चरण-दर-चरण समाधान: पहला गुणन 3x² − 50x + 28 है। दूसरे से −3x² − 12x + 39 है। वर्ग पद कटकर −62x + 67 बचता है।<br>अन्य विकल्प गलत क्यों हैं: −62x − 67; 62x + 67; 62x − 67: +62x में x पद का चिह्न गलत है। −67 में 28 + 39 के योग का चिह्न गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंजनी एक काम 24 दिन में और खुशबू के साथ 20 दिन में करती है। सुष्मिता के साथ तीनों उसे 8 दिन में करती हैं। अंजनी और सुष्मिता मिलकर कितने दिन लेंगी?",
+        "options": [
+          "61/8",
+          "54/9",
+          "60/7",
+          "57/7"
+        ],
+        "explanation": "अवधारणा: समूह में नए जुड़े कामगार की दर दोनों टीम दरों के अंतर से मिलती है।<br>चरण-दर-चरण समाधान: सुष्मिता प्रति दिन 1/8 − 1/20 = 3/40 काम करती है। अंजनी की 1/24 जोड़ने पर 9/120 + 5/120 = 7/60। समय 60/7 दिन है।<br>अन्य विकल्प गलत क्यों हैं: 61/8; 54/9; 57/7: बाकी समय वास्तविक दर 7/60 के व्युत्क्रम से कम हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "(sin²40° + sin²50°)/(cos²40° + cos²50°) − (sec²50° − cot²40°)/(cos²20° + cos²70°) का मान ज्ञात कीजिए।",
+        "options": [
+          "2",
+          "−1",
+          "−2",
+          "0"
+        ],
+        "explanation": "अवधारणा: पूरक कोणों की पहचान से ज्या और कोज्या के जोड़े वर्ग योग बनाते हैं।<br>चरण-दर-चरण समाधान: 40° और 50° पूरक हैं, इसलिए पहले भिन्न का अंश व हर 1 है। sec²50° = cosec²40° और cosec²40° − cot²40° = 1। 20° और 70° से दूसरा हर 1 है। परिणाम 1 − 1 = 0।<br>अन्य विकल्प गलत क्यों हैं: 2; −1; −2: बाकी मानों में दोनों भिन्न अलग होने चाहिए, जबकि दोनों ठीक 1 हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "order-of-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "5/4 + 1/(1 + 4/7) − 3/4 का मान ज्ञात कीजिए।",
+        "options": [
+          "35/12",
+          "28/19",
+          "29/32",
+          "25/22"
+        ],
+        "explanation": "अवधारणा: हर में भिन्न हो तो उसका व्युत्क्रम लेने से पहले पूरे हर को सरल करें।<br>चरण-दर-चरण समाधान: 5/4 − 3/4 = 1/2। बीच का हर 1 + 4/7 = 11/7 है; व्युत्क्रम 7/11। समान हर 22 पर योग (11 + 14)/22 = 25/22।<br>अन्य विकल्प गलत क्यों हैं: 35/12; 28/19; 29/32: बाकी विकल्प सरल हिस्सों 1/2 और 7/11 के योग नहीं हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "compound-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "₹625 की धनराशि, एक निश्चित वार्षिक ब्याज दर पर 2 वर्षों में ₹841 हो जाती है जबकि ब्‍याज वार्षिक रूप से संयोजित किया जाता है। वार्षिक ब्याज दर ज्ञात<br>कीजिए।",
+        "options": [
+          "18%",
+          "19%",
+          "16%",
+          "17%"
+        ],
+        "explanation": "अवधारणा: दो वर्ष का वार्षिक चक्रवृद्धि गुणक एक वर्ष के गुणक का वर्ग है।<br>चरण-दर-चरण समाधान: दो वर्षों का गुणक 841/625 = 29²/25² है। धनात्मक वर्गमूल 29/25 = 1.16 है। वार्षिक दर 16% है।<br>अन्य विकल्प गलत क्यों हैं: 18%; 19%; 17%: 18%, 19% और 17% से दो वर्ष में ₹841 से अधिक बनेंगे।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q031",
+      "question_no": 31,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णणमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में<br>से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं।<br>कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है?<br>(नोट: असंगत अक्षर-समूह युग्म, व्यंजनों/स्वरों की संख्या या अक्षर-समूह में<br>उनकी स्थिति पर आधारित नहीं है।)",
+        "options": [
+          "FL - PG",
+          "HN - RI",
+          "DJ - NE",
+          "BH - LD"
+        ],
+        "explanation": "अवधारणा: असंगत जोड़ा बाकी में साझा दो तय चालों में से एक से अलग होता है।<br>चरण-दर-चरण समाधान: FL→PG, HN→RI और DJ→NE में पहला दस आगे और दूसरा पाँच पीछे है। B→L +10 है, पर H→D −4 है। इसलिए BH→LD अलग।<br>अन्य विकल्प गलत क्यों हैं: FL - PG; HN - RI; DJ - NE: बाकी तीनों में दोनों स्थानों पर +10 और −5 मिलते हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q032",
+      "question_no": 32,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए?<br>76 , 87 , 101 , 118 , 138 , ?",
+        "options": [
+          "159",
+          "161",
+          "162",
+          "164"
+        ],
+        "explanation": "अवधारणा: अगला पद निकालने से पहले देखें कि क्रमिक बढ़ोतरी कैसे बदलती है।<br>चरण-दर-चरण समाधान: अंतर 11, 14, 17 और 20 हैं। हर बार 3 बढ़ता है, इसलिए अगला 23। 138 + 23 = 161।<br>अन्य विकल्प गलत क्यों हैं: 159; 162; 164: इनमें 26, 21 और 24 जुड़ते हैं, 23 नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q033",
+      "question_no": 33,
+      "section_code": "A",
+      "chapter_slug": "linear-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "सात बॉक्स C, D, E, M, N, O और P एक के ऊपर एक रखे गए हैं<br>लेकिन आवश्यक नहीं है कि इसी क्रम में हों।<br>केवल D को N के ऊपर रखा गया है। N और O के बीच केवल दो बॉक्स<br>रखे गए हैं। केवल P को C के नीचे रखा गया है। E को O के ठीक ऊपर<br>नहीं रखा गया है।<br>M और P के बीच कितने बॉक्स रखे गए हैं?",
+        "options": [
+          "तीन",
+          "दो",
+          "एक",
+          "चार"
+        ],
+        "explanation": "अवधारणा: पहले सिरों से तय बक्से रखें, फिर सटे स्थान की मनाही लगाएँ।<br>चरण-दर-चरण समाधान: D पहला और N दूसरा है। दो बीच होने पर O पाँचवाँ। C के नीचे केवल P है, इसलिए C छठा, P सातवाँ। E ठीक O के ऊपर चौथा नहीं होगा, इसलिए M चौथा है। M और P के बीच O और C हैं।<br>अन्य विकल्प गलत क्यों हैं: तीन; एक; चार: एक में एक सही बक्सा छूटता है। तीन और चार में चौथे और सातवें के बाहर के बक्से जुड़ते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q034",
+      "question_no": 34,
+      "section_code": "A",
+      "chapter_slug": "circular-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "H, I, J, P, Q, R और S एक गोल मेज के परितः केंद्र की ओर अभिमुख<br>होकर बैठे हैं। Q और H दोनों का निकटतम पड़ोोसी I है। H, P के बाएं<br>तीसरे स्थान पर बैठा है। R, P के ठीक बाएं पड़ोस में बैठा है। J, H का<br>निकटतम पड़ोोसी नहीं है। S के बाएं तीसरे स्थान पर कौन बैठा है?",
+        "options": [
+          "Q",
+          "H",
+          "P",
+          "J"
+        ],
+        "explanation": "अवधारणा: गोल क्रम में एक दिशा तय करें और बाएँ वाले सभी संकेत उसी दिशा में पढ़ें।<br>चरण-दर-चरण समाधान: P को बाईं ओर 0, R को 1 और H को 3 रखें। I अगर 2 पर हो तो Q को भरा हुआ 1 चाहिए, इसलिए I 4 पर है। Q 5 पर, J H का पड़ोसी नहीं इसलिए 6 पर और S 2 पर। S से बाएँ H, I, Q हैं।<br>अन्य विकल्प गलत क्यों हैं: H; P; J: H पहला, J चौथा और P पाँचवाँ है, तीसरा नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q035",
+      "question_no": 35,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णणमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मों में<br>से तीन एक निश्चित तरीके से समान हैं और इस प्रकार वे एक ग्रुप बनाते हैं।<br>कौन-सा अक्षर-समूह युग्म, उस ग्रुप से संबंधित नहीं है?<br>(नोट: असंगत अक्षर-समूह युग्म, व्यंजनों/स्वरों की संख्या या उनकी स्थिति<br>पर आधारित नहीं है।)",
+        "options": [
+          "VO-QT",
+          "XQ-SV",
+          "SL-NQ",
+          "TM-OS"
+        ],
+        "explanation": "अवधारणा: दोनों अक्षर बदलाव अलग जाँचें; एक गलत चाल से अलग जोड़ा मिल जाता है।<br>चरण-दर-चरण समाधान: SL→NQ, VO→QT और XQ→SV में −5, +5 हैं। T→O −5 है, लेकिन M→S +6 है। इसलिए TM→OS अलग।<br>अन्य विकल्प गलत क्यों हैं: VO-QT; XQ-SV; SL-NQ: बाकी में पहला पाँच पीछे और दूसरा पाँच आगे है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q036",
+      "question_no": 36,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "हर अक्षर का अलग अंक है, लेकिन कूट के अंकों का क्रम बदल सकता है। WIRE का कूट 4726 और EAST का 5173 है। E का कूट क्या है?",
+        "options": [
+          "7",
+          "6",
+          "5",
+          "3"
+        ],
+        "explanation": "अवधारणा: बदले क्रम वाले दो कूटों में समान अंक, साझा अक्षर के लिए होता है।<br>चरण-दर-चरण समाधान: WIRE और EAST में केवल E साझा है। 4726 और 5173 में सिर्फ 7 दोनों में है। इसलिए E का कूट 7।<br>अन्य विकल्प गलत क्यों हैं: 6; 5; 3: 3 और 5 सिर्फ EAST में हैं और 6 सिर्फ WIRE के कूट में।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q037",
+      "question_no": 37,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "उत्तर दिशा की ओर अभिमुख होकर बैठे व्‍यक्तियों की एक पंक्ति में, नव्या<br>बाएं छोर से 12वें स्थान पर है। उमा बाएं छोर से 19वें स्थान पर है। नव्या और<br>दिलीप के ठीक बीच में उमा बैठी है। यदि दिलीप पंक्ति के दाएं छोर से 13वें<br>स्थान पर है, तो पंक्ति में कितने व्‍यक्ति बैठे हैं?",
+        "options": [
+          "38",
+          "34",
+          "35",
+          "37"
+        ],
+        "explanation": "अवधारणा: ठीक बीच वाले व्यक्ति की दोनों अन्य लोगों से दूरी समान है।<br>चरण-दर-चरण समाधान: उमा नव्या से 19 − 12 = 7 दाएँ। दिलीप और सात दाएँ, बाएँ से 26वें हैं। दाएँ से 13वें को एक बार गिनें: 26 + 13 − 1 = 38।<br>अन्य विकल्प गलत क्यों हैं: 34; 35; 37: बाकी कुल में दोनों ओर से दिलीप को ठीक एक बार गिनने पर सही संख्या नहीं आती।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q038",
+      "question_no": 38,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्नन का<br>अनुसरण करता है। दोनों त्रिक समान पैटर्नन का अनुसरण करते हैं।<br>MT-OV-QS<br>OV-QX-SU",
+        "options": [
+          "HO-JQ-LM",
+          "HO-JQ-LN",
+          "GO-IQ-LM",
+          "GO-JQ-LM"
+        ],
+        "explanation": "अवधारणा: हर त्रिक में पहले से दूसरे और फिर तीसरे समूह तक दोनों अक्षर स्थान अलग देखें।<br>चरण-दर-चरण समाधान: पहले अक्षर M→O→Q और O→Q→S में दो-दो आगे हैं। दूसरे T→V→S और V→X→U में +2 फिर −3। HO→JQ→LN में H→J→L तथा O→Q→N दोनों नियम सही हैं।<br>अन्य विकल्प गलत क्यों हैं: HO-JQ-LM; GO-IQ-LM; GO-JQ-LM: HO–JQ–LM के दूसरे स्तंभ का अंत गलत है। GO–JQ–LM की पहली चाल +3 है। GO–IQ–LM में I से L तक +3 है।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q039",
+      "question_no": 39,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "A, H की बहन है। H, E का पिता है और उसका विवाह N से हुआ है। N भी E की अभिभावक है। M, N की माता है। A का N से क्या संबंध है?",
+        "options": [
+          "पुत्री के पति की माता",
+          "पुत्री के पति की बहन",
+          "पति की माता",
+          "पति की बहन"
+        ],
+        "explanation": "अवधारणा: ससुराली संबंध निकालने से पहले दिया विवाह संबंध देखें।<br>चरण-दर-चरण समाधान: H, N का पति है और A, H की बहन है। N के सापेक्ष A उसके पति की बहन है।<br>अन्य विकल्प गलत क्यों हैं: पुत्री के पति की माता; पुत्री के पति की बहन; पति की माता: पति की माँ अलग पीढ़ी है। बेटी के पति वाले विकल्प N से A के रास्ते में बिना आधार बेटी जोड़ते हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q040",
+      "question_no": 40,
+      "section_code": "A",
+      "chapter_slug": "circular-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "राजेश, हीरा, नीतू, संतोष, पूजा और आरती एक वृत्त परित: केंद्र की ओर<br>अभिमुख होकर बैठे हैं। राजेश, आरती के बाएं से दूसरे स्थान पर बैठा है।<br>आरती, पूजा के दाएं से तीसरे स्थान पर बैठी है। नीतू, संतोष के बाएं से दूसरे<br>स्थान पर बैठी है। संतोष के ठीक दाएं पड़ोोस में कौन बैठा है?",
+        "options": [
+          "राजेश",
+          "हीरा",
+          "आरती",
+          "पूजा"
+        ],
+        "explanation": "अवधारणा: एक तय शुरुआती स्थान और दिशा से गोल सीटों के संकेत एक साथ लगाए जा सकते हैं।<br>चरण-दर-चरण समाधान: पूजा से दाएँ 0 लें। आरती 3 और राजेश 1 पर हैं। खाली 2, 4, 5 में नीतू संतोष से दो बाएँ है, इसलिए नीतू 2, संतोष 4, हीरा 5। हीरा संतोष के ठीक दाएँ है।<br>अन्य विकल्प गलत क्यों हैं: राजेश; आरती; पूजा: आरती ठीक बाएँ है। पूजा और राजेश गोल क्रम में और दूर हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q041",
+      "question_no": 41,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दी गई श्रृंखला में प्रश्न-चिन्ह (?) के स्थान पर क्या आएगा?<br>1500, 3005, 6015, 12035, 24075, ?",
+        "options": [
+          "48200",
+          "48155",
+          "48105",
+          "48015"
+        ],
+        "explanation": "अवधारणा: हर पद पर एक ही गुणा और जोड़ लगाकर अगला पद बन सकता है।<br>चरण-दर-चरण समाधान: 1,500 × 2 + 5 = 3,005 और 3,005 × 2 + 5 = 6,015 है। यही 24,075 तक चलता है। फिर 24,075 × 2 + 5 = 48,155।<br>अन्य विकल्प गलत क्यों हैं: 48200; 48105; 48015: बाकी में कोई 24,075 के ठीक दुगुने में 5 जोड़ने का परिणाम नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q042",
+      "question_no": 42,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर<br>बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर<br>क्या आएगा,?<br>28 + 42 × 2 − 4 ÷ 3 = ?",
+        "options": [
+          "19",
+          "24",
+          "37",
+          "31"
+        ],
+        "explanation": "अवधारणा: चिह्नों को बदलकर बनी सही क्रियाओं की प्राथमिकता लगाएँ।<br>चरण-दर-चरण समाधान: नया व्यंजक 28 − 42 ÷ 2 + 4 × 3 है। भाग और गुणा के बाद 28 − 21 + 12 = 19।<br>अन्य विकल्प गलत क्यों हैं: 24; 37; 31: बाकी संख्याएँ 28 − 21 + 12 के बराबर नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q043",
+      "question_no": 43,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णणमाला क्रम के आधार पर, दी गई शृंखला में प्रश्न-चिह्न (?) के<br>स्थान पर क्या आना चाहिए?<br>YTQ UPM QLI MHE ?",
+        "options": [
+          "IEB",
+          "IDA",
+          "IDB",
+          "IEA"
+        ],
+        "explanation": "अवधारणा: समूहों में एक ही स्थान वाले अक्षरों को देखें, अलग स्तंभों को न मिलाएँ।<br>चरण-दर-चरण समाधान: YTQ→UPM में हर अक्षर चार पीछे है। MHE पर M→I, H→D और E→A से IDA।<br>अन्य विकल्प गलत क्यों हैं: IEB; IDB; IEA: IEA में बीच, IDB में अंतिम और IEB में दोनों गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q044",
+      "question_no": 44,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा?<br>35 50 70 95 125 ?",
+        "options": [
+          "175",
+          "165",
+          "160",
+          "170"
+        ],
+        "explanation": "अवधारणा: पदों की वृद्धि एक जैसी न हो, लेकिन उनके अंतरों की वृद्धि समान हो सकती है।<br>चरण-दर-चरण समाधान: अंतर 15, 20, 25, 30 हैं। हर बार 5 बढ़ता है, इसलिए अगला 35। 125 + 35 = 160।<br>अन्य विकल्प गलत क्यों हैं: 175; 165; 170: 170, 175 और 165 के लिए 45, 50 और 40 जुड़ेंगे, 35 नहीं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q045",
+      "question_no": 45,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "हर अक्षर का अलग अंक है, लेकिन कूट के अंकों का क्रम बदल सकता है। FATE का कूट 2357 और TURN का 4126 है। T का कूट क्या है?",
+        "options": [
+          "5",
+          "2",
+          "4",
+          "6"
+        ],
+        "explanation": "अवधारणा: लिखने का क्रम बदलने पर भी साझा अक्षर का कूट अंक वही रहता है।<br>चरण-दर-चरण समाधान: FATE और TURN में केवल T साझा है। 2357 और 4126 में केवल 2 है। इसलिए T का कूट 2।<br>अन्य विकल्प गलत क्यों हैं: 5; 4; 6: 5 केवल FATE में है और 4 तथा 6 केवल TURN के कूट में।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q046",
+      "question_no": 46,
+      "section_code": "A",
+      "chapter_slug": "symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित संख्या और प्रतीक शृंखला का संदर्भभ लीजिए तथा नीचे दिए गए<br>प्रश्न का उत्तर दीजिए। गिनती केवल बाएँ से दाएँ की जानी चाहिए।<br>(बाएँ) @ 7 8 % * Ω 2 1 # 4 3 0 π 9 μ 7 8 Ω # 9 β (दाएँ)<br>ऐसे कितने प्रतीक हैं, जिनके ठीक पहले एक विषम संख्या और ठीक बाद<br>एक सम संख्या है?",
+        "options": [
+          "एक भी नहीं",
+          "तीन",
+          "चार",
+          "एक"
+        ],
+        "explanation": "अवधारणा: सही चिह्न के ठीक बाएँ विषम और ठीक दाएँ सम अंक होना चाहिए।<br>चरण-दर-चरण समाधान: हर चिह्न के पड़ोसी देखें। 1 # 4 में 1 विषम और 4 सम है, इसलिए # सही है। अन्य में किसी ओर अंक नहीं या उसका सम-विषम प्रकार गलत है।<br>अन्य विकल्प गलत क्यों हैं: एक भी नहीं; तीन; चार: शून्य में सही # छूटता है। तीन और चार में गलत पड़ोसी वाले चिह्न शामिल हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q047",
+      "question_no": 47,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि संख्या 7431856 के प्रत्येक विषम अंक में 1 जोड़ाा जाए और प्रत्येक<br>सम अंक में से 2 घटाया जाए, तो इस प्रकार बनी नई संख्या में निम्नलिखित<br>में से कौन-सा अंक दाएँ से दूसरा अंक होगा?",
+        "options": [
+          "4",
+          "6",
+          "2",
+          "8"
+        ],
+        "explanation": "अवधारणा: नियम अंक का मान बदलता है, पूछा गया स्थान नहीं।<br>चरण-दर-चरण समाधान: दाएँ से पहला मूल 6 और दूसरा 5 है। 5 विषम है, इसलिए 1 जोड़कर 6 है। वह दाएँ से दूसरा बना रहता है।<br>अन्य विकल्प गलत क्यों हैं: 4; 2; 8: 8, 4 और 2 इस स्थान पर लागू 5 + 1 का परिणाम नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q048",
+      "question_no": 48,
+      "section_code": "A",
+      "chapter_slug": "symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित संख्या और प्रतीक शृंखला का संदर्भभ लीजिए तथा नीचे दिए गए<br>प्रश्न का उत्तर दीजिए। गिनती केवल बाएँ से दाएँ की जानी चाहिए।<br>(नोट: सभी संख्याएँ केवल एकल-अंकीय संख्याएँ हैं।)<br>(बाएँ) 1 $ 2 6 7 3 * &amp; 4 β μ 2 5 % 9 0 2 3 6 # @ 8 (दाएँ)<br>यदि शृंखला से सभी प्रतीक हटा दिए जाएँ, तो निम्नलिखित में से कौन-सी<br>संख्या, बाएँ से पाँचवीं होगी?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "explanation": "अवधारणा: माँगे गए अंक स्थान गिनने से पहले सभी चिह्न हटाएँ।<br>चरण-दर-चरण समाधान: चिह्नों को हटाकर शुरू के अंक 1, 2, 6, 7, 3, 4 हैं। बाएँ से पाँचवाँ 3 है।<br>अन्य विकल्प गलत क्यों हैं: 1; 2; 4: 4 हटाए क्रम में छठा, 2 दूसरा और 1 पहला है।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q049",
+      "question_no": 49,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि संख्या 3851764 के प्रत्येक विषम अंक में 2 जोड़ाा जाए तथा प्रत्येक<br>सम अंक में से 1 घटाया जाए, तो इस प्रकार बनी नई संख्या में बाएं से तीसरे<br>तथा दाएं से तीसरे अंकों का योग क्या होगा?",
+        "options": [
+          "16",
+          "7",
+          "8",
+          "10"
+        ],
+        "explanation": "अवधारणा: विषम-सम बदलाव केवल पूछे गए दो स्थानों पर लगाना पर्याप्त है।<br>चरण-दर-चरण समाधान: बाएँ तीसरा 5 और दाएँ तीसरा 7 है। दोनों विषम हैं, इसलिए 2 जोड़कर 7 और 9 मिलते हैं। योग 16।<br>अन्य विकल्प गलत क्यों हैं: 7; 8; 10: 10, 7 और 8 दोनों बदले अंकों 7 + 9 का योग नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q050",
+      "question_no": 50,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस<br>प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं।<br>(नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, पूर्णण संख्याओं पर<br>संक्रियाएँ की जानी चाहिए। उदाहरण के लिए, 13 लीजिए – 13 पर<br>संक्रियाएँ जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता<br>है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएँ<br>करने की अनुमति नहीं है।)<br>(2, 49, 15)<br>(29, 112, 18)",
+        "options": [
+          "(30, 75, 5)",
+          "(28, 106, 18)",
+          "(39, 134, 20)",
+          "(11, 63, 15)"
+        ],
+        "explanation": "अवधारणा: पहली और अंतिम पूर्ण संख्या पर क्रिया लगाकर बीच का मान बनाएँ।<br>चरण-दर-चरण समाधान: 2×2 + 3×15 = 49 और 2×29 + 3×18 = 112 है। नियम पहला दुगुना और अंतिम तिगुना जोड़ना है। 30 और 5 पर 60 + 15 = 75।<br>अन्य विकल्प गलत क्यों हैं: (28, 106, 18); (39, 134, 20); (11, 63, 15): बाकी त्रिकों में बीच 67, 110 और 138 होना चाहिए, 63, 106 और 134 नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q051",
+      "question_no": 51,
+      "section_code": "A",
+      "chapter_slug": "direction-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "ग्यामेल बिंदु A से ड्रााइव करना शुरू करता है और पश्चिम की ओर 20 km<br>ड्रााइव करता है। फिर वह बाएं मुड़ता है और 18 km ड्रााइव करता है, फिर वह<br>बाएं मुड़ता है और 23 km ड्रााइव करता है। फिर वह बाएं मुड़ता है और 25<br>km ड्रााइव करता है। फिर वह अंतिम बार बाएं मुड़ता है और 3 km ड्रााइव<br>करता है और बिंदु P पर रुक जाता है। बिंदु A पर फिर से वापस पहुँचने के<br>लिए उसे कितनी दूर (सबसे छोटी दूरी) और किस दिशा में ड्रााइव करना<br>चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° के मोड़ हैं।)",
+        "options": [
+          "5 km पश्चिम की ओर",
+          "7 km दक्षिण की ओर",
+          "4 km दक्षिण की ओर",
+          "6 km उत्तर की ओर"
+        ],
+        "explanation": "अवधारणा: विपरीत दिशाओं की बराबर चालें काटकर सबसे छोटा रास्ता निकालें।<br>चरण-दर-चरण समाधान: पश्चिम 20 + 3 और पूर्व 23 कटते हैं। उत्तर 25 से दक्षिण 18 घटाकर 7 किमी उत्तर है। इसलिए शुरुआत 7 किमी दक्षिण है।<br>अन्य विकल्प गलत क्यों हैं: 5 km पश्चिम की ओर; 4 km दक्षिण की ओर; 6 km उत्तर की ओर: चार दक्षिण कम है, उत्तर दूर ले जाएगा और पश्चिम की जरूरत नहीं है।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q052",
+      "question_no": 52,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णणमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न-चिह्न (?) के<br>स्थान पर क्या आना चाहिए?<br>KPV RWC YDJ FKQ ?",
+        "options": [
+          "MYU",
+          "MXR",
+          "MRX",
+          "MUY"
+        ],
+        "explanation": "अवधारणा: चक्रीय वर्णमाला में अंतिम अक्षर के बाद गिनती शुरुआत से फिर चलती है।<br>चरण-दर-चरण समाधान: KPV→RWC में सात आगे हैं। FKQ पर F→M, K→R और Q→X है। क्रम MRX।<br>अन्य विकल्प गलत क्यों हैं: MYU; MXR; MUY: MXR में अंतिम दो उलटे हैं। MUY और MYU में R तथा X सही जगह नहीं हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q053",
+      "question_no": 53,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यदि संख्या 6243514 के प्रत्येक विषम अंक में 3 जोड़ाा जाए तथा प्रत्येक<br>सम अंक में से 1 घटाया जाए, तो इस प्रकार बनी नई संख्या में कितने अंक<br>एक से अधिक बार आएंगे?",
+        "options": [
+          "एक भी नहीं",
+          "तीन",
+          "एक",
+          "दो"
+        ],
+        "explanation": "अवधारणा: हर अंक पर सम-विषम नियम लगाकर नई संख्या में ही दोहराव गिनें।<br>चरण-दर-चरण समाधान: 6243514 से 5136843 बनता है: 6→5, 2→1, 4→3, 3→6, 5→8, 1→4 और 4→3। सिर्फ 3 दोहरता है, इसलिए एक अंक।<br>अन्य विकल्प गलत क्यों हैं: एक भी नहीं; तीन; दो: शून्य में 3 छूटता है। दो और तीन में केवल एक बार आने वाले अंक भी गिने जाते हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q054",
+      "question_no": 54,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित त्रिकों में, अक्षरों का प्रत्येक समूह एक निश्चित तर्कक का<br>अनुसरण करते हुए अगले समूह से संबंधित है। दिए गए विकल्पों में से उस<br>विकल्प का चयन कीजिए जो समान तर्कक का अनुसरण करता हो।<br>MARK - MKRA - KRAM<br>PLAY - PYAL - YALP",
+        "options": [
+          "FIRE - IFRE - EIRF",
+          "BUSH - BHSU - HSUB",
+          "TRAY - TRYA - RAYT",
+          "GATE - GTAE - ETAG"
+        ],
+        "explanation": "अवधारणा: दोनों बदले समूहों की जगहें मूल शब्द के स्थान क्रम से मिलाएँ।<br>चरण-दर-चरण समाधान: MARK से पहला, चौथा, तीसरा, दूसरा लेने पर MKRA है और उलटा KRAM। BUSH पर यही BHSU और HSUB है।<br>अन्य विकल्प गलत क्यों हैं: FIRE - IFRE - EIRF; TRAY - TRYA - RAYT; GATE - GTAE - ETAG: TRAY से TYAR और YART, GATE से GETA और ETAG, FIRE से FERI और ERIF होने चाहिए। विकल्प में कम-से-कम एक चरण गलत है।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q055",
+      "question_no": 55,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्ववक पढ़िए। यह मानते हुए कि<br>कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न<br>प्रतीत होती हो, निर्णणय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से<br>निष्कर्षष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं।<br>कथन:<br>कुछ पेपर, मसालेदार हैं।<br>सभी मसालेदार, मिर्चच हैं।<br>निष्कर्षष:<br>(I): कुछ पेपर, मिर्चच हैं।<br>(II): सभी मिर्चच, मसालेदार हैं।",
+        "options": [
+          "केवल निष्कर्षष (II) अनुसरण करता है।",
+          "निष्कर्षष (I) और (II) दोनों अनुसरण करते हैं।",
+          "न तो निष्कर्षष (I) और न ही (II) अनुसरण करता है।",
+          "केवल निष्कर्षष (I) अनुसरण करता है।"
+        ],
+        "explanation": "अवधारणा: उपसमूह का मौजूद सदस्य उसे समेटने वाले बड़े समूह में भी आता है।<br>चरण-दर-चरण समाधान: कुछ मिर्च मसालेदार हैं और हर मसालेदार वस्तु तीखी है। वही मिर्च तीखी हैं, इसलिए I सही है। हर तीखी वस्तु मसालेदार हो, ऐसा नहीं कहा गया, इसलिए II जरूरी नहीं।<br>अन्य विकल्प गलत क्यों हैं: केवल निष्कर्षष (II) अनुसरण करता है।; निष्कर्षष (I) और (II) दोनों अनुसरण करते हैं।; न तो निष्कर्षष (I) और न ही (II) अनुसरण करता है।: कोई नहीं मानने में I छूटता है। दोनों और केवल II मसालेदार से तीखे संबंध की दिशा उलटते हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q056",
+      "question_no": 56,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्ववक पढ़िए। यह मानते हुए कि<br>कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से<br>भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-से निष्कर्षष<br>कथनों का तार्किक रूप से अनुसरण करते हैं।<br>कथन:<br>कुछ ट्रक, कारें हैं।<br>कुछ कारें, बोतलें हैं।<br>निष्कर्षष:<br>(I) कुछ ट्रक, बोतलें हैं।<br>(II) सभी बोतलें, कारें हैं।",
+        "options": [
+          "निष्कर्षष (I) और (II) दोनों अनुसरण करते हैं।",
+          "न तो निष्कर्षष (I) और न ही (II) अनुसरण करता है।",
+          "केवल निष्कर्षष (I) अनुसरण करता है।",
+          "केवल निष्कर्षष (II) अनुसरण करता है।"
+        ],
+        "explanation": "अवधारणा: कुछ वाले दो कथनों से एक ही वस्तु का दोनों मेल में होना जरूरी नहीं है।<br>चरण-दर-चरण समाधान: ट्रक साझा करने वाली कारें और बोतल साझा करने वाली कारें अलग हो सकती हैं, इसलिए I जरूरी नहीं। दूसरा कथन कुछ कारों का है, सभी बोतलों का नहीं, इसलिए II भी नहीं।<br>अन्य विकल्प गलत क्यों हैं: निष्कर्षष (I) और (II) दोनों अनुसरण करते हैं।; केवल निष्कर्षष (I) अनुसरण करता है।; केवल निष्कर्षष (II) अनुसरण करता है।: केवल I और दोनों में मेल जरूरी मानते हैं। केवल II और दोनों सीमित मेल को पूरा समावेश बना देते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q057",
+      "question_no": 57,
+      "section_code": "A",
+      "chapter_slug": "direction-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दर्शशन बिंदु Y से यात्रा शुरू करता है और पश्चिम की ओर 6 km ड्रााइव करता<br>है। फिर वह दाएं मुड़ता है और 8 km ड्रााइव करता है। फिर वह दाएं मुड़ता है<br>और 11 km ड्रााइव करता है। अंतत: वह दाएं मुड़ता है, 8 km ड्रााइव करता<br>है और बिंदु Z पर रुक जाता है। बिंदु Y पर फिर से पहुंचने के लिए उसे<br>कितनी दूरी (न्यूनतम दूरी) और किस दिशा में ड्रााइव करना चाहिए? (जब<br>तक अन्यथा विनिर्दिष्ट न किया गया हो, सभी मोड़ केवल 90-डिग्री के मोड़<br>हैं।)",
+        "options": [
+          "4 km, उत्तर की ओर",
+          "4 km, पूर्वव की ओर",
+          "6 km, दक्षिण की ओर",
+          "5 km, पश्चिम की ओर"
+        ],
+        "explanation": "अवधारणा: पूर्व-पश्चिम और उत्तर-दक्षिण की विपरीत चालें अलग-अलग काटें।<br>चरण-दर-चरण समाधान: मार्ग पश्चिम 6, उत्तर 8, पूर्व 11, दक्षिण 8 है। उत्तर-दक्षिण कटते हैं। Z, Y से 11 − 6 = 5 किमी पूर्व है; 5 किमी पश्चिम लौटें।<br>अन्य विकल्प गलत क्यों हैं: 4 km, उत्तर की ओर; 4 km, पूर्वव की ओर; 6 km, दक्षिण की ओर: दक्षिण और उत्तर की चाल की जरूरत नहीं। पूर्व जाने से Y और दूर होगा।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q058",
+      "question_no": 58,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित त्रिक में, अक्षरों के प्रत्येक समूह का संबंध एक निश्चित तर्कक का<br>अनुसरण करते हुए अगले समूह से है। दिए गए विकल्पों में से उस विकल्प<br>का चयन कीजिए जो समान तर्कक का अनुसरण करता हो।<br>GAIN - AIGN - NIAG<br>SINE - INSE - ENIS",
+        "options": [
+          "MONK - OMNK - KONM",
+          "SEAT - SAET - TAES",
+          "RICE - ICRE - ECIR",
+          "GAME - AMGE - AMEG"
+        ],
+        "explanation": "अवधारणा: दोनों नए समूहों के स्थान मूल शब्द के अक्षरों से मिलाएँ।<br>चरण-दर-चरण समाधान: GAIN से 2, 3, 1, 4 लेकर AIGN है; 4, 3, 2, 1 से NIAG। RICE में ICRE और ECIR आते हैं। दोनों मेल खाते हैं।<br>अन्य विकल्प गलत क्यों हैं: MONK - OMNK - KONM; SEAT - SAET - TAES; GAME - AMGE - AMEG: GAME को EMAG पर खत्म होना चाहिए। MONK से ONMK फिर KNOM। SEAT का बीच का समूह EAST होना चाहिए।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q059",
+      "question_no": 59,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "एक कक्षा के सभी 30 विद्यार्थी उत्तर की ओर अभिमुख होकर एक पंक्ति में<br>खड़े हैं। आलोक दाएं छोर से 12वें स्थान पर है, जबकि अमन बाएं छोर से<br>16वें स्थान पर है। आलोक और अमन के बीच कितने विद्यार्थी खड़े हैं?",
+        "options": [
+          "5",
+          "3",
+          "4",
+          "2"
+        ],
+        "explanation": "अवधारणा: बीच के लोगों की गिनती से पहले दोनों का स्थान एक ही छोर से लें।<br>चरण-दर-चरण समाधान: आलोक का बायाँ स्थान 30 − 12 + 1 = 19। अमन 16वाँ है। दोनों के बीच स्थान 17 और 18 हैं, दो छात्र।<br>अन्य विकल्प गलत क्यों हैं: 5; 3; 4: 3 स्थानों का अंतर है जिसमें अंतिम को नहीं हटाया। 4 और 5 इससे भी ज्यादा हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q060",
+      "question_no": 60,
+      "section_code": "A",
+      "chapter_slug": "alphabet-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णणमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूहों में से<br>तीन एक निश्चित तरीके से समान हैं और इस प्रकार वे एक ग्रुप बनाते हैं।<br>कौन-सा अक्षर-समूह, उस ग्रुप से संबंधित नहीं है?<br>(नोट: असंगत अक्षर-समूह, व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर<br>आधारित नहीं है।)",
+        "options": [
+          "MQK",
+          "GKF",
+          "PTN",
+          "JNH"
+        ],
+        "explanation": "अवधारणा: अक्षर समूह तभी शामिल है जब उसकी दोनों चालें समूह के नियम से मिलती हैं।<br>चरण-दर-चरण समाधान: PTN, MQK और JNH चार आगे और छह पीछे हैं। G→K +4 है, लेकिन K→F −5 है। इसलिए GKF अलग है।<br>अन्य विकल्प गलत क्यों हैं: MQK; PTN; JNH: बाकी तीनों +4, −6 नियम मानकर समूह में आते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "current-affairs-2025",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अप्रैल 2025 में प्रथम अंतर्रााष्ट्रीीय पेंशन अनुसंधान सम्मेलन (IRCP) का<br>उद्घााटन किस भारतीय शहर में किया गया?",
+        "options": [
+          "उत्तर प्रदेश",
+          "केरल",
+          "नई दिल्ली",
+          "मुंबई"
+        ],
+        "explanation": "अवधारणा: सम्मेलन का स्थल घोषित शहर से पहचानें, किसी व्यापक राज्य के नाम से नहीं।<br>चरण-दर-चरण समाधान: पहला इंटरनेशनल रिसर्च कॉन्फ्रेंस ऑन पेंशन अप्रैल 2025 में नई दिल्ली में उद्घाटित हुआ। इसलिए वही माँगा गया शहर है।<br>अन्य विकल्प गलत क्यों हैं: उत्तर प्रदेश; केरल; मुंबई: मुंबई शहर है लेकिन स्थल नहीं। केरल और उत्तर प्रदेश राज्य हैं और बताए शहर से मेल नहीं खाते।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "international-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "23 अप्रैल 2025 को भारत ने पाकिस्तान के साथ किस संधि को स्थगित रखने की घोषणा की?",
+        "options": [
+          "ताशकंद घोषणा (Tashkent Declaration)",
+          "सिंधु जल संधि (Indus Waters Treaty)",
+          "गैर-परमाणु आक्रमण समझौता (Non-Nuclear Aggression<br>Agreement)",
+          "शिमला समझौता (Simla Agreement)"
+        ],
+        "explanation": "अवधारणा: नदी तंत्र पर समझौते को सुरक्षा या राजनयिक समझौतों से अलग पहचानें।<br>चरण-दर-चरण समाधान: 23 अप्रैल 2025 की घोषणा में सिंधु जल संधि को स्थगित रखने की बात थी। यह सिंधु नदी तंत्र के पानी के बँटवारे और उपयोग से जुड़ी है।<br>अन्य विकल्प गलत क्यों हैं: ताशकंद घोषणा (Tashkent Declaration); गैर-परमाणु आक्रमण समझौता (Non-Nuclear Aggression Agreement); शिमला समझौता (Simla Agreement): शिमला और ताशकंद अन्य द्विपक्षीय विषयों पर हैं। गैर-परमाणु आक्रमण समझौता परमाणु प्रतिष्ठानों से जुड़ा है, नदी जल से नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "states-of-matter",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "विरल परमाणु गैस में बोस–आइंस्टीन संघनन बनाने वाले 1995 के प्रयोग में एरिक कॉर्नेल और कार्ल वीमन ने किस समस्थानिक का उपयोग किया?",
+        "options": [
+          "रूबिडियम-87",
+          "सोडियम-23",
+          "थोरियम-232",
+          "सीजियम-133"
+        ],
+        "explanation": "अवधारणा: अलग तत्व या द्रव्यमान संख्या वाले समस्थानिक प्रयोग में अलग पदार्थ हैं।<br>चरण-दर-चरण समाधान: कॉर्नेल और वाईमन ने 1995 के विरल गैस बोस–आइंस्टीन संघनन में रुबिडियम-87 का उपयोग किया। तत्व और द्रव्यमान संख्या प्रयोग के पदार्थ को तय करते हैं।<br>अन्य विकल्प गलत क्यों हैं: सोडियम-23; थोरियम-232; सीजियम-133: सोडियम-23 दूसरे शुरुआती प्रयोग से जुड़ा है। थोरियम-232 और सीज़ियम-133 इस टीम के उस परिणाम के समस्थानिक नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "environmental-agreements",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "स्थायी कार्बबनिक प्रदूषकों पर स्टॉकहोम कन्वेंशन को पूर्णााधिकारियों के<br>सम्मेलन (Conference of Plenipotentiaries) के रूप में किस वर्षष<br>अपनाया गया था?",
+        "options": [
+          "2001",
+          "2003",
+          "2000",
+          "2002"
+        ],
+        "explanation": "अवधारणा: संधि का पाठ अपनाना और उसे लागू करना कानूनी रूप से अलग घटनाएँ हैं।<br>चरण-दर-चरण समाधान: स्थायी जैविक प्रदूषकों पर स्टॉकहोम अभिसमय 2001 में अपनाया गया। यह 2004 में लागू हुआ। सवाल अपनाने के वर्ष का है।<br>अन्य विकल्प गलत क्यों हैं: 2003; 2000; 2002: 2000 अपनाने से पहले है; 2002 और 2003 बाद के हैं, अपनाने का वर्ष नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "indian-agriculture",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "पंजाब और हरियाणा में भूजल के अतिदोहन का मुख्य कारण क्या है?",
+        "options": [
+          "अल्प जलधारण क्षमता वाली बलुई मिट्टी की उपस्थिति",
+          "घरेलू उपभोग के लिए जल का अत्यधिक उपयोग",
+          "भूपृष्‍ठ जल के उपयोग पर सरकारी प्रतिबंध",
+          "धान जैसी जल-गहन फसलों की कृषि"
+        ],
+        "explanation": "अवधारणा: भूमिगत जल निकालना उसकी भरपाई से ज्यादा हो जाए तो अतिदोहन होता है।<br>चरण-दर-चरण समाधान: धान को काफी सिंचाई चाहिए और पंजाब-हरियाणा में बड़े क्षेत्र में धान उगता है। सिंचाई के लिए बार-बार पंप चलना दिए विकल्पों में मुख्य कारण है।<br>अन्य विकल्प गलत क्यों हैं: अल्प जलधारण क्षमता वाली बलुई मिट्टी की उपस्थिति; घरेलू उपभोग के लिए जल का अत्यधिक उपयोग; भूपृष्‍ठ जल के उपयोग पर सरकारी प्रतिबंध: घरेलू खपत और रेतीली मिट्टी विशाल सिंचाई निकासी नहीं समझाते। सतही पानी पर पाबंदी भी यहाँ बताया मुख्य कारण नहीं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "operating-systems",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "विंडोज़ के किसी ऐसे ऐप में जिसमें पारंपरिक मेनू बार पर एक्सेस अक्षर रेखांकित हों, कीबोर्ड से किसी विशेष मेनू को कैसे खोलते हैं?",
+        "options": [
+          "मेनू खोलने के लिए Ctrl + M दबाकर।",
+          "मेनू बार खोलने के लिए टाइटल बार पर राइट-क्लिक करके।",
+          "मेनू को ऐक्‍ससे करने के लिए Alt और मेनू शीर्षषक में रेखांकित<br>अक्षर दबाकर।",
+          "मेनू बार खोलने के लिए F5 दबाकर।"
+        ],
+        "explanation": "अवधारणा: मेन्यू में रेखांकित अक्षर कीबोर्ड से उसे खोलने की एक्सेस कुंजी है।<br>चरण-दर-चरण समाधान: पारंपरिक विंडोज़ मेन्यू में Alt के साथ संबंधित रेखांकित अक्षर दबाएँ। जैसे File में F रेखांकित हो तो Alt+F से वह मेन्यू खुलता है।<br>अन्य विकल्प गलत क्यों हैं: मेनू खोलने के लिए Ctrl + M दबाकर।; मेनू बार खोलने के लिए टाइटल बार पर राइट-क्लिक करके।; मेनू बार खोलने के लिए F5 दबाकर।: Ctrl+M और F5 सामान्य एक्सेस-कुंजी तरीका नहीं हैं। दायाँ क्लिक माउस से होता है, कीबोर्ड से नहीं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "international-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "जेडी वेंस ने वर्षष 2025 में, संयुक्त राज्य अमेरिका के ________ उपराष्ट्रपति<br>के रूप में शपथ ली।",
+        "options": [
+          "49वें",
+          "50वें",
+          "51वें",
+          "48वें"
+        ],
+        "explanation": "अवधारणा: उपराष्ट्रपति का क्रमांक आधिकारिक उत्तराधिकार क्रम से तय होता है।<br>चरण-दर-चरण समाधान: JD वेंस ने जनवरी 2025 में पिछले उपराष्ट्रपति के बाद शपथ ली। ऐतिहासिक क्रम में वे 50वें अमेरिकी उपराष्ट्रपति हैं।<br>अन्य विकल्प गलत क्यों हैं: 49वें; 51वें; 48वें: 48वाँ और 49वाँ पहले के स्थान हैं। 51वाँ वेंस से एक बाद है।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geomorphology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "कौन-सा जल निकासी पैटर्नन पेड़ की शाखाओं जैसा दिखता है और उत्तरी<br>मैदानों की नदियों में सामान्‍य है?",
+        "options": [
+          "द्रुमाकृतिक",
+          "अरीय",
+          "जालीदार",
+          "अभिकेंद्रीय"
+        ],
+        "explanation": "अवधारणा: अपवाह पैटर्न बताता है कि भूभाग पर छोटी-बड़ी धाराएँ कैसे मिलती हैं।<br>चरण-दर-चरण समाधान: वृक्षाकार पैटर्न में छोटी धाराएँ बड़ी में वैसे मिलती हैं जैसे टहनियाँ शाखाओं में। यही पेड़ जैसा रूप प्रश्न में है।<br>अन्य विकल्प गलत क्यों हैं: अरीय; जालीदार; अभिकेंद्रीय: ट्रेलिस जाली जैसा है। अभिकेंद्री धाराएँ अंदर मिलती हैं। अरीय धाराएँ केंद्र से बाहर जाती हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "delhi-sultanate",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "दिल्ली सल्तनत के दौरान, दबीर-ए-खास (Dabir-i-Khas) के नेतृत्व में<br>कौन-सा विभाग शाही पत्राचार और आधिकारिक संचार का प्रबंधन करता<br>था?",
+        "options": [
+          "दीवान-ए-रियासत (Diwan-i-Riyasat)",
+          "दीवान-ए-अर्जज (Diwan-i-Arz)",
+          "बरीद-ए-मुमालिक (Barid-i-Mumalik)",
+          "दीवान-ए-इंशा (Diwan-i-Insha)"
+        ],
+        "explanation": "अवधारणा: सल्तनत के विभाग पत्राचार, सेना या बाज़ार के कार्य से अलग पहचाने जाते हैं।<br>चरण-दर-चरण समाधान: दबीर-ए-खास के अधीन दीवान-ए-इंशा शाही दस्तावेज़ और आधिकारिक पत्राचार संभालता था। पद और काम दोनों इसी विभाग से मिलते हैं।<br>अन्य विकल्प गलत क्यों हैं: दीवान-ए-रियासत (Diwan-i-Riyasat); दीवान-ए-अर्जज (Diwan-i-Arz); बरीद-ए-मुमालिक (Barid-i-Mumalik): अर्ज़ सेना, बरीद-ए-मुमालिक ख़ुफ़िया खबरें और रिपोर्ट, तथा रियासत बाज़ार नियंत्रण से जुड़ा था।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "indian-national-movement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "उग्रवादियों (Extremists) का उद्देश्य ब्रिटिश औपनिवेशिक शासन के<br>विरुद्ध लोगों में कौन-सी प्रमुख भावना जागृत करना था?",
+        "options": [
+          "सहानुभूति",
+          "भय",
+          "आक्रोश",
+          "निष्‍ठा"
+        ],
+        "explanation": "अवधारणा: आक्रोश अन्याय पर गुस्सा है, डर या सहानुभूति नहीं।<br>चरण-दर-चरण समाधान: उग्र राष्ट्रवादी अन्यायपूर्ण औपनिवेशिक नीतियों पर जनता का गुस्सा जगाकर उसे स्वशासन की माँग में बदलना चाहते थे। इसे आक्रोश कहते हैं।<br>अन्य विकल्प गलत क्यों हैं: सहानुभूति; भय; निष्‍ठा: सहानुभूति चिंता है, भय डर है और निष्ठा विरोध के बजाय वफ़ादारी बताती है।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "mixtures-and-solutions",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "मिश्रधातुओं को सामान्यतः शुद्ध यौगिकों के बजाय मिश्रण क्यों माना जाता है?",
+        "options": [
+          "मिश्रधातुएं सदैव चुम्बकीय होती हैं क्योंकि इनमें निश्चित संघटन वाली<br>धातुएं होती हैं।",
+          "उनके घटक तत्वों का अनुपात सामान्यतः बदल सकता है।",
+          "यह केवल अधातुओं से ही बनती है।",
+          "इसमें वाष्प रूप में केवल एक ही प्रकार का तत्व होता है।"
+        ],
+        "explanation": "अवधारणा: शुद्ध यौगिक में तत्वों का अनुपात निश्चित है, जबकि कई मिश्रधातुओं में अनुपात बदल सकता है।<br>चरण-दर-चरण समाधान: मिश्रधातु में धातु घटकों का अनुपात बदलने पर भी वह उसी मिश्रधातु परिवार की हो सकती है। इसीलिए स्कूल रसायन में उसे मिश्रण कहते हैं।<br>अन्य विकल्प गलत क्यों हैं: मिश्रधातुएं सदैव चुम्बकीय होती हैं क्योंकि इनमें निश्चित संघटन वाली धातुएं होती हैं।; यह केवल अधातुओं से ही बनती है।; इसमें वाष्प रूप में केवल एक ही प्रकार का तत्व होता है।: इनमें सिर्फ एक वाष्प तत्व नहीं होता। सामान्यतः धातु शामिल है। चुंबकत्व और तय संघटन हर मिश्रधातु के गुण नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "constitutional-history",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "मोंटेग्यू–चेम्सफोर्ड संवैधानिक सुधारों को लागू करने वाला भारत शासन अधिनियम संसद ने किस वर्ष पारित किया?",
+        "options": [
+          "1919",
+          "1923",
+          "1944",
+          "1931"
+        ],
+        "explanation": "अवधारणा: संवैधानिक सुधार प्रस्ताव को उसे लागू करने वाले अधिनियम और वर्ष से जोड़ें।<br>चरण-दर-चरण समाधान: मॉन्टेग्यू–चेम्सफोर्ड सुधार भारत शासन अधिनियम 1919 से लागू हुए। प्रांतों के विषय आरक्षित और हस्तांतरित वर्गों में बाँटने वाला द्वैध शासन आया।<br>अन्य विकल्प गलत क्यों हैं: 1923; 1944; 1931: 1923, 1931 और 1944 उस सुधार कानून के बनने के वर्ष नहीं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "health-and-disease",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "शरीर की आंतरिक ध्वनियों, विशेषकर हृदय और फेफड़ों से आने वाली<br>ध्वनियों को सुनने के लिए उपयोग किए जाने वाले चिकित्सा उपकरण का<br>नाम क्या है?",
+        "options": [
+          "कोलोनोस्कोप (Colonoscope)",
+          "बैरोमीटर (Barometer)",
+          "एंडोस्कोप (Endoscope)",
+          "स्टेथोस्कोप (Stethoscope)"
+        ],
+        "explanation": "अवधारणा: श्रवण परीक्षण में अंदर की आवाज़ सुनी जाती है, अंग को देखा नहीं जाता।<br>चरण-दर-चरण समाधान: स्टेथोस्कोप दिल और साँस जैसी आवाज़ें सुनने वाले के कानों तक पहुँचाता है। इसलिए यही पूछे गए सुनने के उपकरण का नाम है।<br>अन्य विकल्प गलत क्यों हैं: कोलोनोस्कोप (Colonoscope); बैरोमीटर (Barometer); एंडोस्कोप (Endoscope): कोलोनोस्कोप और एंडोस्कोप अंदर देखने के उपकरण हैं। बैरोमीटर वायुमंडलीय दबाव मापता है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "e-governance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "न्याय विभाग द्वारा शुरू की गई राष्ट्रीीय ई-न्यायालय परियोजना का प्रमुख<br>प्रयोजन क्या है?",
+        "options": [
+          "पुलिस के लिए एक राष्ट्रव्यापी दूरसंचार प्रणाली स्थापित करना",
+          "ग्रामीण क्षेत्रों में नए न्यायालय परिसरों का निर्मााण करना",
+          "नए केंद्रीय प्रशासनिक न्यायाधिकरणों का निर्मााण करना",
+          "जिला एवं अधीनस्थ न्यायालयों का डिजिटलीकरण एवं उन्नयन<br>करना"
+        ],
+        "explanation": "अवधारणा: अदालतों का डिजिटलीकरण अभिलेख, मुकदमे की प्रक्रिया और ऑनलाइन सेवाएँ आधुनिक करता है।<br>चरण-दर-चरण समाधान: राष्ट्रीय ई-कोर्ट परियोजना जिला और अधीनस्थ न्यायालयों में कंप्यूटरीकरण समेत तकनीक लागू करती है। उद्देश्य बेहतर डिजिटल न्याय प्रशासन है, नए अधिकरण बनाना नहीं।<br>अन्य विकल्प गलत क्यों हैं: पुलिस के लिए एक राष्ट्रव्यापी दूरसंचार प्रणाली स्थापित करना; ग्रामीण क्षेत्रों में नए न्यायालय परिसरों का निर्मााण करना; नए केंद्रीय प्रशासनिक न्यायाधिकरणों का निर्मााण करना: पुलिस दूरसंचार, प्रशासनिक अधिकरण और ग्रामीण अदालत भवन अलग हस्तक्षेप हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "awards-and-honours",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "कर्नााटक के किस प्रसिद्ध वायलिन वादक को भारतीय शास्त्रीय संगीत में<br>उनके उत्कृष्ट योगदान के लिए वर्षष 2025 में, पद्म विभूषण से सम्मानित<br>किया गया?",
+        "options": [
+          "रिकी केज",
+          "अनंत नाग",
+          "गंगूबाई हंगल",
+          "लक्ष्मीनारायण सुब्रह्मण्यम"
+        ],
+        "explanation": "अवधारणा: सम्मान की पहचान में कलाकार की कला और पुरस्कार सूची दोनों मिलाएँ।<br>चरण-दर-चरण समाधान: लक्ष्मीनारायण सुब्रमण्यम कर्नाटक के शास्त्रीय वायलिन वादक हैं और 2025 की कला वाली पद्म विभूषण सूची में हैं। वाद्य और सम्मान दोनों मिलते हैं।<br>अन्य विकल्प गलत क्यों हैं: रिकी केज; अनंत नाग; गंगूबाई हंगल: अनंत नाग अभिनय, गंगूबाई हंगल शास्त्रीय गायन और रिकी केज संगीत रचना से पहचाने जाते हैं। यह वायलिन सम्मान उनसे नहीं है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q076",
+      "question_no": 76,
+      "section_code": "C",
+      "chapter_slug": "health-schemes",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत सरकार द्वारा राष्ट्रीीय ग्रामीण स्वास्थ्य मिशन (NRHM) कब लॉन्च<br>किया गया था?",
+        "options": [
+          "12 अप्रैल 2004",
+          "8 मार्चच 2004",
+          "12 अप्रैल 2005",
+          "26 जनवरी 2006"
+        ],
+        "explanation": "अवधारणा: योजना की पहली शुरुआत और बाद के विस्तार या मिलान की तारीख अलग हो सकती हैं।<br>चरण-दर-चरण समाधान: राष्ट्रीय ग्रामीण स्वास्थ्य मिशन 12 अप्रैल 2005 को शुरू हुआ। लक्ष्य ग्रामीण क्षेत्रों में सार्वजनिक स्वास्थ्य सेवाओं की पहुँच मजबूत करना था।<br>अन्य विकल्प गलत क्यों हैं: 12 अप्रैल 2004; 8 मार्चच 2004; 26 जनवरी 2006: 2004 की तारीखें पहले हैं और 26 जनवरी 2006 शुरुआत के बाद है।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q077",
+      "question_no": 77,
+      "section_code": "C",
+      "chapter_slug": "european-trading-companies",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "यूरोपीय व्यापारिक कंपनियों पर इग्नू के विवरण के अनुसार 1606 में डच ईस्ट इंडिया कंपनी ने उत्तरी कोरोमंडल तट पर किस स्थान पर व्यापारिक कोठी स्थापित की?",
+        "options": [
+          "कालीकट",
+          "पांडिचेरी",
+          "पेटापुली",
+          "गोवा"
+        ],
+        "explanation": "अवधारणा: औपनिवेशिक व्यापार चौकी को प्रश्न में दिए वर्ष और इतिहास स्रोत से मिलाएँ।<br>चरण-दर-चरण समाधान: IGNOU के अनुसार 1606 में डच ईस्ट इंडिया कंपनी की चौकी उत्तर कोरोमंडल तट के पेटापुली में थी। यह इसी स्रोत वाला तथ्य है, हर इतिहास में पहली चौकी पर सहमति का दावा नहीं।<br>अन्य विकल्प गलत क्यों हैं: कालीकट; पांडिचेरी; गोवा: कालीकट, पांडिचेरी और गोवा IGNOU के बताए 1606 के पेटापुली स्थल से नहीं मिलते।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q078",
+      "question_no": 78,
+      "section_code": "C",
+      "chapter_slug": "banking-and-finance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत सरकार और रिजर्वव बैंक के बीच मौद्रिक नीति रूपरेखा समझौते<br>(MPFA) पर कब हस्ताक्षर किए गए?",
+        "options": [
+          "14 अगस्त 2010",
+          "20 अप्रैल 2018",
+          "20 फरवरी 2015",
+          "8 दिसंबर 2007"
+        ],
+        "explanation": "अवधारणा: मौद्रिक नीति समझौता महँगाई स्थिरता पाने का केंद्रीय बैंक का ढाँचा औपचारिक कर सकता है।<br>चरण-दर-चरण समाधान: भारत सरकार और RBI ने 20 फ़रवरी 2015 को मौद्रिक नीति ढाँचा समझौता किया। इसमें लचीले मुद्रास्फीति लक्ष्य को अपनाया गया।<br>अन्य विकल्प गलत क्यों हैं: 14 अगस्त 2010; 20 अप्रैल 2018; 8 दिसंबर 2007: 2010 और 2007 इस समझौते से पहले हैं, जबकि 2018 हस्ताक्षर के बाद है।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q079",
+      "question_no": 79,
+      "section_code": "C",
+      "chapter_slug": "buddhism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से किस बौद्ध ग्रंथ को उसके महत्व और शिक्षाओं के कारण<br>प्रायः 'बौद्ध धर्मम की गीता' कहा जाता है?",
+        "options": [
+          "धम्मपद",
+          "वामसठपकासिनी",
+          "सद्धर्ममपुण्डरीक सूत्र",
+          "महायान सूत्र"
+        ],
+        "explanation": "अवधारणा: तुलना वाला उपनाम ग्रंथ का महत्व बताता है, उसे दूसरे धर्म का वही मूल ग्रंथ नहीं बनाता।<br>चरण-दर-चरण समाधान: धम्मपद पालि परंपरा के बौद्ध आचरण और शिक्षा के संक्षिप्त पदों का प्रसिद्ध संग्रह है। यही महत्व प्रश्न के तुलनात्मक उपनाम का आधार है।<br>अन्य विकल्प गलत क्यों हैं: वामसठपकासिनी; सद्धर्ममपुण्डरीक सूत्र; महायान सूत्र: महायान सूत्र व्यापक श्रेणी है। सद्धर्मपुण्डरीक लोटस सूत्र है और वंसत्थपकासिनी अलग रचना।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q080",
+      "question_no": 80,
+      "section_code": "C",
+      "chapter_slug": "education-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "किस भारतीय संस्थान ने शैक्षणिक वर्षष 2025-26 से कम्प्यूटेशनल<br>इंजीनियरिंग और मैकेनिक्स तथा इंस्ट्रूमेंटेशन और बायोमेडिकल इंजीनियरिंग<br>में दो नए बीटेक कार्ययक्रम शुरू किए हैं?",
+        "options": [
+          "भारतीय प्रौद्योगिकी संस्थान मद्रास",
+          "भारतीय प्रौद्योगिकी संस्थान बॉम्बे",
+          "भारतीय प्रौद्योगिकी संस्थान कानपुर",
+          "भारतीय प्रौद्योगिकी संस्थान खड़गपुर"
+        ],
+        "explanation": "अवधारणा: नए शैक्षणिक कार्यक्रमों को घोषणा करने वाले संस्थान और प्रवेश वर्ष से मिलाएँ।<br>चरण-दर-चरण समाधान: IIT मद्रास ने 2025–26 के B.Tech. प्रवेश के लिए कम्प्यूटेशनल इंजीनियरिंग व मैकेनिक्स और इंस्ट्रूमेंटेशन व बायोमेडिकल इंजीनियरिंग शुरू किए। दोनों का मेल मद्रास बताता है।<br>अन्य विकल्प गलत क्यों हैं: भारतीय प्रौद्योगिकी संस्थान बॉम्बे; भारतीय प्रौद्योगिकी संस्थान कानपुर; भारतीय प्रौद्योगिकी संस्थान खड़गपुर: IIT कानपुर, बॉम्बे और खड़गपुर ने इस प्रवेश वर्ष के लिए यही जोड़ी घोषित नहीं की।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q081",
+      "question_no": 81,
+      "section_code": "C",
+      "chapter_slug": "indian-irrigation",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन-सी परियोजना, राजस्थान के रेगिस्तानी क्षेत्रों में<br>सिंचाई के उद्देश्य से निर्मित की गई है?",
+        "options": [
+          "हीराकुंड परियोजना",
+          "चंबल परियोजना",
+          "कोसी परियोजना",
+          "इंदिरा गांधी नहर परियोजना"
+        ],
+        "explanation": "अवधारणा: सिंचाई परियोजना को उसके पानी से लाभ पाने वाले क्षेत्र से पहचानें।<br>चरण-दर-चरण समाधान: इंदिरा गांधी नहर राजस्थान के शुष्क उत्तर-पश्चिमी इलाकों में पानी पहुँचाती है। स्थानीय बारिश से खेती के लिए कम पानी मिलने पर यह सिंचाई उपलब्ध कराती है।<br>अन्य विकल्प गलत क्यों हैं: हीराकुंड परियोजना; चंबल परियोजना; कोसी परियोजना: चंबल अलग अंतरराज्यीय नदी घाटी परियोजना है। कोसी बिहार से तथा हीराकुंड ओडिशा की महानदी से जुड़ा है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q082",
+      "question_no": 82,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से किस भारतीय नौसैनिक प्लेटफॉर्मम ने अक्टूबर 2024 में<br>आयोजित भारत-ओमान नौसैनिक अभ्यास नसीम-अल-बहर में भाग<br>लिया?",
+        "options": [
+          "INS विक्रांत और मिग-29K लड़ााकू जेट",
+          "INS त्रिकंद और डोर्नियर समुद्री गश्ती वायुयान",
+          "INS शिवालिक और P-8I वायुयान",
+          "INS कोलकाता और सी गार्जियन ड्रोोन"
+        ],
+        "explanation": "अवधारणा: प्रसिद्ध सैन्य मंच देखकर अनुमान लगाने के बजाय ठीक उसी संस्करण की सार्वजनिक सूची देखें।<br>चरण-दर-चरण समाधान: अक्टूबर 2024 के संस्करण की रक्षा मंत्रालय घोषणा में भारत की ओर से INS त्रिकंड और डॉर्नियर समुद्री गश्ती विमान का नाम था। वही प्रकाशित जोड़ी उत्तर है।<br>अन्य विकल्प गलत क्यों हैं: INS विक्रांत और मिग-29K लड़ााकू जेट; INS शिवालिक और P-8I वायुयान; INS कोलकाता और सी गार्जियन ड्रोोन: विक्रांत, कोलकाता और शिवालिक वाली जोड़ियाँ इस संस्करण की घोषणा में नहीं थीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q083",
+      "question_no": 83,
+      "section_code": "C",
+      "chapter_slug": "ancient-indian-history",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "वर्धधन राजवंश को निम्नलिखित में से किस नाम से भी जाना जाता था?",
+        "options": [
+          "नंद वंश",
+          "पुष्यभूति वंश",
+          "मौर्यय वंश",
+          "गुप्त वंश"
+        ],
+        "explanation": "अवधारणा: ऐतिहासिक वंश का दूसरा नाम उसकी आरंभिक वंशावली पर आधारित हो सकता है।<br>चरण-दर-चरण समाधान: थानेसर का वर्धन वंश हर्षवर्धन के समय प्रमुख हुआ। इसे पुष्यभूति वंश भी कहते हैं। दोनों नाम उसी राजवंश के हैं।<br>अन्य विकल्प गलत क्यों हैं: नंद वंश; मौर्यय वंश; गुप्त वंश: गुप्त, नंद और मौर्य अलग वंश हैं, वर्धनों के वैकल्पिक नाम नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q084",
+      "question_no": 84,
+      "section_code": "C",
+      "chapter_slug": "computer-fundamentals",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अधिकांश डेस्कटॉप ऐप में, वर्तमान दस्तावेज़ पहले से फ़ाइल में सहेजा गया हो तो Ctrl + S सामान्यतः क्या करता है?",
+        "options": [
+          "हर बार एक नई कॉपी सेव करता है",
+          "नई फ़ााइल बनाए बिना सेव की गई फ़ााइल को अपडेट करता है",
+          "डॉक्‍यूमेंट को वापस करता है",
+          "पिछले वर्जजन को डिलीट करता है"
+        ],
+        "explanation": "अवधारणा: Save जुड़े फ़ाइल में बदलाव लिखता है, Save As नया नाम या स्थान चुनता है।<br>चरण-दर-चरण समाधान: पहले से सहेजे दस्तावेज़ में Ctrl+S सामान्यतः उसी फ़ाइल में नए बदलाव लिखता है। अलग कॉपी या पुरानी स्थिति वापस करने की जरूरत नहीं।<br>अन्य विकल्प गलत क्यों हैं: हर बार एक नई कॉपी सेव करता है; डॉक्‍यूमेंट को वापस करता है; पिछले वर्जजन को डिलीट करता है: Revert पुरानी स्थिति लाता है, नई कॉपी सामान्यतः Save As है, और पिछला संस्करण मिटाना इस शॉर्टकट का उद्देश्य नहीं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q085",
+      "question_no": 85,
+      "section_code": "C",
+      "chapter_slug": "indian-constitution",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "संविधान के किस अनुच्छेद में कहा गया है कि, 'कानून के प्राधिकार के बिना<br>किसी भी व्यक्ति को उसकी संपत्ति से वंचित नहीं किया जाएगा'?",
+        "options": [
+          "अनुच्छेद 2",
+          "अनुच्छेद 111",
+          "अनुच्छेद 300A",
+          "अनुच्छेद 368"
+        ],
+        "explanation": "अवधारणा: संपत्ति से वंचित न किए जाने वाला संवैधानिक अधिकार पुराने मूल संपत्ति अधिकार से अलग है।<br>चरण-दर-चरण समाधान: अनुच्छेद 300A में कानून के अधिकार के बिना संपत्ति से वंचित नहीं किया जा सकता। प्रश्न में इसी अनुच्छेद के शब्द हैं।<br>अन्य विकल्प गलत क्यों हैं: अनुच्छेद 2; अनुच्छेद 111; अनुच्छेद 368: 368 संविधान संशोधन, 2 नए राज्यों के प्रवेश या स्थापना और 111 विधेयकों पर राष्ट्रपति की मंजूरी से जुड़ा है।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q086",
+      "question_no": 86,
+      "section_code": "C",
+      "chapter_slug": "international-organizations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत _______ से विश्व व्यापार संगठन (WTO) का सदस्य है।",
+        "options": [
+          "1995",
+          "1990",
+          "2005",
+          "2000"
+        ],
+        "explanation": "अवधारणा: WTO सदस्यता की तारीख को पुराने व्यापार ढाँचे की भागीदारी से अलग देखें।<br>चरण-दर-चरण समाधान: भारत 1 जनवरी 1995 को विश्व व्यापार संगठन की स्थापना के साथ सदस्य बना। पुरानी GATT सदस्यता WTO की शुरुआत की तारीख नहीं बदलती।<br>अन्य विकल्प गलत क्यों हैं: 1990; 2005; 2000: 1990 WTO से पहले है। 2000 और 2005 भारत की मूल सदस्यता के बाद हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q087",
+      "question_no": 87,
+      "section_code": "C",
+      "chapter_slug": "local-government",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "अप्रैल 2025 में जारी पहली पंचायत उन्नति सूचकांक (PAI) रिपोर्टट के<br>अनुसार, कौन-से दो राज्य सबसे अधिक “फ्रंंट रनर (front runner)”<br>पंचायतों के साथ अग्रणी हैं?",
+        "options": [
+          "छत्तीसगढ़ और उत्तर प्रदेश",
+          "गुजरात और तेलंगाना",
+          "मेघालय और नागालैंड",
+          "असम और पश्चिम बंगाल"
+        ],
+        "explanation": "अवधारणा: इस तुलना में शीर्ष श्रेणी वाली पंचायतों की संख्या पूछी गई है, राज्य का औसत स्कोर नहीं।<br>चरण-दर-चरण समाधान: अप्रैल 2025 की आधार रिपोर्ट में गुजरात की 346 और तेलंगाना की 270 पंचायतें अग्रणी थीं। ये सबसे बड़ी दो संख्याएँ हैं।<br>अन्य विकल्प गलत क्यों हैं: छत्तीसगढ़ और उत्तर प्रदेश; मेघालय और नागालैंड; असम और पश्चिम बंगाल: बाकी जोड़ियों में सबसे ज्यादा संख्या वाले दोनों राज्य साथ नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q088",
+      "question_no": 88,
+      "section_code": "C",
+      "chapter_slug": "judiciary",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन-सा कथन भारत में अधीनस्थ न्यायालयों के प्रमुख<br>कार्यय का सही तरीके से वर्णणन करता है?",
+        "options": [
+          "उच्च न्यायालयों के निर्णणयों की समीक्षा करना",
+          "राज्य के लिए मसौदा कानून",
+          "अंतर्रााष्ट्रीीय संधियों की व्याख्या करना",
+          "जिला स्तर पर सिविल और आपराधिक विवादों का समाधान<br>करना"
+        ],
+        "explanation": "अवधारणा: अधीनस्थ अदालतें स्थानीय या विचारण स्तर की अदालतें हैं जिनका अधिकार कानून तय करता है।<br>चरण-दर-चरण समाधान: वे मामले के विषय और स्थान के अनुसार जिला या निचले स्तर पर दीवानी और आपराधिक मुकदमे सुनती हैं। ऊपर उच्च न्यायालय की निगरानी होती है।<br>अन्य विकल्प गलत क्यों हैं: उच्च न्यायालयों के निर्णणयों की समीक्षा करना; राज्य के लिए मसौदा कानून; अंतर्रााष्ट्रीीय संधियों की व्याख्या करना: वे उच्च न्यायालय के फैसले की समीक्षा या कानून का मसौदा नहीं बनातीं। अंतरराष्ट्रीय संधि की व्याख्या उनका मुख्य जिला-स्तरीय काम नहीं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q089",
+      "question_no": 89,
+      "section_code": "C",
+      "chapter_slug": "environment-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "2025 में गुना और शिवपुरी सहित कई वन प्रभागों में एआई-आधारित रियल-टाइम वन अलर्ट प्रणाली का पायलट किस राज्य ने चलाया?",
+        "options": [
+          "मध्य प्रदेश",
+          "कर्नााटक",
+          "झारखंड",
+          "तमिलनाडु"
+        ],
+        "explanation": "अवधारणा: जाने-पहचाने जिलों से तकनीकी पायलट वाला राज्य पहचान सकते हैं।<br>चरण-दर-चरण समाधान: गुना और शिवपुरी मध्य प्रदेश में हैं। वन आच्छादन में बदलाव का संकेत देने वाली AI आधारित तात्कालिक वन चेतावनी का पायलट वहीं चला।<br>अन्य विकल्प गलत क्यों हैं: कर्नााटक; झारखंड; तमिलनाडु: तमिलनाडु, कर्नाटक और झारखंड में नामित गुना-शिवपुरी स्थल नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q090",
+      "question_no": 90,
+      "section_code": "C",
+      "chapter_slug": "indian-climate",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "सर्दियों के महीनों के दौरान पश्चिम और उत्तर-पश्चिम से भारतीय उपमहाद्वीप<br>में प्रवेश करने वाले पश्चिमी चक्रवाती विक्षोभ निम्नलिखित में से किस क्षेत्र से<br>उत्पन्न होते हैं?",
+        "options": [
+          "बाल्टिक सागर",
+          "काला सागर",
+          "उत्तरी अटलांटिक महासागर",
+          "भूमध्य सागर"
+        ],
+        "explanation": "अवधारणा: पश्चिमी विक्षोभ मध्य अक्षांश की पवनों से पूर्व की ओर आने वाले मौसम तंत्र हैं।<br>चरण-दर-चरण समाधान: ये आम तौर पर भूमध्य सागर के आसपास बनते हैं और पछुआ हवाओं से दक्षिण एशिया आते हैं। सर्दियों में उत्तर-पश्चिम भारत के कुछ भागों में वर्षा या हिमपात से इनका संबंध है।<br>अन्य विकल्प गलत क्यों हैं: बाल्टिक सागर; काला सागर; उत्तरी अटलांटिक महासागर: उत्तरी अटलांटिक, बाल्टिक और काला सागर इन शीतकालीन विक्षोभों का मानक उद्गम नहीं हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q091",
+      "question_no": 91,
+      "section_code": "C",
+      "chapter_slug": "current-affairs-2025",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "2025 में, भारत के किस क्षेत्र में कुकी समूहों ने जातीय तनाव को प्रबंधित<br>करने के लिए बफर जोन के अनुरक्षण की मांग की?",
+        "options": [
+          "असम",
+          "मिजोरम",
+          "मणिपुर",
+          "नागालैंड"
+        ],
+        "explanation": "अवधारणा: किसी समूह की माँग पर तथ्य प्रश्न उस विशेष विवाद का स्थान पूछता है।<br>चरण-दर-चरण समाधान: जातीय तनाव के बीच बफर क्षेत्र बनाए रखने की माँग मणिपुर में दर्ज हुई थी। यह उसी राज्य में समुदायों के बीच स्थानीय व्यवस्था से जुड़ी थी।<br>अन्य विकल्प गलत क्यों हैं: असम; मिजोरम; नागालैंड: नागालैंड, मिजोरम और असम आसपास के विकल्प हैं, बताई माँग का स्थान नहीं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q092",
+      "question_no": 92,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से किस शहर में, अप्रैल 2025 में आर्मी कमांडरों (Army<br>Commanders) का सम्मेलन आयोजित किया गया था?",
+        "options": [
+          "पुणे",
+          "जोधपुर",
+          "नई दिल्ली",
+          "चंडीगढ़"
+        ],
+        "explanation": "अवधारणा: बार-बार होने वाले सम्मेलन को उसी संस्करण के घोषित शहर से मिलाएँ।<br>चरण-दर-चरण समाधान: रक्षा मंत्रालय के अनुसार अप्रैल 2025 का सेना कमांडर सम्मेलन नई दिल्ली में हुआ। महीना और नाम दोनों देखकर सही कार्यक्रम पहचानें।<br>अन्य विकल्प गलत क्यों हैं: पुणे; जोधपुर; चंडीगढ़: पुणे, चंडीगढ़ और जोधपुर उस अप्रैल बैठक के नामित स्थल नहीं हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q093",
+      "question_no": 93,
+      "section_code": "C",
+      "chapter_slug": "seismology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भूकंप के बाद सीस्मोग्राफ पर भूकंपीय तरंगों के आने का सही क्रम क्या है?",
+        "options": [
+          "पृष्ठीय तरंगें, P-तरंगें, S-तरंगें",
+          "S-तरंगें, P-तरंगें, पृष्ठीय तरंगें",
+          "P-तरंगें, पृष्ठीय तरंगें, S-तरंगें",
+          "P-तरंगें, S-तरंगें, पृष्ठीय तरंगें"
+        ],
+        "explanation": "अवधारणा: भूकंपीय तरंगों के आने का क्रम उनकी चाल के अंतर पर निर्भर है।<br>चरण-दर-चरण समाधान: P तरंगें पृथ्वी में सबसे तेज हैं, इसलिए पहले आती हैं। फिर S तरंगें और आखिर में धीमी सतही तरंगें।<br>अन्य विकल्प गलत क्यों हैं: पृष्ठीय तरंगें, P-तरंगें, S-तरंगें; S-तरंगें, P-तरंगें, पृष्ठीय तरंगें; P-तरंगें, पृष्ठीय तरंगें, S-तरंगें: S या सतही पहले रखने से तेज P छूटती हैं। सतही को S से पहले रखना अंतिम दो को उलटता है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q094",
+      "question_no": 94,
+      "section_code": "C",
+      "chapter_slug": "government-schemes",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत में, मिशन कर्ममयोगी के तहत सिविल सेवकों हेतु कौन-सा प्लेटफॉर्मम<br>ऑनलाइन शिक्षा प्रदान करता है?",
+        "options": [
+          "ई-पाठशाला",
+          "SWAYAM",
+          "iGOT कर्ममयोगी",
+          "NISG पोर्टटल"
+        ],
+        "explanation": "अवधारणा: सरकारी कर्मचारियों के डिजिटल प्रशिक्षण मंच का उपयोगकर्ता स्कूल या आम ऑनलाइन पाठ्यक्रम से अलग है।<br>चरण-दर-चरण समाधान: मिशन कर्मयोगी सरकारी कर्मचारियों के कौशल विकास और ऑनलाइन प्रशिक्षण के लिए iGOT कर्मयोगी का उपयोग करता है। मंच का नाम मिशन से मेल खाता है।<br>अन्य विकल्प गलत क्यों हैं: ई-पाठशाला; SWAYAM; NISG पोर्टटल: स्वयं और ई-पाठशाला की शिक्षा जरूरतें अलग हैं। NISG पोर्टल इस मिशन का बताया मंच नहीं।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q095",
+      "question_no": 95,
+      "section_code": "C",
+      "chapter_slug": "sports-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "किस भारतीय पर्वतारोही ने 2025 में एवरेस्ट की चोटी पर पहुँचकर 16 वर्ष की उम्र में सेवन समिट्स चुनौती पूरी की?",
+        "options": [
+          "मालवथ पूर्णाा",
+          "अर्जुन वाजपेयी",
+          "कृष्णा पाटिल",
+          "विश्वनाथ पदकांति"
+        ],
+        "explanation": "अवधारणा: सात शिखर चुनौती सात महाद्वीपीय ऊँचे शिखर पूरे करने की है, सिर्फ एवरेस्ट जाने की नहीं।<br>चरण-दर-चरण समाधान: विश्वनाथ कार्तिकेय पदाकांति ने सात शिखरों की चुनौती में 2025 में 16 वर्ष की उम्र में एवरेस्ट पहुँचकर पूरा क्रम खत्म किया। उपलब्धि पूरी सूची की है।<br>अन्य विकल्प गलत क्यों हैं: मालवथ पूर्णाा; अर्जुन वाजपेयी; कृष्णा पाटिल: मालावत पूर्णा, कृष्णा पाटिल और अर्जुन वाजपेयी की पर्वतारोहण उपलब्धियाँ अलग हैं। यह उम्र और चुनौती पूरी करने का मेल उनसे नहीं है।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q096",
+      "question_no": 96,
+      "section_code": "C",
+      "chapter_slug": "indian-temple-architecture",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत के मध्य प्रदेश के खजुराहो में स्थित कंदरिया महादेव मन्दिर<br>(Kandariya Mahadev Temple) के निर्मााण का श्रेय किस चंदेल<br>शासक को दिया जाता है?",
+        "options": [
+          "धनगा",
+          "यशोवर्ममन",
+          "कीर्तिवर्ममन",
+          "विद्याधर"
+        ],
+        "explanation": "अवधारणा: मंदिर का श्रेय निर्माण काल और संबंधित शासक के इतिहास से तय करें।<br>चरण-दर-चरण समाधान: खजुराहो का कंदारिया महादेव सामान्यतः शुरुआती ग्यारहवीं सदी में रखा जाता है और चंदेल राजा विद्याधर से जोड़ा जाता है। यही पूछी गई मान्यता है।<br>अन्य विकल्प गलत क्यों हैं: धनगा; यशोवर्ममन; कीर्तिवर्ममन: धंग, यशोवर्मन और कीर्तिवर्मन चंदेल शासक थे, लेकिन यह विशेष मंदिर सामान्यतः उनसे नहीं जोड़ा जाता।"
+      },
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q097",
+      "question_no": 97,
+      "section_code": "C",
+      "chapter_slug": "media-and-technology",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "मीडिया नैतिकता और AI पर वर्षष 2025 के ग्लोबल मीडिया डायलॉग में क्या<br>घोषणा की गई?",
+        "options": [
+          "वेव्स डिक्लेरेशन (WAVES Declaration)",
+          "ट्रुथ पैक्‍ट (TRUTH Pact)",
+          "AI-ट्रस्ट कोड (AI-TRUST Code)",
+          "न्यूट्रलिटी चार्टटर (NEUTRALITY Charter)"
+        ],
+        "explanation": "अवधारणा: सम्मेलन की घोषणा का आधिकारिक नाम होता है, सिर्फ मिलता-जुलता नैतिक नारा नहीं।<br>चरण-दर-चरण समाधान: 2025 के ग्लोबल मीडिया डायलॉग ने WAVES घोषणा अपनाई। इसमें जिम्मेदार तकनीक, मीडिया नैतिकता और डिजिटल समावेश जैसे मुद्दे थे।<br>अन्य विकल्प गलत क्यों हैं: ट्रुथ पैक्‍ट (TRUTH Pact); AI-ट्रस्ट कोड (AI-TRUST Code); न्यूट्रलिटी चार्टटर (NEUTRALITY Charter): AI-TRUST, TRUTH Pact और NEUTRALITY Charter उस संवाद की आधिकारिक घोषणा नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q098",
+      "question_no": 98,
+      "section_code": "C",
+      "chapter_slug": "fundamental-rights",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "मानव तस्करी और बलात् श्रम की संवैधानिक मनाही किस मौलिक अधिकार में आती है?",
+        "options": [
+          "शोषण के विरुद्ध अधिकार",
+          "संवैधानिक उपचारों का अधिकार",
+          "स्वतंत्रता का अधिकार",
+          "समानता का अधिकार"
+        ],
+        "explanation": "अवधारणा: संविधान तस्करी और जबरन श्रम को शोषण के विरुद्ध विशेष सुरक्षा में रखता है।<br>चरण-दर-चरण समाधान: अनुच्छेद 23 मानव तस्करी, बेगार और समान मजबूर श्रम रोकता है। यह शोषण के विरुद्ध अधिकार का हिस्सा है।<br>अन्य विकल्प गलत क्यों हैं: संवैधानिक उपचारों का अधिकार; स्वतंत्रता का अधिकार; समानता का अधिकार: समानता, स्वतंत्रता और संवैधानिक उपचार के अधिकार अलग विषय हैं। अनुच्छेद 23 उनमें नहीं है।"
+      },
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q099",
+      "question_no": 99,
+      "section_code": "C",
+      "chapter_slug": "defence-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से किसने 2 मई 2025 को भारतीय वायु सेना के उप-प्रमुख<br>(Vice Chief of the Air Staff) के रूप में पदभार ग्रहण किया?",
+        "options": [
+          "एयर मार्शशल राकेश कुमार सिंह भदौरिया",
+          "एयर मार्शशल एस.पी. धारकर",
+          "एयर मार्शशल नर्ममदेश्वर तिवारी",
+          "एयर मार्शशल अनिल चोपड़ाा"
+        ],
+        "explanation": "अवधारणा: किसी तारीख की नियुक्ति में उसी दिन संभाले पद और अधिकारी को मिलाएँ।<br>चरण-दर-चरण समाधान: एयर मार्शल नर्मदेश्वर तिवारी ने 2 मई 2025 को वायुसेना के उप-प्रमुख का कार्यभार लिया। पद और सटीक तारीख उनसे मेल खाते हैं।<br>अन्य विकल्प गलत क्यों हैं: एयर मार्शशल राकेश कुमार सिंह भदौरिया; एयर मार्शशल एस.पी. धारकर; एयर मार्शशल अनिल चोपड़ाा: भदौरिया, धारकर और चोपड़ा ने उस दिन उस पद का कार्यभार नहीं लिया।"
+      },
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-undergraduate-2025-08-13-shift-3-hi-q100",
+      "question_no": 100,
+      "section_code": "C",
+      "chapter_slug": "indian-infrastructure",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "exam_date": "2025-08-13",
+      "shift_label": "4:30 PM (Shift-3)",
+      "en": null,
+      "hi": {
+        "question": "भारत का राजमार्गग नेटवर्कक दुनिया में सबसे बड़े नेटवर्कक में से एक है। कौन-<br>सी योजना राजमार्गों के विकास, विशेषकर आर्थिक गलियारों (corridors)<br>पर केंद्रित है?",
+        "options": [
+          "सागरमाला (Sagarmala)",
+          "भारतमाला परियोजना (Bharatmala Pariyojana)",
+          "पी.एम. ग्राम सड़क योजना (PM Gram Sadak Yojana)",
+          "भारतनेट (BharatNet)"
+        ],
+        "explanation": "अवधारणा: अवसंरचना योजनाओं में राजमार्ग, ग्रामीण सड़क, बंदरगाह और ब्रॉडबैंड के लक्ष्य अलग हैं।<br>चरण-दर-चरण समाधान: भारतमाला परियोजना आर्थिक गलियारों और उनसे जुड़ी सड़कों सहित राजमार्ग संपर्क सुधारती है। राजमार्ग और आर्थिक गलियारे का संकेत निर्णायक है।<br>अन्य विकल्प गलत क्यों हैं: सागरमाला (Sagarmala); पी.एम. ग्राम सड़क योजना (PM Gram Sadak Yojana); भारतनेट (BharatNet): प्रधानमंत्री ग्राम सड़क योजना ग्रामीण सड़कों, सागरमाला बंदरगाह विकास और भारतनेट ब्रॉडबैंड संपर्क पर हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

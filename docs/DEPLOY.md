@@ -181,6 +181,15 @@ npm run import -- --publish --replace-ntpc
 
 `--replace-ntpc` verifies the complete collection, updates retained IDs and paper memberships in a single transaction, and removes obsolete rows in the NTPC 2026 shift namespace. Saved attempts, bookmarks, other paper links and daily quizzes protect referenced rows. The transaction rolls back if an obsolete row still has a protected reference. With `NEXT_PUBLIC_SITE_URL` and `ADMIN_IMPORT_SECRET` set, the importer refreshes the KV values for updated papers and deletes the keys for retired papers. A cache failure reports the affected slugs after the database transaction commits. Verify the refreshed payloads before deploying the new asset manifest. For a separate image bucket, remove only the superseded keys in that collection after the payloads are refreshed.
 
+The Undergraduate CBT-1 collection is additive. CEN 06/2024 has 57 English/Hindi shift pairs dated 2025, 11,400 questions, and no image assets. Publish it through the shared RRB NTPC catalog with its own `undergraduate-2025-…` URLs.
+
+```bash
+npm run import:dry -- data/RRB-NTPC-UG-CBT1-CEN-06-2024-Clean
+npm run import -- data/RRB-NTPC-UG-CBT1-CEN-06-2024-Clean --publish
+```
+
+The extra Undergraduate PYQs filter appears on the RRB NTPC hub when the catalog includes published UG papers. The normal import updates UG paper keys. `--replace-ntpc` remains reserved for the Graduate 2026 collection.
+
 ---
 
 ## 4. Cloudflare Workers, Hyperdrive & Zone Rules
