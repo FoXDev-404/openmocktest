@@ -37,7 +37,9 @@ function countQuestion(counts: Counts, selected: unknown, answer: OptionIndex) {
 function summarize({ total, right, wrong }: Counts, marks: Marks) {
   const attempted = right + wrong;
   // Score each group from its raw counts so recurring penalties are rounded only once.
-  const netMarks = Number((right * marks.correct - wrong * marks.wrong).toFixed(2)) || 0;
+  const usesExactThirds = marks.correct === 1 && (marks.wrong === 1 / 3 || marks.wrong === 0.3333333333);
+  const rawScore = usesExactThirds ? (3 * right - wrong) / 3 : right * marks.correct - wrong * marks.wrong;
+  const netMarks = Number(rawScore.toFixed(2)) || 0;
   return {
     total, right, wrong, attempted, unattempted: total - attempted, netMarks,
     maxMarks: Number((total * marks.correct).toFixed(2)),

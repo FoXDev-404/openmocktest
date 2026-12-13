@@ -137,8 +137,8 @@ order by table_name, grantee, privilege_type;
 ### Current Temporary Setup (In-Repo `public/images/` Until R2 Billing Is Enabled)
 
 Cloudflare R2 currently returns API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account. Until R2 billing is enabled:
-- Only the **262 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers are stored in-repo under `public/images/<folder>/qNNN.png` (the unused PNGs from `data/` are excluded to keep Worker asset count lean).
-- `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` is set to `https://openmocktest.rajpal010304.workers.dev` (update to `https://openmocktest.com` once the custom domain is attached) so image URLs resolve directly from the Worker's static `ASSETS` binding at `/images/<folder>/qNNN.png`.
+- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers are mirrored from the enriched dataset into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
+- Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin.
 
 ### Target Production Cloudflare R2 Setup (Once Billing Is Enabled)
 
@@ -157,14 +157,14 @@ Cloudflare R2 currently returns API error `10042` (*"Please enable R2 through th
 
 ### Dataset Import (`npm run import`)
 
-Ensure `0001_init.sql` and `0002_ntpc_language_and_precision.sql` are applied, the `rrb-ntpc` row exists in `exams`, `DATABASE_URL` (port `6543`) and `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` are set, and run:
+Ensure `0001_init.sql` and `0002_ntpc_language_and_precision.sql` are applied, the `rrb-ntpc` row exists in `exams`, and `DATABASE_URL` is set. The default input is `data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean`. Only the files under `papers/English/` and `papers/Hindi/` are used as import inputs.
 
 ```bash
-# 1. Preflight check (validates 48 papers, 4,800 questions, 262 unique image assets)
-npm run import:dry -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed
+# 1. Preflight check (validates 48 papers, 4,800 questions, 12 diagrams)
+npm run import:dry -- --replace-ntpc
 
 # 2. Import as drafts first to inspect chapters before going live
-npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed
+npm run import
 ```
 
 > [!WARNING]
@@ -173,11 +173,13 @@ npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed
 > - The reviewed CEN 06/2025 practice edition records 1,632 edits and 4 same-topic replacements and is a practice edition, not an official answer key.
 > - Seed at least 3 published questions per IST day in `daily_quizzes` and an English passage in `typing_passages` so `/daily-quiz/`, `/typing-tool/`, and home practice widgets have live data at launch.
 
-Once reviewed, publish and trigger tag revalidation (`catalog` + `mock:<slug>` via `POST $NEXT_PUBLIC_SITE_URL/api/admin/revalidate`):
+For an existing deployment, check that the 12 retained keys are available on the configured asset host. Publish the replacement and refresh paper entries before deploying the Worker build that drops the old images.
 
 ```bash
-npm run import -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed --publish
+npm run import -- --publish --replace-ntpc
 ```
+
+`--replace-ntpc` verifies the complete collection, updates retained IDs and paper memberships in a single transaction, and removes obsolete rows in the NTPC 2026 shift namespace. Saved attempts, bookmarks, other paper links and daily quizzes protect referenced rows. The transaction rolls back if an obsolete row still has a protected reference. With `NEXT_PUBLIC_SITE_URL` and `ADMIN_IMPORT_SECRET` set, the importer refreshes the KV values for updated papers and deletes the keys for retired papers. A cache failure reports the affected slugs after the database transaction commits. Verify the refreshed payloads before deploying the new asset manifest. For a separate image bucket, remove only the superseded keys in that collection after the payloads are refreshed.
 
 ---
 

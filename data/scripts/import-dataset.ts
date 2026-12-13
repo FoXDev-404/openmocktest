@@ -1,35 +1,41 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, like, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '@/db/client';
 import {
   chapters,
+  dailyQuizzes,
   examSections,
   exams,
   mockTestQuestions,
   mockTests,
   questions,
+  testAttempts,
 } from '@/db/schema';
 import { adaptNtpcPaper, type AdaptedNtpcPaper } from '@/lib/dataset-adapter';
 import { validateDataset } from '@/lib/validators/dataset';
 import type { SubjectKey } from '@/types/domain';
 
-const DEFAULT_DATASET = 'data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed';
-const SOURCE_PAPER_PATH = /^papers[\\/](English|Hindi)[\\/].+\.json$/i;
+const DEFAULT_DATASET = 'data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean';
+const SOURCE_PAPER_PATH = /^papers[\\/](English|Hindi)[\\/][^\\/]+\.json$/i;
+const NTPC_SHIFT_PREFIX = 'rrb-ntpc-graduate-2026-';
 
 type CliOptions = {
   dryRun: boolean;
   publish: boolean;
+  replaceNtpc: boolean;
   inputPath: string;
 };
 
 function parseArgs(args: string[]): CliOptions {
   const dryRun = args.includes('--dry-run');
   const publish = args.includes('--publish');
+  const replaceNtpc = args.includes('--replace-ntpc');
   const inputPath = args.find((arg) => !arg.startsWith('-')) ?? DEFAULT_DATASET;
   if (dryRun && publish) throw new Error('--dry-run and --publish cannot be used together.');
-  return { dryRun, publish, inputPath };
+  if (replaceNtpc && !dryRun && !publish) throw new Error('--replace-ntpc requires --publish or --dry-run.');
+  return { dryRun, publish, replaceNtpc, inputPath };
 }
 
 async function findDatasetRoot(startPath: string): Promise<string | null> {
@@ -78,6 +84,26 @@ function checkImagePath(root: string, imageKey: string): void {
   const fromRoot = relative(root, fullPath);
   if (fromRoot.startsWith(`..${sep}`) || fromRoot === '..' || !existsSync(fullPath)) {
     throw new Error(`Image referenced by the dataset is missing or outside its root: ${imageKey}`);
+  }
+}
+
+function validateNtpcReplacement(papers: readonly AdaptedNtpcPaper[], imageCount: number) {
+  const shiftLanguages = new Map<string, Set<string>>();
+  for (const { dataset, language } of papers) {
+    const slug = dataset.test.slug;
+    if (dataset.exam_slug !== 'rrb-ntpc' || dataset.test.kind !== 'pyq_shift' || !language
+      || !/^rrb-ntpc-graduate-2026-\d{2}-\d{2}-shift-[1-3]-(?:en|hi)$/.test(slug)
+      || !slug.endsWith(`-${language}`) || dataset.questions.length !== 100
+      || dataset.questions.some((question) => !question.external_id.startsWith(`${slug}-`))) {
+      throw new Error(`--replace-ntpc requires a complete native 2026 NTPC shift collection. Unexpected paper: ${slug}.`);
+    }
+    const shift = slug.slice(0, -3);
+    const languages = shiftLanguages.get(shift) ?? new Set<string>();
+    languages.add(language);
+    shiftLanguages.set(shift, languages);
+  }
+  if (papers.length !== 48 || shiftLanguages.size !== 24 || [...shiftLanguages.values()].some((pair) => pair.size !== 2) || imageCount !== 12) {
+    throw new Error('--replace-ntpc requires 24 English/Hindi shift pairs with 100 questions each and exactly 12 diagrams.');
   }
 }
 
@@ -211,8 +237,9 @@ async function importPapers(
   db: ReturnType<typeof createDb>,
   papers: readonly AdaptedNtpcPaper[],
   publish: boolean,
-): Promise<void> {
-  await db.transaction(async (tx) => {
+  replaceNtpc: boolean,
+): Promise<string[]> {
+  return db.transaction(async (tx) => {
     const [exam] = await tx.select({ id: exams.id })
       .from(exams)
       .where(eq(exams.slug, papers[0]?.dataset.exam_slug ?? 'rrb-ntpc'))
@@ -383,6 +410,35 @@ async function importPapers(
       });
       await tx.insert(mockTestQuestions).values(links);
     }
+
+    if (!replaceNtpc) return [];
+
+    const incomingTests = new Set(papers.map(({ dataset }) => dataset.test.slug));
+    const shifts = await tx.select({ id: mockTests.id, slug: mockTests.slug }).from(mockTests)
+      .where(and(eq(mockTests.examId, exam.id), eq(mockTests.kind, 'pyq_shift'), like(mockTests.slug, `${NTPC_SHIFT_PREFIX}%`)));
+    const retiredTests = shifts.filter(({ slug }) => !incomingTests.has(slug));
+    if (retiredTests.length) {
+      // Existing attempt foreign keys prevent removal of a paper with saved attempts.
+      await tx.delete(mockTests).where(inArray(mockTests.id, retiredTests.map(({ id }) => id)));
+    }
+
+    const incomingQuestions = new Set(papers.flatMap(({ dataset }) => dataset.questions.map((question) => question.external_id)));
+    const previousQuestions = await tx.select({ id: questions.id, externalId: questions.externalId }).from(questions)
+      .where(like(questions.externalId, `${NTPC_SHIFT_PREFIX}%`));
+    const retiredQuestionIds = previousQuestions.filter(({ externalId }) => !incomingQuestions.has(externalId)).map(({ id }) => id);
+    if (retiredQuestionIds.length) {
+      const ids = sql.join(retiredQuestionIds.map((id) => sql`${id}`), sql`, `);
+      const used = await tx.execute(sql`
+        select 1 from ${testAttempts} where ${testAttempts.responsesJson} ?| array[${ids}]::text[]
+        union all
+        select 1 from ${dailyQuizzes} where ${dailyQuizzes.questionIds} && array[${ids}]::uuid[]
+        limit 1
+      `);
+      if (used.length) throw new Error('A retired NTPC question is referenced by saved attempts or a daily quiz. The replacement was rolled back.');
+      // Remaining question foreign keys protect bookmarks and other tests, including drills.
+      await tx.delete(questions).where(inArray(questions.id, retiredQuestionIds));
+    }
+    return retiredTests.map(({ slug }) => slug);
   });
 }
 
@@ -397,6 +453,7 @@ async function main() {
   const imageBaseUrl = process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL;
   const papers = await loadPapers(root, files, imageBaseUrl);
   const collection = validateCollection(papers);
+  if (options.replaceNtpc) validateNtpcReplacement(papers, collection.imageKeys.size);
 
   console.info(`Preflight passed: ${papers.length} papers, ${collection.questionCount} questions, ${collection.imageKeys.size} unique image assets.`);
   if (papers.some((paper) => paper.language !== null)) {
@@ -405,23 +462,20 @@ async function main() {
 
   if (options.dryRun) {
     console.info('Dry run only: no database writes performed.');
-    if (collection.imageKeys.size && !imageBaseUrl) {
-      console.info('Image URLs are not configured; upload the referenced assets to R2 and set NEXT_PUBLIC_R2_PUBLIC_BASE_URL before importing.');
-    } else if (collection.imageKeys.size) {
-      console.info('Image files exist locally; this preflight does not verify that they have been uploaded to R2.');
+    if (collection.imageKeys.size) {
+      console.info(imageBaseUrl
+        ? 'Image files exist locally. This preflight does not check the configured image host.'
+        : 'Image files exist locally and will use the bundled /images paths.');
     }
     return;
   }
 
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required for a real import.');
-  if (collection.imageKeys.size && !imageBaseUrl) {
-    throw new Error('NEXT_PUBLIC_R2_PUBLIC_BASE_URL is required to import papers that reference images.');
-  }
-
   const db = createDb(databaseUrl);
+  let retiredSlugs: string[];
   try {
-    await importPapers(db, papers, options.publish);
+    retiredSlugs = await importPapers(db, papers, options.publish, options.replaceNtpc);
   } finally {
     await db.$client.end();
   }
@@ -433,22 +487,32 @@ async function main() {
     console.warn('Set NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET to revalidate the imported catalog and paper caches.');
     return;
   }
-  const revalidateUrl = new URL('/api/admin/revalidate', siteUrl);
-  const results = await Promise.all(papers.map(async ({ dataset }) => {
-    const response = await fetch(revalidateUrl, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-admin-secret': adminSecret,
-      },
-      body: JSON.stringify({ tags: ['catalog', `mock:${dataset.test.slug}`] }),
-    });
-    if (!response.ok) {
-      throw new Error(`Cache revalidation failed for ${dataset.test.slug} (HTTP ${response.status}).`);
-    }
-    return dataset.test.slug;
-  }));
-  console.info(`Revalidated cache tags for ${results.length} papers.`);
+  const revalidateUrl = new URL('/api/admin/revalidate/', siteUrl);
+  const slugs = [...papers.map(({ dataset }) => dataset.test.slug), ...retiredSlugs];
+  const failedSlugs: string[] = [];
+  for (let offset = 0; offset < slugs.length; offset += 3) {
+    await Promise.all(slugs.slice(offset, offset + 3).map(async (slug) => {
+      try {
+        const response = await fetch(revalidateUrl, {
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(20_000),
+          headers: {
+            'content-type': 'application/json',
+            'x-admin-secret': adminSecret,
+          },
+          body: JSON.stringify({ tags: ['catalog', `mock:${slug}`] }),
+        });
+        if (!response.ok) failedSlugs.push(`${slug} (HTTP ${response.status})`);
+      } catch {
+        failedSlugs.push(`${slug} (request failed)`);
+      }
+    }));
+  }
+  if (failedSlugs.length) {
+    throw new Error(`Database import committed. Retry cache revalidation for: ${failedSlugs.join(', ')}`);
+  }
+  console.info(`Revalidated cache tags for ${slugs.length} papers.`);
 }
 
 main().catch((error: unknown) => {

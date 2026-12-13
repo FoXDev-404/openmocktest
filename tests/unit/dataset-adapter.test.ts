@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { adaptNtpcPaper } from '@/lib/dataset-adapter';
+import { reflowQuestionProse } from '@/lib/question-prose';
 import { validateDataset } from '@/lib/validators/dataset';
 
 const datasetRoot = resolve(
   process.cwd(),
   'data',
-  'RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed',
+  'RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean',
 );
 
 function readPaper(language: 'English' | 'Hindi', filename: string): unknown {
@@ -37,5 +38,34 @@ describe('NTPC dataset adapter', () => {
     expect(first?.text[language === 'en' ? 'hi' : 'en']).toBeNull();
     expect(adapted.dataset.test.marks_wrong).toBe(0.3333333333);
     expect(validateDataset(adapted.dataset).success).toBe(true);
+  });
+
+  it('keeps intentional breaks and literal inequalities as safe text', () => {
+    const source = readPaper('English', 'rrb-ntpc-graduate-2026-03-16-shift-1-en.json') as {
+      questions: Array<{ en: { question: string; options: string[]; explanation: string } }>;
+    };
+    const record = source.questions[0]?.en;
+    if (!record) throw new Error('Missing fixture question');
+    record.question = 'Compare T<M and A&gt;B<br>then choose one.';
+    record.options[0] = 'Answer one<BR />or answer two';
+    record.explanation = 'Core Concept: T<M<br>Step-by-Step Solution: A>B<br>Why Other Options Are Incorrect: <img src=x onerror=alert(1)>';
+    const validated = validateDataset(adaptNtpcPaper(source).dataset);
+    expect(validated.success).toBe(true);
+    const q = validated.data?.questions[0];
+    expect(reflowQuestionProse(q?.text.en ?? '')).toBe('<p>Compare T&lt;M and A&gt;B<br />then choose one.</p>');
+    expect(reflowQuestionProse(q?.options.en?.[0] ?? '')).toBe('<p>Answer one<br />or answer two</p>');
+    expect(q?.explanation?.en).toContain('Incorrect: &lt;img src=x onerror=alert(1)&gt;');
+  });
+
+  it('serves a retained diagram from bundled assets or the configured image host', () => {
+    const source = readPaper('English', 'rrb-ntpc-graduate-2026-03-16-shift-3-en.json');
+    const image = '/images/rrb-ntpc-graduate-2026-03-16-shift-3-en/q094.png';
+    const bundled = validateDataset(adaptNtpcPaper(source).dataset);
+    expect(bundled.success).toBe(true);
+    expect(bundled.data?.questions[93]?.image_url).toBe(image);
+    const host = 'https://images.example.test';
+    const remote = validateDataset(adaptNtpcPaper(source, host).dataset, host);
+    expect(remote.success).toBe(true);
+    expect(remote.data?.questions[93]?.image_url).toBe(host + image);
   });
 });

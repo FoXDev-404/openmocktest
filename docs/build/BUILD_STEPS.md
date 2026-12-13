@@ -224,10 +224,12 @@ select tablename, policyname, roles, cmd from pg_policies where schemaname='publ
 ```
 
 **Build**
-- `src/lib/validators/dataset.ts` (zod). Reject with a list of `path: message` errors. Rules: exactly 4 options per language present; `correct_index` 0..3; `external_id` unique in file; every `section` and `chapter_slug` exists; per-section counts match `count` (per variant when `variants` is set); `part_d_variant` only in sections with `variants`; `image_url` must be https on the R2 host; Hindi optional except where the section's subject is `hindi`.
+- `src/lib/validators/dataset.ts` (zod). Reject with a list of `path: message` errors. Rules: exactly 4 options per language present; `correct_index` 0..3; `external_id` unique in file; every `section` and `chapter_slug` exists; per-section counts match `count` (per variant when `variants` is set); `part_d_variant` only in sections with `variants`; `image_url` must use HTTPS on the configured image host or a bundled NTPC diagram path; Hindi optional except where the section's subject is `hindi`.
 - `src/lib/sanitize.ts`: sanitize-html with the AGENTS.md allow-list, applied to text, options, passage, explanation.
 - `data/scripts/import-dataset.ts` (run with `tsx`): accepts one normalized v1 JSON file or the CEN 06/2025 NTPC dataset folder. Folder mode validates every native paper, preserves source order and answer indices, keeps English and Hindi papers separate, and imports the collection in one transaction. Upsert chapters by slug and questions by `external_id`; rebuild `mock_test_questions` in source order. New imports are drafts unless `--publish` is supplied. The old sample dataset under `data/datasets/` was removed; its validator fixture is now `tests/fixtures/valid-dataset.json`.
 - The NTPC adapter stores a paper's fixed language on `mock_tests`, permits question content to be null for the other language, and stores the one-third penalty at 10 decimal places. Apply `src/db/migrations/0002_ntpc_language_and_precision.sql` before importing.
+- The enriched NTPC edition treats source fields as text with deliberate `<br>` breaks. The adapter escapes markup and preserves comparison signs, then passes the result through the existing sanitizer. Grading calculates the +1 and −1/3 score in integer thirds before rounding it for the scorecard and stored result.
+- `--replace-ntpc` validates the 24 English/Hindi shift pairs and purges obsolete rows in the collection transaction while keeping matching UUIDs and protected references. The post-import revalidation refreshes updated paper keys and evicts retired keys.
 - After a real import, call `POST $NEXT_PUBLIC_SITE_URL/api/admin/revalidate` (header `x-admin-secret`) with tags `catalog` and `mock:<slug>`. If the env is missing, warn and continue.
 - `src/app/api/admin/revalidate/route.ts`: constant-time secret check, then `revalidateTag`. The only admin route; it keeps sanitize-html and the importer out of the Worker bundle.
 - `tests/fixtures/valid-dataset.json`: a minimal test-only normalized dataset; it is not published/imported.
@@ -235,7 +237,7 @@ select tablename, policyname, roles, cmd from pg_policies where schemaname='publ
 
 **Verify**
 ```bash
-npm run test && npm run import:dry -- data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Manually-Reviewed && npm run typecheck
+npm run test && npm run import:dry -- --replace-ntpc && npm run typecheck
 ```
 
 ---

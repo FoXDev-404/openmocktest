@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "rrb-ntpc-graduate",
+  "test_slug": "rrb-ntpc-graduate-2026-03-22-shift-1-en",
+  "test_type": "full_pyq",
+  "title_en": "RRB NTPC Graduate CBT-1 | 22 Mar 2026 | Shift 1 | English",
+  "title_hi": "आरआरबी एनटीपीसी स्नातक CBT-1 | 2026-03-22 | शिफ्ट 1 | अंग्रेज़ी",
+  "total_questions": 100,
+  "duration_minutes": 90,
+  "marks_correct": 1.0,
+  "marks_wrong": 0.3333333333333333,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-03-22",
+  "exam_shift_label": "22 Mar 2026 — 9:00 AM (Shift-1)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "C",
+      "chapter_slug": "sports-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following teams secured the table tennis ITTF<br>Mixed Team World Cup title in December 2025 after<br>emerging victorious in the final at Chengdu?",
+        "options": [
+          "Republic of Korea",
+          "People’s Republic of China",
+          "Germany",
+          "Japan"
+        ],
+        "explanation": "Core Concept: The ITTF Mixed Team World Cup is an annual international table tennis tournament featuring national teams competing in combined men's, women's, and mixed matches, hosted in Chengdu, China.<br><br>Step-by-Step Solution:<br>1. Identify the winner of the December 2025 ITTF Mixed Team World Cup final held in Chengdu.<br>2. The People's Republic of China won the final to secure the ITTF Mixed Team World Cup title in December 2025.<br>3. Therefore, option B (People's Republic of China) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Republic of Korea): Competed in the tournament but did not win the December 2025 final.<br>C (Germany): Did not lift the 2025 Chengdu Mixed Team World Cup trophy.<br>D (Japan): Finished behind China and did not win the December 2025 final."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the given letter-number clusters will replace the<br>question mark (?) in the following series to make it logically<br>complete?<br>NVA 7 KSX 14 HPU 21 EMR 28 ?",
+        "options": [
+          "WPF 37",
+          "LST 40",
+          "NDP 35",
+          "BJO 35"
+        ],
+        "explanation": "Core Concept: In alphanumeric series, decode the letter shifts (A = 1 to Z = 26, wrapping cyclically around A and Z) and the number progression separately.<br><br>Step-by-Step Solution:<br>1. Check the number pattern: 7, 14, 21, 28. Each number increases by +7, so the next number is 28 + 7 = 35.<br>2. Check the first letter pattern: N (14) -> K (11) -> H (8) -> E (5). Each moves backward by 3, so E (5) − 3 = 2 = B.<br>3. Check the second letter pattern: V (22) -> S (19) -> P (16) -> M (13). Each moves backward by 3, so M (13) − 3 = 10 = J.<br>4. Check the third letter pattern: A (1) -> X (24) -> U (21) -> R (18). Each moves backward by 3 (wrapping cyclically from A to X), so R (18) − 3 = 15 = O.<br>5. Combining the letters and number gives BJO 35, so option D is correct.<br><br>Why Other Options Are Incorrect:<br>A (WPF 37): Neither the letters (WPF) nor the number (37 instead of 35) follow the −3 and +7 rules.<br>B (LST 40): Both the letters and the number (40) violate the established pattern.<br>C (NDP 35): The number 35 is right, but the letters NDP do not result from shifting EMR back by 3."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "B",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Two pipes can fill a cistern in 24 minutes and 36 minutes,<br>respectively. A third pipe can empty it in 18 minutes. If all<br>three are opened together, how long will it take to fill the<br>tank?",
+        "options": [
+          "108 minutes",
+          "144 minutes",
+          "60 minutes",
+          "72 minutes"
+        ],
+        "explanation": "Core Concept: In Pipes and Cisterns problems, treat filling pipes as positive work rates (+1/time) and emptying pipes as negative work rates (−1/time). Add the rates to find the net 1-minute rate, then take its reciprocal for the total time.<br><br>Step-by-Step Solution:<br>1. Write the 1-minute work rate of each pipe:<br>- First filling pipe = +1/24 of the tank per minute.<br>- Second filling pipe = +1/36 of the tank per minute.<br>- Third emptying pipe = −1/18 of the tank per minute.<br>2. Add all three rates together using LCM(24, 36, 18) = 72:<br>Net rate = 1/24 + 1/36 − 1/18 = (3 + 2 − 4) / 72 = 1/72 of the tank per minute.<br>3. Since 1/72 of the tank fills every minute, the complete tank takes 72 minutes to fill.<br>4. Therefore, option D (72 minutes) is correct.<br><br>Why Other Options Are Incorrect:<br>A (108 minutes): Would require a net rate of 1/108 per minute instead of 1/72.<br>B (144 minutes): Double the actual filling time of 72 minutes.<br>C (60 minutes): Faster than the actual net rate of 1/72 per minute."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "B",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "100 men have provisions for 26 days. If 48 men have left,<br>for how many days the same provisions would last for the<br>remaining men?",
+        "options": [
+          "50",
+          "54",
+          "52",
+          "48"
+        ],
+        "explanation": "Core Concept: Food provisions follow inverse proportion: Total Provisions = Number of Men × Number of Days (man-days). When fewer men remain, the same total food lasts proportionally longer.<br><br>Step-by-Step Solution:<br>1. Calculate total available provisions in person-days: 100 men × 26 days = 2,600 person-days.<br>2. Find the number of remaining men after 48 leave: 100 − 48 = 52 men.<br>3. Divide total person-days by the remaining men: Days = 2,600 / 52 = 50 days (since 52 × 5 = 260, so 52 × 50 = 2,600).<br>4. Therefore, option A (50) is correct.<br><br>Why Other Options Are Incorrect:<br>B (54): 52 × 54 = 2,808 person-days, exceeding the available 2,600.<br>C (52): 52 × 52 = 2,704 person-days, exceeding 2,600.<br>D (48): 52 × 48 = 2,496 person-days, which does not use up all 2,600 person-days."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "B",
+      "chapter_slug": "standard-deviation",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The population standard deviation of 7 consecutive integers with<br>mean 0 is _______.",
+        "options": [
+          "0",
+          "2",
+          "1",
+          "3"
+        ],
+        "explanation": "Core Concept: Population standard deviation measures how spread out values are around their mean: find each value's squared deviation from the mean, take their average (population variance), and then take the square root.<br><br>Step-by-Step Solution:<br>1. For 7 consecutive integers to have a mean of 0, 0 must be the exact middle (4th) integer, with 3 integers below it and 3 above it: −3, −2, −1, 0, 1, 2, 3.<br>2. Since the mean is 0, the squared deviation of each integer x is simply x²:<br>(−3)² = 9, (−2)² = 4, (−1)² = 1, 0² = 0, 1² = 1, 2² = 4, 3² = 9.<br>3. Sum the squared deviations: 9 + 4 + 1 + 0 + 1 + 4 + 9 = 28.<br>4. Divide by N = 7 to get population variance: 28 / 7 = 4.<br>5. Take the square root to get population standard deviation: √4 = 2.<br>6. Therefore, option B (2) is correct.<br><br>Why Other Options Are Incorrect:<br>A (0): A standard deviation of 0 occurs only when all numbers are identical; here the integers vary from −3 to 3.<br>C (1): 1² = 1 is much smaller than the true variance of 4.<br>D (3): 3 is the maximum distance from the mean, not the root-mean-square deviation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "C",
+      "chapter_slug": "world-heritage-sites",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The Taj Mahal, a UNESCO World Heritage Site, is located in<br>which Indian State/UT?",
+        "options": [
+          "Uttar Pradesh",
+          "Rajasthan",
+          "Madhya Pradesh",
+          "Delhi"
+        ],
+        "explanation": "Core Concept: The Taj Mahal is an iconic 17th-century white marble mausoleum commissioned by Mughal emperor Shah Jahan on the banks of the Yamuna River, designated a UNESCO World Heritage Site in 1983.<br><br>Step-by-Step Solution:<br>1. Identify the city and state where the Taj Mahal is situated.<br>2. The Taj Mahal is located in Agra, which is a major historical city in the state of Uttar Pradesh.<br>3. Therefore, option A (Uttar Pradesh) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Rajasthan): Borders Uttar Pradesh near Agra, but Agra itself is in Uttar Pradesh.<br>C (Madhya Pradesh): Located south of Uttar Pradesh; does not contain Agra or the Taj Mahal.<br>D (Delhi): Lies roughly 200 km northwest of Agra; Delhi houses monuments like the Red Fort and Humayun's Tomb, not the Taj Mahal."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "C",
+      "chapter_slug": "information-technology-law",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "As of December 2025, which Indian rules set due-diligence obligations for online intermediaries, including provisions about content harmful to children?",
+        "options": [
+          "Information Technology (Intermediary Guidelines<br>and Digital Media Ethics Code) Rules, 2021",
+          "Digital Services Regulation Act, 2024",
+          "Child Protection Online Policy, 2020",
+          "National Child Safety Protocol, 2022"
+        ],
+        "explanation": "Core Concept: Under India's Information Technology Act, 2000, the central government notifies subordinate rules that define legal due-diligence obligations, content takedown duties, and grievance redressal for online platforms (intermediaries).<br><br>Step-by-Step Solution:<br>1. Identify the active Indian legal rules governing online intermediaries as of December 2025.<br>2. The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 specify due-diligence requirements for social media and other online intermediaries, including obligations regarding prohibited content and content harmful to children.<br>3. Therefore, option A is correct.<br><br>Why Other Options Are Incorrect:<br>B (Digital Services Regulation Act, 2024): No such Indian statute exists (it sounds like a distractor modeled on the EU's Digital Services Act).<br>C (Child Protection Online Policy, 2020): Not the statutory intermediary due-diligence rules in India.<br>D (National Child Safety Protocol, 2022): A distractor name, not the IT intermediary regulation."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "What should come in place of ‘?’ in the given series?<br>111 110 106 97 81 ?",
+        "options": [
+          "74",
+          "57",
+          "56",
+          "73"
+        ],
+        "explanation": "Core Concept: In decreasing number series, calculate the difference between consecutive terms to spot standard sequences like consecutive squares (1², 2², 3², 4², 5²).<br><br>Step-by-Step Solution:<br>1. Find the drops between consecutive terms in 111, 110, 106, 97, 81:<br>- 111 − 110 = 1 = 1²<br>- 110 − 106 = 4 = 2²<br>- 106 − 97 = 9 = 3²<br>- 97 − 81 = 16 = 4²<br>2. Each step subtracts the next consecutive perfect square.<br>3. The next square to subtract is 5² = 25.<br>4. Subtract 25 from 81: 81 − 25 = 56.<br>5. Therefore, option C (56) is correct.<br><br>Why Other Options Are Incorrect:<br>A (74): Subtracts only 7 instead of 25.<br>B (57): Subtracts 24 instead of 5² = 25.<br>D (73): Subtracts only 8 instead of 25."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "data-sufficiency",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In this question, a question is followed by two statements<br>numbered (I) and (II). You have to decide whether the data<br>provided in the statements are sufficient to answer the<br>question. Read both the statements and decide the<br>appropriate answer.<br>Q. Five boxes – Box-A, Box-B, Box-C, Box-D, and Box-E –<br>have different weights.<br>Which box is the second heaviest?<br>(I) Box-C is heavier than Box-A and Box-B but lighter than<br>Box-D.<br>(II) Box-E is heavier than Box-C but lighter than Box-D.",
+        "options": [
+          "Both statements I and II together (and not<br>statement I alone or statement II alone) are<br>sufficient to answer the question",
+          "Data in Statement I alone is sufficient to answer the<br>question while data in Statement II is not",
+          "Data in Statement II alone is sufficient to answer the<br>question while data in Statement I is not",
+          "Both statements I and II together are NOT sufficient to<br>answer the question"
+        ],
+        "explanation": "Core Concept: In Data Sufficiency ranking questions, check Statement I alone and Statement II alone first. Only if neither statement uniquely identifies the answer by itself should you combine both statements.<br><br>Step-by-Step Solution:<br>1. Check Statement I alone: Box-C is heavier than Box-A and Box-B, and lighter than Box-D -> D > C > (A, B). Box-E is not mentioned at all, so E could be heavier than D, between D and C, or lighter than C. Thus Statement I alone is NOT sufficient.<br>2. Check Statement II alone: Box-E is heavier than Box-C and lighter than Box-D -> D > E > C. Box-A and Box-B are not mentioned, so either could be heavier than D or E. Thus Statement II alone is NOT sufficient.<br>3. Combine Statements I and II:<br>- From I: C is heavier than both A and B (C > A, B).<br>- From II: D > E > C.<br>- Putting them together gives the full top order: D > E > C > (A, B).<br>- Box-D is the heaviest and Box-E is definitely the second heaviest.<br>4. Since both statements together are required and sufficient, option A is correct.<br><br>Why Other Options Are Incorrect:<br>B: Statement I omits Box-E completely, so it cannot determine the second heaviest box alone.<br>C: Statement II omits Box-A and Box-B, so it cannot determine the second heaviest box alone.<br>D: Combining both statements uniquely fixes D as heaviest and E as second heaviest."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the given statements and conclusions carefully.<br>Assuming that the information given in the statements is<br>true, even if it appears to be at variance with commonly<br>known facts, decide which of the given conclusions<br>logically follow(s) from the statements.<br>Statements:<br>All crabs are bats. All bats are wigs. All wigs are dogs.<br>At least one bat exists.<br>Conclusions:<br>(I) All crabs are dogs.<br>(II) Some dogs are bats.",
+        "options": [
+          "Neither conclusion (I) nor (II) follows",
+          "Only conclusion (II) follows",
+          "Both conclusions (I) and (II) follow",
+          "Only conclusion (I) follows"
+        ],
+        "explanation": "Core Concept: In syllogisms with nested 'All' statements (All A are B, All B are C, All C are D), draw concentric circles from innermost (Crabs) to outermost (Dogs). Any inner circle is completely inside every outer circle, and whenever an inner group is non-empty, 'Some outer are inner' is guaranteed.<br><br>Step-by-Step Solution:<br>1. Build the inclusion chain from the statements:<br>Crabs ⊂ Bats ⊂ Wigs ⊂ Dogs (and we are explicitly told at least one bat exists).<br>2. Check Conclusion (I): All crabs are dogs. Since Crabs are inside Bats, Bats are inside Wigs, and Wigs are inside Dogs, every crab is definitely a dog. Conclusion (I) FOLLOWS.<br>3. Check Conclusion (II): Some dogs are bats. Since all bats are dogs and at least one bat exists, there is definitely at least one dog that is a bat. Conclusion (II) FOLLOWS.<br>4. Both conclusions follow, so option C is correct.<br><br>Why Other Options Are Incorrect:<br>A: Both conclusions are logically guaranteed by the nested chain and existence of bats.<br>B: Incorrectly rejects Conclusion (I), which follows directly by transitivity of 'All'.<br>D: Incorrectly rejects Conclusion (II), which follows directly from 'All bats are dogs' and 'At least one bat exists'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "C",
+      "chapter_slug": "european-powers-in-india",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which event in 1622 ended Portuguese control of a major port at the entrance to the Persian Gulf?",
+        "options": [
+          "Battle of Plassey (1757)",
+          "Establishment of Madras by the English (1639)",
+          "Treaty of Aix-la-Chapelle (1748)",
+          "Anglo-Persian capture of Hormuz (1622)"
+        ],
+        "explanation": "Core Concept: During the early 17th century, European trading powers competed for control of maritime chokepoints in the Indian Ocean and Persian Gulf. Hormuz Island controlled the narrow Strait of Hormuz at the entrance to the Persian Gulf.<br><br>Step-by-Step Solution:<br>1. Notice both the year (1622) and the geographic clue (a major port at the entrance to the Persian Gulf controlled by the Portuguese).<br>2. In 1622, a joint force of the English East India Company and Safavid Persia captured Hormuz, ending over a century of Portuguese dominance over that key Persian Gulf port.<br>3. Therefore, option D (Anglo-Persian capture of Hormuz (1622)) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Battle of Plassey (1757)): Fought in Bengal in 1757 between the British East India Company and Nawab Siraj-ud-Daulah, unrelated to 1622 or the Persian Gulf.<br>B (Establishment of Madras by the English (1639)): Occurred in 1639 on India's Coromandel Coast, not in 1622 in the Persian Gulf.<br>C (Treaty of Aix-la-Chapelle (1748)): A 1748 European peace treaty that ended the First Carnatic War in India, not a 1622 Persian Gulf event."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "box-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Six boxes, A, B, C, D, E and F are kept one over the other<br>but not necessarily in the same order. F is placed third from<br>the top. Only two boxes are kept between F and D. A is kept<br>above F but somewhere below E. C is not kept at the<br>second place from the bottom. How many boxes are kept<br>between A and B?",
+        "options": [
+          "Two",
+          "Three",
+          "One",
+          "Four"
+        ],
+        "explanation": "Core Concept: In vertical box-stacking puzzles, number the positions from 1 (top) to 6 (bottom), lock in fixed positions first, and eliminate impossible slots using negative clues.<br><br>Step-by-Step Solution:<br>1. F is placed third from the top -> Position 3 = F.<br>2. Only two boxes are kept between F (3) and D: there are only two positions above 3 (1 and 2), so D cannot be above F. Counting two boxes below 3 (Positions 4 and 5) places D at Position 6 (bottom).<br>3. A is kept above F (Position 3) but somewhere below E: the only two spots above 3 are Positions 1 and 2, so Position 1 = E and Position 2 = A.<br>4. Now Positions 4 and 5 remain for B and C. 'Second place from the bottom' is Position 5. Since C is not at Position 5, Position 4 = C and Position 5 = B.<br>5. Complete order from top (1) to bottom (6): 1-E, 2-A, 3-F, 4-C, 5-B, 6-D.<br>6. Count the boxes between A (Position 2) and B (Position 5): F (Position 3) and C (Position 4) — a total of 2 boxes. Therefore, option A (Two) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Three): Three boxes (F, C, B) are between A and D, not between A and B.<br>C (One): Only one box (F) is between A and C, not between A and B.<br>D (Four): Four boxes sit between E (1) and D (6), not between A and B."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "letter-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following letter-clusters should replace # and<br>% so that the pattern and relationship followed between<br>the letter-cluster pair on the left side of :: is the same as<br>that on the right side of :: ?<br># : POM :: LKI : %",
+        "options": [
+          "# = TJQ , % = HFL",
+          "# = SRP , % = GFE",
+          "# = TSQ , % = HGE",
+          "# = RTP , % = GFM"
+        ],
+        "explanation": "Core Concept: In double-blank letter analogies (# : POM :: LKI : %), the same consistent alphabetical shift must turn # into POM and LKI into %.<br><br>Step-by-Step Solution:<br>1. Test a −4 shift on LKI to find %:<br>- L (12) − 4 = H (8)<br>- K (11) − 4 = G (7)<br>- I (9) − 4 = E (5)<br>So % = HGE.<br>2. Reverse the rule (+4) on POM to find # so that # -> POM also uses −4:<br>- P (16) + 4 = T (20)<br>- O (15) + 4 = S (19)<br>- M (13) + 4 = Q (17)<br>So # = TSQ.<br>3. Check both pairs: TSQ (−4) = POM and LKI (−4) = HGE. Both match Option C exactly.<br>4. Therefore, option C (# = TSQ , % = HGE) is correct.<br><br>Why Other Options Are Incorrect:<br>A (# = TJQ , % = HFL): J (10) to O (15) is +5 instead of −4, and L (12) to F (6) / I (9) to L (12) break the constant shift.<br>B (# = SRP , % = GFE): S (19) to P (16) is −3, while L (12) to G (7) is −5 — inconsistent shifts on the two sides.<br>D (# = RTP , % = GFM): R (18) to P (16) is −2, while T (20) to O (15) is −5 — inconsistent shifts."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following letter-number clusters will replace<br>the question mark (?) in the given series to make it logically<br>complete?<br>DHG 42 CGF 38 BFE 34 AED 30 ?",
+        "options": [
+          "ZDI 25",
+          "ZEB 26",
+          "ZDC 26",
+          "ZCB 25"
+        ],
+        "explanation": "Core Concept: In alphanumeric series, track each letter position (wrapping cyclically from A back to Z) and the number sequence independently.<br><br>Step-by-Step Solution:<br>1. Check the number sequence: 42, 38, 34, 30. Each number decreases by 4, so the next number is 30 − 4 = 26.<br>2. Check the first letters: D -> C -> B -> A. Each moves back 1 place; moving back 1 place from A wraps around to Z.<br>3. Check the second letters: H -> G -> F -> E. Moving back 1 place from E gives D.<br>4. Check the third letters: G -> F -> E -> D. Moving back 1 place from D gives C.<br>5. Combining gives ZDC 26, so option C is correct.<br><br>Why Other Options Are Incorrect:<br>A (ZDI 25): Both the third letter (I instead of C) and the number (25 instead of 26) are wrong.<br>B (ZEB 26): The number 26 is right, but E and B do not follow −1 from E and D.<br>D (ZCB 25): Moves E and D back by 2 instead of 1 and gives 25 instead of 26."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain code language, ‘TOUR’ is coded as ‘4791’ and<br>‘FORT’ is coded as ‘1279’.<br>Each letter has a fixed digit, but the digits are not necessarily written in the same order as the letters.<br>What is the code for ‘F’ in the<br>given code language?",
+        "options": [
+          "1",
+          "2",
+          "9",
+          "7"
+        ],
+        "explanation": "Core Concept: When letter-to-digit codes are unordered, compare two words that share most of their letters: eliminate the shared letters along with the shared digits, and the remaining unique letter must match the remaining unique digit.<br><br>Step-by-Step Solution:<br>1. Compare the two coded words:<br>- TOUR = 4 7 9 1<br>- FORT = 1 2 7 9<br>2. Find the shared letters: T, O, and R appear in both TOUR and FORT.<br>3. Find the shared digits: 1, 7, and 9 appear in both 4791 and 1279. Thus {T, O, R} correspond to {1, 7, 9} in some order.<br>4. In FORT, the only remaining letter is F, and in 1279, the only remaining digit is 2.<br>5. Therefore, F is coded as 2, making option B correct.<br><br>Why Other Options Are Incorrect:<br>A (1): Appears in both codes, so it belongs to one of the shared letters T, O, or R.<br>C (9): Appears in both codes, so it belongs to one of T, O, or R.<br>D (7): Appears in both codes, so it belongs to one of T, O, or R."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "B",
+      "chapter_slug": "order-of-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Evaluate: 16 + 18 ÷ 6 - 3 × 3",
+        "options": [
+          "13",
+          "10",
+          "12",
+          "9"
+        ],
+        "explanation": "Core Concept: Apply the BODMAS order of operations: perform Division and Multiplication first, then Addition and Subtraction from left to right.<br><br>Step-by-Step Solution:<br>1. Write the expression: 16 + 18 ÷ 6 − 3 × 3.<br>2. Perform division first: 18 ÷ 6 = 3, giving 16 + 3 − 3 × 3.<br>3. Perform multiplication next: 3 × 3 = 9, giving 16 + 3 − 9.<br>4. Perform addition and subtraction: 16 + 3 = 19, and 19 − 9 = 10.<br>5. Therefore, option B (10) is correct.<br><br>Why Other Options Are Incorrect:<br>A (13): Exceeds the exact value of 10 by 3.<br>C (12): Exceeds the exact value of 10 by 2.<br>D (9): Falls short of the exact value of 10 by 1."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "C",
+      "chapter_slug": "monetary-policy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Under India's monetary policy framework, what was the CPI inflation target and tolerance band for the financial year ending 31 March 2026?",
+        "options": [
+          "6% with no specified tolerance",
+          "4% with a tolerance of ±2 percentage points",
+          "5% with a tolerance of ±2%",
+          "3% with a tolerance of ±1%"
+        ],
+        "explanation": "Core Concept: Under the amended Reserve Bank of India (RBI) Act, 1934, the Government of India notifies a 5-year Flexible Inflation Targeting (FIT) Consumer Price Index (CPI) target and tolerance band for the Monetary Policy Committee.<br><br>Step-by-Step Solution:<br>1. For the five-year period from 1 April 2021 to 31 March 2026, the Government of India retained the CPI inflation target at 4% with a tolerance band of ±2 percentage points.<br>2. This sets the upper tolerance limit at 6% and the lower tolerance limit at 2%.<br>3. Therefore, option B (4% with a tolerance of ±2 percentage points) is correct.<br><br>Why Other Options Are Incorrect:<br>A (6% with no specified tolerance): 6% is the upper tolerance ceiling, not the central target.<br>C (5% with a tolerance of ±2%): India's central target has been 4%, not 5%.<br>D (3% with a tolerance of ±1%): Neither the target (3%) nor the band (±1%) matches India's official CPI framework."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "C",
+      "chapter_slug": "international-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In which country is Bagram Air Base located?",
+        "options": [
+          "Pakistan",
+          "Afghanistan",
+          "Iran",
+          "Uzbekistan"
+        ],
+        "explanation": "Core Concept: Major military airbases and strategic landmarks in South and Central Asia are frequently tested in world geography and current affairs.<br><br>Step-by-Step Solution:<br>1. Locate Bagram Air Base geographically.<br>2. Bagram Air Base is situated near the ancient town of Bagram in Parwan Province, Afghanistan, about 40–50 km north of Kabul.<br>3. Therefore, option B (Afghanistan) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Pakistan): Neighbours Afghanistan, but Bagram is inside Afghan territory.<br>C (Iran): Lies to the west of Afghanistan and does not contain Bagram Air Base.<br>D (Uzbekistan): Lies to the north of Afghanistan and does not contain Bagram Air Base."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "C",
+      "chapter_slug": "human-diseases",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which combination of symptoms is the most common<br>characteristic of influenza in humans?",
+        "options": [
+          "Vomiting, diarrhea, and dehydration",
+          "Chest pain, palpitations, and sweating",
+          "Fever, cough, and body aches",
+          "Rash, itching, and swelling"
+        ],
+        "explanation": "Core Concept: Influenza (the flu) is a contagious viral respiratory illness affecting the nose, throat, and lungs, typically presenting with sudden systemic symptoms alongside respiratory symptoms.<br><br>Step-by-Step Solution:<br>1. Identify the hallmark symptom cluster of human influenza.<br>2. Influenza is most commonly characterized by fever, cough (and sore throat), and generalized body/muscle aches and fatigue.<br>3. Therefore, option C (Fever, cough, and body aches) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Vomiting, diarrhea, and dehydration): Typical of gastrointestinal infections (gastroenteritis or food poisoning), not classic influenza.<br>B (Chest pain, palpitations, and sweating): Warning signs typically associated with cardiac events rather than standard flu.<br>D (Rash, itching, and swelling): Typical of allergic reactions or skin infections, not influenza."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "C",
+      "chapter_slug": "character-encoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The abbreviation ASCII is a critical computer standard used<br>worldwide. The letter C in ASCII stands for Code, indicating<br>that ASCII is a standard system for assigning a unique<br>numerical value to every single character, which is known<br>as a character _________________.",
+        "options": [
+          "input device",
+          "memory component",
+          "processing chip",
+          "encoding scheme"
+        ],
+        "explanation": "Core Concept: Computers store and process all data as binary numbers. A character encoding scheme is a standardized table that maps every letter, digit, and symbol to a unique numeric code—ASCII (American Standard Code for Information Interchange) is the foundational 7-bit standard.<br><br>Step-by-Step Solution:<br>1. Read the definition given in the prompt: 'a standard system for assigning a unique numerical value to every single character'.<br>2. In computer science, such a mapping standard (for example, 'A' = 65, 'a' = 97) is called a character encoding scheme.<br>3. Therefore, option D (encoding scheme) is correct.<br><br>Why Other Options Are Incorrect:<br>A (input device): Hardware like a keyboard or mouse used to enter data, not a coding standard.<br>B (memory component): Physical storage hardware like RAM or ROM, not a character mapping table.<br>C (processing chip): Hardware like a CPU that executes instructions, not a coding standard."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "C",
+      "chapter_slug": "constitutional-taxation",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Under the Constitution (101st Amendment) Act, 2016, who<br>has the exclusive power to make laws on GST, where the<br>supply of goods or services takes place in the course of<br>interstate trade or commerce?",
+        "options": [
+          "President of India",
+          "NITI Aayog",
+          "State Legislatures",
+          "Parliament"
+        ],
+        "explanation": "Core Concept: The 101st Constitutional Amendment Act, 2016 inserted Article 246A into the Indian Constitution to divide legislative power over Goods and Services Tax (GST) between Parliament and State Legislatures.<br><br>Step-by-Step Solution:<br>1. Recall the two clauses of Article 246A:<br>- Article 246A(1) grants concurrent power to Parliament and State Legislatures for intra-state GST.<br>- Article 246A(2) grants Parliament the EXCLUSIVE power to make laws regarding GST where the supply of goods or services takes place in the course of inter-state trade or commerce (IGST).<br>2. Therefore, option D (Parliament) is correct.<br><br>Why Other Options Are Incorrect:<br>A (President of India): Gives assent to bills and constitutes the GST Council, but does not hold exclusive legislative power to enact GST laws.<br>B (NITI Aayog): A non-constitutional policy think tank with no legislative power.<br>C (State Legislatures): Can legislate on intra-state SGST under Article 246A(1), not inter-state GST."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "letter-classification",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Based on the English alphabetical order, three of the<br>following four letter-cluster pairs are alike in a certain way<br>and thus form a group. Which is the one that does not<br>belong to that group?<br>(Note: The odd man out is not based on the number of<br>consonants/vowels or their position in the letter-cluster.)",
+        "options": [
+          "AB - DE",
+          "TU - WX",
+          "KL - NO",
+          "XY - YZ"
+        ],
+        "explanation": "Core Concept: In odd-one-out letter-pair questions, convert each letter to its alphabetical position (A = 1 to Z = 26) and compare the exact shift from the first cluster to the second cluster across all four options.<br><br>Step-by-Step Solution:<br>1. Check the shift from the first pair to the second pair in each option:<br>- Option A (AB - DE): A (1) + 3 = D (4), B (2) + 3 = E (5). Shift: (+3, +3).<br>- Option B (TU - WX): T (20) + 3 = W (23), U (21) + 3 = X (24). Shift: (+3, +3).<br>- Option C (KL - NO): K (11) + 3 = N (14), L (12) + 3 = O (15). Shift: (+3, +3).<br>- Option D (XY - YZ): X (24) + 1 = Y (25), Y (25) + 1 = Z (26). Shift: (+1, +1).<br>2. Three options shift each letter forward by +3, while XY - YZ shifts by only +1.<br>3. Therefore, option D (XY - YZ) is the odd one out.<br><br>Why Other Options Are Incorrect:<br>A (AB - DE): Follows the common (+3, +3) shift.<br>B (TU - WX): Follows the common (+3, +3) shift.<br>C (KL - NO): Follows the common (+3, +3) shift."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "C",
+      "chapter_slug": "local-government",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which constitutional amendment introduced the provisions requiring District Planning Committees and Metropolitan Planning Committees?",
+        "options": [
+          "74th Amendment",
+          "97th Amendment",
+          "102nd Amendment",
+          "73rd Amendment"
+        ],
+        "explanation": "Core Concept: The 73rd Constitutional Amendment Act (1992) gave constitutional status to rural local bodies (Panchayats, Part IX), whereas the 74th Constitutional Amendment Act (1992) gave constitutional status to urban local bodies (Municipalities, Part IXA) along with district and metropolitan planning bodies.<br><br>Step-by-Step Solution:<br>1. Identify which amendment added Articles 243ZD (Committee for District Planning) and 243ZE (Committee for Metropolitan Planning).<br>2. Both articles are part of Part IXA (The Municipalities), introduced by the 74th Constitutional Amendment Act, 1992.<br>3. Therefore, option A (74th Amendment) is correct.<br><br>Why Other Options Are Incorrect:<br>B (97th Amendment): Dealt with Co-operative Societies (Part IXB), not planning committees.<br>C (102nd Amendment): Granted constitutional status to the National Commission for Backward Classes (NCBC).<br>D (73rd Amendment): Added Part IX (Panchayats, Articles 243 to 243O), whereas Articles 243ZD and 243ZE were added by the 74th Amendment."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "LFGK is related to RKKN in a certain way based on the<br>English alphabetical order. In the same way, GMOP is<br>related to MRSS. To which of the following is COLU related,<br>following the same logic?",
+        "options": [
+          "GWNZ",
+          "JUQZ",
+          "HSOX",
+          "ITPX"
+        ],
+        "explanation": "Core Concept: In progressive letter-shift analogies, check the difference for each letter position individually—here the step size decreases by 1 for each successive position (+6, +5, +4, +3).<br><br>Step-by-Step Solution:<br>1. Find the position shifts from LFGK to RKKN:<br>- L (12) -> R (18): +6<br>- F (6) -> K (11): +5<br>- G (7) -> K (11): +4<br>- K (11) -> N (14): +3<br>2. Verify with GMOP -> MRSS:<br>- G (7) + 6 = M (13); M (13) + 5 = R (18); O (15) + 4 = S (19); P (16) + 3 = S (19). Confirmed.<br>3. Apply (+6, +5, +4, +3) to COLU:<br>- C (3) + 6 = I (9)<br>- O (15) + 5 = T (20)<br>- L (12) + 4 = P (16)<br>- U (21) + 3 = X (24)<br>4. Combining these letters gives ITPX, so option D is correct.<br><br>Why Other Options Are Incorrect:<br>A (GWNZ): Starts with G (C + 4 instead of C + 6), breaking the pattern.<br>B (JUQZ): Starts with J (C + 7 instead of C + 6), breaking the pattern.<br>C (HSOX): Starts with H (C + 5 instead of C + 6), breaking the pattern."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Below are given two sets of numbers. In each set of<br>numbers, a certain mathematical operation on the first<br>number results in the second number. Similarly, certain<br>mathematical operation on the second number results in<br>the third number and so on. Which of the given operations<br>follows the same set of operations as in question?<br>(NOTE – A two/three-digit number cannot be broken into<br>individual digits for operations e.g. if 37 is followed by 10,<br>the operation cannot be 3+7 as a two-digit number cannot<br>be broken into individual digits.)<br>17 - 7 - 21 - 33 ;<br>21 - 11 - 33 - 45",
+        "options": [
+          "21-11-33-72",
+          "16-8-24-48",
+          "14-4-12-24",
+          "23-13-26-52"
+        ],
+        "explanation": "Core Concept: In multi-step number-sequence analogy questions, identify the exact sequence of whole-number arithmetic operations connecting Term 1 -> Term 2 -> Term 3 -> Term 4 across both given examples, then find the option following that exact same chain.<br><br>Step-by-Step Solution:<br>1. Analyze the first given set (17 - 7 - 21 - 33):<br>- 17 − 10 = 7<br>- 7 × 3 = 21<br>- 21 + 12 = 33<br>2. Verify on the second given set (21 - 11 - 33 - 45):<br>- 21 − 10 = 11<br>- 11 × 3 = 33<br>- 33 + 12 = 45<br>3. The exact operation sequence is (−10, ×3, +12). Test Option C (14 - 4 - 12 - 24):<br>- 14 − 10 = 4<br>- 4 × 3 = 12<br>- 12 + 12 = 24<br>4. All three steps match perfectly, so option C (14-4-12-24) is correct.<br><br>Why Other Options Are Incorrect:<br>A (21-11-33-72): The last step adds 39 instead of +12 (33 + 12 = 45, not 72).<br>B (16-8-24-48): The first step subtracts 8 instead of 10, and the last step adds 24 instead of 12.<br>D (23-13-26-52): The second step multiplies by 2 (13 × 2 = 26) instead of ×3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "22 is related to 60 following a certain logic. Following the<br>same logic, 27 is related to 75. To which of the following is<br>33 related, following the same logic?<br>(NOTE: Operations should be performed on the whole<br>numbers, without breaking down the numbers into their<br>constituent digits. E.g. 13 – Operations on 13 such as<br>adding/ subtracting /multiplying to 13 can be performed.<br>Breaking down 13 into 1 and 3 and then performing<br>mathematical operations on 1 and 3 is not allowed.)",
+        "options": [
+          "86",
+          "103",
+          "93",
+          "97"
+        ],
+        "explanation": "Core Concept: In whole-number analogies, test linear relationships of the form a×n + b or a×n − b on both given pairs, then apply the verified formula to the third number.<br><br>Step-by-Step Solution:<br>1. Check the first pair (22 -> 60): multiply 22 by 3 to get 66, then subtract 6 -> 3 × 22 − 6 = 60.<br>2. Verify the same rule (3n − 6) on the second pair (27 -> 75): 3 × 27 − 6 = 81 − 6 = 75. Confirmed.<br>3. Apply 3n − 6 to n = 33: 3 × 33 − 6 = 99 − 6 = 93.<br>4. Therefore, option C (93) is correct.<br><br>Why Other Options Are Incorrect:<br>A (86): 3 × 33 − 6 equals 93, not 86 (off by 7).<br>B (103): Exceeds even 3 × 33 = 99 instead of subtracting 6.<br>D (97): Subtracts only 2 instead of 6 from 99."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "C",
+      "chapter_slug": "vitamins-and-deficiency-diseases",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which disease is caused specifically by a deficiency of<br>Vitamin B1?",
+        "options": [
+          "Scurvy",
+          "Rickets",
+          "Night blindness",
+          "Beri-beri"
+        ],
+        "explanation": "Core Concept: Each essential vitamin has a specific chemical name and classic deficiency disease. Vitamin B1 is Thiamine, which is vital for nerve function and carbohydrate metabolism.<br><br>Step-by-Step Solution:<br>1. Match Vitamin B1 (Thiamine) to its classic deficiency disorder.<br>2. A deficiency of Vitamin B1 causes Beri-beri, which affects the nervous system (dry beri-beri) and cardiovascular system (wet beri-beri).<br>3. Therefore, option D (Beri-beri) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Scurvy): Caused by a deficiency of Vitamin C (ascorbic acid), not Vitamin B1.<br>B (Rickets): Caused by a deficiency of Vitamin D, leading to weak bones in children.<br>C (Night blindness): Caused by a deficiency of Vitamin A (retinol), not Vitamin B1."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "If A's salary is 130% more than that of B, then by how much<br>percent is B's salary less than that of A (correct to 2<br>decimal places)?",
+        "options": [
+          "58.42%",
+          "55.88%",
+          "56.52%",
+          "54.62%"
+        ],
+        "explanation": "Core Concept: Percentage comparisons depend on the base value in the denominator. When A is x% more than B, the percentage by which B is less than A is (x / (100 + x)) × 100%, because A's larger salary becomes the new base.<br><br>Step-by-Step Solution:<br>1. Assume B's salary = 100.<br>2. Since A's salary is 130% more than B's, A's salary = 100 + 130 = 230.<br>3. Difference between the two salaries = 230 − 100 = 130.<br>4. Express this difference as a percentage of A's salary (230):<br>Percentage less = (130 / 230) × 100 = (13 / 23) × 100 = 1,300 / 23 ≈ 56.52%.<br>5. Therefore, option C (56.52%) is correct.<br><br>Why Other Options Are Incorrect:<br>A (58.42%): Overestimates 1,300 / 23 by nearly 2 percentage points.<br>B (55.88%): Underestimates 1,300 / 23.<br>D (54.62%): Significantly lower than 1,300 / 23 = 56.52%."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "C",
+      "chapter_slug": "supreme-court",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which constitutional Article grants the Supreme Court original jurisdiction over specified disputes between the Union and states, or between states?",
+        "options": [
+          "Article 141",
+          "Article 131",
+          "Article 32",
+          "Article 124"
+        ],
+        "explanation": "Core Concept: The Supreme Court of India holds exclusive original jurisdiction (meaning cases can be filed directly in the Supreme Court rather than through appeal) over federal disputes between the Centre and States or between States.<br><br>Step-by-Step Solution:<br>1. Identify the Constitutional Article governing the Supreme Court's original federal jurisdiction.<br>2. Article 131 grants the Supreme Court original jurisdiction in disputes between the Government of India and one or more States, or between two or more States.<br>3. Therefore, option B (Article 131) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Article 141): States that the law declared by the Supreme Court is binding on all courts within India.<br>C (Article 32): Grants the right to Constitutional Remedies (writs) for enforcing Fundamental Rights, not federal Union-State disputes.<br>D (Article 124): Deals with the establishment, composition, and appointment of judges of the Supreme Court."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "mensuration-3d",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The length, breadth and height of a room are 20m, 10m and<br>6m, respectively. If the rate of painting the four walls and<br>the ceiling of the room is ₹15/square metre, then find the<br>total cost.",
+        "options": [
+          "₹9200",
+          "₹7200",
+          "₹8400",
+          "₹6500"
+        ],
+        "explanation": "Core Concept: For a cuboid-shaped room of length l, breadth b, and height h, the area of the four walls (lateral surface area) is 2h(l + b) and the area of the ceiling is l × b. Total cost = Total Area × Rate per square metre.<br><br>Step-by-Step Solution:<br>1. Identify dimensions: l = 20 m, b = 10 m, h = 6 m.<br>2. Area of the four walls = 2 × h × (l + b) = 2 × 6 × (20 + 10) = 12 × 30 = 360 m².<br>3. Area of the ceiling = l × b = 20 × 10 = 200 m².<br>4. Total area to be painted = 360 + 200 = 560 m².<br>5. Multiply by the rate of ₹15/m²: Total cost = 560 × 15 = ₹8,400.<br>6. Therefore, option C (₹8400) is correct.<br><br>Why Other Options Are Incorrect:<br>A (₹9200): Exceeds 560 × 15 = ₹8,400 by ₹800.<br>B (₹7200): Equals 480 × 15, underestimating the total surface area.<br>D (₹6500): Much lower than the required cost for 560 m²."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "C",
+      "chapter_slug": "revolt-of-1857",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which new weapon led to Mangal Pandey’s agitation as a<br>sepoy of the 34th Bengal Native Infantry?",
+        "options": [
+          "Brown Bess musket",
+          "Enfield rifle",
+          "Matchlock gun",
+          "Snider rifle"
+        ],
+        "explanation": "Core Concept: The immediate trigger of the Revolt of 1857 was the introduction of a new military rifle whose paper cartridges were rumoured to be greased with cow and pig fat and had to be bitten open before loading.<br><br>Step-by-Step Solution:<br>1. In early 1857, the British East India Company introduced the Pattern 1853 Enfield rifle to replace the older Brown Bess musket.<br>2. Sepoy Mangal Pandey of the 34th Bengal Native Infantry at Barrackpore revolted in March 1857 over the greased-cartridge controversy surrounding the Enfield rifle.<br>3. Therefore, option B (Enfield rifle) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Brown Bess musket): The older smoothbore musket that was being replaced, not the new rifle that caused the agitation.<br>C (Matchlock gun): An obsolete early firearm long out of service by 1857.<br>D (Snider rifle): A breech-loading conversion introduced later in the 1860s, after the Revolt of 1857."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "C",
+      "chapter_slug": "unemployment",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "What term describes a situation in which a person is<br>employed but not in the desired capacity, in terms of<br>compensation, hours, or skill level?",
+        "options": [
+          "Involuntary employment",
+          "Part-time employment",
+          "Underemployment",
+          "Low wage employment"
+        ],
+        "explanation": "Core Concept: Labour economics distinguishes between unemployment (having no job while actively seeking one) and underemployment (having a job, but working fewer hours than desired, earning below potential, or working in a role beneath one's skill level).<br><br>Step-by-Step Solution:<br>1. Read the definition in the question: 'employed but not in the desired capacity, in terms of compensation, hours, or skill level'.<br>2. This is the standard economic definition of underemployment.<br>3. Therefore, option C (Underemployment) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Involuntary employment): Not the standard term for working below one's skill, hour, or pay capacity.<br>B (Part-time employment): Refers only to reduced hours and can be voluntary; it does not cover skill mismatch or compensation mismatch.<br>D (Low wage employment): Refers only to low pay, without capturing inadequate hours or underutilized skills."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The price of each article of type P, Q, and R is ₹280, ₹180<br>and ₹120, respectively. Subrata buys articles of each type<br>in the ratio 3 : 2 : 3 for ₹6,240. How many articles of type Q<br>did he purchase?",
+        "options": [
+          "8",
+          "14",
+          "16",
+          "5"
+        ],
+        "explanation": "Core Concept: When items are purchased in a fixed ratio (3 : 2 : 3), treat one complete ratio set (3 P, 2 Q, 3 R) as a single bundle, compute the bundle's price, and divide the total bill by that bundle price to find the multiplier.<br><br>Step-by-Step Solution:<br>1. Let the quantities of P, Q, and R be 3k, 2k, and 3k.<br>2. Calculate the cost of 1 bundle (k = 1):<br>- 3 articles of P: 3 × ₹280 = ₹840<br>- 2 articles of Q: 2 × ₹180 = ₹360<br>- 3 articles of R: 3 × ₹120 = ₹360<br>- Total cost of 1 bundle = 840 + 360 + 360 = ₹1,560.<br>3. Divide total expenditure (₹6,240) by bundle cost (₹1,560): k = 6,240 / 1,560 = 4.<br>4. Number of articles of type Q = 2k = 2 × 4 = 8.<br>5. Therefore, option A (8) is correct.<br><br>Why Other Options Are Incorrect:<br>B (14): Does not match 2 × 4 = 8.<br>C (16): Double the correct count of Q articles.<br>D (5): Not even a multiple of Q's ratio part (2)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "C",
+      "chapter_slug": "medieval-indian-dynasties",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which term is used to describe the conflict between the<br>Gurjara-Pratiharas, Palas, and Rashtrakutas over the<br>control of northern India?",
+        "options": [
+          "Mahasangram",
+          "Dharmayuddha",
+          "Chakravartin",
+          "Tripartite Struggle"
+        ],
+        "explanation": "Core Concept: Between the 8th and 10th centuries CE, three major early medieval Indian dynasties fought a prolonged three-way contest for supremacy over northern India and its prestigious imperial capital, Kannauj.<br><br>Step-by-Step Solution:<br>1. The three competing powers were the Gurjara-Pratiharas (western/northern India), the Palas (eastern India/Bengal), and the Rashtrakutas (Deccan).<br>2. Historians call this three-cornered political and military rivalry the Tripartite Struggle.<br>3. Therefore, option D (Tripartite Struggle) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Mahasangram): A generic term meaning 'great war', not the historical name for this three-dynasty conflict.<br>B (Dharmayuddha): Refers to a righteous war in Indian epics, not the medieval struggle for Kannauj.<br>C (Chakravartin): A royal title meaning 'universal ruler', not the name of the conflict."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "A",
+      "chapter_slug": "linear-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Seven people, A, B, C, D, E, F and G, are sitting in a row,<br>facing north.<br>Only two people sit to the left of C. Only three people sit<br>between C and F. B sits second to the right of C. Only two<br>people sit between B and D. E sits at some place to the<br>right of G but at some place to the left of A.<br>How many people sit to the left of D?",
+        "options": [
+          "3",
+          "1",
+          "4",
+          "2"
+        ],
+        "explanation": "Core Concept: In linear seating puzzles facing North, 'left' is toward Seat 1 and 'right' is toward Seat 7. Place every fixed seat first and deduce the rest step by step.<br><br>Step-by-Step Solution:<br>1. Number the 7 seats from left to right as 1, 2, 3, 4, 5, 6, 7.<br>2. 'Only two people sit to the left of C' -> Seats 1 and 2 are to C's left, so C = Seat 3.<br>3. 'Only three people sit between C and F' -> Counting three seats to the right of Seat 3 (Seats 4, 5, 6) puts F = Seat 7.<br>4. 'B sits second to the right of C' -> From Seat 3, 1st right is 4 and 2nd right is 5, so B = Seat 5.<br>5. 'Only two people sit between B and D' -> Since Seat 7 is already occupied by F, D cannot be to B's right. Counting two seats to the left of Seat 5 (Seats 4 and 3) places D = Seat 2.<br>6. The remaining seats 1, 4, and 6 go to G, E, and A in left-to-right order (G-1, E-4, A-6).<br>7. Complete row: 1-G, 2-D, 3-C, 4-E, 5-B, 6-A, 7-F.<br>8. Only 1 person (G at Seat 1) sits to the left of D (Seat 2), so option B (1) is correct.<br><br>Why Other Options Are Incorrect:<br>A (3): Three people sit to the left of E (Seat 4), not D.<br>C (4): Four people sit to the left of B (Seat 5), not D.<br>D (2): Two people sit to the left of C (Seat 3), not D."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "C",
+      "chapter_slug": "international-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In January 2025, Algeria signed a memorandum of<br>understanding with the United States that focuses on _____.",
+        "options": [
+          "military cooperation",
+          "healthcare cooperation",
+          "agricultural cooperation",
+          "educational cooperation"
+        ],
+        "explanation": "Core Concept: International bilateral agreements signed in early 2025 are a regular part of RRB NTPC current affairs. Memorizing the specific sector of major defence or diplomatic MoUs helps distinguish correct answers quickly.<br><br>Step-by-Step Solution:<br>1. In January 2025, Algeria and the United States (via AFRICOM / U.S. defence officials) signed a landmark Memorandum of Understanding (MoU) in Algiers.<br>2. The MoU focuses on expanding bilateral military cooperation and regional security coordination.<br>3. Therefore, option A (military cooperation) is correct.<br><br>Why Other Options Are Incorrect:<br>B (healthcare cooperation): The January 2025 Algeria–U.S. MoU was a defence/military pact, not a health agreement.<br>C (agricultural cooperation): Agriculture was not the subject of this January 2025 MoU.<br>D (educational cooperation): Education was not the focus of this defence MoU."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "averages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The sum of 12 numbers is 528. Find their average.",
+        "options": [
+          "45",
+          "44",
+          "42",
+          "43"
+        ],
+        "explanation": "Core Concept: The arithmetic average (mean) of a set of numbers is simply the sum of all numbers divided by the total count of numbers: Average = Sum / Count.<br><br>Step-by-Step Solution:<br>1. Given: Sum = 528 and Count = 12.<br>2. Divide 528 by 12:<br>- 12 × 40 = 480; remainder = 528 − 480 = 48.<br>- 48 / 12 = 4.<br>- Total = 40 + 4 = 44.<br>3. Therefore, option B (44) is correct.<br><br>Why Other Options Are Incorrect:<br>A (45): 45 × 12 = 540, which is 12 more than 528.<br>C (42): 42 × 12 = 504, which is 24 less than 528.<br>D (43): 43 × 12 = 516, which is 12 less than 528."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "percentages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "20% of a number is more than 20% of 620 by 200. The<br>number is:",
+        "options": [
+          "1670",
+          "1620",
+          "1470",
+          "1720"
+        ],
+        "explanation": "Core Concept: Convert percentage word statements into a simple linear equation: '20% of x is more than 20% of 620 by 200' means 0.20x − 0.20(620) = 200.<br><br>Step-by-Step Solution:<br>1. Let the unknown number be x.<br>2. Write the equation: 20% of x − 20% of 620 = 200.<br>3. Factor out 20% (which is 1/5): (1/5) × (x − 620) = 200.<br>4. Multiply both sides by 5: x − 620 = 200 × 5 = 1,000.<br>5. Add 620 to both sides: x = 1,000 + 620 = 1,620.<br>6. Quick check: 20% of 1,620 = 324; 20% of 620 = 124; 324 − 124 = 200. Exact match.<br>7. Therefore, option B (1620) is correct.<br><br>Why Other Options Are Incorrect:<br>A (1670): 20% of 1,670 is 334, which exceeds 124 by 210 instead of 200.<br>C (1470): 20% of 1,470 is 294, which exceeds 124 by only 170.<br>D (1720): 20% of 1,720 is 344, which exceeds 124 by 220 instead of 200."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain code language,<br>X + Y means ‘X is the husband of Y’,<br>X – Y means ‘X is the mother of Y’,<br>X × Y means ‘X is the sister of Y’ and<br>X ÷ Y means ‘X is the father of Y’.<br>Based on the above, how is P related to T if ‘P + Q – R × S ÷<br>T’?",
+        "options": [
+          "​Mother's brother",
+          "Father's father",
+          "Father's brother",
+          "Mother's father"
+        ],
+        "explanation": "Core Concept: In coded blood-relation puzzles, decode each symbol pair step by step to construct a clean family tree, tracking generations and genders.<br><br>Step-by-Step Solution:<br>1. Decode 'P + Q – R × S ÷ T' pair by pair:<br>- P + Q: P is the husband of Q (P is male, Q is female).<br>- Q − R: Q is the mother of R (so P and Q are R's parents).<br>- R × S: R is the sister of S (so R and S are siblings, meaning P is also S's father and Q is S's mother).<br>- S ÷ T: S is the father of T (S is male).<br>2. Trace P's relationship to T: S is T's father, and P is S's father.<br>3. Therefore, P is T's father's father (paternal grandfather), making option B correct.<br><br>Why Other Options Are Incorrect:<br>A (Mother's brother): P is two generations above T on the father's side, not a maternal uncle.<br>C (Father's brother): P is S's father, not S's brother.<br>D (Mother's father): S is T's father (male), not T's mother, so P is the paternal grandfather, not maternal grandfather."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "C",
+      "chapter_slug": "world-population",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following had the lowest median age in 2024?",
+        "options": [
+          "Afghanistan",
+          "Palestine",
+          "Iraq",
+          "Niger"
+        ],
+        "explanation": "Core Concept: Median age divides a country's population into two equal halves—half younger and half older. Countries with very high fertility rates and rapid population growth in Sub-Saharan Africa have the lowest median ages in the world.<br><br>Step-by-Step Solution:<br>1. Compare the demographic profiles of the four listed countries/territories in 2024.<br>2. Niger consistently has the youngest population structure in the world, with a median age of roughly 15 years in 2024 (lower than Afghanistan, Palestine, and Iraq).<br>3. Therefore, option D (Niger) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Afghanistan): Has a young median age (around 17–18 years), but higher than Niger's.<br>B (Palestine): Has a median age around 20 years, higher than Niger's.<br>C (Iraq): Has a median age around 20–21 years, well above Niger's."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "A shopkeeper fixes the marked price of an item 100%<br>above its cost price. What percentage of discount on<br>marked price should be allowed to gain 88%?",
+        "options": [
+          "5%",
+          "4%",
+          "6%",
+          "3%"
+        ],
+        "explanation": "Core Concept: Profit is always calculated on Cost Price (CP) and discount is always calculated on Marked Price (MP). Assuming CP = 100 turns percentage markups and discounts into simple subtraction.<br><br>Step-by-Step Solution:<br>1. Assume Cost Price (CP) = 100.<br>2. Marked Price (MP) is 100% above CP -> MP = 100 + 100 = 200.<br>3. To gain 88%, Selling Price (SP) must be 100 + 88 = 188.<br>4. Discount amount = MP − SP = 200 − 188 = 12.<br>5. Discount percentage on MP = (Discount / MP) × 100 = (12 / 200) × 100 = 6%.<br>6. Therefore, option C (6%) is correct.<br><br>Why Other Options Are Incorrect:<br>A (5%): A 5% discount on 200 gives SP = 190 (90% profit instead of 88%).<br>B (4%): A 4% discount on 200 gives SP = 192 (92% profit).<br>D (3%): A 3% discount on 200 gives SP = 194 (94% profit)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "indian-cities",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which Indian city is known as the “Silicon Valley of India”<br>due to its thriving IT services sector?",
+        "options": [
+          "Chennai",
+          "Mumbai",
+          "Hyderabad",
+          "Bengaluru"
+        ],
+        "explanation": "Core Concept: Indian cities often carry famous geographic or economic nicknames reflecting their dominant industries. Bengaluru's dense cluster of software exporters, R&D centres, and tech startups earned it the title 'Silicon Valley of India'.<br><br>Step-by-Step Solution:<br>1. Identify the Indian city famously nicknamed the 'Silicon Valley of India'.<br>2. Bengaluru (Karnataka) is India's leading IT and startup hub and is universally known by that sobriquet.<br>3. Therefore, option D (Bengaluru) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Chennai): Often called the 'Detroit of India' for its automobile industry.<br>B (Mumbai): Known as the 'Financial Capital of India'.<br>C (Hyderabad): Popularly nicknamed 'Cyberabad' or 'City of Pearls', not the Silicon Valley of India."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "problems-on-ages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The ratio of the ages of two persons, P and Q, is 3 : 4. After<br>6 years, the ratio of their ages will become 4 : 5. What is<br>the present age of P?",
+        "options": [
+          "30 years",
+          "13 years",
+          "20 years",
+          "18 years"
+        ],
+        "explanation": "Core Concept: When two people's ages are in a ratio (3 : 4) and both increase by the same number of years (6 years) to reach a new ratio (4 : 5), cross-multiply the proportion (3k + 6) / (4k + 6) = 4 / 5—or simply notice that both ratio parts increased by 1 unit, so 1 ratio unit = 6 years.<br><br>Step-by-Step Solution:<br>1. Let the present ages of P and Q be 3k and 4k.<br>2. After 6 years, their ages are (3k + 6) and (4k + 6), and their ratio is 4 : 5:<br>(3k + 6) / (4k + 6) = 4 / 5.<br>3. Cross-multiply: 5(3k + 6) = 4(4k + 6) -> 15k + 30 = 16k + 24.<br>4. Solve for k: 16k − 15k = 30 − 24 -> k = 6.<br>5. Find P's present age: 3k = 3 × 6 = 18 years.<br>6. Quick check: P = 18, Q = 24; after 6 years they are 24 and 30, and 24 : 30 = 4 : 5. Confirmed.<br>7. Therefore, option D (18 years) is correct.<br><br>Why Other Options Are Incorrect:<br>A (30 years): 30 is Q's age after 6 years, not P's present age.<br>B (13 years): Not even a multiple of 3.<br>C (20 years): Not a multiple of 3 and does not give a 4 : 5 ratio after 6 years."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "averages",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "There are 21 members in group A, 11 members in group B<br>and 17 members in group C. All the members of these<br>groups went to a restaurant. The average amounts spent<br>on each member of groups A, B and C are ₹465, ₹410 and<br>₹466, respectively. The overall average amount (in ₹) spent<br>per member is:",
+        "options": [
+          "453",
+          "452",
+          "454",
+          "455"
+        ],
+        "explanation": "Core Concept: The combined average of groups of unequal sizes is a weighted average: Overall Average = (Sum of each group's Members × Group Average) / (Total Members).<br><br>Step-by-Step Solution:<br>1. Compute total expenditure for each group:<br>- Group A: 21 × ₹465 = ₹9,765<br>- Group B: 11 × ₹410 = ₹4,510<br>- Group C: 17 × ₹466 = ₹7,922<br>2. Add all three amounts: 9,765 + 4,510 + 7,922 = ₹22,197.<br>3. Find the total number of members: 21 + 11 + 17 = 49.<br>4. Divide total expenditure by total members: 22,197 / 49 = ₹453 (since 49 × 450 = 22,050 and 22,197 − 22,050 = 147 = 49 × 3).<br>5. Therefore, option A (453) is correct.<br><br>Why Other Options Are Incorrect:<br>B (452): 452 × 49 = 22,148, which is ₹49 less than ₹22,197.<br>C (454): 454 × 49 = 22,246, which is ₹49 more than ₹22,197.<br>D (455): 455 × 49 = 22,295, which is ₹98 more than ₹22,197."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "medieval-indian-literature",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which language was predominantly used by Amir Khusrau<br>in his literary compositions during the Delhi Sultanate<br>period?",
+        "options": [
+          "Prakrit",
+          "Sanskrit",
+          "Persian",
+          "Apabhramsha"
+        ],
+        "explanation": "Core Concept: Amir Khusrau (1253–1325), celebrated as 'Tuti-e-Hind' (Parrot of India), was the foremost court poet, scholar, and musician of the Delhi Sultanate, where Persian was the official court and literary language.<br><br>Step-by-Step Solution:<br>1. Identify the dominant literary language used by Amir Khusrau in his major masnavis, diwans, and historical works (such as Qiran us-Sa'dain, Tughlaqnama, and Khazain-ul-Futuh).<br>2. While he also contributed to early Hindavi, the vast bulk of his formal literary output was composed in Persian.<br>3. Therefore, option C (Persian) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Prakrit): An ancient Middle Indo-Aryan language used in Jain/Buddhist texts and Ashokan inscriptions, not Amir Khusrau's court language.<br>B (Sanskrit): Classical ancient Indian language, not the primary literary language of Amir Khusrau.<br>D (Apabhramsha): A late Middle Indo-Aryan literary idiom predating Sultanate Persian court literature."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "A",
+      "chapter_slug": "number-symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Refer to the following number, symbol series and answer<br>the question. Counting to be done from left to right only. All<br>numbers are single digit numbers only.<br>(Left) 2 &lt; 8 5 8 7 4 9 $ % % % &amp; @ ? &amp; @ 5 9 6 ? (Right)<br>How many such numbers are there, each of which is<br>immediately preceded by a number and also immediately<br>followed by a symbol?",
+        "options": [
+          "None",
+          "Two",
+          "Three",
+          "One"
+        ],
+        "explanation": "Core Concept: In left-to-right series counting, write down the exact three-element pattern requested and scan every single-digit number to see if it fits: (Number -> Target Number -> Symbol).<br><br>Step-by-Step Solution:<br>1. Write the series: 2 < 8 5 8 7 4 9 $ % % % & @ ? & @ 5 9 6 ?<br>2. Scan each number and check its immediate left and right neighbours:<br>- 2: at start (no number before it).<br>- 8: preceded by < (symbol, not number).<br>- 5, 8, 7, 4: each is followed by another digit, not a symbol.<br>- 9 (in '4 9 $'): preceded by 4 (number) and followed by $ (symbol). Match 1: 4 9 $.<br>- 5 (in '@ 5 9'): preceded by @ (symbol) and followed by 9 (number).<br>- 9 (in '5 9 6'): followed by 6 (number, not symbol).<br>- 6 (in '9 6 ?'): preceded by 9 (number) and followed by ? (symbol). Match 2: 9 6 ?.<br>3. Exactly 2 numbers (9 and 6) satisfy both conditions, so option B (Two) is correct.<br><br>Why Other Options Are Incorrect:<br>A (None): Misses both valid triplets (4 9 $ and 9 6 ?).<br>C (Three): Overcounts by mistakenly including a digit like 2 (which has no number before it).<br>D (One): Misses either 4 9 $ or 9 6 ?."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "good-governance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is a sector-specific forest policy rather than an initiative or body focused on broad administrative or public-service reform?",
+        "options": [
+          "National Forest Policy, 1988",
+          "Second Administrative Reforms Commission",
+          "Citizen Charter",
+          "Sevottam Model"
+        ],
+        "explanation": "Core Concept: Public administration and good-governance reforms focus on citizen-centric service delivery, transparency, and institutional efficiency across government departments, whereas sectoral policies address a single natural resource or economic domain.<br><br>Step-by-Step Solution:<br>1. Check each option:<br>- Second Administrative Reforms Commission (2nd ARC): A high-level commission established to recommend broad reforms in Indian public administration and governance.<br>- Citizen Charter: A governance initiative outlining service standards, timelines, and grievance mechanisms for citizens.<br>- Sevottam Model: A quality-management framework developed by DARPG to improve public service delivery.<br>- National Forest Policy, 1988: A sector-specific environmental and forestry policy aimed at forest conservation, ecological balance, and 33% forest/tree cover.<br>2. Therefore, option A (National Forest Policy, 1988) is the sector-specific forest policy.<br><br>Why Other Options Are Incorrect:<br>B (Second Administrative Reforms Commission): A broad administrative reform body, not a forest policy.<br>C (Citizen Charter): A broad public-service delivery and accountability tool.<br>D (Sevottam Model): A general public-service excellence framework."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "A",
+      "chapter_slug": "direction-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Dhruv starts from Point A and drives 38 km towards the<br>East. He then takes a left turn, drives 35 km, turns left and<br>drives 39 km. He then takes a left turn and drives 37 km.<br>He takes a final left turn, drives 1 km and stops at Point P.<br>How far (shortest distance) and towards which direction<br>should he drive in order to reach Point A again? (All turns<br>are 90-degree turns only unless specified.)",
+        "options": [
+          "1 km to the North",
+          "3 km to the North",
+          "4 km to the North",
+          "2 km to the North"
+        ],
+        "explanation": "Core Concept: In multi-turn direction-sense problems, track coordinates (East = +x, West = −x, North = +y, South = −y) for each leg. Remember that 90° left turns cycle through East -> North -> West -> South -> East.<br><br>Step-by-Step Solution:<br>1. Start at Point A = (0, 0).<br>2. Drives 38 km East -> (38, 0).<br>3. Turns left (facing North) and drives 35 km -> (38, 35).<br>4. Turns left (facing West) and drives 39 km -> (38 − 39, 35) = (−1, 35).<br>5. Turns left (facing South) and drives 37 km -> (−1, 35 − 37) = (−1, −2).<br>6. Turns left (facing East) and drives 1 km -> (−1 + 1, −2) = (0, −2), stopping at Point P.<br>7. Point P is at (0, −2), which is directly 2 km South of Point A (0, 0).<br>8. Therefore, to reach Point A again from Point P, he must drive 2 km to the North, making option D correct.<br><br>Why Other Options Are Incorrect:<br>A (1 km to the North): Moving 1 km North from (0, −2) only reaches (0, −1), still 1 km short of Point A.<br>B (3 km to the North): Overshoots Point A by 1 km.<br>C (4 km to the North): Overshoots Point A by 2 km."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "A woman travelled at a speed of 20 m/min for 90 min, and<br>at a speed of 65 m/min for 60 min. Her average speed (in<br>m/min) for the entire journey is:",
+        "options": [
+          "42",
+          "38",
+          "44",
+          "31"
+        ],
+        "explanation": "Core Concept: Average speed for a multi-part journey is ALWAYS Total Distance divided by Total Time (never the simple average of the two speeds unless the times spent at each speed are equal).<br><br>Step-by-Step Solution:<br>1. Distance in part 1 = Speed × Time = 20 m/min × 90 min = 1,800 m.<br>2. Distance in part 2 = Speed × Time = 65 m/min × 60 min = 3,900 m.<br>3. Total distance = 1,800 + 3,900 = 5,700 m.<br>4. Total time = 90 + 60 = 150 minutes.<br>5. Average speed = 5,700 / 150 = 570 / 15 = 38 m/min.<br>6. Therefore, option B (38) is correct.<br><br>Why Other Options Are Incorrect:<br>A (42): Close to the simple average (20 + 65)/2 = 42.5, which wrongly ignores that more time was spent at the slower speed.<br>C (44): Overestimates the weighted average speed.<br>D (31): Underestimates 5,700 / 150 = 38 m/min."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "directive-principles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "According to the Gandhian principles incorporated in the<br>Directive Principles of State Policy, the State shall endeavor<br>to promote:",
+        "options": [
+          "Cottage industries on an individual or cooperative<br>basis in rural areas",
+          "Industrialization in urban areas",
+          "Foreign trade agreements",
+          "Large-scale corporate farming"
+        ],
+        "explanation": "Core Concept: Directive Principles of State Policy (Part IV) are traditionally grouped into Socialistic, Liberal-Intellectual, and Gandhian principles. Gandhian directives reflect Mahatma Gandhi's vision of village self-reliance (Gram Swaraj), Panchayats, and rural cottage industries.<br><br>Step-by-Step Solution:<br>1. Recall Article 43 of the Indian Constitution: it explicitly directs the State to endeavour to promote cottage industries on an individual or cooperative basis in rural areas.<br>2. This is one of the hallmark Gandhian Directive Principles (alongside Article 40 on village panchayats and Article 47 on prohibition).<br>3. Therefore, option A is correct.<br><br>Why Other Options Are Incorrect:<br>B (Industrialization in urban areas): Gandhi emphasized decentralized rural self-sufficiency, not urban heavy industrialization.<br>C (Foreign trade agreements): Not a Gandhian Directive Principle in Part IV.<br>D (Large-scale corporate farming): Contradicts Gandhi's emphasis on small-scale, cooperative village economies."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the given statements and conclusions carefully.<br>Assuming that the information given in the statements is<br>true, even if it appears to be at variance with commonly<br>known facts, decide which of the given conclusions<br>logically follow(s) from the statements.<br>Statements:<br>All hands are legs. Some hands are faces. Some faces are<br>arms.<br>Conclusions:<br>(I) Some legs are faces.<br>(II) Some hands are arms.",
+        "options": [
+          "Only conclusion (II) follows",
+          "Both conclusions (I) and (II) follow",
+          "Only conclusion (I) follows",
+          "Neither conclusion (I) nor (II) follows"
+        ],
+        "explanation": "Core Concept: In syllogisms, draw the simplest Venn diagram satisfying all statements and test whether each conclusion holds in EVERY valid diagram. An 'All A are B' statement means A sits completely inside B.<br><br>Step-by-Step Solution:<br>1. Map the statements:<br>- All hands are legs (the Hands circle is completely inside the Legs circle).<br>- Some hands are faces (the Faces circle overlaps the Hands circle).<br>- Some faces are arms (the Arms circle overlaps the Faces circle).<br>2. Test Conclusion (I): Some legs are faces. Because every hand is a leg, the part of Hands that overlaps Faces is automatically inside Legs as well. So Legs and Faces MUST overlap. Conclusion (I) FOLLOWS.<br>3. Test Conclusion (II): Some hands are arms. Arms overlap Faces, but that overlap can lie completely outside Hands. Because Hands and Arms do not have to touch, Conclusion (II) does NOT definitely follow.<br>4. Therefore, option C (Only conclusion (I) follows) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Only conclusion (II) follows): Reverses the truth values—I is guaranteed while II is only a possibility.<br>B (Both conclusions (I) and (II) follow): Incorrectly assumes that because both Hands and Arms overlap Faces, they must overlap each other.<br>D (Neither conclusion (I) nor (II) follows): Misses that Conclusion (I) is logically forced by 'All hands are legs' and 'Some hands are faces'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "A",
+      "chapter_slug": "circular-seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Seven people B, C, D, O, P, Q and R are sitting around a<br>circular table facing the center of the table. Only one<br>person sits between P and B when counted from the right<br>of P. O sits third to the left of Q. C sits third to the left of D.<br>Q sits to the immediate right of C. R is not an immediate<br>neighbor of C. How many people sit between R and B when<br>counted from the right of R?",
+        "options": [
+          "Two",
+          "One",
+          "Three",
+          "Four"
+        ],
+        "explanation": "Core Concept: In circular seating puzzles facing the center, moving RIGHT goes counter-clockwise and moving LEFT goes clockwise. Lock in the longest chain of relative positions first, then fit the remaining clues.<br><br>Step-by-Step Solution:<br>1. Number the 7 seats 1 to 7 in rightward (counter-clockwise) order.<br>2. Place C at Seat 4. Since Q sits to the immediate right of C, Q = Seat 5.<br>3. 'O sits third to the left of Q' (moving left/decreasing seat numbers from Seat 5): 1st left = 4 (C), 2nd left = 3, 3rd left = 2. So O = Seat 2.<br>4. 'C sits third to the left of D' -> equivalently, D sits third to the right of C (Seat 4): 1st right = 5 (Q), 2nd right = 6, 3rd right = 7. So D = Seat 7.<br>5. Open seats are 1, 3, and 6 for B, P, and R. 'R is not an immediate neighbour of C (Seat 4)' -> Seat 3 is next to C, so R cannot sit at 3. Also, 'Only one person sits between P and B when counted from the right of P' -> among Seats 1, 3, and 6, placing P at Seat 1 and B at Seat 3 puts only O (Seat 2) between them when moving right from P! Confirmed.<br>6. The last remaining person, R, takes Seat 6 (not next to C).<br>7. Complete rightward order: P(1), O(2), B(3), C(4), Q(5), R(6), D(7).<br>8. Count the people between R (Seat 6) and B (Seat 3) moving to the RIGHT of R: D(7), P(1), and O(2) — a total of 3 people.<br>9. Therefore, option C (Three) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Two): Two people (Q and C) sit between R and B when counted from the LEFT of R, not from the right of R.<br>B (One): Only one person sits between P and B from P's right, not between R and B.<br>D (Four): Counting right from R to B passes only D, P, and O (3 people), not 4."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "What should come in place of ‘?’ in the given series?<br>30 28 25 20 13 ?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "explanation": "Core Concept: In a decreasing number series, subtract consecutive terms to inspect the step sizes. Here the drops are consecutive prime numbers (2, 3, 5, 7, 11).<br><br>Step-by-Step Solution:<br>1. Find the difference between consecutive terms in 30, 28, 25, 20, 13:<br>- 30 − 28 = 2<br>- 28 − 25 = 3<br>- 25 − 20 = 5<br>- 20 − 13 = 7<br>2. The subtracted values (2, 3, 5, 7) are consecutive prime numbers.<br>3. The next prime number after 7 is 11 (since 9 is divisible by 3).<br>4. Subtract 11 from 13: 13 − 11 = 2.<br>5. Therefore, option A (2) is correct.<br><br>Why Other Options Are Incorrect:<br>B (1): Subtracts 12 instead of the prime number 11.<br>C (3): Subtracts 10 instead of 11.<br>D (4): Subtracts 9 (assuming consecutive odd numbers instead of primes, which fails because the first difference is 2, not 1)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "waves-and-sound",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In which type of wave do particles of the medium move<br>parallel to the direction of wave propagation?",
+        "options": [
+          "Longitudinal wave",
+          "Electromagnetic wave",
+          "Transverse wave",
+          "Surface wave"
+        ],
+        "explanation": "Core Concept: Mechanical waves are classified by how medium particles vibrate relative to the wave's travel direction: parallel vibrations produce longitudinal waves (compressions and rarefactions), whereas perpendicular vibrations produce transverse waves (crests and troughs).<br><br>Step-by-Step Solution:<br>1. The question asks for the wave type in which medium particles move parallel (back and forth along the same line) to the direction of wave propagation.<br>2. This is the exact definition of a longitudinal wave (such as sound waves in air or compressions in a slinky).<br>3. Therefore, option A (Longitudinal wave) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Electromagnetic wave): Consists of oscillating electric and magnetic fields perpendicular to propagation and does not even require a material medium.<br>C (Transverse wave): Particles of the medium vibrate perpendicular (at 90°) to the direction of wave propagation, not parallel.<br>D (Surface wave): Combines both parallel and perpendicular circular/elliptical motion along the boundary between two media (like ocean waves)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "B",
+      "chapter_slug": "mensuration-2d",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the area of an equilateral triangle with side 8 cm<br>(correct to 2 decimal places).",
+        "options": [
+          "26.61 sq. cm.",
+          "27.71 sq. cm.",
+          "29.91 sq. cm.",
+          "24.41 sq. cm."
+        ],
+        "explanation": "Core Concept: The area of an equilateral triangle with side length a is given by the standard formula Area = (√3 / 4) × a², where √3 ≈ 1.73205.<br><br>Step-by-Step Solution:<br>1. Substitute a = 8 cm into the formula: Area = (√3 / 4) × 8² = (√3 / 4) × 64.<br>2. Divide 64 by 4: 64 / 4 = 16, giving Area = 16√3 sq. cm.<br>3. Multiply using √3 ≈ 1.73205: 16 × 1.73205 = 27.7128 sq. cm.<br>4. Rounding to 2 decimal places gives 27.71 sq. cm.<br>5. Therefore, option B (27.71 sq. cm.) is correct.<br><br>Why Other Options Are Incorrect:<br>A (26.61 sq. cm.): Too low compared to 16 × 1.732 = 27.71.<br>C (29.91 sq. cm.): Too high compared to 16√3.<br>D (24.41 sq. cm.): Significantly underestimates 16√3."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "high-courts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The power of High Courts to issue writs for purposes<br>beyond Fundamental Rights is given under __________.",
+        "options": [
+          "Article 226",
+          "Article 245",
+          "Article 227",
+          "Article 32"
+        ],
+        "explanation": "Core Concept: Both the Supreme Court (Article 32) and High Courts (Article 226) can issue writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto), but High Courts have wider writ jurisdiction because they can issue writs not only for Fundamental Rights but also for 'any other purpose' (ordinary legal rights).<br><br>Step-by-Step Solution:<br>1. Identify the Constitutional Article granting High Courts writ jurisdiction beyond Fundamental Rights.<br>2. Article 226 empowers every High Court to issue writs for the enforcement of Fundamental Rights AND for any other legal purpose.<br>3. Therefore, option A (Article 226) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Article 245): Deals with the territorial extent of laws made by Parliament and State Legislatures, not writs.<br>C (Article 227): Grants High Courts the power of superintendence over subordinate courts and tribunals, not writ jurisdiction.<br>D (Article 32): Grants writ jurisdiction to the Supreme Court strictly for enforcing Fundamental Rights, not for other legal purposes."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "B",
+      "chapter_slug": "compound-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Amit invested equal amounts at simple interest and<br>compound interest, compounded annually, for 2 years at<br>the same rate of 4% per annum. In the end, he noticed a<br>difference of ₹52 between the two interests earned. What<br>was the amount (in ₹) invested in each case?",
+        "options": [
+          "32500",
+          "31600",
+          "32850",
+          "31750"
+        ],
+        "explanation": "Core Concept: For a period of exactly 2 years at the same annual rate R%, the difference between Compound Interest (CI) and Simple Interest (SI) is simply the interest earned in the 2nd year on the 1st year's interest, captured by the shortcut formula CI − SI = P × (R / 100)².<br><br>Step-by-Step Solution:<br>1. Identify the given values: CI − SI = ₹52, Rate R = 4% per annum, Time = 2 years.<br>2. Apply the 2-year difference formula: 52 = P × (4 / 100)².<br>3. Simplify 4 / 100 = 1 / 25, so (1 / 25)² = 1 / 625.<br>4. Thus 52 = P / 625.<br>5. Multiply both sides by 625: P = 52 × 625 = 52 × (500 + 125) = 26,000 + 6,500 = ₹32,500.<br>6. Therefore, option A (32500) is correct.<br><br>Why Other Options Are Incorrect:<br>B (31600): 31,600 × 0.0016 = ₹50.56, which is less than ₹52.<br>C (32850): 32,850 × 0.0016 = ₹52.56, which exceeds ₹52.<br>D (31750): 31,750 × 0.0016 = ₹50.80, which does not equal ₹52."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "computer-keyboard-shortcuts",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In Windows 11, which built-in tool opens immediately when<br>a user presses the keyboard shortcut Ctrl + Shift + Esc?",
+        "options": [
+          "File Explorer",
+          "Settings",
+          "Task Manager",
+          "Control Panel"
+        ],
+        "explanation": "Core Concept: Windows provides quick keyboard shortcuts for core system utilities so users can launch them immediately without navigating menus.<br><br>Step-by-Step Solution:<br>1. Pressing Ctrl + Shift + Esc in Windows 11 (and earlier Windows versions) directly opens Task Manager in one step (unlike Ctrl + Alt + Del, which opens a security menu first).<br>2. Therefore, option C (Task Manager) is correct.<br><br>Why Other Options Are Incorrect:<br>A (File Explorer): Opened by pressing Windows Key + E, not Ctrl + Shift + Esc.<br>B (Settings): Opened by pressing Windows Key + I, not Ctrl + Shift + Esc.<br>D (Control Panel): Has no Ctrl + Shift + Esc shortcut; it is opened via Search or the Run dialog (control)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "A",
+      "chapter_slug": "box-arrangement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Seven boxes M, A, R, K, E, T and S are kept one over the<br>other but not necessarily in the same order. Only S is kept<br>between E and T. Only K is kept below R. Only A is kept<br>above E. How many boxes are kept between M and K?",
+        "options": [
+          "One",
+          "Zero",
+          "Two",
+          "Three"
+        ],
+        "explanation": "Core Concept: In vertical box-stacking puzzles, number positions from 1 (top) to 7 (bottom) and use absolute boundary clues like 'Only A is above E' (meaning A is at the very top and E is second) and 'Only K is below R' (meaning K is at the very bottom and R is second from bottom).<br><br>Step-by-Step Solution:<br>1. 'Only A is kept above E' -> Position 1 (top) = A, and Position 2 = E.<br>2. 'Only S is kept between E and T' -> since E is at Position 2, T cannot be above E. Moving down places Position 3 = S and Position 4 = T.<br>3. 'Only K is kept below R' -> Position 7 (bottom) = K, and Position 6 = R.<br>4. Only one spot (Position 5) and one box (M) remain, so Position 5 = M.<br>5. Complete top-to-bottom stack: 1-A, 2-E, 3-S, 4-T, 5-M, 6-R, 7-K.<br>6. Count the boxes between M (Position 5) and K (Position 7): only R (Position 6) sits between them — that is 1 box.<br>7. Therefore, option A (One) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Zero): M and K are not adjacent; R separates them.<br>C (Two): Two boxes (M and R) sit between T and K, not between M and K.<br>D (Three): Three boxes (T, M, R) sit between S and K, not between M and K."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and<br>‘D’ stands for ‘−’, then what will come in place of the<br>question mark (?) in the following equation?<br>13 B 2 C 6 D 8 A 4 = ?",
+        "options": [
+          "30",
+          "27",
+          "29",
+          "28"
+        ],
+        "explanation": "Core Concept: In letter-coded arithmetic problems, replace each letter with its assigned operator first and then evaluate strictly using BODMAS (Division and Multiplication before Addition and Subtraction).<br><br>Step-by-Step Solution:<br>1. Substitute A = ÷, B = ×, C = +, and D = − into 13 B 2 C 6 D 8 A 4:<br>13 × 2 + 6 − 8 ÷ 4.<br>2. Perform division first: 8 ÷ 4 = 2 -> 13 × 2 + 6 − 2.<br>3. Perform multiplication next: 13 × 2 = 26 -> 26 + 6 − 2.<br>4. Perform addition and subtraction from left to right: 26 + 6 = 32, and 32 − 2 = 30.<br>5. Therefore, option A (30) is correct.<br><br>Why Other Options Are Incorrect:<br>B (27): Off by 3 from the exact value of 30.<br>C (29): Off by 1 from 30.<br>D (28): Off by 2 from 30."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q061",
+      "question_no": 61,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "P sells an item to Q at 77% profit. Q sells the same item to R<br>at 50% loss. If R paid ₹ 2655 for the item, then at what<br>price (in ₹) is the item purchased by P?",
+        "options": [
+          "3002",
+          "3000",
+          "3001",
+          "3003"
+        ],
+        "explanation": "Core Concept: When an item passes through multiple successive sales with profit or loss percentages, multiply the initial Cost Price (x) by each stage's multiplier: (1 + Profit%/100) for profit and (1 − Loss%/100) for loss.<br><br>Step-by-Step Solution:<br>1. Let P's purchase price be x.<br>2. P sells to Q at a 77% profit -> Q pays x × (1 + 77/100) = 1.77x.<br>3. Q sells to R at a 50% loss -> R pays 50% of Q's price = 0.50 × 1.77x = 0.885x.<br>4. We are given that R paid ₹2,655, so: 0.885x = 2,655.<br>5. Solve for x: x = 2,655 / 0.885 = 2,655,000 / 885 = ₹3,000 (check: 885 × 3 = 2,655, so 0.885 × 3,000 = 2,655).<br>6. Therefore, option B (3000) is correct.<br><br>Why Other Options Are Incorrect:<br>A (3002): 0.885 × 3,002 = ₹2,656.77, not ₹2,655.<br>C (3001): 0.885 × 3,001 = ₹2,655.885, not ₹2,655.<br>D (3003): 0.885 × 3,003 = ₹2,657.655, not ₹2,655."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q062",
+      "question_no": 62,
+      "section_code": "A",
+      "chapter_slug": "letter-classification",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Based on the English alphabetical order, three of the<br>following four letter-cluster pairs are alike in a certain way<br>and thus form a group. Which letter-cluster pair DOES NOT<br>belong to that group?<br>(Note: The odd one out is not based on the number of<br>consonants/vowels or their position in the letter-<br>cluster.)",
+        "options": [
+          "ZC−AD",
+          "OR−OU",
+          "DG−EH",
+          "RU−SV"
+        ],
+        "explanation": "Core Concept: In letter-pair odd-one-out questions, compare the alphabetical shift from each letter in the first pair to the corresponding letter in the second pair (wrapping cyclically from Z = 26 to A = 1).<br><br>Step-by-Step Solution:<br>1. Check the shifts in all four options:<br>- Option A (ZC−AD): Z (26) + 1 = A (1); C (3) + 1 = D (4). Shift: (+1, +1).<br>- Option B (OR−OU): O (15) + 0 = O (15); R (18) + 3 = U (21). Shift: (+0, +3).<br>- Option C (DG−EH): D (4) + 1 = E (5); G (7) + 1 = H (8). Shift: (+1, +1).<br>- Option D (RU−SV): R (18) + 1 = S (19); U (21) + 1 = V (22). Shift: (+1, +1).<br>2. Three options follow (+1, +1), whereas OR−OU follows (+0, +3).<br>3. Therefore, option B (OR−OU) does not belong to the group.<br><br>Why Other Options Are Incorrect:<br>A (ZC−AD): Follows the common (+1, +1) cyclic shift.<br>C (DG−EH): Follows the common (+1, +1) shift.<br>D (RU−SV): Follows the common (+1, +1) shift."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "economic-reforms",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following factors most significantly<br>contributed to the emergence of Indian multinational<br>corporations like Reliance Industries and Tata Group in the<br>post-reform era?",
+        "options": [
+          "Expansion of nationalized sectors",
+          "Continued government subsidies",
+          "Globalization and privatization",
+          "Growth in agricultural exports"
+        ],
+        "explanation": "Core Concept: India's 1991 economic reforms (Liberalisation, Privatisation, and Globalisation) dismantled industrial licensing and opened overseas capital and trade markets, enabling large Indian private conglomerates to scale globally.<br><br>Step-by-Step Solution:<br>1. Identify the main economic drivers behind the global rise of Indian private multinationals such as Reliance Industries and the Tata Group after 1991.<br>2. Privatization expanded the industries open to private firms, while globalization allowed them to access international markets, foreign capital, technology, and overseas acquisitions.<br>3. Therefore, option C (Globalization and privatization) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Expansion of nationalized sectors): Post-1991 reforms actually reduced state monopolies rather than expanding nationalization.<br>B (Continued government subsidies): Subsidies do not explain the international expansion of private conglomerates like Tata and Reliance.<br>D (Growth in agricultural exports): Reliance and Tata are diversified industrial, telecom, energy, IT, and manufacturing giants, not primarily agricultural exporters."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q064",
+      "question_no": 64,
+      "section_code": "A",
+      "chapter_slug": "letter-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following letter-clusters should replace # and<br>% so that the pattern and relationship followed between<br>the letter-cluster pair on the left side of :: is the same as<br>that on the right side of :: ?<br># : LKP :: TSX : %",
+        "options": [
+          "# = QNU % = OIB",
+          "# = QIV % = OLL",
+          "# = QPU % = ONS",
+          "# = ISU % = ONM"
+        ],
+        "explanation": "Core Concept: In double-blank letter analogies (# : LKP :: TSX : %), find the constant alphabetical shift that maps # to LKP and also maps TSX to %.<br><br>Step-by-Step Solution:<br>1. Test a −5 shift on TSX to find %:<br>- T (20) − 5 = O (15)<br>- S (19) − 5 = N (14)<br>- X (24) − 5 = S (19)<br>So % = ONS.<br>2. Apply the reverse (+5) to LKP to find # so that # -> LKP also uses −5:<br>- L (12) + 5 = Q (17)<br>- K (11) + 5 = P (16)<br>- P (16) + 5 = U (21)<br>So # = QPU.<br>3. Verify both sides: QPU (−5) = LKP and TSX (−5) = ONS. This matches Option C exactly.<br>4. Therefore, option C (# = QPU % = ONS) is correct.<br><br>Why Other Options Are Incorrect:<br>A (# = QNU % = OIB): N (14) − 5 is I (9), not K (11), and OIB does not come from shifting TSX by −5.<br>B (# = QIV % = OLL): I (9) to K (11) is +2 instead of −5, and OLL violates the −5 shift.<br>D (# = ISU % = ONM): I (9) to L (12) is +3 instead of −5, and X (24) − 5 is S (19), not M (13)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "indian-mountains",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The Garo, Khasi, Jaintia, and Naga Hills, which run almost<br>east–west, are connected to which hill chain that extends in<br>a north–south direction?",
+        "options": [
+          "Satpura and Mizo Hills",
+          "Nilgiri and Rakhine Hills",
+          "Mizo and Rakhine Hills",
+          "Mizo and Vindhya Hills"
+        ],
+        "explanation": "Core Concept: In India's northeastern physiography, the Meghalaya plateau hills (Garo, Khasi, Jaintia) and adjoining eastern ridges meet the Purvanchal arc, which bends sharply southward along the India–Myanmar border into a north–south mountain chain.<br><br>Step-by-Step Solution:<br>1. Trace the eastern hill ranges moving south from Nagaland and Manipur.<br>2. They continue in a north–south alignment through the Mizo (Lushai) Hills in Mizoram and the Rakhine (Arakan Yoma) Hills running southward into Myanmar.<br>3. Therefore, option C (Mizo and Rakhine Hills) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Satpura and Mizo Hills): The Satpura Range lies in central India (Madhya Pradesh/Maharashtra), nowhere near the northeast.<br>B (Nilgiri and Rakhine Hills): The Nilgiri Hills are in southern India (Tamil Nadu/Kerala/Karnataka), not connected to the northeastern hills.<br>D (Mizo and Vindhya Hills): The Vindhya Range runs east–west in central India, far from the northeast."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q066",
+      "question_no": 66,
+      "section_code": "B",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "A bag contains coins of ₹1, ₹2, and ₹5 in the ratio 8 : 4 : 3. If<br>the total value of the coins is ₹930, what is the total number<br>of coins in the bag?",
+        "options": [
+          "400",
+          "480",
+          "420",
+          "450"
+        ],
+        "explanation": "Core Concept: In coin-ratio problems, treat one ratio set (8 coins of ₹1, 4 coins of ₹2, 3 coins of ₹5) as a single bundle, calculate the rupee value of one bundle, divide total value by bundle value to get the number of bundles, and multiply by the number of coins per bundle.<br><br>Step-by-Step Solution:<br>1. Find the number of coins in 1 ratio bundle: 8 + 4 + 3 = 15 coins.<br>2. Find the rupee value of 1 ratio bundle:<br>- 8 coins of ₹1 = ₹8<br>- 4 coins of ₹2 = ₹8<br>- 3 coins of ₹5 = ₹15<br>- Total value of 1 bundle = 8 + 8 + 15 = ₹31.<br>3. Find how many bundles make ₹930: Number of bundles = 930 / 31 = 30.<br>4. Multiply by 15 coins per bundle to get total coins: 30 × 15 = 450 coins.<br>5. Therefore, option D (450) is correct.<br><br>Why Other Options Are Incorrect:<br>A (400): 400 is not even a multiple of 15 coins per bundle.<br>B (480): 480 / 15 = 32 bundles, which would total 32 × ₹31 = ₹992, not ₹930.<br>C (420): 420 / 15 = 28 bundles, which would total 28 × ₹31 = ₹868, not ₹930."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q067",
+      "question_no": 67,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Each letter is replaced with a fixed digit in the same order. BELL is coded as 1855 and SELL as 6855. What digit represents S?",
+        "options": [
+          "2",
+          "5",
+          "6",
+          "1"
+        ],
+        "explanation": "Core Concept: In positional letter-to-digit coding (where digits appear in the exact same order as the letters), align each letter directly with the digit in its matching position.<br><br>Step-by-Step Solution:<br>1. Align BELL with 1855: B = 1, E = 8, L = 5, L = 5.<br>2. Align SELL with 6855: S = 6, E = 8, L = 5, L = 5.<br>3. Notice that E, L, and L match 8, 5, 5 in both words, while the first letter changes from B (1) to S (6).<br>4. Therefore, S is represented by 6, making option C correct.<br><br>Why Other Options Are Incorrect:<br>A (2): The digit 2 does not appear in either code.<br>B (5): Represents the letter L, not S.<br>D (1): Represents the letter B, not S."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "indian-freedom-movement",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Who among the following is credited with establishing the<br>'Servants of India Society' to promote education and social<br>reforms during the Indian National Movement?",
+        "options": [
+          "Bipin Chandra Pal",
+          "Lala Lajpat Rai",
+          "Dadabhai Naoroji",
+          "Gopal Krishna Gokhale"
+        ],
+        "explanation": "Core Concept: During India's freedom struggle, moderate nationalist leaders founded social-reform and educational organizations to train dedicated public servants for nation-building.<br><br>Step-by-Step Solution:<br>1. Recall who established the 'Servants of India Society'.<br>2. Gopal Krishna Gokhale founded the Servants of India Society in Pune in 1905 to unite and train Indians of different communities for social service, education, and welfare work.<br>3. Therefore, option D (Gopal Krishna Gokhale) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Bipin Chandra Pal): An extremist (Lal-Bal-Pal) leader from Bengal, not the founder of the Servants of India Society.<br>B (Lala Lajpat Rai): Founded the Servants of the People Society (1921) in Lahore, not Gokhale's Servants of India Society (1905).<br>C (Dadabhai Naoroji): Known as the Grand Old Man of India who founded the East India Association (1866), not the Servants of India Society."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q069",
+      "question_no": 69,
+      "section_code": "A",
+      "chapter_slug": "number-analogy",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "23 is related to 139 following a certain logic. Following the<br>same logic, 28 is related to 169. To which of the following is<br>25 related, following the same logic?<br>(NOTE: Operations should be performed on the whole<br>numbers, without breaking down the numbers into their<br>constituent digits. E.g. 13 – Operations on 13 such as<br>adding /subtracting /multiplying, etc. to 13 can be<br>performed. Breaking down 13 into 1 and 3 and then<br>performing mathematical operations on 1 and 3 is not<br>allowed.)",
+        "options": [
+          "151",
+          "155",
+          "146",
+          "141"
+        ],
+        "explanation": "Core Concept: In whole-number analogies, check how many times the first number fits into the second number to identify a linear rule of the form a×n + b.<br><br>Step-by-Step Solution:<br>1. Check the first pair (23 -> 139): 23 × 6 = 138, and 138 + 1 = 139. So the rule is 6n + 1.<br>2. Verify on the second pair (28 -> 169): 28 × 6 + 1 = 168 + 1 = 169. Confirmed.<br>3. Apply 6n + 1 to n = 25: 25 × 6 + 1 = 150 + 1 = 151.<br>4. Therefore, option A (151) is correct.<br><br>Why Other Options Are Incorrect:<br>B (155): Adds 5 instead of 1 to 25 × 6 = 150.<br>C (146): Subtracts 4 instead of adding 1 to 150.<br>D (141): Off by 10 from 151."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q070",
+      "question_no": 70,
+      "section_code": "A",
+      "chapter_slug": "number-symbol-series",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Refer to the following number, symbol series and answer<br>the question.<br>(Left) 5 # % 8 * $ % @ 1 3 @ $ 4 6 9 7 # $ 2 % 5 4 (Right)<br>If all the numbers are dropped from the series, which of the<br>following will be fourth from the left?",
+        "options": [
+          "%",
+          "$",
+          "*",
+          "#"
+        ],
+        "explanation": "Core Concept: When a series question asks you to drop all numbers, ignore every digit from left to right and count only the remaining symbols.<br><br>Step-by-Step Solution:<br>1. Original series: 5 # % 8 * $ % @ 1 3 @ $ 4 6 9 7 # $ 2 % 5 4<br>2. Drop all numbers (5, 8, 1, 3, 4, 6, 9, 7, 2, 5, 4) and list the symbols from left to right:<br>1st: #<br>2nd: %<br>3rd: *<br>4th: $<br>3. The fourth element from the left is $, so option B is correct.<br><br>Why Other Options Are Incorrect:<br>A (%): % is the 2nd (and 5th) symbol from the left, not the 4th.<br>C (*): * is the 3rd symbol from the left, not the 4th.<br>D (#): # is the 1st symbol from the left, not the 4th."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "transport-geography",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following terms is used for places that serve<br>as the meeting point of two or more transport routes?",
+        "options": [
+          "Node",
+          "Grid",
+          "Link",
+          "Network"
+        ],
+        "explanation": "Core Concept: In transport geography and network analysis, a transport network is modeled using two basic elements: Links (the routes/roads/railways connecting places) and Nodes (the junctions or towns where two or more routes meet).<br><br>Step-by-Step Solution:<br>1. Match the definition 'places that serve as the meeting point of two or more transport routes' to standard transport-geography terminology.<br>2. Such a junction or meeting point of routes is called a Node.<br>3. Therefore, option A (Node) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Grid): Refers to a criss-cross rectangular layout pattern of streets or power lines, not an individual junction.<br>C (Link): Refers to the route or road segment connecting two nodes, not the meeting point itself.<br>D (Network): Refers to the entire interconnected system of all nodes and links combined."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "delhi-sultanate",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "What was the Diwan-i-Riyasat under Alauddin Khilji?",
+        "options": [
+          "Department of agriculture",
+          "Department of religious endowments",
+          "Department controlling markets and prices",
+          "Department of royal correspondence"
+        ],
+        "explanation": "Core Concept: Alauddin Khilji (1296–1316) introduced strict economic and market reforms in Delhi to keep prices of food grains, cloth, horses, and daily goods low so he could maintain a large standing army at affordable salaries.<br><br>Step-by-Step Solution:<br>1. Recall the administrative department set up by Alauddin Khilji to supervise merchants, enforce fixed prices, and prevent hoarding or cheating in weights.<br>2. That commerce and market-control department was the Diwan-i-Riyasat (headed by the Naib-i-Riyasat, assisted by market superintendents called Shahna-i-Mandi).<br>3. Therefore, option C (Department controlling markets and prices) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Department of agriculture): Called Diwan-i-Amir-Kohi, established later by Muhammad bin Tughlaq.<br>B (Department of religious endowments): Handled by Diwan-i-Risalat / Sadr-us-Sudur, not Diwan-i-Riyasat.<br>D (Department of royal correspondence): Called Diwan-i-Insha, not Diwan-i-Riyasat."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "government-schemes-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "On 21 December 2025, President Droupadi Murmu<br>approved the Viksit Bharat—Guarantee for Rozgar and<br>Ajeevika Mission (Gramin) (VB–G RAM G) Bill, 2025,<br>enhancing rural wage employment guarantee to which of<br>the following days in a financial year?",
+        "options": [
+          "150 days",
+          "125 days",
+          "175 days",
+          "100 days"
+        ],
+        "explanation": "Core Concept: Rural employment-guarantee legislation provides a statutory minimum number of days of guaranteed wage employment per financial year to rural households willing to do unskilled manual work.<br><br>Step-by-Step Solution:<br>1. On 21 December 2025, President Droupadi Murmu gave assent to the Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) (VB–G RAM G) Bill, 2025.<br>2. The law enhanced the guaranteed rural wage employment benchmark from the earlier 100 days to 125 days in a financial year.<br>3. Therefore, option B (125 days) is correct.<br><br>Why Other Options Are Incorrect:<br>A (150 days): Higher than the 125-day guarantee provided in the 2025 Act.<br>C (175 days): Not the benchmark set in the VB–G RAM G Bill, 2025.<br>D (100 days): Was the earlier baseline under MGNREGA before the 2025 enhancement to 125 days."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "natural-disasters-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In July 2025, Himachal Pradesh government began<br>temporarily relocating families, due to landslide threats,<br>from a village called Kalang located in which district?",
+        "options": [
+          "Kangra district",
+          "Mandi district",
+          "Shimla district",
+          "Kullu district"
+        ],
+        "explanation": "Core Concept: Regional disaster-management current affairs questions often ask which district contains a village that made news due to severe monsoon landslides or evacuations.<br><br>Step-by-Step Solution:<br>1. In July 2025, following heavy monsoon rains and active landslide threats, the Himachal Pradesh government began temporarily relocating families from Kalang village (located near the Prashar area).<br>2. Kalang village lies in Mandi district of Himachal Pradesh.<br>3. Therefore, option B (Mandi district) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Kangra district): Located in western Himachal Pradesh; does not contain Kalang village near Prashar.<br>C (Shimla district): The state capital district in southern Himachal Pradesh, not where Kalang is situated.<br>D (Kullu district): Borders Mandi, but Kalang village falls under Mandi district."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q075",
+      "question_no": 75,
+      "section_code": "B",
+      "chapter_slug": "circles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Let C be a circle with centre O and AB be a minor arc on C.<br>Let S be a point on the minor arc AB. If AB subtends an<br>angle 120° at O, then find the measure of ∠ASB.",
+        "options": [
+          "120°",
+          "60°",
+          "110°",
+          "100°"
+        ],
+        "explanation": "Core Concept: By the Inscribed Angle Theorem, an angle subtended by an arc at the centre of a circle is twice the angle subtended by the SAME arc at any point on the remaining part of the circle. Be careful which arc the inscribed angle faces!<br><br>Step-by-Step Solution:<br>1. Minor arc AB subtends a central angle of 120° at the centre O.<br>2. Therefore, the remaining major arc AB subtends a reflex central angle of 360° − 120° = 240° at O.<br>3. Point S lies ON the minor arc AB, which means angle ∠ASB faces (intercepts) the MAJOR arc AB.<br>4. By the Inscribed Angle Theorem, ∠ASB is half of the central angle subtended by the major arc AB:<br>∠ASB = 240° / 2 = 120°.<br>5. (Alternative check: any point P on the major arc would have ∠APB = 120°/2 = 60°, and since APBS is a cyclic quadrilateral, ∠ASB = 180° − 60° = 120°.)<br>6. Therefore, option A (120°) is correct.<br><br>Why Other Options Are Incorrect:<br>B (60°): 60° is the angle subtended at a point on the MAJOR arc, not on the minor arc.<br>C (110°): Does not equal half of 240°.<br>D (100°): Does not equal half of 240°."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q076",
+      "question_no": 76,
+      "section_code": "B",
+      "chapter_slug": "triangles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The areas of two similar triangles are 841 cm2 and 676<br>cm2, respectively. What is the ratio of their corresponding<br>altitudes?",
+        "options": [
+          "38 : 27",
+          "24 : 28",
+          "29 : 26",
+          "27 : 24"
+        ],
+        "explanation": "Core Concept: For any two similar triangles, the ratio of their areas equals the square of the ratio of their corresponding linear dimensions (sides, altitudes, medians, or perimeters). Therefore, to go from the area ratio to the altitude ratio, simply take the square root.<br><br>Step-by-Step Solution:<br>1. Write the area-to-altitude relation: (Area 1 / Area 2) = (Altitude 1 / Altitude 2)².<br>2. Substitute the given areas: 841 / 676 = (Altitude 1 / Altitude 2)².<br>3. Take the positive square root of both numbers:<br>- √841 = 29 (since 29 × 29 = 841)<br>- √676 = 26 (since 26 × 26 = 676)<br>4. Thus, the ratio of their corresponding altitudes is 29 : 26.<br>5. Therefore, option C (29 : 26) is correct.<br><br>Why Other Options Are Incorrect:<br>A (38 : 27): 38² = 1,444 and 27² = 729, neither matching 841 or 676.<br>B (24 : 28): First term is smaller than the second, whereas Area 1 (841) > Area 2 (676).<br>D (27 : 24): 27² = 729 and 24² = 576, which do not match 841 and 676."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q077",
+      "question_no": 77,
+      "section_code": "A",
+      "chapter_slug": "digit-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "This question is based on the five, three-digit numbers<br>given below.<br>(Left) 442 405 297 384 316 (Right)<br>(Example- 697 – First digit = 6, second digit = 9 and third<br>digit = 7)<br>NOTE - All operations to be done from left to right.<br>What will be the resultant if third digit of the highest<br>number is added to the second digit of lowest number ?",
+        "options": [
+          "10",
+          "9",
+          "11",
+          "12"
+        ],
+        "explanation": "Core Concept: In digit-manipulation questions on a list of three-digit numbers, first identify the highest and lowest numbers accurately, then pick out the exact positional digits (1st = hundreds, 2nd = tens, 3rd = units) and perform the stated arithmetic operation.<br><br>Step-by-Step Solution:<br>1. List the five numbers: 442, 405, 297, 384, 316.<br>2. Identify the highest number: 442. Its third (units) digit is 2.<br>3. Identify the lowest number: 297. Its second (tens) digit is 9.<br>4. Add these two digits together: 2 + 9 = 11.<br>5. Therefore, option C (11) is correct.<br><br>Why Other Options Are Incorrect:<br>A (10): 2 + 9 equals 11, not 10.<br>B (9): 9 is only the second digit of 297, forgetting to add 2.<br>D (12): Exceeds the exact sum 2 + 9 = 11 by 1."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q078",
+      "question_no": 78,
+      "section_code": "B",
+      "chapter_slug": "speed-time-and-distance",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "A tourist covers his 120 km journey in three stages. In the<br>first stage, he travels at a speed of x km/hr. In the second<br>stage, he increases his speed by 50%. In the third stage,<br>he reduces his second-stage speed by 20%. He spends<br>equal time on all the 3 stages, and his average speed for<br>the entire journey is 48 km/hr. Find the value of x correct to<br>one decimal place.",
+        "options": [
+          "39.3",
+          "38.3",
+          "40.3",
+          "38.9"
+        ],
+        "explanation": "Core Concept: When a traveller spends EQUAL TIME on multiple stages of a journey, the overall average speed is simply the arithmetic mean (simple average) of the stage speeds—the total distance (120 km) is extra information not even needed.<br><br>Step-by-Step Solution:<br>1. Express each stage's speed in terms of x:<br>- Stage 1 speed = x<br>- Stage 2 speed = 50% increase over x = x × 1.5 = 1.5x<br>- Stage 3 speed = 20% decrease from Stage 2 = 1.5x × 0.8 = 1.2x<br>2. Since equal time is spent on all 3 stages, Average Speed = (x + 1.5x + 1.2x) / 3 = 3.7x / 3.<br>3. Set this equal to the given average speed (48 km/hr):<br>3.7x / 3 = 48 -> 3.7x = 144.<br>4. Solve for x: x = 144 / 3.7 = 1,440 / 37 = 38.9189... ≈ 38.9 km/hr.<br>5. Therefore, option D (38.9) is correct.<br><br>Why Other Options Are Incorrect:<br>A (39.3): 39.3 × 3.7 / 3 ≈ 48.47 km/hr, higher than 48.<br>B (38.3): 38.3 × 3.7 / 3 ≈ 47.24 km/hr, lower than 48.<br>C (40.3): 40.3 × 3.7 / 3 ≈ 49.70 km/hr, well above 48."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q079",
+      "question_no": 79,
+      "section_code": "C",
+      "chapter_slug": "judiciary-current-affairs",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which Supreme Court case, decided in April 2025, led to<br>the 16th Presidential Reference under Article 143<br>concerning timelines for assent to State Bills?",
+        "options": [
+          "State of Tamil Nadu vs Governor of Tamil Nadu",
+          "Kaiser-I-Hind Pvt. Ltd. vs National Textile Corporation",
+          "Nabam Rebia vs Deputy Speaker, Arunachal Pradesh",
+          "S.R. Bommai vs Union of India"
+        ],
+        "explanation": "Core Concept: Under Article 143 of the Indian Constitution, the President of India can seek the Supreme Court's advisory opinion on questions of law or public importance (a Presidential Reference). Landmark Supreme Court rulings on constitutional powers sometimes trigger such references.<br><br>Step-by-Step Solution:<br>1. In April 2025, the Supreme Court delivered a landmark judgment in State of Tamil Nadu vs Governor of Tamil Nadu addressing prolonged delays by a State Governor in granting assent to State Bills under Article 200 and prescribing timelines.<br>2. Following that April 2025 ruling, the President made the 16th Presidential Reference under Article 143 to seek constitutional clarity on timelines for assent to State Bills.<br>3. Therefore, option A (State of Tamil Nadu vs Governor of Tamil Nadu) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Kaiser-I-Hind Pvt. Ltd. vs National Textile Corporation): A 2002 case concerning Presidential assent under Article 254(2), not the April 2025 case.<br>C (Nabam Rebia vs Deputy Speaker, Arunachal Pradesh): A 2016 case dealing with the Speaker's disqualification powers and Governor's discretion in summoning assemblies.<br>D (S.R. Bommai vs Union of India): A classic 1994 ruling on President's Rule under Article 356, not the 2025 assent-timelines case."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q080",
+      "question_no": 80,
+      "section_code": "C",
+      "chapter_slug": "computer-processor",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which metric indicates the average number of instructions<br>a CPU executes per clock cycle?",
+        "options": [
+          "Core count",
+          "Bus speed",
+          "Clock speed",
+          "IPC (Instructions Per Cycle)"
+        ],
+        "explanation": "Core Concept: CPU performance depends on both how many clock cycles occur per second (Clock Speed, in GHz) and how much work the CPU completes in each single cycle—measured by Instructions Per Cycle (IPC).<br><br>Step-by-Step Solution:<br>1. Match the definition 'average number of instructions a CPU executes per clock cycle' to computer architecture metrics.<br>2. By definition, Instructions Per Cycle (IPC) measures the average number of instructions completed in one clock cycle.<br>3. Therefore, option D (IPC (Instructions Per Cycle)) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Core count): Measures the number of independent processing units inside a CPU, not instructions per cycle.<br>B (Bus speed): Measures how fast data transfers between the CPU and other motherboard components like RAM.<br>C (Clock speed): Measures how many clock cycles occur per second (in Hz/GHz), not how many instructions execute per cycle."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q081",
+      "question_no": 81,
+      "section_code": "C",
+      "chapter_slug": "atmospheric-circulation",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Which wind system blows consistently from high-pressure<br>to low-pressure areas year-round?",
+        "options": [
+          "Periodic winds",
+          "Polar winds",
+          "Local winds",
+          "Planetary winds"
+        ],
+        "explanation": "Core Concept: Earth's winds are classified into three main types: Planetary (permanent) winds that blow year-round between permanent global pressure belts, Periodic winds that reverse seasonally or daily (like monsoons and land/sea breezes), and Local winds restricted to small areas.<br><br>Step-by-Step Solution:<br>1. Identify the wind system that blows consistently from high-pressure belts to low-pressure belts throughout the entire year.<br>2. Planetary winds (comprising the Trade Winds, Westerlies, and Polar Easterlies) blow continuously year-round across the globe.<br>3. Therefore, option D (Planetary winds) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Periodic winds): Change direction periodically by season or time of day (e.g., monsoons, sea breezes), rather than blowing consistently year-round.<br>B (Polar winds): Refers to only one specific regional belt (polar easterlies), whereas Planetary winds is the overarching year-round global wind system.<br>C (Local winds): Blow only over limited geographic areas during specific seasons or weather conditions (e.g., Loo, Foehn, Chinook)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q082",
+      "question_no": 82,
+      "section_code": "C",
+      "chapter_slug": "laws-of-motion",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Momentum of an object is defined as the product of its<br>mass and velocity, hence what are its SI units?",
+        "options": [
+          "kg m s⁻¹",
+          "g m s⁻¹",
+          "kg m s",
+          "kg m s⁻²"
+        ],
+        "explanation": "Core Concept: Linear momentum (p) is defined as mass multiplied by velocity (p = m × v). To find the SI unit of any derived physical quantity, multiply the SI units of its base components.<br><br>Step-by-Step Solution:<br>1. SI unit of mass (m) = kilogram (kg).<br>2. SI unit of velocity (v) = metre per second (m/s or m s⁻¹).<br>3. Multiply them together: SI unit of momentum = kg × m s⁻¹ = kg m s⁻¹.<br>4. Therefore, option A (kg m s⁻¹) is correct.<br><br>Why Other Options Are Incorrect:<br>B (g m s⁻¹): Uses grams (g) instead of the SI base unit kilograms (kg).<br>C (kg m s): Multiplies by seconds instead of dividing by seconds.<br>D (kg m s⁻²): This is the SI unit of Force (1 Newton = kg m s⁻²), which is mass × acceleration, not mass × velocity."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q083",
+      "question_no": 83,
+      "section_code": "C",
+      "chapter_slug": "ancient-indian-literature",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Harshavardhana’s biography Harshacharita was composed<br>in Sanskrit by which of the following court poets?",
+        "options": [
+          "Surasena",
+          "Banabhatta",
+          "Ravikirti",
+          "Vishnu Sharma"
+        ],
+        "explanation": "Core Concept: Ancient Indian royal biographies (charitas) were composed in Sanskrit by court poets celebrating their patrons. Remembering the poet–ruler pairs is essential for ancient Indian history.<br><br>Step-by-Step Solution:<br>1. Identify the court poet of Emperor Harshavardhana (reigned 606–647 CE) of the Pushyabhuti dynasty.<br>2. Banabhatta served as Harsha's court poet (Asthana Kavi) and composed Harshacharita (the biography of Harsha) as well as the classic prose romance Kadambari.<br>3. Therefore, option B (Banabhatta) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Surasena): Not Harsha's court poet or the author of Harshacharita.<br>C (Ravikirti): The court poet of Chalukya king Pulakeshin II who composed the Aihole Inscription (which actually describes Pulakeshin II's victory over Harsha).<br>D (Vishnu Sharma): Traditionally credited with authoring the Panchatantra fables, not Harshacharita."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q084",
+      "question_no": 84,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain code language,<br>A + B means ‘A is the sister of B’<br>A - B means ‘A is the husband of B’<br>A × B means ‘A is the son of B’<br>A ÷ B means ‘A is the daughter of B’.<br>Based on the above, how is T related to S if ‘T + P × M - V ÷<br>S’?",
+        "options": [
+          "Son’s daughter",
+          "Daughter’s daughter",
+          "Sister’s daughter",
+          "Brother’s daughter"
+        ],
+        "explanation": "Core Concept: In coded blood-relation expressions, decode each pair from left to right to build a clear family tree showing sibling, parent-child, and spouse relationships.<br><br>Step-by-Step Solution:<br>1. Decode 'T + P × M − V ÷ S' step by step:<br>- T + P: T is the sister of P (T is female).<br>- P × M: P is the son of M (P is male; since T is P's sister, T is M's daughter).<br>- M − V: M is the husband of V (M is male, V is female; thus T is also V's daughter).<br>- V ÷ S: V is the daughter of S (V is female).<br>2. Trace T's relation to S: T is the daughter of V, and V is the daughter of S.<br>3. Therefore, T is S's daughter's daughter (maternal granddaughter), making option B correct.<br><br>Why Other Options Are Incorrect:<br>A (Son's daughter): V is S's daughter (not son), so T is daughter's daughter.<br>C (Sister's daughter): V is S's daughter, not S's sister.<br>D (Brother's daughter): V is S's daughter, not S's brother."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q085",
+      "question_no": 85,
+      "section_code": "C",
+      "chapter_slug": "computer-history",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Who is often called the Father of Computing for designing the Difference Engine and Analytical Engine?",
+        "options": [
+          "Alan Turing",
+          "John von Neumann",
+          "Blaise Pascal",
+          "Charles Babbage"
+        ],
+        "explanation": "Core Concept: The history of computing credits 19th-century English mathematician Charles Babbage with inventing the mechanical blueprints for general-purpose programmable computers.<br><br>Step-by-Step Solution:<br>1. Identify the inventor of the Difference Engine (for automatic mathematical tables) and the Analytical Engine (a mechanical general-purpose computer featuring a mill, store, and punched cards).<br>2. Charles Babbage designed both machines in the 1820s–1830s and is widely honoured as the 'Father of Computing' (or Father of the Computer).<br>3. Therefore, option D (Charles Babbage) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Alan Turing): Known as the Father of Theoretical Computer Science and AI (famous for the Turing Machine), not the Difference/Analytical Engine.<br>B (John von Neumann): Pioneered the stored-program electronic computer architecture (von Neumann architecture) in the 1940s.<br>C (Blaise Pascal): Invented an early 17th-century mechanical adding machine called the Pascaline, not the Analytical Engine."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q086",
+      "question_no": 86,
+      "section_code": "B",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the number of possible values for a natural number N<br>such that the LCM of 120 and N is 360, and the HCF of 900<br>and N is 90.",
+        "options": [
+          "4",
+          "2",
+          "1",
+          "3"
+        ],
+        "explanation": "Core Concept: Use prime factorization for combined LCM and HCF constraints: the HCF picks the MINIMUM exponent of each prime factor, while the LCM picks the MAXIMUM exponent of each prime factor.<br><br>Step-by-Step Solution:<br>1. Factorize all given numbers into primes:<br>- 120 = 2³ × 3¹ × 5¹<br>- 360 = 2³ × 3² × 5¹<br>- 900 = 2² × 3² × 5²<br>- 90 = 2¹ × 3² × 5¹<br>2. Apply Condition 1: HCF(900, N) = 90.<br>- Comparing exponents of N (let N = 2^a × 3^b × 5^c × ...) with 900 = 2² × 3² × 5²:<br>- min(2, a) = 1 -> a MUST be 1.<br>- min(2, b) = 2 -> b must be >= 2.<br>- min(2, c) = 1 -> c MUST be 1.<br>3. Apply Condition 2: LCM(120, N) = 360.<br>- Since N divides 360 = 2³ × 3² × 5¹, N cannot contain any prime other than 2, 3, 5, and we must have max(1, b) = 2 -> b MUST be 2 (which also satisfies b >= 2).<br>- Check the other primes with a = 1, c = 1: max(3, 1) = 3 and max(1, 1) = 1 — both match 360.<br>4. Therefore, a = 1, b = 2, c = 1 is completely forced, leaving ONLY ONE possible value: N = 2¹ × 3² × 5¹ = 90.<br>5. Thus, option C (1) is correct.<br><br>Why Other Options Are Incorrect:<br>A (4): All three prime exponents of N are uniquely locked, so 4 values are impossible.<br>B (2): Trying a = 2 or a = 3 breaks HCF(900, N) = 90, leaving only 1 valid N.<br>D (3): Any multiple other than 90 violates either the HCF or the LCM condition."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q087",
+      "question_no": 87,
+      "section_code": "C",
+      "chapter_slug": "water-pollution",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Thermal pollution primarily results from which action<br>related to industrial processes?",
+        "options": [
+          "Addition of detergents",
+          "Discharge of heated industrial cooling water",
+          "Suspended solid accumulation",
+          "Release of heavy metals"
+        ],
+        "explanation": "Core Concept: Thermal pollution is the degradation of water quality caused by any process that abruptly raises (or alters) the ambient temperature of natural water bodies, reducing dissolved oxygen levels and stressing aquatic ecosystems.<br><br>Step-by-Step Solution:<br>1. Power plants and heavy factories draw cool river or lake water to cool hot machinery and condensers.<br>2. When this heated cooling water is discharged back into natural water bodies without adequate cooling, it causes thermal pollution.<br>3. Therefore, option B (Discharge of heated industrial cooling water) is correct.<br><br>Why Other Options Are Incorrect:<br>A (Addition of detergents): Causes chemical pollution and eutrophication (algal blooms from phosphates), not thermal pollution.<br>C (Suspended solid accumulation): Causes turbidity/siltation, blocking sunlight rather than heating the water.<br>D (Release of heavy metals): Causes toxic chemical/heavy-metal pollution (such as mercury or lead poisoning), not thermal pollution."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q088",
+      "question_no": 88,
+      "section_code": "C",
+      "chapter_slug": "environmental-law",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Under the Greenhouse Gases Emission Intensity Target<br>Rules, 2025, if an obligated entity fails to meet targets, then<br>environmental compensation is linked to carbon credit<br>prices. The compensation for shortfall is:",
+        "options": [
+          "A fixed penalty per tonne decided by SPCBs",
+          "Twice the average traded price of carbon credit<br>certificates",
+          "Equal to the average traded price of carbon credit<br>certificates",
+          "Three times the average traded price of carbon credit<br>certificates"
+        ],
+        "explanation": "Core Concept: Under India's Carbon Credit Trading Scheme (CCTS) and the Greenhouse Gases Emission Intensity Target Rules, 2025, obligated industrial entities that fail to meet emission intensity targets must buy carbon credit certificates or pay a market-linked environmental compensation penalty.<br><br>Step-by-Step Solution:<br>1. Under the Greenhouse Gases Emission Intensity Target Rules, 2025, if an obligated entity fails to meet its prescribed target and does not surrender sufficient carbon credit certificates, it must pay environmental compensation for the shortfall.<br>2. The rules fix this environmental compensation at TWICE (2×) the average traded price of carbon credit certificates during the relevant trading cycle to deter non-compliance.<br>3. Therefore, option B (Twice the average traded price of carbon credit certificates) is correct.<br><br>Why Other Options Are Incorrect:<br>A (A fixed penalty per tonne decided by SPCBs): Compensation is dynamically linked to carbon-credit market prices, not a flat SPCB rate.<br>C (Equal to the average traded price of carbon credit certificates): Paying just 1× the price would offer no penalty disincentive over buying credits.<br>D (Three times the average traded price of carbon credit certificates): The multiplier prescribed in the 2025 rules is 2×, not 3×."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q089",
+      "question_no": 89,
+      "section_code": "A",
+      "chapter_slug": "scheduling-puzzles",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Each of L, M, N, O, A, B and C has an exam on a different<br>day of a week starting from Monday and ending on Sunday<br>of the same week. No one has exam before N. Only three<br>people have exams between N and O. Only one person has<br>exam between O and M. L has exam on Wednesday. B has<br>exam on one of the days after C but on one of the days<br>before A. On which day of the week does B have exam?",
+        "options": [
+          "Monday",
+          "Thursday",
+          "Tuesday",
+          "Saturday"
+        ],
+        "explanation": "Core Concept: In weekly scheduling puzzles (Monday to Sunday), fill in fixed-day clues first, resolve gap clues by checking which slots are already occupied, and place the remaining items in order.<br><br>Step-by-Step Solution:<br>1. List the 7 days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.<br>2. 'No one has exam before N' -> N = Monday.<br>3. 'L has exam on Wednesday' -> L = Wednesday.<br>4. 'Only three people have exams between N and O' -> counting Tue, Wed, Thu between Monday and O puts O = Friday.<br>5. 'Only one person has exam between O and M' -> one day before Friday (skipping Thu) is Wednesday, which is already taken by L! So M must be after Friday (skipping Sat) -> M = Sunday.<br>6. Now only Tuesday, Thursday, and Saturday remain for A, B, and C.<br>7. 'B has exam on one of the days after C but on one of the days before A' gives the order C -> B -> A.<br>8. Assigning them to the three open days in chronological order gives: C = Tuesday, B = Thursday, A = Saturday.<br>9. Complete schedule: Mon-N, Tue-C, Wed-L, Thu-B, Fri-O, Sat-A, Sun-M. Therefore, B has the exam on Thursday, making option B correct.<br><br>Why Other Options Are Incorrect:<br>A (Monday): Monday is N's exam day, not B's.<br>C (Tuesday): Tuesday is C's exam day, not B's.<br>D (Saturday): Saturday is A's exam day, not B's."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q090",
+      "question_no": 90,
+      "section_code": "C",
+      "chapter_slug": "indian-folk-art",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Warli painting, a traditional tribal art form, originates from<br>which Indian state?",
+        "options": [
+          "Maharashtra",
+          "Odisha",
+          "Rajasthan",
+          "Madhya Pradesh"
+        ],
+        "explanation": "Core Concept: India has rich regional folk and tribal painting traditions—matching each art form (Warli, Madhubani, Pattachitra, Gond, Phad) to its home state is a staple static GK topic.<br><br>Step-by-Step Solution:<br>1. Identify the origin state of Warli painting, recognizable by its white rice-paste geometric motifs (circles, triangles, and squares) on mud-brown backgrounds depicting daily village life and nature.<br>2. Warli art originates from the Warli tribal community of Maharashtra (chiefly in the Palghar and Thane regions of the northern Sahyadri range).<br>3. Therefore, option A (Maharashtra) is correct.<br><br>Why Other Options Are Incorrect:<br>B (Odisha): Famous for Pattachitra and Saura paintings, not Warli.<br>C (Rajasthan): Famous for Phad, Pichwai, and Mandana paintings, not Warli.<br>D (Madhya Pradesh): Famous for Gond and Bagh print traditions, not Warli."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q091",
+      "question_no": 91,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "If ‘+’ means ‘−’, ‘−’ means ‘×’, ‘×’ means ‘÷’, ‘÷’ means ‘+’,<br>then what will come in place of the question mark (?) in the<br>following equation?<br>79 − 8 ÷ 55 + 423 × 3 = ?",
+        "options": [
+          "546",
+          "525",
+          "519",
+          "584"
+        ],
+        "explanation": "Core Concept: In operator-interchange puzzles, carefully replace EVERY original sign with its new meaning first, then solve strictly using BODMAS (Division and Multiplication before Addition and Subtraction).<br><br>Step-by-Step Solution:<br>1. Write the substitution map: '+' becomes '−', '−' becomes '×', '×' becomes '÷', and '÷' becomes '+'.<br>2. Rewrite 79 − 8 ÷ 55 + 423 × 3 using the new operators:<br>79 × 8 + 55 − 423 ÷ 3.<br>3. Perform division first: 423 ÷ 3 = 141.<br>4. Perform multiplication next: 79 × 8 = 632.<br>5. Substitute back: 632 + 55 − 141.<br>6. Perform addition and subtraction from left to right: 632 + 55 = 687, and 687 − 141 = 546.<br>7. Therefore, option A (546) is correct.<br><br>Why Other Options Are Incorrect:<br>B (525): 21 less than the exact result of 546.<br>C (519): 27 less than 546.<br>D (584): 38 more than 546."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q092",
+      "question_no": 92,
+      "section_code": "B",
+      "chapter_slug": "simple-interest",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "At what rate per annum will a sum of money become five<br>times itself in 10 years under simple interest?",
+        "options": [
+          "80%",
+          "42%",
+          "40%",
+          "38%"
+        ],
+        "explanation": "Core Concept: Under Simple Interest, when a principal P grows to n times itself (Amount = nP), the total interest earned is (n − 1)P. Plugging SI = (n − 1)P into SI = (P × R × T) / 100 gives the handy shortcut R = ((n − 1) × 100) / T.<br><br>Step-by-Step Solution:<br>1. Let the principal be P. Becoming five times itself means Amount = 5P.<br>2. Calculate the Simple Interest earned: SI = Amount − Principal = 5P − P = 4P.<br>3. Use the Simple Interest formula SI = (P × R × T) / 100 with T = 10 years:<br>4P = (P × R × 10) / 100.<br>4. Cancel P from both sides: 4 = 10R / 100 = R / 10.<br>5. Multiply by 10: R = 40% per annum.<br>6. Therefore, option C (40%) is correct.<br><br>Why Other Options Are Incorrect:<br>A (80%): At 80% for 10 years, SI = 8P and the amount becomes 9 times itself, not 5 times.<br>B (42%): At 42% for 10 years, the amount becomes 5.2 times itself.<br>D (38%): At 38% for 10 years, the amount becomes 4.8 times itself."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q093",
+      "question_no": 93,
+      "section_code": "B",
+      "chapter_slug": "fractions-and-decimals",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Convert 0.2666… (with only the digit 6 recurring) into a fraction.",
+        "options": [
+          "1/15",
+          "4/15",
+          "7/15",
+          "2/15"
+        ],
+        "explanation": "Core Concept: To convert a mixed recurring decimal (like 0.2666..., where 2 does not repeat and 6 repeats) into a fraction, multiply by powers of 10 so the repeating decimal parts align and cancel out upon subtraction.<br><br>Step-by-Step Solution:<br>1. Let x = 0.26666...<br>2. Multiply by 10 to move the non-repeating digit (2) before the decimal point: 10x = 2.6666...<br>3. Multiply by 100 to move one repeating digit (6) before the decimal point: 100x = 26.6666...<br>4. Subtract the two equations so the infinite .6666... tails cancel out:<br>100x − 10x = 26.6666... − 2.6666... -> 90x = 24.<br>5. Solve for x and simplify by dividing numerator and denominator by 6:<br>x = 24 / 90 = 4 / 15.<br>6. Therefore, option B (4/15) is correct.<br><br>Why Other Options Are Incorrect:<br>A (1/15): Equals 0.0666..., not 0.2666....<br>C (7/15): Equals 0.4666..., not 0.2666....<br>D (2/15): Equals 0.1333..., not 0.2666...."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q094",
+      "question_no": 94,
+      "section_code": "B",
+      "chapter_slug": "algebraic-identities",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "If x⁴ − 83x² + 1 = 0 and x > 1, evaluate √(x³ − x⁻³ + 28).",
+        "options": [
+          "29",
+          "27",
+          "28",
+          "26"
+        ],
+        "explanation": "Core Concept: For symmetric quartic equations like x⁴ − kx² + 1 = 0, divide by x² to get x² + 1/x² = k, then use (x − 1/x)² = x² + 1/x² − 2 and the cubic identity x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x).<br><br>Step-by-Step Solution:<br>1. Divide x⁴ − 83x² + 1 = 0 by x² (valid since x > 1):<br>x² − 83 + 1/x² = 0 -> x² + 1/x² = 83.<br>2. Find (x − 1/x)²: (x − 1/x)² = x² + 1/x² − 2 = 83 − 2 = 81.<br>3. Since x > 1, we have x > 1/x, so x − 1/x is positive: x − 1/x = √81 = 9.<br>4. Compute x³ − x⁻³ using the identity a³ − b³ = (a − b)³ + 3ab(a − b) with a = x, b = 1/x (so ab = 1):<br>x³ − x⁻³ = 9³ + 3(9) = 729 + 27 = 756.<br>5. Add 28 and take the square root: √(756 + 28) = √784 = 28 (since 28 × 28 = 784).<br>6. Therefore, option C (28) is correct.<br><br>Why Other Options Are Incorrect:<br>A (29): 29² = 841, which does not equal 784.<br>B (27): 27² = 729, which equals 9³ alone and forgets +27 + 28.<br>D (26): 26² = 676, which is smaller than 784."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q095",
+      "question_no": 95,
+      "section_code": "B",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Let ABC be a right-angled triangle such that ∠B = 90°, ∠ACB = 30° and AB = 5 cm. Find the value (in cm) of AC + BC.",
+        "options": [
+          "5√3",
+          "12√3",
+          "10 + 5√3",
+          "10 + 2√3"
+        ],
+        "explanation": "Core Concept: In a 30°–60°–90° right-angled triangle, the side lengths are always in the fixed ratio 1 : √3 : 2 (opposite 30° : opposite 60° : hypotenuse), or equivalently use sin 30° = 1/2 and tan 30° = 1/√3.<br><br>Step-by-Step Solution:<br>1. In right-angled triangle ABC, ∠B = 90°, ∠ACB = 30°, and the side opposite 30° is AB = 5 cm.<br>2. Find the hypotenuse AC using sin 30° = Opposite / Hypotenuse = AB / AC:<br>1/2 = 5 / AC -> AC = 10 cm.<br>3. Find the adjacent side BC using tan 30° = Opposite / Adjacent = AB / BC:<br>1/√3 = 5 / BC -> BC = 5√3 cm.<br>4. Add AC and BC: AC + BC = 10 + 5√3 cm.<br>5. From the option image, Option C is 10 + 5√3, so option C is correct.<br><br>Why Other Options Are Incorrect:<br>A (5√3): Gives only the length of side BC, forgetting to add AC = 10.<br>B (12√3): Incorrectly combines 10 and 5√3 into a single radical term.<br>D (10 + 2√3): Has the right AC (10) but the wrong BC (2√3 instead of 5√3)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q096",
+      "question_no": 96,
+      "section_code": "B",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "By selling an article at 3/10 of its marked price, Hitesh incurs a loss of 16%. If he sells it at 69% of its marked price, then the profit percentage is:",
+        "options": [
+          "93.2%",
+          "95.7%",
+          "93.8%",
+          "94.8%"
+        ],
+        "explanation": "Core Concept: When two selling prices are given as fractions or percentages of the same Marked Price (MP), set MP = 100 and use direct proportion between Selling Price and Cost Price percentage (100% − Loss % or 100% + Profit %).<br><br>Step-by-Step Solution:<br>1. From the image, selling at 3/10 of the marked price causes a 16% loss, and we want the profit percentage when selling at 69% of the marked price.<br>2. Assume Marked Price (MP) = 100.<br>3. First Selling Price (SP1) = (3/10) × 100 = 30.<br>4. A 16% loss means SP1 equals 100% − 16% = 84% of Cost Price (CP).<br>5. Second Selling Price (SP2) = 69% of 100 = 69.<br>6. By direct proportion, find what percentage of CP corresponds to SP2 = 69:<br>(84% / 30) × 69 = 2.8% × 69 = 193.2% of CP.<br>7. Subtract 100% (the Cost Price) to get the profit percentage: 193.2% − 100% = 93.2%.<br>8. Therefore, option A (93.2%) is correct.<br><br>Why Other Options Are Incorrect:<br>B (95.7%): Overestimates 2.8 × 69 − 100 = 93.2%.<br>C (93.8%): Off by 0.6% from the exact value 93.2%.<br>D (94.8%): Off by 1.6% from 93.2%."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q097",
+      "question_no": 97,
+      "section_code": "B",
+      "chapter_slug": "order-of-operations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the value of y, satisfying 19 × 7 × 630 ÷ √2025 = y + 517.",
+        "options": [
+          "1348",
+          "1345",
+          "1340",
+          "1335"
+        ],
+        "explanation": "Core Concept: Evaluate square roots first, then apply BODMAS (Division and Multiplication from left to right before solving for the unknown by subtraction).<br><br>Step-by-Step Solution:<br>1. From the image, the equation is: 19 × 7 × 630 ÷ √2025 = y + 517.<br>2. Find √2025: since 45 × 45 = 2,025 (shortcut for numbers ending in 5: 4 × 5 = 20, attach 25 -> 2025), √2025 = 45.<br>3. Divide 630 by 45: 630 / 45 = 14 (since 45 × 10 = 450 and 45 × 4 = 180; 450 + 180 = 630).<br>4. Multiply the left-hand side: 19 × 7 × 14 = 133 × 14 = 133 × 10 + 133 × 4 = 1,330 + 532 = 1,862.<br>5. Now solve 1,862 = y + 517 -> y = 1,862 − 517 = 1,345.<br>6. Therefore, option B (1345) is correct.<br><br>Why Other Options Are Incorrect:<br>A (1348): 1,348 + 517 = 1,865, which is 3 more than 1,862.<br>C (1340): 1,340 + 517 = 1,857, which is 5 less than 1,862.<br>D (1335): 1,335 + 517 = 1,852, which is 10 less than 1,862."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q098",
+      "question_no": 98,
+      "section_code": "B",
+      "chapter_slug": "quadratic-equations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the difference between the values of 'm' for which 2m = 5√m − 2.",
+        "options": [
+          "15/4",
+          "2√2",
+          "2√3",
+          "8/3"
+        ],
+        "explanation": "Core Concept: Equations containing both a variable m and its square root √m can be turned into a standard quadratic equation by substituting t = √m (so m = t², with t >= 0). Remember to square the roots of t at the end to recover m!<br><br>Step-by-Step Solution:<br>1. From the image, the equation is 2m = 5√m − 2, and we must find the difference between the two values of m.<br>2. Substitute t = √m (so m = t²): 2t² = 5t − 2 -> 2t² − 5t + 2 = 0.<br>3. Factorize the quadratic: 2t² − 4t − t + 2 = 0 -> 2t(t − 2) − 1(t − 2) = 0 -> (2t − 1)(t − 2) = 0.<br>4. Solve for t: t = 1/2 or t = 2 (both are positive, so both are valid for √m).<br>5. Square each value of t to get the two values of m:<br>- m1 = (1/2)² = 1/4<br>- m2 = 2² = 4<br>6. Find the difference between the two values of m: 4 − 1/4 = 16/4 − 1/4 = 15/4.<br>7. From the option image, Option A is 15/4, so option A is correct.<br><br>Why Other Options Are Incorrect:<br>B (2√2): An irrational value, whereas both values of m (4 and 1/4) are rational.<br>C (2√3): An irrational value that does not come from 4 − 1/4.<br>D (8/3): Does not match 4 − 1/4 = 15/4."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q099",
+      "question_no": 99,
+      "section_code": "B",
+      "chapter_slug": "mean-median-mode",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025)",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "The mode of this grouped data is 36. Find f.<br>Class interval → Frequency: 0–10 → 4; 10–20 → 6; 20–30 → f; 30–40 → 9; 40–50 → 5.",
+        "options": [
+          "4",
+          "6",
+          "3",
+          "5"
+        ],
+        "explanation": "Core Concept: For grouped frequency data, the Mode is calculated using the formula Mode = L + [(f1 − f0) / (2f1 − f0 − f2)] × h, where L is the lower limit of the modal class (the class containing the mode), h is the class width, f1 is the modal class frequency, f0 is the preceding class frequency, and f2 is the succeeding class frequency.<br><br>Step-by-Step Solution:<br>1. Since the given Mode is 36, it lies inside the interval 30–40, making 30–40 the modal class.<br>2. Identify each parameter from the table:<br>- L = 30 (lower limit of 30–40)<br>- h = 10 (class width = 40 − 30)<br>- f1 = 9 (frequency of 30–40)<br>- f0 = f (frequency of preceding class 20–30)<br>- f2 = 5 (frequency of succeeding class 40–50)<br>3. Substitute into the mode formula:<br>36 = 30 + [(9 − f) / (2×9 − f − 5)] × 10.<br>4. Simplify: 6 = [(9 − f) / (13 − f)] × 10.<br>5. Cross-multiply: 6(13 − f) = 10(9 − f) -> 78 − 6f = 90 − 10f.<br>6. Collect terms: 10f − 6f = 90 − 78 -> 4f = 12 -> f = 3.<br>7. Therefore, option C (3) is correct.<br><br>Why Other Options Are Incorrect:<br>A (4): Plugging f = 4 gives Mode = 30 + (5/9)×10 ≈ 35.56, not 36.<br>B (6): Plugging f = 6 gives Mode = 30 + (3/7)×10 ≈ 34.29, not 36.<br>D (5): Plugging f = 5 gives Mode = 30 + (4/8)×10 = 35, not 36."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "rrb-ntpc-graduate-2026-03-22-shift-1-en-q100",
+      "question_no": 100,
+      "section_code": "B",
+      "chapter_slug": "linear-equations",
+      "part_d_variant": null,
+      "source_exam": "RRB NTPC Graduate CBT-1 (CEN 06/2025), adapted for practice",
+      "exam_date": "2026-03-22",
+      "shift_label": "9:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the ordered triple (x, y, z) that solves the following system:<br>x + 4y + 2z = 12<br>2x − y + z = 3<br>x + y − z = 0",
+        "options": [
+          "(1, 5/2, 3/2)",
+          "(1, 3/2, 5/2)",
+          "(2, 3/2, 5/2)",
+          "(2, 5/2, 3/2)"
+        ],
+        "explanation": "Core Concept: To solve a system of three linear equations in x, y, and z quickly, use the simplest equation to express one variable in terms of the other two and substitute it into the remaining equations.<br><br>Step-by-Step Solution:<br>1. Start with Equation 3: x + y − z = 0 -> z = x + y.<br>2. Substitute z = x + y into Equation 2 (2x − y + z = 3):<br>2x − y + (x + y) = 3 -> 3x = 3 -> x = 1.<br>3. Substitute x = 1 and z = 1 + y into Equation 1 (x + 4y + 2z = 12):<br>1 + 4y + 2(1 + y) = 12 -> 1 + 4y + 2 + 2y = 12 -> 3 + 6y = 12.<br>4. Solve for y: 6y = 9 -> y = 9/6 = 3/2.<br>5. Find z using z = x + y: z = 1 + 3/2 = 5/2.<br>6. The unique ordered triple is (x, y, z) = (1, 3/2, 5/2), so option B is correct.<br><br>Why Other Options Are Incorrect:<br>A (1, 5/2, 3/2): Fails Equation 3 since x + y − z = 1 + 5/2 − 3/2 = 2, not 0.<br>C (2, 3/2, 5/2): Fails Equation 3 since 2 + 3/2 − 5/2 = 1, not 0.<br>D (2, 5/2, 3/2): Fails Equation 3 since 2 + 5/2 − 3/2 = 3, not 0."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": null,
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

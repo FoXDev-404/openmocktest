@@ -56,9 +56,23 @@ function titleFromSlug(slug: string): string {
 }
 
 function publicImageUrl(imageKey: string | null, baseUrl: string | undefined): string | null {
-  if (!imageKey || !baseUrl) return null;
+  if (!imageKey) return null;
+  if (!baseUrl) return `/${imageKey}`;
   const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return new URL(imageKey, normalizedBase).toString();
+}
+
+/** Native NTPC fields are plain text with explicit line breaks. */
+function formatNtpcText(value: string): string {
+  const lines = value.split(/<br\s*\/?>/i).map((line) => line
+    .replace(/&(?!(?:amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);)/gi, '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;'));
+  return lines.length > 1 ? `<p>${lines.join('<br>')}</p>` : lines.join('');
+}
+
+function formatNtpcOptions([a, b, c, d]: [string, string, string, string]): [string, string, string, string] {
+  return [formatNtpcText(a), formatNtpcText(b), formatNtpcText(c), formatNtpcText(d)];
 }
 
 export type AdaptedNtpcPaper = {
@@ -152,24 +166,26 @@ export function adaptNtpcPaper(
     questions: paper.questions.map((question) => {
       const shortLink = question.yt_short_url;
       const doubtLink = question.fb_doubt_url;
+      const en = question.en;
+      const hi = question.hi;
       return {
         external_id: question.external_id,
         section: question.section_code,
         chapter_slug: question.chapter_slug,
         text: {
-          en: question.en?.question ?? null,
-          hi: question.hi?.question ?? null,
+          en: en ? formatNtpcText(en.question) : null,
+          hi: hi ? formatNtpcText(hi.question) : null,
         },
         options: {
-          en: question.en?.options ?? null,
-          hi: question.hi?.options ?? null,
+          en: en ? formatNtpcOptions(en.options) : null,
+          hi: hi ? formatNtpcOptions(hi.options) : null,
         },
         correct_index: question.correct_index,
         difficulty: question.difficulty,
         part_d_variant: question.part_d_variant,
         explanation: {
-          en: question.en?.explanation ?? null,
-          hi: question.hi?.explanation ?? null,
+          en: en ? formatNtpcText(en.explanation) : null,
+          hi: hi ? formatNtpcText(hi.explanation) : null,
         },
         image_url: publicImageUrl(question.image_key, imageBaseUrl),
         source: {

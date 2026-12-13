@@ -20,6 +20,7 @@ const requiredRichText = richText.refine(
 );
 const options = z.tuple([requiredRichText, requiredRichText, requiredRichText, requiredRichText]);
 const optionalTranslation = z.strictObject({ en: richText.nullish(), hi: richText.nullish() });
+const bundledNtpcImage = z.string().regex(/^\/images\/rrb-ntpc-graduate-\d{4}-\d{2}-\d{2}-shift-[1-3]-(?:en|hi)\/q\d{3}\.png$/);
 const chapterLink = z.strictObject({
   yt_t: z.int().nonnegative().optional(),
   drill_url: z.string().regex(/^\/(?!\/)[^\\\s]*$/, 'Use a same-origin path.').optional(),
@@ -48,7 +49,7 @@ const question = z.strictObject({
   correct_index: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   explanation: optionalTranslation.nullish(),
   passage: optionalTranslation.nullish(),
-  image_url: z.url({ protocol: /^https$/ }).nullish(),
+  image_url: z.union([z.url({ protocol: /^https$/ }), bundledNtpcImage]).nullish(),
   difficulty: z.int().min(-32768).max(32767).nullish(),
   part_d_variant: variant.nullish(),
   links: z.strictObject({ short: webUrl.nullish(), doubt: webUrl.nullish() }).nullish(),

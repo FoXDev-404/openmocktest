@@ -88,10 +88,10 @@ describe('gradeAttempt', () => {
     });
   });
 
-  it('deducts one mark for three NTPC mistakes across three chapters and zero for a skip', () => {
+  it.each([1 / 3, 0.3333333333])('deducts one mark for three NTPC mistakes with penalty %s', (penalty) => {
     const chapters = ['a', 'b', 'c'].map(chapter);
     const questions = [...chapters.map(({ id }) => question(id, id)), question('skip', 'a')];
-    const input = { chapters, questions, marks: { correct: 1, wrong: 1 / 3 } };
+    const input = { chapters, questions, marks: { correct: 1, wrong: penalty } };
     const wrong = { a: { sel: 1 }, b: { sel: 1 }, c: { sel: 1 } };
     const grade = gradeAttempt({ ...input, responses: wrong });
     expect(grade).toMatchObject({ score: -1, totalMarks: 4, wrong: 3, unattempted: 1, accuracy: 0 });
