@@ -26,7 +26,7 @@ export function BentoGrid() {
                 Exam-Hall Simulation
               </div>
               <h3 className="font-display font-bold text-2xl text-white">Real TCS-Style CBT Experience</h3>
-              <p className="text-slate-400 text-sm mt-2 max-w-lg">
+              <p className="text-slate-300 text-sm mt-2 max-w-lg">
                 Practice with the exact question palette, mark-for-review controls, live countdown timer,
                 and sectional negative marking you face on exam day.
               </p>
@@ -135,14 +135,14 @@ export function BentoGrid() {
             {/* Instant Start Visual Flow */}
             <div className="mt-6 space-y-2.5">
               <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm">
-                <span className="text-slate-500 line-through">Enter Mobile Number &amp; OTP</span>
-                <span className="text-xs font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md">
+                <span className="text-slate-600 line-through">Enter Mobile Number &amp; OTP</span>
+                <span className="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">
                   Skipped
                 </span>
               </div>
               <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm">
-                <span className="text-slate-500 line-through">Counselor Upsell Calls</span>
-                <span className="text-xs font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md">
+                <span className="text-slate-600 line-through">Counselor Upsell Calls</span>
+                <span className="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">
                   Never
                 </span>
               </div>
@@ -180,7 +180,7 @@ export function BentoGrid() {
 
             {/* Mini Downloadable Scorecard Preview */}
             <div className="mt-6 rounded-2xl bg-navy-950 text-white p-4 border border-slate-800 shadow-lg">
-              <div className="flex items-center justify-between text-[11px] text-slate-400 mb-3">
+              <div className="flex items-center justify-between text-[11px] text-slate-300 mb-3">
                 <span className="font-display font-bold text-white">
                   OpenMockTest<span className="text-blue-400">.com</span>
                 </span>
@@ -208,9 +208,9 @@ export function BentoGrid() {
                   <span className="absolute font-mono font-bold text-xs text-white">86%</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs text-slate-400">SSC GD Full Set 1</div>
+                  <div className="text-xs text-slate-300">SSC GD Full Set 1</div>
                   <div className="font-mono font-bold text-xl text-white mt-0.5">
-                    138.5 <span className="text-xs text-slate-400 font-normal">/ 160</span>
+                    138.5 <span className="text-xs text-slate-300 font-normal">/ 160</span>
                   </div>
                   <div className="text-[11px] text-emerald-400 mt-0.5">
                     Accuracy: 91.2% &bull; 52m 14s

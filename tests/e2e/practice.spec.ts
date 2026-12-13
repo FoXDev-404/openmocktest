@@ -23,6 +23,8 @@ test('guest quiz, reset, bilingual display and typing timeout never require a se
   await page.goto(ROUTES.dailyQuiz);
   await page.getByRole('button', { name: 'EN / हिंदी' }).click();
   await expect(page.locator('#dailyQText')).toContainText('दक्षिण');
+  await expect(page.locator('#dailyQCounter')).toHaveText('प्रश्न 1 / 3');
+  await page.getByRole('button', { name: /हिंदी/ }).click();
   await completeQuiz(page);
   await page.locator('#dailyResetBtn').click();
   await expect(page.locator('#dailyQCounter')).toHaveText('Question 1 of 3');

@@ -3,8 +3,10 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { unstable_cache } from 'next/cache';
 import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm';
+import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { chapters, examSections, exams, mockTestQuestions, mockTests, questions } from '@/db/schema';
+import { formatIsoDatesHi } from '@/lib/question-prose';
 import { withDb } from '@/server/http';
 import type {
   ChapterLink,
@@ -127,7 +129,7 @@ export function buildPaperPayload(
     examNameEn: testRow.examNameEn,
     examNameHi: testRow.examNameHi,
     titleEn: testRow.titleEn,
-    titleHi: testRow.titleHi,
+    titleHi: formatIsoDatesHi(testRow.titleHi),
     kind: testRow.kind,
     durationSec: testRow.durationSec,
     totalQuestions: testRow.totalQuestions,
@@ -230,9 +232,10 @@ export async function loadPublishedPaperFromDb(
       .where(and(eq(mockTestQuestions.testId, testRow.id), eq(questions.status, 'published')))
       .orderBy(asc(mockTestQuestions.position));
 
-    const [sectionRows, questionRows, previews] = await Promise.all([
-      sectionsQuery, questionsQuery, loadResultPreviews(db, testRow.examId, slug),
-    ]);
+    // Run queries sequentially over max:1 Supavisor connections to avoid postgres.js pipelining stalls.
+    const sectionRows = await sectionsQuery;
+    const questionRows = await questionsQuery;
+    const previews = await loadResultPreviews(db, testRow.examId, slug);
     const paperSections = testRow.kind === 'pyq_chapter'
       ? sectionRows.flatMap((section) => {
           const count = questionRows.filter((question) => question.sectionCode === section.code).length;
@@ -266,7 +269,8 @@ async function loadResultPreviews(db: DbClient, examId: string, currentSlug: str
     .innerJoin(examSections, eq(examSections.id, mockTestQuestions.sectionId))
     .where(and(publishedPeers, eq(mockTests.kind,'subject')))
     .orderBy(examSections.code, mockTests.slug);
-  const [papers, subjects] = await Promise.all([papersQuery, subjectsQuery]);
+  const papers = await papersQuery;
+  const subjects = await subjectsQuery;
   const previews: ResultPreviews = { subjects: {} };
   for (const paper of papers) {
     previews[paper.kind === 'full' ? 'full' : 'shift'] = { ...paper, totalMarks: Number(paper.totalMarks) };
@@ -391,6 +395,51 @@ export async function loadGradingPaperBySlug(
       questions: questionList,
     };
   }, dbOverride);
+}
+
+export type PublishedTestRouteInfo = {
+  slug: string;
+  examSlug: string;
+  setSlug: string;
+  kind: MockTestKind;
+};
+
+async function fetchPublishedTestRouteInfo(
+  slug: string,
+  dbOverride?: DbClient,
+): Promise<PublishedTestRouteInfo | null> {
+  return withDb(async (db) => {
+    const [row] = await db
+      .select({
+        slug: mockTests.slug,
+        examSlug: exams.slug,
+        setSlug: mockTests.setSlug,
+        kind: mockTests.kind,
+      })
+      .from(mockTests)
+      .innerJoin(exams, eq(mockTests.examId, exams.id))
+      .where(and(eq(mockTests.slug, slug), eq(mockTests.isPublished, true), eq(exams.isActive, true)));
+    return row ?? null;
+  }, dbOverride);
+}
+
+const readPublishedTestRouteInfo = unstable_cache(
+  async (slug: string) => fetchPublishedTestRouteInfo(slug),
+  ['published-test-route-info'],
+  { tags: ['catalog'], revalidate: 3600 },
+);
+
+export async function loadPublishedTestRouteInfo(
+  slug: string,
+  dbOverride?: DbClient,
+): Promise<PublishedTestRouteInfo | null> {
+  if (dbOverride) return fetchPublishedTestRouteInfo(slug, dbOverride);
+  if (!hasDatabaseConfig()) return null;
+  try {
+    return await readPublishedTestRouteInfo(slug);
+  } catch {
+    return null;
+  }
 }
 
 export function computeEtag(value: unknown): string {

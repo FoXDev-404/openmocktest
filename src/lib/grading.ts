@@ -95,8 +95,8 @@ export function topStrongest(chapters: readonly ChapterSummary[], limit = 3): Ch
 }
 
 export function weakness(chapter: Pick<ChapterSummary, 'wrong' | 'unattempted'>): number {
-  // Ten times the specified weight keeps exact ties equal in the comparator.
-  return chapter.wrong * 25 + chapter.unattempted * 14;
+  // Wrong answers always outrank skipped-only chapters; within wrong-answer chapters preserve weighted penalty.
+  return (chapter.wrong > 0 ? 100_000 : 0) + chapter.wrong * 25 + chapter.unattempted * 14;
 }
 
 export function topWeakest(chapters: readonly ChapterSummary[], limit = 3): ChapterSummary[] {

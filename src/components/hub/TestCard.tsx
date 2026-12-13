@@ -18,15 +18,15 @@ export function TestCard({ test }: { test: CatalogTest }) {
                 : l.cbt2
               : l[test.kind]}
           </span>
-          {test.isFree && <span className="text-[10px] font-semibold text-slate-400">{c.free}</span>}
+          {test.isFree && <span className="text-[10px] font-semibold text-slate-600">{c.free}</span>}
         </div>
         <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-slate-900">{test.titleEn}</h3>
-        <p className="mt-1 font-mono text-[11px] text-slate-500">
+        <p className="mt-1 font-mono text-[11px] text-slate-600">
           {test.totalQuestions} {c.questions} • {Math.ceil(test.durationSec / 60)} {c.duration}
         </p>
       </div>
       <a
-        className="mt-4 w-full site-button py-2 text-center text-xs font-bold text-white transition"
+        className="mt-4 w-full site-button py-2 max-sm:min-h-[44px] max-sm:inline-flex max-sm:items-center max-sm:justify-center text-center text-xs font-bold text-white transition"
         href={testPath(test)}
       >
         {test.isFree ? c.start : c.open}

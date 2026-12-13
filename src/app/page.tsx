@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/home/HomePage';
 import { HOME_FAQS } from '@/config/home';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/config/site';
 
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
+  },
+  openGraph: {
+    url: '/',
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'OpenMockTest.com' }],
   },
 };
 
@@ -12,12 +17,12 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'OpenMockTest.com',
-  url: 'https://openmocktest.com/',
+  url: `${SITE_URL}/`,
   description:
     '100% free Indian government exam mock test platform for SSC, Railways, Police, State, and Banking aspirants with zero login or OTP required.',
   potentialAction: {
     '@type': 'SearchAction',
-    target: 'https://openmocktest.com/?q={search_term_string}',
+    target: `${SITE_URL}/?q={search_term_string}`,
     'query-input': 'required name=search_term_string',
   },
 };

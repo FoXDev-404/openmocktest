@@ -2,6 +2,12 @@
 import { useState } from 'react';
 import { hubCopy as c } from '@/lib/i18n';
 
+function formatDotDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  return `${match[3]}.${match[2]}.${match[1]}`;
+}
+
 export function Notification() {
   const [tab, setTab] = useState('dates'),
     [dob, setDob] = useState(''),
@@ -34,8 +40,8 @@ export function Notification() {
           aria-pressed={tab === 'dates'}
           className={
             tab === 'dates'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:text-slate-900'
+              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
+              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
           }
         >
           {c.aImportantDates}
@@ -47,8 +53,8 @@ export function Notification() {
           aria-pressed={tab === 'vacancies'}
           className={
             tab === 'vacancies'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:text-slate-900'
+              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
+              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
           }
         >
           {c.b5810VacanciesPayMedical}
@@ -60,8 +66,8 @@ export function Notification() {
           aria-pressed={tab === 'changes'}
           className={
             tab === 'changes'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:text-slate-900'
+              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
+              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
           }
         >
           {c.cWhatChanged}
@@ -73,8 +79,8 @@ export function Notification() {
           aria-pressed={tab === 'eligibility'}
           className={
             tab === 'eligibility'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:text-slate-900'
+              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
+              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
           }
         >
           {c.dEligibilityDobCheckerFeeRefund}
@@ -215,16 +221,36 @@ export function Notification() {
               disabled={!dob}
               onClick={() => setChecked(true)}
               type="button"
-              className="mt-4 w-full rounded-xl bg-navy-800 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"
+              className="mt-4 w-full rounded-xl bg-navy-800 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white transition hover:bg-blue-700 disabled:opacity-50"
             >
               {c.checkEligibilityAsOn0101}
             </button>
 
             <div
               id="dob-result"
-              className={checked ? 'mt-4 rounded-2xl border p-4 text-xs animate-fade-slide' : 'hidden'}
+              className={
+                checked
+                  ? `mt-4 flex flex-wrap items-center gap-2 rounded-2xl border p-4 text-xs animate-fade-slide ${
+                      dob >= earliest && dob <= '2008-01-01'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                        : 'border-rose-200 bg-rose-50 text-rose-900'
+                    }`
+                  : 'hidden'
+              }
             >
-              {dob >= earliest && dob <= '2008-01-01' ? c.inRange : c.outRange} {earliest} – 2008-01-01
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider ${
+                  dob >= earliest && dob <= '2008-01-01'
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-rose-600 text-white'
+                }`}
+              >
+                {dob >= earliest && dob <= '2008-01-01' ? 'ELIGIBLE' : 'INELIGIBLE'}
+              </span>
+              <span>
+                {dob >= earliest && dob <= '2008-01-01' ? c.inRange : c.outRange} (
+                {formatDotDate(earliest)} – 01.01.2008)
+              </span>
             </div>
 
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-slate-700">

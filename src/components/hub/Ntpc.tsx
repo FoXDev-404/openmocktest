@@ -26,7 +26,7 @@ export function Ntpc({ tests }: { tests: CatalogTest[] }) {
       <HubHeader tests={tests} ntpc start={start} />{' '}
       <nav
         aria-label="Breadcrumb"
-        className="border-b border-slate-800/80 bg-[#081529] text-xs text-slate-400"
+        className="border-b border-slate-800/80 bg-[#081529] text-xs text-slate-300"
       >
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 py-2 sm:px-6 lg:px-8">
           <a href={ROUTES.home} className="hover:text-white transition">
@@ -78,7 +78,7 @@ export function Ntpc({ tests }: { tests: CatalogTest[] }) {
                         <div className="font-mono text-xl sm:text-2xl font-extrabold text-amber-400">
                           {value}
                         </div>
-                        <div className="text-[10px] uppercase text-slate-400">{label}</div>
+                        <div className="text-[10px] uppercase text-slate-300">{label}</div>
                       </div>
                     ))}
                   </div>

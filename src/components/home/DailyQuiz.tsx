@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { practiceCopy as c } from '@/lib/i18n';
 import { RichText } from '@/components/RichText';
 import { API_ROUTES, ROUTES } from '@/config/routes';
+import { SITE_URL } from '@/config/site';
 import type { DailyQuizPayload, DailyQuizRecordResult, DailyQuizCheckResult } from '@/types/domain';
 import { requestData, saveIfSignedIn } from './usePractice';
 
@@ -15,7 +16,9 @@ const INITIAL_SHARE_HREF =
   'https://wa.me/?text=I%20just%20tried%20the%20Daily%203-Question%20Rapid%20Quiz%20on%20OpenMockTest.com!%20Can%20you%20score%206%2F6%3F';
 
 const DEFAULT_HEADLINE = 'Drill Completed!';
+const DEFAULT_HEADLINE_HI = 'अभ्यास पूर्ण हुआ!';
 const DEFAULT_SUBTEXT = 'Great warm-up. Challenge your study partner to beat your score.';
+const DEFAULT_SUBTEXT_HI = 'शानदार अभ्यास! अपने दोस्त को अपना स्कोर तोड़ने की चुनौती दें।';
 
 export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
   const quiz = useQuery({
@@ -36,17 +39,38 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
     return (
       <div
         id="daily-quiz"
-        className="scroll-mt-24 site-card p-6 sm:p-7"
+        className="scroll-mt-24 site-card min-h-[420px] p-6 sm:p-7 flex flex-col justify-between"
+        aria-busy={quiz.isFetching}
       >
-        <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
-        <p role="status" className="my-4">
-          {quiz.isFetching ? c.loading : quiz.isError ? c.failed : c.noQuiz}
-        </p>
-        {!quiz.isFetching && (
-          <button className="font-bold text-blue-700" onClick={() => void quiz.refetch()}>
-            {c.retry}
-          </button>
-        )}
+        <div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            3 Questions • 6 Marks
+          </span>
+          <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
+          <p role="status" className="my-4 text-sm text-slate-600">
+            {quiz.isFetching ? c.loading : quiz.isError ? c.failed : c.noQuiz}
+          </p>
+          {quiz.isFetching && (
+            <div className="space-y-3 pt-2" aria-hidden="true">
+              <div className="h-4 w-5/6 animate-pulse rounded bg-slate-200" />
+              <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
+              <div className="space-y-2.5 pt-3">
+                {[0, 1, 2, 3].map((row) => (
+                  <div key={row} className="h-11 animate-pulse rounded-xl bg-slate-100 border border-slate-200/70" />
+                ))}
+              </div>
+            </div>
+          )}
+          {!quiz.isFetching && (
+            <button type="button" className="font-bold text-blue-700" onClick={() => void quiz.refetch()}>
+              {c.retry}
+            </button>
+          )}
+        </div>
+        <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
+          Updated daily for SSC &amp; RRB practice
+        </div>
       </div>
     );
   return (
@@ -83,7 +107,14 @@ function QuizAttempt({
   const answered = !!result;
   const selected = result?.selected;
   const marks = answers.filter((answer) => answer.isCorrect).length * 2;
-  const nextLabel = index === questions.length - 1 ? c.finish : c.next;
+  const nextLabel =
+    index === questions.length - 1
+      ? hi
+        ? 'अंतिम स्कोर देखें →'
+        : c.finish
+      : hi
+        ? 'अगला प्रश्न →'
+        : c.next;
   const hindi = hi && Boolean(question.textHi && question.optionsHi);
   const passage = hindi
     ? question.passageHi ?? question.passageEn
@@ -128,24 +159,40 @@ function QuizAttempt({
   }
 
   const finalHeadline = !finished
-    ? DEFAULT_HEADLINE
+    ? hi
+      ? DEFAULT_HEADLINE_HI
+      : DEFAULT_HEADLINE
     : marks === 6
-      ? 'Perfect 6 / 6! Exam Ready.'
+      ? hi
+        ? 'शानदार 6 / 6! परीक्षा के लिए तैयार।'
+        : 'Perfect 6 / 6! Exam Ready.'
       : marks >= 4
-        ? 'Solid Warm-Up!'
-        : 'Good Practice Start!';
+        ? hi
+          ? 'मज़बूत शुरुआत!'
+          : 'Solid Warm-Up!'
+        : hi
+          ? 'अच्छा अभ्यास प्रारंभ!'
+          : 'Good Practice Start!';
 
   const finalSubtext = !finished
-    ? DEFAULT_SUBTEXT
+    ? hi
+      ? DEFAULT_SUBTEXT_HI
+      : DEFAULT_SUBTEXT
     : marks === 6
-      ? 'Sharp accuracy across GK, Reasoning, and Quant. Ready for a full CBT mock?'
+      ? hi
+        ? 'GK, तर्कशक्ति और गणित में सटीक प्रदर्शन। क्या अब फुल CBT मॉक के लिए तैयार हैं?'
+        : 'Sharp accuracy across GK, Reasoning, and Quant. Ready for a full CBT mock?'
       : marks >= 4
-        ? `You scored ${marks}/6 marks. Keep the momentum going with a full practice set.`
-        : `You scored ${marks}/6 marks. Try resetting or jump into chapter drills to sharpen accuracy.`;
+        ? hi
+          ? `आपने ${marks}/6 अंक प्राप्त किए। फुल प्रैक्टिस सेट के साथ लय बनाए रखें।`
+          : `You scored ${marks}/6 marks. Keep the momentum going with a full practice set.`
+        : hi
+          ? `आपने ${marks}/6 अंक प्राप्त किए। दोबारा प्रयास करें या अध्याय अभ्यास से सटीकता बढ़ाएँ।`
+          : `You scored ${marks}/6 marks. Try resetting or jump into chapter drills to sharpen accuracy.`;
 
   const shareHref = finished
     ? `https://wa.me/?text=${encodeURIComponent(
-        `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: https://openmocktest.com${ROUTES.dailyQuiz}`,
+        `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: ${SITE_URL}${ROUTES.dailyQuiz}`,
       )}`
     : INITIAL_SHARE_HREF;
 
@@ -157,11 +204,13 @@ function QuizAttempt({
       <div>
         <div className="flex items-center justify-between gap-3 mb-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700">
               <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-              {c.quizTitle}
+              {hi ? 'दैनिक 3-प्रश्न रैपिड क्विज़' : c.quizTitle}
             </span>
-            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">Can You Score 6 / 6 Today?</h3>
+            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
+              {hi ? 'क्या आप आज 6 / 6 स्कोर कर सकते हैं?' : 'Can You Score 6 / 6 Today?'}
+            </h3>
           </div>
 
           {/* Progress Dots */}
@@ -183,9 +232,9 @@ function QuizAttempt({
             type="button"
             aria-pressed={hi}
             onClick={() => setHi(!hi)}
-            className="mb-3 rounded-lg bg-slate-100 px-3 py-1 text-sm font-bold"
+            className="mb-3 rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 max-sm:min-h-[44px] text-sm font-bold text-slate-800"
           >
-            EN / हिंदी
+            {hi ? 'हिंदी (EN में बदलें)' : 'EN / हिंदी'}
           </button>
         )}
         {message && (
@@ -201,8 +250,8 @@ function QuizAttempt({
                 ? (question.chapterNameHi ?? question.chapterNameEn ?? question.subjectKey ?? c.quiz)
                 : (question.chapterNameEn ?? question.subjectKey ?? c.quiz)}
             </span>
-            <span id="dailyQCounter" className="font-mono font-semibold text-slate-500">
-              Question {index + 1} of {questions.length}
+            <span id="dailyQCounter" className="font-mono font-semibold text-slate-600">
+              {hi ? `प्रश्न ${index + 1} / ${questions.length}` : `Question ${index + 1} of ${questions.length}`}
             </span>
           </div>
 
@@ -236,17 +285,17 @@ function QuizAttempt({
             )?.map(
               (option, optionIndex) => {
                 let classes =
-                  'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
+                  'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
                 if (answered) {
                   if (optionIndex === result?.correctIndex) {
                     classes =
-                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
+                      'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
                   } else if (optionIndex === selected) {
                     classes =
-                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
+                      'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
                   } else {
                     classes =
-                      'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-400 text-sm font-medium flex items-center gap-3';
+                      'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 text-sm font-medium flex items-center gap-3';
                   }
                 }
                 return (
@@ -279,8 +328,16 @@ function QuizAttempt({
           >
             {answered && (result.isCorrect || explanation) ? (
               <>
-                <strong>{selected === result?.correctIndex ? 'Spot on (+2 Marks)!' : 'Explanation:'}</strong>{' '}
-                {explanation && <RichText html={explanation} className="inline" />}
+                <strong>
+                  {selected === result?.correctIndex
+                    ? hi
+                      ? 'बिल्कुल सही (+2 अंक)!'
+                      : 'Spot on (+2 Marks)!'
+                    : hi
+                      ? 'व्याख्या:'
+                      : 'Explanation:'}
+                </strong>{' '}
+                {explanation && <RichText questionProse html={explanation} className="inline" />}
               </>
             ) : null}
           </div>
@@ -309,29 +366,29 @@ function QuizAttempt({
           <button
             id="dailyResetBtn"
             type="button"
-            className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
+            className="px-3.5 py-2 max-sm:min-h-[44px] rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
             onClick={reset}
           >
-            Reset Quiz
+            {hi ? 'क्विज़ रीसेट करें' : 'Reset Quiz'}
           </button>
           <a
             id="dailyWhatsappShare"
             href={shareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 max-sm:min-h-[44px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.78 1.54 5.33L2 22l4.84-1.5A9.96 9.96 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.13c-.24.69-1.43 1.32-1.97 1.4-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.32-5.07-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.41z" />
             </svg>
-            <span>Challenge on WhatsApp</span>
+            <span>{hi ? 'WhatsApp पर चैलेंज करें' : 'Challenge on WhatsApp'}</span>
           </a>
         </div>
 
         <button
           id="dailyNextBtn"
           type="button"
-          className={`${answered && !finished ? '' : 'hidden '}px-4 py-2 site-button text-xs font-semibold transition-colors`}
+          className={`${answered && !finished ? '' : 'hidden '}px-4 py-2 max-sm:min-h-[44px] site-button text-xs font-semibold transition-colors`}
           onClick={next}
         >
           {nextLabel}

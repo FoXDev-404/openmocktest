@@ -114,6 +114,10 @@ export function attemptStorageKey(testSlug: string): string {
   return `omt:attempt:${testSlug}`;
 }
 
+export function clearAttemptStorage(testSlug: string): void {
+  safeLocalStorage.removeItem(attemptStorageKey(testSlug));
+}
+
 export function resultStorageKey(testSlug: string): string {
   return `omt:result:${testSlug}`;
 }

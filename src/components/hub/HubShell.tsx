@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { EXAM_HUBS, SITE_NAV } from '@/config/exams';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ROUTES, examHubPath, testPath } from '@/config/routes';
+import { trapDialogFocus } from '@/lib/focus-trap';
 import { hubCopy as c, t as translate, topics } from '@/lib/i18n';
 import type { CatalogTest } from '@/server/catalog';
 export function HubHeader({
@@ -18,6 +19,9 @@ export function HubHeader({
     [open, setOpen] = useState(false),
     [query, setQuery] = useState('');
   const input = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
   useEffect(() => {
     const listen = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -33,7 +37,17 @@ export function HubHeader({
     return () => window.removeEventListener('keydown', listen);
   }, []);
   useEffect(() => {
-    if (open) input.current?.focus();
+    if (open) {
+      wasOpenRef.current = true;
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      input.current?.focus();
+      return;
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      previousFocusRef.current?.focus();
+    }
   }, [open]);
   const links = [
     ...tests.map((t) => [t.titleEn, testPath(t)]),
@@ -90,7 +104,7 @@ export function HubHeader({
           </div>
         }
       >
-        <nav className="hidden lg:flex items-center gap-1" aria-label="RRB NTPC Hub Navigation">
+        <nav className="hidden lg:flex items-center gap-0.5 min-[1152px]:gap-1" aria-label="RRB NTPC Hub Navigation">
           {ntpc ? (
             <>
               {' '}
@@ -122,12 +136,12 @@ export function HubHeader({
           )}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 min-[1152px]:gap-2">
           <button
             id="open-cmd-btn"
             onClick={() => setOpen(true)}
             type="button"
-            className="site-header-search"
+            className="site-header-search shrink-0 whitespace-nowrap"
             aria-label="Quick Search (Ctrl+K)"
           >
             <svg
@@ -140,7 +154,9 @@ export function HubHeader({
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <span className="hidden sm:inline">{c.search}</span>{' '}
+            <span className={ntpc ? 'hidden xl:inline' : 'hidden min-[1120px]:inline'}>
+              {c.search}
+            </span>{' '}
             <kbd className="hidden sm:inline-flex">{c.ctrlK}</kbd>
           </button>
 
@@ -148,7 +164,7 @@ export function HubHeader({
             id="nav-start-cbt"
             onClick={() => location.assign(start)}
             type="button"
-            className="site-header-cta hidden sm:inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-bold transition"
+            className="site-header-cta hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl px-3 min-[1152px]:px-4 py-2 text-xs min-[1152px]:text-sm font-bold transition"
           >
             <span>{c.startFreeCbt}</span> <span aria-hidden="true">→</span>
           </button>
@@ -192,10 +208,21 @@ export function HubHeader({
       {open && (
         <div
           id="cmd-modal"
+          ref={dialogRef}
           className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/70 p-4 pt-[12vh] backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Quick Search"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              setOpen(false);
+              return;
+            }
+            trapDialogFocus(dialogRef.current, e);
+          }}
         >
           <div className="site-dialog w-full max-w-xl overflow-hidden animate-fade-slide">
             <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
@@ -215,6 +242,7 @@ export function HubHeader({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 type="text"
+                aria-label="Search exams, mocks, PYQs or topics"
                 placeholder="Search exams, mocks, PYQs or topics..."
                 className="w-full bg-transparent text-sm font-medium text-slate-900 outline-none"
               />

@@ -30,9 +30,11 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
     }
   }
 
+  const guestHref = next && !next.startsWith(ROUTES.login) ? next : ROUTES.home;
+
   return (
     <div lang={lang} className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <ResultHeader lang={lang} onLanguageChange={setLang} signInHref="#sign-in" />
+      <ResultHeader lang={lang} onLanguageChange={setLang} signInHref="#sign-in" hideSignInCta />
       <main className="mx-auto w-full max-w-lg flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <section id="sign-in" aria-labelledby="login-title" className="site-card overflow-hidden">
           <div className="h-1.5 bg-[var(--site-brand)]" />
@@ -45,7 +47,7 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
               {t(lang, busy ? 'loginBusy' : 'loginGoogle')}
             </button>
             {failed && <p role="alert" className="text-sm text-rose-700">{t(lang, 'loginError')}</p>}
-            <Link href={ROUTES.home} className="block py-2 text-center text-sm font-semibold site-link">{t(lang, 'loginGuest')}</Link>
+            <Link href={guestHref} className="block py-2 text-center text-sm font-semibold site-link">{t(lang, 'loginGuest')}</Link>
           </div>
         </section>
       </main>

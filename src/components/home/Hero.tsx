@@ -124,11 +124,11 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
 
               {/* Popular Shortcut Chips */}
               <div className="flex flex-wrap items-center gap-2 mt-3.5">
-                <span className="text-xs font-medium text-slate-400 mr-1">Popular:</span>
+                <span className="text-xs font-medium text-slate-300 mr-1">Popular:</span>
                 <button
                   type="button"
                   data-chip-search="SSC GD"
-                  className="hero-chip px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
+                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
                   onClick={() => onChipSearch('SSC GD')}
                 >
                   SSC GD 2027
@@ -136,7 +136,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 <button
                   type="button"
                   data-chip-search="SSC CGL"
-                  className="hero-chip px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
+                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
                   onClick={() => onChipSearch('SSC CGL')}
                 >
                   SSC CGL
@@ -144,7 +144,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 <button
                   type="button"
                   data-chip-search="RRB NTPC"
-                  className="hero-chip px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
+                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
                   onClick={() => onChipSearch('RRB NTPC')}
                 >
                   RRB NTPC
@@ -152,7 +152,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 <button
                   type="button"
                   data-chip-search="UP Police"
-                  className="hero-chip px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
+                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
                   onClick={() => onChipSearch('UP Police')}
                 >
                   UP Police
@@ -170,8 +170,8 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
               <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
-                <span className="font-mono font-semibold text-white">500+</span>
-                <span>Free Mocks</span>
+                <span className="font-mono font-semibold text-white">990+</span>
+                <span>Free PYQs &amp; Drills</span>
               </div>
               <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
               <div className="flex items-center gap-2">
@@ -204,7 +204,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 {/* Realistic CBT Header Bar */}
                 <div className="px-5 py-3 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-display font-bold text-white">SSC GD &bull; Set 1</span>
+                    <span className="font-display font-bold text-white">Sample &bull; 3 Qs</span>
                     <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/30 text-blue-300 font-mono text-[11px] font-semibold">
                       +2.0 / -0.25
                     </span>
@@ -234,7 +234,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                     const answered = (answers[index] ?? null) !== null;
                     const isCorrect = answered && answers[index] === item.correctIndex;
                     let tabClasses =
-                      'hero-q-tab flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold transition-all border ';
+                      'hero-q-tab flex-1 py-1.5 px-2.5 max-sm:min-h-[44px] rounded-xl text-xs font-semibold transition-all border ';
                     if (index === current) {
                       tabClasses += 'bg-blue-600/25 border-blue-400/70 text-white shadow-sm';
                     } else if (answered) {
@@ -242,7 +242,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                         ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                         : 'bg-rose-500/15 border-rose-500/40 text-rose-300';
                     } else {
-                      tabClasses += 'bg-slate-800/70 border-slate-700/70 text-slate-400 hover:text-slate-200';
+                      tabClasses += 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:text-white';
                     }
                     return (
                       <button
@@ -293,8 +293,8 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                           <span className="text-[11px] font-mono font-bold text-rose-300">-0.25</span>
                         );
                       } else {
-                        buttonClasses += 'bg-slate-900/40 border-slate-800 text-slate-500 opacity-75';
-                        letterClasses += 'bg-slate-800 text-slate-500';
+                        buttonClasses += 'bg-slate-900/40 border-slate-800 text-slate-300 opacity-90';
+                        letterClasses += 'bg-slate-800 text-slate-300';
                       }
 
                       return (
@@ -337,14 +337,14 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
 
                   {/* Bottom Action Strip */}
                   <div className="pt-2 border-t border-slate-800/90 flex items-center justify-between text-xs">
-                    <span id="heroAttemptStatus" className="text-slate-400 font-mono">
+                    <span id="heroAttemptStatus" className="text-slate-300 font-mono">
                       {attempted} / {HERO_PREVIEW_QUESTIONS.length} attempted
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         id="heroResetPreviewBtn"
                         type="button"
-                        className="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                        className="px-2.5 py-1.5 max-sm:min-h-[44px] rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
                         onClick={resetPreview}
                       >
                         Reset
@@ -352,7 +352,7 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                       <button
                         id="heroNextQBtn"
                         type="button"
-                        className="px-3 py-1.5 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white font-semibold transition-colors"
+                        className="px-3 py-1.5 max-sm:min-h-[44px] rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white font-semibold transition-colors"
                         onClick={() => setCurrent((index) => (index + 1) % HERO_PREVIEW_QUESTIONS.length)}
                       >
                         Next Q &rarr;

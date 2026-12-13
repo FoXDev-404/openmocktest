@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { chapterPyqPath } from '@/config/routes';
+import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
 import { buildYoutubeLink, chapterTotals, csvCell, downloadBlob } from '@/lib/result-analysis';
 import { buildUtm } from '@/lib/utm';
@@ -62,8 +63,10 @@ export function ChapterTable({
     setStatus('all');
     setSearch('');
   }
+  const gradedQuestions = result.attempted + result.unattempted || test.totalQuestions;
+  const gradedMarks = result.totalMarks > 0 ? result.totalMarks : test.totalMarks;
   function sectionLabel(code: string) {
-    if (code === 'ALL') return t(lang, 'tabAll').replace('80', String(test.totalQuestions));
+    if (code === 'ALL') return t(lang, 'tabAll').replace('80', String(gradedQuestions));
     const s = sections.find((item) => item.code === code);
     let name = s ? (lang === 'hi' ? s.nameHi : s.nameEn) : partLabel(lang, code);
     if (code === 'D' && result.partD)
@@ -153,8 +156,8 @@ export function ChapterTable({
               data-i18n="coreBadge"
             >
               {t(lang, 'coreBadge')
-                .replace('80', String(test.totalQuestions))
-                .replace('160', String(test.totalMarks))}
+                .replace('80', String(gradedQuestions))
+                .replace('160', formatMarkNumber(gradedMarks))}
             </span>
             <h2
               id="chapter-table-heading"

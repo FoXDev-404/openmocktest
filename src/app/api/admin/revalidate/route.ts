@@ -1,8 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
+import { EXAM_HUBS } from '@/config/exams';
 import { fail, ok, readJsonBody } from '@/server/http';
-import { refreshPublicPaper } from '@/server/public-paper-cache';
+import { invalidateCatalogKvCaches, refreshPublicPaper } from '@/server/public-paper-cache';
 
 const tags = z.array(z.union([
   z.literal('catalog'),
@@ -31,6 +32,9 @@ export async function POST(request: Request) {
   try {
     const paperTag = parsed.data.tags.find((tag) => tag.startsWith('mock:'));
     if (paperTag) await refreshPublicPaper(paperTag.slice('mock:'.length));
+    if (parsed.data.tags.includes('catalog')) {
+      await invalidateCatalogKvCaches(EXAM_HUBS.map((hub) => hub.id));
+    }
     for (const tag of parsed.data.tags) revalidateTag(tag);
   } catch {
     return fail(500, 'REVALIDATION_FAILED', 'Cache revalidation failed.');

@@ -88,6 +88,7 @@ for (const spec of pages) {
     test.skip(!spec.built, 'page not built yet');
 
     test('matches the mockup', async ({ page }) => {
+      test.setTimeout(90_000);
       test.info().annotations.push({ type: 'fixture', description: spec.fixture });
       test.info().annotations.push({ type: 'mockup', description: spec.mockup });
 

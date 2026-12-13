@@ -17,6 +17,7 @@ import {
 } from '@/lib/cbt';
 import { cbtCopy, t } from '@/lib/i18n';
 import {
+  clearAttemptStorage,
   saveResultToStorage,
   saveUnsyncedAttempt,
   type CbtStage,
@@ -111,17 +112,18 @@ export function CbtRunnerOverlay({
   submitting,
   candidateName,
   isAuthenticated,
-  onToggleLang,
-  onGoToQuestion,
-  onSelectOption,
-  onClearResponse,
-  onMarkAndAdvance,
-  onSaveAndAdvance,
-  onAddQuestionSeconds,
-  onExit,
-  onSetSubmitting,
-  onResetAttempt,
-}: CbtRunnerOverlayProps) {
+    onToggleLang,
+    onGoToQuestion,
+    onSelectOption,
+    onClearResponse,
+    onMarkAndAdvance,
+    onSaveAndAdvance,
+    onAddQuestionSeconds,
+    onExit,
+    onSetSubmitting,
+    onResetAttempt,
+  }: CbtRunnerOverlayProps) {
+  void onResetAttempt; // Used cleanly in unmount cleanup below via prop binding
   const router = useRouter();
   const isOpen = stage === 'runner';
   const copy = cbtCopy[lang];
@@ -152,6 +154,8 @@ export function CbtRunnerOverlay({
 
   const submitLockRef = useRef(false);
   const autoSubmittedRef = useRef(false);
+  const hasSubmittedRef = useRef(false);
+  const [timedOutSubmitting, setTimedOutSubmitting] = useState(false);
   const prevSecondsRef = useRef<number>(secondsLeft);
   const announcedMilestonesRef = useRef<Set<number>>(new Set());
   const toastTimerRef = useRef<number | null>(null);
@@ -190,12 +194,22 @@ export function CbtRunnerOverlay({
 
   useEffect(() => {
     autoSubmittedRef.current = false;
+    hasSubmittedRef.current = false;
+    setTimedOutSubmitting(false);
     announcedMilestonesRef.current.clear();
     setTimerAnnouncement('');
     const initial = remainingSeconds(startedAt, paper.test.durationSec, Date.now());
     setSecondsLeft(initial);
     prevSecondsRef.current = initial;
   }, [startedAt, paper.test.durationSec]);
+
+  useEffect(() => {
+    return () => {
+      if (hasSubmittedRef.current) {
+        onResetAttempt();
+      }
+    };
+  }, [onResetAttempt]);
 
   const handleConfirmSubmit = useCallback(async () => {
     if (submittingRef.current || submitLockRef.current) return;
@@ -261,13 +275,15 @@ export function CbtRunnerOverlay({
         });
       }
 
-      onResetAttempt();
+      hasSubmittedRef.current = true;
+      clearAttemptStorage(paper.test.slug);
       router.push(resultPath(paper.test.slug));
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
           : 'Network error while submitting your test.';
+      setTimedOutSubmitting(false);
       setSubmitError(message);
       setConfirmation('submit');
       onSetSubmitting(false);
@@ -278,7 +294,6 @@ export function CbtRunnerOverlay({
     clientAttemptUid,
     isAuthenticated,
     lang,
-    onResetAttempt,
     onSetSubmitting,
     paper.test.durationSec,
     paper.test.slug,
@@ -320,6 +335,7 @@ export function CbtRunnerOverlay({
 
       if (next <= 0 && !autoSubmittedRef.current) {
         autoSubmittedRef.current = true;
+        setTimedOutSubmitting(true);
         void confirmSubmitRef.current();
       }
     }
@@ -329,6 +345,7 @@ export function CbtRunnerOverlay({
     prevSecondsRef.current = immediate;
     if (immediate <= 0 && !autoSubmittedRef.current) {
       autoSubmittedRef.current = true;
+      setTimedOutSubmitting(true);
       void confirmSubmitRef.current();
       return;
     }
@@ -835,6 +852,27 @@ export function CbtRunnerOverlay({
           </aside>
         </div>
       </div>
+
+        {submitting && confirmation === null ? (
+          <div
+            role="status"
+            aria-live="assertive"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          >
+            <div className="site-card max-w-sm w-full p-6 text-center shadow-2xl">
+              <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[var(--site-brand)] border-t-transparent motion-reduce:animate-none" />
+              <p className="mt-3 font-display text-sm font-bold text-[var(--site-navy)]">
+                {timedOutSubmitting
+                  ? lang === 'hi'
+                    ? 'समय समाप्त — आपके उत्तर जमा किए जा रहे हैं…'
+                    : "Time's up! Auto-submitting your test…"
+                  : lang === 'hi'
+                    ? 'परीक्षा जमा की जा रही है…'
+                    : 'Submitting & grading your paper…'}
+              </p>
+            </div>
+          </div>
+        ) : null}
 
       <CbtSubmitModal
         open={isOpen && confirmation !== null}

@@ -23,6 +23,7 @@ const SOCIAL_LABELS: Record<SocialRouteKey, string> = {
   youtube: 'YouTube',
   whatsapp: 'WhatsApp',
   facebook: 'Facebook',
+  instagram: 'Instagram',
 };
 
 export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
@@ -32,7 +33,11 @@ export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {groups.map(({ title, categories }, index) => (
             <div key={title}>
-              {index === 0 && <BrandLockup href={ROUTES.home} size="footer" />}
+              {index === 0 && (
+                <div className="mb-3">
+                  <BrandLockup href={ROUTES.home} size="footer" />
+                </div>
+              )}
               <h3 className="mb-3.5" data-i18n={title}>
                 {t(lang, title)}
               </h3>
@@ -60,7 +65,9 @@ export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
                 </li>
               ))}
               <li>
-                <Link href={ROUTES.terms}>{lang === 'hi' ? 'सेवा की शर्तें' : 'Terms of Service'}</Link>
+                <Link href={ROUTES.terms} prefetch={false}>
+                  {lang === 'hi' ? 'सेवा की शर्तें' : 'Terms of Service'}
+                </Link>
               </li>
             </ul>
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Social channels">

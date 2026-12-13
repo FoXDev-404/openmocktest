@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   getCachedPaperBySlug: vi.fn(),
   readPublicPaper: vi.fn(),
   refreshPublicPaper: vi.fn(),
+  invalidateCatalogKvCaches: vi.fn(),
   gradeGuestAttempt: vi.fn(),
   submitUserAttempt: vi.fn(),
   syncUserAttempt: vi.fn(),
@@ -39,6 +40,7 @@ vi.mock('@/server/auth', () => ({
 vi.mock('@/server/public-paper-cache', () => ({
   readPublicPaper: mocks.readPublicPaper,
   refreshPublicPaper: mocks.refreshPublicPaper,
+  invalidateCatalogKvCaches: mocks.invalidateCatalogKvCaches,
 }));
 
 vi.mock('@/server/papers', async (importOriginal) => {
@@ -535,6 +537,7 @@ describe('Step 6 API route handlers', () => {
       );
       expect(okRevalidate.status).toBe(200);
       expect(mocks.refreshPublicPaper).toHaveBeenCalledExactlyOnceWith('ssc-gd-full-practice-set-1');
+      expect(mocks.invalidateCatalogKvCaches).toHaveBeenCalledTimes(1);
       expect(mocks.revalidateTag).toHaveBeenCalledTimes(2);
       expect(mocks.revalidateTag).toHaveBeenCalledWith('catalog');
       expect(mocks.revalidateTag).toHaveBeenCalledWith('mock:ssc-gd-full-practice-set-1');

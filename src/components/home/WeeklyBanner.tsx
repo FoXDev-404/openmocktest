@@ -35,6 +35,7 @@ export function WeeklyBanner() {
           <div className="w-full lg:w-auto flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 sm:gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
             <Link
               href={pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en')}
+              prefetch={false}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
             >
               <span>Attempt Free Now</span>{' '}

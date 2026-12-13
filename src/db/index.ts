@@ -18,6 +18,11 @@ function workerDatabaseUrl() {
   }
 }
 
+/** Returns true when either Hyperdrive or DATABASE_URL is available in this runtime. */
+export function hasDatabaseConfig(): boolean {
+  return Boolean(workerDatabaseUrl() ?? process.env.DATABASE_URL);
+}
+
 /** Create a client inside the request, then close `db.$client` when finished. */
 export function getDb() {
   const databaseUrl = workerDatabaseUrl() ?? process.env.DATABASE_URL;

@@ -1,4 +1,4 @@
-import { reflowQuestionProse } from '@/lib/question-prose';
+import { cleanQuestionTypography, reflowQuestionProse } from '@/lib/question-prose';
 
 type RichTextProps = {
   html: string;
@@ -15,7 +15,9 @@ export function RichText({ html, className, questionProse }: RichTextProps) {
   return (
     <div
       className={questionProse ? `question-prose ${className ?? ''}` : className}
-      dangerouslySetInnerHTML={{ __html: questionProse ? reflowQuestionProse(html) : html }}
+      dangerouslySetInnerHTML={{
+        __html: questionProse ? reflowQuestionProse(html) : cleanQuestionTypography(html),
+      }}
     />
   );
 }

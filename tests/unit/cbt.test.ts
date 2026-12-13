@@ -11,14 +11,32 @@ import {
   remainingSeconds,
 } from '@/lib/cbt';
 import type { PaperPayload, PublicQuestion } from '@/types/domain';
-import { reflowQuestionProse } from '@/lib/question-prose';
+import {
+  cleanQuestionTypography,
+  formatIsoDatesHi,
+  reflowQuestionProse,
+} from '@/lib/question-prose';
 
 describe('question prose rendering', () => {
   it('joins extracted text in both languages while preserving structure and symbols', () => {
     expect(reflowQuestionProse('A teacher divided the class<br>into three groups.')).toBe('A teacher divided the class into three groups.');
     expect(reflowQuestionProse('इस<br>प्रकार एक समूह था।<br><br>कुल कितने छात्र हैं?')).toBe('इस प्रकार एक समूह था।<br><br>कुल कितने छात्र हैं?');
+    expect(reflowQuestionProse('<p>single-<br />digit</p> and Trans-<br />Himalayan, अलग-<br />अलग')).toBe('<p>single-digit</p> and Trans-Himalayan, अलग-अलग');
+    expect(reflowQuestionProse('numbered 1,<br />the floor above<br />A. C lives on<br />21 <br />km/hr and ₹139 <br />अधिक')).toBe('numbered 1, the floor above A. C lives on 21 km/hr and ₹139 अधिक');
     const structured = 'Statements:<br>(I) a² + b² = c²<br>(II) x = ½<br><ul><li>first<br>second</li></ul>';
     expect(reflowQuestionProse(structured)).toBe(structured);
+  });
+
+  it('fixes Devanagari PDF matra doubles, Reph+CC doubles, and ISO Hindi dates safely', () => {
+    expect(cleanQuestionTypography('राष्ट्रीीय अंतर्गगत द्वाारा वर्षष कार्ययोजना निर्मम निर्ममता')).toBe(
+      'राष्ट्रीय अंतर्गत द्वारा वर्ष कार्ययोजना निर्मम निर्ममता',
+    );
+    expect(cleanQuestionTypography('के के. उमादेवी ने बूंद बूंद से जाने जाने वाले प्रश्न में the the लागू लागू नियम बताया।')).toBe(
+      'के के. उमादेवी ने बूंद बूंद से जाने वाले प्रश्न में the लागू नियम बताया।',
+    );
+    expect(formatIsoDatesHi('आरआरबी एनटीपीसी स्नातक 2026-03-16 शिफ्ट 1')).toBe(
+      'आरआरबी एनटीपीसी स्नातक 16 मार्च 2026 शिफ्ट 1',
+    );
   });
 });
 
@@ -206,5 +224,16 @@ describe('Part D filtering, paper hash, and section breakdown', () => {
         firstQuestionIndex: 1,
       },
     ]);
+  });
+
+  it('marks non-contiguous interleaved section questions accurately', () => {
+    const interleaved = [
+      makeQuestion('q1', 'D', 'hindi'),
+      makeQuestion('q2', 'A'),
+      makeQuestion('q3', 'D', 'hindi'),
+    ];
+    const rows = buildSectionBreakdownRows(samplePaper.sections, interleaved, 3600, 'en');
+    expect(rows[0]).toMatchObject({ code: 'A', qRange: 'Q2', firstQuestionIndex: 1 });
+    expect(rows[1]).toMatchObject({ code: 'D', qRange: '2 Mixed (starts Q1)', firstQuestionIndex: 0 });
   });
 });

@@ -9,6 +9,8 @@ import type { CatalogTest } from '@/server/catalog';
 import fixture from '../fixtures/exam-hub.json';
 vi.mock('server-only', () => ({}));
 vi.mock('@/server/catalog', () => ({
+  getChapterDirectories: async () => [],
+  getExamPublishedCounts: async () => ({}),
   getExam: async () => ({
     exam: { nameEn: 'SSC GD' },
     sections: [{ id: 'math', nameEn: 'Mathematics', nameHi: 'गणित', questionCount: 20 }],

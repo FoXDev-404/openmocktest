@@ -86,8 +86,8 @@ export function Pattern() {
               aria-pressed={tab === 'cbt1'}
               className={
                 tab === 'cbt1'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600'
+                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
               }
             >
               {c.cbt1100Qs}
@@ -99,8 +99,8 @@ export function Pattern() {
               aria-pressed={tab === 'cbt2'}
               className={
                 tab === 'cbt2'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600'
+                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
               }
             >
               {c.cbt2120Qs}
@@ -112,8 +112,8 @@ export function Pattern() {
               aria-pressed={tab === 'compare'}
               className={
                 tab === 'compare'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600'
+                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
               }
             >
               {c.cbt1VsCbt2}
@@ -279,8 +279,8 @@ export function Pattern() {
               onClick={() => setStage(1)}
               className={
                 stage === 1
-                  ? 'rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950'
-                  : 'rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-slate-200'
+                  ? 'rounded-xl bg-amber-500 px-3.5 py-1.5 max-sm:min-h-[44px] text-xs font-bold text-slate-950'
+                  : 'rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 max-sm:min-h-[44px] text-xs font-bold text-slate-200'
               }
             >
               {c.cbt1100Qs}
@@ -291,8 +291,8 @@ export function Pattern() {
               onClick={() => setStage(2)}
               className={
                 stage === 2
-                  ? 'rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950'
-                  : 'rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-slate-200'
+                  ? 'rounded-xl bg-amber-500 px-3.5 py-1.5 max-sm:min-h-[44px] text-xs font-bold text-slate-950'
+                  : 'rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 max-sm:min-h-[44px] text-xs font-bold text-slate-200'
               }
             >
               {c.cbt2120Qs}
@@ -321,7 +321,7 @@ export function Pattern() {
                 type="range"
                 min="10"
                 max="35"
-                aria-label="ga"
+                aria-label="General Awareness minutes allocation"
                 value={minutes.ga}
                 onChange={(e) => setMinutes({ ...minutes, ga: Number(e.target.value) })}
                 className="mt-2.5 w-full accent-amber-400 cursor-pointer"
@@ -346,7 +346,7 @@ export function Pattern() {
                 type="range"
                 min="15"
                 max="40"
-                aria-label="re"
+                aria-label="General Intelligence and Reasoning minutes allocation"
                 value={minutes.re}
                 onChange={(e) => setMinutes({ ...minutes, re: Number(e.target.value) })}
                 className="mt-2.5 w-full accent-emerald-400 cursor-pointer"
@@ -371,7 +371,7 @@ export function Pattern() {
                 type="range"
                 min="20"
                 max="50"
-                aria-label="ma"
+                aria-label="Mathematics minutes allocation"
                 value={minutes.ma}
                 onChange={(e) => setMinutes({ ...minutes, ma: Number(e.target.value) })}
                 className="mt-2.5 w-full accent-blue-400 cursor-pointer"
@@ -385,7 +385,7 @@ export function Pattern() {
               id="pl-buf"
               className={
                 'mt-1 font-mono text-3xl font-extrabold ' +
-                (buffer < 0 ? 'text-rose-400' : 'text-emerald-400')
+                (buffer < 0 ? 'text-rose-300' : 'text-emerald-300')
               }
             >
               {buffer} {c.minutes}

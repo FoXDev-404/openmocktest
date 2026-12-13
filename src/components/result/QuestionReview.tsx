@@ -117,20 +117,42 @@ export function QuestionReview({
       </div>
 
       <div id="question-review-list" className="p-5 sm:p-6 space-y-5 bg-slate-50/40">
-        {solutions.map(
-          (q, i) =>
-            (filter === 'all' || status(q) === filter) && (
-              <ReviewCard
-                key={q.id}
-                q={q}
-                index={i}
-                lang={lang}
-                test={test}
-                authenticated={authenticated}
-                onToast={onToast}
-              />
-            ),
-        )}
+        {(() => {
+          const visible = solutions.flatMap((q, i) =>
+            filter === 'all' || status(q) === filter ? [{ q, index: i }] : [],
+          );
+          if (visible.length === 0) {
+            return (
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+                <p>
+                  {hi
+                    ? 'इस फ़िल्टर से मेल खाने वाला कोई प्रश्न नहीं मिला।'
+                    : 'No questions match this filter.'}
+                </p>
+                {filter !== 'all' ? (
+                  <button
+                    type="button"
+                    onClick={() => setFilter('all')}
+                    className="mt-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-[var(--site-brand)] hover:bg-blue-100"
+                  >
+                    {hi ? 'सभी प्रश्न दिखाएँ' : 'Show All Questions'}
+                  </button>
+                ) : null}
+              </div>
+            );
+          }
+          return visible.map(({ q, index }) => (
+            <ReviewCard
+              key={q.id}
+              q={q}
+              index={index}
+              lang={lang}
+              test={test}
+              authenticated={authenticated}
+              onToast={onToast}
+            />
+          ));
+        })()}
       </div>
     </section>
   );

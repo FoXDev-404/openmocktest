@@ -14,9 +14,9 @@ import {
   API_ROUTES,
   ROUTES,
   examHubPath,
-  mockTestPath,
   resultPath,
   setSlugFromTestSlug,
+  testPath,
 } from '@/config/routes';
 import { browserClient } from '@/lib/supabase/client';
 import {
@@ -116,7 +116,11 @@ function deriveFallbackTestSummary(
     examNameHi: examNameEn,
     titleEn: titleCaseSlug(setSlug),
     titleHi: titleCaseSlug(setSlug),
-    kind: setSlug.includes('pyq') ? 'pyq_shift' : 'full',
+    kind: setSlug.startsWith('chapter-')
+      ? 'pyq_chapter'
+      : /pyq|shift-?\d+/i.test(setSlug)
+        ? 'pyq_shift'
+        : 'full',
     durationSec: 3600,
     totalQuestions,
     totalMarks,
@@ -335,7 +339,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
                 </button>
               )}
               <Link
-                href={mockTestPath(resolvedTest.examSlug, resolvedTest.setSlug)}
+                href={testPath(resolvedTest)}
                 prefetch={false}
                 className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
               >
@@ -373,7 +377,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
-                href={mockTestPath(resolvedTest.examSlug, resolvedTest.setSlug)}
+                href={testPath(resolvedTest)}
                 prefetch={false}
                 className="rounded-xl bg-[var(--site-navy)] hover:bg-[#16335B] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm"
               >

@@ -17,6 +17,7 @@ import { partLabel, type AnalysisProps } from './ChapterTable';
 export function ResultDiagnostics({ result, test, lang, sections, previews }: AnalysisProps) {
   const hi = lang === 'hi';
   const examName = (hi ? test.examNameHi : test.examNameEn).replace(/ Constable$| कांस्टेबल$/, '');
+  const strongest = topStrongest(result.chapters);
   const weak = topWeakest(result.chapters);
   const w1 = weak[0];
   const name = (row: ChapterSummary) => (hi ? row.nameHi : row.nameEn);
@@ -108,24 +109,32 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
             </span>
           </div>
           <div id="top-chapters-list" className="divide-y divide-slate-100 p-2">
-            {topStrongest(result.chapters).map((r) => (
-              <div
-                key={r.chapterId}
-                className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-emerald-50/40"
-              >
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
-                    {lang === 'hi' ? r.nameHi : r.nameEn}
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    {partLabel(lang, r.sectionCode)} • ✓ {r.right}/{r.total} • {r.accuracy.toFixed(0)}%
-                  </p>
+            {strongest.length === 0 ? (
+              <p className="px-3.5 py-4 text-xs text-slate-500">
+                {hi
+                  ? 'मज़बूत अध्याय देखने के लिए कम से कम 1 प्रश्न का प्रयास करें।'
+                  : 'Attempt at least 1 question to identify your strongest chapters.'}
+              </p>
+            ) : (
+              strongest.map((r) => (
+                <div
+                  key={r.chapterId}
+                  className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-emerald-50/40"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
+                      {lang === 'hi' ? r.nameHi : r.nameEn}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {partLabel(lang, r.sectionCode)} • ✓ {r.right}/{r.total} • {r.accuracy.toFixed(0)}%
+                    </p>
+                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold tabular-nums">
+                    {(r.netMarks > 0 ? '+' : '') + r.netMarks.toFixed(2)}/{r.maxMarks}
+                  </span>
                 </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold tabular-nums">
-                  {(r.netMarks > 0 ? '+' : '') + r.netMarks.toFixed(2)}/{r.maxMarks}
-                </span>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
 
@@ -142,29 +151,35 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
             </span>
           </div>
           <div id="weak-chapters-list" className="divide-y divide-slate-100 p-2">
-            {weak.map((r) => (
-              <div
-                key={r.chapterId}
-                className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-rose-50/40"
-              >
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
-                    {lang === 'hi' ? r.nameHi : r.nameEn}
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    {partLabel(lang, r.sectionCode)} •{' '}
-                    <span className="text-rose-700 font-bold">✗ {r.wrong}</span> • – {r.unattempted}
-                  </p>
-                </div>
-                <a
-                  href={practice(r)}
-                  data-internal-route={practice(r)}
-                  className="no-print shrink-0 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"
+            {weak.length === 0 ? (
+              <p className="px-3.5 py-4 text-xs text-slate-500">
+                {hi ? 'इस प्रयास में कोई कमज़ोर अध्याय नहीं मिला।' : 'No priority revision chapters recorded yet.'}
+              </p>
+            ) : (
+              weak.map((r) => (
+                <div
+                  key={r.chapterId}
+                  className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-rose-50/40"
                 >
-                  {t(lang, 'practiceBtn')} →
-                </a>
-              </div>
-            ))}
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
+                      {lang === 'hi' ? r.nameHi : r.nameEn}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {partLabel(lang, r.sectionCode)} •{' '}
+                      <span className="text-rose-700 font-bold">✗ {r.wrong}</span> • – {r.unattempted}
+                    </p>
+                  </div>
+                  <a
+                    href={practice(r)}
+                    data-internal-route={practice(r)}
+                    className="no-print shrink-0 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"
+                  >
+                    {t(lang, 'practiceBtn')} →
+                  </a>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>

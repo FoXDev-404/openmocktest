@@ -17,7 +17,8 @@ import { seedPractice } from '../support/home-fixture';
 const result = resultPath('ssc-gd-full-practice-set-1');
 const mock = mockTestPath('ssc-gd', 'full-practice-set-1');
 const pyq = pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en');
-const chapter = chapterPyqPath('rrb-ntpc', 'algebra');
+const chapterMissing = chapterPyqPath('rrb-ntpc', 'algebra');
+const chapterAlias = chapterPyqPath('rrb-ntpc', 'percentage');
 const baseline = process.env.UI_AUDIT_BASELINE === '1';
 const routes = [
   ROUTES.home,
@@ -38,12 +39,30 @@ const routes = [
   ROUTES.settings,
   mock,
   pyq,
-  chapter,
+  chapterMissing,
   result,
   ...EXAM_HUBS.flatMap(({ id }) => [examHubPath(id), examMockTestsPath(id), examPyqsPath(id)]),
 ];
 
-for (const width of [1440, 390]) {
+test('site security headers, instagram redirect, and chapter alias', async ({ request }) => {
+  const homeRes = await request.get(ROUTES.home);
+  expect(homeRes.status()).toBe(200);
+  const headers = homeRes.headers();
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['x-frame-options']).toBe('SAMEORIGIN');
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(headers['permissions-policy']).toContain('camera=()');
+  expect(headers['content-security-policy']).toContain("object-src 'none'");
+
+  const igRes = await request.get('/instagram/', { maxRedirects: 0 });
+  expect([302, 307, 308]).toContain(igRes.status());
+  expect(igRes.headers().location).toContain('utm_source=openmocktest');
+
+  expect((await request.get(chapterAlias)).status()).toBe(200);
+  expect((await request.get(chapterMissing)).status()).toBe(404);
+});
+
+for (const width of [1440, 390, 360]) {
   for (const route of baseline ? [mock, pyq, result] : routes) {
     test(`site UI ${width} ${route}`, async ({ page }) => {
       const pageErrors: string[] = [];
@@ -53,14 +72,14 @@ for (const width of [1440, 390]) {
           pageErrors.push(message.text());
         }
       });
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.setViewportSize({ width, height: width < 640 ? 844 : 900 });
       if (route === mock || route === pyq) await mockAttemptPaperRoute(page);
       if (route === result) await seedResultRouteMocks(page);
       if (route === ROUTES.home || route === ROUTES.dailyQuiz || route === ROUTES.typingTool) {
         await seedPractice(page);
       }
       const response = await page.goto(route);
-      if (route === '/signup/' || route === chapter) expect(response?.status()).toBe(404);
+      if (route === '/signup/' || route === chapterMissing) expect(response?.status()).toBe(404);
       else expect(response?.status()).toBe(200);
       if (route.startsWith(ROUTES.dashboard)) await expect(page).toHaveURL(/\/login\/\?next=/);
       if (route === mock || route === pyq) await expect(page.locator('#blueprint-overview')).toBeVisible();
@@ -72,6 +91,10 @@ for (const width of [1440, 390]) {
         await expect(page.locator('footer.site-footer')).toHaveCount(1);
         await expect(page.locator('footer.site-footer')).toHaveCSS('background-color', 'rgb(15, 37, 68)');
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      }
+      if (width === 360) {
+        expect(pageErrors).toEqual([]);
+        return;
       }
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const name = route.split('/').filter(Boolean).join('--') || 'home';

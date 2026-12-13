@@ -31,6 +31,32 @@ function r2ImagePatterns(): RemotePattern[] {
   }
 }
 
+function securityHeaders() {
+  const unsafeEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+  const csp = [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self' https://accounts.google.com",
+    "frame-ancestors 'self'",
+    "object-src 'none'",
+    `script-src 'self' 'unsafe-inline'${unsafeEval} https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagmanager.com`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "connect-src 'self' https://*.supabase.co https://*.supabase.in https://*.workers.dev https://pagead2.googlesyndication.com",
+    "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://accounts.google.com",
+  ].join('; ');
+
+  return [
+    { key: 'X-Content-Type-Options', value: 'nosniff' },
+    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+    { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+    { key: 'Content-Security-Policy', value: csp },
+  ];
+}
+
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   reactStrictMode: true,
@@ -38,6 +64,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     remotePatterns: r2ImagePatterns(),
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders(),
+      },
+    ];
   },
   async redirects() {
     return [

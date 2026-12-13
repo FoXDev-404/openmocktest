@@ -21,6 +21,7 @@ export function ResultAdSlot({
   label = 'Advertisement Slot 1',
 }: ResultAdSlotProps) {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  const showPlaceholder = process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDER === '1';
 
   if (client) {
     return (
@@ -29,6 +30,8 @@ export function ResultAdSlot({
       </div>
     );
   }
+
+  if (!showPlaceholder) return null;
 
   return (
     <div

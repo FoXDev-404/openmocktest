@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ResultPageClient } from '@/components/result/ResultPageClient';
 import { resultPath } from '@/config/routes';
+import { buildPageMetadata } from '@/config/site';
 import { datasetSlug } from '@/lib/validators/dataset';
 
 export async function generateMetadata({
@@ -13,11 +14,19 @@ export async function generateMetadata({
   const parsedSlug = datasetSlug.safeParse(testSlug);
   const canonical = parsedSlug.success ? resultPath(parsedSlug.data) : undefined;
 
-  return {
+  if (!canonical) {
+    return {
+      title: 'Scorecard & Result Analysis',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return buildPageMetadata({
     title: 'Scorecard & Result Analysis',
-    robots: { index: false, follow: false },
-    alternates: canonical ? { canonical } : undefined,
-  };
+    description: 'Detailed scorecard, negative-marking breakdown, and chapter-wise performance analytics.',
+    path: canonical,
+    noindex: true,
+  });
 }
 
 export default async function ResultPage({

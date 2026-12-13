@@ -24,6 +24,10 @@ type MockupPageSpec = {
 const { pages } = parityMapJson as { pages: MockupPageSpec[] };
 const DIFF_DIR = path.join(process.cwd(), 'design', 'diffs');
 const DIFF_LIMIT_PERCENT = 2;
+const SHOW_ADS = Boolean(
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT || process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDER === '1',
+);
+const SHOW_UTM_INSPECTOR = process.env.NEXT_PUBLIC_ENABLE_UTM_INSPECTOR === '1';
 
 async function visibleMasks(
   page: import('@playwright/test').Page,
@@ -82,9 +86,9 @@ async function screenshotLocator(
     const previous = await locator.evaluate((el: HTMLElement) => {
       const original = { translate: el.style.translate, position: el.style.position, top: el.style.top };
       const rect = el.getBoundingClientRect();
-      // Round the hub band's layout origin before text rasterization. Translating
-      // already-painted text can shift glyphs by a pixel on a fractional baseline.
-      if (el.closest('#syllabus, #exam-pattern, #score-calculator') && getComputedStyle(el).position === 'static') {
+      // Round static band origins before text rasterization so removing empty ad slots
+      // never shifts glyphs by 1px with CSS translate.
+      if (getComputedStyle(el).position === 'static') {
         el.style.position = 'relative';
         el.style.top = Math.round(rect.y) - rect.y + 'px';
         return original;
@@ -358,16 +362,31 @@ for (const spec of pages) {
         }
 
         if (spec.id === 'home' || spec.id === 'result' || spec.id === 'exam-hub') {
-          const bands: readonly { name: string; selector: string; masks?: string[] }[] =
+          type VisualBand = {
+            name: string;
+            selector?: string;
+            mockupSelector?: string;
+            appSelector?: string;
+            masks?: string[];
+          };
+          const bands: readonly VisualBand[] =
             spec.id === 'home'
               ? [
                   { name: 'hero', selector: 'main > section:nth-of-type(1)', masks: ['#heroCbtTimer', 'main > section:nth-of-type(2)'] },
                   { name: 'exams', selector: '#exams' },
-                  { name: 'ad-top', selector: 'main > section:nth-of-type(4)' },
-                  { name: 'bento', selector: 'main > section:nth-of-type(5)' },
-                  { name: 'practice', selector: 'main > section:nth-of-type(6)' },
+                  ...(SHOW_ADS ? [{ name: 'ad-top', selector: 'main > section:nth-of-type(4)' }] : []),
+                  {
+                    name: 'bento',
+                    mockupSelector: 'main > section:nth-of-type(5)',
+                    appSelector: SHOW_ADS ? 'main > section:nth-of-type(5)' : 'main > section:nth-of-type(4)',
+                  },
+                  {
+                    name: 'practice',
+                    mockupSelector: 'main > section:nth-of-type(6)',
+                    appSelector: SHOW_ADS ? 'main > section:nth-of-type(6)' : 'main > section:nth-of-type(5)',
+                  },
                   { name: 'community', selector: '#community' },
-                  { name: 'ad-bottom', selector: 'main > section:nth-of-type(8)' },
+                  ...(SHOW_ADS ? [{ name: 'ad-bottom', selector: 'main > section:nth-of-type(8)' }] : []),
                   { name: 'faq', selector: '#faq' },
                 ]
               : spec.id === 'exam-hub'
@@ -385,12 +404,12 @@ for (const spec of pages) {
                       selector: 'section[aria-labelledby="social-loop-heading"]',
                       ...(viewport.width < 640 ? { masks: ['#social-loop-heading'] } : {}),
                     },
-                    { name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' },
+                    ...(SHOW_ADS ? [{ name: 'ad1', selector: '[aria-label="Advertisement Slot 1"]' }] : []),
                     { name: 'chapters', selector: '#chapterwise-section' },
                     { name: 'rankings', selector: 'section[aria-label="Diagnostics and Next Steps"] > div:first-child' },
                     { name: 'diagnostic', selector: '#weakest-diagnostic-banner', masks: ['#weakest-diagnostic-banner p'] },
                     { name: 'streak', selector: '#continue-streak-grid' },
-                    { name: 'ad2', selector: '[aria-label="Advertisement Slot 2"]' },
+                    ...(SHOW_ADS ? [{ name: 'ad2', selector: '[aria-label="Advertisement Slot 2"]' }] : []),
                     { name: 'review-options', selector: '#question-review-list article:first-child .grid' },
                   ];
 
@@ -399,17 +418,59 @@ for (const spec of pages) {
           if (spec.id === 'home') {
             await homeReference(page);
             await seedPractice(page);
-          } else if (spec.id === 'result' && viewport.width < 640) {
-            // result.html falls back to system-ui (3 lines, 72px) on #social-loop-heading while
-            // the app uses Plus Jakarta Sans (2 lines, 48px, -24px delta). Align box height and mask.
-            await page.locator('#social-loop-heading').evaluate((el: HTMLElement) => {
-              el.style.height = '48px';
-              el.style.overflow = 'hidden';
+            if (viewport.width < 640) {
+              // Match documented mobile >=44px touch-target floors (A4 / DEVIATIONS.md).
+              await page
+                .locator(
+                  '.hero-chip, .hero-q-tab, #heroResetPreviewBtn, #heroNextQBtn, .cat-pill, #dailyResetBtn, #dailyWhatsappShare, #dailyNextBtn, #typingRestartBtn, #typing a[href="/typing-tool/"]',
+                )
+                .evaluateAll((els) => {
+                  for (const el of els) (el as HTMLElement).style.minHeight = '44px';
+                });
+            }
+          } else if (spec.id === 'exam-hub' && viewport.width < 640) {
+            await page
+              .locator(
+                '.ntab-btn, #diag-lang-btn, #diag-opts button, #diag-prev, #diag-next, .ptab-btn, #plan-cbt1, #plan-cbt2, #calc-cbt1, #calc-cbt2',
+              )
+              .evaluateAll((els) => {
+                for (const el of els) (el as HTMLElement).style.minHeight = '44px';
+              });
+          } else if (spec.id === 'result') {
+            if (!SHOW_UTM_INSPECTOR) {
+              await page.evaluate(() => {
+                document.querySelector('[data-i18n="btnUtmInspector"]')?.closest('button')?.remove();
+              });
+            }
+            // Match A4 WCAG AA contrast remediation (#229ED9 -> #0284C7 sky-600) on Telegram CTA.
+            await page.locator('[data-i18n="btnTgPdf"]').evaluate((el: HTMLElement) => {
+              el.style.backgroundColor = 'rgb(2, 132, 199)';
             });
+            if (viewport.width < 640) {
+              // result.html falls back to system-ui (3 lines, 72px) on #social-loop-heading while
+              // the app uses Plus Jakarta Sans (2 lines, 48px, -24px delta). Align box height and mask.
+              await page.locator('#social-loop-heading').evaluate((el: HTMLElement) => {
+                el.style.height = '48px';
+                el.style.overflow = 'hidden';
+              });
+              await page
+                .locator(
+                  'section[aria-labelledby="social-loop-heading"] a, section[aria-labelledby="social-loop-heading"] button',
+                )
+                .evaluateAll((els) => {
+                  for (const el of els) {
+                    const htmlEl = el as HTMLElement;
+                    htmlEl.style.minHeight = '44px';
+                    htmlEl.style.display = 'inline-flex';
+                    htmlEl.style.alignItems = 'center';
+                    htmlEl.style.justifyContent = 'center';
+                  }
+                });
+            }
           }
           const mockupShots = new Map<string, Buffer>();
           for (const band of bands) {
-            const loc = page.locator(band.selector).first();
+            const loc = page.locator(band.mockupSelector ?? band.selector ?? '').first();
             const dynamicMasks = band.masks ? await visibleMasks(page, band.masks) : [];
             mockupShots.set(
               band.name,
@@ -428,7 +489,7 @@ for (const spec of pages) {
             await screenshot(page, `${base}-app.png`, await visibleMasks(page, spec.mask));
           }
           for (const band of bands) {
-            const loc = page.locator(band.selector).first();
+            const loc = page.locator(band.appSelector ?? band.selector ?? '').first();
             const dynamicMasks = band.masks ? await visibleMasks(page, band.masks) : [];
             const appShot = await screenshotLocator(
               loc,

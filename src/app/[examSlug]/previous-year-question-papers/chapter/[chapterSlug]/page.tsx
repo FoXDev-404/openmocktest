@@ -1,10 +1,10 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { CbtPageClient } from '@/components/cbt/CbtPageClient';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { examPyqsPath, testPath } from '@/config/routes';
-import { getExam } from '@/server/catalog';
+import { chapterPyqPath, examPyqsPath, testPath } from '@/config/routes';
+import { getExam, resolveChapterSlugAlias } from '@/server/catalog';
 export const metadata = { robots: { index: false, follow: false } };
 export const revalidate = 3600;
 export default async function Page({
@@ -13,7 +13,11 @@ export default async function Page({
   params: Promise<{ examSlug: string; chapterSlug: string }>;
 }) {
   const { examSlug, chapterSlug } = await params;
-  const catalog = await getExam(examSlug, chapterSlug);
+  const canonicalChapterSlug = resolveChapterSlugAlias(chapterSlug);
+  if (canonicalChapterSlug !== chapterSlug) {
+    permanentRedirect(chapterPyqPath(examSlug, canonicalChapterSlug));
+  }
+  const catalog = await getExam(examSlug, canonicalChapterSlug);
   if (!catalog) notFound();
   const paper = catalog.tests.find((t) => t.kind === 'pyq_chapter' && t.setSlug === chapterSlug);
   if (paper) return <CbtPageClient examSlug={examSlug} testSlug={paper.slug} />;

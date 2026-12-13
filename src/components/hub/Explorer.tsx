@@ -43,6 +43,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               type="text"
+              aria-label="Search mock, shift, or subject"
               placeholder="Search mock, shift, or subject..."
               className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 text-xs text-slate-800 outline-none focus:border-blue-500"
             />
@@ -64,8 +65,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           aria-pressed={filter === 'all'}
           className={
             filter === 'all'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
           }
         >
           {c.filters.all} ({count('all')})
@@ -77,8 +78,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           aria-pressed={filter === 'cbt1'}
           className={
             filter === 'cbt1'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
           }
         >
           {c.filters.cbt1} ({count('cbt1')})
@@ -90,8 +91,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           aria-pressed={filter === 'cbt2'}
           className={
             filter === 'cbt2'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
           }
         >
           {c.filters.cbt2} ({count('cbt2')})
@@ -103,8 +104,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           aria-pressed={filter === 'pyq'}
           className={
             filter === 'pyq'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
           }
         >
           {c.filters.pyq} ({count('pyq')})
@@ -116,8 +117,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
             onClick={() => setFilter('undergraduate')}
             aria-pressed={filter === 'undergraduate'}
             className={filter === 'undergraduate'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'}
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'}
           >
             {c.undergraduatePyqs} ({undergraduateCount})
           </button>
@@ -129,8 +130,8 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           aria-pressed={filter === 'sectional'}
           className={
             filter === 'sectional'
-              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+              ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+              : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
           }
         >
           {c.filters.sectional} ({count('sectional')})

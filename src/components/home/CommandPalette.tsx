@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EXAM_HUBS } from '@/config/exams';
 import { HOME_TOOLS } from '@/config/home';
+import { trapDialogFocus } from '@/lib/focus-trap';
 
 type CommandPaletteProps = {
   open: boolean;
@@ -34,6 +35,9 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -50,11 +54,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }, [query]);
 
   useEffect(() => {
-    if (!open) return;
-    setQuery('');
-    setSelectedIndex(0);
-    const focusTimer = setTimeout(() => inputRef.current?.focus(), 20);
-    return () => clearTimeout(focusTimer);
+    if (open) {
+      wasOpenRef.current = true;
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setQuery('');
+      setSelectedIndex(0);
+      const focusTimer = setTimeout(() => inputRef.current?.focus(), 20);
+      return () => clearTimeout(focusTimer);
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      previousFocusRef.current?.focus();
+    }
+    return undefined;
   }, [open]);
 
   useEffect(() => {
@@ -81,6 +94,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   return (
     <div
       id="cmdPaletteModal"
+      ref={modalRef}
       className={`${open ? '' : 'hidden '}fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4`}
       role="dialog"
       aria-modal="true"
@@ -89,7 +103,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         if (event.target === event.currentTarget) onClose();
       }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose();
+        if (event.key === 'Escape') {
+          onClose();
+          return;
+        }
+        trapDialogFocus(modalRef.current, event);
       }}
     >
       <div className="site-dialog w-full max-w-xl overflow-hidden">
@@ -168,8 +186,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               : filteredItems.map((item, index) => (
                   <Link
                     key={`${item.url}-${item.name}`}
-
                     href={item.url}
+                    prefetch={false}
                     id={`cmd-option-${index}`}
                     data-cmd-index={index}
                     role="option"
@@ -212,7 +230,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               Open
             </span>
           </div>
-          <span className="font-mono text-slate-400">OpenMockTest Search</span>
+          <span className="font-mono text-slate-600">OpenMockTest Search</span>
         </div>
       </div>
     </div>

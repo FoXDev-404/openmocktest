@@ -79,7 +79,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
       }
     >
       {/* Desktop Navigation Links */}
-      <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+      <nav className="hidden lg:flex items-center gap-1 min-[1152px]:gap-2" aria-label="Main Navigation">
         <a href="#exams" className="site-header-nav-link">
           Exams
         </a>
@@ -98,7 +98,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
       </nav>
 
       {/* Right Actions: Command Palette Trigger + Primary CTA */}
-      <div className="hidden lg:flex items-center gap-3">
+      <div className="hidden lg:flex items-center gap-2.5 min-[1152px]:gap-3">
         <button
           id="openCmdPaletteBtn"
           type="button"
@@ -114,12 +114,12 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
               d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.1 5.1a7.5 7.5 0 0011.55 11.55z"
             />
           </svg>
-          <span>Search exams...</span> <kbd>Ctrl K</kbd>
+          <span className="hidden min-[1120px]:inline">Search exams...</span> <kbd>Ctrl K</kbd>
         </button>
 
         <a
           href="#exams"
-          className="site-header-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all active:scale-[0.98]"
+          className="site-header-cta inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-3.5 min-[1152px]:px-4 py-2 rounded-xl text-[13px] min-[1152px]:text-sm font-semibold transition-all active:scale-[0.98]"
         >
           <span>Start Free Mock</span>
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

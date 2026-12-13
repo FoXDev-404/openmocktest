@@ -7,7 +7,7 @@ type Props = { children: ReactNode; brandHref?: string; tagline?: ReactNode; bel
 export function SiteHeader({ brandHref = ROUTES.home, tagline, children, below }: Props) {
   return (
     <header className="site-header no-print sticky top-0 z-50 w-full">
-      <div className="site-container site-header-row flex items-center justify-between gap-3">
+      <div className="site-container site-header-row flex items-center justify-between gap-2 sm:gap-3">
         <BrandLockup href={brandHref} tagline={tagline} />
         {children}
       </div>

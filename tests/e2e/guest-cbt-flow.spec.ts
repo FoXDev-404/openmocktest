@@ -252,3 +252,45 @@ test('guest completes full CBT flow with localStorage resume and zero login/OTP 
   expect(await chapterRows.count()).toBeGreaterThan(0);
   await expect(chapterRows.first()).toBeVisible();
 });
+
+test('CBT timer preserves elapsed time across reload and auto-submits cleanly on expiry', async ({
+  page,
+}) => {
+  const testSlug = await setupEmptyCatalogMocks(page);
+  const paperPath = mockTestPath('rrb-ntpc', 'cbt-1-mock-test-01');
+  await page.goto(paperPath);
+  await page.locator('[data-launch-cbt]:visible').first().click();
+  await expect(page.locator('#cbt-countdown')).toBeVisible();
+  await page.locator('#cbt-options button[role="radio"]').first().click();
+
+  // Navigate away cleanly before patching localStorage so the running 1s tick doesn't overwrite it, then reload CBT
+  await page.goto('/about/');
+  await page.evaluate((slug) => {
+    const raw = window.localStorage.getItem(`omt:attempt:${slug}`);
+    if (!raw) throw new Error('Missing stored attempt');
+    const parsed = JSON.parse(raw) as { state: { startedAt: number } };
+    parsed.state.startedAt = Date.now() - 10 * 60 * 1000;
+    window.localStorage.setItem(`omt:attempt:${slug}`, JSON.stringify(parsed));
+  }, testSlug);
+
+  await page.goto(paperPath);
+  await expect(page.locator('#cbt-countdown')).toBeVisible();
+  const countdownText = await page.locator('#cbt-countdown').innerText();
+  const [mins] = countdownText.split(':').map(Number);
+  expect(mins).toBeLessThanOrEqual(80);
+  expect(mins).toBeGreaterThanOrEqual(79);
+
+  // Simulate remaining ~2 seconds on the 90-min (5400s) mock and verify automatic submission on expiry
+  await page.goto('/about/');
+  await page.evaluate((slug) => {
+    const raw = window.localStorage.getItem(`omt:attempt:${slug}`);
+    if (!raw) throw new Error('Missing stored attempt');
+    const parsed = JSON.parse(raw) as { state: { startedAt: number } };
+    parsed.state.startedAt = Date.now() - (5400 - 2) * 1000;
+    window.localStorage.setItem(`omt:attempt:${slug}`, JSON.stringify(parsed));
+  }, testSlug);
+
+  await page.goto(paperPath);
+  await expect(page).toHaveURL(new RegExp(`/result/${testSlug}/$`), { timeout: 20_000 });
+  await expect(page.locator('#kpi-score-val')).toBeVisible();
+});

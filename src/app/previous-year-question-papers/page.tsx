@@ -1,10 +1,14 @@
 import { GlobalList } from '@/components/hub/CatalogPages';
-import { catalogCopy } from '@/lib/i18n';
 import { ROUTES } from '@/config/routes';
-export const metadata = {
+import { buildPageMetadata } from '@/config/site';
+import { catalogCopy, hubCopy } from '@/lib/i18n';
+
+export const metadata = buildPageMetadata({
   title: catalogCopy.pyq,
-  alternates: { canonical: ROUTES.previousYearQuestionPapers },
-};
+  description: `${catalogCopy.pyq} — ${hubCopy.free}`,
+  path: ROUTES.previousYearQuestionPapers,
+});
+
 export default function Page() {
   return <GlobalList view="pyq" />;
 }

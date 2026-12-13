@@ -7,6 +7,7 @@ import { ResultHeader } from '@/components/ResultHeader';
 import { GuestSyncBanner } from '@/components/result/GuestSyncBanner';
 import { ResultAdSlot } from '@/components/result/ResultAdSlot';
 import { ROUTES, examHubPath, resultPath, testPath } from '@/config/routes';
+import { SITE_URL } from '@/config/site';
 import { SOCIAL_LINKS } from '@/config/social';
 import { formatMarkNumber } from '@/lib/cbt';
 import { scoreBand } from '@/lib/grading';
@@ -146,11 +147,12 @@ export function ResultCoreView({
     (result.timeTakenSec / Math.max(1, test.durationSec)) * 100,
   ).toFixed(1);
 
+  const hasCutoff = result.cutoff?.UR != null || result.cutoff?.ur != null;
   const urBenchmark =
-    result.cutoff?.UR ?? result.cutoff?.ur ?? Math.round(totalMarks * 0.75);
+    result.cutoff?.UR ?? result.cutoff?.ur ?? Math.round(totalMarks * 0.4);
   const cutoffMargin = result.score - urBenchmark;
   const markerPct =
-    totalMarks > 0 ? Math.min(100, (urBenchmark / totalMarks) * 100).toFixed(1) : '75.0';
+    totalMarks > 0 ? Math.min(100, (urBenchmark / totalMarks) * 100).toFixed(1) : '40.0';
   const cutoffFillClass =
     cutoffMargin >= 0
       ? 'h-full bg-[#10B981] rounded-full bar-transition'
@@ -164,18 +166,22 @@ export function ResultCoreView({
     kind: test.kind,
     setSlug: test.setSlug,
   });
-  const siteBase = (
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://openmocktest.com'
-  ).replace(/\/+$/, '');
-  const canonicalTestFullUrl = `${siteBase}${canonicalTestPath}`;
+  const canonicalTestFullUrl = `${SITE_URL}${canonicalTestPath}`;
   const signInHref = `${ROUTES.login}?next=${encodeURIComponent(resultPath(test.slug))}`;
 
   const examName = lang === 'hi' ? test.examNameHi : test.examNameEn;
   const testTitle = lang === 'hi' ? test.titleHi : test.titleEn;
+  const titleAlreadyPrefixed =
+    testTitle.toLowerCase().startsWith(examName.toLowerCase()) ||
+    testTitle.toLowerCase().startsWith(test.examNameEn.toLowerCase()) ||
+    (lang === 'hi' && testTitle.startsWith('आरआरबी एनटीपीसी'));
+  const heroTitleBase = titleAlreadyPrefixed ? testTitle : `${examName} — ${testTitle}`;
   const heroTitleText =
     lang === 'hi'
-      ? `${test.examNameHi} — ${test.titleHi}: परिणाम एवं अध्याय-वार स्कोरकार्ड`
-      : `${test.examNameEn} — ${test.titleEn}: Result & Chapter-Wise Scorecard`;
+      ? `${heroTitleBase}: परिणाम एवं अध्याय-वार स्कोरकार्ड`
+      : `${heroTitleBase}: Result & Chapter-Wise Scorecard`;
+  const isFixtureSample = test.slug === 'ssc-gd-full-practice-set-1';
+  const showUtmInspector = process.env.NEXT_PUBLIC_ENABLE_UTM_INSPECTOR === '1';
 
   const ytBaseUrl = test.youtubeUrl ?? SOCIAL_LINKS.youtube;
   const scoreBandYtHref = useMemo(
@@ -279,7 +285,9 @@ export function ResultCoreView({
         onLanguageChange={onLanguageChange}
         signInHref={signInHref}
         userName={userName}
-        activeNavHref={ROUTES.mockTests}
+        activeNavHref={
+          test.kind.startsWith('pyq') ? ROUTES.previousYearQuestionPapers : ROUTES.mockTests
+        }
       />
 
       {/* Breadcrumb + Print Utility Strip */}
@@ -484,14 +492,14 @@ export function ResultCoreView({
                 <Link
                   href={canonicalTestPath}
                   prefetch={false}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-[var(--site-brand)] text-white border-[var(--site-brand)] shadow-sm hover:bg-blue-700"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 max-sm:min-h-[44px] rounded-xl text-xs font-bold border transition-all bg-[var(--site-brand)] text-white border-[var(--site-brand)] shadow-sm hover:bg-blue-700"
                 >
                   {lang === 'hi' ? 'टेस्ट पुनः दें' : 'Re-Attempt Test'}
                 </Link>
                 <Link
                   href={examHubPath(test.examSlug)}
                   prefetch={false}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:bg-blue-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 max-sm:min-h-[44px] rounded-xl text-xs font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:bg-blue-50"
                 >
                   {lang === 'hi' ? `अन्य ${examName} टेस्ट →` : `More ${examName} Tests →`}
                 </Link>
@@ -511,7 +519,7 @@ export function ResultCoreView({
                       id="partd-btn-hindi"
                       disabled={partDBusy}
                       onClick={() => onPartDChange('hindi')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`px-3 py-1.5 max-sm:min-h-[44px] rounded-lg text-xs font-bold transition-all ${
                         (result.partD ?? 'hindi') === 'hindi'
                           ? 'bg-[var(--site-navy)] text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
@@ -525,7 +533,7 @@ export function ResultCoreView({
                       id="partd-btn-english"
                       disabled={partDBusy}
                       onClick={() => onPartDChange('english')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`px-3 py-1.5 max-sm:min-h-[44px] rounded-lg text-xs font-bold transition-all ${
                         result.partD === 'english'
                           ? 'bg-[var(--site-navy)] text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
@@ -587,7 +595,7 @@ export function ResultCoreView({
                   </p>
                   <p className="mt-0.5 text-xl font-extrabold text-[var(--site-navy)] tabular-nums">
                     <span id="kpi-score-val">{result.score.toFixed(2)}</span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-600">
                       {` / ${formatMarkNumber(totalMarks)}`}
                     </span>
                   </p>
@@ -686,7 +694,7 @@ export function ResultCoreView({
                       {result.unattempted}
                     </span>
                     <span
-                      className="block text-[10px] font-bold text-slate-500"
+                      className="block text-[10px] font-bold text-slate-700"
                       data-i18n="lblSkipped"
                     >
                       {t(lang, 'lblSkipped')}
@@ -724,7 +732,7 @@ export function ResultCoreView({
                     <span id="kpi-time-val">
                       {formatDurationMinutesSeconds(result.timeTakenSec)}
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-600">
                       {` / ${durationMinutes}m`}
                     </span>
                   </p>
@@ -746,14 +754,18 @@ export function ResultCoreView({
                 </div>
               </div>
 
-              {/* KPI 5: UR Cutoff Meter */}
+              {/* KPI 5: UR Cutoff / Qualifying Meter */}
               <div className="print-break-avoid p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
                 <div className="flex items-center justify-between gap-1">
                   <p
-                    className="text-[11px] font-bold uppercase tracking-wider text-slate-500"
-                    data-i18n="kpiCutoff"
+                    className="text-[11px] font-bold uppercase tracking-wider text-slate-600"
+                    data-i18n={hasCutoff ? 'kpiCutoff' : undefined}
                   >
-                    {t(lang, 'kpiCutoff')}
+                    {hasCutoff
+                      ? t(lang, 'kpiCutoff')
+                      : lang === 'hi'
+                        ? 'न्यूनतम अर्हता मीटर'
+                        : 'Qualifying Meter'}
                   </p>
                   {result.percentile !== null ? (
                     <span
@@ -768,20 +780,28 @@ export function ResultCoreView({
                   <p
                     id="kpi-cutoff-badge"
                     className={`text-xs font-bold leading-snug ${
-                      cutoffMargin >= 0 ? 'text-emerald-700' : 'text-amber-700'
+                      cutoffMargin >= 0 ? 'text-emerald-700' : 'text-amber-800'
                     }`}
                   >
-                    {cutoffMargin >= 0
-                      ? lang === 'hi'
-                        ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}+) से ऊपर!`
-                        : `Above UR Benchmark (${formatMarkNumber(urBenchmark)}+)`
-                      : lang === 'hi'
-                        ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}) से ${Math.abs(cutoffMargin).toFixed(2)} अंक कम`
-                        : `${Math.abs(cutoffMargin).toFixed(2)} marks shy of UR Benchmark (${formatMarkNumber(urBenchmark)})`}
+                    {hasCutoff
+                      ? cutoffMargin >= 0
+                        ? lang === 'hi'
+                          ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}+) से ऊपर!`
+                          : `Above UR Benchmark (${formatMarkNumber(urBenchmark)}+)`
+                        : lang === 'hi'
+                          ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}) से ${Math.abs(cutoffMargin).toFixed(2)} अंक कम`
+                          : `${Math.abs(cutoffMargin).toFixed(2)} marks shy of UR Benchmark (${formatMarkNumber(urBenchmark)})`
+                      : cutoffMargin >= 0
+                        ? lang === 'hi'
+                          ? `40% न्यूनतम अर्हता (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}) से ऊपर!`
+                          : `Above 40% Qualifying Min (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)})`
+                        : lang === 'hi'
+                          ? `40% न्यूनतम अर्हता (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}) से ${Math.abs(cutoffMargin).toFixed(2)} अंक कम`
+                          : `${Math.abs(cutoffMargin).toFixed(2)} marks shy of 40% Min (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)})`}
                   </p>
                   <p
                     id="kpi-cutoff-diff"
-                    className="text-[11px] text-slate-500 font-medium tabular-nums"
+                    className="text-[11px] text-slate-600 font-medium tabular-nums"
                   >
                     {cutoffMargin >= 0
                       ? lang === 'hi'
@@ -803,12 +823,16 @@ export function ResultCoreView({
                   <div
                     className="absolute top-0 bottom-0 w-0.5 bg-[var(--site-navy)]"
                     style={{ left: `${markerPct}%` }}
-                    title={`Expected UR Cutoff Benchmark: ${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}`}
+                    title={`${hasCutoff ? 'Expected UR Cutoff Benchmark' : 'Minimum Qualifying Benchmark (40%)'}: ${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}`}
                   />
-                  <div className="flex justify-between text-[10px] font-semibold text-slate-400 mt-1 tabular-nums">
+                  <div className="flex justify-between text-[10px] font-semibold text-slate-500 mt-1 tabular-nums">
                     <span>0</span>
-                    <span className="text-[var(--site-navy)] font-bold" data-i18n="cutoffMarkLbl">
-                      {`UR: ${formatMarkNumber(urBenchmark)}`}
+                    <span className="text-[var(--site-navy)] font-bold" data-i18n={hasCutoff ? 'cutoffMarkLbl' : undefined}>
+                      {hasCutoff
+                        ? `UR: ${formatMarkNumber(urBenchmark)}`
+                        : lang === 'hi'
+                          ? `अर्हता (40%): ${formatMarkNumber(urBenchmark)}`
+                          : `Min (40%): ${formatMarkNumber(urBenchmark)}`}
                     </span>
                     <span>{formatMarkNumber(totalMarks)}</span>
                   </div>
@@ -836,30 +860,36 @@ export function ResultCoreView({
                 className="text-base sm:text-lg font-extrabold text-[var(--site-navy)]"
                 data-i18n="loopTitle"
               >
-                {t(lang, 'loopTitle')}
+                {isFixtureSample
+                  ? t(lang, 'loopTitle')
+                  : lang === 'hi'
+                    ? `अध्ययन लूप जारी रखें: ${testTitle} का स्कोर शेयर करें और कटऑफ चर्चा करें`
+                    : `Continue Your Study Loop: Share Score & Discuss ${examName} Cutoffs`}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setUtmOpen((open) => !open)}
-              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
-            >
-              <svg
-                className="w-3.5 h-3.5 text-[var(--site-brand)]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            {showUtmInspector ? (
+              <button
+                type="button"
+                onClick={() => setUtmOpen((open) => !open)}
+                className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"
-                />
-              </svg>
-              <span data-i18n="btnUtmInspector">{t(lang, 'btnUtmInspector')}</span>
-            </button>
+                <svg
+                  className="w-3.5 h-3.5 text-[var(--site-brand)]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"
+                  />
+                </svg>
+                <span data-i18n="btnUtmInspector">{t(lang, 'btnUtmInspector')}</span>
+              </button>
+            ) : null}
           </div>
 
           {/* 4 Primary Social Cards */}
@@ -878,7 +908,11 @@ export function ResultCoreView({
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed" data-i18n="fbCardDesc">
-                  {t(lang, 'fbCardDesc')}
+                  {isFixtureSample
+                    ? t(lang, 'fbCardDesc')
+                    : lang === 'hi'
+                      ? `वास्तविक राज्य-वार प्रतिस्पर्धा देखने के लिए हमारे ${examName} थ्रेड में अपना स्कोर और राज्य पोस्ट करें।`
+                      : `Drop your score & state in our ${examName} thread to see real category-wise competition.`}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
@@ -886,7 +920,7 @@ export function ResultCoreView({
                   href={fbCompareHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center px-3 py-2 rounded-lg bg-[#1877F2] hover:bg-blue-700 text-white text-xs font-bold transition-colors"
+                  className="flex-1 text-center px-3 py-2 max-sm:inline-flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#1877F2] hover:bg-blue-700 text-white text-xs font-bold transition-colors"
                   data-i18n="btnFbCompare"
                 >
                   {t(lang, 'btnFbCompare')}
@@ -900,7 +934,7 @@ export function ResultCoreView({
                     )
                   }
                   title="Copy Pre-Formatted Score Caption"
-                  className="px-2.5 py-2 rounded-lg bg-white hover:bg-blue-100 text-[#1877F2] border border-blue-200 text-xs font-bold transition-colors"
+                  className="px-2.5 py-2 max-sm:min-h-[44px] rounded-lg bg-white hover:bg-blue-100 text-[#1877F2] border border-blue-200 text-xs font-bold transition-colors"
                   data-i18n="btnCopyCaption"
                 >
                   {t(lang, 'btnCopyCaption')}
@@ -922,7 +956,11 @@ export function ResultCoreView({
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed" data-i18n="waCardDesc">
-                  {t(lang, 'waCardDesc')}
+                  {isFixtureSample
+                    ? t(lang, 'waCardDesc')
+                    : lang === 'hi'
+                      ? `अपने दोस्त को ${testTitle} में अपना लाइव स्कोर और सटीकता तोड़ने की चुनौती दें।`
+                      : `Challenge your study partner to beat your live score & accuracy in ${examName}.`}
                 </p>
               </div>
               <a
@@ -930,7 +968,7 @@ export function ResultCoreView({
                 href={waChallengeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center px-3 py-2 rounded-lg bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                 data-i18n="btnWaChallenge"
               >
                 {t(lang, 'btnWaChallenge')}
@@ -951,17 +989,25 @@ export function ResultCoreView({
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed" data-i18n="tgCardDesc">
-                  {t(lang, 'tgCardDesc')}
+                  {isFixtureSample
+                    ? t(lang, 'tgCardDesc')
+                    : lang === 'hi'
+                      ? `${examName} के 1-पेज गणित सूत्र + टॉप GK नोट्स PDF डाउनलोड करें और नए सेट अलर्ट पाएँ।`
+                      : `Download 1-page Quant Formula + Top GK revision PDFs and get new ${examName} alerts first.`}
                 </p>
               </div>
               <a
                 href={tgPdfHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center px-3 py-2 rounded-lg bg-[#229ED9] hover:bg-sky-600 text-white text-xs font-bold transition-colors"
+                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white text-xs font-bold transition-colors"
                 data-i18n="btnTgPdf"
               >
-                {t(lang, 'btnTgPdf')}
+                {isFixtureSample
+                  ? t(lang, 'btnTgPdf')
+                  : lang === 'hi'
+                    ? 'फ्री फॉर्मूला PDF पाएँ (Telegram)'
+                    : 'Get Free Formula PDFs (Telegram)'}
               </a>
             </div>
 
@@ -979,17 +1025,25 @@ export function ResultCoreView({
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed" data-i18n="ytCardDesc">
-                  {t(lang, 'ytCardDesc')}
+                  {isFixtureSample
+                    ? t(lang, 'ytCardDesc')
+                    : lang === 'hi'
+                      ? `एग्ज़ाम-हॉल शॉर्टकट्स के साथ ${totalQuestions}-प्रश्न द्विभाषी वीडियो हल देखें।`
+                      : `Watch timestamped ${totalQuestions}-question walkthroughs and exam-hall shortcuts on YouTube.`}
                 </p>
               </div>
               <a
                 href={ytFullHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
                 data-i18n="btnYtFull"
               >
-                {t(lang, 'btnYtFull')}
+                {isFixtureSample
+                  ? t(lang, 'btnYtFull')
+                  : lang === 'hi'
+                    ? `संपूर्ण ${totalQuestions}-प्रश्न हल (YT)`
+                    : `Watch ${totalQuestions}-Q Solutions (YT)`}
               </a>
             </div>
           </div>
@@ -1001,7 +1055,7 @@ export function ResultCoreView({
                 href={waChannelHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 max-sm:min-h-[44px] rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-600" />
                 <span data-i18n="pillWaChannel">{t(lang, 'pillWaChannel')}</span>
@@ -1010,7 +1064,7 @@ export function ResultCoreView({
                 href={igReelsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 max-sm:min-h-[44px] rounded-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-xs font-bold transition-colors"
               >
                 <span className="w-2 h-2 rounded-full bg-pink-600" />
                 <span data-i18n="pillIgReels">{t(lang, 'pillIgReels')}</span>
@@ -1021,46 +1075,48 @@ export function ResultCoreView({
             </span>
           </div>
 
-          {/* Collapsible UTM Link Inspector */}
-          <div
-            id="utm-inspector-panel"
-            className={`${
-              utmOpen ? '' : 'hidden '
-            }mt-4 p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 space-y-2.5`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
-                Site Owner UTM Loop Inspector (Pre-Tagged Inbound URLs)
-              </span>
-              <button
-                type="button"
-                onClick={() => setUtmOpen(false)}
-                className="text-xs text-slate-400 hover:text-white"
-              >
-                Close ✕
-              </button>
-            </div>
-            <div id="utm-links-list" className="space-y-2 text-xs font-mono">
-              {utmInspectorItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-800/80 px-3 py-2 rounded-lg border border-slate-700"
+          {/* Collapsible UTM Link Inspector (dev / owner only) */}
+          {showUtmInspector ? (
+            <div
+              id="utm-inspector-panel"
+              className={`${
+                utmOpen ? '' : 'hidden '
+              }mt-4 p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-700 space-y-2.5`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
+                  Site Owner UTM Loop Inspector (Pre-Tagged Inbound URLs)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setUtmOpen(false)}
+                  className="text-xs text-slate-400 hover:text-white"
                 >
-                  <div className="min-w-0">
-                    <span className="text-[#F59E0B] font-bold">{`${item.label}:`}</span>
-                    <span className="block text-slate-300 truncate">{item.url}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void copyText(item.url, `${item.label} UTM URL copied!`)}
-                    className="shrink-0 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-sans font-bold"
+                  Close ✕
+                </button>
+              </div>
+              <div id="utm-links-list" className="space-y-2 text-xs font-mono">
+                {utmInspectorItems.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-800/80 px-3 py-2 rounded-lg border border-slate-700"
                   >
-                    Copy
-                  </button>
-                </div>
-              ))}
+                    <div className="min-w-0">
+                      <span className="text-[#F59E0B] font-bold">{`${item.label}:`}</span>
+                      <span className="block text-slate-300 truncate">{item.url}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void copyText(item.url, `${item.label} UTM URL copied!`)}
+                      className="shrink-0 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-sans font-bold"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </section>
 
         {/* 4. CLS-SAFE ADSENSE SLOT #1 */}

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/config/site';
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', disallow: '/api/' },
-    sitemap: new URL('/sitemap.xml', process.env.NEXT_PUBLIC_SITE_URL || 'https://openmocktest.com').href,
+    sitemap: new URL('/sitemap.xml', SITE_URL).href,
   };
 }

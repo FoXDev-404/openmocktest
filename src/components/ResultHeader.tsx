@@ -14,6 +14,7 @@ type HeaderProps = {
   signInHref: string;
   userName?: string | null;
   activeNavHref?: string;
+  hideSignInCta?: boolean;
 };
 
 function userInitials(name: string): string {
@@ -25,7 +26,14 @@ function userInitials(name: string): string {
   return `${first[0] ?? ''}${last[0] ?? ''}`.toUpperCase() || 'U';
 }
 
-export function ResultHeader({ lang, onLanguageChange, signInHref, userName, activeNavHref }: HeaderProps) {
+export function ResultHeader({
+  lang,
+  onLanguageChange,
+  signInHref,
+  userName,
+  activeNavHref,
+  hideSignInCta = false,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <SiteHeader
@@ -43,6 +51,7 @@ export function ResultHeader({ lang, onLanguageChange, signInHref, userName, act
                 key={href}
                 href={href}
                 prefetch={false}
+                onClick={() => setMenuOpen(false)}
                 data-i18n={label}
                 className={`site-header-nav-link is-block${isActive ? ' is-active' : ''}`}
               >
@@ -59,7 +68,7 @@ export function ResultHeader({ lang, onLanguageChange, signInHref, userName, act
             >
               {userName}
             </Link>
-          ) : (
+          ) : hideSignInCta ? null : (
             <Link
               href={signInHref}
               onClick={() => setMenuOpen(false)}
@@ -88,7 +97,7 @@ export function ResultHeader({ lang, onLanguageChange, signInHref, userName, act
           );
         })}
       </nav>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <div className="site-header-lang-group" role="group" aria-label="Language Switcher">
           {(['en', 'hi'] as const).map((language) => (
             <button
@@ -114,7 +123,7 @@ export function ResultHeader({ lang, onLanguageChange, signInHref, userName, act
             </span>
             <span className="max-w-[120px] truncate">{userName}</span>
           </Link>
-        ) : (
+        ) : hideSignInCta ? null : (
           <Link
             href={signInHref}
             data-i18n="navSignIn"

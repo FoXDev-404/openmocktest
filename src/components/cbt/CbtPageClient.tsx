@@ -9,7 +9,7 @@ import { CbtRunnerOverlay } from '@/components/cbt/CbtRunnerOverlay';
 import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { API_ROUTES, ROUTES, examHubPath } from '@/config/routes';
-import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
+import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants, remainingSeconds } from '@/lib/cbt';
 import { cbtCopy } from '@/lib/i18n';
 import { browserClient } from '@/lib/supabase/client';
 import { getCbtStore, loadResultFromStorage, type StoredResultPayload } from '@/store/useCbtStore';
@@ -206,6 +206,10 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
   }
 
   const hasInProgressAttempt = hydrated && startedAt !== null && storedPaperHash === paperHash;
+  const inProgressExpired =
+    hasInProgressAttempt &&
+    startedAt !== null &&
+    remainingSeconds(startedAt, paper.test.durationSec, Date.now()) <= 0;
   const paperMismatch =
     hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
 
@@ -222,6 +226,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
           partD={effectivePartD}
           hasPartDVariants={hasVariants}
           hasInProgressAttempt={hasInProgressAttempt}
+          inProgressExpired={inProgressExpired}
           paperMismatch={paperMismatch}
           previousResult={hydrated ? previousResult : null}
           onToggleLang={toggleLanguage}

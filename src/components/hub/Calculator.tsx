@@ -37,8 +37,8 @@ export function Calculator() {
               onClick={() => setStage(1)}
               className={
                 stage === 1
-                  ? 'rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-                  : 'rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600'
+                  ? 'rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
               }
             >
               {c.cbt1100Qs}
@@ -49,8 +49,8 @@ export function Calculator() {
               onClick={() => setStage(2)}
               className={
                 stage === 2
-                  ? 'rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-                  : 'rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600'
+                  ? 'rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
               }
             >
               {c.cbt2120Qs}
@@ -85,7 +85,7 @@ export function Calculator() {
                 id="calc-cor"
                 type="range"
                 min="0"
-                aria-label={c.correct}
+                aria-label={c.correctAnswers1Each}
                 max={total}
                 value={right}
                 onChange={(e) => {
@@ -107,7 +107,7 @@ export function Calculator() {
                 id="calc-wrg"
                 type="range"
                 min="0"
-                aria-label={c.incorrect}
+                aria-label={c.incorrectAnswers033Each}
                 max={total - right}
                 value={wrong}
                 onChange={(e) => setWrong(Number(e.target.value))}
@@ -118,7 +118,7 @@ export function Calculator() {
 
           <div className="lg:col-span-6 rounded-2xl bg-[var(--site-navy)] p-5 text-white">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-slate-400">{c.netRawScore}</span>
+              <span className="text-xs uppercase tracking-wider text-slate-300">{c.netRawScore}</span>
               <span
                 id="calc-qual-badge"
                 className={
@@ -134,25 +134,25 @@ export function Calculator() {
               <span id="calc-raw" className="font-mono text-4xl font-extrabold text-white">
                 {score.toFixed(2)}
               </span>
-              <span id="calc-max" className="font-mono text-sm text-slate-400">
+              <span id="calc-max" className="font-mono text-sm text-slate-300">
                 {'/ ' + total}
               </span>
             </div>
             <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
               <div className="rounded-xl bg-white/[0.07] p-2.5">
-                <div className="text-[10px] text-slate-400">{c.penalty}</div>
+                <div className="text-[10px] text-slate-300">{c.penalty}</div>
                 <div id="calc-pen" className="font-mono text-sm font-bold text-rose-300">
                   {(-wrong / 3).toFixed(2)}
                 </div>
               </div>
               <div className="rounded-xl bg-white/[0.07] p-2.5">
-                <div className="text-[10px] text-slate-400">{c.unattempted}</div>
+                <div className="text-[10px] text-slate-300">{c.unattempted}</div>
                 <div id="calc-unatt" className="font-mono text-sm font-bold text-slate-200">
                   {total - right - wrong}
                 </div>
               </div>
               <div className="rounded-xl bg-white/[0.07] p-2.5">
-                <div className="text-[10px] text-slate-400">{c.accuracyLabel}</div>
+                <div className="text-[10px] text-slate-300">{c.accuracyLabel}</div>
                 <div id="calc-acc" className="font-mono text-sm font-bold text-amber-300">
                   {(right + wrong ? (100 * right) / (right + wrong) : 0).toFixed(1) + '%'}
                 </div>

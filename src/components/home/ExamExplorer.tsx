@@ -31,8 +31,11 @@ function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
 export function ExamExplorer({ query, onQueryChange, category, onCategoryChange }: ExamExplorerProps) {
   const { data } = usePractice();
   function countLabel(exam: ExamHub) {
-    const entry = data?.counts[exam.id];
-    return entry?.mocks ? entry.mocks + ' ' + practiceCopy.mocks : null;
+    if (!data) return null;
+    const entry = data.counts[exam.id];
+    if (entry?.mocks) return `${entry.mocks} ${practiceCopy.mocks}`;
+    if (entry?.pyqs) return `${entry.pyqs} PYQs`;
+    return 'Coming Soon';
   }
   const filteredExams = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -89,7 +92,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
               type="text"
               placeholder="Filter 16 exams..."
               autoComplete="off"
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder-slate-400 outline-none shadow-sm transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder-slate-500 outline-none shadow-sm transition-all"
               aria-label="Filter exam hubs"
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
@@ -97,7 +100,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
             <button
               id="clearHubSearchBtn"
               type="button"
-              className={`${query ? '' : 'hidden '}absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700`}
+              className={`${query ? '' : 'hidden '}absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:inline-flex max-sm:items-center max-sm:justify-center text-slate-600 hover:text-slate-800`}
               aria-label="Clear filter"
               onClick={() => onQueryChange('')}
             >
@@ -114,8 +117,8 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
             const count = EXAM_HUBS.filter((exam) => matchesCategory(exam, filter.value)).length;
             const isActive = category === filter.value;
             const classes = isActive
-              ? 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900';
+              ? 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-sm'
+              : 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900';
             return (
               <button
                 key={filter.value}
@@ -139,6 +142,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
             <Link
               key={exam.id}
               href={exam.url}
+              prefetch={false}
               className="exam-card group relative rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between shadow-sm"
             >
               <div>
@@ -148,12 +152,16 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                   >
                     {exam.monogram}
                   </div>{' '}
-                  {exam.trending ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold">
+                  {data && !data.counts[exam.id]?.mocks && !data.counts[exam.id]?.pyqs ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
+                      Coming Soon
+                    </span>
+                  ) : exam.trending ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
                       Trending
                     </span>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">
                       {exam.categoryLabel}
                     </span>
                   )}
@@ -202,6 +210,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
               <Link
                 key={exam.id}
                 href={exam.url}
+                prefetch={false}
                 className="exam-card group rounded-xl bg-white border border-slate-200/90 px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm"
               >
                 <div className="flex items-center gap-3 min-w-0">

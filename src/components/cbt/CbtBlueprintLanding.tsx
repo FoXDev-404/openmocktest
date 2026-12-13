@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ROUTES, examHubPath } from '@/config/routes';
@@ -21,6 +21,7 @@ type CbtBlueprintLandingProps = {
   partD: PartDChoice | null;
   hasPartDVariants: boolean;
   hasInProgressAttempt: boolean;
+  inProgressExpired?: boolean;
   paperMismatch: boolean;
   previousResult: StoredResultPayload | null;
   onToggleLang: () => void;
@@ -59,6 +60,7 @@ export function CbtBlueprintLanding({
   partD,
   hasPartDVariants,
   hasInProgressAttempt,
+  inProgressExpired = false,
   paperMismatch,
   previousResult,
   onToggleLang,
@@ -75,6 +77,17 @@ export function CbtBlueprintLanding({
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
   const [jsonModalOpen, setJsonModalOpen] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
+  const jsonDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = jsonDialogRef.current;
+    if (!dialog) return;
+    if (jsonModalOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [jsonModalOpen]);
 
   const breakdownRows = useMemo(
     () => buildSectionBreakdownRows(sections, activeQuestions, test.durationSec, lang),
@@ -122,6 +135,10 @@ export function CbtBlueprintLanding({
   const mwLabel = formatMarkNumber(test.marksWrong);
   const examName = lang === 'hi' ? test.examNameHi : test.examNameEn;
   const testTitle = lang === 'hi' ? test.titleHi : test.titleEn;
+  const titleAlreadyPrefixed =
+    testTitle.toLowerCase().startsWith(examName.toLowerCase()) ||
+    testTitle.toLowerCase().startsWith(test.examNameEn.toLowerCase()) ||
+    (lang === 'hi' && testTitle.startsWith('आरआरबी एनटीपीसी'));
   const fixedLanguageLabel = test.language
     ? t(lang, test.language === 'hi' ? 'cbtHindiOnly' : 'cbtEnglishOnly')
     : null;
@@ -279,7 +296,7 @@ export function CbtBlueprintLanding({
                 </div>
 
                 <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-                  {examName} —{' '}
+                  {!titleAlreadyPrefixed ? <>{examName} —{' '}</> : null}
                   <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-blue-300 bg-clip-text text-transparent">
                     {testTitle}
                   </span>
@@ -400,10 +417,18 @@ export function CbtBlueprintLanding({
                     ) : hasInProgressAttempt ? (
                       <div>
                         <div className="text-xs font-bold text-amber-300">
-                          {copy.savedTitle}
+                          {inProgressExpired
+                            ? lang === 'hi'
+                              ? 'समय समाप्त — उत्तर जमा करने के लिए तैयार'
+                              : 'Time Expired — Saved Attempt Ready to Submit'
+                            : copy.savedTitle}
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
-                          {copy.savedBody}
+                          {inProgressExpired
+                            ? lang === 'hi'
+                              ? 'इस प्रयास का निर्धारित समय समाप्त हो चुका है। अपने सहेजे गए उत्तरों का स्कोर देखने के लिए नीचे क्लिक करें।'
+                              : 'Your allotted exam clock reached 00:00. Resume to grade and view your saved responses immediately.'
+                            : copy.savedBody}
                         </p>
                       </div>
                     ) : previousResult ? (
@@ -660,6 +685,7 @@ export function CbtBlueprintLanding({
                 <input
                   id="chap-search"
                   type="text"
+                  aria-label="Search section or syllabus topic"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search section or syllabus topic..."
@@ -734,8 +760,7 @@ export function CbtBlueprintLanding({
                       return (
                         <tr
                           key={row.code}
-                          onClick={() => setExpandedCode(isOpen ? null : row.code)}
-                          className="cursor-pointer transition hover:bg-slate-50/90"
+                          className="transition hover:bg-slate-50/90"
                         >
                           <td className="px-3 py-3">
                             <div className="font-bold text-slate-900">
@@ -747,20 +772,20 @@ export function CbtBlueprintLanding({
                               {row.subjectKey}
                             </span>
                             {isOpen && (
-                              <div className="mt-2.5 flex flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center">
+                              <div
+                                id={`section-topics-${row.code}`}
+                                className="mt-2.5 flex flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center"
+                              >
                                 <div className="text-xs text-slate-800">
                                   <strong className="text-[var(--site-navy)]">Syllabus Topics: </strong>
                                   {row.topics}
                                 </div>
                                 <button
                                   type="button"
-                                  onClick={(event) => {
-                                    event.stopPropagation();
-                                    onLaunchCbt(row.firstQuestionIndex);
-                                  }}
+                                  onClick={() => onLaunchCbt(row.firstQuestionIndex)}
                                   className="shrink-0 rounded-xl bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
                                 >
-                                  Start at {row.qRange.split('–')[0]} →
+                                  Start at Q{row.firstQuestionIndex + 1} →
                                 </button>
                               </div>
                             )}
@@ -790,8 +815,16 @@ export function CbtBlueprintLanding({
                               {row.pct}%
                             </span>
                           </td>
-                          <td className="px-3 py-3 text-right font-bold text-blue-600">
-                            {isOpen ? 'Hide ▲' : 'Topics ▼'}
+                          <td className="px-3 py-3 text-right">
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              aria-controls={`section-topics-${row.code}`}
+                              onClick={() => setExpandedCode(isOpen ? null : row.code)}
+                              className="inline-flex items-center rounded-lg px-2 py-1 font-bold text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                            >
+                              {isOpen ? 'Hide ▲' : 'Topics ▼'}
+                            </button>
                           </td>
                         </tr>
                       );
@@ -860,9 +893,9 @@ export function CbtBlueprintLanding({
                     <button
                       type="button"
                       onClick={() => onLaunchCbt(row.firstQuestionIndex)}
-                      className="mt-3 w-full rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white"
+                      className="mt-3 min-h-[44px] w-full rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white"
                     >
-                      Start at {row.qRange.split('–')[0]} in CBT →
+                      Start at Q{row.firstQuestionIndex + 1} in CBT →
                     </button>
                   </div>
                 ))
@@ -997,10 +1030,15 @@ export function CbtBlueprintLanding({
       </div>
 
       {/* MODAL: BLUEPRINT JSON VIEWER */}
-      <div
+      <dialog
         id="json-modal"
-        className={`${jsonModalOpen ? 'flex' : 'hidden'} fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm`}
-        role="dialog"
+        ref={jsonDialogRef}
+        onClose={() => setJsonModalOpen(false)}
+        onCancel={() => setJsonModalOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setJsonModalOpen(false);
+        }}
+        className="fixed inset-0 m-0 h-dvh w-screen max-w-none max-h-none z-50 hidden open:flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
         aria-modal="true"
         aria-label="Test Blueprint JSON"
       >
@@ -1021,6 +1059,7 @@ export function CbtBlueprintLanding({
               <button
                 id="close-json-btn"
                 type="button"
+                aria-label="Close Blueprint JSON"
                 onClick={() => setJsonModalOpen(false)}
                 className="rounded-lg border border-white/20 px-2.5 py-1 text-xs font-bold hover:bg-white/10"
               >
@@ -1030,12 +1069,12 @@ export function CbtBlueprintLanding({
           </div>
           <pre
             id="json-code-box"
-            className="flex-1 overflow-auto bg-slate-900 p-4 font-mono text-[11px] leading-relaxed text-emerald-300 thin-scroll"
+            className="flex-1 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words bg-slate-900 p-4 font-mono text-[11px] leading-relaxed text-emerald-300 thin-scroll"
           >
             {blueprintJson}
           </pre>
         </div>
-      </div>
+      </dialog>
     </div>
   );
 }

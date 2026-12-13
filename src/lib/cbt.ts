@@ -168,11 +168,15 @@ export function buildSectionBreakdownRows(
 ): SectionBreakdownRow[] {
   const countsByCode = new Map<string, number>();
   const firstIndexByCode = new Map<string, number>();
+  const positionsByCode = new Map<string, number[]>();
   questions.forEach((question, index) => {
     countsByCode.set(question.sectionCode, (countsByCode.get(question.sectionCode) ?? 0) + 1);
     if (!firstIndexByCode.has(question.sectionCode)) {
       firstIndexByCode.set(question.sectionCode, index);
     }
+    const list = positionsByCode.get(question.sectionCode) ?? [];
+    list.push(index + 1);
+    positionsByCode.set(question.sectionCode, list);
   });
 
   const totalQs = sections.reduce(
@@ -183,12 +187,28 @@ export function buildSectionBreakdownRows(
 
   let cursor = 1;
   return sections.map((section) => {
+    const positions = positionsByCode.get(section.code);
     const qs = countsByCode.get(section.code) ?? section.questionCount;
-    const start = cursor;
-    const end = qs > 0 ? cursor + qs - 1 : cursor;
+    const isContiguous =
+      positions !== undefined &&
+      positions.length > 0 &&
+      positions.every((pos, idx) => idx === 0 || pos === positions[idx - 1]! + 1);
+
+    let qRange: string;
+    if (qs <= 0) {
+      qRange = '—';
+    } else if (positions && positions.length > 0 && !isContiguous) {
+      qRange =
+        lang === 'hi'
+          ? `${positions.length} मिश्रित (Q${positions[0]} से)`
+          : `${positions.length} Mixed (starts Q${positions[0]})`;
+    } else {
+      const start = positions?.[0] ?? cursor;
+      const end = positions ? positions[positions.length - 1]! : cursor + qs - 1;
+      qRange = start === end ? `Q${start}` : `Q${start}–Q${end}`;
+    }
     cursor += qs;
 
-    const qRange = qs <= 0 ? '—' : start === end ? `Q${start}` : `Q${start}–Q${end}`;
     const pct = totalQs > 0 ? Math.round((qs / totalQs) * 100) : 0;
     const idealMin = totalQs > 0 ? Math.max(1, Math.round((qs / totalQs) * totalMin)) : 0;
 

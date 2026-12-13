@@ -1,4 +1,4 @@
-import { ROUTES, mockTestPath } from '@/config/routes';
+import { ROUTES, pyqPaperPath } from '@/config/routes';
 
 export type HomeFaq = {
   question: string;
@@ -44,11 +44,11 @@ export type HomeTool = {
 /** Extra command-palette entries that are not exam hubs. */
 export const HOME_TOOLS: readonly HomeTool[] = [
   {
-    name: 'Sunday All-India Mock — SSC GD Set 1',
-    url: mockTestPath('ssc-gd','full-practice-set-1'),
-    categoryLabel: 'Live Weekly Test',
-    subtitle: '80 Qs • 60 Mins • Free All-India Rank',
-    keywords: 'sunday all india mock ssc gd set 1 live',
+    name: 'Featured Live PYQ — RRB NTPC Graduate CBT-1 (16 Mar Shift 1)',
+    url: pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en'),
+    categoryLabel: 'Live Paper',
+    subtitle: '100 Qs • 90 Mins • Free CBT Interface',
+    keywords: 'featured live pyq rrb ntpc shift 1 mock cbt',
   },
   {
     name: 'Free Exam Typing Speed Test',

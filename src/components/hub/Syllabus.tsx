@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { chapterPyqPath } from '@/config/routes';
 import { hubCopy as c, topics } from '@/lib/i18n';
 export function Syllabus() {
   const [subject, setSubject] = useState<keyof typeof topics>('ga');
@@ -38,8 +39,8 @@ export function Syllabus() {
             aria-pressed={subject === 'ga'}
             className={
               subject === 'ga'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
             }
           >
             {c.generalAwareness4050m}
@@ -51,8 +52,8 @@ export function Syllabus() {
             aria-pressed={subject === 'math'}
             className={
               subject === 'math'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
             }
           >
             {c.mathematics3035m}
@@ -64,8 +65,8 @@ export function Syllabus() {
             aria-pressed={subject === 'reasoning'}
             className={
               subject === 'reasoning'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600'
+                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
             }
           >
             {c.reasoning3035m}
@@ -94,7 +95,7 @@ export function Syllabus() {
               <h3 className="mt-2 font-display text-sm font-bold text-slate-900">{topic.name}</h3>
             </div>
             <a
-              href="#mock-explorer"
+              href={chapterPyqPath('rrb-ntpc', topic.chapterSlug)}
               className="mt-3 text-left text-xs font-bold text-blue-600 hover:text-blue-800"
             >
               {c.practice}

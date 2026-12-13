@@ -42,6 +42,7 @@ export const SOCIAL_ROUTES = {
   youtube: '/youtube/',
   whatsapp: '/whatsapp/',
   facebook: '/facebook/',
+  instagram: '/instagram/',
 } as const;
 
 export type SocialRouteKey = keyof typeof SOCIAL_ROUTES;

@@ -13,6 +13,9 @@ type HomeAdSlotProps = {
  */
 export function HomeAdSlot({ slot, paddingClass }: HomeAdSlotProps) {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  const showPlaceholder = process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDER === '1';
+
+  if (!client && !showPlaceholder) return null;
 
   return (
     <section

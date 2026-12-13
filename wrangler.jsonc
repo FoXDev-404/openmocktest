@@ -14,13 +14,10 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
-  "kv_namespaces": [
-    {
-      "binding": "PUBLIC_PAPERS",
-      "id": "e17fcfd1ce9f47af95c2a257eb9908fb"
-    }
-  ],
-	"services": [
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://openmocktest.rajpal010304.workers.dev"
+  },
+  "services": [
 		{
 			"binding": "WORKER_SELF_REFERENCE",
 			"service": "openmocktest"

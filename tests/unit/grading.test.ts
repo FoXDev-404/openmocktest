@@ -138,10 +138,10 @@ describe('chapter rankings', () => {
     expect(topStrongest(rows, 10).map((row) => row.chapterId)).toEqual(['highest', 'perfect', 'mixed', 'missed']);
   });
 
-  it('ranks weighted wrong and skipped counts, breaking ties by lower net marks', () => {
+  it('ranks weighted wrong and skipped counts, prioritizing wrong answers over skipped-only chapters', () => {
     const rows = Object.freeze(rankedRows());
-    expect(topWeakest(rows).map((row) => row.chapterId)).toEqual(['skipped', 'missed', 'mixed']);
-    expect(topWeakest(rows, 1).map((row) => row.chapterId)).toEqual(['skipped']);
+    expect(topWeakest(rows).map((row) => row.chapterId)).toEqual(['missed', 'mixed', 'skipped']);
+    expect(topWeakest(rows, 1).map((row) => row.chapterId)).toEqual(['missed']);
   });
 });
 
