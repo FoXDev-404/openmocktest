@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HOME_FOOTER_HUBS, EXAM_HUBS } from '@/config/exams';
 import fixture from '../fixtures/home.json';
@@ -39,5 +41,18 @@ describe('home config', () => {
 
   it('builds the weekly mock URL used by the live banner', () => {
     expect(mockTestPath('ssc-gd', 'full-practice-set-1')).toBe('/ssc-gd/mock-test/full-practice-set-1/');
+  });
+
+  it('ships browser favicon and touch icon assets derived from the logo', () => {
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public', 'openmocktest-logo.svg'), 'utf8');
+    expect(svg).toContain('<svg');
+
+    const ico = fs.readFileSync(path.join(process.cwd(), 'public', 'favicon.ico'));
+    expect(ico.readUInt16LE(0)).toBe(0);
+    expect(ico.readUInt16LE(2)).toBe(1);
+    expect(ico.readUInt16LE(4)).toBe(3);
+
+    const appleIcon = fs.readFileSync(path.join(process.cwd(), 'public', 'apple-touch-icon.png'));
+    expect(appleIcon.subarray(0, 4).toString('hex')).toBe('89504e47');
   });
 });

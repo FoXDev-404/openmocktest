@@ -42,6 +42,14 @@ export const metadata: Metadata = {
   },
   description:
     'Attempt 100% free full-length CBT mock tests, shift-wise previous year papers, typing speed tests, and chapter-wise accuracy analytics for SSC, Railways, Police, and Banking exams. Zero login or OTP required.',
+  icons: {
+    icon: [
+      { url: '/openmocktest-logo.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     type: 'website',
     url: '/',

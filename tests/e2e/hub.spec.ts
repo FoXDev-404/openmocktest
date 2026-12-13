@@ -59,4 +59,12 @@ test('public links, robots and unknown slugs', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/rrb-ntpc/mock-test/');
   expect(sitemap).not.toMatch(/dashboard|result\/|login\//);
+  for (const iconPath of ['/openmocktest-logo.svg', '/favicon.ico', '/apple-touch-icon.png']) {
+    const iconResponse = await request.get(iconPath, { maxRedirects: 0 });
+    expect(iconResponse.status(), iconPath).toBe(200);
+  }
+  const homeHtml = await (await request.get('/')).text();
+  expect(homeHtml).toContain('href="/openmocktest-logo.svg"');
+  expect(homeHtml).toContain('href="/favicon.ico"');
+  expect(homeHtml).toContain('href="/apple-touch-icon.png"');
 });
