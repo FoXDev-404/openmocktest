@@ -1,6 +1,7 @@
 import 'server-only';
 
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, lte, sql } from 'drizzle-orm';
+import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { chapters, dailyQuizzes, questions, userDailyQuizAttempts } from '@/db/schema';
 import { gradeAttempt } from '@/lib/grading';
@@ -81,13 +82,22 @@ export async function loadDailyQuiz(
   now = new Date(),
   dbOverride?: DbClient,
 ): Promise<DailyQuizPayload | null> {
-  if (!dbOverride && !process.env.DATABASE_URL) return null;
+  if (!dbOverride && !hasDatabaseConfig()) return null;
   const quizDate = istDateString(now);
   return withDb(async (db) => {
-    const [quiz] = await db
+    let [quiz] = await db
       .select({ quizDate: dailyQuizzes.quizDate, questionIds: dailyQuizzes.questionIds })
       .from(dailyQuizzes)
       .where(eq(dailyQuizzes.quizDate, quizDate));
+
+    if (!quiz) {
+      [quiz] = await db
+        .select({ quizDate: dailyQuizzes.quizDate, questionIds: dailyQuizzes.questionIds })
+        .from(dailyQuizzes)
+        .where(lte(dailyQuizzes.quizDate, quizDate))
+        .orderBy(desc(dailyQuizzes.quizDate))
+        .limit(1);
+    }
 
     if (!quiz || quiz.questionIds.length !== 3) return null;
 
@@ -141,10 +151,11 @@ export async function checkDailyQuizAnswer(
       .from(dailyQuizzes)
       .where(
         and(
-          eq(dailyQuizzes.quizDate, istDateString()),
+          lte(dailyQuizzes.quizDate, istDateString()),
           sql`${questionId}::uuid = any(${dailyQuizzes.questionIds})`,
         ),
       )
+      .orderBy(desc(dailyQuizzes.quizDate))
       .limit(1);
 
     if (!quizHit) {
@@ -203,10 +214,19 @@ export async function recordDailyQuizAttempt(
 ): Promise<ServiceResult<DailyQuizRecordResult>> {
   const quizDate = istDateString(now);
   return withDb(async (db) => {
-    const [quiz] = await db
+    let [quiz] = await db
       .select({ quizDate: dailyQuizzes.quizDate, questionIds: dailyQuizzes.questionIds })
       .from(dailyQuizzes)
       .where(eq(dailyQuizzes.quizDate, quizDate));
+
+    if (!quiz) {
+      [quiz] = await db
+        .select({ quizDate: dailyQuizzes.quizDate, questionIds: dailyQuizzes.questionIds })
+        .from(dailyQuizzes)
+        .where(lte(dailyQuizzes.quizDate, quizDate))
+        .orderBy(desc(dailyQuizzes.quizDate))
+        .limit(1);
+    }
 
     if (!quiz || quiz.questionIds.length !== 3) {
       return {

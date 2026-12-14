@@ -9,6 +9,7 @@ import {
 } from '@/config/routes';
 import { topStrongest, topWeakest } from '@/lib/grading';
 import { t } from '@/lib/i18n';
+import { formatTopicTitleEn } from '@/lib/question-prose';
 import { buildYoutubeLink } from '@/lib/result-analysis';
 import { buildUtm } from '@/lib/utm';
 import type { ChapterSummary, PaperPreview } from '@/types/domain';
@@ -20,7 +21,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
   const strongest = topStrongest(result.chapters);
   const weak = topWeakest(result.chapters);
   const w1 = weak[0];
-  const name = (row: ChapterSummary) => (hi ? row.nameHi : row.nameEn);
+  const name = (row: ChapterSummary) => (hi ? row.nameHi : formatTopicTitleEn(row.nameEn));
   const practice = (row: ChapterSummary) =>
     result.chapterLinks?.[row.chapterSlug]?.drill_url ?? chapterPyqPath(test.examSlug, row.chapterSlug);
   const pyqUrl = w1 && chapterPyqPath(test.examSlug, w1.chapterSlug);
@@ -123,10 +124,11 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                 >
                   <div className="min-w-0">
                     <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
-                      {lang === 'hi' ? r.nameHi : r.nameEn}
+                      {name(r)}
                     </p>
                     <p className="text-[11px] text-slate-500">
                       {partLabel(lang, r.sectionCode)} • ✓ {r.right}/{r.total} • {r.accuracy.toFixed(0)}%
+                      {r.attempted === 1 ? (hi ? ' (1 प्रयास)' : ' (1 Q sample)') : ''}
                     </p>
                   </div>
                   <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold tabular-nums">
@@ -163,7 +165,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                 >
                   <div className="min-w-0">
                     <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
-                      {lang === 'hi' ? r.nameHi : r.nameEn}
+                      {name(r)}
                     </p>
                     <p className="text-[11px] text-slate-500">
                       {partLabel(lang, r.sectionCode)} •{' '}

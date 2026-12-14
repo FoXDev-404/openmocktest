@@ -10,7 +10,7 @@ const empty = {
   accuracy: 0,
   review: [] as ({ answer: number; explanation: string; explanationHi?: string } | null)[],
 };
-export function Diagnostic({ start }: { start: string }) {
+export function Diagnostic({ start, hasMocks = true }: { start: string; hasMocks?: boolean }) {
   const [index, setIndex] = useState(0),
     [hi, setHi] = useState(false),
     [done, setDone] = useState(false),
@@ -208,7 +208,13 @@ export function Diagnostic({ start }: { start: string }) {
               type="button"
               className="rounded-xl bg-amber-500 px-5 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-950 hover:bg-amber-400"
             >
-              {hi ? 'पूर्ण CBT मॉक शुरू करें →' : c.launchFullCbtMock}
+              {hasMocks
+                ? hi
+                  ? 'पूर्ण CBT मॉक शुरू करें →'
+                  : c.launchFullCbtMock
+                : hi
+                  ? 'लाइव शिफ्ट पेपर शुरू करें →'
+                  : 'Practice Shift PYQ →'}
             </button>
           </div>
         </div>

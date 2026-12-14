@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { chapterPyqPath } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
+import { formatTopicTitleEn } from '@/lib/question-prose';
 import { buildYoutubeLink, chapterTotals, csvCell, downloadBlob } from '@/lib/result-analysis';
 import { buildUtm } from '@/lib/utm';
 import type {
@@ -132,7 +133,7 @@ export function ChapterTable({
     ];
     const records = [
       headings.map((key) => t(lang, key)),
-      ...rows.map((r) => [lang === 'hi' ? r.nameHi : r.nameEn, ...cells(r)]),
+      ...rows.map((r) => [lang === 'hi' ? r.nameHi : formatTopicTitleEn(r.nameEn), ...cells(r)]),
       [t(lang, isFiltered ? 'filteredTotal' : 'grandTotal'), ...cells(sum)],
     ];
     downloadBlob(
@@ -210,13 +211,33 @@ export function ChapterTable({
         </div>
 
         <div className="no-print mt-5 space-y-3">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by Section">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="tablist"
+            aria-label="Filter by Section"
+            onKeyDown={(event) => {
+              const codes = ['ALL', ...new Set(result.chapters.map((row) => row.sectionCode))];
+              const cur = codes.indexOf(section);
+              let next = -1;
+              if (event.key === 'ArrowRight') next = (cur + 1) % codes.length;
+              else if (event.key === 'ArrowLeft') next = (cur - 1 + codes.length) % codes.length;
+              else if (event.key === 'Home') next = 0;
+              else if (event.key === 'End') next = codes.length - 1;
+              if (next < 0) return;
+              event.preventDefault();
+              setSection(codes[next]!);
+              const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+              tabs[next]?.focus();
+            }}
+          >
             {['ALL', ...new Set(result.chapters.map((row) => row.sectionCode))].map((code) => (
               <button
                 key={code}
                 type="button"
+                role="tab"
                 data-sec={code}
-                aria-pressed={section === code}
+                aria-selected={section === code}
+                tabIndex={section === code ? 0 : -1}
                 onClick={() => setSection(code)}
                 className={`sec-tab px-3 py-1.5 rounded-xl text-xs border transition-all ${section === code ? 'font-bold bg-[var(--site-navy)] text-white border-[var(--site-navy)]' : 'font-semibold bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}`}
               >
@@ -521,8 +542,9 @@ function ChapterRow({
   test,
   result,
 }: Pick<AnalysisProps, 'lang' | 'test' | 'result'> & { r: ChapterSummary; i: number }) {
-  const primary = lang === 'hi' ? r.nameHi : r.nameEn;
-  const other = lang === 'hi' ? r.nameEn : r.nameHi;
+  const formattedEn = formatTopicTitleEn(r.nameEn);
+  const primary = lang === 'hi' ? r.nameHi : formattedEn;
+  const other = lang === 'hi' ? formattedEn : r.nameHi;
   const secondary = primary !== other ? other : '';
   const link = result.chapterLinks?.[r.chapterSlug];
   const practice = link?.drill_url ?? chapterPyqPath(test.examSlug, r.chapterSlug);

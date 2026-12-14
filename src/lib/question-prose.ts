@@ -39,7 +39,110 @@ function normalizePlainSegment(text: string): string {
     '$1',
   );
 
+  // Format chemical formulas (e.g. Cl2, CO2, H2O, NH4) and add missing space before Hindi conjunctions.
+  out = out.replace(
+    /(?<![A-Za-z0-9])(Cl2|CO2|H2O|NH4|NH3|SO4|NO3|CH4|H2|O2|N2)(?![A-Za-z0-9])/g,
+    (formula) =>
+      formula
+        .replace(/2/g, '₂')
+        .replace(/3/g, '₃')
+        .replace(/4/g, '₄'),
+  );
+  out = out.replace(/([₂₃₄⁺⁻])(?=(?:और|तथा|या|में|से|को|का|की|के)(?![\p{L}\p{M}]))/gu, '$1 ');
+
   return out;
+}
+
+const TOPIC_ACRONYMS: Record<string, string> = {
+  '2d': '2D',
+  '3d': '3D',
+  lcm: 'LCM',
+  hcf: 'HCF',
+  fdi: 'FDI',
+  gdp: 'GDP',
+  rbi: 'RBI',
+  gst: 'GST',
+  bodmas: 'BODMAS',
+  un: 'UN',
+  unesco: 'UNESCO',
+  isro: 'ISRO',
+  drdo: 'DRDO',
+  it: 'IT',
+  ai: 'AI',
+  dna: 'DNA',
+  rna: 'RNA',
+  si: 'SI',
+  ci: 'CI',
+  cbat: 'CBAT',
+  cbt: 'CBT',
+  pyq: 'PYQ',
+  gk: 'GK',
+  ncert: 'NCERT',
+  ph: 'pH',
+  sc: 'SC',
+  st: 'ST',
+  obc: 'OBC',
+  ews: 'EWS',
+  msp: 'MSP',
+  niti: 'NITI',
+  ipc: 'IPC',
+  crpc: 'CrPC',
+  sez: 'SEZ',
+  cpu: 'CPU',
+  ram: 'RAM',
+  rom: 'ROM',
+  url: 'URL',
+  http: 'HTTP',
+  lan: 'LAN',
+  wan: 'WAN',
+  os: 'OS',
+};
+
+const TOPIC_LOWER_CONNECTORS = new Set([
+  'and',
+  'of',
+  'in',
+  'on',
+  'to',
+  'for',
+  'the',
+  'with',
+  'from',
+  'by',
+  'at',
+  'or',
+  'vs',
+]);
+
+/**
+ * Normalize English chapter/topic casing (e.g. "Mensuration 2d" -> "Mensuration 2D",
+ * "Lcm And Hcf" -> "LCM and HCF", "Budget And Fdi" -> "Budget and FDI").
+ */
+export function formatTopicTitleEn(title: string): string {
+  if (!title) return title;
+  const words = title.trim().split(/\s+/);
+  const hasAcronym = words.some((word) => {
+    const match = /^([^A-Za-z0-9]*)([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/.exec(word);
+    return match ? Boolean(TOPIC_ACRONYMS[(match[2] ?? '').toLowerCase()]) : false;
+  });
+  return words
+    .map((word, index) => {
+      const match = /^([^A-Za-z0-9]*)([A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/.exec(word);
+      if (!match) return word;
+      const [, prefix = '', core = '', suffix = ''] = match;
+      const lower = core.toLowerCase();
+      if (TOPIC_ACRONYMS[lower]) {
+        return `${prefix}${TOPIC_ACRONYMS[lower]}${suffix}`;
+      }
+      if (hasAcronym && index > 0 && TOPIC_LOWER_CONNECTORS.has(lower)) {
+        return `${prefix}${lower}${suffix}`;
+      }
+      if (/^[A-Z0-9]{2,}$/.test(core)) {
+        return word;
+      }
+      return `${prefix}${core.charAt(0).toUpperCase()}${core.slice(1)}${suffix}`;
+    })
+    .join(' ');
 }
 
 /**

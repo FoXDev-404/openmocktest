@@ -13,11 +13,12 @@ import { computePaperHash, filterQuestionsForPartD, paperHasPartDVariants, remai
 import { cbtCopy } from '@/lib/i18n';
 import { browserClient } from '@/lib/supabase/client';
 import { getCbtStore, loadResultFromStorage, type StoredResultPayload } from '@/store/useCbtStore';
-import type { PaperPayload } from '@/types/domain';
+import type { Lang, PaperPayload } from '@/types/domain';
 
 type CbtPageClientProps = {
   examSlug: string;
   testSlug: string;
+  initialLang?: Lang;
 };
 
 type ApiPaperEnvelope =
@@ -49,7 +50,7 @@ async function fetchPaper(testSlug: string, signal: AbortSignal): Promise<PaperP
   );
 }
 
-export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
+export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPageClientProps) {
   const store = useMemo(() => getCbtStore(testSlug), [testSlug]);
   const clientAttemptUid = useStore(store, (state) => state.clientAttemptUid);
   const stage = useStore(store, (state) => state.stage);
@@ -61,6 +62,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
   const startedAt = useStore(store, (state) => state.startedAt);
   const storedPaperHash = useStore(store, (state) => state.paperHash);
   const submitting = useStore(store, (state) => state.submitting);
+  const saveStatus = useStore(store, (state) => state.saveStatus);
 
   const setLang = useStore(store, (state) => state.setLang);
   const setPartD = useStore(store, (state) => state.setPartD);
@@ -152,13 +154,22 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
     }
   }, [paperLanguage, lang, setLang]);
 
+  const activeDocLang: Lang = paperLanguage ?? (hydrated ? lang : initialLang);
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = activeDocLang;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [activeDocLang]);
+
   const signInHref = `${ROUTES.login}?next=${encodeURIComponent(examHubPath(examSlug))}`;
-  const copy = cbtCopy[lang];
+  const copy = cbtCopy[activeDocLang];
   const pageChrome = (body: ReactNode) => (
-    <div lang={lang} className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <ResultHeader lang={lang} onLanguageChange={setLang} signInHref={signInHref} />
+    <div lang={activeDocLang} className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <ResultHeader lang={activeDocLang} onLanguageChange={setLang} signInHref={signInHref} />
       <main className="flex flex-1 items-center justify-center px-4 py-16">{body}</main>
-      <ResultFooter lang={lang} />
+      <ResultFooter lang={activeDocLang} />
     </div>
   );
 
@@ -213,12 +224,12 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
   const paperMismatch =
     hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
 
-  const effectiveLang = paper.test.language ?? (hydrated ? lang : 'en');
+  const effectiveLang = paper.test.language ?? (hydrated ? lang : initialLang);
   const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
 
   return (
     <>
-      <div inert={activeStage === 'runner'}>
+      <div inert={activeStage === 'runner'} lang={effectiveLang}>
         <CbtOverview
           paper={paper}
           activeQuestions={activeQuestions}
@@ -248,6 +259,7 @@ export function CbtPageClient({ examSlug, testSlug }: CbtPageClientProps) {
         startedAt={hydrated ? startedAt : null}
         clientAttemptUid={clientAttemptUid}
         submitting={submitting}
+        saveStatus={saveStatus}
         candidateName={candidateName}
         isAuthenticated={isAuthenticated}
         onToggleLang={toggleLanguage}

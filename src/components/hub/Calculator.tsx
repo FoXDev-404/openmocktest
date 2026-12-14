@@ -142,7 +142,7 @@ export function Calculator() {
               <div className="rounded-xl bg-white/[0.07] p-2.5">
                 <div className="text-[10px] text-slate-300">{c.penalty}</div>
                 <div id="calc-pen" className="font-mono text-sm font-bold text-rose-300">
-                  {(-wrong / 3).toFixed(2)}
+                  {wrong === 0 ? '0.00' : (-wrong / 3).toFixed(2)}
                 </div>
               </div>
               <div className="rounded-xl bg-white/[0.07] p-2.5">

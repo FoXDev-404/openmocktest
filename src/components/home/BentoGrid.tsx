@@ -4,10 +4,10 @@ export function BentoGrid() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">
-            Built For Serious Aspirants
+            Exam-Day CBT Practice
           </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Everything You Need to Clear the Cutoff
+            Real CBT Practice &amp; Chapter Reports
           </h2>
           <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
             Engineered to mirror exam-hall pressure while giving you transparent analytics right after
@@ -127,8 +127,8 @@ export function BentoGrid() {
               </div>
               <h3 className="font-display font-bold text-2xl text-slate-900">Zero Login. Zero Spam Calls.</h3>
               <p className="text-slate-600 text-sm mt-2">
-                Click any mock test and begin in under 2 seconds. We never ask for your phone number, OTP,
-                or push aggressive sales popups.
+                Click any paper and start practising immediately. We never ask for your phone
+                number, OTP, or push aggressive sales popups.
               </p>
             </div>
 
@@ -153,7 +153,7 @@ export function BentoGrid() {
                   </svg>
                   1-Click Instant Test Start
                 </span>
-                <span className="font-mono text-xs text-emerald-700 font-bold">0.2s</span>
+                <span className="font-mono text-xs text-emerald-700 font-bold">Free</span>
               </div>
             </div>
           </div>
@@ -205,12 +205,12 @@ export function BentoGrid() {
                       strokeLinecap="round"
                     ></circle>
                   </svg>
-                  <span className="absolute font-mono font-bold text-xs text-white">86%</span>
+                  <span className="absolute font-mono font-bold text-xs text-white">79%</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs text-slate-300">SSC GD Full Set 1</div>
+                  <div className="text-xs text-slate-300">Sample Scorecard: RRB NTPC</div>
                   <div className="font-mono font-bold text-xl text-white mt-0.5">
-                    138.5 <span className="text-xs text-slate-300 font-normal">/ 160</span>
+                    78.5 <span className="text-xs text-slate-300 font-normal">/ 100</span>
                   </div>
                   <div className="text-[11px] text-emerald-400 mt-0.5">
                     Accuracy: 91.2% &bull; 52m 14s

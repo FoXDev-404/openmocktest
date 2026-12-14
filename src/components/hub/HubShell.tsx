@@ -9,11 +9,13 @@ import type { CatalogTest } from '@/server/catalog';
 export function HubHeader({
   ntpc = false,
   tests = [],
-  start = ROUTES.mockTests,
+  start = examHubPath('rrb-ntpc'),
+  ctaLabel = 'Live RRB NTPC',
 }: {
   ntpc?: boolean;
   tests?: CatalogTest[];
   start?: string;
+  ctaLabel?: string;
 }) {
   const [menu, setMenu] = useState(false),
     [open, setOpen] = useState(false),
@@ -65,75 +67,78 @@ export function HubHeader({
         brandHref={ROUTES.home}
         tagline={c.text100FreeZeroOtp}
         below={
-          <div
-            id="mobile-menu"
-            onClick={() => setMenu(false)}
-            className={menu ? 'site-header-panel lg:hidden border-t backdrop-blur-xl' : 'hidden'}
-          >
-            <div className="mx-auto max-w-7xl space-y-1 px-4 py-3">
-              {ntpc ? (
-                <>
-                  {' '}
-                  <a href="#notification-hub" className="site-header-nav-link is-block">
-                    {c.cen062025NotificationHub}
+          <>
+            {ntpc && (
+              <nav
+                aria-label="RRB NTPC Hub Navigation"
+                className="hidden lg:block border-t border-white/10 bg-[#081529]/95"
+              >
+                <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto whitespace-nowrap px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+                  <a href="#notification-hub" className="site-header-nav-link">
+                    {c.text2025Notice}
                   </a>
-                  <a href="#exam-pattern" className="site-header-nav-link is-block">
-                    {c.examPattern90MinPlanner}
+                  <a href="#exam-pattern" className="site-header-nav-link">
+                    {c.examPattern}
                   </a>
-                  <a href="#mock-explorer" className="site-header-nav-link is-block">
-                    {c.freeMocksShiftPyqs}
+                  <a href="#mock-explorer" className="site-header-nav-link">
+                    Shift PYQs
                   </a>
-                  <a href="#score-calculator" className="site-header-nav-link is-block">
-                    {c.text13ScoreCalculator}
+                  <a href="#score-calculator" className="site-header-nav-link">
+                    {c.calculator}
                   </a>
-                  <a href="#syllabus" className="site-header-nav-link is-block">
-                    {c.officialSyllabus}
+                  <a href="#syllabus" className="site-header-nav-link">
+                    {c.syllabus}
                   </a>
-                  <a href="#faqs" className="site-header-nav-link is-block">
+                  <a href="#faqs" className="site-header-nav-link">
                     {c.faqs}
                   </a>
-                </>
-              ) : (
-                SITE_NAV.slice(0, 3).map((item) => (
+                </div>
+              </nav>
+            )}
+            <div
+              id="mobile-menu"
+              onClick={() => setMenu(false)}
+              className={menu ? 'site-header-panel lg:hidden border-t backdrop-blur-xl' : 'hidden'}
+            >
+              <div className="mx-auto max-w-7xl space-y-1 px-4 py-3">
+                {SITE_NAV.map((item) => (
                   <a key={item.href} className="site-header-nav-link is-block" href={item.href}>
                     {translate('en', item.label)}
                   </a>
-                ))
-              )}
+                ))}
+                {ntpc && (
+                  <div className="mt-2 border-t border-white/10 pt-2 space-y-1">
+                    <a href="#notification-hub" className="site-header-nav-link is-block">
+                      {c.cen062025NotificationHub}
+                    </a>
+                    <a href="#exam-pattern" className="site-header-nav-link is-block">
+                      {c.examPattern90MinPlanner}
+                    </a>
+                    <a href="#mock-explorer" className="site-header-nav-link is-block">
+                      Shift-Wise PYQs
+                    </a>
+                    <a href="#score-calculator" className="site-header-nav-link is-block">
+                      {c.text13ScoreCalculator}
+                    </a>
+                    <a href="#syllabus" className="site-header-nav-link is-block">
+                      {c.officialSyllabus}
+                    </a>
+                    <a href="#faqs" className="site-header-nav-link is-block">
+                      {c.faqs}
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          </>
         }
       >
-        <nav className="hidden lg:flex items-center gap-0.5 min-[1152px]:gap-1" aria-label="RRB NTPC Hub Navigation">
-          {ntpc ? (
-            <>
-              {' '}
-              <a href="#notification-hub" className="site-header-nav-link">
-                {c.text2025Notice}
-              </a>
-              <a href="#exam-pattern" className="site-header-nav-link">
-                {c.examPattern}
-              </a>
-              <a href="#mock-explorer" className="site-header-nav-link">
-                {c.freeMocksPyqs}
-              </a>
-              <a href="#score-calculator" className="site-header-nav-link">
-                {c.calculator}
-              </a>
-              <a href="#syllabus" className="site-header-nav-link">
-                {c.syllabus}
-              </a>
-              <a href="#faqs" className="site-header-nav-link">
-                {c.faqs}
-              </a>
-            </>
-          ) : (
-            SITE_NAV.slice(0, 3).map((item) => (
-              <a key={item.href} className="site-header-nav-link" href={item.href}>
-                {translate('en', item.label)}
-              </a>
-            ))
-          )}
+        <nav className="hidden lg:flex items-center gap-0.5 min-[1152px]:gap-1" aria-label="Main navigation">
+          {SITE_NAV.map((item) => (
+            <a key={item.href} className="site-header-nav-link" href={item.href}>
+              {translate('en', item.label)}
+            </a>
+          ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 min-[1152px]:gap-2">
@@ -166,7 +171,7 @@ export function HubHeader({
             type="button"
             className="site-header-cta hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl px-3 min-[1152px]:px-4 py-2 text-xs min-[1152px]:text-sm font-bold transition"
           >
-            <span>{c.startFreeCbt}</span> <span aria-hidden="true">→</span>
+            <span>{ctaLabel ?? c.startFreeCbt}</span> <span aria-hidden="true">→</span>
           </button>
 
           <button

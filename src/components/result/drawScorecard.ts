@@ -44,13 +44,19 @@ export async function drawScorecard(
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `800 44px ${font}`;
   ctx.fillText('OpenMockTest.com', 56, 86);
-  // 100% Free Bilingual Pill
+  // 100% Free CBT Pill
   ctx.fillStyle = '#10B981';
   roundRect(ctx, W - 380, 44, 324, 48, 24);
   ctx.fill();
   ctx.fillStyle = '#0F2544';
   ctx.font = `800 21px ${font}`;
-  ctx.fillText('100% FREE BILINGUAL CBT', W - 354, 76);
+  const modePill =
+    test.language === 'hi'
+      ? '100% FREE HINDI CBT'
+      : test.language === 'en'
+        ? '100% FREE ENGLISH CBT'
+        : '100% FREE BILINGUAL CBT';
+  ctx.fillText(modePill, W - 354, 76);
   // Exam Title
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `800 36px ${font}`;

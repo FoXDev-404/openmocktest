@@ -4,8 +4,8 @@ import { gradeAttempt } from '@/lib/grading';
 const keys = [
   [
     0,
-    'The Acworth Committee (1920–21) recommended separating the Railway Budget in 1924; it was merged back in 2017.',
-    'एकवर्थ समिति (1920–21) ने 1924 में रेल बजट को आम बजट से अलग करने की सिफारिश की थी; इसे 2017 में पुनः आम बजट में मिलाया गया।',
+    'The Acworth Committee (1920–21) recommended separating the Railway Budget from the General Budget; separation took effect in 1924 and they were merged back in 2017.',
+    'एकवर्थ समिति (1920–21) ने रेल बजट को आम बजट से अलग करने की सिफारिश की थी; यह 1924 में लागू हुआ और 2017 में पुनः आम बजट में मिलाया गया।',
   ],
   [
     1,

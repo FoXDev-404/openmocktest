@@ -60,6 +60,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setQuery('');
       setSelectedIndex(0);
+      inputRef.current?.focus();
       const focusTimer = setTimeout(() => inputRef.current?.focus(), 20);
       return () => clearTimeout(focusTimer);
     }
@@ -69,6 +70,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     }
     return undefined;
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handleWindowKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      onClose();
+    };
+    window.addEventListener('keydown', handleWindowKeyDown);
+    return () => window.removeEventListener('keydown', handleWindowKeyDown);
+  }, [open, onClose]);
 
   useEffect(() => {
     if (!open) return;

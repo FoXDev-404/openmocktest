@@ -1,6 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { hubCopy as c } from '@/lib/i18n';
+
+const NOTIFICATION_TABS = ['dates', 'vacancies', 'changes', 'eligibility'] as const;
 
 function formatDotDate(iso: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -9,10 +11,25 @@ function formatDotDate(iso: string): string {
 }
 
 export function Notification() {
-  const [tab, setTab] = useState('dates'),
+  const [tab, setTab] = useState<(typeof NOTIFICATION_TABS)[number]>('dates'),
     [dob, setDob] = useState(''),
     [checked, setChecked] = useState(false),
     [category, setCategory] = useState('ur');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  function handleTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = NOTIFICATION_TABS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    const nextTab = NOTIFICATION_TABS[nextIndex];
+    if (!nextTab) return;
+    event.preventDefault();
+    setTab(nextTab);
+    tabRefs.current[nextIndex]?.focus();
+  }
   const earliest =
     String(
       1993 -
@@ -32,59 +49,34 @@ export function Notification() {
         <p className="mt-1.5 text-sm text-slate-600">{c.everyVerifiedDate5810Post}</p>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist">
-        <button
-          type="button"
-          data-ntab="dates"
-          onClick={() => setTab('dates')}
-          aria-pressed={tab === 'dates'}
-          className={
-            tab === 'dates'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
-          }
-        >
-          {c.aImportantDates}
-        </button>
-        <button
-          type="button"
-          data-ntab="vacancies"
-          onClick={() => setTab('vacancies')}
-          aria-pressed={tab === 'vacancies'}
-          className={
-            tab === 'vacancies'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
-          }
-        >
-          {c.b5810VacanciesPayMedical}
-        </button>
-        <button
-          type="button"
-          data-ntab="changes"
-          onClick={() => setTab('changes')}
-          aria-pressed={tab === 'changes'}
-          className={
-            tab === 'changes'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
-          }
-        >
-          {c.cWhatChanged}
-        </button>
-        <button
-          type="button"
-          data-ntab="eligibility"
-          onClick={() => setTab('eligibility')}
-          aria-pressed={tab === 'eligibility'}
-          className={
-            tab === 'eligibility'
-              ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
-              : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
-          }
-        >
-          {c.dEligibilityDobCheckerFeeRefund}
-        </button>
+      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="CEN 06/2025 Notification Sections">
+        {[
+          { key: 'dates' as const, label: c.aImportantDates },
+          { key: 'vacancies' as const, label: c.b5810VacanciesPayMedical },
+          { key: 'changes' as const, label: c.cWhatChanged },
+          { key: 'eligibility' as const, label: c.dEligibilityDobCheckerFeeRefund },
+        ].map((item, index) => (
+          <button
+            key={item.key}
+            ref={(el) => {
+              tabRefs.current[index] = el;
+            }}
+            type="button"
+            role="tab"
+            data-ntab={item.key}
+            onClick={() => setTab(item.key)}
+            onKeyDown={(event) => handleTabKeyDown(event, index)}
+            aria-selected={tab === item.key}
+            tabIndex={tab === item.key ? 0 : -1}
+            className={
+              tab === item.key
+                ? 'ntab-btn rounded-xl bg-navy-800 px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-white shadow-sm transition'
+                : 'ntab-btn rounded-xl border border-slate-200 bg-white px-4 py-2.5 max-sm:min-h-[44px] text-xs font-bold text-slate-600 transition hover:text-slate-900'
+            }
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
       <div
         id="ntab-dates"

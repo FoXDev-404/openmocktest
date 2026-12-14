@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RichText } from '@/components/RichText';
 import { BrandLockup } from '@/components/BrandLockup';
 import { CbtSubmitModal } from '@/components/cbt/CbtSubmitModal';
-import { API_ROUTES, resultPath } from '@/config/routes';
+import { API_ROUTES, ROUTES, resultPath } from '@/config/routes';
 import {
   formatCountdown,
   formatMarkNumber,
@@ -16,10 +16,12 @@ import {
   type PaletteStatus,
 } from '@/lib/cbt';
 import { cbtCopy, t } from '@/lib/i18n';
+import { formatTopicTitleEn } from '@/lib/question-prose';
 import {
   clearAttemptStorage,
   saveResultToStorage,
   saveUnsyncedAttempt,
+  type CbtSaveStatus,
   type CbtStage,
 } from '@/store/useCbtStore';
 import type {
@@ -45,6 +47,7 @@ type CbtRunnerOverlayProps = {
   startedAt: number | null;
   clientAttemptUid: string;
   submitting: boolean;
+  saveStatus?: CbtSaveStatus;
   candidateName: string | null;
   isAuthenticated: boolean;
   onToggleLang: () => void;
@@ -110,6 +113,7 @@ export function CbtRunnerOverlay({
   startedAt,
   clientAttemptUid,
   submitting,
+  saveStatus = 'saved',
   candidateName,
   isAuthenticated,
     onToggleLang,
@@ -329,7 +333,13 @@ export function CbtRunnerOverlay({
 
       prevSecondsRef.current = next;
 
-      if (!submittingRef.current && next > 0 && next < prev && currentQuestionIdRef.current) {
+      if (
+        !submittingRef.current &&
+        document.visibilityState === 'visible' &&
+        next > 0 &&
+        next < prev &&
+        currentQuestionIdRef.current
+      ) {
         onAddQuestionSeconds(currentQuestionIdRef.current, prev - next);
       }
 
@@ -407,7 +417,11 @@ export function CbtRunnerOverlay({
     paper.test.kind === 'pyq_shift' ||
     paper.test.kind === 'pyq_subject' ||
     paper.test.kind === 'pyq_chapter';
-  const chapterLabel = paper.test.kind === 'full' ? null : currentQuestion?.topic?.[lang === 'hi' ? 'nameHi' : 'nameEn'];
+  const rawChapterLabel =
+    paper.test.kind === 'full' ? null : currentQuestion?.topic?.[lang === 'hi' ? 'nameHi' : 'nameEn'];
+  const chapterLabel =
+    rawChapterLabel && lang === 'en' ? formatTopicTitleEn(rawChapterLabel) : rawChapterLabel;
+  const reportHref = `${ROUTES.contact}?exam=${encodeURIComponent(paper.test.examSlug)}&paper=${encodeURIComponent(paper.test.slug)}&q=${safeIndex + 1}&lang=${lang}`;
 
   function handlePrev() {
     if (safeIndex <= 0) return;
@@ -594,7 +608,7 @@ export function CbtRunnerOverlay({
                   {isPyqTest ? copy.pyq : copy.live}
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500 tabular">
+              <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600 tabular">
                 <span>
                   {copy.questionTimer}:{' '}
                   <strong id="cbt-q-stopwatch" className="text-slate-900">
@@ -603,6 +617,15 @@ export function CbtRunnerOverlay({
                 </span>
                 <span className="text-emerald-600">{`+${marksRight}`}</span>
                 <span className="text-rose-600">{`-${marksWrong}`}</span>
+                <a
+                  id="cbt-report-btn"
+                  href={reportHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-600 underline-offset-2 hover:text-blue-700 hover:underline whitespace-nowrap"
+                >
+                  {lang === 'hi' ? 'त्रुटि रिपोर्ट' : 'Report Q'}
+                </a>
               </div>
               <button
                 type="button"
@@ -759,9 +782,17 @@ export function CbtRunnerOverlay({
                   <div className="truncate text-xs font-bold text-slate-900">
                     {candidateName ?? copy.guest}
                   </div>
-                  <div className="text-[11px] text-slate-500">
-                    {candidateName ? `${copy.account} • ${copy.autoSave}` : copy.autoSave}
-                  </div>
+                  {saveStatus === 'error' ? (
+                    <div role="alert" className="text-[11px] font-bold text-rose-700">
+                      {lang === 'hi'
+                        ? 'सेव विफल — ब्राउज़र स्टोरेज जांचें'
+                        : 'Save failed — check browser storage'}
+                    </div>
+                  ) : (
+                    <div className="text-[11px] text-slate-500">
+                      {candidateName ? `${copy.account} • ${copy.autoSave}` : copy.autoSave}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -878,6 +909,7 @@ export function CbtRunnerOverlay({
         open={isOpen && confirmation !== null}
         mode={confirmation ?? 'submit'}
         lang={lang}
+        paperLanguage={paper.test.language}
         examName={examName}
         answeredCount={counts.totalAnswered}
         totalQuestions={counts.total}

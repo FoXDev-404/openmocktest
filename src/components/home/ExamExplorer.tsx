@@ -3,7 +3,7 @@
 import { usePractice } from './usePractice';
 import { practiceCopy } from '@/lib/i18n';
 import Link from 'next/link';
-import { useMemo } from 'react';
+import { useMemo, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { EXAM_HUBS } from '@/config/exams';
 import type { ExamCategory, ExamHub } from '@/types/domain';
 
@@ -30,12 +30,28 @@ function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
 
 export function ExamExplorer({ query, onQueryChange, category, onCategoryChange }: ExamExplorerProps) {
   const { data } = usePractice();
+  const categoryTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   function countLabel(exam: ExamHub) {
-    if (!data) return null;
+    if (!data) return exam.id === 'rrb-ntpc' ? 'Live Shifts' : 'Coming Soon';
     const entry = data.counts[exam.id];
     if (entry?.mocks) return `${entry.mocks} ${practiceCopy.mocks}`;
+    if (entry?.shifts) return `${entry.shifts} Shifts`;
     if (entry?.pyqs) return `${entry.pyqs} PYQs`;
     return 'Coming Soon';
+  }
+  function handleCategoryKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = CATEGORY_FILTERS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    const nextFilter = CATEGORY_FILTERS[nextIndex];
+    if (!nextFilter) return;
+    event.preventDefault();
+    onCategoryChange(nextFilter.value);
+    categoryTabRefs.current[nextIndex]?.focus();
   }
   const filteredExams = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -67,8 +83,8 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
               Choose Your Target Exam
             </h2>
             <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-              Every hub packs full-length CBT mocks, shift-wise previous year papers, and chapter-wise
-              performance reports.
+              Practice live RRB NTPC shift-wise papers &amp; chapter drills now; SSC, Police &amp; Banking
+              hubs are rolling out soon.
             </p>
           </div>
 
@@ -113,7 +129,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Exam Categories">
-          {CATEGORY_FILTERS.map((filter) => {
+          {CATEGORY_FILTERS.map((filter, index) => {
             const count = EXAM_HUBS.filter((exam) => matchesCategory(exam, filter.value)).length;
             const isActive = category === filter.value;
             const classes = isActive
@@ -122,10 +138,17 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
             return (
               <button
                 key={filter.value}
+                ref={(el) => {
+                  categoryTabRefs.current[index] = el;
+                }}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
                 data-category={filter.value}
                 className={classes}
                 onClick={() => onCategoryChange(filter.value)}
+                onKeyDown={(event) => handleCategoryKeyDown(event, index)}
               >
                 {filter.label} <span className="ml-1 font-mono opacity-80">({count})</span>
               </button>
@@ -138,7 +161,16 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
           id="featuredExamsGrid"
           className={`${featuredMatches.length === 0 ? 'hidden ' : ''}grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5`}
         >
-          {featuredMatches.map((exam) => (
+          {featuredMatches.map((exam) => {
+            const entry = data?.counts[exam.id];
+            const isComingSoon = data ? !entry?.mocks && !entry?.pyqs : exam.id !== 'rrb-ntpc';
+            const isLivePyqOnly = !isComingSoon && !entry?.mocks && (exam.id === 'rrb-ntpc' || Boolean(entry?.pyqs));
+            const secondaryTag = entry?.uniqueDrills
+              ? `${entry.uniqueDrills} Drills`
+              : Boolean(entry?.pyqs) || (!data && exam.id === 'rrb-ntpc')
+                ? exam.pyqTag
+                : null;
+            return (
             <Link
               key={exam.id}
               href={exam.url}
@@ -152,9 +184,13 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                   >
                     {exam.monogram}
                   </div>{' '}
-                  {data && !data.counts[exam.id]?.mocks && !data.counts[exam.id]?.pyqs ? (
+                  {isComingSoon ? (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
                       Coming Soon
+                    </span>
+                  ) : isLivePyqOnly ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                      Live Now
                     </span>
                   ) : exam.trending ? (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
@@ -176,7 +212,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                   {countLabel(exam) && (
                     <span className="font-mono font-semibold text-slate-700">{countLabel(exam)}</span>
                   )}
-                  {Boolean(data?.counts[exam.id]?.pyqs) && (
+                  {secondaryTag && (
                     <>
                       {countLabel(exam) && (
                         <>
@@ -184,7 +220,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                           <span className="text-slate-300">&bull;</span>{' '}
                         </>
                       )}
-                      <span className="text-emerald-600 font-semibold">{exam.pyqTag}</span>
+                      <span className="text-emerald-600 font-semibold">{secondaryTag}</span>
                     </>
                   )}
                 </div>{' '}
@@ -193,7 +229,8 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
         {/* More Exam Hubs Strip (Remaining 8 Exams) */}
@@ -203,7 +240,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display font-bold text-base sm:text-lg text-slate-900">More Exam Hubs</h3>
-            <span className="text-xs font-medium text-slate-500">All 100% Free &bull; Instant Start</span>
+            <span className="text-xs font-medium text-slate-500">Upcoming Hubs Rolling Out Soon</span>
           </div>
           <div id="moreExamsGrid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {moreMatches.map((exam) => (

@@ -8,6 +8,7 @@ type CbtSubmitModalProps = {
   open: boolean;
   mode: 'submit' | 'exit';
   lang: Lang;
+  paperLanguage?: 'en' | 'hi' | null;
   examName: string;
   answeredCount: number;
   totalQuestions: number;
@@ -22,6 +23,7 @@ export function CbtSubmitModal({
   open,
   mode,
   lang,
+  paperLanguage = null,
   examName,
   answeredCount,
   totalQuestions,
@@ -68,9 +70,11 @@ export function CbtSubmitModal({
           {exiting ? copy.exitTitle : lang === 'hi' ? `क्या ${examName} परीक्षा जमा करें?` : `Submit ${examName} Mock Test?`}
         </h3>
         <p id="confirm-summary-text" className="mt-2 text-xs leading-relaxed text-slate-600">
-          {exiting ? copy.exitDetail : lang === 'hi'
-            ? `आपने ${totalQuestions} में से ${answeredCount} प्रश्नों के उत्तर दिए हैं। ${unattemptedCount} प्रश्न अनुत्तरित हैं। जमा करने पर आपका स्कोर और विश्लेषण दिखेगा।`
-            : `You have answered ${answeredCount} out of ${totalQuestions} questions (${unattemptedCount} unattempted). Once submitted, your chapter-wise diagnostic scorecard and bilingual solutions will be generated.`}
+          {exiting
+            ? copy.exitDetail
+            : lang === 'hi'
+              ? `आपने ${totalQuestions} में से ${answeredCount} प्रश्नों के उत्तर दिए हैं। ${unattemptedCount} प्रश्न अनुत्तरित हैं। जमा करने पर आपका स्कोरकार्ड और ${paperLanguage === null ? 'द्विभाषी ' : ''}समाधान दिखेगा।`
+              : `You have answered ${answeredCount} out of ${totalQuestions} questions (${unattemptedCount} unattempted). Once submitted, your chapter-wise diagnostic scorecard and ${paperLanguage === null ? 'bilingual solutions' : 'detailed solutions'} will be generated.`}
         </p>
 
         {submitError ? (

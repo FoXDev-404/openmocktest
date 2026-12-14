@@ -1,11 +1,28 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { hubCopy as c } from '@/lib/i18n';
 
+const PATTERN_TABS = ['cbt1', 'cbt2', 'compare'] as const;
+
 export function Pattern() {
-  const [tab, setTab] = useState('cbt1'),
+  const [tab, setTab] = useState<(typeof PATTERN_TABS)[number]>('cbt1'),
     [stage, setStage] = useState(1),
     [minutes, setMinutes] = useState({ ga: 16, re: 26, ma: 38 });
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  function handlePatternKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = PATTERN_TABS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    const nextTab = PATTERN_TABS[nextIndex];
+    if (!nextTab) return;
+    event.preventDefault();
+    setTab(nextTab);
+    tabRefs.current[nextIndex]?.focus();
+  }
   const count = stage === 1 ? { ga: 40, re: 30, ma: 30 } : { ga: 50, re: 35, ma: 35 };
   const buffer = 90 - minutes.ga - minutes.re - minutes.ma;
 
@@ -78,46 +95,33 @@ export function Pattern() {
       <div className="mt-6 site-card p-5 sm:p-6 shadow-card">
         <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center">
           <h3 className="font-display text-lg font-bold text-slate-900">{c.cbt1Cbt2PatternQualifying}</h3>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-ptab="cbt1"
-              onClick={() => setTab('cbt1')}
-              aria-pressed={tab === 'cbt1'}
-              className={
-                tab === 'cbt1'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-              }
-            >
-              {c.cbt1100Qs}
-            </button>
-            <button
-              type="button"
-              data-ptab="cbt2"
-              onClick={() => setTab('cbt2')}
-              aria-pressed={tab === 'cbt2'}
-              className={
-                tab === 'cbt2'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-              }
-            >
-              {c.cbt2120Qs}
-            </button>
-            <button
-              type="button"
-              data-ptab="compare"
-              onClick={() => setTab('compare')}
-              aria-pressed={tab === 'compare'}
-              className={
-                tab === 'compare'
-                  ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                  : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-              }
-            >
-              {c.cbt1VsCbt2}
-            </button>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Exam pattern comparison">
+            {[
+              { key: 'cbt1' as const, label: c.cbt1100Qs },
+              { key: 'cbt2' as const, label: c.cbt2120Qs },
+              { key: 'compare' as const, label: c.cbt1VsCbt2 },
+            ].map((item, index) => (
+              <button
+                key={item.key}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                data-ptab={item.key}
+                onClick={() => setTab(item.key)}
+                onKeyDown={(event) => handlePatternKeyDown(event, index)}
+                aria-selected={tab === item.key}
+                tabIndex={tab === item.key ? 0 : -1}
+                className={
+                  tab === item.key
+                    ? 'ptab-btn rounded-xl bg-navy-800 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                    : 'ptab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
+                }
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
 

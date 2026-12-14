@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
+import { usePractice } from './usePractice';
 
 type HeroProps = {
   query: string;
@@ -16,6 +17,40 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>([null, null, null]);
   const [secondsLeft, setSecondsLeft] = useState(59 * 60 + 48);
+  const previewTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { data: practiceData } = usePractice();
+  const practiceCounts = practiceData ? Object.values(practiceData.counts) : [];
+  const totalMocks = practiceCounts.reduce((sum, entry) => sum + (entry.mocks ?? 0), 0);
+  const totalShifts = practiceCounts.reduce((sum, entry) => sum + (entry.shifts ?? 0), 0);
+  const totalUniqueDrills = practiceCounts.reduce((sum, entry) => sum + (entry.uniqueDrills ?? 0), 0);
+  const totalPyqs = practiceCounts.reduce((sum, entry) => sum + (entry.pyqs ?? 0), 0);
+  const heroStatValue = practiceData
+    ? totalMocks > 0
+      ? `${totalMocks}+`
+      : totalShifts > 0
+        ? `${totalShifts}`
+        : `${totalPyqs}`
+    : '81';
+  const heroStatLabel = practiceData
+    ? totalMocks > 0
+      ? 'Free Mocks & PYQs'
+      : totalShifts > 0
+        ? `Free Shifts • ${totalUniqueDrills || totalPyqs} Drills`
+        : 'Free PYQs & Drills'
+    : 'Free Shifts & Drills';
+
+  function handlePreviewTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = HERO_PREVIEW_QUESTIONS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setCurrent(nextIndex);
+    previewTabRefs.current[nextIndex]?.focus();
+  }
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -73,8 +108,8 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
 
             {/* Subheadline */}
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Instant full-length CBT mocks, shift-wise previous year papers, and chapter-wise accuracy
-              analytics for SSC, Railways, Police &amp; Banking exams.
+              Instant RRB NTPC CBT practice, shift-wise previous year papers, and chapter-wise
+              accuracy analytics; SSC, Railway, Police &amp; Banking coming soon.
             </p>
 
             {/* Hero Live Search Input */}
@@ -127,11 +162,11 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 <span className="text-xs font-medium text-slate-300 mr-1">Popular:</span>
                 <button
                   type="button"
-                  data-chip-search="SSC GD"
+                  data-chip-search="RRB NTPC"
                   className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('SSC GD')}
+                  onClick={() => onChipSearch('RRB NTPC')}
                 >
-                  SSC GD 2027
+                  RRB NTPC
                 </button>
                 <button
                   type="button"
@@ -143,11 +178,11 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                 </button>
                 <button
                   type="button"
-                  data-chip-search="RRB NTPC"
+                  data-chip-search="SSC GD"
                   className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('RRB NTPC')}
+                  onClick={() => onChipSearch('SSC GD')}
                 >
-                  RRB NTPC
+                  SSC GD
                 </button>
                 <button
                   type="button"
@@ -170,8 +205,8 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
               <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
-                <span className="font-mono font-semibold text-white">990+</span>
-                <span>Free PYQs &amp; Drills</span>
+                <span className="font-mono font-semibold text-white">{heroStatValue}</span>
+                <span>{heroStatLabel}</span>
               </div>
               <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
               <div className="flex items-center gap-2">
@@ -247,10 +282,17 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
                     return (
                       <button
                         key={item.subject}
+                        ref={(el) => {
+                          previewTabRefs.current[index] = el;
+                        }}
                         type="button"
+                        role="tab"
+                        aria-selected={index === current}
+                        tabIndex={index === current ? 0 : -1}
                         data-q-index={index}
                         className={tabClasses}
                         onClick={() => setCurrent(index)}
+                        onKeyDown={(event) => handlePreviewTabKeyDown(event, index)}
                       >
                         Q{index + 1} &bull; {item.subject}
                       </button>

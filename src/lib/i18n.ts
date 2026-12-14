@@ -3,7 +3,7 @@ import { ROUTES } from '@/config/routes';
 import type { Lang } from '@/types/domain';
 
 export const en = {
-  "brandTag": "100% Free • Bilingual CBT",
+  "brandTag": "100% Free • Hindi & English",
   "navHome": "Home",
   "navMocks": "Mock Tests",
   "navPyqs": "PYQs",
@@ -16,7 +16,7 @@ export const en = {
   "loginError": "Sign-in could not be completed. Please try again.",
   "loginBusy": "Opening Google…",
   "ftTyping": "Free Online Typing Tool",
-  "ftTagline": "100% Free Bilingual Government Exam Prep.",
+  "ftTagline": "100% Free Hindi & English Exam Prep.",
   "btnPrint": "Print / Save PDF",
   "bcHome": "Home",
   "bcSscGd": "SSC GD",
@@ -150,7 +150,7 @@ export type Dictionary = typeof en;
 export type I18nKey = keyof Dictionary;
 
 export const hi: Dictionary = {
-  "brandTag": "100% निःशुल्क • द्विभाषी CBT",
+  "brandTag": "100% निःशुल्क • हिंदी एवं अंग्रेज़ी",
   "navHome": "होम",
   "navMocks": "मॉक टेस्ट",
   "navPyqs": "पिछले पेपर (PYQ)",
@@ -163,7 +163,7 @@ export const hi: Dictionary = {
   "loginError": "साइन इन पूरा नहीं हो सका। फिर से कोशिश करें।",
   "loginBusy": "Google खुल रहा है…",
   "ftTyping": "मुफ़्त ऑनलाइन टाइपिंग टूल",
-  "ftTagline": "सरकारी परीक्षाओं की 100% निःशुल्क द्विभाषी तैयारी।",
+  "ftTagline": "सरकारी परीक्षाओं की 100% निःशुल्क हिंदी एवं अंग्रेज़ी तैयारी।",
   "btnPrint": "प्रिंट / PDF सेव करें",
   "bcHome": "होम",
   "bcSscGd": "SSC GD",
@@ -619,8 +619,8 @@ export const diagnostic = [
   {
     subj: 'General Awareness',
     subjHi: 'सामान्य जागरूकता',
-    q: 'Which committee recommended separating the Railway Budget from the General Budget in 1924?',
-    qHi: '1924 में किस समिति ने रेल बजट को आम बजट से अलग करने की सिफारिश की थी?',
+    q: 'Which 1920–21 committee recommended separating the Railway Budget (enacted in 1924)?',
+    qHi: '1920–21 की किस समिति की सिफारिश पर 1924 में रेल बजट अलग किया गया?',
     opts: ['Acworth Committee', 'Bibek Debroy Committee', 'Kakodkar Committee', 'Narasimham Committee'],
     optsHi: ['एकवर्थ समिति', 'बिबेक देबरॉय समिति', 'काकोदकर समिति', 'नरसिम्हम समिति'],
   },
@@ -697,7 +697,7 @@ export const legalPages = {
   ],
   contact: [
     'Contact',
-    'Use our Facebook group to report an error or suggest a correction. Include the exam name, paper and question number. Keep personal details, login codes and application numbers private.',
+    'Report a question error, answer-key correction, or platform feedback using the form below or email support@openmocktest.com. No login or social account required.',
   ],
   privacyPolicy: [
     'Privacy Policy',

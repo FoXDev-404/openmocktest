@@ -212,7 +212,10 @@ export function ResultCoreView({
     medium: 'score_share',
     campaign: test.slug,
   });
-  const waMsg = `I just scored ${result.score.toFixed(2)}/${formatMarkNumber(totalMarks)} (${result.accuracy.toFixed(1)}% Accuracy) in ${test.examNameEn} ${test.titleEn} on OpenMockTest.com! Can you beat my score? Attempt 100% Free (Zero Login): ${waChallengeShareUrl}`;
+  const shareTitleEn = test.titleEn.toLowerCase().startsWith(test.examNameEn.toLowerCase())
+    ? test.titleEn
+    : `${test.examNameEn} ${test.titleEn}`;
+  const waMsg = `I just scored ${result.score.toFixed(2)}/${formatMarkNumber(totalMarks)} (${result.accuracy.toFixed(1)}% Accuracy) in ${shareTitleEn} on OpenMockTest.com! Can you beat my score? Attempt 100% Free (Zero Login): ${waChallengeShareUrl}`;
   const waChallengeHref = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
 
   const fbCompareHref = buildUtm(SOCIAL_LINKS.facebook, {
@@ -276,10 +279,21 @@ export function ResultCoreView({
   );
 
   const formattedTime = formatIstTimestamp(submittedAt);
-  const fbCaption = `${test.examNameEn} (${test.titleEn}) Score: ${result.score.toFixed(2)}/${formatMarkNumber(totalMarks)} | Accuracy: ${result.accuracy.toFixed(1)}% | Tried free (Zero-OTP) on OpenMockTest.com: ${canonicalTestFullUrl}`;
+  const fbCaption = `${shareTitleEn} Score: ${result.score.toFixed(2)}/${formatMarkNumber(totalMarks)} | Accuracy: ${result.accuracy.toFixed(1)}% | Tried free (Zero-OTP) on OpenMockTest.com: ${canonicalTestFullUrl}`;
+
+  const languageBadgeText =
+    test.language === 'en'
+      ? lang === 'hi'
+        ? 'इंटरफ़ेस: EN / हिंदी • पेपर: English'
+        : 'Interface: EN / हिंदी • Paper: English'
+      : test.language === 'hi'
+        ? lang === 'hi'
+          ? 'इंटरफ़ेस: EN / हिंदी • पेपर: हिंदी'
+          : 'Interface: EN / हिंदी • Paper: Hindi'
+        : t(lang, 'badgeBilingual');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div lang={lang} className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
       <ResultHeader
         lang={lang}
         onLanguageChange={onLanguageChange}
@@ -367,8 +381,8 @@ export function ResultCoreView({
           <div className="h-1.5 bg-gradient-to-r from-[#0F2544] via-[#1D4ED8] to-[#F59E0B]" />
 
           <div className="p-5 sm:p-6 lg:p-7 border-b border-slate-200 bg-gradient-to-br from-white via-blue-50/30 to-slate-50">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
-              <div className="space-y-2.5">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+              <div className="min-w-0 flex-1 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--site-navy)] text-white">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
@@ -378,7 +392,7 @@ export function ResultCoreView({
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
                     data-i18n="badgeBilingual"
                   >
-                    {t(lang, 'badgeBilingual')}
+                    {languageBadgeText}
                   </span>
                   <span
                     id="localstorage-pill"
@@ -503,6 +517,16 @@ export function ResultCoreView({
                 >
                   {lang === 'hi' ? `अन्य ${examName} टेस्ट →` : `More ${examName} Tests →`}
                 </Link>
+                {result.wrong > 0 ? (
+                  <a
+                    href="#question-review-section"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 max-sm:min-h-[44px] rounded-xl text-xs font-bold border transition-all bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
+                  >
+                    {lang === 'hi'
+                      ? `${result.wrong} गलत प्रश्न समीक्षा करें ↓`
+                      : `Review ${result.wrong} Incorrect ↓`}
+                  </a>
+                ) : null}
               </div>
 
               {hasPartDVariants ? (
@@ -601,9 +625,13 @@ export function ResultCoreView({
                   </p>
                   <p
                     id="kpi-negative-note"
-                    className="mt-0.5 text-[11px] font-semibold text-rose-600 tabular-nums"
+                    className={`mt-0.5 text-[11px] font-semibold tabular-nums ${
+                      negativeMarks === 0 ? 'text-slate-600' : 'text-rose-600'
+                    }`}
                   >
-                    {`-${negativeMarks.toFixed(2)} ${lang === 'hi' ? 'नेगेटिव' : 'negative'}`}
+                    {negativeMarks === 0
+                      ? `0.00 ${lang === 'hi' ? 'नेगेटिव' : 'negative'}`
+                      : `-${negativeMarks.toFixed(2)} ${lang === 'hi' ? 'नेगेटिव' : 'negative'}`}
                   </p>
                 </div>
               </div>
@@ -1028,7 +1056,9 @@ export function ResultCoreView({
                   {isFixtureSample
                     ? t(lang, 'ytCardDesc')
                     : lang === 'hi'
-                      ? `एग्ज़ाम-हॉल शॉर्टकट्स के साथ ${totalQuestions}-प्रश्न द्विभाषी वीडियो हल देखें।`
+                      ? test.language === null
+                        ? `एग्ज़ाम-हॉल शॉर्टकट्स के साथ ${totalQuestions}-प्रश्न द्विभाषी वीडियो हल देखें।`
+                        : `एग्ज़ाम-हॉल शॉर्टकट्स के साथ ${totalQuestions}-प्रश्न वीडियो हल देखें।`
                       : `Watch timestamped ${totalQuestions}-question walkthroughs and exam-hall shortcuts on YouTube.`}
                 </p>
               </div>

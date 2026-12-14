@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { SITE_NAV } from '@/config/exams';
 import { ROUTES, examHubPath } from '@/config/routes';
 import {
   buildSectionBreakdownRows,
@@ -11,6 +12,7 @@ import {
   type SectionBreakdownRow,
 } from '@/lib/cbt';
 import { cbtCopy, t } from '@/lib/i18n';
+import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
 
@@ -53,6 +55,20 @@ function subjectBadgeClass(subjectKey: SectionBreakdownRow['subjectKey']): strin
   return 'bg-blue-100 text-blue-800';
 }
 
+function subjectBadgeLabel(subjectKey: SectionBreakdownRow['subjectKey'], hi: boolean): string {
+  if (!hi) return subjectKey;
+  if (subjectKey === 'gk') return 'सामान्य ज्ञान';
+  if (subjectKey === 'maths') return 'गणित';
+  if (subjectKey === 'reasoning') return 'तर्कशक्ति';
+  if (subjectKey === 'hindi') return 'हिंदी';
+  if (subjectKey === 'english') return 'अंग्रेज़ी';
+  return subjectKey;
+}
+
+function hasDevanagari(text: string): boolean {
+  return /[\u0900-\u097F]/.test(text);
+}
+
 export function CbtBlueprintLanding({
   paper,
   activeQuestions,
@@ -89,8 +105,14 @@ export function CbtBlueprintLanding({
     }
   }, [jsonModalOpen]);
 
+  const hi = lang === 'hi';
+  const showBlueprintJson = process.env.NEXT_PUBLIC_ENABLE_BLUEPRINT_JSON === '1';
   const breakdownRows = useMemo(
-    () => buildSectionBreakdownRows(sections, activeQuestions, test.durationSec, lang),
+    () =>
+      buildSectionBreakdownRows(sections, activeQuestions, test.durationSec, lang).map((row) => ({
+        ...row,
+        topics: lang === 'en' ? formatTopicTitleEn(row.topics) : row.topics,
+      })),
     [sections, activeQuestions, test.durationSec, lang],
   );
 
@@ -173,25 +195,45 @@ export function CbtBlueprintLanding({
   );
 
   const faqs = useMemo(
-    () => [
-      {
-        q: `What is the section-wise breakdown for ${test.titleEn}?`,
-        a: `This test covers ${breakdownRows.length} sections totaling ${totalQs} questions (${formatMarkNumber(test.totalMarks)} marks) in ${durationMin} minutes: ${breakdownRows.map((r) => `${r.name} (${r.qs} Qs)`).join(', ')}.`,
-      },
-      {
-        q: `How is negative marking calculated in ${test.examNameEn}?`,
-        a: `Each correct answer awards +${mcLabel} mark${test.marksCorrect === 1 ? '' : 's'}, each wrong answer deducts ${mwLabel} mark${test.marksWrong === 1 ? '' : 's'}, and unattempted questions carry zero penalty.`,
-      },
-      {
-        q: fixedLanguageLabel ? copy.fixedLanguageQuestion : copy.switchLanguageQuestion,
-        a: fixedLanguageLabel ?? copy.switchLanguageAnswer,
-      },
-      {
-        q: 'Do I need to register or verify an OTP to attempt this mock test?',
-        a: 'No. OpenMockTest.com is 100% Free and Zero-OTP. Your in-progress attempt auto-saves locally in your browser so a page reload never loses your answers.',
-      },
-    ],
-    [test, breakdownRows, totalQs, durationMin, mcLabel, mwLabel, copy, fixedLanguageLabel],
+    () =>
+      hi
+        ? [
+            {
+              q: `${testTitle} का अनुभाग-वार पैटर्न क्या है?`,
+              a: `इस प्रश्नपत्र में ${breakdownRows.length} अनुभाग, कुल ${totalQs} प्रश्न (${formatMarkNumber(test.totalMarks)} अंक) और ${durationMin} मिनट का समय है: ${breakdownRows.map((r) => `${r.name} (${r.qs} प्रश्न)`).join(', ')}।`,
+            },
+            {
+              q: `${examName} में नकारात्मक अंकन (Negative Marking) कैसे लागू होता है?`,
+              a: `प्रत्येक सही उत्तर पर +${mcLabel} अंक मिलता है, प्रत्येक गलत उत्तर पर ${mwLabel} अंक कटता है, और छोड़े गए प्रश्नों पर शून्य अंक मिलते हैं।`,
+            },
+            {
+              q: fixedLanguageLabel ? copy.fixedLanguageQuestion : copy.switchLanguageQuestion,
+              a: fixedLanguageLabel ?? copy.switchLanguageAnswer,
+            },
+            {
+              q: 'क्या इस मॉक टेस्ट को देने के लिए पंजीकरण या ओटीपी (OTP) ज़रूरी है?',
+              a: 'नहीं। OpenMockTest.com पूरी तरह निःशुल्क और बिना ओटीपी का प्लेटफॉर्म है। आपके उत्तर ब्राउज़र में अपने आप सहेजे जाते हैं ताकि पेज रीलोड करने पर प्रगति सुरक्षित रहे।',
+            },
+          ]
+        : [
+            {
+              q: `What is the section-wise breakdown for ${test.titleEn}?`,
+              a: `This test covers ${breakdownRows.length} sections totaling ${totalQs} questions (${formatMarkNumber(test.totalMarks)} marks) in ${durationMin} minutes: ${breakdownRows.map((r) => `${r.name} (${r.qs} Qs)`).join(', ')}.`,
+            },
+            {
+              q: `How is negative marking calculated in ${test.examNameEn}?`,
+              a: `Each correct answer awards +${mcLabel} mark${test.marksCorrect === 1 ? '' : 's'}, each wrong answer deducts ${mwLabel} mark${test.marksWrong === 1 ? '' : 's'}, and unattempted questions carry zero penalty.`,
+            },
+            {
+              q: fixedLanguageLabel ? copy.fixedLanguageQuestion : copy.switchLanguageQuestion,
+              a: fixedLanguageLabel ?? copy.switchLanguageAnswer,
+            },
+            {
+              q: 'Do I need to register or verify an OTP to attempt this mock test?',
+              a: 'No. OpenMockTest.com is 100% Free and Zero-OTP. Your in-progress attempt auto-saves locally in your browser so a page reload never loses your answers.',
+            },
+          ],
+    [hi, testTitle, examName, test, breakdownRows, totalQs, durationMin, mcLabel, mwLabel, copy, fixedLanguageLabel],
   );
 
   async function copyBlueprintJson() {
@@ -205,68 +247,66 @@ export function CbtBlueprintLanding({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-0 selection:bg-amber-400 selection:text-slate-950">
+    <div lang={lang} className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-0 selection:bg-amber-400 selection:text-slate-950">
       {/* 1. TOP NAVIGATION BAR */}
-      <SiteHeader brandHref={ROUTES.home} tagline="Zero-OTP Free CBT"
-        below={(
-        <div className="site-header-panel border-t">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 py-2 text-xs text-slate-400 sm:px-6 lg:px-8">
-            <Link href={ROUTES.home} prefetch={false} className="hover:text-white transition">
-              Home
-            </Link>
-            <span className="text-slate-600">›</span>
-            <Link
-              href={examHubPath(test.examSlug)}
-              prefetch={false}
-              className="hover:text-white transition"
-            >
-              {examName}
-            </Link>
-            <span className="text-slate-600">›</span>
-            <span className="font-semibold text-blue-200" aria-current="page">
-              {testTitle}
-            </span>
+      <SiteHeader
+        brandHref={ROUTES.home}
+        tagline={hi ? 'निःशुल्क • बिना ओटीपी CBT' : 'Zero-OTP Free CBT'}
+        below={
+          <div className="site-header-panel border-t">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 text-xs text-slate-300 sm:px-6 lg:px-8">
+              <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
+                <Link href={ROUTES.home} prefetch={false} className="hover:text-white transition">
+                  {hi ? 'होम' : 'Home'}
+                </Link>
+                <span className="text-slate-600">›</span>
+                <Link
+                  href={examHubPath(test.examSlug)}
+                  prefetch={false}
+                  className="hover:text-white transition"
+                >
+                  {examName}
+                </Link>
+                <span className="text-slate-600">›</span>
+                <span className="font-semibold text-blue-200" aria-current="page">
+                  {testTitle}
+                </span>
+              </div>
+              <nav className="hidden md:flex items-center gap-3 text-[11px] font-semibold" aria-label={hi ? 'परीक्षा अनुभाग लिंक' : 'Test Page Sections'}>
+                <a href="#blueprint-overview" className="text-slate-300 hover:text-white transition">
+                  {hi ? 'ब्लूप्रिंट' : 'Blueprint'}
+                </a>
+                <a href="#chapter-breakdown" className="text-slate-300 hover:text-white transition">
+                  {hi ? 'अनुभाग विवरण' : 'Section Breakdown'}
+                </a>
+                <a href="#instructions" className="text-slate-300 hover:text-white transition">
+                  {hi ? 'निर्देश' : 'Instructions'}
+                </a>
+                <a href="#faqs" className="text-slate-300 hover:text-white transition">
+                  {hi ? 'सामान्य प्रश्न' : 'FAQs'}
+                </a>
+              </nav>
+            </div>
           </div>
-        </div>
-        )}
+        }
       >
+        <nav className="hidden lg:flex items-center gap-1" aria-label={hi ? 'मुख्य नेविगेशन' : 'Main navigation'}>
+          {SITE_NAV.map(({ href, label }) => (
+            <Link key={href} href={href} prefetch={false} className="site-header-nav-link">
+              {t(lang, label)}
+            </Link>
+          ))}
+        </nav>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Test Page Sections">
-            <a
-              href="#blueprint-overview"
-              className="site-header-nav-link"
-            >
-              Blueprint
-            </a>
-            <a
-              href="#chapter-breakdown"
-              className="site-header-nav-link"
-            >
-              Section Breakdown
-            </a>
-            <a
-              href="#instructions"
-              className="site-header-nav-link"
-            >
-              Instructions
-            </a>
-            <a
-              href="#faqs"
-              className="site-header-nav-link"
-            >
-              FAQs
-            </a>
-          </nav>
-
-          <button
-            type="button"
-            data-launch-cbt
-            onClick={() => onLaunchCbt()}
-            className="site-header-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition"
-          >
-            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
-            <span aria-hidden="true">→</span>
-          </button>
+        <button
+          type="button"
+          data-launch-cbt
+          onClick={() => onLaunchCbt()}
+          className="site-header-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition"
+        >
+          <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
+          <span aria-hidden="true">→</span>
+        </button>
       </SiteHeader>
 
       <main id="main-content">
@@ -281,17 +321,20 @@ export function CbtBlueprintLanding({
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                    {test.sourceLabel ?? `${examName} Pattern`}
+                  <span
+                    lang={hi && test.sourceLabel && !hasDevanagari(test.sourceLabel) ? 'en' : undefined}
+                    className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300"
+                  >
+                    {test.sourceLabel ?? (hi ? `${examName} पैटर्न` : `${examName} Pattern`)}
                   </span>
                   <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                    100% Free • Zero OTP
+                    {hi ? '100% निःशुल्क • बिना ओटीपी' : '100% Free • Zero OTP'}
                   </span>
                   <span className="rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200">
                     {fixedLanguageLabel ?? (lang === 'en' ? 'Bilingual EN / HI' : copy.bilingual)}
                   </span>
                   <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-200">
-                    {test.startsAt ?? 'No Sectional Lock'}
+                    {test.startsAt ?? (hi ? 'कोई अनुभाग लॉक नहीं' : 'No Sectional Lock')}
                   </span>
                 </div>
 
@@ -303,42 +346,54 @@ export function CbtBlueprintLanding({
                 </h1>
 
                 <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-300">
-                  Mirrors the exact TCS-iON CBT pattern (
-                  <strong>
-                    {totalQs} Qs, {durationMin} Min, +{mcLabel} / -{mwLabel}, no sectional timer
-                  </strong>
-                  ). Every section and syllabus topic tested in this paper is listed below so you
-                  can plan your attempt and track chapter-level accuracy.
+                  {hi ? (
+                    <>
+                      वास्तविक <span lang="en">TCS-iON</span> CBT पैटर्न पर आधारित (
+                      <strong>
+                        {totalQs} प्रश्न, {durationMin} मिनट, +{mcLabel} / -{mwLabel}, कोई अनुभाग समय सीमा नहीं
+                      </strong>
+                      )। इस प्रश्नपत्र के सभी अनुभाग और पाठ्यक्रम विषय नीचे दिए गए हैं ताकि आप अपनी तैयारी और अध्याय-वार सटीकता ट्रैक कर सकें।
+                    </>
+                  ) : (
+                    <>
+                      Mirrors the exact TCS-iON CBT pattern (
+                      <strong>
+                        {totalQs} Qs, {durationMin} Min, +{mcLabel} / -{mwLabel}, no sectional timer
+                      </strong>
+                      ). Every section and syllabus topic tested in this paper is listed below so you
+                      can plan your attempt and track chapter-level accuracy.
+                    </>
+                  )}
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Questions
+                      {hi ? 'प्रश्न' : 'Questions'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-white tabular">
-                      {totalQs} Questions
+                      {hi ? `${totalQs} प्रश्न` : `${totalQs} Questions`}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Max Marks
+                      {hi ? 'अधिकतम अंक' : 'Max Marks'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-white tabular">
-                      {formatMarkNumber(test.totalMarks)} Marks
+                      {formatMarkNumber(test.totalMarks)} {hi ? 'अंक' : 'Marks'}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Duration
+                      {hi ? 'समय' : 'Duration'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-amber-300 tabular">
-                      {durationMin} Minutes
+                      {hi ? `${durationMin} मिनट` : `${durationMin} Minutes`}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Marking Scheme
+                      {hi ? 'अंकन योजना' : 'Marking Scheme'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-emerald-300 tabular">
                       +{mcLabel} / -{mwLabel}
@@ -346,15 +401,15 @@ export function CbtBlueprintLanding({
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Blueprint
+                      {hi ? 'ब्लूप्रिंट' : 'Blueprint'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-blue-300 tabular">
-                      {breakdownRows.length} Sections
+                      {breakdownRows.length} {hi ? 'अनुभाग' : 'Sections'}
                     </div>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Interface
+                      {hi ? 'माध्यम' : 'Interface'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-white">
                       {fixedLanguageLabel ?? 'EN / हिंदी'}
@@ -369,10 +424,10 @@ export function CbtBlueprintLanding({
                   <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
-                        Live Readiness Card
+                        {hi ? 'लाइव तैयारी कार्ड' : 'Live Readiness Card'}
                       </span>
                       <h2 className="mt-0.5 font-display text-lg font-bold text-white">
-                        Your Attempt Status
+                        {hi ? 'आपकी प्रयास स्थिति' : 'Your Attempt Status'}
                       </h2>
                     </div>
                     <span
@@ -386,10 +441,10 @@ export function CbtBlueprintLanding({
                       }
                     >
                       {hasInProgressAttempt
-                        ? 'In Progress'
+                        ? hi ? 'प्रगति पर' : 'In Progress'
                         : previousResult
-                          ? 'Completed'
-                          : 'Zero-OTP'}
+                          ? hi ? 'पूर्ण' : 'Completed'
+                          : hi ? 'बिना ओटीपी' : 'Zero-OTP'}
                     </span>
                   </div>
 
@@ -400,11 +455,12 @@ export function CbtBlueprintLanding({
                     {paperMismatch ? (
                       <div>
                         <div className="text-xs font-bold text-amber-300">
-                          Paper Updated Since Your Saved Attempt
+                          {hi ? 'पिछले प्रयास के बाद प्रश्नपत्र अपडेट हुआ' : 'Paper Updated Since Your Saved Attempt'}
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
-                          This paper&apos;s questions or timing changed. Start fresh to load the
-                          latest version cleanly.
+                          {hi
+                            ? 'इस प्रश्नपत्र के प्रश्न या समय बदल गए हैं। नवीनतम संस्करण लोड करने के लिए नया प्रयास शुरू करें।'
+                            : "This paper's questions or timing changed. Start fresh to load the latest version cleanly."}
                         </p>
                         <button
                           type="button"
@@ -418,14 +474,14 @@ export function CbtBlueprintLanding({
                       <div>
                         <div className="text-xs font-bold text-amber-300">
                           {inProgressExpired
-                            ? lang === 'hi'
+                            ? hi
                               ? 'समय समाप्त — उत्तर जमा करने के लिए तैयार'
                               : 'Time Expired — Saved Attempt Ready to Submit'
                             : copy.savedTitle}
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
                           {inProgressExpired
-                            ? lang === 'hi'
+                            ? hi
                               ? 'इस प्रयास का निर्धारित समय समाप्त हो चुका है। अपने सहेजे गए उत्तरों का स्कोर देखने के लिए नीचे क्लिक करें।'
                               : 'Your allotted exam clock reached 00:00. Resume to grade and view your saved responses immediately.'
                             : copy.savedBody}
@@ -435,23 +491,23 @@ export function CbtBlueprintLanding({
                       <div>
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-emerald-300">
-                            Last Score: {previousResult.score.toFixed(2)} /{' '}
+                            {hi ? 'पिछला स्कोर' : 'Last Score'}: {previousResult.score.toFixed(2)} /{' '}
                             {formatMarkNumber(previousResult.totalMarks)}
                           </span>
                           <span className="font-semibold text-amber-300 tabular">
-                            Accuracy: {previousResult.accuracy}%
+                            {hi ? 'सटीकता' : 'Accuracy'}: {previousResult.accuracy}%
                           </span>
                         </div>
                         <div className="mt-1.5 text-[11px] text-slate-300 tabular">
-                          Correct: <strong>{previousResult.correct}</strong> • Wrong:{' '}
-                          <strong>{previousResult.wrong}</strong> • Skipped:{' '}
-                          <strong>{previousResult.unattempted}</strong>
+                          {hi ? 'सही' : 'Correct'}: <strong>{previousResult.correct}</strong> •{' '}
+                          {hi ? 'गलत' : 'Wrong'}: <strong>{previousResult.wrong}</strong> •{' '}
+                          {hi ? 'छोड़े गए' : 'Skipped'}: <strong>{previousResult.unattempted}</strong>
                         </div>
                       </div>
                     ) : (
                       <>
                         <div className="text-xs font-semibold text-emerald-300">
-                          Not Attempted Yet — Zero OTP Instant Start
+                          {hi ? 'अभी तक प्रयास नहीं — बिना ओटीपी तुरंत शुरू करें' : 'Not Attempted Yet — Zero OTP Instant Start'}
                         </div>
                         <p className="mt-1 text-xs text-slate-300">
                           {fixedLanguageLabel ? copy.fixedLanguageLaunch : copy.bilingualLaunch}
@@ -481,7 +537,7 @@ export function CbtBlueprintLanding({
 
                   {hasPartDVariants && (
                     <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs">
-                      <span className="font-medium text-slate-300">Part D Subject:</span>
+                      <span className="font-medium text-slate-300">{hi ? 'भाग D विषय:' : 'Part D Subject:'}</span>
                       <div className="flex gap-1.5" role="group" aria-label="Part D language choice">
                         {(['hindi', 'english'] as const).map((choice) => {
                           const active = (partD ?? 'hindi') === choice;
@@ -497,7 +553,7 @@ export function CbtBlueprintLanding({
                                   : 'border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
                               }`}
                             >
-                              {choice === 'hindi' ? 'Hindi' : 'English'}
+                              {choice === 'hindi' ? (hi ? 'हिंदी' : 'Hindi') : (hi ? 'अंग्रेज़ी' : 'English')}
                             </button>
                           );
                         })}
@@ -523,7 +579,7 @@ export function CbtBlueprintLanding({
                       href="#chapter-breakdown"
                       className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-xs font-bold text-white transition hover:bg-white/10"
                     >
-                      <span>View Section &amp; Syllabus Breakdown</span>
+                      <span>{hi ? 'अनुभाग और पाठ्यक्रम विवरण देखें' : 'View Section & Syllabus Breakdown'}</span>
                       <span aria-hidden="true">↓</span>
                     </a>
                   </div>
@@ -541,28 +597,40 @@ export function CbtBlueprintLanding({
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                100% Transparent Test Blueprint • {breakdownRows.length} Sections
+                {hi
+                  ? `100% पारदर्शी टेस्ट ब्लूप्रिंट • ${breakdownRows.length} अनुभाग`
+                  : `100% Transparent Test Blueprint • ${breakdownRows.length} Sections`}
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                Section-Wise Pattern &amp; Syllabus Breakdown
+                {hi ? 'अनुभाग-वार पैटर्न एवं पाठ्यक्रम विवरण' : 'Section-Wise Pattern & Syllabus Breakdown'}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Exact distribution of all <strong>{totalQs} questions</strong> and{' '}
-                <strong>{durationMin} minutes</strong> across {breakdownRows.length} sections (
-                {breakdownRows.map((row) => row.name).join(', ')}). Click any section row below to
-                inspect covered syllabus topics.
+              <p className="mt-1 max-w-3xl text-sm text-slate-600">
+                {hi ? (
+                  <>
+                    सभी <strong>{totalQs} प्रश्नों</strong> और <strong>{durationMin} मिनटों</strong> का {breakdownRows.length} अनुभागों में सटीक विभाजन ({breakdownRows.map((row) => row.name).join(', ')})। पाठ्यक्रम विषय देखने के लिए किसी भी अनुभाग पर क्लिक करें।
+                  </>
+                ) : (
+                  <>
+                    Exact distribution of all <strong>{totalQs} questions</strong> and{' '}
+                    <strong>{durationMin} minutes</strong> across {breakdownRows.length} sections (
+                    {breakdownRows.map((row) => row.name).join(', ')}). Click any section row below to
+                    inspect covered syllabus topics.
+                  </>
+                )}
               </p>
             </div>
 
-            <button
-              id="open-json-btn"
-              type="button"
-              onClick={() => setJsonModalOpen(true)}
-              className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-sm transition hover:border-navy-900 hover:bg-slate-50"
-            >
-              <span className="font-mono text-amber-600">&lt;/&gt;</span>{' '}
-              <span>View Test Blueprint JSON</span>
-            </button>
+            {showBlueprintJson ? (
+              <button
+                id="open-json-btn"
+                type="button"
+                onClick={() => setJsonModalOpen(true)}
+                className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-sm transition hover:border-navy-900 hover:bg-slate-50"
+              >
+                <span className="font-mono text-amber-600">&lt;/&gt;</span>{' '}
+                <span>View Test Blueprint JSON</span>
+              </button>
+            ) : null}
           </div>
 
           {/* Visual Section Split Bar & Palette Rules Strip */}
@@ -570,9 +638,11 @@ export function CbtBlueprintLanding({
             <div className="lg:col-span-7 site-card p-5 shadow-sm">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                 <span>
-                  Section-Wise Question Split ({totalQs} Qs / {durationMin} Min)
+                  {hi
+                    ? `अनुभाग-वार प्रश्न विभाजन (${totalQs} प्रश्न / ${durationMin} मिनट)`
+                    : `Section-Wise Question Split (${totalQs} Qs / ${durationMin} Min)`}
                 </span>
-                <span className="tabular text-slate-500">No Sectional Lock</span>
+                <span className="tabular text-slate-500">{hi ? 'कोई अनुभाग लॉक नहीं' : 'No Sectional Lock'}</span>
               </div>
               <div className="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100">
                 {breakdownRows.map((row, idx) => (
@@ -597,7 +667,7 @@ export function CbtBlueprintLanding({
                         <span className="truncate">{row.name}</span>
                       </div>
                       <div className="mt-1 font-semibold text-slate-700 tabular">
-                        {row.qs} Qs ({row.pct}%) • {row.idealMin} min
+                        {row.qs} {hi ? 'प्रश्न' : 'Qs'} ({row.pct}%) • {row.idealMin} {hi ? 'मिनट' : 'min'}
                       </div>
                     </div>
                   );
@@ -608,9 +678,9 @@ export function CbtBlueprintLanding({
             {/* 5-State Palette Legend Card */}
             <div className="lg:col-span-5 site-card p-5 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                <span>CBT Question Palette Symbols</span>
+                <span>{hi ? 'CBT प्रश्न सूची प्रतीक' : 'CBT Question Palette Symbols'}</span>
                 <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] text-amber-800">
-                  5 Live States
+                  {hi ? '5 लाइव स्थितियाँ' : '5 Live States'}
                 </span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-700">
@@ -618,31 +688,31 @@ export function CbtBlueprintLanding({
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-emerald-500 font-bold text-white">
                     1
                   </span>
-                  <span>Answered</span>
+                  <span>{copy.answered}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-rose-500 font-bold text-white">
                     2
                   </span>
-                  <span>Not Answered</span>
+                  <span>{copy.not_answered}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-slate-300 bg-white font-bold text-slate-700">
                     3
                   </span>
-                  <span>Not Visited</span>
+                  <span>{copy.not_visited}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-violet-600 font-bold text-white">
                     4
                   </span>
-                  <span>Marked</span>
+                  <span>{copy.marked}</span>
                 </div>
                 <div className="col-span-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-violet-600 font-bold text-white ring-2 ring-emerald-400">
                     5
                   </span>
-                  <span>Answered &amp; Marked for Review (evaluated)</span>
+                  <span>{hi ? 'उत्तर दिया और समीक्षा के लिए चिह्नित (मूल्यांकित)' : 'Answered & Marked for Review (evaluated)'}</span>
                 </div>
               </div>
             </div>
@@ -651,9 +721,31 @@ export function CbtBlueprintLanding({
           {/* Interactive Filter Toolbar */}
           <div className="mt-6 site-card p-4 sm:p-5 shadow-sm">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-2" role="tablist">
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label={hi ? 'अनुभाग के अनुसार फ़िल्टर' : 'Filter by section'}
+                onKeyDown={(event) => {
+                  const keys = ['all', ...breakdownRows.map((row) => row.code)];
+                  const cur = keys.indexOf(sectionFilter);
+                  let next = -1;
+                  if (event.key === 'ArrowRight') next = (cur + 1) % keys.length;
+                  else if (event.key === 'ArrowLeft') next = (cur - 1 + keys.length) % keys.length;
+                  else if (event.key === 'Home') next = 0;
+                  else if (event.key === 'End') next = keys.length - 1;
+                  if (next < 0) return;
+                  event.preventDefault();
+                  const nextKey = keys[next]!;
+                  setSectionFilter(nextKey);
+                  const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+                  tabs[next]?.focus();
+                }}
+              >
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={sectionFilter === 'all'}
+                  tabIndex={sectionFilter === 'all' ? 0 : -1}
                   data-subj-tab="all"
                   onClick={() => setSectionFilter('all')}
                   className={
@@ -662,12 +754,15 @@ export function CbtBlueprintLanding({
                       : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
                   }
                 >
-                  All Sections ({totalQs} Qs)
+                  {hi ? `सभी अनुभाग (${totalQs} प्रश्न)` : `All Sections (${totalQs} Qs)`}
                 </button>
                 {breakdownRows.map((row) => (
                   <button
                     key={row.code}
                     type="button"
+                    role="tab"
+                    aria-selected={sectionFilter === row.code}
+                    tabIndex={sectionFilter === row.code ? 0 : -1}
                     data-subj-tab={row.code}
                     onClick={() => setSectionFilter(row.code)}
                     className={
@@ -685,16 +780,17 @@ export function CbtBlueprintLanding({
                 <input
                   id="chap-search"
                   type="text"
-                  aria-label="Search section or syllabus topic"
+                  aria-label={hi ? 'अनुभाग या पाठ्यक्रम विषय खोजें' : 'Search section or syllabus topic'}
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="Search section or syllabus topic..."
+                  placeholder={hi ? 'अनुभाग या विषय खोजें...' : 'Search section or syllabus topic...'}
                   className="w-full sm:w-64 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-900 outline-none focus:border-amber-500 focus:bg-white"
                 />
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     data-chip="all"
+                    aria-pressed={chipFilter === 'all'}
                     onClick={() => setChipFilter('all')}
                     className={
                       chipFilter === 'all'
@@ -702,11 +798,12 @@ export function CbtBlueprintLanding({
                         : 'chip-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-600'
                     }
                   >
-                    All
+                    {hi ? 'सभी' : 'All'}
                   </button>
                   <button
                     type="button"
                     data-chip="high"
+                    aria-pressed={chipFilter === 'high'}
                     onClick={() => setChipFilter('high')}
                     className={
                       chipFilter === 'high'
@@ -714,11 +811,12 @@ export function CbtBlueprintLanding({
                         : 'chip-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-600'
                     }
                   >
-                    High Weightage
+                    {hi ? 'अधिक वेटेज' : 'High Weightage'}
                   </button>
                   <button
                     type="button"
                     data-chip="multi"
+                    aria-pressed={chipFilter === 'multi'}
                     onClick={() => setChipFilter('multi')}
                     className={
                       chipFilter === 'multi'
@@ -726,7 +824,7 @@ export function CbtBlueprintLanding({
                         : 'chip-btn rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-600'
                     }
                   >
-                    Multi-Topic
+                    {hi ? 'बहु-विषय' : 'Multi-Topic'}
                   </button>
                 </div>
               </div>
@@ -737,20 +835,20 @@ export function CbtBlueprintLanding({
               <table className="site-table w-full text-left text-xs">
                 <thead className="border-y border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="px-3 py-3 font-bold">Section &amp; Part</th>
-                    <th className="px-3 py-3 font-bold">Qs Taken</th>
-                    <th className="px-3 py-3 font-bold">Q. Nos</th>
-                    <th className="px-3 py-3 font-bold">Max Marks</th>
-                    <th className="px-3 py-3 font-bold">Ideal Time</th>
-                    <th className="px-3 py-3 font-bold">Weightage</th>
-                    <th className="px-3 py-3 font-bold text-right">Details</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'अनुभाग और भाग' : 'Section & Part'}</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'प्रश्न' : 'Qs Taken'}</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'प्रश्न क्र.' : 'Q. Nos'}</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'अधिकतम अंक' : 'Max Marks'}</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'आदर्श समय' : 'Ideal Time'}</th>
+                    <th className="px-3 py-3 font-bold">{hi ? 'वेटेज' : 'Weightage'}</th>
+                    <th className="px-3 py-3 font-bold text-right">{hi ? 'विवरण' : 'Details'}</th>
                   </tr>
                 </thead>
                 <tbody id="chapter-tbody" className="divide-y divide-slate-100">
                   {filteredRows.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
-                        No sections match your filter.
+                        {hi ? 'आपके फ़िल्टर से कोई अनुभाग मेल नहीं खाता।' : 'No sections match your filter.'}
                       </td>
                     </tr>
                   ) : (
@@ -764,12 +862,12 @@ export function CbtBlueprintLanding({
                         >
                           <td className="px-3 py-3">
                             <div className="font-bold text-slate-900">
-                              Part {row.code}. {row.name}
+                              {hi ? `भाग ${row.code}. ${row.name}` : `Part ${row.code}. ${row.name}`}
                             </div>
                             <span
                               className={`mt-1 inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${subjectBadgeClass(row.subjectKey)}`}
                             >
-                              {row.subjectKey}
+                              {subjectBadgeLabel(row.subjectKey, hi)}
                             </span>
                             {isOpen && (
                               <div
@@ -777,22 +875,26 @@ export function CbtBlueprintLanding({
                                 className="mt-2.5 flex flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:flex-row sm:items-center"
                               >
                                 <div className="text-xs text-slate-800">
-                                  <strong className="text-[var(--site-navy)]">Syllabus Topics: </strong>
-                                  {row.topics}
+                                  <strong className="text-[var(--site-navy)]">
+                                    {hi ? 'पाठ्यक्रम विषय: ' : 'Syllabus Topics: '}
+                                  </strong>
+                                  <span lang={hi && !hasDevanagari(row.topics) ? 'en' : undefined}>
+                                    {row.topics}
+                                  </span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => onLaunchCbt(row.firstQuestionIndex)}
                                   className="shrink-0 rounded-xl bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
                                 >
-                                  Start at Q{row.firstQuestionIndex + 1} →
+                                  {hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} →`}
                                 </button>
                               </div>
                             )}
                           </td>
                           <td className="px-3 py-3 tabular">
                             <div className="font-extrabold text-slate-900">
-                              {row.qs} Q{row.qs === 1 ? '' : 's'}
+                              {hi ? `${row.qs} प्रश्न` : `${row.qs} Q${row.qs === 1 ? '' : 's'}`}
                             </div>
                             <div className="mt-1 h-1.5 w-16 rounded-full bg-slate-200">
                               <div
@@ -805,10 +907,10 @@ export function CbtBlueprintLanding({
                             {row.qRange}
                           </td>
                           <td className="px-3 py-3 font-mono font-bold text-slate-800 tabular">
-                            {formatMarkNumber(row.qs * test.marksCorrect)} M
+                            {formatMarkNumber(row.qs * test.marksCorrect)} {hi ? 'अंक' : 'M'}
                           </td>
                           <td className="px-3 py-3 font-semibold text-slate-700 tabular">
-                            {row.idealMin} min
+                            {row.idealMin} {hi ? 'मिनट' : 'min'}
                           </td>
                           <td className="px-3 py-3">
                             <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900">
@@ -823,7 +925,7 @@ export function CbtBlueprintLanding({
                               onClick={() => setExpandedCode(isOpen ? null : row.code)}
                               className="inline-flex items-center rounded-lg px-2 py-1 font-bold text-blue-700 hover:bg-blue-50 hover:text-blue-800"
                             >
-                              {isOpen ? 'Hide ▲' : 'Topics ▼'}
+                              {isOpen ? (hi ? 'छिपाएँ ▲' : 'Hide ▲') : (hi ? 'विषय ▼' : 'Topics ▼')}
                             </button>
                           </td>
                         </tr>
@@ -837,16 +939,16 @@ export function CbtBlueprintLanding({
                 >
                   <tr>
                     <td className="px-3 py-3">
-                      Filtered Sections: {filteredRows.length} / {breakdownRows.length}
+                      {hi ? `फ़िल्टर किए गए अनुभाग: ${filteredRows.length} / ${breakdownRows.length}` : `Filtered Sections: ${filteredRows.length} / ${breakdownRows.length}`}
                     </td>
-                    <td className="px-3 py-3 text-[var(--site-navy)]">{filteredTotalQs} Qs</td>
+                    <td className="px-3 py-3 text-[var(--site-navy)]">{filteredTotalQs} {hi ? 'प्रश्न' : 'Qs'}</td>
                     <td className="px-3 py-3">—</td>
                     <td className="px-3 py-3">
-                      {formatMarkNumber(filteredTotalQs * test.marksCorrect)} M
+                      {formatMarkNumber(filteredTotalQs * test.marksCorrect)} {hi ? 'अंक' : 'M'}
                     </td>
-                    <td className="px-3 py-3">{filteredTotalMin} min</td>
+                    <td className="px-3 py-3">{filteredTotalMin} {hi ? 'मिनट' : 'min'}</td>
                     <td colSpan={2} className="px-3 py-3 text-right text-emerald-700">
-                      100% Blueprint Verified
+                      {hi ? '100% सत्यापित ब्लूप्रिंट' : '100% Blueprint Verified'}
                     </td>
                   </tr>
                 </tfoot>
@@ -857,7 +959,7 @@ export function CbtBlueprintLanding({
             <div id="chapter-mobile-cards" className="mt-4 space-y-3 md:hidden">
               {filteredRows.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
-                  No sections match your filter.
+                  {hi ? 'आपके फ़िल्टर से कोई अनुभाग मेल नहीं खाता।' : 'No sections match your filter.'}
                 </div>
               ) : (
                 filteredRows.map((row) => (
@@ -870,32 +972,32 @@ export function CbtBlueprintLanding({
                         <span
                           className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${subjectBadgeClass(row.subjectKey)}`}
                         >
-                          {row.subjectKey}
+                          {subjectBadgeLabel(row.subjectKey, hi)}
                         </span>
                         <h3 className="mt-1 font-display text-sm font-bold text-slate-900">
-                          Part {row.code}. {row.name}
+                          {hi ? `भाग ${row.code}. ${row.name}` : `Part ${row.code}. ${row.name}`}
                         </h3>
                       </div>
                       <span className="shrink-0 rounded-lg bg-[var(--site-navy)] px-2.5 py-1 text-xs font-extrabold text-amber-300 tabular">
-                        {row.qs} Qs
+                        {row.qs} {hi ? 'प्रश्न' : 'Qs'}
                       </span>
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] tabular">
                       <span className="font-mono text-slate-500">{row.qRange}</span>
                       <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800">
-                        {formatMarkNumber(row.qs * test.marksCorrect)} M
+                        {formatMarkNumber(row.qs * test.marksCorrect)} {hi ? 'अंक' : 'M'}
                       </span>
-                      <span className="text-slate-600 font-semibold">⏱ {row.idealMin}m</span>
+                      <span className="text-slate-600 font-semibold">⏱ {row.idealMin}{hi ? 'मि' : 'm'}</span>
                     </div>
                     <div className="mt-2.5 border-t border-slate-200 pt-2 text-xs text-slate-700">
-                      <strong>Syllabus Topics:</strong> {row.topics}
+                      <strong>{hi ? 'पाठ्यक्रम विषय:' : 'Syllabus Topics:'}</strong> {row.topics}
                     </div>
                     <button
                       type="button"
                       onClick={() => onLaunchCbt(row.firstQuestionIndex)}
                       className="mt-3 min-h-[44px] w-full rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white"
                     >
-                      Start at Q{row.firstQuestionIndex + 1} in CBT →
+                      {hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} in CBT →`}
                     </button>
                   </div>
                 ))
@@ -906,9 +1008,9 @@ export function CbtBlueprintLanding({
               className="mt-4 rounded-2xl bg-[var(--site-navy)] p-4 text-xs text-white md:hidden tabular"
             >
               <div className="flex justify-between font-bold">
-                <span>Filtered: {filteredRows.length} Sections</span>
+                <span>{hi ? `फ़िल्टर: ${filteredRows.length} अनुभाग` : `Filtered: ${filteredRows.length} Sections`}</span>
                 <span className="text-amber-300">
-                  {filteredTotalQs} Qs • {filteredTotalMin} min
+                  {filteredTotalQs} {hi ? 'प्रश्न' : 'Qs'} • {filteredTotalMin} {hi ? 'मिनट' : 'min'}
                 </span>
               </div>
             </div>
@@ -924,10 +1026,10 @@ export function CbtBlueprintLanding({
             <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center">
               <div>
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                  CBT Exam Rules
+                  {hi ? 'CBT परीक्षा नियम' : 'CBT Exam Rules'}
                 </span>
                 <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
-                  CBT Instructions &amp; Scoring Strategy
+                  {hi ? 'परीक्षा निर्देश एवं अंकन रणनीति' : 'CBT Instructions & Scoring Strategy'}
                 </h2>
               </div>
               <button
@@ -936,38 +1038,66 @@ export function CbtBlueprintLanding({
                 onClick={() => onLaunchCbt()}
                 className="rounded-xl bg-[var(--site-navy)] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
               >
-                Launch CBT Interface →
+                {hi ? 'CBT इंटरफ़ेस शुरू करें →' : 'Launch CBT Interface →'}
               </button>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 text-xs leading-relaxed text-slate-600">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="font-display text-sm font-bold text-slate-900">
-                  1. Marking &amp; Penalty
+                  {hi ? '1. अंकन एवं नकारात्मक अंकन' : '1. Marking & Penalty'}
                 </div>
                 <p className="mt-1.5">
-                  <strong>+{mcLabel} mark</strong> for every correct answer,{' '}
-                  <strong>-{mwLabel} mark</strong> deducted for each wrong answer, and{' '}
-                  <strong>0 marks</strong> for unattempted questions.
+                  {hi ? (
+                    <>
+                      प्रत्येक सही उत्तर के लिए <strong>+{mcLabel} अंक</strong>, प्रत्येक गलत उत्तर पर{' '}
+                      <strong>-{mwLabel} अंक</strong> की कटौती और अनुत्तरित प्रश्नों पर{' '}
+                      <strong>0 अंक</strong>।
+                    </>
+                  ) : (
+                    <>
+                      <strong>+{mcLabel} mark</strong> for every correct answer,{' '}
+                      <strong>-{mwLabel} mark</strong> deducted for each wrong answer, and{' '}
+                      <strong>0 marks</strong> for unattempted questions.
+                    </>
+                  )}
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="font-display text-sm font-bold text-slate-900">
-                  2. Duration &amp; Free Navigation
+                  {hi ? '2. समय अवधि और मुक्त नेविगेशन' : '2. Duration & Free Navigation'}
                 </div>
                 <p className="mt-1.5">
-                  Total duration is <strong>{durationMin} minutes</strong>. There is{' '}
-                  <strong>no sectional timer</strong>—switch freely between all sections at any
-                  point during the exam.
+                  {hi ? (
+                    <>
+                      कुल अवधि <strong>{durationMin} मिनट</strong> है। इसमें{' '}
+                      <strong>कोई अनुभाग समय सीमा नहीं</strong> है—आप परीक्षा के दौरान किसी भी समय सभी अनुभागों के बीच स्वतंत्र रूप से जा सकते हैं।
+                    </>
+                  ) : (
+                    <>
+                      Total duration is <strong>{durationMin} minutes</strong>. There is{' '}
+                      <strong>no sectional timer</strong>—switch freely between all sections at any
+                      point during the exam.
+                    </>
+                  )}
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="font-display text-sm font-bold text-slate-900">
-                  3. Auto-Save &amp; Review Rules
+                  {hi ? '3. ऑटो-सेव एवं समीक्षा नियम' : '3. Auto-Save & Review Rules'}
                 </div>
                 <p className="mt-1.5">
-                  Responses save locally on every click. Questions marked as{' '}
-                  <strong>Answered &amp; Marked for Review</strong> are included in your final score.
+                  {hi ? (
+                    <>
+                      प्रत्येक क्लिक पर उत्तर आपके डिवाइस पर अपने आप सहेजे जाते हैं।{' '}
+                      <strong>उत्तर दिया और समीक्षा के लिए चिह्नित</strong> प्रश्नों को अंतिम स्कोर में जोड़ा जाता है।
+                    </>
+                  ) : (
+                    <>
+                      Responses save locally on every click. Questions marked as{' '}
+                      <strong>Answered &amp; Marked for Review</strong> are included in your final score.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -978,10 +1108,10 @@ export function CbtBlueprintLanding({
         <section id="faqs" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 scroll-mt-24">
           <div className="text-center">
             <span className="rounded-full bg-slate-200/70 px-3 py-1 text-xs font-bold text-slate-700">
-              Quick Answers
+              {hi ? 'त्वरित उत्तर' : 'Quick Answers'}
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Frequently Asked Questions
+              {hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
             </h2>
           </div>
           <div id="faq-container" className="mt-7 space-y-3">
@@ -1030,51 +1160,53 @@ export function CbtBlueprintLanding({
       </div>
 
       {/* MODAL: BLUEPRINT JSON VIEWER */}
-      <dialog
-        id="json-modal"
-        ref={jsonDialogRef}
-        onClose={() => setJsonModalOpen(false)}
-        onCancel={() => setJsonModalOpen(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setJsonModalOpen(false);
-        }}
-        className="fixed inset-0 m-0 h-dvh w-screen max-w-none max-h-none z-50 hidden open:flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
-        aria-modal="true"
-        aria-label="Test Blueprint JSON"
-      >
-        <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden site-card shadow-2xl fade-in">
-          <div className="flex items-center justify-between bg-[var(--site-navy)] px-5 py-3.5 text-white">
-            <div className="font-display text-sm font-bold">
-              OpenMockTest Blueprint JSON ({breakdownRows.length} Sections • {totalQs} Qs)
+      {showBlueprintJson ? (
+        <dialog
+          id="json-modal"
+          ref={jsonDialogRef}
+          onClose={() => setJsonModalOpen(false)}
+          onCancel={() => setJsonModalOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setJsonModalOpen(false);
+          }}
+          className="fixed inset-0 m-0 h-dvh w-screen max-w-none max-h-none z-50 hidden open:flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          aria-modal="true"
+          aria-label="Test Blueprint JSON"
+        >
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden site-card shadow-2xl fade-in">
+            <div className="flex items-center justify-between bg-[var(--site-navy)] px-5 py-3.5 text-white">
+              <div className="font-display text-sm font-bold">
+                OpenMockTest Blueprint JSON ({breakdownRows.length} Sections • {totalQs} Qs)
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  id="copy-json-btn"
+                  type="button"
+                  onClick={copyBlueprintJson}
+                  className="rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-amber-400"
+                >
+                  {copiedJson ? 'Copied!' : 'Copy JSON'}
+                </button>
+                <button
+                  id="close-json-btn"
+                  type="button"
+                  aria-label="Close Blueprint JSON"
+                  onClick={() => setJsonModalOpen(false)}
+                  className="rounded-lg border border-white/20 px-2.5 py-1 text-xs font-bold hover:bg-white/10"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                id="copy-json-btn"
-                type="button"
-                onClick={copyBlueprintJson}
-                className="rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-amber-400"
-              >
-                {copiedJson ? 'Copied!' : 'Copy JSON'}
-              </button>
-              <button
-                id="close-json-btn"
-                type="button"
-                aria-label="Close Blueprint JSON"
-                onClick={() => setJsonModalOpen(false)}
-                className="rounded-lg border border-white/20 px-2.5 py-1 text-xs font-bold hover:bg-white/10"
-              >
-                ✕
-              </button>
-            </div>
+            <pre
+              id="json-code-box"
+              className="flex-1 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words bg-slate-900 p-4 font-mono text-[11px] leading-relaxed text-emerald-300 thin-scroll"
+            >
+              {blueprintJson}
+            </pre>
           </div>
-          <pre
-            id="json-code-box"
-            className="flex-1 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words bg-slate-900 p-4 font-mono text-[11px] leading-relaxed text-emerald-300 thin-scroll"
-          >
-            {blueprintJson}
-          </pre>
-        </div>
-      </dialog>
+        </dialog>
+      ) : null}
     </div>
   );
 }

@@ -16,21 +16,34 @@ import { catalogCopy as c, hubCopy, legalPages } from '@/lib/i18n';
 import { HubHeader, HubFooter } from './HubShell';
 import { TestCard } from './TestCard';
 import { Ntpc } from './Ntpc';
+import { Explorer } from './Explorer';
+import { ContactReportForm } from './ContactReportForm';
 
 const shell = 'mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-6';
 const card = 'site-card p-5 sm:p-6 shadow-card space-y-4';
 const title = 'font-display text-2xl font-extrabold tracking-tight sm:text-3xl';
 type View = 'hub' | 'mock' | 'pyq';
 export type ExamProps = { params: Promise<{ examSlug: string }> };
-export function examMetadata(slug: string, view: View) {
+export async function examMetadata(slug: string, view: View) {
   const hub = EXAM_HUBS.find((h) => h.id === slug);
   if (!hub) notFound();
+  const counts = await getExamPublishedCounts();
+  const hasDbCounts = Object.keys(counts).length > 0;
+  const stat = counts[slug];
+  const viewCount = stat
+    ? view === 'hub'
+      ? stat.mocks + stat.pyqs + stat.drills
+      : view === 'mock'
+        ? stat.mocks
+        : stat.pyqs + stat.drills
+    : null;
+  const shouldIndex = !hasDbCounts || (viewCount !== null && viewCount > 0);
   const name = hub.name + ' ' + (view === 'hub' ? c.practice : c[view]);
   const canonical =
     view === 'hub' ? examHubPath(slug) : view === 'mock' ? examMockTestsPath(slug) : examPyqsPath(slug);
   return {
     ...buildPageMetadata({ title: name, description: name + ' • ' + hubCopy.free, path: canonical }),
-    robots: { index: true, follow: true },
+    robots: { index: shouldIndex, follow: true },
   };
 }
 function Schema({ slug, name }: { slug: string; name: string }) {
@@ -85,10 +98,17 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
     Boolean(first) || (view === 'pyq' && chapters.length > 0);
   const start = first ? testPath(first) : hasContent ? '#chapter-drills' : examHubPath('rrb-ntpc');
   const groups = ['full', 'pyq_shift', 'subject', 'pyq_subject'] as const;
+  const ctaLabel = first
+    ? view === 'mock'
+      ? hubCopy.startFreeCbt
+      : 'Practice Live PYQ'
+    : hasContent
+      ? 'Browse Chapter Drills'
+      : 'Live RRB NTPC';
   return (
     <>
       {schema}
-      <HubHeader tests={tests} start={start} />
+      <HubHeader tests={tests} start={start} ctaLabel={ctaLabel} />
       <main>
         <section className="hero-mesh text-white">
           <div className={shell}>
@@ -139,7 +159,15 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                   id={subject && view !== 'hub' ? 'subject-wise' : kind}
                 >
                   <h2 className="font-display text-xl font-bold">
-                    {c[kind]} ({rows.length > 0 ? rows.length : kind === 'pyq_subject' && chapters.length > 0 ? chapters.length : 0})
+                    {c[kind]} (
+                    {rows.length > 0
+                      ? kind === 'pyq_shift'
+                        ? `${new Set(rows.map((r) => r.slug.replace(/-(en|hi)$/, ''))).size} shifts · ${rows.length} papers`
+                        : rows.length
+                      : kind === 'pyq_subject' && chapters.length > 0
+                        ? chapters.length
+                        : 0}
+                    )
                   </h2>
                   {rows.length === 0 && kind === 'pyq_subject' && chapters.length > 0 ? (
                     <div id="chapter-drills" className="space-y-4">
@@ -167,18 +195,22 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                         ))}
                       </div>
                     </div>
+                  ) : kind === 'pyq_shift' && view === 'pyq' && rows.length > 24 ? (
+                    <Explorer tests={rows} />
                   ) : (
-                    rows.length === 0 && <p>{c.empty}</p>
+                    <>
+                      {rows.length === 0 && <p>{c.empty}</p>}
+                      <div
+                        className={
+                          view === 'hub' ? 'space-y-3' : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
+                        }
+                      >
+                        {(view === 'hub' ? rows.slice(0, 5) : rows).map((test) => (
+                          <TestCard test={test} key={test.slug} />
+                        ))}
+                      </div>
+                    </>
                   )}
-                  <div
-                    className={
-                      view === 'hub' ? 'space-y-3' : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
-                    }
-                  >
-                    {(view === 'hub' ? rows.slice(0, 5) : rows).map((test) => (
-                      <TestCard test={test} key={test.slug} />
-                    ))}
-                  </div>
                   {view === 'hub' && (
                     <a className="block font-bold text-blue-700" href={href}>
                       {hubCopy.view}
@@ -220,7 +252,10 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
   const counts = await getExamPublishedCounts();
   return (
     <>
-      <HubHeader start="#exams" />
+      <HubHeader
+        start={view === 'pyq' ? '#exams' : examHubPath('rrb-ntpc')}
+        ctaLabel={view === 'pyq' ? 'Browse Live PYQs' : 'Live RRB NTPC'}
+      />
       <main id="exams" className={shell}>
         <h1 className={title}>{c[view]}</h1>
         {groups.map((group) => (
@@ -229,14 +264,16 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {EXAM_HUBS.filter((h) => h.categoryLabel === group).map((h) => {
                 const stat = counts[h.id];
+                const shiftsCount = stat?.shifts ?? stat?.pyqs ?? 0;
+                const drillsCount = stat?.uniqueDrills ?? stat?.drills ?? 0;
                 const total = stat
                   ? view === 'pyq'
-                    ? stat.pyqs + stat.drills
+                    ? shiftsCount + drillsCount
                     : stat.mocks
                   : 0;
                 const badgeLabel =
-                  view === 'pyq' && stat && (stat.pyqs > 0 || stat.drills > 0)
-                    ? `${stat.pyqs} Shifts • ${stat.drills} Drills`
+                  view === 'pyq' && stat && (shiftsCount > 0 || drillsCount > 0)
+                    ? `${shiftsCount} ${shiftsCount === 1 ? 'Shift' : 'Shifts'} • ${drillsCount} ${drillsCount === 1 ? 'Drill' : 'Drills'}`
                     : total > 0
                       ? `${total} Live`
                       : 'Coming Soon';
@@ -285,6 +322,7 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
           <p className="max-w-3xl leading-relaxed">{body}</p>
           {page === 'contact' && (
             <div className="space-y-4 pt-2">
+              <ContactReportForm />
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
                 <h2 className="font-display font-bold text-slate-900">
                   Question Error &amp; Correction Checklist
@@ -304,7 +342,7 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
                   {(Object.entries(SOCIAL_ROUTES) as [SocialRouteKey, string][]).map(([key, href]) => (
                     <li key={key}>
                       <a
-                        className="inline-flex items-center rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-blue-700 hover:bg-blue-100"
+                        className="inline-flex items-center max-sm:min-h-[44px] rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-blue-700 hover:bg-blue-100"
                         href={href}
                       >
                         {channelLabels[key]} →
@@ -316,11 +354,59 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
             </div>
           )}
           {page === 'privacyPolicy' && (
-            <a className="block text-blue-700" href="https://policies.google.com/technologies/partner-sites">
-              {c.privacy}
-            </a>
+            <div className="space-y-4 pt-2 text-sm text-slate-700 max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Last updated: 14 December 2026 &bull; Privacy contact:{' '}
+                <a className="text-blue-700 underline" href="mailto:support@openmocktest.com">
+                  support@openmocktest.com
+                </a>
+              </p>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">1. Guest vs. Signed-In Data</h2>
+                <p>
+                  Guests can take every mock, shift paper, chapter drill, daily quiz, and typing drill with zero
+                  login, phone number, or OTP. Unsynced test progress and answers are stored locally in your
+                  browser storage, while submitted answers are graded on our server to return your scorecard.
+                </p>
+                <p>
+                  If you optionally sign in with Google, your account ID, display name, profile preferences, saved
+                  attempts, chapter accuracy statistics, and question bookmarks are stored in your account.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">2. Service Processors</h2>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>
+                    <strong>Cloudflare Workers &amp; R2:</strong> edge hosting, caching, and static exam assets.
+                  </li>
+                  <li>
+                    <strong>Supabase (PostgreSQL &amp; Auth):</strong> optional Google PKCE sign-in, session
+                    cookies, and saved attempt/bookmark storage.
+                  </li>
+                  <li>
+                    <strong>Google AdSense (when enabled):</strong> ad delivery and measurement cookies on non-CBT
+                    informational pages only (never inside timed test screens).
+                  </li>
+                </ul>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">3. Retention &amp; Deletion</h2>
+                <p>
+                  Guest data remains only in your browser and can be cleared anytime from browser settings.
+                  Signed-in users can permanently delete their account and saved records directly from Dashboard
+                  settings or by contacting{' '}
+                  <a className="text-blue-700 underline" href="mailto:support@openmocktest.com">
+                    support@openmocktest.com
+                  </a>
+                  .
+                </p>
+              </div>
+              <a className="block font-semibold text-blue-700" href="https://policies.google.com/technologies/partner-sites">
+                {c.privacy} →
+              </a>
+            </div>
           )}
-          <a className="block text-blue-700" href={ROUTES.home}>
+          <a className="flex w-fit items-center max-sm:min-h-[44px] text-blue-700" href={ROUTES.home}>
             {c.home}
           </a>
         </article>

@@ -1,17 +1,43 @@
-import { loadDailyQuiz, secondsUntilMidnightIst } from '@/server/daily-quiz';
+import { istDateString, loadDailyQuiz, secondsUntilMidnightIst } from '@/server/daily-quiz';
 import { fail, NO_STORE_HEADERS, ok } from '@/server/http';
+import { readPublicKvJson, writePublicKvJson } from '@/server/kv';
+import type { DailyQuizPayload } from '@/types/domain';
 
 export async function GET() {
   const now = new Date();
-  const quiz = await loadDailyQuiz(now);
+  const dateKey = istDateString(now);
+  const kvKey = `daily-quiz:v1:${dateKey}`;
+
+  const cached = await readPublicKvJson<DailyQuizPayload>(kvKey);
+  if (cached && cached.questions.length === 3) {
+    const ttl = secondsUntilMidnightIst(now);
+    return ok(cached, {
+      headers: {
+        'Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=60`,
+        'X-Quiz-Source': 'kv',
+      },
+    });
+  }
+
+  let quiz: DailyQuizPayload | null;
+  try {
+    quiz = await loadDailyQuiz(now);
+  } catch {
+    return fail(503, 'DAILY_QUIZ_UNAVAILABLE', 'Daily quiz is temporarily unavailable.', {
+      ...NO_STORE_HEADERS,
+      'Retry-After': '2',
+    });
+  }
   if (!quiz) {
     return fail(404, 'NO_DAILY_QUIZ', 'No daily quiz is scheduled for today.', NO_STORE_HEADERS);
   }
 
   const ttl = secondsUntilMidnightIst(now);
+  await writePublicKvJson(kvKey, quiz, Math.max(60, ttl));
   return ok(quiz, {
     headers: {
       'Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=60`,
+      'X-Quiz-Source': 'database',
     },
   });
 }

@@ -107,11 +107,17 @@ function deriveFallbackTestSummary(
   const marksCorrect =
     totalQuestions > 0 ? Number((totalMarks / totalQuestions).toFixed(2)) : 1;
 
+  const examLanguage = testSlug.endsWith('-hi')
+    ? 'hi'
+    : testSlug.endsWith('-en')
+      ? 'en'
+      : null;
+
   return {
     slug: testSlug,
     setSlug,
     examSlug,
-    language: null,
+    language: examLanguage,
     examNameEn,
     examNameHi: examNameEn,
     titleEn: titleCaseSlug(setSlug),
@@ -205,6 +211,14 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
       setLangInitialized(true);
     }
   }, [activeResult, langInitialized]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = lang;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [lang]);
 
   const fallbackTest = useMemo(
     () => deriveFallbackTestSummary(testSlug, activeResult),

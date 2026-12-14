@@ -1,9 +1,27 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { chapterPyqPath } from '@/config/routes';
 import { hubCopy as c, topics } from '@/lib/i18n';
+
+const SYLLABUS_TABS: (keyof typeof topics)[] = ['ga', 'math', 'reasoning'];
+
 export function Syllabus() {
   const [subject, setSubject] = useState<keyof typeof topics>('ga');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  function handleSubjectKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = SYLLABUS_TABS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    const nextSubject = SYLLABUS_TABS[nextIndex];
+    if (!nextSubject) return;
+    event.preventDefault();
+    select(nextSubject);
+    tabRefs.current[nextIndex]?.focus();
+  }
   useEffect(() => {
     function followSearch() {
       const key = location.hash.replace(/^#syllabus-/, '');
@@ -31,46 +49,33 @@ export function Syllabus() {
             {c.chapterWiseSyllabusExplorer}
           </h2>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            data-stab="ga"
-            onClick={() => select('ga')}
-            aria-pressed={subject === 'ga'}
-            className={
-              subject === 'ga'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-            }
-          >
-            {c.generalAwareness4050m}
-          </button>
-          <button
-            type="button"
-            data-stab="math"
-            onClick={() => select('math')}
-            aria-pressed={subject === 'math'}
-            className={
-              subject === 'math'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-            }
-          >
-            {c.mathematics3035m}
-          </button>
-          <button
-            type="button"
-            data-stab="reasoning"
-            onClick={() => select('reasoning')}
-            aria-pressed={subject === 'reasoning'}
-            className={
-              subject === 'reasoning'
-                ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-            }
-          >
-            {c.reasoning3035m}
-          </button>
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Syllabus subjects">
+          {[
+            { key: 'ga' as const, label: c.generalAwareness4050m },
+            { key: 'math' as const, label: c.mathematics3035m },
+            { key: 'reasoning' as const, label: c.reasoning3035m },
+          ].map((item, index) => (
+            <button
+              key={item.key}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              data-stab={item.key}
+              onClick={() => select(item.key)}
+              onKeyDown={(event) => handleSubjectKeyDown(event, index)}
+              aria-selected={subject === item.key}
+              tabIndex={subject === item.key ? 0 : -1}
+              className={
+                subject === item.key
+                  ? 'stab-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                  : 'stab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
+              }
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
 

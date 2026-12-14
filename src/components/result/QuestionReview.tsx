@@ -1,10 +1,11 @@
 'use client';
 import Image from 'next/image';
 import { useState } from 'react';
-import { API_ROUTES } from '@/config/routes';
+import { API_ROUTES, ROUTES } from '@/config/routes';
 import { RichText } from '@/components/RichText';
 import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
+import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { Lang, SolutionQuestion, TestSummary } from '@/types/domain';
 import { partLabel } from './ChapterTable';
 
@@ -172,7 +173,8 @@ function ReviewCard({
   const opts = (hi ? q.optionsHi ?? q.optionsEn : q.optionsEn ?? q.optionsHi) ?? [];
   const sol = hi ? q.explanationHi ?? q.explanationEn : q.explanationEn ?? q.explanationHi;
   const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn ?? q.passageHi;
-  const chap = hi ? q.chapterNameHi : q.chapterNameEn;
+  const chap = hi ? q.chapterNameHi : q.chapterNameEn ? formatTopicTitleEn(q.chapterNameEn) : null;
+  const reportHref = `${ROUTES.contact}?exam=${encodeURIComponent(test.examSlug)}&paper=${encodeURIComponent(test.slug)}&q=${index + 1}&lang=${lang}`;
   const kind = status(q);
   const pill =
     kind === 'right'
@@ -326,6 +328,14 @@ function ReviewCard({
         >
           {saved ? (hi ? 'सहेजा गया' : 'Bookmarked') : hi ? 'बुकमार्क' : 'Bookmark'}
         </button>
+        <a
+          href={reportHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors"
+        >
+          {hi ? 'त्रुटि रिपोर्ट करें' : 'Report Question'}
+        </a>
       </div>
     </article>
   );

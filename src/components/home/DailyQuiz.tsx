@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { practiceCopy as c } from '@/lib/i18n';
@@ -12,8 +12,9 @@ import { requestData, saveIfSignedIn } from './usePractice';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-const INITIAL_SHARE_HREF =
-  'https://wa.me/?text=I%20just%20tried%20the%20Daily%203-Question%20Rapid%20Quiz%20on%20OpenMockTest.com!%20Can%20you%20score%206%2F6%3F';
+const INITIAL_SHARE_HREF = `https://wa.me/?text=${encodeURIComponent(
+  `I just tried the Daily 3-Question Rapid Quiz (2 marks/Q) on OpenMockTest.com! Can you score 6/6? ${SITE_URL}${ROUTES.dailyQuiz}`,
+)}`;
 
 const DEFAULT_HEADLINE = 'Drill Completed!';
 const DEFAULT_HEADLINE_HI = 'अभ्यास पूर्ण हुआ!';
@@ -31,10 +32,19 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
         throw error;
       }
     },
-    retry: false,
+    retry: (failureCount, error) =>
+      failureCount < 2 && !(error instanceof Error && error.message === '404'),
     refetchOnMount: 'always',
   });
   const [attempt, setAttempt] = useState(0);
+  const [hi, setHi] = useState(false);
+  useEffect(() => {
+    if (!standalone) return;
+    document.documentElement.lang = hi ? 'hi' : 'en';
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [hi, standalone]);
   if (!quiz.data || quiz.data.questions.length !== 3)
     return (
       <div
@@ -45,7 +55,7 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
             <span className="w-2 h-2 rounded-full bg-blue-600" />
-            3 Questions • 6 Marks
+            3 Questions &bull; 2 Marks Each (6 Marks)
           </span>
           <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
           <p role="status" className="my-4 text-sm text-slate-600">
@@ -78,6 +88,8 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
       key={quiz.data.quizDate + '-' + attempt}
       questions={quiz.data.questions}
       standalone={standalone}
+      hi={hi}
+      onToggleHi={() => setHi((prev) => !prev)}
       reset={() => setAttempt((n) => n + 1)}
       reload={() => void quiz.refetch()}
     />
@@ -87,11 +99,15 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
 function QuizAttempt({
   questions,
   standalone,
+  hi,
+  onToggleHi,
   reset,
   reload,
 }: {
   questions: DailyQuizPayload['questions'];
   standalone: boolean;
+  hi: boolean;
+  onToggleHi: () => void;
   reset: () => void;
   reload: () => void;
 }) {
@@ -100,7 +116,6 @@ function QuizAttempt({
   const [busy, setBusy] = useState(false);
   const [finished, setFinished] = useState(false);
   const [message, setMessage] = useState('');
-  const [hi, setHi] = useState(false);
   const question = questions[index];
   if (!question) return null;
   const result = answers[index];
@@ -192,9 +207,15 @@ function QuizAttempt({
 
   const shareHref = finished
     ? `https://wa.me/?text=${encodeURIComponent(
-        `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: ${SITE_URL}${ROUTES.dailyQuiz}`,
+        hi
+          ? `मैंने OpenMockTest.com की Daily Rapid Quiz में ${marks}/6 अंक हासिल किए! मेरा स्कोर तोड़कर दिखाएं: ${SITE_URL}${ROUTES.dailyQuiz}`
+          : `I just scored ${marks}/6 in the Daily Rapid Quiz on OpenMockTest.com! Beat my score here: ${SITE_URL}${ROUTES.dailyQuiz}`,
       )}`
-    : INITIAL_SHARE_HREF;
+    : hi
+      ? `https://wa.me/?text=${encodeURIComponent(
+          `मैंने OpenMockTest.com पर Daily 3-प्रश्न Rapid Quiz (2 अंक/प्रश्न) हल की! क्या आप 6/6 स्कोर कर सकते हैं? ${SITE_URL}${ROUTES.dailyQuiz}`,
+        )}`
+      : INITIAL_SHARE_HREF;
 
   return (
     <div
@@ -209,7 +230,7 @@ function QuizAttempt({
               {hi ? 'दैनिक 3-प्रश्न रैपिड क्विज़' : c.quizTitle}
             </span>
             <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
-              {hi ? 'क्या आप आज 6 / 6 स्कोर कर सकते हैं?' : 'Can You Score 6 / 6 Today?'}
+              {hi ? 'क्या आप 6 / 6 स्कोर कर सकते हैं? (3 प्रश्न)' : 'Can You Score 6 / 6? (3 Qs)'}
             </h3>
           </div>
 
@@ -231,7 +252,7 @@ function QuizAttempt({
           <button
             type="button"
             aria-pressed={hi}
-            onClick={() => setHi(!hi)}
+            onClick={onToggleHi}
             className="mb-3 rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 max-sm:min-h-[44px] text-sm font-bold text-slate-800"
           >
             {hi ? 'हिंदी (EN में बदलें)' : 'EN / हिंदी'}

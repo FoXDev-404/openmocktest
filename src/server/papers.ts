@@ -6,7 +6,7 @@ import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { chapters, examSections, exams, mockTestQuestions, mockTests, questions } from '@/db/schema';
-import { formatIsoDatesHi } from '@/lib/question-prose';
+import { formatIsoDatesHi, formatTopicTitleEn } from '@/lib/question-prose';
 import { withDb } from '@/server/http';
 import type {
   ChapterLink,
@@ -236,17 +236,55 @@ export async function loadPublishedPaperFromDb(
     const sectionRows = await sectionsQuery;
     const questionRows = await questionsQuery;
     const previews = await loadResultPreviews(db, testRow.examId, slug);
-    const paperSections = testRow.kind === 'pyq_chapter'
-      ? sectionRows.flatMap((section) => {
-          const count = questionRows.filter((question) => question.sectionCode === section.code).length;
-          return count ? [{ ...section, questionCount: count, topicsEn: testRow.titleEn, topicsHi: testRow.titleHi }] : [];
-        })
-      : sectionRows;
+    const sectionTopicMap = new Map<string, { en: string[]; hi: string[] }>();
+    for (const row of questionRows) {
+      let entry = sectionTopicMap.get(row.sectionCode);
+      if (!entry) {
+        entry = { en: [], hi: [] };
+        sectionTopicMap.set(row.sectionCode, entry);
+      }
+      if (row.chapterNameEn) {
+        const formattedEn = formatTopicTitleEn(row.chapterNameEn);
+        if (!entry.en.includes(formattedEn)) entry.en.push(formattedEn);
+      }
+      if (row.chapterNameHi && row.chapterNameHi !== row.chapterNameEn) {
+        if (!entry.hi.includes(row.chapterNameHi)) entry.hi.push(row.chapterNameHi);
+      }
+    }
+    const paperSections =
+      testRow.kind === 'pyq_chapter'
+        ? sectionRows.flatMap((section) => {
+            const count = questionRows.filter((question) => question.sectionCode === section.code).length;
+            return count
+              ? [
+                  {
+                    ...section,
+                    questionCount: count,
+                    topicsEn: formatTopicTitleEn(testRow.titleEn),
+                    topicsHi: formatIsoDatesHi(testRow.titleHi),
+                  },
+                ]
+              : [];
+          })
+        : sectionRows.map((section) => {
+            const derived = sectionTopicMap.get(section.code);
+            return {
+              ...section,
+              topicsEn: derived && derived.en.length > 0 ? derived.en.join(', ') : section.topicsEn,
+              topicsHi:
+                derived && derived.hi.length > 0
+                  ? derived.hi.join(', ')
+                  : section.topicsHi === section.topicsEn && derived && derived.en.length > 0
+                    ? derived.en.join(', ')
+                    : section.topicsHi,
+            };
+          });
     const paperQuestions = testRow.kind === 'full' ? questionRows : questionRows.map((row) => {
       const { chapterNameEn, chapterNameHi, ...question } = row;
+      const formattedEn = chapterNameEn ? formatTopicTitleEn(chapterNameEn) : null;
       const nameHi = chapterNameHi === chapterNameEn ? null : chapterNameHi;
-      return chapterNameEn || nameHi
-        ? { ...question, topic: { nameEn: chapterNameEn, nameHi } }
+      return formattedEn || nameHi
+        ? { ...question, topic: { nameEn: formattedEn, nameHi } }
         : question;
     });
     return { ...buildPaperPayload(testRow, paperSections, paperQuestions), previews };
@@ -402,6 +440,16 @@ export type PublishedTestRouteInfo = {
   examSlug: string;
   setSlug: string;
   kind: MockTestKind;
+  language: 'en' | 'hi' | null;
+  examNameEn: string;
+  examNameHi: string;
+  titleEn: string;
+  titleHi: string;
+  totalQuestions: number;
+  totalMarks: string;
+  durationSec: number;
+  marksCorrect: string;
+  marksWrong: string;
 };
 
 async function fetchPublishedTestRouteInfo(
@@ -415,17 +463,31 @@ async function fetchPublishedTestRouteInfo(
         examSlug: exams.slug,
         setSlug: mockTests.setSlug,
         kind: mockTests.kind,
+        language: mockTests.language,
+        examNameEn: exams.nameEn,
+        examNameHi: exams.nameHi,
+        titleEn: mockTests.titleEn,
+        titleHi: mockTests.titleHi,
+        totalQuestions: mockTests.totalQuestions,
+        totalMarks: mockTests.totalMarks,
+        durationSec: mockTests.durationSec,
+        marksCorrect: mockTests.marksCorrect,
+        marksWrong: mockTests.marksWrong,
       })
       .from(mockTests)
       .innerJoin(exams, eq(mockTests.examId, exams.id))
       .where(and(eq(mockTests.slug, slug), eq(mockTests.isPublished, true), eq(exams.isActive, true)));
-    return row ?? null;
+    if (!row) return null;
+    return {
+      ...row,
+      titleHi: formatIsoDatesHi(row.titleHi),
+    };
   }, dbOverride);
 }
 
 const readPublishedTestRouteInfo = unstable_cache(
   async (slug: string) => fetchPublishedTestRouteInfo(slug),
-  ['published-test-route-info'],
+  ['published-test-route-info-v2'],
   { tags: ['catalog'], revalidate: 3600 },
 );
 

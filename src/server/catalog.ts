@@ -5,7 +5,7 @@ import { and, asc, desc, eq, inArray, ne, notLike, or, sql } from 'drizzle-orm';
 import { exams, examSections, mockTests } from '@/db/schema';
 import { hasDatabaseConfig } from '@/db';
 import { EXAM_HUBS } from '@/config/exams';
-import { formatIsoDatesHi } from '@/lib/question-prose';
+import { formatIsoDatesHi, formatTopicTitleEn } from '@/lib/question-prose';
 import { readPublicKvJson, writePublicKvJson } from '@/server/public-paper-cache';
 import { withDb } from './http';
 
@@ -18,11 +18,21 @@ export function resolveChapterSlugAlias(chapterSlug: string): string {
 }
 
 function catalogKvKey(slug: string) {
-  return `catalog:v1:${slug}`;
+  return `catalog:v2:${slug}`;
 }
 
 function chaptersKvKey(slug: string) {
-  return `chapters:v1:${slug}`;
+  return `chapters:v2:${slug}`;
+}
+
+function parseShiftSortKey(slug: string): { date: string; shift: number; langOrder: number } {
+  const match = /(\d{4}-\d{2}-\d{2})-shift-(\d+)-(en|hi)$/.exec(slug);
+  if (!match) return { date: '', shift: 99, langOrder: 9 };
+  return {
+    date: match[1] ?? '',
+    shift: Number(match[2] ?? '99'),
+    langOrder: match[3] === 'en' ? 0 : 1,
+  };
 }
 
 export type ChapterDirectoryEntry = {
@@ -80,14 +90,29 @@ async function fetchExamFromDb(slug: string, chapterSlug?: string) {
     // Run queries sequentially over max:1 Supavisor connections to avoid postgres.js pipelining stalls.
     const sections = await sectionsQuery;
     const tests = await testsQuery;
+    const sortedTests = tests
+      .map((test) => ({
+        ...test,
+        titleEn: test.kind === 'pyq_chapter' ? formatTopicTitleEn(test.titleEn) : test.titleEn,
+        titleHi: formatIsoDatesHi(test.titleHi),
+        examSlug: slug,
+      }))
+      .sort((a, b) => {
+        const ka = parseShiftSortKey(a.slug);
+        const kb = parseShiftSortKey(b.slug);
+        if (ka.date && kb.date) {
+          if (ka.date !== kb.date) return kb.date.localeCompare(ka.date);
+          if (ka.shift !== kb.shift) return ka.shift - kb.shift;
+          if (ka.langOrder !== kb.langOrder) return ka.langOrder - kb.langOrder;
+        } else if (ka.date !== kb.date) {
+          return ka.date ? -1 : 1;
+        }
+        return a.slug.localeCompare(b.slug);
+      });
     return {
       exam,
       sections,
-      tests: tests.map((test) => ({
-        ...test,
-        titleHi: formatIsoDatesHi(test.titleHi),
-        examSlug: slug,
-      })),
+      tests: sortedTests,
     };
   });
 }
@@ -149,13 +174,13 @@ async function fetchChapterDirectoriesFromDb(slug: string): Promise<ChapterDirec
         if (!existing.languages.includes(lang)) existing.languages.push(lang);
         if (row.totalQuestions > existing.totalQuestions) existing.totalQuestions = row.totalQuestions;
         if (lang === 'en') {
-          existing.titleEn = row.titleEn;
+          existing.titleEn = formatTopicTitleEn(row.titleEn);
           existing.titleHi = formatIsoDatesHi(row.titleHi);
         }
       } else {
         map.set(baseSlug, {
           chapterSlug: baseSlug,
-          titleEn: row.titleEn,
+          titleEn: formatTopicTitleEn(row.titleEn),
           titleHi: formatIsoDatesHi(row.titleHi),
           totalQuestions: row.totalQuestions,
           languages: [lang],
@@ -193,6 +218,8 @@ export type ExamCountSummary = {
   mocks: number;
   pyqs: number;
   drills: number;
+  shifts: number;
+  uniqueDrills: number;
 };
 
 async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCountSummary>> {
@@ -202,6 +229,7 @@ async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCoun
         examSlug: exams.slug,
         kind: mockTests.kind,
         total: sql<number>`count(*)::int`,
+        uniqueTotal: sql<number>`count(distinct regexp_replace(${mockTests.slug}, '-(en|hi)$', ''))::int`,
       })
       .from(mockTests)
       .innerJoin(exams, eq(mockTests.examId, exams.id))
@@ -210,11 +238,19 @@ async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCoun
 
     const summary: Record<string, ExamCountSummary> = {};
     for (const row of rows) {
-      const entry = summary[row.examSlug] ?? { mocks: 0, pyqs: 0, drills: 0 };
+      const entry = summary[row.examSlug] ?? {
+        mocks: 0,
+        pyqs: 0,
+        drills: 0,
+        shifts: 0,
+        uniqueDrills: 0,
+      };
       if (row.kind === 'pyq_shift' || row.kind === 'pyq_subject') {
         entry.pyqs += row.total;
+        entry.shifts += row.uniqueTotal;
       } else if (row.kind === 'pyq_chapter') {
         entry.drills += row.total;
+        entry.uniqueDrills += row.uniqueTotal;
       } else {
         entry.mocks += row.total;
       }
@@ -226,13 +262,13 @@ async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCoun
 
 const readExamPublishedCounts = unstable_cache(
   async () => {
-    const cached = await readPublicKvJson<Record<string, ExamCountSummary>>('exam-counts:v1');
+    const cached = await readPublicKvJson<Record<string, ExamCountSummary>>('exam-counts:v2');
     if (cached) return cached;
     const result = await fetchExamPublishedCountsFromDb();
-    await writePublicKvJson('exam-counts:v1', result, 3600);
+    await writePublicKvJson('exam-counts:v2', result, 3600);
     return result;
   },
-  ['exam-published-counts'],
+  ['exam-published-counts-v2'],
   { tags: ['catalog'], revalidate: 3600 },
 );
 

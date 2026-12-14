@@ -29,7 +29,7 @@ export const HOME_FAQS: readonly HomeFaq[] = [
   {
     question: '5. Can I download my scorecard or access previous year papers?',
     answer:
-      'Yes. After submitting any mock test, you can download a clean 1-click PNG scorecard to track progress or share with study partners, and every exam hub includes shift-wise previous year question papers.',
+      'Yes. After submitting any test, you can download a clean 1-click PNG scorecard to track progress or share with study partners. RRB NTPC shift-wise PYQs and chapter drills are live today, with SSC, Police, and Banking hubs rolling out next.',
   },
 ];
 
