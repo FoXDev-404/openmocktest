@@ -226,3 +226,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - **Paper API serves the KV string verbatim on a cache hit:** `GET /api/mocks/[slug]/paper` no longer parses and re-stringifies the ~68 KB payload per request. It wraps the stored KV string in the same `{ok:true,data}` envelope and hashes the raw string for the ETag, which is byte-identical to the previous object-path ETag. Response shape, cache headers, 304 handling, and error responses are unchanged.
 - **Integrity guard:** the raw path requires the requested test slug to appear verbatim in the stored JSON. KV entries are only written by `refreshPublicPaper` (keyed by the loaded paper's own slug), so a mismatch indicates corruption and falls back to the validated database path.
+
+## 16 December 2026 - Wave 0b chapters (Workers Free)
+
+- **Chapter drill pages are prerendered (946 pages):** both NTPC chapter routes now emit `generateStaticParams` from `getChapterDirectories('rrb-ntpc')` and are served through cache interception instead of a 42.5 ms render. Content is frozen at build time, like the earlier Wave 0 changes.
+- **Build-host constraint:** generating the full 1,155 pages OOMs/aborts on the 8 GB build host at the default static-generation concurrency of 2. This host must build with `NEXT_BUILD_CONCURRENCY=1`; the committed default remains 2 for larger builders.

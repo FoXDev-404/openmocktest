@@ -177,3 +177,20 @@
 - **Not measured:** per-route CPU — Cloudflare analytics returned empty sets for the deploy window (same ingestion flakiness as 0a). The improvement rests on removing parse/stringify from the hot path; a measured under-10 ms figure remains outstanding.
 
 **Still open.** Chapter pages (needs a ≥16 GB builder), `/login/` (83.1 ms), generic non-NTPC CBT routes, and the apex-domain DNS move.
+
+### Wave 0b (chapters) · 16 December 2026 · Chapter pages prerendered (local + deployed)
+
+**What changed.**
+
+- `ntpcChapterStaticParams()` in `src/server/static-params.ts` — enumerates the 473 chapter slugs from `getChapterDirectories('rrb-ntpc')` (base catalog slug; the track names are rejected by the catalog guard).
+- Both NTPC chapter routes (`rrb-ntpc-{graduate,undergraduate}/chapter/[chapterSlug]`) prerender those slugs: 946 pages. Full build is now 1,155 pages.
+
+**Build note.** The full build aborted (SIGABRT/heap OOM) on this 8 GB host at the committed concurrency of 2; it succeeded with `NEXT_BUILD_CONCURRENCY=1` (1.8 min, 1,126 APP_PAGE entries, 138.2 MB cache). Builds on this host must use concurrency 1.
+
+**Post-deploy verification (production, version `e7435159-0673-47a8-b935-58380167421e`).**
+
+- 17/17 probed routes cache-intercepted, chapters on both tracks included (previously DYNAMIC).
+- Identical 111-URL sweep: **0 5xx**; chapters 3/3, paper detail 82/82, login 1/1. Only expected 404s remain. Evidence: `qa-audit/evidence/wave0/wave0b-chapters-postdeploy.md`.
+- Unit 179/179, lint 0 errors, typecheck 0.
+
+**Still open.** `/login/` and generic non-NTPC CBT routes remain dynamic (pass under current headroom); apex-domain DNS move to Cloudflare.

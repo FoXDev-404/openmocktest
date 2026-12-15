@@ -1,5 +1,6 @@
 import 'server-only';
 import { loadTrackCatalogData } from '@/server/ntpc-graduate';
+import { getChapterDirectories } from '@/server/catalog';
 import type { NtpcTrack } from '@/lib/ntpc-slugs';
 
 /**
@@ -25,4 +26,17 @@ export async function ntpcPaperStaticParams(
   const bundle = await loadTrackCatalogData(track);
   const items = kind === 'pyq' ? bundle.shifts : bundle.mocks;
   return items.map((item) => ({ slug: item.baseSlug }));
+}
+
+/**
+ * Prerender inputs for the NTPC chapter drill routes.
+ *
+ * Both NTPC tracks resolve to the same catalog exam, so the same chapter slugs
+ * are prerendered once per track route. Note the argument is the catalog exam
+ * slug, not the track: `getChapterDirectories` validates against the catalog
+ * slug list, so passing `'graduate'` silently yields an empty list.
+ */
+export async function ntpcChapterStaticParams(): Promise<Array<{ chapterSlug: string }>> {
+  const chapters = await getChapterDirectories('rrb-ntpc');
+  return chapters.map((chapter) => ({ chapterSlug: chapter.chapterSlug }));
 }
