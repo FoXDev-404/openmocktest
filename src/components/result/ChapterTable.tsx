@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { chapterPyqPath } from '@/config/routes';
+import { chapterPyqPath, resolvePublicExamHubSlug } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
@@ -547,7 +547,8 @@ function ChapterRow({
   const other = lang === 'hi' ? formattedEn : r.nameHi;
   const secondary = primary !== other ? other : '';
   const link = result.chapterLinks?.[r.chapterSlug];
-  const practice = link?.drill_url ?? chapterPyqPath(test.examSlug, r.chapterSlug);
+  const publicHubSlug = resolvePublicExamHubSlug(test.examSlug, test.slug);
+  const practice = link?.drill_url ?? chapterPyqPath(publicHubSlug, r.chapterSlug);
   const sec = link?.yt_t;
   const timestamp =
     sec === undefined

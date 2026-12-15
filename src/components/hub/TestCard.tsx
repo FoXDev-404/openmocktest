@@ -12,7 +12,7 @@ export function TestCard({ test }: { test: CatalogTest }) {
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-lg bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold text-blue-700">
-            {test.kind === 'full' && test.examSlug === 'rrb-ntpc'
+            {test.kind === 'full' && /^rrb-ntpc(-|$)/.test(test.examSlug)
               ? group(test) === 'cbt1'
                 ? l.cbt1
                 : l.cbt2

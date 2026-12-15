@@ -15,7 +15,6 @@ import { getChapterDirectories, getExam, getExamPublishedCounts } from '@/server
 import { catalogCopy as c, hubCopy, legalPages } from '@/lib/i18n';
 import { HubHeader, HubFooter } from './HubShell';
 import { TestCard } from './TestCard';
-import { Ntpc } from './Ntpc';
 import { Explorer } from './Explorer';
 import { ContactReportForm } from './ContactReportForm';
 
@@ -57,18 +56,6 @@ function Schema({ slug, name }: { slug: string; name: string }) {
         { '@type': 'ListItem', position: 2, name, item: url.href },
       ],
     },
-    ...(slug === 'rrb-ntpc'
-      ? [
-          {
-            '@type': 'FAQPage',
-            mainEntity: hubCopy.faq.map(([name, text]) => ({
-              '@type': 'Question',
-              name,
-              acceptedAnswer: { '@type': 'Answer', text },
-            })),
-          },
-        ]
-      : []),
   ];
   return (
     <script type="application/ld+json">
@@ -84,19 +71,12 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
   const tests = catalog?.tests ?? [];
   const name = catalog?.exam.nameEn ?? hub.name;
   const schema = view === 'hub' ? <Schema slug={slug} name={name} /> : null;
-  if (view === 'hub' && slug === 'rrb-ntpc')
-    return (
-      <>
-        {schema}
-        <Ntpc tests={tests} />
-      </>
-    );
   const first = tests.find(
     (t) => t.isFree && (view === 'hub' || (view === 'mock') === !t.kind.startsWith('pyq')),
   );
   const hasContent =
     Boolean(first) || (view === 'pyq' && chapters.length > 0);
-  const start = first ? testPath(first) : hasContent ? '#chapter-drills' : examHubPath('rrb-ntpc');
+  const start = first ? testPath(first) : hasContent ? '#chapter-drills' : ROUTES.rrbNtpcGraduate;
   const groups = ['full', 'pyq_shift', 'subject', 'pyq_subject'] as const;
   const ctaLabel = first
     ? view === 'mock'
@@ -132,7 +112,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                 </span>
                 <span>Papers for this exam are being prepared.</span>
                 <a
-                  href={examHubPath('rrb-ntpc')}
+                  href={ROUTES.rrbNtpcGraduate}
                   className="font-bold text-white underline underline-offset-2 hover:text-amber-200"
                 >
                   Practice Live RRB NTPC Papers →
@@ -253,7 +233,7 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
   return (
     <>
       <HubHeader
-        start={view === 'pyq' ? '#exams' : examHubPath('rrb-ntpc')}
+        start={view === 'pyq' ? '#exams' : ROUTES.rrbNtpcGraduate}
         ctaLabel={view === 'pyq' ? 'Browse Live PYQs' : 'Live RRB NTPC'}
       />
       <main id="exams" className={shell}>

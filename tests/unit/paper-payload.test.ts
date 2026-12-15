@@ -207,6 +207,7 @@ describe('gradeAndBuild', () => {
   const samplePaper: GradingPaper = {
     testId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     testSlug: 'ssc-gd-full-practice-set-1',
+    durationSec: 600,
     marksCorrect: 2,
     marksWrong: 0.25,
     totalMarks: 4,
@@ -280,6 +281,15 @@ describe('gradeAndBuild', () => {
     ],
   };
 
+  it('caps elapsed time at the configured paper duration after a delayed submission', () => {
+    const result = gradeAndBuild({
+      paper: samplePaper, lang: 'en', partD: 'english', responses: {}, timeTakenSec: 7200, buckets: [],
+    });
+    expect(result).toMatchObject({
+      ok: true, data: { clampedTimeTakenSec: 600, response: { timeTakenSec: 600 } },
+    });
+  });
+
   it('requires partD when the paper has Part D variants and filters questions accordingly', () => {
     const missing = gradeAndBuild({
       paper: samplePaper,
@@ -296,7 +306,7 @@ describe('gradeAndBuild', () => {
       lang: 'hi',
       partD: 'hindi',
       responses: {
-        '11111111-1111-4111-8111-111111111111': { sel: 0, t: 10, m: false },
+        '11111111-1111-4111-8111-111111111111': { sel: 0, t: 10, m: true },
         '22222222-2222-4222-8222-222222222222': { sel: 0, t: 15, m: false },
         '33333333-3333-4333-8333-333333333333': { sel: 2, t: 20, m: false },
       },
@@ -306,6 +316,7 @@ describe('gradeAndBuild', () => {
     expect(hindi.ok).toBe(true);
     if (!hindi.ok) throw new Error('Expected grading to succeed.');
     expect(hindi.data.response.score).toBe(1.75);
+    expect(hindi.data.response.solutions.map((q) => q.markedForReview)).toEqual([true, false]);
     expect(hindi.data.response.solutions.map((q) => q.externalId)).toEqual(['q1', 'q2']);
     expect(Object.keys(hindi.data.normalizedResponses)).toEqual([
       '11111111-1111-4111-8111-111111111111',

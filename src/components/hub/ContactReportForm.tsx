@@ -1,77 +1,51 @@
 'use client';
 
-import { Suspense, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Suspense, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
 
-const SUPPORT_EMAIL = 'support@openmocktest.com';
-
-const ISSUE_TYPES = [
-  'Incorrect Answer Key',
-  'Option / Question Typo',
-  'Hindi / English Translation Issue',
-  'Missing / Unclear Diagram',
-  'Other Feedback',
-] as const;
+import {
+  buildQuestionReport, issueTypes as ISSUE_TYPES, reportContext, supportEmail as SUPPORT_EMAIL,
+} from '@/lib/question-report';
 
 function ReportFormInner() {
   const params = useSearchParams();
-  const [exam, setExam] = useState(params.get('exam') ?? 'rrb-ntpc');
-  const [paper, setPaper] = useState(params.get('paper') ?? '');
-  const [questionNo, setQuestionNo] = useState(params.get('q') ?? '');
-  const [lang, setLang] = useState(params.get('lang') === 'hi' ? 'hi' : 'en');
+  return <ReportFields key={params.toString()} context={reportContext(params)} />;
+}
+
+function ReportFields({ context }: { context: ReturnType<typeof reportContext> }) {
+  const [exam, setExam] = useState(context.exam);
+  const [paper, setPaper] = useState(context.paper);
+  const [questionNo, setQuestionNo] = useState(context.questionNo);
+  const [lang, setLang] = useState(context.lang);
   const [issueType, setIssueType] = useState<string>(ISSUE_TYPES[0]);
   const [details, setDetails] = useState('');
-  const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    const qExam = params.get('exam');
-    const qPaper = params.get('paper');
-    const qNum = params.get('q');
-    const qLang = params.get('lang');
-    if (qExam) setExam(qExam);
-    if (qPaper) setPaper(qPaper);
-    if (qNum) setQuestionNo(qNum);
-    if (qLang === 'hi' || qLang === 'en') setLang(qLang);
-  }, [params]);
-
-  const examName = useMemo(
-    () => EXAM_HUBS.find((h) => h.id === exam)?.name ?? (exam || 'General'),
-    [exam],
-  );
-
-  const summaryText = useMemo(() => {
-    const lines = [
-      `Exam: ${examName}`,
-      `Paper / Shift: ${paper.trim() || 'Not specified'}`,
-      `Question #: ${questionNo.trim() || 'Not specified'}`,
-      `Language: ${lang === 'hi' ? 'Hindi (हिंदी)' : 'English'}`,
-      `Issue: ${issueType}`,
-      `Details: ${details.trim() || 'Please specify what looks wrong and the expected answer.'}`,
-    ];
-    return lines.join('\n');
-  }, [examName, paper, questionNo, lang, issueType, details]);
-
-  const mailtoHref = useMemo(() => {
-    const subject = `[OpenMockTest Correction] ${examName}${questionNo.trim() ? ` - Q${questionNo.trim()}` : ''} (${issueType})`;
-    return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
-  }, [examName, questionNo, issueType, summaryText]);
+  const [status, setStatus] = useState('');
+  const [opened, setOpened] = useState('');
+  const report = buildQuestionReport({ exam, paper, questionNo, lang, issueType, details }, context);
+  const duplicate = !!report && report.summary === opened;
+  const validation = exam === 'other'
+    ? 'Describe the issue and use a positive question number if provided.'
+    : 'Enter the paper and a question number between 1 and 9999.';
 
   async function handleCopy() {
+    if (!report) return setStatus(validation);
     try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      await navigator.clipboard.writeText(report.summary);
+      setStatus('Copied. Paste the report into your email to ' + SUPPORT_EMAIL + '.');
     } catch {
-      setCopied(false);
+      setStatus('Clipboard unavailable. Select the report text below and copy it manually.');
     }
   }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setSubmitted(true);
-    window.location.href = mailtoHref;
+    if (!report) return setStatus(validation);
+    if (duplicate) return setStatus('You already requested this draft. Check your email app or copy the report below.');
+    if (report.href.length > 2000) return setStatus('This draft may be too long for your email app. Copy the report below or shorten the details.');
+    setOpened(report.summary);
+    setStatus('Send the draft in your email app to finish. If it did not open, copy the report below.');
+    window.location.href = report.href;
   }
 
   return (
@@ -94,6 +68,7 @@ function ReportFormInner() {
       <form
         id="question-report-form"
         onSubmit={handleSubmit}
+        onChange={() => setStatus('')}
         className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
       >
         <div>
@@ -101,7 +76,7 @@ function ReportFormInner() {
             Report a Question or Answer-Key Error
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-            Fill in the paper and question details below to generate an instant email or copyable error report.
+            This form prepares a draft on your device. We receive it only when you send the email. Leave out personal details.
           </p>
         </div>
 
@@ -127,6 +102,8 @@ function ReportFormInner() {
             <span>Paper / Shift Slug or Title</span>
             <input
               type="text"
+              maxLength={250}
+              required={exam !== 'other'}
               value={paper}
               onChange={(e) => setPaper(e.target.value)}
               placeholder="e.g. 16 Mar 2026 Shift 1"
@@ -138,6 +115,9 @@ function ReportFormInner() {
             <span>Question Number</span>
             <input
               type="text"
+              inputMode="numeric"
+              maxLength={4}
+              required={exam !== 'other'}
               value={questionNo}
               onChange={(e) => setQuestionNo(e.target.value)}
               placeholder="e.g. 14"
@@ -178,6 +158,8 @@ function ReportFormInner() {
             <span>What looks wrong / Expected correction</span>
             <textarea
               rows={2}
+              required={exam === 'other'}
+              maxLength={500}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="Share why the current option or translation seems wrong..."
@@ -191,27 +173,36 @@ function ReportFormInner() {
             type="submit"
             className="site-button px-5 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-bold text-white"
           >
-            Send via Email ({SUPPORT_EMAIL}) &rarr;
+            Prepare Email ({SUPPORT_EMAIL}) &rarr;
           </button>
           <button
             type="button"
             onClick={() => void handleCopy()}
             className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
           >
-            {copied ? 'Copied Report Summary!' : 'Copy Report Summary'}
+            Copy Report Summary
           </button>
           <a
-            href={mailtoHref}
+            href={report && report.href.length <= 2000 ? report.href : '#question-report-form'}
+            onClick={handleSubmit}
             className="inline-flex items-center max-sm:min-h-[44px] text-xs font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
           >
             Open mailto link directly
           </a>
         </div>
 
-        {submitted && (
-          <p role="status" className="text-xs font-medium text-emerald-700">
-            Prepared email draft for {SUPPORT_EMAIL}. If your mail client did not open, copy the summary above and send it to {SUPPORT_EMAIL}.
-          </p>
+        <p role="status" className="text-xs font-medium text-slate-700">{status}</p>
+        {report && (
+          <label className="block space-y-1 text-xs font-semibold text-slate-700">
+            <span>Report preview</span>
+            <textarea
+              readOnly
+              rows={report.summary.split('\n').length}
+              value={report.summary}
+              onFocus={(event) => event.target.select()}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
+            />
+          </label>
         )}
       </form>
     </div>

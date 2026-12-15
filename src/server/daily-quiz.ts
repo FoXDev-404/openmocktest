@@ -47,6 +47,11 @@ export type DailyQuizQuestionRow = {
   subjectKey: SubjectKey | null;
 };
 
+export function hasThreeQuizIds(ids: readonly string[]) {
+  return ids.length === 3 && ids.every((id) => typeof id === 'string' && id.length > 0) &&
+    new Set(ids).size === 3;
+}
+
 export function buildDailyQuizPayload(
   quizDate: string,
   orderedIds: readonly string[],
@@ -99,7 +104,7 @@ export async function loadDailyQuiz(
         .limit(1);
     }
 
-    if (!quiz || quiz.questionIds.length !== 3) return null;
+    if (!quiz || !hasThreeQuizIds(quiz.questionIds)) return null;
 
     const rows = await db
       .select({
@@ -228,7 +233,7 @@ export async function recordDailyQuizAttempt(
         .limit(1);
     }
 
-    if (!quiz || quiz.questionIds.length !== 3) {
+    if (!quiz || !hasThreeQuizIds(quiz.questionIds)) {
       return {
         ok: false,
         status: 404,

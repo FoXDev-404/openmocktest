@@ -31,8 +31,11 @@ function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
 export function ExamExplorer({ query, onQueryChange, category, onCategoryChange }: ExamExplorerProps) {
   const { data } = usePractice();
   const categoryTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  function isLiveNtpcHub(exam: ExamHub) {
+    return exam.id === 'rrb-ntpc-graduate' || exam.id === 'rrb-ntpc-undergraduate';
+  }
   function countLabel(exam: ExamHub) {
-    if (!data) return exam.id === 'rrb-ntpc' ? 'Live Shifts' : 'Coming Soon';
+    if (!data) return isLiveNtpcHub(exam) ? 'Live Shifts' : 'Coming Soon';
     const entry = data.counts[exam.id];
     if (entry?.mocks) return `${entry.mocks} ${practiceCopy.mocks}`;
     if (entry?.shifts) return `${entry.shifts} Shifts`;
@@ -106,7 +109,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
             <input
               id="hubSearchInput"
               type="text"
-              placeholder="Filter 16 exams..."
+              placeholder={`Filter ${EXAM_HUBS.length} exams...`}
               autoComplete="off"
               className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder-slate-500 outline-none shadow-sm transition-all"
               aria-label="Filter exam hubs"
@@ -163,11 +166,11 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
         >
           {featuredMatches.map((exam) => {
             const entry = data?.counts[exam.id];
-            const isComingSoon = data ? !entry?.mocks && !entry?.pyqs : exam.id !== 'rrb-ntpc';
-            const isLivePyqOnly = !isComingSoon && !entry?.mocks && (exam.id === 'rrb-ntpc' || Boolean(entry?.pyqs));
+            const isComingSoon = data ? !entry?.mocks && !entry?.pyqs : !isLiveNtpcHub(exam);
+            const isLivePyqOnly = !isComingSoon && !entry?.mocks && (isLiveNtpcHub(exam) || Boolean(entry?.pyqs));
             const secondaryTag = entry?.uniqueDrills
               ? `${entry.uniqueDrills} Drills`
-              : Boolean(entry?.pyqs) || (!data && exam.id === 'rrb-ntpc')
+              : Boolean(entry?.pyqs) || (!data && isLiveNtpcHub(exam))
                 ? exam.pyqTag
                 : null;
             return (

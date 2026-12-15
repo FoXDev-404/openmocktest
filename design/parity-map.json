@@ -35,9 +35,17 @@
           "SSC CHSL (10+2) Sets",
           "SSC GD Constable Mocks",
           "SSC MTS Practice Sets",
-          "UPSSSC PET Practice"
+          "UPSSSC PET Practice",
+          "All Exams (16)",
+          "GD Railways RRB Group D 100-Q Science & Math Mocks 40 Mocks • Shift PYQs Explore →",
+          "NT Railways RRB NTPC CBT 1 & CBT 2 Mock Series 50 Mocks • CBT PYQs Explore →",
+          "Railways (3)"
         ],
-        "hrefs": ["/ssc-gd/mock-test/full-practice-set-1/"]
+        "hrefs": [
+          "/ssc-gd/mock-test/full-practice-set-1/",
+          "/previous-year-question-papers/",
+          "/rrb-ntpc/"
+        ]
       }
     },
     {
@@ -45,7 +53,7 @@
       "mockup": "design/exam-hub.html",
       "route": "/rrb-ntpc/",
       "fixture": "tests/fixtures/exam-hub.json",
-      "built": true,
+      "built": false,
       "viewports": [
         { "width": 1440, "height": 900 },
         { "width": 390, "height": 844 }
@@ -74,7 +82,7 @@
     {
       "id": "attempt-cbt",
       "mockup": "design/attempt-cbt.html",
-      "route": "/rrb-ntpc/mock-test/cbt-1-mock-test-01/",
+      "route": "/ssc-gd/mock-test/cbt-1-mock-test-01/",
       "fixture": "tests/fixtures/attempt.json",
       "built": true,
       "viewports": [
@@ -239,6 +247,10 @@
           "Weakest Subject Drill SSC GD GK & GA Sectional Set 1 (10 Min) 20 Qs • 40 Marks • Instant Solutions Open Preview →"
         ],
         "hrefs": [
+          "/rrb-ntpc/",
+          "/previous-year-question-papers/",
+          "/ssc-gd/previous-year-question-papers/2026-feb-14-shift-1/",
+          "/ssc-gd/previous-year-question-papers/chapter/b5/",
           "/bssc-inter-level/",
           "/ssc-steno/",
           "/up-police-constable/",

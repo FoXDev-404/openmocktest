@@ -1,0 +1,29 @@
+
+> openmocktest@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 E:/OpenMockTest.com
+
+
+ Test Files  24 passed (24)
+      Tests  168 passed (168)
+   Start at  09:44:50
+   Duration  10.82s (import 80%, tests 15%, transform 3%, worker 1%)
+
+    Isolate  24 workers spawned · ~811ms startup each (spawn + environment, per file)
+             at least ~1.97s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> openmocktest@0.1.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v5.1.2 E:/OpenMockTest.com
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:34:31
+   Duration  11.82s (import 60%, transform 26%, tests 13%)
+

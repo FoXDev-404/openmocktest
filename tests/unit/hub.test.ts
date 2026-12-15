@@ -27,6 +27,8 @@ vi.mock('@/server/catalog', () => ({
           totalQuestions: 80,
           totalMarks: '160',
           durationSec: 3600,
+          marksCorrect: '1.00',
+          marksWrong: '0.33',
           isFree: i !== 0,
         }) satisfies CatalogTest,
     ),
@@ -57,6 +59,8 @@ it('renders the complete 24-card mockup fixture with direct test links', () => {
     totalQuestions: parseInt(row.meta),
     totalMarks: '100',
     durationSec: 5400,
+    marksCorrect: '1.00',
+    marksWrong: '0.33',
     isFree: true,
   }));
   const html = renderToStaticMarkup(createElement(Explorer, { tests }));

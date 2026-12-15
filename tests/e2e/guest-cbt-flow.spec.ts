@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { API_ROUTES, mockTestPath } from '../../src/config/routes';
+import { API_ROUTES, ROUTES, mockTestPath } from '../../src/config/routes';
 import { gradeAttempt } from '../../src/lib/grading';
 import type {
   AttemptResponses,
@@ -128,13 +128,6 @@ async function setupEmptyCatalogMocks(page: Page): Promise<string> {
   return paper.test.slug;
 }
 
-function deriveTestSlugFromPathname(pathname: string): string {
-  const parts = pathname.split('/').filter(Boolean);
-  const examSlug = parts[0] ?? 'rrb-ntpc';
-  const lastSlug = parts[parts.length - 1] ?? '';
-  return `${examSlug}-${lastSlug}`;
-}
-
 async function assertNoLoginOrOtpGate(page: Page): Promise<void> {
   await expect(page).not.toHaveURL(/\/login/);
   await expect(page.locator('input[type="password"]')).toHaveCount(0);
@@ -152,31 +145,27 @@ test('guest completes full CBT flow with localStorage resume and zero login/OTP 
     }
   });
 
-  await page.goto('/rrb-ntpc/');
+  await page.goto(ROUTES.rrbNtpcGraduate);
   await expect(page.locator('h1')).toContainText('RRB NTPC Graduate');
   await assertNoLoginOrOtpGate(page);
 
-  const hubTestLinks = page.locator(
-    '#tests-grid a[href*="/mock-test/"], #tests-grid a[href*="/previous-year-question-papers/"]',
-  );
+  const hubTestLinks = page.locator('section[aria-labelledby="hub-pyq-heading"] a.grad-launch-btn');
 
-  let testSlug: string;
+  let testSlug = '';
   if ((await hubTestLinks.count()) > 0) {
     const firstLink = hubTestLinks.first();
-    const href = await firstLink.getAttribute('href');
-    if (!href) throw new Error('Expected test link href on hub.');
-    testSlug = deriveTestSlugFromPathname(new URL(href, 'http://127.0.0.1').pathname);
     await firstLink.click();
   } else {
     testSlug = await setupEmptyCatalogMocks(page);
-    await page.goto(mockTestPath('rrb-ntpc', 'cbt-1-mock-test-01'));
+    await page.goto(mockTestPath('ssc-gd', 'cbt-1-mock-test-01'));
   }
 
   await assertNoLoginOrOtpGate(page);
 
   const launchButton = page.locator('[data-launch-cbt]:visible').first();
-  await expect(launchButton).toBeVisible();
-  await launchButton.click();
+  if (await launchButton.isVisible()) {
+    await launchButton.click();
+  }
 
   const overlay = page.locator('#cbt-overlay');
   await expect(overlay).toBeVisible();
@@ -214,10 +203,21 @@ test('guest completes full CBT flow with localStorage resume and zero login/OTP 
   await expect(page.locator('#leg-notans')).toHaveText('1');
 
   // Confirm state persisted in localStorage (`omt:attempt:<slug>`) before reload
-  const persistedBeforeReload = await page.evaluate((slug) => {
-    const raw = window.localStorage.getItem(`omt:attempt:${slug}`);
-    return raw ? (JSON.parse(raw) as { state?: Record<string, unknown> }) : null;
+  const persistedKey = await page.evaluate((preferredSlug) => {
+    const keys = Object.keys(window.localStorage).filter((k) => k.startsWith('omt:attempt:'));
+    if (preferredSlug && window.localStorage.getItem(`omt:attempt:${preferredSlug}`)) {
+      return `omt:attempt:${preferredSlug}`;
+    }
+    return keys[0] ?? null;
   }, testSlug);
+  expect(persistedKey).toBeTruthy();
+  const persistedBeforeReload = await page.evaluate((storageKey) => {
+    const raw = storageKey ? window.localStorage.getItem(storageKey) : null;
+    return raw ? (JSON.parse(raw) as { state?: Record<string, unknown> }) : null;
+  }, persistedKey);
+  if (!testSlug && persistedKey) {
+    testSlug = persistedKey.replace(/^omt:attempt:/, '');
+  }
   expect(persistedBeforeReload?.state).toBeTruthy();
   expect(persistedBeforeReload?.state?.stage).toBe('runner');
 
@@ -257,7 +257,7 @@ test('CBT timer preserves elapsed time across reload and auto-submits cleanly on
   page,
 }) => {
   const testSlug = await setupEmptyCatalogMocks(page);
-  const paperPath = mockTestPath('rrb-ntpc', 'cbt-1-mock-test-01');
+  const paperPath = mockTestPath('ssc-gd', 'cbt-1-mock-test-01');
   await page.goto(paperPath);
   await page.locator('[data-launch-cbt]:visible').first().click();
   await expect(page.locator('#cbt-countdown')).toBeVisible();

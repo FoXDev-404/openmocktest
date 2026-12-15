@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
+import { ArrowUpRight, BookOpen, History, Keyboard, NotebookPen, Search } from 'lucide-react';
+import { EXAM_HUBS } from '@/config/exams';
+import { ROUTES } from '@/config/routes';
+import { homeStudyCopy as c, readHomeActivity, type Activity } from '@/lib/home-study';
 import { usePractice } from './usePractice';
 
 type HeroProps = {
@@ -23,21 +27,20 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
   const totalMocks = practiceCounts.reduce((sum, entry) => sum + (entry.mocks ?? 0), 0);
   const totalShifts = practiceCounts.reduce((sum, entry) => sum + (entry.shifts ?? 0), 0);
   const totalUniqueDrills = practiceCounts.reduce((sum, entry) => sum + (entry.uniqueDrills ?? 0), 0);
-  const totalPyqs = practiceCounts.reduce((sum, entry) => sum + (entry.pyqs ?? 0), 0);
-  const heroStatValue = practiceData
-    ? totalMocks > 0
-      ? `${totalMocks}+`
-      : totalShifts > 0
-        ? `${totalShifts}`
-        : `${totalPyqs}`
-    : '81';
-  const heroStatLabel = practiceData
-    ? totalMocks > 0
-      ? 'Free Mocks & PYQs'
-      : totalShifts > 0
-        ? `Free Shifts • ${totalUniqueDrills || totalPyqs} Drills`
-        : 'Free PYQs & Drills'
-    : 'Free Shifts & Drills';
+  const [activity, setActivity] = useState<Activity>({});
+  useEffect(() => {
+    function refresh() {
+      try { setActivity(readHomeActivity(window.localStorage, Date.now())); }
+      catch { setActivity({}); }
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
 
   function handlePreviewTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
     const count = HERO_PREVIEW_QUESTIONS.length;
@@ -84,149 +87,59 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
   const seconds = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <section className="relative hero-surface text-white overflow-hidden pt-10 pb-20 lg:pt-14 lg:pb-24">
-      {/* Subtle Dot-Grid Background Layer */}
-      <div className="absolute inset-0 bg-dot-grid opacity-70 pointer-events-none"></div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Hero Column */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Pulsing Emerald Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-emerald shrink-0"></span>
-              <span>100% Free &bull; Zero Login or OTP &bull; Real Exam Interface</span>
+    <section className="study-intro">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="study-layout">
+          <div className="study-lead">
+            <p className="study-kicker">{c.label}</p>
+            <h1 className="font-display">Practice Like Exam Day.{' '}<span>Zero Paywalls.</span></h1>
+            <p className="study-summary">{c.intro}</p>
+            <form className="study-search" role="search" onSubmit={event => { event.preventDefault(); onSearchGo(); }}>
+              <Search size={20} aria-hidden />
+              <input id="heroSearchInput" type="search" placeholder="Search SSC GD, RRB NTPC, UP Police..."
+                autoComplete="off" aria-label={c.search} value={query} onChange={event => onQueryChange(event.target.value)} />
+              <button id="heroSearchGoBtn" type="submit">Find Mocks</button>
+            </form>
+            <div className="study-shortcuts" aria-label={c.shortcuts}>
+              {['RRB NTPC','SSC CGL','SSC GD','UP Police'].map(name => (
+                <button type="button" className="hero-chip" key={name} data-chip-search={name}
+                  onClick={() => onChipSearch(name)}>{name}</button>
+              ))}
             </div>
-
-            {/* Headline */}
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.08] tracking-tight text-white">
-              Practice Like Exam Day.{' '}
-              <span className="block mt-1 bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
-                Zero Paywalls.
-              </span>
-            </h1>
-
-            {/* Subheadline */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Instant RRB NTPC CBT practice, shift-wise previous year papers, and chapter-wise
-              accuracy analytics; SSC, Railway, Police &amp; Banking coming soon.
+            {(activity.resume || activity.recent) && (
+              <div className="study-activity">
+                {[activity.resume, activity.recent].map(item => item && (
+                  <a key={item.href} href={item.href}>
+                    <strong>{item.score ? c.recent + ' · ' + item.score : c.resume}</strong>
+                    <span>{item.name}</span><ArrowUpRight size={16} aria-hidden />
+                  </a>
+                ))}
+              </div>
+            )}
+            <nav className="study-tasks" aria-label={c.stats}>
+              {[
+                { href: ROUTES.rrbNtpcGraduatePyq, label: c.papers, icon: BookOpen },
+                { href: ROUTES.revision, label: c.revise, icon: History },
+                { href: ROUTES.dailyQuiz, label: c.quiz, icon: NotebookPen },
+                { href: ROUTES.typingTool, label: c.typing, icon: Keyboard },
+              ].map(({ href, label, icon: Icon }) => (
+                <a key={href} href={href}><Icon size={18} aria-hidden />{label}<ArrowUpRight size={15} aria-hidden /></a>
+              ))}
+            </nav>
+            <p className="study-counts">
+              {EXAM_HUBS.length} {c.hubs}
+              {practiceData && totalShifts > 0 && ' · ' + totalShifts + ' ' + c.shifts}
+              {practiceData && totalUniqueDrills > 0 && ' · ' + totalUniqueDrills + ' ' + c.drills}
+              {practiceData && totalMocks > 0 && ' · ' + totalMocks + ' ' + c.mocks}
             </p>
-
-            {/* Hero Live Search Input */}
-            <div className="max-w-xl">
-              <div className="relative group">
-                <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-blue-500/40 via-indigo-500/40 to-emerald-500/30 opacity-60 group-focus-within:opacity-100 blur-sm transition-opacity"></div>
-                <div className="relative flex items-center bg-slate-900/95 border border-slate-700/90 rounded-2xl p-1.5 shadow-2xl">
-                  <svg
-                    className="w-5 h-5 text-slate-400 ml-3 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.1 5.1a7.5 7.5 0 0011.55 11.55z"
-                    />
-                  </svg>
-                  <input
-                    id="heroSearchInput"
-                    type="text"
-                    placeholder="Search SSC GD, RRB NTPC, UP Police..."
-                    autoComplete="off"
-                    className="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base px-3 py-2.5 focus:outline-none"
-                    aria-label="Search exam hubs"
-                    value={query}
-                    onChange={(event) => onQueryChange(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') {
-                        event.preventDefault();
-                        onSearchGo();
-                      }
-                    }}
-                  />
-                  <button
-                    id="heroSearchGoBtn"
-                    type="button"
-                    className="shrink-0 px-4 sm:px-5 py-2.5 site-button text-sm font-semibold transition-all"
-                    onClick={onSearchGo}
-                  >
-                    Find Mocks
-                  </button>
-                </div>
-              </div>
-
-              {/* Popular Shortcut Chips */}
-              <div className="flex flex-wrap items-center gap-2 mt-3.5">
-                <span className="text-xs font-medium text-slate-300 mr-1">Popular:</span>
-                <button
-                  type="button"
-                  data-chip-search="RRB NTPC"
-                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('RRB NTPC')}
-                >
-                  RRB NTPC
-                </button>
-                <button
-                  type="button"
-                  data-chip-search="SSC CGL"
-                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('SSC CGL')}
-                >
-                  SSC CGL
-                </button>
-                <button
-                  type="button"
-                  data-chip-search="SSC GD"
-                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('SSC GD')}
-                >
-                  SSC GD
-                </button>
-                <button
-                  type="button"
-                  data-chip-search="UP Police"
-                  className="hero-chip px-3 py-1 max-sm:min-h-[44px] rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-medium text-slate-200 transition-colors"
-                  onClick={() => onChipSearch('UP Police')}
-                >
-                  UP Police
-                </button>
-              </div>
-            </div>
-
-            {/* Compact Trust Stats Row */}
-            <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300 border-t border-slate-800/80 max-w-xl">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                <span className="font-mono font-semibold text-white">16</span>
-                <span>Exam Hubs</span>
-              </div>
-              <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
-                <span className="font-mono font-semibold text-white">{heroStatValue}</span>
-                <span>{heroStatLabel}</span>
-              </div>
-              <div className="hidden sm:block h-4 w-px bg-slate-800"></div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span className="font-medium text-white">Instant Chapter Report</span>
-              </div>
-            </div>
           </div>
-
-          {/* Right Hero Column: Interactive Floating CBT Mini-Preview Card */}
-          <div className="lg:col-span-5">
+          <div className="study-preview">
             <div className="relative">
-              {/* Soft Glow Behind Card */}
-              <div className="absolute -inset-3 bg-gradient-to-tr from-blue-600/20 via-indigo-500/20 to-emerald-500/15 rounded-3xl blur-2xl pointer-events-none"></div>
-
-              <div className="relative glass-card-dark rounded-3xl overflow-hidden">
+              <div className="relative overflow-hidden">
                 {/* Top Micro Label */}
                 <div className="px-5 py-3 bg-slate-900/70 border-b border-slate-700/60 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                     <span className="text-xs font-semibold tracking-wide uppercase text-slate-200">
                       Try a Live Question &mdash; Zero Login
                     </span>

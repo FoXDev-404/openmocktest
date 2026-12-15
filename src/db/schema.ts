@@ -232,3 +232,12 @@ export const scoreHistogram = pgTable('score_histogram', {
   bucket: integer('bucket').notNull(),
   count: integer('count').notNull().default(0),
 }, (table) => [primaryKey({ name: 'score_histogram_pkey', columns: [table.testId, table.bucket] })]);
+
+export const guestGradeReceipts = pgTable('guest_grade_receipts', {
+  testId: uuid('test_id').notNull().references(() => mockTests.id, { onDelete: 'cascade' }),
+  clientAttemptUid: uuid('client_attempt_uid').notNull(),
+  receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  primaryKey({ columns: [table.testId, table.clientAttemptUid] }),
+  index('guest_grade_receipts_age').on(table.receivedAt),
+]);

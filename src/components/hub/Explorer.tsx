@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { testPath } from '@/config/routes';
+import { pyqCopy as labels } from '@/lib/pyq-copy';
+import { readPaperProgress, unattempted, type PaperProgress } from '@/lib/pyq-progress';
+import { resultPath, testPath } from '@/config/routes';
 import { hubCopy as c } from '@/lib/i18n';
 import { TestCard, group } from './TestCard';
 import type { CatalogTest } from '@/server/catalog';
@@ -11,6 +13,12 @@ const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 type LevelFilter = 'all' | 'graduate' | 'undergraduate';
 type LangFilter = 'all' | 'en' | 'hi';
 
+function searchTerms(value: string) {
+  return value.normalize('NFKC').toLowerCase()
+    .replace(/\b(cbt|shift)\s*[-–]?\s*(\d+)\b/g, '$1$2')
+    .match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+}
+
 type ShiftGroup = {
   baseSlug: string;
   level: 'graduate' | 'undergraduate';
@@ -18,6 +26,7 @@ type ShiftGroup = {
   dateLabel: string;
   shiftNum: number;
   title: string;
+  stage: string;
   en?: CatalogTest;
   hi?: CatalogTest;
 };
@@ -62,17 +71,19 @@ function parseShiftGroups(tests: CatalogTest[]): ShiftGroup[] {
     const fallbackTitle = cleanShiftTitle(test);
     const title = dateLabel && shiftStr ? `${dateLabel} • Shift ${shiftStr}` : fallbackTitle;
 
-    let entry = map.get(baseSlug);
+    const stage = /\bCBT[ -]?(\d+)\b/i.exec(test.titleEn)?.[1] ?? '';
+    const identity = [baseSlug, stage, test.totalQuestions, test.durationSec, test.totalMarks].join('|');
+    let entry = map.get(identity);
     if (!entry) {
       entry = {
-        baseSlug,
+        baseSlug, stage,
         level,
         dateIso,
         dateLabel,
         shiftNum,
         title,
       };
-      map.set(baseSlug, entry);
+      map.set(identity, entry);
     }
     if (isHi) entry.hi = test;
     else if (isEn) entry.en = test;
@@ -94,15 +105,21 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
   const [level, setLevel] = useState<LevelFilter>('all');
   const [langFilter, setLangFilter] = useState<LangFilter>('all');
   const [dateFilter, setDateFilter] = useState('all');
+  const [year, setYear] = useState('all');
+  const [shift, setShift] = useState('all');
+  const [status, setStatus] = useState('all');
+  const [order, setOrder] = useState('newest');
+  const [progress, setProgress] = useState(new Map<string, PaperProgress>());
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const levelRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const hydratedRef = useRef(false);
+  const [hydrated, setHydrated] = useState(false);
 
   const isGroupedShiftMode = useMemo(
     () =>
-      tests.length > 24 &&
-      tests.some((test) => test.kind === 'pyq_shift' && /-(en|hi)$/i.test(test.slug)),
+      tests.some((test) => test.kind === 'pyq_shift') &&
+      tests.every((test) => test.kind !== 'pyq_shift' ||
+        /^rrb-ntpc-(undergraduate|graduate)-\d{4}-\d{2}-\d{2}-shift-\d+-(en|hi)$/.test(test.slug)),
     [tests],
   );
 
@@ -115,6 +132,34 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     [isGroupedShiftMode, tests],
   );
 
+  const years = useMemo(() => [...new Set(shiftGroups.map(item => item.dateIso.slice(0, 4)))], [shiftGroups]);
+  const shifts = useMemo(() => [...new Set(shiftGroups.map(item => String(item.shiftNum)))].sort((a,b) => Number(a)-Number(b)), [shiftGroups]);
+  useEffect(() => {
+    if (!isGroupedShiftMode) return;
+    function refresh() {
+      const now = Date.now();
+      const next = new Map<string, PaperProgress>();
+      for (const test of tests) {
+        if (test.kind !== 'pyq_shift') continue;
+        const value = readPaperProgress(test, now);
+        if (value.status !== 'fresh') next.set(test.slug, value);
+      }
+      setProgress(next);
+    }
+    function onStorage(event: StorageEvent) {
+      if (!event.key || event.key.startsWith('omt:result:') || event.key.startsWith('omt:attempt:')) refresh();
+    }
+    refresh();
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [isGroupedShiftMode, tests]);
+
   const hasMocks = tests.some((test) => group(test) === 'cbt1' || group(test) === 'cbt2');
   const count = (key: string) => tests.filter((test) => matchesFilter(test, key)).length;
   const undergraduateCount = count('undergraduate');
@@ -123,13 +168,14 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     const counts = new Map<string, { iso: string; label: string; count: number }>();
     for (const item of shiftGroups) {
       if (!item.dateIso) continue;
+      if (year !== 'all' && !item.dateIso.startsWith(year)) continue;
       if (level !== 'all' && item.level !== level) continue;
       const prev = counts.get(item.dateIso);
       if (prev) prev.count += 1;
       else counts.set(item.dateIso, { iso: item.dateIso, label: item.dateLabel, count: 1 });
     }
     return Array.from(counts.values()).sort((a, b) => b.iso.localeCompare(a.iso));
-  }, [shiftGroups, level]);
+  }, [shiftGroups, level, year]);
 
   useEffect(() => {
     if (!isGroupedShiftMode) return;
@@ -140,14 +186,28 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     const paramQ = params.get('q');
     if (paramLevel === 'graduate' || paramLevel === 'undergraduate') setLevel(paramLevel);
     if (paramLang === 'en' || paramLang === 'hi') setLangFilter(paramLang);
-    if (paramDate && /^\d{4}-\d{2}-\d{2}$/.test(paramDate)) setDateFilter(paramDate);
+    const requestedYear = params.get('year') ?? '';
+    const requestedShift = params.get('shift') ?? '';
+    const requestedOrder = params.get('sort') ?? '';
+    const requestedStatus = params.get('status') ?? '';
+    if (years.includes(requestedYear)) setYear(requestedYear);
+    if (shifts.includes(requestedShift)) setShift(requestedShift);
+    if (Object.hasOwn(labels.orders, requestedOrder)) setOrder(requestedOrder);
+    if (Object.hasOwn(labels.statuses, requestedStatus)) setStatus(requestedStatus);
+    if (paramDate && shiftGroups.some(item => item.dateIso === paramDate &&
+      (!years.includes(requestedYear) || item.dateIso.startsWith(requestedYear)) &&
+      (paramLevel !== 'graduate' && paramLevel !== 'undergraduate' || item.level === paramLevel))) setDateFilter(paramDate);
     if (paramQ) setQuery(paramQ);
-    hydratedRef.current = true;
-  }, [isGroupedShiftMode]);
+    setHydrated(true);
+  }, [isGroupedShiftMode, years, shifts, shiftGroups]);
 
   useEffect(() => {
-    if (!isGroupedShiftMode || !hydratedRef.current) return;
+    if (!isGroupedShiftMode || !hydrated) return;
     const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries({ year, shift, status, sort: order })) {
+      if (value === 'all' || value === 'newest') url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
     if (level === 'all') url.searchParams.delete('level');
     else url.searchParams.set('level', level);
     if (langFilter === 'all') url.searchParams.delete('lang');
@@ -158,7 +218,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     if (!trimmed) url.searchParams.delete('q');
     else url.searchParams.set('q', trimmed);
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-  }, [isGroupedShiftMode, level, langFilter, dateFilter, query]);
+  }, [isGroupedShiftMode, level, langFilter, dateFilter, query, year, shift, order, status, hydrated]);
 
   const legacyFilterTabs = useMemo(() => {
     const countBy = (key: string) => tests.filter((test) => matchesFilter(test, key)).length;
@@ -202,29 +262,63 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     [shiftGroups.length, graduateShiftCount, ugShiftCount],
   );
 
+  const indexedGroups = useMemo(() => shiftGroups.map(item => ({
+    item,
+    variants: (['en', 'hi'] as const).flatMap(lang => {
+      const test = item[lang];
+      if (!test) return [];
+      const words = new Set(searchTerms([
+        item.title, item.dateIso, item.dateLabel, item.level, test.titleEn, test.titleHi, test.slug,
+        new Date(item.dateIso).toLocaleString('en', { month: 'long', timeZone: 'UTC' }),
+        lang === 'en' ? 'English अंग्रेजी' : 'Hindi हिंदी हिन्दी',
+      ].join(' ')));
+      return [{ lang, test, words }];
+    }),
+  })), [shiftGroups]);
+
   const filteredShiftGroups = useMemo(() => {
-    if (!isGroupedShiftMode) return [];
-    const needle = query.trim().toLowerCase();
-    return shiftGroups.filter((item) => {
-      if (level !== 'all' && item.level !== level) return false;
-      if (dateFilter !== 'all' && item.dateIso !== dateFilter) return false;
-      if (langFilter === 'en' && !item.en) return false;
-      if (langFilter === 'hi' && !item.hi) return false;
-      if (!needle) return true;
-      const haystack = [
-        item.title,
-        item.dateIso,
-        item.dateLabel,
-        item.level,
-        item.en?.titleEn ?? '',
-        item.hi?.titleHi ?? '',
-        item.baseSlug,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(needle);
+    const terms = searchTerms(query);
+    if (query.trim() && !terms.length) return [];
+    const matches = indexedGroups.flatMap(({ item, variants }) => {
+      if (level !== 'all' && item.level !== level) return [];
+      if (dateFilter !== 'all' && item.dateIso !== dateFilter) return [];
+      if (year !== 'all' && !item.dateIso.startsWith(year)) return [];
+      if (shift !== 'all' && String(item.shiftNum) !== shift) return [];
+      const available = variants.flatMap(({ lang, test, words }) => {
+        if (langFilter !== 'all' && langFilter !== lang) return [];
+        const state = progress.get(test.slug) ?? unattempted;
+        if (status !== 'all' && state.status !== status) return [];
+        if (!terms.every(term => words.has(term) ||
+          (/^[a-z]{3,}$/.test(term) && [...words].some(word => word.startsWith(term))))) return [];
+        return [{ lang, test, state }];
+      });
+      if (!available.length) return [];
+      return [{
+        ...item, available,
+        recent: Math.max(...available.map(v => v.state.timestamp)),
+        score: Math.max(...available.map(v => v.state.score ?? -Infinity)),
+        fresh: available.some(v => v.state.status === 'fresh'),
+      }];
     });
-  }, [isGroupedShiftMode, shiftGroups, level, dateFilter, langFilter, query]);
+    if (order === 'oldest') matches.sort((a,b) => a.dateIso.localeCompare(b.dateIso));
+    if (order === 'recent') matches.sort((a,b) => b.recent - a.recent);
+    if (order === 'score') matches.sort((a,b) => a.score === b.score ? 0 : b.score - a.score);
+    if (order === 'fresh') matches.sort((a,b) => Number(b.fresh) - Number(a.fresh));
+    return matches;
+  }, [indexedGroups, level, dateFilter, langFilter, query, year, shift, status, order, progress]);
+
+  function resetFilters() {
+    setQuery('');
+    setLevel('all');
+    setLangFilter('all');
+    setDateFilter('all');
+    setFilter('all');
+    setYear('all');
+    setShift('all');
+    setStatus('all');
+    setOrder('newest');
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const legacyShown = useMemo(() => {
     if (isGroupedShiftMode && (nonShiftTests.length === 0 || filter === 'pyq')) return [];
@@ -296,6 +390,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           </div>
           <span
             id="prog-summary"
+            role="status"
             className="rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-xs font-bold text-emerald-700"
           >
             {isGroupedShiftMode && nonShiftTests.length === 0
@@ -351,6 +446,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                 data-level-filter={item.key}
                 onClick={() => {
                   setLevel(item.key);
+                  setYear('all');
                   setDateFilter('all');
                   setVisibleCount(PAGE_SIZE);
                 }}
@@ -359,6 +455,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                     const target = levelTabs[nextIdx];
                     if (target) {
                       setLevel(target.key);
+                      setYear('all');
                       setDateFilter('all');
                       setVisibleCount(PAGE_SIZE);
                     }
@@ -427,6 +524,29 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
         </div>
       )}
 
+      {showShiftCards && (
+        <div role="group" aria-label={labels.filters} className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-end">
+          {[
+            { id: 'year', value: year, set: setYear, options: [['all', labels.allYears], ...years.map(y => [y,y])] },
+            { id: 'shift', value: shift, set: setShift, options: [['all', labels.allShifts], ...shifts.map(n => [n, labels.shift + ' ' + n])] },
+            { id: 'status', value: status, set: setStatus, options: Object.entries(labels.statuses) },
+            { id: 'order', value: order, set: setOrder, options: Object.entries(labels.orders) },
+          ].map(control => (
+            <label key={control.id} className="min-w-0 text-xs font-semibold text-slate-600">
+              {labels[control.id as 'year' | 'shift' | 'status' | 'order']}
+              <select id={`pyq-${control.id}-filter`} value={control.value} onChange={event => {
+                control.set(event.target.value);
+                if (control.id === 'year') { setDateFilter('all'); setLevel('all'); }
+                setVisibleCount(PAGE_SIZE);
+              }} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-2 py-2 max-sm:min-h-[44px] text-xs font-semibold text-slate-700">
+                {control.options.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+          ))}
+          <button type="button" onClick={resetFilters} className="min-h-[44px] text-xs font-bold text-blue-700 hover:underline">{labels.reset}</button>
+        </div>
+      )}
+
       <div id="tests-grid" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {!isGroupedShiftMode &&
           legacyShown.map((test) => <TestCard test={test} key={test.slug} />)}
@@ -439,11 +559,9 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
           visibleShifts.map((item) => {
             const sample = item.en ?? item.hi;
             if (!sample) return null;
-            const showEn = langFilter !== 'hi' && Boolean(item.en);
-            const showHi = langFilter !== 'en' && Boolean(item.hi);
             return (
               <article
-                key={item.baseSlug}
+                key={item.baseSlug + '-' + sample.slug}
                 className="flex flex-col justify-between site-card p-4 shadow-card transition hover:-translate-y-0.5 hover:border-blue-300"
               >
                 <div>
@@ -455,7 +573,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                           : 'rounded-lg bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-800'
                       }
                     >
-                      {item.level === 'graduate' ? 'Graduate 2026' : 'Undergraduate 2025'}
+                      {labels[item.level]} {item.dateIso.slice(0, 4)}{item.stage && ' · ' + labels.stage + ' ' + item.stage}
                     </span>
                     <span className="text-[10px] font-semibold text-slate-600">{c.free}</span>
                   </div>
@@ -464,26 +582,27 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                   </h3>
                   <p className="mt-1 font-mono text-[11px] text-slate-600">
                     {sample.totalQuestions} {c.questions} &bull; {Math.ceil(sample.durationSec / 60)}{' '}
-                    {c.duration}
+                    {c.duration} &bull; {Number(sample.totalMarks)} {labels.marks}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center gap-2">
-                  {showEn && item.en && (
-                    <a
-                      href={testPath(item.en)}
-                      className="flex-1 site-button py-2 max-sm:min-h-[44px] inline-flex items-center justify-center text-center text-xs font-bold text-white transition"
-                    >
-                      English &rarr;
-                    </a>
-                  )}
-                  {showHi && item.hi && (
-                    <a
-                      href={testPath(item.hi)}
-                      className="flex-1 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 py-2 max-sm:min-h-[44px] inline-flex items-center justify-center text-center text-xs font-bold text-blue-800 transition"
-                    >
-                      हिंदी &rarr;
-                    </a>
-                  )}
+                <div className="mt-4 flex items-start gap-2">
+                  {item.available.map(({ lang, test, state }) => (
+                    <div key={test.slug} className="min-w-0 flex-1 text-center text-xs">
+                      <a href={testPath(test)} lang={lang}
+                        className={lang === 'en'
+                          ? 'site-button flex min-h-[52px] flex-col items-center justify-center py-2 text-xs font-bold text-white'
+                          : 'flex min-h-[52px] flex-col items-center justify-center rounded-xl border border-blue-200 bg-blue-50 py-2 font-bold text-blue-800 hover:bg-blue-100'}>
+                        <span>{labels[lang].language}</span>
+                        <span className="text-[11px] font-medium">{labels[lang][state.status]}</span>
+                      </a>
+                      {state.score !== undefined && (
+                        <a href={resultPath(test.slug)} lang={lang} className="mt-1 flex min-h-[44px] flex-col justify-center font-semibold text-blue-700 hover:underline">
+                          <span>{state.score.toFixed(2)} / {Number(test.totalMarks)}</span>
+                          {labels[lang].result}
+                        </a>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </article>
             );
@@ -505,23 +624,9 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
             </button>
           </div>
         )}
-        {isGroupedShiftMode && !legacyShown.length && !visibleShifts.length && (
+        {showShiftCards && !legacyShown.length && !visibleShifts.length && (
           <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center">
             <p className="text-sm font-semibold text-slate-700">{c.noTests}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                setLevel('all');
-                setLangFilter('all');
-                setDateFilter('all');
-                setFilter('all');
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-800 hover:bg-slate-100"
-            >
-              Reset Filters
-            </button>
           </div>
         )}
       </div>

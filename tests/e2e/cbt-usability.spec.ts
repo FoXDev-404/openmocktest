@@ -8,7 +8,7 @@ test('narrow CBT keeps answers across language switches and confirms exit', asyn
   first.topic = { nameEn: 'Hidden exam topic', nameHi: 'परीक्षा में छिपा विषय' };
   await page.setViewportSize({ width: 320, height: 720 });
   await page.route('**/api/mocks/**/paper/', (route) => route.fulfill({ json: { ok: true, data: paper } }));
-  await page.goto('/rrb-ntpc/mock-test/cbt-1-mock-test-01/');
+  await page.goto('/ssc-gd/mock-test/cbt-1-mock-test-01/');
   await page.locator('[data-launch-cbt]').first().click();
   await expect(page.locator('#cbt-q-text')).toBeFocused();
   await expect(page.locator('#cbt-q-chap')).toBeHidden();
@@ -82,7 +82,7 @@ test('a shift paper shows a localized question chapter in the metadata row', asy
   first.topic = { nameEn: 'Ratio And Proportion', nameHi: 'अनुपात एवं समानुपात' };
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/api/mocks/**/paper/', (route) => route.fulfill({ json: { ok: true, data: paper } }));
-  await page.goto('/rrb-ntpc/previous-year-question-papers/graduate-2026-03-27-shift-3-en/');
+  await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-27-march-2026-shift-3/attempt/?lang=en');
   await page.locator('[data-launch-cbt]').first().click();
   const chip = page.locator('#cbt-q-chap');
   await expect(chip).toHaveText('Chapter: Ratio And Proportion');

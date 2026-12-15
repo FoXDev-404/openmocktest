@@ -1,12 +1,21 @@
-import { ExamPage, examMetadata, type ExamProps } from '@/components/hub/CatalogPages';
-export const revalidate = 3600;
-export const dynamicParams = true;
-export function generateStaticParams() {
-  return [];
-}
-export async function generateMetadata({ params }: ExamProps) {
-  return examMetadata((await params).examSlug, 'pyq');
-}
-export default async function Page({ params }: ExamProps) {
-  return <ExamPage slug={(await params).examSlug} view="pyq" />;
+import { notFound, permanentRedirect } from 'next/navigation';
+import { EXAM_HUBS } from '@/config/exams';
+import { examPyqsPath } from '@/config/routes';
+import { datasetSlug } from '@/lib/validators/dataset';
+
+export default async function LegacyExamPyqRedirectPage({
+  params,
+}: {
+  params: Promise<{ examSlug: string }>;
+}) {
+  const { examSlug } = await params;
+  const parsedExam = datasetSlug.safeParse(examSlug);
+  if (!parsedExam.success) notFound();
+  if (
+    parsedExam.data !== 'rrb-ntpc' &&
+    !EXAM_HUBS.some((hub) => hub.id === parsedExam.data)
+  ) {
+    notFound();
+  }
+  permanentRedirect(examPyqsPath(parsedExam.data));
 }

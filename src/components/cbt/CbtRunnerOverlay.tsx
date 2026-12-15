@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RichText } from '@/components/RichText';
 import { BrandLockup } from '@/components/BrandLockup';
 import { CbtSubmitModal } from '@/components/cbt/CbtSubmitModal';
-import { API_ROUTES, ROUTES, resultPath } from '@/config/routes';
+import { questionReportHref } from '@/lib/question-report';
+import { API_ROUTES, resultPath } from '@/config/routes';
 import {
   formatCountdown,
   formatMarkNumber,
@@ -421,7 +422,7 @@ export function CbtRunnerOverlay({
     paper.test.kind === 'full' ? null : currentQuestion?.topic?.[lang === 'hi' ? 'nameHi' : 'nameEn'];
   const chapterLabel =
     rawChapterLabel && lang === 'en' ? formatTopicTitleEn(rawChapterLabel) : rawChapterLabel;
-  const reportHref = `${ROUTES.contact}?exam=${encodeURIComponent(paper.test.examSlug)}&paper=${encodeURIComponent(paper.test.slug)}&q=${safeIndex + 1}&lang=${lang}`;
+  const reportHref = questionReportHref(paper.test, currentQuestion, safeIndex + 1, lang);
 
   function handlePrev() {
     if (safeIndex <= 0) return;

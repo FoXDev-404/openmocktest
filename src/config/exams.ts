@@ -5,7 +5,7 @@ import { ROUTES } from './routes';
 export const SITE_NAV = [
   { href: ROUTES.home, label: 'navHome' },
   { href: ROUTES.mockTests, label: 'navMocks' },
-  { href: ROUTES.previousYearQuestionPapers, label: 'navPyqs' },
+  { href: ROUTES.rrbNtpcGraduatePyq, label: 'navPyqs' },
   { href: ROUTES.dailyQuiz, label: 'navDailyQuiz' },
   { href: ROUTES.typingTool, label: 'navTyping' },
 ] as const;
@@ -68,18 +68,32 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "keywords": "ssc mts havaldar session 1 session 2"
   },
   {
-    "id": "rrb-ntpc",
-    "name": "RRB NTPC",
-    "url": "/rrb-ntpc/",
+    "id": "rrb-ntpc-graduate",
+    "name": "RRB NTPC Graduate",
+    "url": "/rrb-ntpc-graduate/",
     "category": "railways",
     "categoryLabel": "Railways",
     "featured": true,
-    "subtitle": "CBT 1 & CBT 2 Mock Series",
+    "subtitle": "CEN 06/2025 CBT 1 & 2 Series",
     "pyqTag": "CBT PYQs",
     "trending": false,
     "monogram": "NT",
     "badgeBg": "from-emerald-500 to-teal-600",
-    "keywords": "rrb ntpc railway graduate undergraduate station master"
+    "keywords": "rrb ntpc graduate railway cen 06/2025 station master cbt 1 cbt 2"
+  },
+  {
+    "id": "rrb-ntpc-undergraduate",
+    "name": "RRB NTPC Undergraduate",
+    "url": "/rrb-ntpc-undergraduate/",
+    "category": "railways",
+    "categoryLabel": "Railways",
+    "featured": true,
+    "subtitle": "CEN 06/2024 10+2 Level Series",
+    "pyqTag": "57 Shifts",
+    "trending": false,
+    "monogram": "UG",
+    "badgeBg": "from-teal-500 to-cyan-600",
+    "keywords": "rrb ntpc undergraduate 10+2 12th level cen 06/2024 railway clerk cbt"
   },
   {
     "id": "rrb-group-d",
@@ -87,7 +101,7 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "url": "/rrb-group-d/",
     "category": "railways",
     "categoryLabel": "Railways",
-    "featured": true,
+    "featured": false,
     "subtitle": "100-Q Science & Math Mocks",
     "pyqTag": "Shift PYQs",
     "trending": false,
@@ -227,7 +241,8 @@ export const HOME_FOOTER_HUBS = {
     ['ssc-cgl', 'SSC CGL Tier 1 & 2'],
     ['ssc-chsl', 'SSC CHSL (10+2) Sets'],
     ['ssc-mts', 'SSC MTS Practice Sets'],
-    ['rrb-ntpc', 'RRB NTPC CBT 1 & 2'],
+    ['rrb-ntpc-graduate', 'RRB NTPC Graduate'],
+    ['rrb-ntpc-undergraduate', 'RRB NTPC Undergraduate'],
     ['rrb-group-d', 'RRB Group D Mock Tests'],
   ],
   policeBanking: [

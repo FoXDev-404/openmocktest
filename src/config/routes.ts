@@ -1,10 +1,22 @@
-import type { MockTestKind } from '@/types/domain';
+import {
+  detectNtpcTrackFromSlug,
+  normalizeNtpcMockBaseSlug,
+  parseNtpcShiftSlug,
+  type NtpcTrack,
+} from '@/lib/ntpc-slugs';
+import type { Lang, MockTestKind } from '@/types/domain';
 
 export const ROUTES = {
   home: '/',
   mockTests: '/mock-tests/',
-  previousYearQuestionPapers: '/previous-year-question-papers/',
+  rrbNtpcGraduate: '/rrb-ntpc-graduate/',
+  rrbNtpcGraduatePyq: '/rrb-ntpc-graduate/pyq/',
+  rrbNtpcGraduateMockTest: '/rrb-ntpc-graduate/mock-test/',
+  rrbNtpcUndergraduate: '/rrb-ntpc-undergraduate/',
+  rrbNtpcUndergraduatePyq: '/rrb-ntpc-undergraduate/pyq/',
+  rrbNtpcUndergraduateMockTest: '/rrb-ntpc-undergraduate/mock-test/',
   dailyQuiz: '/daily-quiz/',
+  revision: '/revision/',
   typingTool: '/typing-tool/',
   login: '/login/',
   dashboard: '/dashboard/',
@@ -20,6 +32,7 @@ export const ROUTES = {
 } as const;
 
 export const API_ROUTES = {
+  revision: '/api/revision/',
   practice: '/api/practice/',
   diagnostic: '/api/diagnostic/',
   adminRevalidate: '/api/admin/revalidate/',
@@ -55,40 +68,152 @@ function segment(value: string): string {
   return encodeURIComponent(trimSlashes(value));
 }
 
-export function examHubPath(examSlug: string): string {
-  return `/${segment(examSlug)}/`;
+function buildAttemptQuery(lang?: Lang, start?: boolean): string {
+  const params = new URLSearchParams();
+  if (lang) params.set('lang', lang);
+  if (start) params.set('start', '1');
+  const query = params.toString();
+  return query ? `?${query}` : '';
 }
 
-export function examMockTestsPath(examSlug: string): string {
-  return `/${segment(examSlug)}/mock-test/`;
+export function resolveNtpcTrackFromSlugs(examSlug: string, testOrSetSlug?: string): NtpcTrack | null {
+  if (examSlug === 'rrb-ntpc-undergraduate') return 'undergraduate';
+  if (examSlug === 'rrb-ntpc-graduate') return 'graduate';
+  if (examSlug === 'rrb-ntpc') {
+    return testOrSetSlug ? detectNtpcTrackFromSlug(testOrSetSlug) : 'graduate';
+  }
+  return null;
 }
 
-export function examMockTestsSubjectWisePath(examSlug: string): string {
-  return `${examMockTestsPath(examSlug)}#subject-wise`;
+export function resolvePublicExamHubSlug(examSlug: string, testOrSetSlug?: string): string {
+  const track = resolveNtpcTrackFromSlugs(examSlug, testOrSetSlug);
+  if (track === 'undergraduate') return 'rrb-ntpc-undergraduate';
+  if (track === 'graduate') return 'rrb-ntpc-graduate';
+  return examSlug;
 }
 
-export function examPyqsPath(examSlug: string): string {
-  return `/${segment(examSlug)}/previous-year-question-papers/`;
+export function ntpcTrackHubPath(track: NtpcTrack): string {
+  return track === 'undergraduate' ? ROUTES.rrbNtpcUndergraduate : ROUTES.rrbNtpcGraduate;
 }
 
-export function examPyqsSubjectWisePath(examSlug: string): string {
-  return `${examPyqsPath(examSlug)}#subject-wise`;
+export function ntpcTrackPyqListPath(track: NtpcTrack): string {
+  return track === 'undergraduate' ? ROUTES.rrbNtpcUndergraduatePyq : ROUTES.rrbNtpcGraduatePyq;
+}
+
+export function ntpcTrackMockListPath(track: NtpcTrack): string {
+  return track === 'undergraduate'
+    ? ROUTES.rrbNtpcUndergraduateMockTest
+    : ROUTES.rrbNtpcGraduateMockTest;
+}
+
+export function ntpcTrackPyqDetailPath(track: NtpcTrack, slug: string): string {
+  return `${ntpcTrackPyqListPath(track)}${segment(slug)}/`;
+}
+
+export function ntpcTrackPyqAttemptPath(
+  track: NtpcTrack,
+  slug: string,
+  lang?: Lang,
+  start?: boolean,
+): string {
+  return `${ntpcTrackPyqDetailPath(track, slug)}attempt/${buildAttemptQuery(lang, start)}`;
+}
+
+export function ntpcTrackMockDetailPath(track: NtpcTrack, slug: string): string {
+  return `${ntpcTrackMockListPath(track)}${segment(slug)}/`;
+}
+
+export function ntpcTrackMockAttemptPath(
+  track: NtpcTrack,
+  slug: string,
+  lang?: Lang,
+  start?: boolean,
+): string {
+  return `${ntpcTrackMockDetailPath(track, slug)}attempt/${buildAttemptQuery(lang, start)}`;
+}
+
+export function ntpcTrackChapterPath(track: NtpcTrack, chapterSlug: string): string {
+  return `${ntpcTrackHubPath(track)}chapter/${segment(chapterSlug)}/`;
+}
+
+export function examHubPath(examSlug: string, testOrSetSlug?: string): string {
+  return `/${segment(resolvePublicExamHubSlug(examSlug, testOrSetSlug))}/`;
+}
+
+export function examMockTestsPath(examSlug: string, testOrSetSlug?: string): string {
+  const track = resolveNtpcTrackFromSlugs(examSlug, testOrSetSlug);
+  if (track) return ntpcTrackMockListPath(track);
+  return `${examHubPath(examSlug)}mock-test/`;
+}
+
+export function examMockTestsSubjectWisePath(examSlug: string, testOrSetSlug?: string): string {
+  return `${examMockTestsPath(examSlug, testOrSetSlug)}#subject-wise`;
+}
+
+export function examPyqsPath(examSlug: string, testOrSetSlug?: string): string {
+  const track = resolveNtpcTrackFromSlugs(examSlug, testOrSetSlug);
+  if (track) return ntpcTrackPyqListPath(track);
+  return `${examHubPath(examSlug)}pyq/`;
+}
+
+export function examPyqsSubjectWisePath(examSlug: string, testOrSetSlug?: string): string {
+  return `${examPyqsPath(examSlug, testOrSetSlug)}#subject-wise`;
 }
 
 export function mockTestPath(examSlug: string, setSlug: string): string {
+  const track = resolveNtpcTrackFromSlugs(examSlug, setSlug);
+  if (track) {
+    const parsed = normalizeNtpcMockBaseSlug(setSlug);
+    return ntpcTrackMockAttemptPath(
+      parsed.track ?? track,
+      parsed.baseSlug || setSlug,
+      parsed.langSuffix ?? undefined,
+    );
+  }
   return `${examMockTestsPath(examSlug)}${segment(setSlug)}/`;
 }
 
 export function pyqPaperPath(examSlug: string, paperSlug: string): string {
+  const track = resolveNtpcTrackFromSlugs(examSlug, paperSlug);
+  if (track) {
+    const parsed = parseNtpcShiftSlug(paperSlug);
+    if (parsed) {
+      return ntpcTrackPyqAttemptPath(
+        parsed.track ?? track,
+        parsed.canonicalBaseSlug,
+        parsed.lang ?? undefined,
+      );
+    }
+    const clean = paperSlug.replace(/-(en|hi)$/, '');
+    const lang = paperSlug.endsWith('-hi') ? 'hi' : paperSlug.endsWith('-en') ? 'en' : undefined;
+    return ntpcTrackPyqAttemptPath(track, clean, lang);
+  }
   return `${examPyqsPath(examSlug)}${segment(paperSlug)}/`;
 }
 
 export function chapterPyqPath(examSlug: string, chapterSlug: string): string {
-  return `${examPyqsPath(examSlug)}chapter/${segment(chapterSlug)}/`;
+  const track = resolveNtpcTrackFromSlugs(examSlug);
+  if (track) return ntpcTrackChapterPath(track, chapterSlug);
+  return `${examHubPath(examSlug)}chapter/${segment(chapterSlug)}/`;
 }
 
 export function resultPath(testSlug: string): string {
   return `/result/${segment(testSlug)}/`;
+}
+
+export function graduatePyqDetailPath(slug: string): string {
+  return ntpcTrackPyqDetailPath('graduate', slug);
+}
+
+export function graduateMockDetailPath(slug: string): string {
+  return ntpcTrackMockDetailPath('graduate', slug);
+}
+
+export function cbtDirectLaunchHref(cbtPath: string, lang?: Lang): string {
+  const baseUrl = new URL(cbtPath, 'https://openmocktest.local');
+  if (lang) baseUrl.searchParams.set('lang', lang);
+  baseUrl.searchParams.set('start', '1');
+  return `${baseUrl.pathname}${baseUrl.search}${baseUrl.hash}`;
 }
 
 export function setSlugFromTestSlug(examSlug: string, testSlug: string): string {
@@ -104,18 +229,20 @@ export type TestPathInput = {
 };
 
 /**
- * The one place that turns a DB test into a URL.
- * - full / subject -> /{exam}/mock-test/{set}/
- * - pyq_shift / pyq_subject -> /{exam}/previous-year-question-papers/{set}/
- * - pyq_chapter -> /{exam}/previous-year-question-papers/chapter/{set}/
+ * The one place that turns a DB test into a CBT route URL.
+ * - NTPC full / subject -> /rrb-ntpc-{graduate|undergraduate}/mock-test/{slug}/attempt/?lang=
+ * - NTPC pyq_shift / pyq_subject -> /rrb-ntpc-{graduate|undergraduate}/pyq/{slug}/attempt/?lang=
+ * - NTPC pyq_chapter -> /rrb-ntpc-{graduate|undergraduate}/chapter/{set}/
+ * - Other exams -> /{exam}/mock-test/{set}/, /{exam}/pyq/{set}/, /{exam}/chapter/{set}/
  */
 export function testPath(test: TestPathInput): string {
   const setSlug = test.setSlug ?? setSlugFromTestSlug(test.examSlug, test.slug);
+  const track = resolveNtpcTrackFromSlugs(test.examSlug, test.slug);
   if (test.kind === 'pyq_chapter') {
-    return chapterPyqPath(test.examSlug, setSlug);
+    return track ? ntpcTrackChapterPath(track, setSlug) : chapterPyqPath(test.examSlug, setSlug);
   }
   if (test.kind === 'pyq_shift' || test.kind === 'pyq_subject') {
-    return pyqPaperPath(test.examSlug, setSlug);
+    return pyqPaperPath(track ? `rrb-ntpc-${track}` : test.examSlug, setSlug);
   }
-  return mockTestPath(test.examSlug, setSlug);
+  return mockTestPath(track ? `rrb-ntpc-${track}` : test.examSlug, setSlug);
 }

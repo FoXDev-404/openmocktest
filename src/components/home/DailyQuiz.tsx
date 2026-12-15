@@ -35,6 +35,8 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
     retry: (failureCount, error) =>
       failureCount < 2 && !(error instanceof Error && error.message === '404'),
     refetchOnMount: 'always',
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
   const [attempt, setAttempt] = useState(0);
   const [hi, setHi] = useState(false);
@@ -79,13 +81,14 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
           )}
         </div>
         <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
-          Updated daily for SSC &amp; RRB practice
+          {c.quizSchedule}
         </div>
       </div>
     );
   return (
     <QuizAttempt
-      key={quiz.data.quizDate + '-' + attempt}
+      key={quiz.data.quizDate + '-' + quiz.data.questions.map((item) => item.id).join('-') + '-' + attempt}
+      quizDate={quiz.data.quizDate}
       questions={quiz.data.questions}
       standalone={standalone}
       hi={hi}
@@ -97,6 +100,7 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
 }
 
 function QuizAttempt({
+  quizDate,
   questions,
   standalone,
   hi,
@@ -104,6 +108,7 @@ function QuizAttempt({
   reset,
   reload,
 }: {
+  quizDate: string;
   questions: DailyQuizPayload['questions'];
   standalone: boolean;
   hi: boolean;
@@ -232,6 +237,13 @@ function QuizAttempt({
             <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
               {hi ? 'क्या आप 6 / 6 स्कोर कर सकते हैं? (3 प्रश्न)' : 'Can You Score 6 / 6? (3 Qs)'}
             </h3>
+            {standalone && (
+              <time dateTime={quizDate} className="text-xs text-slate-600">
+                {new Date(quizDate + 'T00:00:00+05:30').toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+                  dateStyle: 'long', timeZone: 'Asia/Kolkata',
+                })}
+              </time>
+            )}
           </div>
 
           {/* Progress Dots */}

@@ -206,6 +206,9 @@ describe('EXAM-01 answer key parity & scoring verification', () => {
 });
 
 describe('Typography, topic casing, and multi-tab revision guard', () => {
+  const q1 = crypto.randomUUID();
+  const q6 = crypto.randomUUID();
+  const activeUid = crypto.randomUUID();
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -246,10 +249,10 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
     storageMock.removeItem(key);
 
     const store = getCbtStore(slug);
-    store.getState().startTest('hash-1', 'q1', 0);
-    store.getState().selectOption('q1', 1);
-    store.getState().saveAndAdvance('q1', 5, 'q6');
-    store.getState().selectOption('q6', 2);
+    store.getState().startTest('hash-1', q1, 0);
+    store.getState().selectOption(q1, 1);
+    store.getState().saveAndAdvance(q1, 5, q6);
+    store.getState().selectOption(q6, 2);
 
     const latestRaw = storageMock.getItem(key);
     expect(latestRaw).toBeTruthy();
@@ -263,7 +266,7 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
       };
       version: number;
     };
-    expect(latestParsed.state.responses.q6?.sel).toBe(2);
+    expect(latestParsed.state.responses[q6]?.sel).toBe(2);
 
     // Simulate a stale background tab whose timer ticked higher revision, trying to overwrite newer actionRevision.
     const staleTimerPayload = JSON.stringify({
@@ -271,7 +274,7 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
         ...latestParsed.state,
         revision: latestParsed.state.revision + 25,
         actionRevision: Math.max(0, latestParsed.state.actionRevision - 1),
-        responses: { q1: { sel: 1 } },
+        responses: { [q1]: { sel: 1, t: 0, m: false } },
       },
       version: latestParsed.version,
     });
@@ -285,7 +288,7 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
       state: { actionRevision: number; responses: Record<string, { sel: number }> };
     };
     expect(afterParsed.state.actionRevision).toBe(latestParsed.state.actionRevision);
-    expect(afterParsed.state.responses.q6?.sel).toBe(2);
+    expect(afterParsed.state.responses[q6]?.sel).toBe(2);
     storageMock.removeItem(key);
   });
 
@@ -320,15 +323,15 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
       key,
       JSON.stringify({
         state: {
-          clientAttemptUid: 'tab-1-active-uid',
+          clientAttemptUid: activeUid,
           revision: 4,
           actionRevision: 4,
           stage: 'runner',
           lang: 'en',
           partD: null,
           currentIndex: 5,
-          responses: { q6: { sel: 2, t: 3, m: false } },
-          visited: { q1: true, q6: true },
+          responses: { [q6]: { sel: 2, t: 3, m: false } },
+          visited: { [q1]: true, [q6]: true },
           startedAt: Date.now() - 10_000,
           paperHash: 'hash-adopt',
         },
@@ -342,10 +345,11 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
         key,
         JSON.stringify({
           state: {
-            clientAttemptUid: 'tab-2-idle-uid',
+            clientAttemptUid: crypto.randomUUID(),
             revision: 1,
             actionRevision: 1,
             stage: 'blueprint',
+            lang: 'en', partD: null, currentIndex: 0, responses: {}, visited: {},
             startedAt: null,
             paperHash: null,
           },
@@ -355,14 +359,14 @@ describe('Typography, topic casing, and multi-tab revision guard', () => {
     ).toBe('skipped');
 
     const store = getCbtStore(slug);
-    store.getState().startTest('hash-adopt', 'q1', 0);
-    expect(store.getState().clientAttemptUid).toBe('tab-1-active-uid');
-    expect(store.getState().responses.q6?.sel).toBe(2);
+    store.getState().startTest('hash-adopt', q1, 0);
+    expect(store.getState().clientAttemptUid).toBe(activeUid);
+    expect(store.getState().responses[q6]?.sel).toBe(2);
     expect(store.getState().saveStatus).toBe('saved');
 
     // Storage write error sets saveStatus to 'error' without throwing or recursing
     failWrites = true;
-    store.getState().selectOption('q6', 3);
+    store.getState().selectOption(q6, 3);
     expect(store.getState().saveStatus).toBe('error');
     failWrites = false;
     storageMock.removeItem(key);

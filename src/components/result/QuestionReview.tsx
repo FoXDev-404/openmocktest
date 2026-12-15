@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { bookmarkPrefix, loadGuestBookmarks, reviewCopy, setGuestBookmark } from '@/lib/review-bookmarks';
+import { questionReportHref } from '@/lib/question-report';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { RichText } from '@/components/RichText';
 import { formatMarkNumber } from '@/lib/cbt';
@@ -29,6 +31,48 @@ export function QuestionReview({
 }: ReviewProps & { solutions: SolutionQuestion[] }) {
   const [filter, setFilter] = useState('all');
   const hi = lang === 'hi';
+  const [guestIds, setGuestIds] = useState(new Set<string>());
+  const [accountIds, setAccountIds] = useState(new Set<string>());
+  const ids = authenticated ? accountIds : guestIds;
+  const copy = reviewCopy[lang];
+  useEffect(() => {
+    if (authenticated) return;
+    function reload(event?: StorageEvent) {
+      if (event?.key && !event.key.startsWith(bookmarkPrefix)) return;
+      try {
+        setGuestIds(loadGuestBookmarks(solutions.map(q => q.id), window.localStorage));
+      } catch {
+        // Private browsing may deny access. Report the error on a save attempt.
+        setGuestIds(new Set());
+      }
+    }
+    reload();
+    window.addEventListener('storage', reload);
+    return () => window.removeEventListener('storage', reload);
+  }, [solutions, authenticated]);
+  function updateBookmark(id: string, save: boolean) {
+    if (!authenticated) {
+      try {
+        setGuestBookmark(id, save, window.localStorage);
+      } catch {
+        onToast(copy.failed);
+        return;
+      }
+      onToast(save ? copy.saved : copy.removed);
+    }
+    const update = authenticated ? setAccountIds : setGuestIds;
+    update(previous => {
+      const next = new Set(previous);
+      if (save) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+  function matches(q: SolutionQuestion, key: string) {
+    if (key === 'bookmarked') return ids.has(q.id);
+    if (key === 'marked') return q.markedForReview === true;
+    return key === 'all' || status(q) === key;
+  }
   return (
     <section
       id="question-review-section"
@@ -43,6 +87,7 @@ export function QuestionReview({
           >
             {t(lang, 'reviewBadge')}
           </span>
+          <a className="ml-3 text-sm font-bold text-blue-700 underline" href={ROUTES.revision}>{t(lang, 'navRevision')} →</a>
           <h2
             id="review-heading"
             className="text-lg sm:text-xl font-extrabold text-[var(--site-navy)]"
@@ -114,13 +159,27 @@ export function QuestionReview({
             <span data-i18n="qTabSkip">{t(lang, 'qTabSkip')}</span> (
             <span id="q-count-skip">{solutions.filter((q) => status(q) === 'unattempted').length}</span>)
           </button>
+          {(['marked', 'bookmarked'] as const).map(key => (
+            <button
+              key={key}
+              type="button"
+              data-qfilter={key}
+              onClick={() => setFilter(key)}
+              aria-pressed={filter === key}
+              className={filter === key
+                ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
+                : 'q-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200'}
+            >
+              {copy[key]} ({solutions.filter(q => matches(q, key)).length})
+            </button>
+          ))}
         </div>
       </div>
 
       <div id="question-review-list" className="p-5 sm:p-6 space-y-5 bg-slate-50/40">
         {(() => {
           const visible = solutions.flatMap((q, i) =>
-            filter === 'all' || status(q) === filter ? [{ q, index: i }] : [],
+            matches(q, filter) ? [{ q, index: i }] : [],
           );
           if (visible.length === 0) {
             return (
@@ -150,6 +209,8 @@ export function QuestionReview({
               lang={lang}
               test={test}
               authenticated={authenticated}
+              saved={ids.has(q.id)}
+              onChange={updateBookmark}
               onToast={onToast}
             />
           ));
@@ -165,16 +226,17 @@ function ReviewCard({
   test,
   authenticated,
   onToast,
-}: ReviewProps & { q: SolutionQuestion; index: number }) {
+  saved,
+  onChange,
+}: ReviewProps & { q: SolutionQuestion; index: number; saved: boolean; onChange: (id: string, save: boolean) => void }) {
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
   const hi = lang === 'hi';
   const qText = (hi ? q.textHi ?? q.textEn : q.textEn ?? q.textHi) ?? '';
   const opts = (hi ? q.optionsHi ?? q.optionsEn : q.optionsEn ?? q.optionsHi) ?? [];
   const sol = hi ? q.explanationHi ?? q.explanationEn : q.explanationEn ?? q.explanationHi;
   const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn ?? q.passageHi;
   const chap = hi ? q.chapterNameHi : q.chapterNameEn ? formatTopicTitleEn(q.chapterNameEn) : null;
-  const reportHref = `${ROUTES.contact}?exam=${encodeURIComponent(test.examSlug)}&paper=${encodeURIComponent(test.slug)}&q=${index + 1}&lang=${lang}`;
+  const reportHref = questionReportHref(test, q, index + 1, lang);
   const kind = status(q);
   const pill =
     kind === 'right'
@@ -200,7 +262,7 @@ function ReviewCard({
   );
   async function bookmark() {
     if (!authenticated) {
-      onToast(hi ? 'बुकमार्क सहेजने के लिए साइन इन करें।' : 'Sign in to save bookmarks.');
+      onChange(q.id, !saved);
       return;
     }
     setSaving(true);
@@ -211,7 +273,7 @@ function ReviewCard({
         body: JSON.stringify({ questionId: q.id }),
       });
       if (!response.ok) throw new Error();
-      setSaved(true);
+      onChange(q.id, true);
     } catch {
       onToast(hi ? 'बुकमार्क सहेजा नहीं जा सका।' : 'Could not save bookmark.');
     } finally {
@@ -323,10 +385,12 @@ function ReviewCard({
         )}
         <button
           className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold"
-          disabled={saving || saved}
+          type="button"
+          aria-pressed={saved}
+          disabled={saving || (authenticated && saved)}
           onClick={bookmark}
         >
-          {saved ? (hi ? 'सहेजा गया' : 'Bookmarked') : hi ? 'बुकमार्क' : 'Bookmark'}
+          {saved ? (authenticated ? (hi ? 'सहेजा गया' : 'Bookmarked') : reviewCopy[lang].remove) : hi ? 'बुकमार्क' : 'Bookmark'}
         </button>
         <a
           href={reportHref}

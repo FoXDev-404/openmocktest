@@ -10,6 +10,7 @@ import {
   chapters,
   examSections,
   exams,
+  guestGradeReceipts,
   mockTestQuestions,
   mockTests,
   profiles,
@@ -18,6 +19,7 @@ import {
   testAttempts,
   userChapterStats,
 } from '@/db/schema';
+import { POST as revisionPost } from '@/app/api/revision/route';
 import {
   getUserAttemptById,
   gradeGuestAttempt,
@@ -63,13 +65,12 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       sql`select to_regclass('public.test_attempts')::text as "tableReg"`,
     );
     if (!tableReg) {
-      const migrationSql = await readFile(
-        path.join(process.cwd(), 'src/db/migrations/0001_init.sql'),
-        'utf8',
-      );
-      for (const statement of migrationSql.split('--> statement-breakpoint')) {
-        const trimmed = statement.trim();
-        if (trimmed) await db.execute(sql.raw(trimmed));
+      for (const file of ['0001_init.sql', '0002_ntpc_language_and_precision.sql', '0003_guest_grade_receipts.sql']) {
+        const migrationSql = await readFile(path.join(process.cwd(), 'src/db/migrations', file), 'utf8');
+        for (const statement of migrationSql.split('--> statement-breakpoint')) {
+          const trimmed = statement.trim();
+          if (trimmed) await db.execute(sql.raw(trimmed));
+        }
       }
     }
 
@@ -205,13 +206,53 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
   });
 
   beforeEach(async () => {
-    await db.delete(testAttempts);
-    await db.delete(userChapterStats);
-    await db.delete(scoreHistogram);
+    await db.delete(guestGradeReceipts).where(eq(guestGradeReceipts.testId, testId));
+    await db.delete(testAttempts).where(eq(testAttempts.userId, userId));
+    await db.delete(userChapterStats).where(eq(userChapterStats.userId, userId));
+    await db.delete(scoreHistogram).where(eq(scoreHistogram.testId, testId));
   });
 
   afterAll(async () => {
     await db?.$client.end();
+  });
+
+  it('rejects mixed stale and current IDs before recording any score or statistics', async () => {
+    const payload = {
+      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: crypto.randomUUID(),
+      timeTakenSec: 10,
+      responses: {
+        [q1Id]: { sel: 0 as const, t: 5, m: false },
+        [crypto.randomUUID()]: { sel: 2 as const, t: 5, m: false },
+      },
+    };
+    for (const result of [
+      await gradeGuestAttempt(payload, db),
+      await submitUserAttempt(userId, payload, db),
+      await syncUserAttempt(userId, { ...payload, submittedAt: new Date().toISOString() }, db),
+    ]) {
+      expect(result).toMatchObject({ ok: false, status: 409, code: 'PAPER_CHANGED' });
+    }
+    expect(await db.select().from(testAttempts).where(eq(testAttempts.userId, userId))).toHaveLength(0);
+    expect(await db.select().from(userChapterStats).where(eq(userChapterStats.userId, userId))).toHaveLength(0);
+    expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId))).toHaveLength(0);
+  });
+
+  it('counts concurrent guest retries once and distinct attempts separately', async () => {
+    const payload = {
+      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: crypto.randomUUID(),
+      timeTakenSec: 5, responses: { [q1Id]: { sel: 0 as const, t: 5, m: false } },
+    };
+    if (!testDatabaseUrl) throw new Error('Missing test database');
+    const other = createDb(testDatabaseUrl);
+    try {
+      const results = await Promise.all([gradeGuestAttempt(payload, db), gradeGuestAttempt(payload, other)]);
+      for (const result of results) expect(result).toMatchObject({ ok: true, data: { score: 2 } });
+      expect(await gradeGuestAttempt({ ...payload, clientAttemptUid: crypto.randomUUID() }, db)).toMatchObject({ ok: true });
+      expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId)))
+        .toMatchObject([{ bucket: 2, count: 2 }]);
+    } finally {
+      await other.$client.end();
+    }
   });
 
   it('never writes test_attempts or user_chapter_stats during guest /grade', async () => {
@@ -233,9 +274,9 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.data.score).toBe(1.75);
-    expect(await db.select().from(testAttempts)).toHaveLength(0);
-    expect(await db.select().from(userChapterStats)).toHaveLength(0);
-    expect(await db.select().from(scoreHistogram)).toHaveLength(1);
+    expect(await db.select().from(testAttempts).where(eq(testAttempts.userId, userId))).toHaveLength(0);
+    expect(await db.select().from(userChapterStats).where(eq(userChapterStats.userId, userId))).toHaveLength(0);
+    expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId))).toHaveLength(1);
   });
 
   it('makes /submit idempotent on client_attempt_uid and counts stats and histogram once', async () => {
@@ -259,7 +300,17 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
     if (!first.ok || !second.ok) return;
     expect(second.data.attemptId).toBe(first.data.attemptId);
 
-    expect(await db.select().from(testAttempts)).toHaveLength(1);
+    const delayed = await submitUserAttempt(userId, { ...payload, timeTakenSec: 23 }, db);
+    expect(delayed).toMatchObject({ ok: true, data: { timeTakenSec: 17 } });
+    const changed = { ...payload, responses: {} };
+    for (const conflict of [
+      await submitUserAttempt(userId, changed, db),
+      await syncUserAttempt(userId, { ...changed, submittedAt: new Date().toISOString() }, db),
+    ]) {
+      expect(conflict).toMatchObject({ ok: false, code: 'ATTEMPT_CONFLICT', status: 409 });
+    }
+
+    expect(await db.select().from(testAttempts).where(eq(testAttempts.userId, userId))).toHaveLength(1);
     const [stats] = await db
       .select()
       .from(userChapterStats)
@@ -299,7 +350,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
     if (!first.ok || !second.ok) return;
     expect(second.data.attemptId).toBe(first.data.attemptId);
 
-    const rows = await db.select().from(testAttempts);
+    const rows = await db.select().from(testAttempts).where(eq(testAttempts.userId, userId));
     expect(rows).toHaveLength(1);
     const syncedRow = rows[0];
     if (!syncedRow) throw new Error('Expected synced attempt row.');
@@ -310,6 +361,46 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       .from(userChapterStats)
       .where(eq(userChapterStats.userId, userId));
     expect(stats).toMatchObject({ attempted: 1, correct: 1, wrong: 0, unattempted: 1 });
-    expect(await db.select().from(scoreHistogram)).toHaveLength(0);
+    expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId))).toHaveLength(0);
+  });
+
+  it('serves /api/revision prompts without answer keys and grades selected options', async () => {
+    const previousDbUrl = process.env.DATABASE_URL;
+    process.env.DATABASE_URL = testDatabaseUrl;
+    try {
+      const promptRes = await revisionPost(
+        new Request('http://localhost/api/revision/', {
+          method: 'POST',
+          body: JSON.stringify({ testSlug, id: q1Id }),
+        }),
+      );
+      expect(promptRes.status).toBe(200);
+      const promptText = await promptRes.text();
+      expect(promptText).not.toContain('correctIndex');
+      expect(promptText).not.toContain('explanation');
+
+      const gradeRes = await revisionPost(
+        new Request('http://localhost/api/revision/', {
+          method: 'POST',
+          body: JSON.stringify({ testSlug, id: q1Id, selected: 0 }),
+        }),
+      );
+      expect(gradeRes.status).toBe(200);
+      expect(await gradeRes.json()).toMatchObject({
+        ok: true,
+        data: { answer: { correct: true, correctIndex: 0 } },
+      });
+
+      const missingRes = await revisionPost(
+        new Request('http://localhost/api/revision/', {
+          method: 'POST',
+          body: JSON.stringify({ testSlug, id: '99999999-9999-4999-8999-999999999999' }),
+        }),
+      );
+      expect(missingRes.status).toBe(404);
+    } finally {
+      if (previousDbUrl === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = previousDbUrl;
+    }
   });
 });

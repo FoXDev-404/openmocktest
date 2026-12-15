@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { CbtBlueprintLanding } from '@/components/cbt/CbtBlueprintLanding';
 import { CbtRunnerOverlay } from '@/components/cbt/CbtRunnerOverlay';
@@ -17,6 +17,7 @@ import type { Lang, PaperPayload } from '@/types/domain';
 
 type CbtPageClientProps = {
   examSlug: string;
+  publicHubSlug?: string;
   testSlug: string;
   initialLang?: Lang;
 };
@@ -50,7 +51,13 @@ async function fetchPaper(testSlug: string, signal: AbortSignal): Promise<PaperP
   );
 }
 
-export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPageClientProps) {
+export function CbtPageClient({
+  examSlug,
+  publicHubSlug,
+  testSlug,
+  initialLang = 'en',
+}: CbtPageClientProps) {
+  const resolvedHubSlug = publicHubSlug ?? examSlug;
   const store = useMemo(() => getCbtStore(testSlug), [testSlug]);
   const clientAttemptUid = useStore(store, (state) => state.clientAttemptUid);
   const stage = useStore(store, (state) => state.stage);
@@ -82,6 +89,7 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
   const [previousResult, setPreviousResult] = useState<StoredResultPayload | null>(null);
   const [candidateName, setCandidateName] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const directLaunchDoneRef = useRef(false);
 
   useEffect(() => {
     setHydrated(true);
@@ -132,6 +140,14 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
     () => paper ? filterQuestionsForPartD(paper.questions, effectivePartD) : [],
     [paper, effectivePartD],
   );
+  const hasInProgressAttempt = hydrated && startedAt !== null && storedPaperHash === paperHash;
+  const inProgressExpired =
+    Boolean(paper) &&
+    hasInProgressAttempt &&
+    startedAt !== null &&
+    (paper ? remainingSeconds(startedAt, paper.test.durationSec, Date.now()) <= 0 : false);
+  const paperMismatch =
+    hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
   const toggleLanguage = useCallback(() => {
     if (!paperLanguage) setLang(lang === 'en' ? 'hi' : 'en');
   }, [paperLanguage, setLang, lang]);
@@ -163,7 +179,38 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
     };
   }, [activeDocLang]);
 
-  const signInHref = `${ROUTES.login}?next=${encodeURIComponent(examHubPath(examSlug))}`;
+  useEffect(() => {
+    if (!hydrated || !paper || !paperHash || directLaunchDoneRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('start') !== '1') return;
+    directLaunchDoneRef.current = true;
+
+    const requestedLang = params.get('lang');
+    if (!paperLanguage && (requestedLang === 'en' || requestedLang === 'hi')) {
+      setLang(requestedLang);
+    }
+
+    params.delete('start');
+    const cleanQuery = params.toString();
+    const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', cleanUrl);
+
+    if (!paperMismatch && !inProgressExpired && stage !== 'runner') {
+      handleLaunchCbt();
+    }
+  }, [
+    hydrated,
+    paper,
+    paperHash,
+    paperLanguage,
+    paperMismatch,
+    inProgressExpired,
+    stage,
+    setLang,
+    handleLaunchCbt,
+  ]);
+
+  const signInHref = `${ROUTES.login}?next=${encodeURIComponent(examHubPath(resolvedHubSlug, testSlug))}`;
   const copy = cbtCopy[activeDocLang];
   const pageChrome = (body: ReactNode) => (
     <div lang={activeDocLang} className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -205,7 +252,7 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
             {copy.retry}
           </button>
           <Link
-            href={examHubPath(examSlug)}
+            href={examHubPath(resolvedHubSlug, testSlug)}
             prefetch={false}
             className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
           >
@@ -215,14 +262,6 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
       </div>,
     );
   }
-
-  const hasInProgressAttempt = hydrated && startedAt !== null && storedPaperHash === paperHash;
-  const inProgressExpired =
-    hasInProgressAttempt &&
-    startedAt !== null &&
-    remainingSeconds(startedAt, paper.test.durationSec, Date.now()) <= 0;
-  const paperMismatch =
-    hydrated && startedAt !== null && storedPaperHash !== null && storedPaperHash !== paperHash;
 
   const effectiveLang = paper.test.language ?? (hydrated ? lang : initialLang);
   const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
@@ -253,7 +292,7 @@ export function CbtPageClient({ examSlug, testSlug, initialLang = 'en' }: CbtPag
         stage={activeStage}
         lang={effectiveLang}
         partD={effectivePartD}
-        currentIndex={hydrated ? currentIndex : 0}
+        currentIndex={hydrated && activeQuestions[currentIndex] ? currentIndex : 0}
         responses={hydrated ? responses : {}}
         visited={hydrated ? visited : {}}
         startedAt={hydrated ? startedAt : null}

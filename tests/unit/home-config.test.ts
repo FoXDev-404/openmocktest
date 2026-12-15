@@ -8,8 +8,8 @@ import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
 import { mockTestPath } from '@/config/routes';
 
 describe('home config', () => {
-  it('ships the 16 mockup hubs with eight featured cards', () => {
-    expect(EXAM_HUBS).toHaveLength(16);
+  it('ships the 17 hubs with eight featured cards (including Graduate & Undergraduate NTPC)', () => {
+    expect(EXAM_HUBS).toHaveLength(17);
     expect(new Set(EXAM_HUBS.map((exam) => exam.id)).size).toBe(EXAM_HUBS.length);
     expect(EXAM_HUBS.filter((exam) => exam.featured)).toHaveLength(8);
     expect(EXAM_HUBS.every((exam) => /^\/[a-z0-9-]+\/$/.test(exam.url))).toBe(true);

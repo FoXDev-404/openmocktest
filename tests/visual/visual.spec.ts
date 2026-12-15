@@ -361,7 +361,7 @@ for (const spec of pages) {
           continue;
         }
 
-        if (spec.id === 'home' || spec.id === 'result' || spec.id === 'exam-hub') {
+        if (spec.id === 'home' || spec.id === 'result') {
           type VisualBand = {
             name: string;
             selector?: string;
@@ -389,15 +389,7 @@ for (const spec of pages) {
                   ...(SHOW_ADS ? [{ name: 'ad-bottom', selector: 'main > section:nth-of-type(8)' }] : []),
                   { name: 'faq', selector: '#faq' },
                 ]
-              : spec.id === 'exam-hub'
-                ? [
-                    { name: 'diagnostic', selector: '.hero-mesh .shadow-glass' },
-                    { name: 'pattern', selector: '#ptab-cbt1' },
-                    { name: 'planner', selector: '#exam-pattern > div:last-child' },
-                    { name: 'calculator', selector: '#score-calculator > div > div:first-child' },
-                    { name: 'syllabus', selector: '#syllabus-grid' },
-                  ]
-                : [
+              : [
                     { name: 'kpis', selector: 'div.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-5' },
                     {
                       name: 'social',
@@ -428,14 +420,6 @@ for (const spec of pages) {
                   for (const el of els) (el as HTMLElement).style.minHeight = '44px';
                 });
             }
-          } else if (spec.id === 'exam-hub' && viewport.width < 640) {
-            await page
-              .locator(
-                '.ntab-btn, #diag-lang-btn, #diag-opts button, #diag-prev, #diag-next, .ptab-btn, #plan-cbt1, #plan-cbt2, #calc-cbt1, #calc-cbt2',
-              )
-              .evaluateAll((els) => {
-                for (const el of els) (el as HTMLElement).style.minHeight = '44px';
-              });
           } else if (spec.id === 'result') {
             if (!SHOW_UTM_INSPECTOR) {
               await page.evaluate(() => {
@@ -482,10 +466,10 @@ for (const spec of pages) {
           await page.setViewportSize(viewport);
           await page.goto(new URL(spec.route, APP_ORIGIN).toString(), { waitUntil: 'load' });
           if (spec.id === 'home') await waitForPractice(page);
-          else await page.waitForSelector(spec.id === 'result' ? '#kpi-score-val' : '#diag-active');
+          else await page.waitForSelector('#kpi-score-val');
           await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
-          if (spec.id === 'home' || spec.id === 'exam-hub') {
+          if (spec.id === 'home') {
             await screenshot(page, `${base}-app.png`, await visibleMasks(page, spec.mask));
           }
           for (const band of bands) {

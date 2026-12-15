@@ -17,6 +17,7 @@ const legalAndTools = [
   [ROUTES.contact, 'ftContact'],
   [ROUTES.typingTool, 'ftTyping'],
   [ROUTES.dailyQuiz, 'navDailyQuiz'],
+  [ROUTES.revision, 'navRevision'],
 ] as const;
 const SOCIAL_LABELS: Record<SocialRouteKey, string> = {
   telegram: 'Telegram',

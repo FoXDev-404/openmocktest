@@ -483,6 +483,12 @@ async function main() {
   console.info(`Imported ${papers.length} papers transactionally${options.publish ? ' and published them' : ' as drafts'}.`);
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const host = new URL(databaseUrl).hostname;
+  if (['localhost', '[::1]', '0.0.0.0'].includes(host) || /^127\./.test(host) ||
+      databaseUrl === process.env.TEST_DATABASE_URL) {
+    console.info('Local or test database. Skipping cache revalidation.');
+    return;
+  }
   const adminSecret = process.env.ADMIN_IMPORT_SECRET;
   if (!siteUrl || !adminSecret) {
     console.warn('Set NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET to revalidate the imported catalog and paper caches.');

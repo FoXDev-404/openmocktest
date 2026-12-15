@@ -1,7 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
-import { and, asc, desc, eq, inArray, ne, notLike, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, ne, notLike, or } from 'drizzle-orm';
 import { exams, examSections, mockTests } from '@/db/schema';
 import { hasDatabaseConfig } from '@/db';
 import { EXAM_HUBS } from '@/config/exams';
@@ -18,7 +18,7 @@ export function resolveChapterSlugAlias(chapterSlug: string): string {
 }
 
 function catalogKvKey(slug: string) {
-  return `catalog:v2:${slug}`;
+  return `catalog:v3:${slug}`;
 }
 
 function chaptersKvKey(slug: string) {
@@ -82,6 +82,8 @@ async function fetchExamFromDb(slug: string, chapterSlug?: string) {
         durationSec: mockTests.durationSec,
         totalQuestions: mockTests.totalQuestions,
         totalMarks: mockTests.totalMarks,
+        marksCorrect: mockTests.marksCorrect,
+        marksWrong: mockTests.marksWrong,
         isFree: mockTests.isFree,
       })
       .from(mockTests)
@@ -133,9 +135,18 @@ const readExam = unstable_cache(
   { tags: ['catalog'], revalidate: 3600 },
 );
 
+function resolveDbExamSlug(slug: string): string {
+  if (slug === 'rrb-ntpc-graduate' || slug === 'rrb-ntpc-undergraduate') return 'rrb-ntpc';
+  return slug;
+}
+
+function isSupportedCatalogSlug(slug: string): boolean {
+  return slug === 'rrb-ntpc' || EXAM_HUBS.some((hub) => hub.id === slug);
+}
+
 export const getExam = cache(async (slug: string, chapterSlug?: string) => {
-  if (!EXAM_HUBS.some((hub) => hub.id === slug) || !hasDatabaseConfig()) return null;
-  return readExam(slug, chapterSlug);
+  if (!isSupportedCatalogSlug(slug) || !hasDatabaseConfig()) return null;
+  return readExam(resolveDbExamSlug(slug), chapterSlug);
 });
 export type Catalog = NonNullable<Awaited<ReturnType<typeof getExam>>>;
 export type CatalogTest = Catalog['tests'][number];
@@ -206,9 +217,9 @@ const readChapterDirectories = unstable_cache(
 );
 
 export const getChapterDirectories = cache(async (slug: string): Promise<ChapterDirectoryEntry[]> => {
-  if (!EXAM_HUBS.some((hub) => hub.id === slug) || !hasDatabaseConfig()) return [];
+  if (!isSupportedCatalogSlug(slug) || !hasDatabaseConfig()) return [];
   try {
-    return await readChapterDirectories(slug);
+    return await readChapterDirectories(resolveDbExamSlug(slug));
   } catch {
     return [];
   }
@@ -228,33 +239,52 @@ async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCoun
       .select({
         examSlug: exams.slug,
         kind: mockTests.kind,
-        total: sql<number>`count(*)::int`,
-        uniqueTotal: sql<number>`count(distinct regexp_replace(${mockTests.slug}, '-(en|hi)$', ''))::int`,
+        testSlug: mockTests.slug,
       })
       .from(mockTests)
       .innerJoin(exams, eq(mockTests.examId, exams.id))
-      .where(and(eq(mockTests.isPublished, true), eq(exams.isActive, true)))
-      .groupBy(exams.slug, mockTests.kind);
+      .where(and(eq(mockTests.isPublished, true), eq(exams.isActive, true)));
 
     const summary: Record<string, ExamCountSummary> = {};
+    const uniqueShifts = new Map<string, Set<string>>();
+    const uniqueChapters = new Map<string, Set<string>>();
+
     for (const row of rows) {
-      const entry = summary[row.examSlug] ?? {
+      const publicSlug =
+        row.examSlug === 'rrb-ntpc'
+          ? row.testSlug.includes('-undergraduate-')
+            ? 'rrb-ntpc-undergraduate'
+            : 'rrb-ntpc-graduate'
+          : row.examSlug;
+      const entry = (summary[publicSlug] ??= {
         mocks: 0,
         pyqs: 0,
         drills: 0,
         shifts: 0,
         uniqueDrills: 0,
-      };
-      if (row.kind === 'pyq_shift' || row.kind === 'pyq_subject') {
-        entry.pyqs += row.total;
-        entry.shifts += row.uniqueTotal;
-      } else if (row.kind === 'pyq_chapter') {
-        entry.drills += row.total;
-        entry.uniqueDrills += row.uniqueTotal;
+      });
+      const baseSlug = row.testSlug.replace(/-(en|hi)$/, '');
+      if (row.kind === 'pyq_chapter') {
+        entry.drills += 1;
+        let set = uniqueChapters.get(publicSlug);
+        if (!set) {
+          set = new Set<string>();
+          uniqueChapters.set(publicSlug, set);
+        }
+        set.add(baseSlug);
+        entry.uniqueDrills = set.size;
+      } else if (row.kind === 'pyq_shift' || row.kind === 'pyq_subject') {
+        entry.pyqs += 1;
+        let set = uniqueShifts.get(publicSlug);
+        if (!set) {
+          set = new Set<string>();
+          uniqueShifts.set(publicSlug, set);
+        }
+        set.add(baseSlug);
+        entry.shifts = set.size;
       } else {
-        entry.mocks += row.total;
+        entry.mocks += 1;
       }
-      summary[row.examSlug] = entry;
     }
     return summary;
   });
@@ -262,13 +292,13 @@ async function fetchExamPublishedCountsFromDb(): Promise<Record<string, ExamCoun
 
 const readExamPublishedCounts = unstable_cache(
   async () => {
-    const cached = await readPublicKvJson<Record<string, ExamCountSummary>>('exam-counts:v2');
+    const cached = await readPublicKvJson<Record<string, ExamCountSummary>>('exam-counts:v3');
     if (cached) return cached;
     const result = await fetchExamPublishedCountsFromDb();
-    await writePublicKvJson('exam-counts:v2', result, 3600);
+    await writePublicKvJson('exam-counts:v3', result, 3600);
     return result;
   },
-  ['exam-published-counts-v2'],
+  ['exam-published-counts-v3'],
   { tags: ['catalog'], revalidate: 3600 },
 );
 

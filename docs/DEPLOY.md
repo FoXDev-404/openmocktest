@@ -284,3 +284,11 @@ Set up an automated off-platform `pg_dump` schedule before going live:
      -f "openmocktest-$(date -u +%F).dump"
    ```
 3. Store dumps in encrypted private object storage (with 14–30 day retention) and periodically test restoration (`pg_restore`) against `TEST_DATABASE_URL` to confirm integrity.
+
+## Guest grading receipts (migration 0003)
+
+After release approval, back up the database and apply migrations through `src/db/migrations/0003_guest_grade_receipts.sql` before switching Worker versions. An older Worker can run with this additive table in place. The new grade endpoint requires it. Confirm RLS is enabled, no anon or authenticated grants exist, and the server database role can read, insert and delete receipts. Use a disposable database to run the retry tests.
+
+Each guest grade uses the paper UUID and random client attempt UUID to claim a score histogram update atomically. No answers, profile, IP or score are kept in receipts. The next grading calls prune at most 16 records older than 24 hours per request. This is a retry window, not permanent deduplication. Expired receipts can remain during inactivity. Monitor table and index sizes against the database budget. Keep rate limits on the grading endpoint.
+
+Roll back application code first. Leave the additive table intact until no deployed Worker uses it. Removing the table or production data requires a separate approved operation. For local builds use isolated database and Next cache directories, disable admin revalidation credentials and never deploy generated review bundles.

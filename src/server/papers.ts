@@ -90,6 +90,7 @@ export type GradingPaperQuestion = PaperQuestionRow & {
 export type GradingPaper = {
   testId: string;
   testSlug: string;
+  durationSec: number;
   marksCorrect: number;
   marksWrong: number;
   totalMarks: number;
@@ -334,6 +335,7 @@ export async function loadGradingPaperBySlug(
       .select({
         id: mockTests.id,
         slug: mockTests.slug,
+        durationSec: mockTests.durationSec,
         marksCorrect: mockTests.marksCorrect,
         marksWrong: mockTests.marksWrong,
         totalMarks: mockTests.totalMarks,
@@ -424,6 +426,7 @@ export async function loadGradingPaperBySlug(
     return {
       testId: testRow.id,
       testSlug: testRow.slug,
+      durationSec: testRow.durationSec,
       marksCorrect: Number(testRow.marksCorrect),
       marksWrong: Number(testRow.marksWrong),
       totalMarks: Number(testRow.totalMarks),

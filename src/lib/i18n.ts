@@ -8,6 +8,7 @@ export const en = {
   "navMocks": "Mock Tests",
   "navPyqs": "PYQs",
   "navDailyQuiz": "Daily Quiz",
+  "navRevision": "Revision",
   "navTyping": "Typing Test",
   "navSignIn": "Sign In",
   "loginGoogle": "Sign in with Google",
@@ -44,7 +45,7 @@ export const en = {
   "kpiAccuracy": "Accuracy %",
   "kpiAttempts": "Attempt Breakdown",
   "kpiTime": "Time Taken",
-  "kpiCutoff": "UR Cutoff Meter",
+  "kpiCutoff": "UR Target",
   "lblRight": "Right",
   "lblWrong": "Wrong",
   "lblSkipped": "Skipped",
@@ -155,6 +156,7 @@ export const hi: Dictionary = {
   "navMocks": "मॉक टेस्ट",
   "navPyqs": "पिछले पेपर (PYQ)",
   "navDailyQuiz": "डेली क्विज़",
+  "navRevision": "दोहराएँ",
   "navTyping": "टाइपिंग टूल",
   "navSignIn": "साइन इन",
   "loginGoogle": "Google से साइन इन करें",
@@ -191,7 +193,7 @@ export const hi: Dictionary = {
   "kpiAccuracy": "सटीकता %",
   "kpiAttempts": "प्रयास विवरण",
   "kpiTime": "लिया गया समय",
-  "kpiCutoff": "UR कटऑफ मीटर",
+  "kpiCutoff": "UR अभ्यास लक्ष्य",
   "lblRight": "सही",
   "lblWrong": "गलत",
   "lblSkipped": "छोड़े गए",
@@ -743,6 +745,7 @@ export const catalogCopy = {
 
 export const practiceCopy = {
   quizTitle: 'Daily 3-Question Rapid Quiz',
+  quizSchedule: 'Quiz dates follow Indian Standard Time.',
   typingTitle: 'Free Exam Typing Speed Test',
   loading: 'Loading…',
   noQuiz: 'No daily quiz is scheduled for today.',
@@ -824,3 +827,61 @@ const cbtHindi: typeof cbtEnglish = {
 };
 
 export const cbtCopy: Record<Lang, typeof cbtEnglish> = { en: cbtEnglish, hi: cbtHindi };
+
+export const practiceTargetCopy = {
+  en: {
+    fallback: '40% Practice Target',
+    label: 'Practice target',
+    scorecard: 'Practice Scorecard',
+    equal: 'Target matched',
+    above: 'marks above practice target',
+    below: 'marks below practice target',
+    note: 'Unofficial practice target',
+  },
+  hi: {
+    fallback: '40% अभ्यास लक्ष्य',
+    label: 'अभ्यास लक्ष्य',
+    scorecard: 'अभ्यास स्कोरकार्ड',
+    equal: 'लक्ष्य के बराबर',
+    above: 'अंक लक्ष्य से अधिक',
+    below: 'अंक लक्ष्य से कम',
+    note: 'यह आधिकारिक कटऑफ नहीं है',
+  },
+} as const;
+
+export const revisionCopy = {
+  en: {
+    title: 'Revision notebook', device: 'On this device', due: 'Due now', wrong: 'Mistakes', marked: 'Marked',
+    bookmarked: 'Bookmarks', weak: 'Weak chapters', all: 'All', exam: 'All exams', chapter: 'All chapters', subject: 'All subjects',
+    search: 'Find a chapter or paper', start: 'Start revision', paper: 'Find a paper', next: 'Next question',
+    done: 'Finish', check: 'Check answer', close: 'Back to notebook', skip: 'Skip', correct: 'Correct', incorrect: 'Incorrect',
+    again: 'Next review', retry: 'Try again', load: 'Loading…', error: 'This question could not be loaded or checked.',
+    empty: 'Complete a paper to start your notebook.', none: 'No matching questions.', clear: 'Clear filters',
+    storage: 'Device storage is unavailable. Progress cannot be saved.', review: 'Review now', diagram: 'Question diagram',
+    detail: 'Mistakes, flags and bookmarks come from the latest result for each paper saved in this browser.',
+    method: 'Correct answers return after 1, 3, 7, 14 and 30 days. A mistake resets the interval to one day.',
+    weakRule: 'Weak chapters have less than 65% accuracy across at least three attempted questions.',
+    summary: 'Session complete', skipped: 'Skipped', today: 'Ready', later: 'Scheduled', count: 'Session size',
+    more: 'Show more', choice: 'Correct option', question: 'Question', retryPaper: 'Original result',
+    bookmark: 'Bookmark', unbookmark: 'Remove bookmark', markRevised: 'Mark revised',
+    revisedNotice: 'Marked as revised until missed in a future test.',
+    part: 'Part',
+  },
+  hi: {
+    title: 'रिवीज़न नोटबुक', device: 'इस डिवाइस पर', due: 'आज का अभ्यास', wrong: 'गलत उत्तर', marked: 'चिह्नित',
+    bookmarked: 'बुकमार्क', weak: 'कमज़ोर अध्याय', all: 'सभी', exam: 'सभी परीक्षाएँ', chapter: 'सभी अध्याय', subject: 'सभी विषय',
+    search: 'अध्याय या पेपर खोजें', start: 'अभ्यास शुरू करें', paper: 'पेपर खोजें', next: 'अगला प्रश्न',
+    done: 'समाप्त करें', check: 'उत्तर जाँचें', close: 'नोटबुक पर लौटें', skip: 'छोड़ें', correct: 'सही', incorrect: 'गलत',
+    again: 'अगला अभ्यास', retry: 'फिर कोशिश करें', load: 'लोड हो रहा है…', error: 'प्रश्न लोड करने या उत्तर जाँचने में समस्या हुई।',
+    empty: 'नोटबुक शुरू करने के लिए एक पेपर पूरा करें।', none: 'कोई प्रश्न नहीं मिला।', clear: 'फ़िल्टर हटाएँ',
+    storage: 'डिवाइस पर प्रगति सहेजना संभव नहीं है।', review: 'अभ्यास करें', diagram: 'प्रश्न का चित्र',
+    detail: 'इस ब्राउज़र में हर पेपर के सबसे हाल के परिणाम से गलत उत्तर, चिह्नित प्रश्न और बुकमार्क लिए जाते हैं।',
+    method: 'सही उत्तर के बाद 1, 3, 7, 14 और 30 दिन के अंतर पर अभ्यास करें। गलत उत्तर पर अंतर फिर एक दिन हो जाता है।',
+    weakRule: 'कम से कम तीन प्रयासों में 65% से कम सटीकता वाले अध्याय यहाँ दिखते हैं।',
+    summary: 'अभ्यास पूरा हुआ', skipped: 'छोड़े गए', today: 'अभी', later: 'निर्धारित', count: 'प्रश्नों की संख्या',
+    more: 'और दिखाएँ', choice: 'सही विकल्प', question: 'प्रश्न', retryPaper: 'मूल परिणाम',
+    bookmark: 'बुकमार्क', unbookmark: 'बुकमार्क हटाएँ', markRevised: 'दोहराया हुआ मानें',
+    revisedNotice: 'दोहराया हुआ माना गया। अगले टेस्ट में गलत होने पर फिर दिखेगा।',
+    part: 'भाग',
+  },
+} as const;

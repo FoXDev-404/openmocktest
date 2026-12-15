@@ -1,10 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import home from '../fixtures/home.json';
 import { EXAM_HUBS } from '../../src/config/exams';
-import { API_ROUTES, SOCIAL_ROUTES, pyqPaperPath } from '../../src/config/routes';
+import { API_ROUTES, SOCIAL_ROUTES, ntpcTrackPyqAttemptPath } from '../../src/config/routes';
 
 const CANONICAL_FOOTER_LINK_COUNT =
-  1 + EXAM_HUBS.length + 7 + Object.keys(SOCIAL_ROUTES).length;
+  1 + EXAM_HUBS.length + 8 + Object.keys(SOCIAL_ROUTES).length;
 export const passageId = '00000000-0000-4000-8000-000000000001';
 const questions = home.dailyQuestions.map((question, i) => ({
   id: '00000000-0000-4000-8000-00000000000' + (i + 2),
@@ -56,7 +56,7 @@ export async function waitForPractice(page: Page) {
   await expect(page.locator('#featuredExamsGrid')).toContainText('45 Mocks');
   await expect(page.locator('#typingPassageDisplay')).toHaveText(home.typingPassage);
   await expect(
-    page.locator(`a[href="${pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en')}"]`),
+    page.locator(`a[href="${ntpcTrackPyqAttemptPath('graduate', 'cbt-1-16-march-2026-shift-1', 'en')}"]`),
   ).toBeVisible();
   await expect(page.locator('footer a')).toHaveCount(CANONICAL_FOOTER_LINK_COUNT);
   await expect(page.locator('footer')).toContainText('YouTube');

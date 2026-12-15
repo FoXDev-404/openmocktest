@@ -2,6 +2,7 @@
 
 import { createStore, type StoreApi } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { z } from 'zod';
 import type {
   AttemptResponses,
   GradeResponse,
@@ -95,21 +96,45 @@ const safeLocalStorage = {
   },
 };
 
-function readStoredAttemptState(name: string): Partial<CbtPersistedData> | null {
-  const raw = safeLocalStorage.getItem(name);
+// Only allow persisted fields across the storage boundary. In particular, never
+// merge saved actions or transient submission flags into the live store.
+const counter = z.int().nonnegative();
+const snapshotSchema = z.object({
+  version: z.literal(0).optional(),
+  state: z.object({
+    clientAttemptUid: z.uuid(),
+    revision: counter.default(0),
+    actionRevision: counter.optional(),
+    stage: z.enum(['blueprint', 'runner']),
+    lang: z.enum(['en', 'hi']),
+    partD: z.enum(['hindi', 'english']).nullable(),
+    currentIndex: counter,
+    responses: z.record(z.uuid(), z.object({
+      sel: z.literal([0, 1, 2, 3]).nullable(),
+      t: counter.max(86400),
+      m: z.boolean(),
+    })),
+    visited: z.record(z.uuid(), z.boolean()),
+    startedAt: z.int().positive().refine((time) => time <= Date.now()).nullable(),
+    paperHash: z.string().min(1).nullable(),
+  }).refine(({ stage, startedAt, paperHash }) =>
+    startedAt === null ? stage === 'blueprint' && paperHash === null : paperHash !== null),
+});
+
+function readStoredAttemptState(name: string): CbtPersistedData | null {
+  return parseSnapshot(safeLocalStorage.getItem(name));
+}
+
+export function parseSnapshot(raw: string | null): CbtPersistedData | null {
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(raw) as { state?: Partial<CbtPersistedData> };
-    return parsed.state ?? null;
+    const parsed = snapshotSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return null;
+    const { state } = parsed.data;
+    return { ...state, actionRevision: state.actionRevision ?? state.revision };
   } catch {
     return null;
   }
-}
-
-function getActionRevision(state: Partial<CbtPersistedData> | undefined): number {
-  if (!state) return 0;
-  if (typeof state.actionRevision === 'number') return state.actionRevision;
-  return typeof state.revision === 'number' ? state.revision : 0;
 }
 
 export function writeAttemptStorageWithStatus(
@@ -119,42 +144,17 @@ export function writeAttemptStorageWithStatus(
   if (!name.startsWith('omt:attempt:')) {
     return safeLocalStorage.setItem(name, value) ? 'written' : 'error';
   }
-  const existingRaw = safeLocalStorage.getItem(name);
-  if (existingRaw) {
-    try {
-      const existing = JSON.parse(existingRaw) as {
-        state?: Partial<CbtPersistedData>;
-      };
-      const incoming = JSON.parse(value) as {
-        state?: Partial<CbtPersistedData>;
-      };
-      const existingUid = existing.state?.clientAttemptUid;
-      const incomingUid = incoming.state?.clientAttemptUid;
-      const existingRev = typeof existing.state?.revision === 'number' ? existing.state.revision : 0;
-      const incomingRev = typeof incoming.state?.revision === 'number' ? incoming.state.revision : 0;
-      const existingActionRev = getActionRevision(existing.state);
-      const incomingActionRev = getActionRevision(incoming.state);
-
-      if (
-        existingUid &&
-        incomingUid &&
-        existingUid !== incomingUid &&
-        existing.state?.startedAt != null &&
-        incoming.state?.startedAt == null
-      ) {
-        return 'skipped';
-      }
-
-      if (existingUid && incomingUid && existingUid === incomingUid) {
-        if (incomingActionRev < existingActionRev) {
-          return 'skipped';
-        }
-        if (incomingActionRev === existingActionRev && incomingRev < existingRev) {
-          return 'skipped';
-        }
-      }
-    } catch {
-      // Malformed stored payload can be replaced cleanly.
+  const existing = readStoredAttemptState(name);
+  if (existing) {
+    const incoming = parseSnapshot(value);
+    if (!incoming) return 'skipped';
+    if (existing.clientAttemptUid !== incoming.clientAttemptUid) {
+      if (existing.startedAt !== null && incoming.startedAt === null) return 'skipped';
+    } else if (
+      incoming.actionRevision < existing.actionRevision ||
+      (incoming.actionRevision === existing.actionRevision && incoming.revision < existing.revision)
+    ) {
+      return 'skipped';
     }
   }
   return safeLocalStorage.setItem(name, value) ? 'written' : 'error';
@@ -201,51 +201,98 @@ export function resultStorageKey(testSlug: string): string {
 
 export const UNSYNCED_ATTEMPT_KEY = 'omt:unsynced';
 
+// A fully graded paper can exceed the remaining localStorage quota. Keep the
+// latest result available during client navigation even in a storage-denied tab.
+const transient = new Map<string, string>();
+function keepLocal(key: string, raw: string) {
+  if (safeLocalStorage.setItem(key, raw)) transient.delete(key);
+  else transient.set(key, raw);
+}
+
+function readLocal(key: string) {
+  return transient.get(key) ?? safeLocalStorage.getItem(key);
+}
+
 export function saveResultToStorage(
   testSlug: string,
   result: GradeResponse | SubmitAttemptResponse,
 ): void {
   const payload: StoredResultPayload = { ...result, savedAt: new Date().toISOString() };
-  safeLocalStorage.setItem(resultStorageKey(testSlug), JSON.stringify(payload));
+  keepLocal(resultStorageKey(testSlug), JSON.stringify(payload));
 }
 
-export function loadResultFromStorage(testSlug: string): StoredResultPayload | null {
-  const raw = safeLocalStorage.getItem(resultStorageKey(testSlug));
+export function parseStoredResult(
+  raw: string | null,
+  testSlug: string,
+): StoredResultPayload | null {
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as StoredResultPayload;
-  } catch {
-    return null;
-  }
-}
-
-export function saveUnsyncedAttempt(attempt: UnsyncedAttempt): void {
-  safeLocalStorage.setItem(UNSYNCED_ATTEMPT_KEY, JSON.stringify(attempt));
-}
-
-export function loadUnsyncedAttempt(): UnsyncedAttempt | null {
-  const raw = safeLocalStorage.getItem(UNSYNCED_ATTEMPT_KEY);
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw) as Partial<UnsyncedAttempt>;
+    const result: StoredResultPayload = JSON.parse(raw);
     if (
-      typeof parsed.testSlug !== 'string' ||
-      typeof parsed.clientAttemptUid !== 'string' ||
-      typeof parsed.submittedAt !== 'string' ||
-      typeof parsed.timeTakenSec !== 'number' ||
-      typeof parsed.responses !== 'object' ||
-      parsed.responses === null
+      result.testSlug !== testSlug ||
+      !Number.isFinite(result.score) ||
+      !Array.isArray(result.solutions) ||
+      !Array.isArray(result.chapters)
     ) {
       return null;
     }
-    return parsed as UnsyncedAttempt;
+    return result;
   } catch {
     return null;
   }
 }
 
-export function clearUnsyncedAttempt(): void {
-  safeLocalStorage.removeItem(UNSYNCED_ATTEMPT_KEY);
+export function loadResultFromStorage(testSlug: string): StoredResultPayload | null {
+  return parseStoredResult(readLocal(resultStorageKey(testSlug)), testSlug);
+}
+
+export function saveUnsyncedAttempt(attempt: UnsyncedAttempt): void {
+  const previous = readPending(UNSYNCED_ATTEMPT_KEY);
+  if (previous && previous.testSlug !== attempt.testSlug) {
+    keepLocal(pendingKey(previous.testSlug), JSON.stringify(previous));
+  }
+  const raw = JSON.stringify(attempt);
+  keepLocal(pendingKey(attempt.testSlug), raw);
+  keepLocal(UNSYNCED_ATTEMPT_KEY, raw);
+}
+
+const pendingKey = (slug: string) => `${UNSYNCED_ATTEMPT_KEY}:${slug}`;
+
+const pendingSchema = z.object({
+  testSlug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  clientAttemptUid: z.uuid(),
+  lang: z.enum(['en', 'hi']),
+  partD: z.enum(['hindi', 'english']).nullable(),
+  timeTakenSec: counter.max(86400),
+  submittedAt: z.iso.datetime({ offset: true }),
+  responses: z.record(z.uuid(), z.object({
+    sel: z.literal([0, 1, 2, 3]).nullable(), t: counter.max(86400), m: z.boolean(),
+  })),
+});
+
+function readPending(key: string): UnsyncedAttempt | null {
+  const raw = readLocal(key);
+  if (!raw) return null;
+  try {
+    return pendingSchema.parse(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+export function loadUnsyncedAttempt(slug: string): UnsyncedAttempt | null {
+  const latest = readPending(UNSYNCED_ATTEMPT_KEY);
+  if (latest?.testSlug === slug) return latest;
+  const saved = readPending(pendingKey(slug));
+  return saved?.testSlug === slug ? saved : null;
+}
+
+export function clearUnsyncedAttempt(attempt: UnsyncedAttempt): void {
+  for (const key of [UNSYNCED_ATTEMPT_KEY, pendingKey(attempt.testSlug)]) {
+    if (readPending(key)?.clientAttemptUid !== attempt.clientAttemptUid) continue;
+    transient.delete(key);
+    safeLocalStorage.removeItem(key);
+  }
 }
 
 const storeCache = new Map<string, StoreApi<CbtStoreState>>();
@@ -259,7 +306,10 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
   let suppressPersist = false;
 
   const storeStorage = {
-    getItem: (name: string) => safeLocalStorage.getItem(name),
+    getItem: (name: string) => {
+      const state = readStoredAttemptState(name);
+      return state ? JSON.stringify({ state, version: 0 }) : null;
+    },
     setItem: (name: string, value: string) => {
       if (suppressPersist) return;
       const status = writeAttemptStorageWithStatus(name, value);
@@ -311,7 +361,7 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
             const stored = readStoredAttemptState(storageKey);
             const hasStoredActiveAttempt =
               stored !== null && stored.startedAt != null && stored.paperHash === paperHash;
-            const storedActionRev = getActionRevision(stored ?? undefined);
+            const storedActionRev = stored?.actionRevision ?? 0;
             const shouldAdoptStored =
               hasStoredActiveAttempt &&
               (state.startedAt === null ||
@@ -532,7 +582,7 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
   if (typeof window !== 'undefined') {
     const syncFromRaw = (raw: string | null) => {
       const current = store.getState();
-      if (!raw) {
+      if (raw === null) {
         if (current.startedAt !== null && !current.submitting) {
           suppressPersist = true;
           try {
@@ -549,22 +599,15 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
         }
         return;
       }
-      try {
-        const incoming = JSON.parse(raw) as { state?: Partial<CbtPersistedData> };
-        const incomingUid = incoming.state?.clientAttemptUid;
-        const incomingActionRev = getActionRevision(incoming.state);
-        const currentActionRev = getActionRevision(current);
-        const incomingRev = typeof incoming.state?.revision === 'number' ? incoming.state.revision : 0;
-        if (
-          (incomingUid !== current.clientAttemptUid &&
-            (incoming.state?.startedAt != null || current.startedAt != null)) ||
-          incomingActionRev > currentActionRev ||
-          (incomingActionRev === currentActionRev && incomingRev > current.revision)
-        ) {
-          void store.persist.rehydrate();
-        }
-      } catch {
-        // Ignore malformed external storage payloads.
+      const incoming = parseSnapshot(raw);
+      if (!incoming) return;
+      if (
+        (incoming.clientAttemptUid !== current.clientAttemptUid &&
+          (incoming.startedAt !== null || current.startedAt !== null)) ||
+        incoming.actionRevision > current.actionRevision ||
+        (incoming.actionRevision === current.actionRevision && incoming.revision > current.revision)
+      ) {
+        void store.persist.rehydrate();
       }
     };
 
@@ -573,13 +616,20 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
       syncFromRaw(event.newValue);
     });
 
-    window.addEventListener('focus', () => {
-      syncFromRaw(safeLocalStorage.getItem(storageKey));
-    });
+    const syncOnReturn = () => {
+      // A denied read or an unsuccessful save is not a cross-tab deletion.
+      if (store.getState().saveStatus === 'error') return;
+      try {
+        syncFromRaw(window.localStorage.getItem(storageKey));
+      } catch {
+        // Continue the attempt in memory when storage access is denied.
+      }
+    };
+    window.addEventListener('focus', syncOnReturn);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        syncFromRaw(safeLocalStorage.getItem(storageKey));
+        syncOnReturn();
       }
     });
   }

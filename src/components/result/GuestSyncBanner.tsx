@@ -52,7 +52,7 @@ export function GuestSyncBanner({
           throw new Error(body.ok ? 'Could not sync attempt.' : body.error.message);
         }
 
-        clearUnsyncedAttempt();
+        clearUnsyncedAttempt(attempt);
         onToast(
           lang === 'hi'
             ? 'आपका प्रयास आपके खाते में सहेजा गया!'
@@ -130,7 +130,7 @@ export function GuestSyncBanner({
         </p>
         {syncError ? (
           <p className="mt-0.5 text-xs text-rose-700">
-            {syncError} Your unsynced attempt is still safe in local storage.
+            {syncError} {lang === 'hi' ? 'इस पेज को बंद करने से पहले पुनः प्रयास करें।' : 'Retry before closing this page.'}
           </p>
         ) : null}
       </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SITE_NAV } from '@/config/exams';
-import { ROUTES, examHubPath } from '@/config/routes';
+import { ROUTES } from '@/config/routes';
 import { catalogCopy, t } from '@/lib/i18n';
 
 export default function NotFound() {
@@ -16,7 +16,7 @@ export default function NotFound() {
             </Link>
           ))}
         </nav>
-        <Link href={examHubPath('rrb-ntpc')} className="site-header-cta px-4 py-2 text-sm font-bold whitespace-nowrap">
+        <Link href={ROUTES.rrbNtpcGraduate} className="site-header-cta hidden sm:inline-flex items-center px-4 py-2 text-sm font-bold whitespace-nowrap">
           Live RRB NTPC &rarr;
         </Link>
       </SiteHeader>
@@ -37,7 +37,7 @@ export default function NotFound() {
           <Link className="site-button-secondary inline-flex items-center px-5 py-2.5 text-sm font-semibold" href={ROUTES.mockTests}>
             {catalogCopy.mock}
           </Link>
-          <Link className="site-button-secondary inline-flex items-center px-5 py-2.5 text-sm font-semibold" href={ROUTES.previousYearQuestionPapers}>
+          <Link className="site-button-secondary inline-flex items-center px-5 py-2.5 text-sm font-semibold" href={ROUTES.rrbNtpcGraduatePyq}>
             {catalogCopy.pyq}
           </Link>
           <Link className="site-button-secondary inline-flex items-center px-5 py-2.5 text-sm font-semibold" href={ROUTES.dailyQuiz}>

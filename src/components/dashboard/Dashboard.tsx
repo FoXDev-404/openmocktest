@@ -64,20 +64,20 @@ function History({ data, lang }: { data: Overview; lang: Lang }) {
           >
             {[100, 50, 0, ...(floor < 0 ? [floor] : [])].map((n) => (
               <g key={n} transform={'translate(0 ' + (12 + (130 * (100 - n)) / (100 - floor)) + ')'}>
-                <text y="5" fill="#475569" fontSize="14">
+                <text y="5" fill="var(--study-muted)" fontSize="14">
                   {n}
                 </text>
-                <path d="M42 0 H595" stroke="#cbd5e1" />
+                <path d="M42 0 H595" stroke="var(--study-line)" />
               </g>
             ))}
             <polyline
               points={points.map((p) => p.x + ',' + p.y).join(' ')}
               fill="none"
-              stroke="#0f766e"
+              stroke="#14b8a6"
               strokeWidth="3"
             />
             {points.map((p) => (
-              <circle key={p.x} cx={p.x} cy={p.y} r="4" fill="#0f766e">
+              <circle key={p.x} cx={p.x} cy={p.y} r="4" fill="#14b8a6">
                 <title>{p.score.toFixed(1)}%</title>
               </circle>
             ))}

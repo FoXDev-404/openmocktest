@@ -19,6 +19,9 @@ export async function generateMetadata({
   if (!parsedExam.success || !parsedSet.success) {
     return { title: 'CBT Mock Test', robots: { index: false, follow: false } };
   }
+  if (parsedExam.data === 'rrb-ntpc') {
+    return { title: 'RRB NTPC Mock Test', robots: { index: false, follow: false } };
+  }
   const hub = EXAM_HUBS.find((item) => item.id === parsedExam.data);
   const path = mockTestPath(parsedExam.data, parsedSet.data);
   const testSlug = `${parsedExam.data}-${parsedSet.data}`;
@@ -48,6 +51,9 @@ export default async function MockTestCbtPage({
   const parsedExam = datasetSlug.safeParse(examSlug);
   const parsedSet = datasetSlug.safeParse(setSlug);
   if (!parsedExam.success || !parsedSet.success) notFound();
+  if (parsedExam.data === 'rrb-ntpc') {
+    permanentRedirect(mockTestPath('rrb-ntpc', parsedSet.data));
+  }
   if (!EXAM_HUBS.some((hub) => hub.id === parsedExam.data)) notFound();
 
   const testSlug = `${parsedExam.data}-${parsedSet.data}`;
@@ -59,9 +65,7 @@ export default async function MockTestCbtPage({
 
   return (
     <>
-      {initialLang === 'hi' && (
-        <script>{`document.documentElement.lang='hi';`}</script>
-      )}
+      {initialLang === 'hi' && <script>{`document.documentElement.lang='hi';`}</script>}
       <CbtPageClient examSlug={parsedExam.data} testSlug={testSlug} initialLang={initialLang} />
     </>
   );

@@ -6,7 +6,7 @@ import { ok, fail, withDb, NO_STORE_HEADERS } from '@/server/http';
 import { readPublicKvJson, writePublicKvJson } from '@/server/public-paper-cache';
 import type { PracticeData } from '@/lib/practice';
 
-const PRACTICE_KV_KEY = 'practice:v2';
+const PRACTICE_KV_KEY = 'practice:v3';
 
 const readPractice = unstable_cache(
   async (): Promise<PracticeData> =>
@@ -34,7 +34,13 @@ const readPractice = unstable_cache(
       const uniqueShifts = new Map<string, Set<string>>();
       const uniqueChapters = new Map<string, Set<string>>();
       for (const row of rows) {
-        const entry = (counts[row.slug] ??= {
+        const publicSlug =
+          row.slug === 'rrb-ntpc'
+            ? row.testSlug.includes('-undergraduate-')
+              ? 'rrb-ntpc-undergraduate'
+              : 'rrb-ntpc-graduate'
+            : row.slug;
+        const entry = (counts[publicSlug] ??= {
           mocks: 0,
           pyqs: 0,
           drills: 0,
@@ -44,19 +50,19 @@ const readPractice = unstable_cache(
         const baseSlug = row.testSlug.replace(/-(en|hi)$/, '');
         if (row.kind === 'pyq_chapter') {
           entry.drills = (entry.drills ?? 0) + 1;
-          let set = uniqueChapters.get(row.slug);
+          let set = uniqueChapters.get(publicSlug);
           if (!set) {
             set = new Set<string>();
-            uniqueChapters.set(row.slug, set);
+            uniqueChapters.set(publicSlug, set);
           }
           set.add(baseSlug);
           entry.uniqueDrills = set.size;
         } else if (row.kind.startsWith('pyq')) {
           entry.pyqs += 1;
-          let set = uniqueShifts.get(row.slug);
+          let set = uniqueShifts.get(publicSlug);
           if (!set) {
             set = new Set<string>();
-            uniqueShifts.set(row.slug, set);
+            uniqueShifts.set(publicSlug, set);
           }
           set.add(baseSlug);
           entry.shifts = set.size;

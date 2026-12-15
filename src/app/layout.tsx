@@ -8,6 +8,7 @@ import {
 import { Providers } from '@/components/Providers';
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/config/site';
 import './globals.css';
+import './theme.css';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -34,7 +35,7 @@ const mono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
+  colorScheme: 'light dark',
 };
 
 export const metadata: Metadata = {
@@ -77,7 +78,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" style={{ colorScheme: 'light' }}>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Resolve preference before paint, including on pages without a header. */}
+        <script>{`(() => {
+          const root = document.documentElement;
+          const system = matchMedia('(prefers-color-scheme: dark)');
+          const refresh = () => {
+            root.dataset.theme = root.dataset.preference === 'system'
+              ? (system.matches ? 'dark' : 'light') : root.dataset.preference;
+            window.dispatchEvent(new Event('omt:appearance'));
+          };
+          const apply = value => {
+            root.dataset.preference = ['light', 'dark'].includes(value) ? value : 'system';
+            refresh();
+          };
+          let initial;
+          try { initial = localStorage.getItem('omt:theme'); } catch {}
+          apply(initial);
+          system.addEventListener('change', refresh);
+          window.addEventListener('storage', e => {
+            if (e.key === 'omt:theme' || e.key === null) apply(e.newValue);
+          });
+          window.addEventListener('omt:set-theme', e => apply(e.detail));
+        })();`}</script>
+      </head>
       <body
         className={`${inter.variable} ${devanagari.variable} ${display.variable} ${mono.variable} font-sans antialiased`}
       >

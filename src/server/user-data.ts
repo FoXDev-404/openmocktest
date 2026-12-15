@@ -4,7 +4,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DbClient } from '@/db/client';
 import { profiles, questions, userBookmarks, typingPassages, userTypingScores } from '@/db/schema';
-import { measureTyping, TYPING_DURATION } from '@/lib/practice';
+import { measureTyping, typingCharacters, TYPING_DURATION, TYPING_DURATIONS } from '@/lib/practice';
 import { datasetSlug } from '@/lib/validators/dataset';
 import type { ServiceResult } from '@/server/attempts';
 import { withDb } from '@/server/http';
@@ -33,10 +33,10 @@ export const profilePatchSchema = z
 export const typingScoreSchema = z.strictObject({
   passageId: z.uuid(),
   text: z.string().max(2000),
-  elapsedMs: z
-    .int()
-    .min(1000)
-    .max(TYPING_DURATION * 1000),
+  durationSec: z.literal(TYPING_DURATIONS).optional(),
+  elapsedMs: z.int().min(1000),
+}).refine((run) => run.elapsedMs <= (run.durationSec ?? TYPING_DURATION) * 1000, {
+  path: ['elapsedMs'], message: 'Elapsed time exceeds the selected duration.',
 });
 
 export type BookmarkUpsertInput = z.infer<typeof bookmarkUpsertSchema>;
@@ -179,10 +179,10 @@ export async function recordTypingScore(
       .where(eq(typingPassages.id, input.passageId));
     if (!passage)
       return { ok: false, status: 404, code: 'PASSAGE_NOT_FOUND', message: 'Typing passage not found.' };
-    if (
-      input.text.length > passage.text.length ||
-      (input.text.length < passage.text.length && input.elapsedMs < TYPING_DURATION * 1000)
-    )
+    const typedLength = typingCharacters(input.text).length;
+    const passageLength = typingCharacters(passage.text).length;
+    const limit = (input.durationSec ?? TYPING_DURATION) * 1000;
+    if (typedLength > passageLength || (typedLength < passageLength && input.elapsedMs !== limit))
       return {
         ok: false,
         status: 400,

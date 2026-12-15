@@ -6,12 +6,13 @@ import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { GuestSyncBanner } from '@/components/result/GuestSyncBanner';
 import { ResultAdSlot } from '@/components/result/ResultAdSlot';
-import { ROUTES, examHubPath, resultPath, testPath } from '@/config/routes';
+import { ROUTES, examHubPath, examPyqsPath, resultPath, testPath } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
 import { SOCIAL_LINKS } from '@/config/social';
 import { formatMarkNumber } from '@/lib/cbt';
 import { scoreBand } from '@/lib/grading';
-import { t } from '@/lib/i18n';
+import { t, practiceTargetCopy } from '@/lib/i18n';
+import { practiceTarget } from '@/lib/practice-target';
 import { buildUtm } from '@/lib/utm';
 import type { UnsyncedAttempt } from '@/store/useCbtStore';
 import type { ExamPatternSection, GradeResponse, Lang, PartDChoice, ResultPreviews, TestSummary } from '@/types/domain';
@@ -147,10 +148,11 @@ export function ResultCoreView({
     (result.timeTakenSec / Math.max(1, test.durationSec)) * 100,
   ).toFixed(1);
 
-  const hasCutoff = result.cutoff?.UR != null || result.cutoff?.ur != null;
-  const urBenchmark =
-    result.cutoff?.UR ?? result.cutoff?.ur ?? Math.round(totalMarks * 0.4);
-  const cutoffMargin = result.score - urBenchmark;
+  const { configured: hasCutoff, target: urBenchmark, margin: cutoffMargin } = practiceTarget({
+    score: result.score, cutoff: result.cutoff, totalMarks,
+  });
+  const copy = practiceTargetCopy[lang];
+  const targetLabel = hasCutoff ? t(lang, 'kpiCutoff') : copy.fallback;
   const markerPct =
     totalMarks > 0 ? Math.min(100, (urBenchmark / totalMarks) * 100).toFixed(1) : '40.0';
   const cutoffFillClass =
@@ -300,7 +302,7 @@ export function ResultCoreView({
         signInHref={signInHref}
         userName={userName}
         activeNavHref={
-          test.kind.startsWith('pyq') ? ROUTES.previousYearQuestionPapers : ROUTES.mockTests
+          test.kind.startsWith('pyq') ? examPyqsPath(test.examSlug, test.slug) : ROUTES.mockTests
         }
       />
 
@@ -320,7 +322,7 @@ export function ResultCoreView({
             </Link>
             <span className="text-slate-300">/</span>
             <Link
-              href={examHubPath(test.examSlug)}
+              href={examHubPath(test.examSlug, test.slug)}
               prefetch={false}
               className="hover:text-[var(--site-brand)] transition-colors"
               data-i18n="bcSscGd"
@@ -511,7 +513,7 @@ export function ResultCoreView({
                   {lang === 'hi' ? 'टेस्ट पुनः दें' : 'Re-Attempt Test'}
                 </Link>
                 <Link
-                  href={examHubPath(test.examSlug)}
+                  href={examHubPath(test.examSlug, test.slug)}
                   prefetch={false}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 max-sm:min-h-[44px] rounded-xl text-xs font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:bg-blue-50"
                 >
@@ -782,18 +784,14 @@ export function ResultCoreView({
                 </div>
               </div>
 
-              {/* KPI 5: UR Cutoff / Qualifying Meter */}
+              {/* KPI 5: Practice target */}
               <div className="print-break-avoid p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
                 <div className="flex items-center justify-between gap-1">
                   <p
                     className="text-[11px] font-bold uppercase tracking-wider text-slate-600"
                     data-i18n={hasCutoff ? 'kpiCutoff' : undefined}
                   >
-                    {hasCutoff
-                      ? t(lang, 'kpiCutoff')
-                      : lang === 'hi'
-                        ? 'न्यूनतम अर्हता मीटर'
-                        : 'Qualifying Meter'}
+                    {targetLabel}
                   </p>
                   {result.percentile !== null ? (
                     <span
@@ -811,33 +809,15 @@ export function ResultCoreView({
                       cutoffMargin >= 0 ? 'text-emerald-700' : 'text-amber-800'
                     }`}
                   >
-                    {hasCutoff
-                      ? cutoffMargin >= 0
-                        ? lang === 'hi'
-                          ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}+) से ऊपर!`
-                          : `Above UR Benchmark (${formatMarkNumber(urBenchmark)}+)`
-                        : lang === 'hi'
-                          ? `UR बेंचमार्क (${formatMarkNumber(urBenchmark)}) से ${Math.abs(cutoffMargin).toFixed(2)} अंक कम`
-                          : `${Math.abs(cutoffMargin).toFixed(2)} marks shy of UR Benchmark (${formatMarkNumber(urBenchmark)})`
-                      : cutoffMargin >= 0
-                        ? lang === 'hi'
-                          ? `40% न्यूनतम अर्हता (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}) से ऊपर!`
-                          : `Above 40% Qualifying Min (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)})`
-                        : lang === 'hi'
-                          ? `40% न्यूनतम अर्हता (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}) से ${Math.abs(cutoffMargin).toFixed(2)} अंक कम`
-                          : `${Math.abs(cutoffMargin).toFixed(2)} marks shy of 40% Min (${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)})`}
+                    {cutoffMargin === 0
+                      ? copy.equal
+                      : `${Math.abs(cutoffMargin).toFixed(2)} ${cutoffMargin > 0 ? copy.above : copy.below} (${formatMarkNumber(urBenchmark)})`}
                   </p>
                   <p
                     id="kpi-cutoff-diff"
                     className="text-[11px] text-slate-600 font-medium tabular-nums"
                   >
-                    {cutoffMargin >= 0
-                      ? lang === 'hi'
-                        ? `+${cutoffMargin.toFixed(2)} अंक बढ़त`
-                        : `+${cutoffMargin.toFixed(2)} marks safe margin`
-                      : lang === 'hi'
-                        ? `लक्ष्य: ${urBenchmark.toFixed(2)} / ${formatMarkNumber(totalMarks)}`
-                        : `Target: ${urBenchmark.toFixed(2)} / ${formatMarkNumber(totalMarks)}`}
+                    {copy.note}
                   </p>
                 </div>
                 <div className="relative pt-1">
@@ -851,16 +831,12 @@ export function ResultCoreView({
                   <div
                     className="absolute top-0 bottom-0 w-0.5 bg-[var(--site-navy)]"
                     style={{ left: `${markerPct}%` }}
-                    title={`${hasCutoff ? 'Expected UR Cutoff Benchmark' : 'Minimum Qualifying Benchmark (40%)'}: ${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}`}
+                    title={`${targetLabel} · ${formatMarkNumber(urBenchmark)}/${formatMarkNumber(totalMarks)}`}
                   />
                   <div className="flex justify-between text-[10px] font-semibold text-slate-500 mt-1 tabular-nums">
                     <span>0</span>
                     <span className="text-[var(--site-navy)] font-bold" data-i18n={hasCutoff ? 'cutoffMarkLbl' : undefined}>
-                      {hasCutoff
-                        ? `UR: ${formatMarkNumber(urBenchmark)}`
-                        : lang === 'hi'
-                          ? `अर्हता (40%): ${formatMarkNumber(urBenchmark)}`
-                          : `Min (40%): ${formatMarkNumber(urBenchmark)}`}
+                      {hasCutoff ? `UR: ${formatMarkNumber(urBenchmark)}` : `40% · ${formatMarkNumber(urBenchmark)}`}
                     </span>
                     <span>{formatMarkNumber(totalMarks)}</span>
                   </div>

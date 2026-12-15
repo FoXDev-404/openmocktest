@@ -9,7 +9,7 @@ import type { CatalogTest } from '@/server/catalog';
 export function HubHeader({
   ntpc = false,
   tests = [],
-  start = examHubPath('rrb-ntpc'),
+  start = ROUTES.rrbNtpcGraduate,
   ctaLabel = 'Live RRB NTPC',
 }: {
   ntpc?: boolean;

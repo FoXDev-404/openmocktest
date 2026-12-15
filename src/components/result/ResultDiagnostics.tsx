@@ -5,6 +5,7 @@ import {
   examMockTestsPath,
   examMockTestsSubjectWisePath,
   examPyqsPath,
+  resolvePublicExamHubSlug,
   testPath,
 } from '@/config/routes';
 import { topStrongest, topWeakest } from '@/lib/grading';
@@ -18,13 +19,14 @@ import { partLabel, type AnalysisProps } from './ChapterTable';
 export function ResultDiagnostics({ result, test, lang, sections, previews }: AnalysisProps) {
   const hi = lang === 'hi';
   const examName = (hi ? test.examNameHi : test.examNameEn).replace(/ Constable$| कांस्टेबल$/, '');
-  const strongest = topStrongest(result.chapters);
+  const strongest = topStrongest(result.chapters.filter((row) => row.right > 0 && row.netMarks > 0));
   const weak = topWeakest(result.chapters);
   const w1 = weak[0];
   const name = (row: ChapterSummary) => (hi ? row.nameHi : formatTopicTitleEn(row.nameEn));
+  const publicHubSlug = resolvePublicExamHubSlug(test.examSlug, test.slug);
   const practice = (row: ChapterSummary) =>
-    result.chapterLinks?.[row.chapterSlug]?.drill_url ?? chapterPyqPath(test.examSlug, row.chapterSlug);
-  const pyqUrl = w1 && chapterPyqPath(test.examSlug, w1.chapterSlug);
+    result.chapterLinks?.[row.chapterSlug]?.drill_url ?? chapterPyqPath(publicHubSlug, row.chapterSlug);
+  const pyqUrl = w1 && chapterPyqPath(publicHubSlug, w1.chapterSlug);
   const wName = w1 && name(w1);
   const recoverable = w1 ? (w1.maxMarks - w1.netMarks).toFixed(2) : '0';
   const seconds = w1 && result.chapterLinks?.[w1.chapterSlug]?.yt_t;
@@ -60,7 +62,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
       tagCls: 'bg-blue-50 text-[var(--site-brand)] border-blue-200',
       title: full ? paperTitle(full) : examName + ' ' + t(lang, 'navMocks'),
       meta: full ? paperMeta(full) : hi ? 'अगला सेट चुनें' : 'Choose a practice set',
-      url: full ? paperUrl(full) : examMockTestsPath(test.examSlug),
+      url: full ? paperUrl(full) : examMockTestsPath(test.examSlug, test.slug),
     },
     {
       tag: hi ? 'कमज़ोर विषय सेक्शनल' : 'Weakest Subject Drill',
@@ -77,20 +79,20 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
         ? paperUrl(drillPaper)
         : drill
           ? practice(drill)
-          : examMockTestsSubjectWisePath(test.examSlug),
+          : examMockTestsSubjectWisePath(test.examSlug, test.slug),
     },
     {
       tag: hi ? 'आधिकारिक शिफ्ट PYQ' : 'Official Shift PYQ',
       tagCls: 'bg-amber-50 text-amber-800 border-amber-200',
       title: shift ? paperTitle(shift) : examName + ' ' + t(lang, 'navPyqs'),
       meta: shift ? paperMeta(shift) : hi ? 'शिफ्ट का पेपर चुनें' : 'Choose a shift paper',
-      url: shift ? paperUrl(shift) : examPyqsPath(test.examSlug),
+      url: shift ? paperUrl(shift) : examPyqsPath(test.examSlug, test.slug),
     },
     {
       tag: hi ? 'दैनिक अभ्यास' : 'Daily Habit',
       tagCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       title: t(lang, 'navDailyQuiz'),
-      meta: hi ? 'रोज़ नया' : 'Updated daily',
+      meta: hi ? 'तीन प्रश्न' : 'Three questions',
       url: ROUTES.dailyQuiz,
     },
   ];
@@ -113,8 +115,8 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
             {strongest.length === 0 ? (
               <p className="px-3.5 py-4 text-xs text-slate-500">
                 {hi
-                  ? 'मज़बूत अध्याय देखने के लिए कम से कम 1 प्रश्न का प्रयास करें।'
-                  : 'Attempt at least 1 question to identify your strongest chapters.'}
+                  ? 'इस प्रयास में किसी अध्याय का शुद्ध अंक धनात्मक नहीं है।'
+                  : 'No chapters earned positive marks in this attempt.'}
               </p>
             ) : (
               strongest.map((r) => (
@@ -251,7 +253,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
             </h2>
           </div>
           <a
-            href={examHubPath(test.examSlug)}
+            href={examHubPath(test.examSlug, test.slug)}
             className="text-xs font-bold text-[var(--site-brand)] hover:underline"
             data-i18n="streakHubLink"
           >

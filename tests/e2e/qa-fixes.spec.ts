@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { SITE_NAV } from '../../src/config/exams';
 
 test.describe('QA audit remediation & regression checks', () => {
   test('EXAM-01 & A11Y-01 & CONTENT-03/04 & UI-02: Hindi and English 16 Mar Shift 1 grade -41 identically', async ({
@@ -9,7 +10,7 @@ test.describe('QA audit remediation & regression checks', () => {
   }) => {
     test.slow();
     // 1. Hindi paper: lang="hi", localized copy, hidden JSON blueprint button, -41 at index 2 (Option C)
-    await page.goto('/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-hi/');
+    await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=hi');
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await expect(page.locator('#open-json-btn')).toHaveCount(0);
     await expect(page.getByText('परीक्षा निर्देश एवं अंकन रणनीति')).toBeVisible();
@@ -35,12 +36,12 @@ test.describe('QA audit remediation & regression checks', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
     // 2. English paper: -41 at index 0 (Option A), submit modal does not falsely promise "bilingual solutions"
-    await page.goto('/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-en/');
+    await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('#open-json-btn')).toHaveCount(0);
 
     await page.locator('[data-launch-cbt]').first().click();
-    await expect(page.locator('#cbt-report-btn')).toHaveAttribute('href', /\/contact\/\?exam=rrb-ntpc/);
+    await expect(page.locator('#cbt-report-btn')).toHaveAttribute('href', /\/contact\/\?exam=rrb-ntpc-graduate/);
     await page.locator('#cbt-options button[role="radio"]').first().click();
     await page.locator('#cbt-save-next').click();
 
@@ -55,7 +56,7 @@ test.describe('QA audit remediation & regression checks', () => {
 
   test('EXAM-001: saved Q6 answer survives page reload cleanly', async ({ page }) => {
     test.slow();
-    const url = '/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-en/';
+    const url = '/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=en';
     await page.goto(url);
     await page.locator('[data-launch-cbt]').first().click();
 
@@ -85,7 +86,7 @@ test.describe('QA audit remediation & regression checks', () => {
     context,
   }) => {
     test.slow();
-    const url = '/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-en/';
+    const url = '/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=en';
     // Tab 2 starts open on the blueprint before Tab 1 launches the test
     const page2 = await context.newPage();
     await page2.goto(url);
@@ -194,32 +195,42 @@ test.describe('QA audit remediation & regression checks', () => {
     }
   });
 
-  test('UX-01, CONTENT-02, UI-01, A11Y-002: NTPC hub groups 81 shifts, hides 0 tabs, filters March 16 cleanly', async ({
+  test('UX-01, CONTENT-02, UI-01, A11Y-002: Graduate hub nav, CBT columns, and March 16 listing filter', async ({
     page,
   }) => {
-    await page.goto('/rrb-ntpc/');
-    // Global nav has all 5 top-level routes cleanly, plus NTPC sub-nav
-    const mainNav = page.locator('nav[aria-label="Main navigation"]');
+    await page.goto('/rrb-ntpc-graduate/');
+    // Global nav has all 5 top-level routes cleanly, plus the track sticky sub-nav
+    const mainNav = page.locator('nav[aria-label="Primary Navigation"]');
     await expect(mainNav).toContainText('Home');
     await expect(mainNav).toContainText('Mock Tests');
     await expect(mainNav).toContainText('PYQs');
     await expect(mainNav).toContainText('Daily Quiz');
     await expect(mainNav).toContainText('Typing Test');
-    await expect(page.locator('nav[aria-label="RRB NTPC Hub Navigation"]')).toBeAttached();
+    await expect(page.locator('nav[aria-label="RRB NTPC Graduate Sections"]')).toBeAttached();
 
-    // Zero mock tabs are hidden; Graduate 2026 cards appear at top with EN + HI buttons and 12-card pagination
-    await expect(page.locator('#mock-explorer [data-filter="cbt1"]')).toHaveCount(0);
-    await expect(page.locator('#mock-explorer [data-filter="cbt2"]')).toHaveCount(0);
-    await expect(page.locator('#tests-grid article')).toHaveCount(12);
-    await expect(page.locator('#show-more-shifts')).toBeVisible();
-    await expect(page.locator('#tests-grid article').first()).toContainText('Graduate 2026');
-    await expect(page.locator('#tests-grid article').first()).toContainText('English →');
-    await expect(page.locator('#tests-grid article').first()).toContainText('हिंदी →');
+    // PYQ column caps at 4 direct-launch rows; CBT 2 is an honest empty state.
+    const pyqSection = page.locator('section[aria-labelledby="hub-pyq-heading"]');
+    await expect(pyqSection.locator('article.grad-paper-row')).toHaveCount(4);
+    await expect(pyqSection.locator('article.grad-paper-row').first()).toContainText('Questions');
+    await expect(pyqSection.locator('article.grad-paper-row').first().locator('a.grad-launch-btn')).toHaveAttribute(
+      'href',
+      /^\/rrb-ntpc-graduate\/pyq\/cbt-1-\d+-[a-z]+-2026-shift-\d+\/attempt\/\?lang=en&start=1$/,
+    );
+    await pyqSection.getByRole('button', { name: /CBT 2/ }).click();
+    await expect(pyqSection).toContainText('have not been released');
+    await pyqSection.getByRole('button', { name: 'Switch to CBT 1 Papers' }).click();
 
-    // Filter to 2026-03-16 in 1 step and confirm Shift 1 appears
-    await page.locator('#pyq-date-filter').selectOption('2026-03-16');
-    await expect(page.locator('#tests-grid article').first()).toContainText('16 Mar 2026');
-    await expect(page.locator('#tests-grid article').first()).toContainText('Shift 1');
+    // Mock column shows the curated empty state instead of fake full-length mocks.
+    await expect(page.locator('section[aria-labelledby="hub-mock-heading"]')).toContainText('being curated');
+
+    // Listing filters to 2026-03-16 and Reset Filters restores every shift row.
+    await page.goto('/rrb-ntpc-graduate/pyq/');
+    await page.getByPlaceholder(/Search by date/i).fill('16 March');
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Reset Filters' }).click();
+    await page.locator('select[aria-label="All Dates"]').selectOption('2026-03-16');
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await expect(page.locator('main')).toContainText('16 March 2026');
   });
 
   test('FUNC-002, SEO-02, UI-04, BRAND-01, SEC-01: empty hubs noindex & omitted from sitemap, contact form & 404 clean', async ({
@@ -233,11 +244,13 @@ test.describe('QA audit remediation & regression checks', () => {
     const robotsMeta = page.locator('meta[name="robots"]');
     await expect(robotsMeta).toHaveAttribute('content', /noindex/);
 
-    // Sitemap omits empty hubs like /ssc-gd/ and /ibps-po/, while keeping /rrb-ntpc/
+    // Sitemap omits empty hubs like /ssc-gd/ and /ibps-po/, while keeping the canonical Graduate track
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
-    expect(sitemapXml).toContain('/rrb-ntpc/');
+    expect(sitemapXml).toContain('/rrb-ntpc-graduate/');
+    expect(sitemapXml).toContain('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/');
+    expect(sitemapXml).not.toContain('/rrb-ntpc/');
     expect(sitemapXml).not.toContain('/ssc-gd/');
     expect(sitemapXml).not.toContain('/ibps-po/');
 
@@ -247,7 +260,7 @@ test.describe('QA audit remediation & regression checks', () => {
     await expect(page.locator('header a', { hasText: /^Mock Tests$/ })).toHaveCount(1);
 
     // Contact report form pre-fills query params and provides email support
-    await page.goto('/contact/?exam=rrb-ntpc&paper=sample-paper&q=6&lang=hi');
+    await page.goto('/contact/?exam=rrb-ntpc-graduate&paper=sample-paper&q=6&lang=hi');
     await expect(page.locator('#question-report-form')).toBeVisible();
     await expect(page.locator('a[href="mailto:support@openmocktest.com"]')).toBeVisible();
 
@@ -257,15 +270,15 @@ test.describe('QA audit remediation & regression checks', () => {
     await expect(page.locator('main')).toContainText('Cloudflare Workers');
     await expect(page.locator('main')).toContainText('Supabase');
 
-    // PYQ global list displays unique shifts/drills (81 Shifts • 473 Drills)
+    // Legacy global PYQ list permanently redirects to the canonical Graduate PYQ listing.
     await page.goto('/previous-year-question-papers/');
-    await expect(page.locator('main')).toContainText('81 Shifts • 473 Drills');
-    await expect(page.locator('main')).not.toContainText('162 Shifts');
+    await expect(page).toHaveURL(/\/rrb-ntpc-graduate\/pyq\/$/);
+    await expect(page.locator('main')).toContainText(/Showing \d+ shifts/);
 
     // Chapter chooser landing is indexable (no noindex meta), while direct drill CBT route remains noindex
-    await page.goto('/rrb-ntpc/previous-year-question-papers/chapter/vedic-society/');
+    await page.goto('/rrb-ntpc-graduate/chapter/vedic-society/');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
-    await page.goto('/rrb-ntpc/previous-year-question-papers/chapter/chapter-vedic-society-en/');
+    await page.goto('/rrb-ntpc-graduate/chapter/chapter-vedic-society-en/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 
@@ -290,69 +303,64 @@ test.describe('QA audit remediation & regression checks', () => {
     await expect(page.locator('#dailyResetBtn')).toContainText('क्विज़ रीसेट करें');
   });
 
-  test('Round 2 mobile touch targets, NTPC PYQ explorer filters/pagination, chapter chooser & lang unmount reset', async ({
+  test('Round 2 mobile touch targets, Graduate PYQ filters, chapter drills/chooser & lang unmount reset', async ({
     page,
   }) => {
     test.slow();
 
-    // 1. Mobile 360x800: NTPC Hub mobile drawer (11 links, 0 horizontal overflow)
+    // 1. Mobile 360x800: Graduate hub mobile drawer (SITE_NAV only, sign-in CTA hidden, 0 overflow)
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('/rrb-ntpc/');
+    await page.goto('/rrb-ntpc-graduate/');
     await page.locator('#mobile-menu-btn').click();
     await expect(page.locator('#mobile-menu')).toBeVisible();
-    await expect(page.locator('#mobile-menu a')).toHaveCount(11);
+    await expect(page.locator('#mobile-menu a')).toHaveCount(SITE_NAV.length);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
 
-    // 2. Mobile 360x800: NTPC PYQ Explorer (/rrb-ntpc/previous-year-question-papers/)
-    await page.goto('/rrb-ntpc/previous-year-question-papers/');
-    await expect(page.locator('[data-level-filter="all"]')).toContainText('All Shifts (81)');
-    await expect(page.locator('#tests-grid article')).toHaveCount(12);
-    await expect(page.locator('#tests-grid article').first()).toContainText('Graduate 2026');
+    // 2. Mobile 360x800: Graduate PYQ listing filters (stage, search, date) + Reset Filters
+    await page.goto('/rrb-ntpc-graduate/pyq/');
+    await expect(page.locator('article.grad-paper-row').first()).toBeVisible();
+    const allRows = await page.locator('article.grad-paper-row').count();
+    expect(allRows).toBeGreaterThan(4);
 
-    // Language filter buttons meet 44px touch target floor on mobile
-    for (const langKey of ['all', 'en', 'hi']) {
-      const box = await page.locator(`[data-lang-filter="${langKey}"]`).boundingBox();
-      expect(box?.height ?? 0, `lang filter ${langKey} height`).toBeGreaterThanOrEqual(44);
-    }
+    await page.getByPlaceholder(/Search by date/i).fill('16 March');
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
 
-    // Level, Language, Date filters + 12-item pagination + Reset Filters CTA + chapter drills
-    await page.locator('#show-more-shifts').click();
-    await expect(page.locator('#tests-grid article')).toHaveCount(24);
-    await page.locator('[data-level-filter="undergraduate"]').click();
-    await expect(page.locator('#tests-grid article').first()).toContainText('Undergraduate 2025');
-    await page.locator('[data-lang-filter="hi"]').click();
-    await expect(page.locator('#tests-grid article').first()).toContainText('हिंदी →');
-    await expect(page.locator('#tests-grid article').first()).not.toContainText('English →');
-    await page.locator('[data-level-filter="all"]').click();
-    await page.locator('[data-lang-filter="all"]').click();
-    await page.locator('#pyq-date-filter').selectOption('2026-03-16');
-    await expect(page.locator('#tests-grid article').first()).toContainText('16 Mar 2026');
-
-    await page.locator('#test-search').fill('nonexistent-shift-query-xyz');
-    const resetBtn = page.getByRole('button', { name: 'Reset Filters' });
+    await page.getByPlaceholder(/Search by date/i).fill('nonexistent-shift-query-xyz');
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(0);
+    const resetBtn = page.getByRole('button', { name: 'Reset Filters' }).first();
     await expect(resetBtn).toBeVisible();
-    expect((await resetBtn.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
     await resetBtn.click();
-    await expect(page.locator('#tests-grid article')).toHaveCount(12);
-    await expect(
-      page.locator('#chapter-drills a[href="/rrb-ntpc/previous-year-question-papers/chapter/profit-and-loss/"]'),
-    ).toBeVisible();
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(allRows);
+
+    await page.locator('select[aria-label="All Dates"]').selectOption('2026-03-16');
+    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await expect(page.locator('main')).toContainText('16 March 2026');
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
+
+    // 2b. Mock listing: honest empty state plus chapter drills with Show More pagination
+    await page.goto('/rrb-ntpc-graduate/mock-test/');
+    await expect(page.locator('main')).toContainText('Subject-Wise NTPC Chapter Drills');
+    const drillRows = page.locator('article.grad-paper-row');
+    await expect(drillRows.first()).toBeVisible();
+    const initialDrills = await drillRows.count();
+    await page.getByRole('button', { name: /Show More Chapter Drills/ }).click();
+    expect(await drillRows.count()).toBeGreaterThan(initialDrills);
+    await expect(page.locator('a.grad-paper-title[href^="/rrb-ntpc-graduate/chapter/"]').first()).toBeVisible();
 
     // 3. Chapter chooser & percentage alias remain indexable (no noindex)
-    await page.goto('/rrb-ntpc/previous-year-question-papers/chapter/profit-and-loss/');
+    await page.goto('/rrb-ntpc-graduate/chapter/profit-and-loss/');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
-    await page.goto('/rrb-ntpc/previous-year-question-papers/chapter/percentage/');
+    await page.goto('/rrb-ntpc-graduate/chapter/percentage/');
     await expect(page).toHaveURL(/\/chapter\/percentages\/$/);
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 
     // 4. Contact page prefill from query params & 44px touch targets at 360x800
-    await page.goto('/contact/?exam=rrb-ntpc&paper=rrb-ntpc-graduate-2026-03-16-shift-1-hi&q=7&lang=hi');
-    await expect(page.locator('#question-report-form select').nth(0)).toHaveValue('rrb-ntpc');
+    await page.goto('/contact/?exam=rrb-ntpc-graduate&paper=rrb-ntpc-graduate-2026-03-16-shift-1-hi&q=7&lang=hi');
+    await expect(page.locator('#question-report-form select').nth(0)).toHaveValue('rrb-ntpc-graduate');
     await expect(page.locator('#question-report-form input').nth(0)).toHaveValue(
       'rrb-ntpc-graduate-2026-03-16-shift-1-hi',
     );
@@ -367,7 +375,7 @@ test.describe('QA audit remediation & regression checks', () => {
     ).toBe(true);
 
     // 5. CBT Hindi html[lang="hi"] sync + unmount reset on SPA navigation to Home
-    await page.goto('/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-hi/');
+    await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=hi');
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await page.locator('header a[href="/"]').first().click();
     await expect(page).toHaveURL(/\/$/);

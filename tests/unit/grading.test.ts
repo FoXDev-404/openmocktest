@@ -42,6 +42,21 @@ function balancedAttempt(variant: PartDChoice) {
 }
 
 describe('gradeAttempt', () => {
+  it.each([
+    [100, 0, 1 / 3, 100],
+    [0, 100, 1 / 3, -33.33],
+    [0, 0, 1 / 3, 0],
+    [41, 11, 1 / 3, 37.33],
+    [41, 11, 0.25, 38.25],
+    [41, 11, 0, 41],
+  ] as const)('grades %i correct and %i wrong with a %f penalty including reviewed answers', (right, wrong, penalty, expected) => {
+    const questions = Array.from({ length: 100 }, (_, i) => question(String(i), null));
+    const responses = Object.fromEntries(questions.slice(0, right + wrong).map(({ id }, i) =>
+      [id, { sel: i < right ? 0 : 1, m: true, t: 2 }]));
+    expect(gradeAttempt({ questions, responses, chapters: [], marks: { correct: 1, wrong: penalty } }))
+      .toMatchObject({ score: expected, correct: right, wrong, unattempted: 100 - right - wrong });
+  });
+
   it.each(['hindi', 'english'] as const)('reproduces the balanced result for the %s paper', (variant) => {
     const grade = balancedAttempt(variant);
     expect(grade).toMatchObject({
@@ -142,6 +157,7 @@ describe('chapter rankings', () => {
     const rows = Object.freeze(rankedRows());
     expect(topWeakest(rows).map((row) => row.chapterId)).toEqual(['missed', 'mixed', 'skipped']);
     expect(topWeakest(rows, 1).map((row) => row.chapterId)).toEqual(['missed']);
+    expect(topWeakest(rows.filter((row) => row.accuracy === 100))).toEqual([]);
   });
 });
 

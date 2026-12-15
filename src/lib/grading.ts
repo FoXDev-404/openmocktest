@@ -100,7 +100,8 @@ export function weakness(chapter: Pick<ChapterSummary, 'wrong' | 'unattempted'>)
 }
 
 export function topWeakest(chapters: readonly ChapterSummary[], limit = 3): ChapterSummary[] {
-  return [...chapters].sort((a, b) => weakness(b) - weakness(a) || a.netMarks - b.netMarks)
+  return chapters.filter((row) => row.wrong > 0 || row.unattempted > 0)
+    .sort((a, b) => weakness(b) - weakness(a) || a.netMarks - b.netMarks)
     .slice(0, limit);
 }
 

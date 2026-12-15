@@ -1,7 +1,8 @@
 import { topWeakest } from '@/lib/grading';
 import { formatMarkNumber } from '@/lib/cbt';
 import { chapterTotals } from '@/lib/result-analysis';
-import { t } from '@/lib/i18n';
+import { t, practiceTargetCopy } from '@/lib/i18n';
+import { practiceTarget } from '@/lib/practice-target';
 import { examHubPath } from '@/config/routes';
 import { partLabel, type AnalysisProps } from './ChapterTable';
 
@@ -28,9 +29,13 @@ export async function drawScorecard(
     (hi && rawTitle.startsWith('आरआरबी एनटीपीसी'));
   const title = titleStartsWithExam ? rawTitle : `${examLabel} — ${rawTitle}`;
   const rows = stats.chapters;
-  const threshold = stats.cutoff?.[catVal || 'UR'];
-  const qualifyingFallback = threshold === undefined ? Math.round(stats.totalMarks * 0.4) : threshold;
-  const marksTotalLabel = formatMarkNumber(stats.totalMarks);
+  const category = catVal || 'UR';
+  const totalMarks = stats.totalMarks > 0 ? stats.totalMarks : test.totalMarks;
+  const { target, configured, margin } = practiceTarget({
+    score: stats.score, cutoff: stats.cutoff, totalMarks,
+  }, category);
+  const copy = practiceTargetCopy[lang];
+  const marksTotalLabel = formatMarkNumber(totalMarks);
   // Background
   ctx.fillStyle = '#F8FAFC';
   ctx.fillRect(0, 0, W, H);
@@ -66,7 +71,7 @@ export async function drawScorecard(
   if (nameVal) metaParts.push(nameVal);
   if (stateVal) metaParts.push(stateVal);
   if (catVal) metaParts.push(catVal);
-  const metaStr = metaParts.length > 0 ? metaParts.join('  •  ') : 'Official Scorecard & Performance Summary';
+  const metaStr = metaParts.length > 0 ? metaParts.join('  •  ') : copy.scorecard;
   ctx.fillStyle = '#CBD5E1';
   ctx.font = `600 24px ${font}`;
   ctx.fillText(metaStr, 56, 202, 960);
@@ -92,17 +97,10 @@ export async function drawScorecard(
   ctx.font = `700 34px ${font}`;
   ctx.fillText(`/ ${marksTotalLabel}`, totalX, 430, Math.max(80, 520 - totalX));
 
-  ctx.fillStyle = stats.score >= qualifyingFallback ? '#059669' : '#B45309';
+  ctx.fillStyle = margin >= 0 ? '#059669' : '#B45309';
   ctx.font = `700 22px ${font}`;
-  const targetPrefix =
-    threshold !== undefined
-      ? hi
-        ? 'लक्ष्य: '
-        : 'Target: '
-      : hi
-        ? 'न्यूनतम अर्हता (40%): '
-        : 'Qualifying Min (40%): ';
-  ctx.fillText(`${targetPrefix}${formatMarkNumber(qualifyingFallback)} / ${marksTotalLabel}`, 96, 474, 420);
+  const targetPrefix = configured ? `${category} ${copy.label}` : copy.fallback;
+  ctx.fillText(`${targetPrefix} · ${formatMarkNumber(target)} / ${marksTotalLabel}`, 96, 474, 420);
 
   // Accuracy & Attempt Pills Right
   ctx.fillStyle = '#EFF6FF';
@@ -201,7 +199,7 @@ export async function drawScorecard(
   ctx.fillStyle = '#F59E0B';
   ctx.font = `800 26px ${font}`;
   ctx.textAlign = 'center';
-  ctx.fillText('OpenMockTest.com' + examHubPath(test.examSlug), W / 2, 1044, W - 80);
+  ctx.fillText('OpenMockTest.com' + examHubPath(test.examSlug, test.slug), W / 2, 1044, W - 80);
   ctx.textAlign = 'left';
 }
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {

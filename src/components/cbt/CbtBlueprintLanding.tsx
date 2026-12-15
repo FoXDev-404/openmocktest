@@ -261,7 +261,7 @@ export function CbtBlueprintLanding({
                 </Link>
                 <span className="text-slate-600">›</span>
                 <Link
-                  href={examHubPath(test.examSlug)}
+                  href={examHubPath(test.examSlug, test.slug)}
                   prefetch={false}
                   className="hover:text-white transition"
                 >

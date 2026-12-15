@@ -1,4 +1,4 @@
-import { istDateString, loadDailyQuiz, secondsUntilMidnightIst } from '@/server/daily-quiz';
+import { hasThreeQuizIds, istDateString, loadDailyQuiz, secondsUntilMidnightIst } from '@/server/daily-quiz';
 import { fail, NO_STORE_HEADERS, ok } from '@/server/http';
 import { readPublicKvJson, writePublicKvJson } from '@/server/kv';
 import type { DailyQuizPayload } from '@/types/domain';
@@ -9,7 +9,8 @@ export async function GET() {
   const kvKey = `daily-quiz:v1:${dateKey}`;
 
   const cached = await readPublicKvJson<DailyQuizPayload>(kvKey);
-  if (cached && cached.questions.length === 3) {
+  if (cached && Array.isArray(cached.questions) && cached.quizDate <= dateKey &&
+      hasThreeQuizIds(cached.questions.map((question) => question?.id))) {
     const ttl = secondsUntilMidnightIst(now);
     return ok(cached, {
       headers: {

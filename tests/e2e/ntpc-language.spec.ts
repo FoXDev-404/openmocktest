@@ -16,7 +16,7 @@ test('a Hindi-only source paper remains in Hindi throughout CBT', async ({ page 
     route.fulfill({ json: { ok: true, data: paper } }),
   );
 
-  await page.goto('/rrb-ntpc/previous-year-question-papers/graduate-2026-03-16-shift-1-hi/');
+  await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=hi');
   await expect(page.locator('#hero-lang-label')).toHaveText('केवल हिंदी');
   await expect(page.locator('#hero-lang-toggle')).toBeDisabled();
   await expect(page.locator('#blueprint-overview')).not.toContainText('Bilingual EN / HI');

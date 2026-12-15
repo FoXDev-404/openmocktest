@@ -18,7 +18,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
             </Link>
           ))}
         </nav>
-        <Link href={ROUTES.mockTests} className="site-header-cta px-4 py-2 text-sm font-bold whitespace-nowrap">
+        <Link href={ROUTES.mockTests} className="site-header-cta hidden sm:inline-flex items-center px-4 py-2 text-sm font-bold whitespace-nowrap">
           {catalogCopy.mock}
         </Link>
       </SiteHeader>

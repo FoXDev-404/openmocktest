@@ -1,5 +1,6 @@
 'use client';
 
+import './study.css';
 import { useEffect, useState } from 'react';
 import { BentoGrid } from '@/components/home/BentoGrid';
 import { CommandPalette } from '@/components/home/CommandPalette';
@@ -48,11 +49,11 @@ export function HomePage() {
     <>
       <HomeHeader onOpenPalette={() => setPaletteOpen(true)} />
 
-      <main id="top">
+      <main id="top" className="study-home">
         <Hero
           query={query}
           onQueryChange={setQuery}
-          onSearchGo={scrollToExams}
+          onSearchGo={() => handleChipSearch(query)}
           onChipSearch={handleChipSearch}
         />
 

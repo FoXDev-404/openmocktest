@@ -4,7 +4,6 @@ import parityMapJson from '../../design/parity-map.json';
 import { mockAttemptPaperRoute } from '../support/attempt-fixture';
 import { hrefKey, normalizeText, openMockup } from '../support/mockup';
 import { seedResultRouteMocks } from '../support/result-fixture';
-import { hubReference,checkHub } from '../support/hub-fixture';
 
 type ViewportSize = { width: number; height: number };
 
@@ -93,7 +92,6 @@ for (const spec of pages) {
       test.info().annotations.push({ type: 'mockup', description: spec.mockup });
 
       await openMockup(page, spec.mockup);
-      if(spec.id==='exam-hub') await hubReference(page);
       if(spec.id==='home') await homeReference(page);
       const mockup = await collectFacts(page);
       if(spec.id==='home') await seedPractice(page);
@@ -106,7 +104,6 @@ for (const spec of pages) {
 
       await page.goto(spec.route, { waitUntil: 'load' });
       if(spec.id==='home') await waitForPractice(page);
-      if(spec.id==='exam-hub') await checkHub(page);
       if (spec.id === 'attempt-cbt') {
         await page.waitForSelector('#blueprint-overview');
       } else if (spec.id === 'result') {

@@ -1,4 +1,4 @@
-import { ROUTES, pyqPaperPath } from '@/config/routes';
+import { ROUTES, ntpcTrackPyqAttemptPath } from '@/config/routes';
 
 export type HomeFaq = {
   question: string;
@@ -45,7 +45,7 @@ export type HomeTool = {
 export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Featured Live PYQ — RRB NTPC Graduate CBT-1 (16 Mar Shift 1)',
-    url: pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en'),
+    url: ntpcTrackPyqAttemptPath('graduate', 'cbt-1-16-march-2026-shift-1', 'en'),
     categoryLabel: 'Live Paper',
     subtitle: '100 Qs • 90 Mins • Free CBT Interface',
     keywords: 'featured live pyq rrb ntpc shift 1 mock cbt',
@@ -63,5 +63,26 @@ export const HOME_TOOLS: readonly HomeTool[] = [
     categoryLabel: 'Tool',
     subtitle: '3-Question Rapid Quiz',
     keywords: 'daily quiz current affairs gk morning',
+  },
+  {
+    name: 'Revision Notebook (Wrong Questions & Bookmarks)',
+    url: ROUTES.revision,
+    categoryLabel: 'Study',
+    subtitle: 'Review Mistakes, Marked Qs & Spaced Repetition',
+    keywords: 'revision notebook wrong mistakes bookmarks weak chapters spaced repetition',
+  },
+  {
+    name: 'RRB NTPC Graduate Hub (CEN 06/2025)',
+    url: ROUTES.rrbNtpcGraduate,
+    categoryLabel: 'Exam Hub',
+    subtitle: 'Shift-Wise PYQs, Exam Pattern, Syllabus & Mock Series',
+    keywords: 'rrb ntpc graduate cen 06/2025 cbt 1 cbt 2 pyq mock test syllabus',
+  },
+  {
+    name: 'RRB NTPC Undergraduate Hub (CEN 06/2024)',
+    url: ROUTES.rrbNtpcUndergraduate,
+    categoryLabel: 'Exam Hub',
+    subtitle: '10+2 Level Shift-Wise PYQs, Pattern & Syllabus',
+    keywords: 'rrb ntpc undergraduate cen 06/2024 12th level pyq mock test syllabus',
   },
 ];

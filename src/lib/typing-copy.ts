@@ -1,0 +1,15 @@
+export const typingCopy = {
+  duration: 'Time limit',
+  seconds: '30 seconds',
+  minute: '1 minute',
+  minutes: 'minutes',
+  instructions: 'Type the passage to start the timer. Pasting is disabled.',
+  homeInstructions: 'Target benchmark: 35 WPM for SSC CGL/CHSL & 30 WPM for RRB NTPC.',
+  blocked: 'Pasting and dropping text are disabled. Type the passage to practise.',
+  gross: 'Gross WPM',
+  net: 'Net WPM',
+  correct: 'Correct',
+  errors: 'Incorrect',
+  backspaces: 'Backspaces',
+  method: 'Five characters count as one word. Gross speed uses all typed characters. Net speed uses only characters matching the same position. Accuracy is the percentage that match.',
+} as const;

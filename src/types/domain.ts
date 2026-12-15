@@ -111,6 +111,7 @@ export type PublicQuestion = {
 export type SolutionQuestion = PublicQuestion & {
   /** Older guest results may lack the per-question response. */
   selectedIndex?: OptionIndex | null;
+  markedForReview?: boolean;
   timeSpentSec?: number;
   correctIndex: OptionIndex;
   explanationEn: string | null;

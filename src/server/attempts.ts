@@ -91,6 +91,16 @@ export function gradeAndBuild({
     ? paper.questions.filter((q) => q.partDVariant === null || q.partDVariant === resolvedPartD)
     : paper.questions;
 
+  // A cached paper can outlive its question IDs. Never count stale answers as skips.
+  const paperIds = new Set(paper.questions.map((question) => question.id));
+  if (Object.keys(responses).some((id) => !paperIds.has(id))) {
+    return {
+      ok: false,
+      status: 409,
+      code: 'PAPER_CHANGED',
+      message: 'The paper has changed. Your responses could not be graded against this version.',
+    };
+  }
   const normalizedResponses: AttemptResponses = {};
   for (const question of activeQuestions) {
     const entry = responses[question.id];
@@ -112,11 +122,12 @@ export function gradeAndBuild({
 
   const bucket = Math.round(grade.score);
   const percentile = percentileFromHistogram(buckets, bucket);
-  const clampedTimeTakenSec = Math.max(0, Math.min(86400, Math.round(timeTakenSec)));
+  const clampedTimeTakenSec = Math.max(0, Math.min(paper.durationSec, Math.round(timeTakenSec)));
 
   const solutions: SolutionQuestion[] = activeQuestions.map((question) => ({
     ...toPublicQuestion(question),
     selectedIndex: normalizedResponses[question.id]?.sel ?? null,
+    markedForReview: normalizedResponses[question.id]?.m ?? false,
     timeSpentSec: normalizedResponses[question.id]?.t ?? 0,
     correctIndex: question.correctIndex,
     explanationEn: question.explanationEn,
@@ -280,6 +291,10 @@ async function insertAttemptIdempotently(
     .select({
       id: testAttempts.id,
       testId: testAttempts.testId,
+      responses: testAttempts.responsesJson,
+      partD: testAttempts.partD,
+      score: testAttempts.score,
+      elapsed: testAttempts.timeTakenSec,
       attemptNo: testAttempts.attemptNo,
       submittedAt: testAttempts.submittedAt,
     })
@@ -290,8 +305,19 @@ async function insertAttemptIdempotently(
         eq(testAttempts.clientAttemptUid, input.clientAttemptUid),
       ),
     );
-  if (!existing || existing.testId !== paper.testId) {
+  // Timer ticks may continue while a request is in flight. Compare actual
+  // selections and flags, then replay the original timing on an identical retry.
+  if (!existing || existing.testId !== paper.testId || existing.partD !== resolvedPartD ||
+      Number(existing.score) !== response.score || paper.questions.some(({ id }) => {
+        const first = existing.responses[id];
+        const retry = normalizedResponses[id];
+        return (first?.sel ?? null) !== (retry?.sel ?? null) || Boolean(first?.m) !== Boolean(retry?.m);
+      })) {
     return { inserted: false, id: '', attemptNo: 0, submittedAt, conflict: true };
+  }
+  response.timeTakenSec = existing.elapsed;
+  for (const solution of response.solutions) {
+    solution.timeSpentSec = existing.responses[solution.id]?.t ?? 0;
   }
   return {
     inserted: false,
@@ -322,7 +348,23 @@ export async function gradeGuestAttempt(
     });
     if (!initial.ok) return initial;
 
-    await bumpScoreBucket(db, paper.testId, initial.data.bucket);
+    // Claim and count atomically, including concurrent retries from another tab.
+    // Prune a bounded batch without storing guest identity, answers or scores.
+    await db.execute(sql`
+      with expired as (
+        delete from public.guest_grade_receipts
+        where (test_id, client_attempt_uid) in (
+          select test_id, client_attempt_uid from public.guest_grade_receipts
+          where received_at < now() - interval '24 hours'
+          order by received_at limit 16 for update skip locked
+        )
+      ), claimed as (
+        insert into public.guest_grade_receipts(test_id, client_attempt_uid)
+        values (${paper.testId}::uuid, ${input.clientAttemptUid}::uuid)
+        on conflict do nothing returning test_id
+      )
+      select public.bump_score_bucket(test_id, ${initial.data.bucket}::integer) from claimed
+    `);
     const buckets = await readHistogram(db, paper.testId);
     const percentile = percentileFromHistogram(buckets, initial.data.bucket);
 
@@ -382,7 +424,7 @@ export async function submitUserAttempt(
           ok: false,
           status: 409,
           code: 'ATTEMPT_CONFLICT',
-          message: 'Attempt ID already belongs to a different test.',
+          message: 'A different submission is already saved for this attempt ID.',
         } as const;
       }
 
@@ -457,7 +499,7 @@ export async function syncUserAttempt(
           ok: false,
           status: 409,
           code: 'ATTEMPT_CONFLICT',
-          message: 'Attempt ID already belongs to a different test.',
+          message: 'A different submission is already saved for this attempt ID.',
         } as const;
       }
 
