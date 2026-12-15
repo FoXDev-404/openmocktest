@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   revalidateTag: vi.fn(),
   getCachedPaperBySlug: vi.fn(),
   readPublicPaper: vi.fn(),
+  readPublicPaperRaw: vi.fn(),
   refreshPublicPaper: vi.fn(),
   invalidateCatalogKvCaches: vi.fn(),
   gradeGuestAttempt: vi.fn(),
@@ -39,6 +40,7 @@ vi.mock('@/server/auth', () => ({
 
 vi.mock('@/server/public-paper-cache', () => ({
   readPublicPaper: mocks.readPublicPaper,
+  readPublicPaperRaw: mocks.readPublicPaperRaw,
   refreshPublicPaper: mocks.refreshPublicPaper,
   invalidateCatalogKvCaches: mocks.invalidateCatalogKvCaches,
 }));
@@ -182,7 +184,7 @@ describe('Step 6 API route handlers', () => {
     });
 
     it('serves a published KV paper without requesting the database', async () => {
-      mocks.readPublicPaper.mockResolvedValueOnce(samplePaper);
+      mocks.readPublicPaperRaw.mockResolvedValueOnce(JSON.stringify(samplePaper));
       const response = await mockPaperGet(
         new Request('http://localhost/api/mocks/ssc-gd-full-practice-set-1/paper/'),
         { params: Promise.resolve({ slug: 'ssc-gd-full-practice-set-1' }) },
@@ -190,6 +192,26 @@ describe('Step 6 API route handlers', () => {
       expect(response.status).toBe(200);
       expect(response.headers.get('x-paper-source')).toBe('kv');
       expect(await response.json()).toEqual({ ok: true, data: samplePaper });
+      expect(mocks.getCachedPaperBySlug).not.toHaveBeenCalled();
+    });
+
+    it('raw KV path ETag matches the object-path ETag and answers 304', async () => {
+      const raw = JSON.stringify(samplePaper);
+      mocks.readPublicPaperRaw.mockResolvedValue(raw);
+      const first = await mockPaperGet(
+        new Request('http://localhost/api/mocks/ssc-gd-full-practice-set-1/paper/'),
+        { params: Promise.resolve({ slug: 'ssc-gd-full-practice-set-1' }) },
+      );
+      expect(first.status).toBe(200);
+      expect(first.headers.get('x-paper-source')).toBe('kv');
+
+      const notModified = await mockPaperGet(
+        new Request('http://localhost/api/mocks/ssc-gd-full-practice-set-1/paper/', {
+          headers: { 'if-none-match': first.headers.get('etag') ?? '' },
+        }),
+        { params: Promise.resolve({ slug: 'ssc-gd-full-practice-set-1' }) },
+      );
+      expect(notModified.status).toBe(304);
       expect(mocks.getCachedPaperBySlug).not.toHaveBeenCalled();
     });
 

@@ -161,3 +161,19 @@
 - Build: 209 pages, 180 APP_PAGE entries. `typecheck` 0, `lint` 0 errors, unit 178/178, `cf:build` 0. Smoke unchanged (paper API 100 questions, no answer-key leak).
 
 **Still open.** Chapter pages (deferred on build-host memory), the 68 KB paper API (Wave 0c), and generic non-NTPC CBT routes (untouched, previous behavior).
+
+### Wave 0c · 16 December 2026 · Paper API raw-KV fast path (local + deployed)
+
+**What changed.**
+
+- `GET /api/mocks/[slug]/paper` — on a KV hit the handler now returns the stored JSON string verbatim inside the envelope (`{"ok":true,"data":<raw>}`) instead of parsing ~68 KB, re-stringifying for the ETag, and stringifying again via `Response.json`. The stored value is `JSON.stringify(paper)`, so hashing the raw string yields the identical ETag; conditional requests still answer 304.
+- `readPublicPaperRaw` in `src/server/public-paper-cache.ts` — text-mode KV get with a cheap slug-substring integrity guard (`"slug":"<slug>"`); any mismatch falls back to the validated DB/object path, which is unchanged.
+- Unit test updated to the raw path plus a new raw-ETag/304 test (179 unit tests).
+
+**Post-deploy verification (production, version `4b95514c-8539-43a1-9217-6dc711eebdba`).**
+
+- 12/12 checks: 200 with `x-paper-source: kv`, envelope intact, 100 questions, no `correct_index`/`explanation` leak, ETag → 304, unknown/invalid slug → 404, and **20 concurrent requests all 200**.
+- CBT browser flow re-verified (Hindi/English direct launch, Hindi blueprint, 0 page errors). Typecheck/lint/`cf:build` exit 0. Evidence: `qa-audit/evidence/wave0/wave0c-postdeploy.md`.
+- **Not measured:** per-route CPU — Cloudflare analytics returned empty sets for the deploy window (same ingestion flakiness as 0a). The improvement rests on removing parse/stringify from the hot path; a measured under-10 ms figure remains outstanding.
+
+**Still open.** Chapter pages (needs a ≥16 GB builder), `/login/` (83.1 ms), generic non-NTPC CBT routes, and the apex-domain DNS move.
