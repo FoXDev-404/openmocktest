@@ -659,7 +659,7 @@ export function CbtRunnerOverlay({
                 id="cbt-q-text"
                 ref={questionHeadingRef}
                 tabIndex={-1}
-                className="text-base font-semibold leading-relaxed text-slate-900"
+                className="text-base font-semibold leading-relaxed text-slate-900 outline-none rounded-sm"
               >
                 <RichText html={questionHtml} questionProse />
               </div>

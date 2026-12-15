@@ -8,7 +8,7 @@ it('derives canonical Graduate metadata for legacy rrb-ntpc result slugs', () =>
     examSlug: 'rrb-ntpc-graduate',
     examNameEn: 'RRB NTPC Graduate',
     examNameHi: 'RRB NTPC Graduate',
-    titleEn: 'Cbt 1 Mock Test 01',
+    titleEn: 'CBT 1 Mock Test 01',
     kind: 'full',
   });
   expect(deriveFallbackTestSummary('rrb-ntpc-chapter-percentages-hi')).toMatchObject({
@@ -35,5 +35,13 @@ it('keeps canonical hub and generic fallback summaries stable', () => {
     examSlug: 'ssc-gd',
     examNameEn: 'SSC GD Constable',
     kind: 'full',
+  });
+});
+
+it('labels bare NTPC shift base slugs as RRB NTPC, not an unrelated exam', () => {
+  expect(deriveFallbackTestSummary('cbt-1-16-march-2026-shift-1')).toMatchObject({
+    examNameEn: 'RRB NTPC',
+    titleEn: 'CBT 1 16 March 2026 Shift 1',
+    kind: 'pyq_shift',
   });
 });

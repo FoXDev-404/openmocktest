@@ -7,13 +7,14 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { EXAM_HUBS, SITE_NAV } from '@/config/exams';
 import {
   chapterPyqPath,
+  examHubPath,
   examPyqsPath,
   testPath,
 } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
 import { t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
-import { getExam, resolveChapterSlugAlias } from '@/server/catalog';
+import { getChapterDirectories, getExam, resolveChapterSlugAlias } from '@/server/catalog';
 
 function resolveDisplayExamLabel(examSlug: string): string {
   const hub = EXAM_HUBS.find((item) => item.id === examSlug);
@@ -92,6 +93,15 @@ export async function ChapterDrillPageView({
   const trackHint =
     examSlug === 'rrb-ntpc-undergraduate' ? 'rrb-ntpc-undergraduate-chapter' : first.test.slug;
 
+  const examLabel = resolveDisplayExamLabel(examSlug);
+  const chapterTitleEn = formatTopicTitleEn(first.test.titleEn);
+  // `catalog` here is chapter-filtered and `getExam('rrb-ntpc')` excludes
+  // chapter drills entirely, so related links come from the chapter directory.
+  const chapterDirectory = await getChapterDirectories('rrb-ntpc');
+  const relatedChapters = chapterDirectory
+    .filter((entry) => entry.chapterSlug !== chapterSlug)
+    .slice(0, 6);
+
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader tagline="100% Free • Zero OTP">
@@ -110,11 +120,23 @@ export async function ChapterDrillPageView({
         </Link>
       </SiteHeader>
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
+        <nav aria-label="Breadcrumb" className="text-xs font-semibold text-slate-500">
+          <Link href="/" className="hover:text-blue-700">Home</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={examHubPath(examSlug)} className="hover:text-blue-700">{examLabel}</Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page" className="text-slate-800">{chapterTitleEn}</span>
+        </nav>
         <h1 className="my-4 font-display text-2xl font-extrabold">
-          {formatTopicTitleEn(first.test.titleEn)}
+          {chapterTitleEn}
         </h1>
-        <p lang="hi" className="mb-5">
+        <p lang="hi" className="mb-3">
           {first.test.titleHi}
+        </p>
+        <p className="mb-6 text-sm leading-relaxed text-slate-600">
+          {examLabel} {chapterTitleEn} drill — {first.test.totalQuestions} reviewed
+          previous-year questions with an instant chapter-wise scorecard after you
+          submit. Pick your language to start; no login needed.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {variants.map(({ lang, test }) => {
@@ -139,6 +161,23 @@ export async function ChapterDrillPageView({
             );
           })}
         </ul>
+        {relatedChapters.length > 0 && (
+          <section className="mt-10">
+            <h2 className="font-display text-lg font-extrabold">More chapter drills</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {relatedChapters.map((entry) => (
+                <li key={entry.chapterSlug}>
+                  <Link
+                    href={chapterPyqPath(examSlug, entry.chapterSlug)}
+                    className="site-card inline-block px-3 py-2 text-sm font-semibold text-blue-700"
+                  >
+                    {entry.titleEn}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
       <SiteFooter />
     </div>

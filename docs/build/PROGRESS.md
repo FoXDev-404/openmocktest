@@ -194,3 +194,19 @@
 - Unit 179/179, lint 0 errors, typecheck 0.
 
 **Still open.** `/login/` and generic non-NTPC CBT routes remain dynamic (pass under current headroom); apex-domain DNS move to Cloudflare.
+
+### Visual verification fixes (V-01..V-07) · 16 December 2026 · local + deployed
+
+**Audit.** 105 screenshots (25 pages x desktop/mobile x light/dark) reviewed visually; report `qa-audit/VISUAL_VERIFY_REPORT.md`. Site was clean on overflow/broken-images/console, with 7 findings.
+
+**Fixes (production version `277031fa-d622-42aa-bc77-33a249012341`).**
+
+- **V-01 Hindi direct-launch:** `CbtPageClient` start effect now returns without marking done when an alternate-language slug switch is pending (`?lang=` disagrees with the loaded payload). Previously it launched the English store, the switch replaced it with a blueprint, and the done-ref blocked relaunch — Hindi buttons from hub/paper pages landed on the blueprint. Verified: runner reached in ~2 s, EN/HI browser gates pass.
+- **V-02 `/mock-tests/` badges:** mock view now shows live shift/drill counts ("24 Shifts • 473 Drills") instead of "Coming Soon" for NTPC hubs with zero full mocks.
+- **V-03 Result fallback:** bare NTPC base slugs (`cbt-1-…`) resolve to "RRB NTPC" (was defaulting to SSC GD), and slug acronyms title-case properly (CBT/SSC/NTPC). Unit test added.
+- **V-04 Chapter chooser:** breadcrumb, description line, and related-chapter links. Related source is `getChapterDirectories('rrb-ntpc')` because `getExam('rrb-ntpc')` excludes chapter drills by design.
+- **V-05 Empty hubs:** section headings hide a zero count; empty sections link to live NTPC papers instead of dead "View all".
+- **V-06 About/Terms:** added factual sections (About: offer/guest-first/reviewed content; Terms: personal use/estimates/accounts/changes), following the Privacy page pattern.
+- **V-07 Runner focus:** question heading no longer shows a focus ring on programmatic focus (`outline-none`, no focus-visible ring).
+
+**Gates.** typecheck 0, lint 0 errors, unit 180/180, `cf:build` (concurrency 1) 0, post-deploy screenshots + browser gates pass, smoke unchanged. Evidence: `qa-audit/evidence/visual-verify/recheck.json`, `hi-launch.json`.

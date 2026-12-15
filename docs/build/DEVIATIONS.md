@@ -231,3 +231,12 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - **Chapter drill pages are prerendered (946 pages):** both NTPC chapter routes now emit `generateStaticParams` from `getChapterDirectories('rrb-ntpc')` and are served through cache interception instead of a 42.5 ms render. Content is frozen at build time, like the earlier Wave 0 changes.
 - **Build-host constraint:** generating the full 1,155 pages OOMs/aborts on the 8 GB build host at the default static-generation concurrency of 2. This host must build with `NEXT_BUILD_CONCURRENCY=1`; the committed default remains 2 for larger builders.
+
+## 16 December 2026 - Visual verification fixes (V-01..V-07)
+
+- **Hindi direct-launch race fixed (`CbtPageClient`):** the `?start=1` effect now waits for a pending alternate-language payload switch instead of launching the default-language store that the switch immediately replaces. Hindi hub/paper buttons now open the runner directly, as before prerendering.
+- **Catalog badge/empty-state copy:** `/mock-tests/` no longer labels live NTPC hubs "Coming Soon" (badge now reflects published shifts/drills in both views). Empty hub sections hide the zero count and link to live NTPC papers.
+- **Result fallback naming:** bare NTPC shift base slugs (`cbt-1-…`) resolve to "RRB NTPC" instead of the SSC GD default, and common slug acronyms are title-cased correctly.
+- **Chapter chooser enrichment (no mockup):** breadcrumb, one-line drill description, and related-chapter links sourced from the chapter directory (the exam catalog query intentionally excludes chapter drills). Logged here per the no-mockup rule.
+- **About/Terms sections:** added factual sections following the existing Privacy page pattern; the single-paragraph intros (also used as meta descriptions) are unchanged.
+- **Runner question focus:** the question heading (focused programmatically for screen readers on question change) no longer draws a focus ring; keyboard focus styles on interactive controls are unchanged.

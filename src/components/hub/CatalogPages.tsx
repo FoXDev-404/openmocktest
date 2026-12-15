@@ -132,6 +132,16 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
               );
               const href =
                 (pyq ? examPyqsPath(slug) : examMockTestsPath(slug)) + (subject ? '#subject-wise' : '');
+              const headingCount =
+                rows.length > 0
+                  ? kind === 'pyq_shift'
+                    ? `${new Set(rows.map((r) => r.slug.replace(/-(en|hi)$/, ''))).size} shifts · ${rows.length} papers`
+                    : rows.length
+                  : kind === 'pyq_subject' && chapters.length > 0
+                    ? chapters.length
+                    : 0;
+              const isEmptySection =
+                rows.length === 0 && !(kind === 'pyq_subject' && chapters.length > 0);
               return (
                 <section
                   className={card + ' scroll-mt-24'}
@@ -139,15 +149,8 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                   id={subject && view !== 'hub' ? 'subject-wise' : kind}
                 >
                   <h2 className="font-display text-xl font-bold">
-                    {c[kind]} (
-                    {rows.length > 0
-                      ? kind === 'pyq_shift'
-                        ? `${new Set(rows.map((r) => r.slug.replace(/-(en|hi)$/, ''))).size} shifts · ${rows.length} papers`
-                        : rows.length
-                      : kind === 'pyq_subject' && chapters.length > 0
-                        ? chapters.length
-                        : 0}
-                    )
+                    {c[kind]}
+                    {headingCount ? ` (${headingCount})` : ''}
                   </h2>
                   {rows.length === 0 && kind === 'pyq_subject' && chapters.length > 0 ? (
                     <div id="chapter-drills" className="space-y-4">
@@ -191,11 +194,19 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                       </div>
                     </>
                   )}
-                  {view === 'hub' && (
-                    <a className="block font-bold text-blue-700" href={href}>
-                      {hubCopy.view}
-                    </a>
-                  )}
+                  {view === 'hub' &&
+                    (isEmptySection ? (
+                      <a
+                        className="block font-bold text-blue-700"
+                        href={ROUTES.rrbNtpcGraduate}
+                      >
+                        Practice live RRB NTPC papers →
+                      </a>
+                    ) : (
+                      <a className="block font-bold text-blue-700" href={href}>
+                        {hubCopy.view}
+                      </a>
+                    ))}
                 </section>
               );
             })}
@@ -251,8 +262,12 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
                     ? shiftsCount + drillsCount
                     : stat.mocks
                   : 0;
+                const liveCount =
+                  stat && (shiftsCount > 0 || drillsCount > 0)
+                    ? shiftsCount + drillsCount
+                    : total;
                 const badgeLabel =
-                  view === 'pyq' && stat && (shiftsCount > 0 || drillsCount > 0)
+                  stat && (shiftsCount > 0 || drillsCount > 0)
                     ? `${shiftsCount} ${shiftsCount === 1 ? 'Shift' : 'Shifts'} • ${drillsCount} ${drillsCount === 1 ? 'Drill' : 'Drills'}`
                     : total > 0
                       ? `${total} Live`
@@ -266,7 +281,7 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
                     <span>{h.name} →</span>
                     <span
                       className={
-                        total > 0
+                        liveCount > 0
                           ? 'shrink-0 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700'
                           : 'shrink-0 rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600'
                       }
@@ -384,6 +399,66 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
               <a className="block font-semibold text-blue-700" href="https://policies.google.com/technologies/partner-sites">
                 {c.privacy} →
               </a>
+            </div>
+          )}
+          {page === 'about' && (
+            <div className="space-y-4 pt-2 text-sm text-slate-700 max-w-3xl">
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">1. What we offer</h2>
+                <p>
+                  Timed CBT mocks that mirror the real exam interface, shift-wise previous-year papers for
+                  RRB NTPC, chapter-wise drills, a daily quiz, a typing-speed tool, and a revision notebook
+                  built from your own mistakes — in English and Hindi.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">2. Guest-first, always free</h2>
+                <p>
+                  Every mock, paper, drill, quiz, and typing test works with zero login and zero OTP, forever.
+                  Optional Google sign-in only adds saved history, cross-device sync, bookmarks with notes, and
+                  an auto-filled scorecard.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">3. Reviewed previous-year content</h2>
+                <p>
+                  Papers are prepared and reviewed offline from official previous-year questions, then published
+                  in English and Hindi with chapter tags. If you spot an error, report it from the Contact page
+                  with the paper and question number.
+                </p>
+              </div>
+            </div>
+          )}
+          {page === 'terms' && (
+            <div className="space-y-4 pt-2 text-sm text-slate-700 max-w-3xl">
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">1. Personal practice use</h2>
+                <p>
+                  Use OpenMockTest for your own exam preparation. Do not disrupt the service, access another
+                  person&apos;s records, or copy and redistribute site material without permission.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">2. Scores are estimates</h2>
+                <p>
+                  Mock scores and chapter analytics are practice estimates only. Eligibility, deadlines, cutoffs,
+                  and results are decided solely by the recruiting authority — always check the official notice.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">3. Optional accounts</h2>
+                <p>
+                  Google sign-in is optional. You are responsible for activity on your account, and you can
+                  permanently delete your account and saved records anytime from Dashboard settings.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">4. Changes to these terms</h2>
+                <p>
+                  These terms may be updated as the platform grows. Continued use of the site after a change
+                  means you accept the updated terms.
+                </p>
+              </div>
             </div>
           )}
           <a className="flex w-fit items-center max-sm:min-h-[44px] text-blue-700" href={ROUTES.home}>

@@ -209,9 +209,22 @@ export function CbtPageClient({
     if (!hydrated || !paper || !paperHash || directLaunchDoneRef.current) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('start') !== '1') return;
-    directLaunchDoneRef.current = true;
 
     const requestedLang = params.get('lang');
+    // A language switch to the alternate test slug is pending (queued by the
+    // lang effect above in this same commit). Launching now would start the
+    // wrong-language store, which the switch then replaces with a blueprint —
+    // and the done-ref would block relaunch. Wait for the alternate payload.
+    if (
+      alternateTestSlug &&
+      paperLanguage &&
+      (requestedLang === 'en' || requestedLang === 'hi') &&
+      requestedLang !== paperLanguage
+    ) {
+      return;
+    }
+    directLaunchDoneRef.current = true;
+
     if (!paperLanguage && (requestedLang === 'en' || requestedLang === 'hi')) {
       setLang(requestedLang);
     }
@@ -229,6 +242,7 @@ export function CbtPageClient({
     paper,
     paperHash,
     paperLanguage,
+    alternateTestSlug,
     paperMismatch,
     inProgressExpired,
     stage,
