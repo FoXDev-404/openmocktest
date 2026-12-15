@@ -257,11 +257,6 @@ export async function NtpcTrackDetailPageView({
   );
 }
 
-export function parseQueryLang(value: string | string[] | undefined): Lang | null {
-  const raw = Array.isArray(value) ? value[0] : value;
-  return raw === 'hi' ? 'hi' : raw === 'en' ? 'en' : null;
-}
-
 export async function buildNtpcAttemptMetadata(
   track: NtpcTrack,
   kind: 'pyq' | 'mock',
@@ -330,6 +325,7 @@ export async function NtpcTrackAttemptPageView({
         examSlug="rrb-ntpc"
         publicHubSlug={`rrb-ntpc-${track}`}
         testSlug={target.testSlug}
+        alternateTestSlug={target.alternateTestSlug}
         initialLang={target.initialLang}
       />
     </>

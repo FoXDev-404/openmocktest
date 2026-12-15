@@ -19,6 +19,7 @@ type CbtPageClientProps = {
   examSlug: string;
   publicHubSlug?: string;
   testSlug: string;
+  alternateTestSlug?: string | null;
   initialLang?: Lang;
 };
 
@@ -55,10 +56,12 @@ export function CbtPageClient({
   examSlug,
   publicHubSlug,
   testSlug,
+  alternateTestSlug,
   initialLang = 'en',
 }: CbtPageClientProps) {
   const resolvedHubSlug = publicHubSlug ?? examSlug;
-  const store = useMemo(() => getCbtStore(testSlug), [testSlug]);
+  const [activeTestSlug, setActiveTestSlug] = useState(testSlug);
+  const store = useMemo(() => getCbtStore(activeTestSlug), [activeTestSlug]);
   const clientAttemptUid = useStore(store, (state) => state.clientAttemptUid);
   const stage = useStore(store, (state) => state.stage);
   const lang = useStore(store, (state) => state.lang);
@@ -90,6 +93,7 @@ export function CbtPageClient({
   const [candidateName, setCandidateName] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const directLaunchDoneRef = useRef(false);
+  const langParamAppliedRef = useRef(false);
 
   useEffect(() => {
     setHydrated(true);
@@ -124,8 +128,8 @@ export function CbtPageClient({
   }, []);
 
   const paperQuery = useQuery({
-    queryKey: ['mock-paper', testSlug],
-    queryFn: ({ signal }) => fetchPaper(testSlug, signal),
+    queryKey: ['mock-paper', activeTestSlug],
+    queryFn: ({ signal }) => fetchPaper(activeTestSlug, signal),
     retry: (failures, error) => failures < 2 && (!(error instanceof PaperLoadError) || error.retryable),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: stage !== 'runner',
@@ -169,6 +173,28 @@ export function CbtPageClient({
       setLang(paperLanguage);
     }
   }, [paperLanguage, lang, setLang]);
+
+  // The attempt pages are prerendered, so `?lang=` is applied here instead of
+  // on the server. Separate en/hi tests switch payloads via the alternate test
+  // slug; bilingual payloads just switch UI language; fixed-language papers
+  // keep the language forced by the effect above.
+  useEffect(() => {
+    if (!hydrated || !paper || langParamAppliedRef.current) return;
+    const requestedLang = new URLSearchParams(window.location.search).get('lang');
+    if (requestedLang !== 'en' && requestedLang !== 'hi') {
+      langParamAppliedRef.current = true;
+      return;
+    }
+    if (alternateTestSlug && paperLanguage && paperLanguage !== requestedLang) {
+      langParamAppliedRef.current = true;
+      setActiveTestSlug(alternateTestSlug);
+      return;
+    }
+    langParamAppliedRef.current = true;
+    if (!paperLanguage && requestedLang !== lang) {
+      setLang(requestedLang);
+    }
+  }, [hydrated, paper, paperLanguage, lang, setLang, alternateTestSlug]);
 
   const activeDocLang: Lang = paperLanguage ?? (hydrated ? lang : initialLang);
   useEffect(() => {

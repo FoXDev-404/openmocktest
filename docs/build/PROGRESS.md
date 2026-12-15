@@ -143,3 +143,21 @@
 
 - Chapter pages (473 × 2 tracks, 42.5 ms) and attempt pages (39.6 ms) remain dynamic. Chapters are deferred only by build-host memory: the full 1,074-page build OOMs/aborts on this 8 GB machine even at concurrency 2. On a ≥16 GB builder, restore chapter `generateStaticParams` (slugs from `getChapterDirectories('rrb-ntpc')`) and rebuild. Attempt pages need the `?lang=` searchParams decision.
 - Latent hazard noted, not changed: `getChapterDirectories` swallows all failures into `[]`, so a bad slug is indistinguishable from "no chapters".
+
+### Wave 0b (attempt pages) · 16 December 2026 · CBT attempt pages prerendered (local + deployed)
+
+**What changed.**
+
+- All 4 NTPC attempt routes (`rrb-ntpc-{graduate,undergraduate}/{pyq,mock-test}/[slug]/attempt`) no longer read `searchParams`; they prerender via `generateStaticParams` (81 shift cards) with `revalidate = 3600`, so they are served by static-assets cache interception instead of a 39.6 ms render.
+- `CbtPageClient` — `?lang=` is now applied client-side on mount: bilingual payloads switch UI language, and separate en/hi tests switch payloads via a new `alternateTestSlug` prop. `?start=1` direct launch is unchanged.
+- `resolveTrackAttemptTarget` returns `alternateTestSlug` (the other language's test slug); `NtpcTrackAttemptPageView` passes it through. Removed the now-unused `parseQueryLang` helper.
+
+**Why the alternate slug:** the first build of this step broke Hindi deep links — the server always picked the default English test and the client refuses to switch UI language away from a fixed-language payload. Caught by browser verification (English blueprint for `?lang=hi&start=1`), fixed by payload switching, then re-verified.
+
+**Post-deploy verification (production, version `84eeaaba-d6ae-4846-a722-50cc15ee04a4`).**
+
+- 6/6 attempt URL variants (plain, `?lang=hi`, `?lang=hi&start=1`, `?lang=en&start=1`, both tracks) HTTP 200 and cache-intercepted.
+- Chromium: Hindi direct-launch opens the runner in Hindi, English direct-launch in English, `?lang=hi` blueprint in Hindi; 0 page errors. Evidence: `qa-audit/evidence/wave0/wave0b-attempt-postdeploy.md`.
+- Build: 209 pages, 180 APP_PAGE entries. `typecheck` 0, `lint` 0 errors, unit 178/178, `cf:build` 0. Smoke unchanged (paper API 100 questions, no answer-key leak).
+
+**Still open.** Chapter pages (deferred on build-host memory), the 68 KB paper API (Wave 0c), and generic non-NTPC CBT routes (untouched, previous behavior).

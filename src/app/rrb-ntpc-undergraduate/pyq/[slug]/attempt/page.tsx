@@ -1,29 +1,23 @@
-import {
-  buildNtpcAttemptMetadata,
-  NtpcTrackAttemptPageView,
-  parseQueryLang,
-} from '@/server/ntpc-pages';
+import { buildNtpcAttemptMetadata, NtpcTrackAttemptPageView } from '@/server/ntpc-pages';
+import { ntpcPaperStaticParams } from '@/server/static-params';
 
-type Params = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string | string[] }>;
-};
+export const revalidate = 3600;
+export const dynamicParams = true;
 
-export async function generateMetadata({ params, searchParams }: Params) {
-  const { slug } = await params;
-  const sp = await searchParams;
-  return buildNtpcAttemptMetadata('undergraduate', 'pyq', slug, parseQueryLang(sp.lang));
+export async function generateStaticParams() {
+  return ntpcPaperStaticParams('undergraduate', 'pyq');
 }
 
-export default async function RrbNtpcUndergraduatePyqAttemptPage({ params, searchParams }: Params) {
+type Params = { params: Promise<{ slug: string }> };
+
+// `?lang=` / `?start=1` are read client-side by CbtPageClient so this page can
+// be prerendered and served through static-assets cache interception.
+export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
-  const sp = await searchParams;
-  return (
-    <NtpcTrackAttemptPageView
-      track="undergraduate"
-      kind="pyq"
-      slug={slug}
-      queryLang={parseQueryLang(sp.lang)}
-    />
-  );
+  return buildNtpcAttemptMetadata('undergraduate', 'pyq', slug, null);
+}
+
+export default async function RrbNtpcUndergraduatePyqAttemptPage({ params }: Params) {
+  const { slug } = await params;
+  return <NtpcTrackAttemptPageView track="undergraduate" kind="pyq" slug={slug} queryLang={null} />;
 }

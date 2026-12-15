@@ -171,6 +171,7 @@ export async function resolveTrackAttemptTarget(
 ): Promise<{
   item: GraduateShiftItem | GraduateMockItem;
   testSlug: string;
+  alternateTestSlug: string | null;
   initialLang: Lang;
   canonicalSlug: string;
   titleEn: string;
@@ -191,9 +192,14 @@ export async function resolveTrackAttemptTarget(
   const picked = pickPaperTestForLang(resolved.item, preferredLang);
   if (!picked.test) return null;
 
+  const alternateTest = picked.resolvedLang === 'hi' ? resolved.item.enTest : resolved.item.hiTest;
+  const alternateTestSlug =
+    alternateTest && alternateTest.slug !== picked.test.slug ? alternateTest.slug : null;
+
   return {
     item: resolved.item,
     testSlug: picked.test.slug,
+    alternateTestSlug,
     initialLang: picked.resolvedLang,
     canonicalSlug: resolved.item.baseSlug,
     titleEn: picked.test.titleEn,
