@@ -2,8 +2,9 @@
 
 Date: 15 December 2026 · Repository: https://github.com/FoXDev-404/openmocktest
 Scope decision (owner, this session): commit the dirty worktree locally, integrate into
-local `main`, **no push** (`AGENTS.md` “Never `git push`” + release HELD). Remote `main`
-is unchanged by this work (`origin/main` = `48f6ae7`).
+local `main`, originally with no push (`AGENTS.md` “Never `git push`” + release HELD); the
+owner subsequently explicitly requested a push on 15 December 2026, so local `main` was
+pushed normally (non-force) to `origin/main` (`48f6ae7` → `fee45ad`).
 
 ## Branch comparison (after `git fetch --all --prune`, exit 0)
 
@@ -84,8 +85,8 @@ already removed upstream on `codex/ntpc-preview`. No duplicate routes/configs re
 ## Final SHA
 
 - Code consolidation commit: `4c89077af819b60b05504eb014e30b5e8d8d04af` (local `main` + `backup/worktree-2026-12-15`)
-- `origin/main` unchanged: `48f6ae7` (no push, per owner decision / `AGENTS.md`)
-- This report is added by the following docs commit on local `main`.
+- Docs/report commits: `c87b9a7`, `fee45ad`; pushed to `origin/main` on owner request (15 Dec 2026)
+- Remote `main` head after push: `fee45ad` (previously `48f6ae7`)
 
 ## Backup refs & rollback (all local)
 
@@ -103,12 +104,12 @@ git checkout main
 git reset --hard backup/main-pre-consolidation-2026-12-15   # or …/ntpc-preview-…, …/cloudflare-deploy-…
 ```
 
-To publish later (owner manual step, normal non-force): `git push origin main` (36+ commits ahead).
+Published to `origin/main` at the owner's explicit request on 15 December 2026 (`fee45ad`).
 
 ## Remaining issues
 
-1. **Not pushed** — deliberate (owner choice + `AGENTS.md` “Never `git push`”, release HELD).
-   Remote `main`, `codex/*` branches, and production are all untouched.
+1. **Pushed on owner request** — `origin/main` now matches local `main` (`fee45ad`); the
+   original `codex/*` remote branches were left untouched.
 2. DB-backed gates pending a disposable Postgres (integration, DB-backed E2E, production-parity data).
 3. Visual gate exit `1`: pre-existing `attempt-cbt stage2` 3.03% + home hero/`exams` height deltas (logged in DEVIATIONS).
 4. Upstream flags carried forward: SSC GD seed JSON deleted (fixtures cover tests); stale
