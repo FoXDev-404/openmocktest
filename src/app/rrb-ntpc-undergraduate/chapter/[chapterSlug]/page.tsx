@@ -3,10 +3,6 @@ import { ChapterDrillPageView, buildChapterDrillMetadata } from '@/server/chapte
 export const revalidate = 3600;
 export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return [];
-}
-
 type Params = { params: Promise<{ chapterSlug: string }> };
 
 export async function generateMetadata({ params }: Params) {

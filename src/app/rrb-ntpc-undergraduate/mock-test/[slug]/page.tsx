@@ -1,10 +1,11 @@
 import { buildNtpcDetailMetadata, NtpcTrackDetailPageView } from '@/server/ntpc-pages';
+import { ntpcPaperStaticParams } from '@/server/static-params';
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return [];
+export async function generateStaticParams() {
+  return ntpcPaperStaticParams('undergraduate', 'mock');
 }
 
 type Params = { params: Promise<{ slug: string }> };

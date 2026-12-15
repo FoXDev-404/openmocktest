@@ -123,3 +123,23 @@
 **Gates run.** `typecheck` exit 0; `lint` exit 0 (23 warnings, all in untracked `qa-audit/tools/*.mjs`); `test` 178 passed with 6 failures in `tests/integration/attempts.test.ts` — proven pre-existing by `git stash`-ing both config changes and reproducing the identical 6 failures (42P01: the local disposable Postgres is stopped); `cf:build` exit 0 with 272 cache entries covering the 20 prerendered routes.
 
 **Still open.** Paper detail (95.7 ms), chapter (42.5 ms), CBT attempt (39.6 ms) and `/login/` (83.1 ms) are still over the 10 ms budget and are Wave 0b; the 68 KB paper API (25.1 ms, 6/11 under) is Wave 0c.
+
+### Wave 0b · 16 December 2026 · Paper detail pages prerendered (local + deployed)
+
+**What changed.**
+
+- `src/server/static-params.ts` (new) — `ntpcPaperStaticParams(track, kind)` enumerates canonical base slugs from `loadTrackCatalogData`: 24 graduate + 57 undergraduate shift cards (both languages per card). Mock kinds emit 0 today because no mocks are published — facts, not stubs.
+- `rrb-ntpc-graduate/pyq/[slug]`, `rrb-ntpc-undergraduate/pyq/[slug]`, and both `mock-test/[slug]` pages — `generateStaticParams` now returns those slugs instead of `[]`, so paper pages are built into the static-assets cache and served by interception.
+- `next.config.ts` — `experimental.staticGenerationMaxConcurrency: 2` (override `NEXT_BUILD_CONCURRENCY`). Prerendering 1,074 pages at the default 8 aborts on this 8 GB host.
+- Chapter routes — removed the empty `generateStaticParams` stubs; chapters intentionally remain dynamic this step (see below).
+
+**Post-deploy verification (production, version `e3a568aa-3b6d-4c17-830d-6de20d5f896e`).**
+
+- Identical 111-URL sweep: paper detail **82 ok / 0 fail** (baseline 59/23, after 0a 48/34); total 5xx **0** (was 33, then 39). Only non-200s are two expected 404s. 10/10 sampled paper pages carry the interception Cache-Control.
+- Build: 128 pages, 99 APP_PAGE entries (was 18), 56.6 MB cache, 285 assets uploaded. `typecheck` 0, `lint` 0 (27 warnings, all untracked `qa-audit/tools/*.mjs`), unit tests 178/178, `cf:build` 0. The 6 DB integration failures from 0a remain the pre-existing stopped-local-Postgres issue.
+- Evidence: `qa-audit/evidence/wave0/wave0b-postdeploy.md`.
+
+**Still open.**
+
+- Chapter pages (473 × 2 tracks, 42.5 ms) and attempt pages (39.6 ms) remain dynamic. Chapters are deferred only by build-host memory: the full 1,074-page build OOMs/aborts on this 8 GB machine even at concurrency 2. On a ≥16 GB builder, restore chapter `generateStaticParams` (slugs from `getChapterDirectories('rrb-ntpc')`) and rebuild. Attempt pages need the `?lang=` searchParams decision.
+- Latent hazard noted, not changed: `getChapterDirectories` swallows all failures into `[]`, so a bad slug is indistinguishable from "no chapters".

@@ -62,6 +62,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: true,
+  experimental: {
+    // Prerendering the 1,074 catalog pages at the default concurrency of 8 per
+    // worker exhausts memory on an 8 GB build machine (the build aborts with
+    // SIGABRT). Lower concurrency keeps peak heap inside the machine; raise it
+    // with NEXT_BUILD_CONCURRENCY on larger hardware.
+    staticGenerationMaxConcurrency: Number(process.env.NEXT_BUILD_CONCURRENCY ?? 2),
+  },
   images: {
     remotePatterns: r2ImagePatterns(),
   },
