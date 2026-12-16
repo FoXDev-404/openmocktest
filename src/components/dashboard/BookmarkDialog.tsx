@@ -109,7 +109,6 @@ export function BookmarkDialog({
       onClick={(event) => {
         if (event.target === dialogRef.current && !busy) onClose();
       }}
-      onClose={onClose}
       className="m-auto w-[calc(100%-2rem)] max-w-2xl overflow-auto rounded-2xl p-0 backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm"
     >
       <div className="site-dialog space-y-4 p-6">

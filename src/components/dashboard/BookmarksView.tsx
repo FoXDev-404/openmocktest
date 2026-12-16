@@ -21,7 +21,7 @@ import { formatCopy } from './format';
 const PAGE_SIZE = 5;
 const checkboxWrap = 'inline-flex h-11 w-11 cursor-pointer items-center justify-center';
 const checkboxInput = 'h-4 w-4 accent-blue-600';
-const selectClass = 'site-field min-h-[44px] px-3 text-sm';
+const selectClass = 'site-field min-h-[44px] min-w-0 max-w-full px-3 text-sm';
 const viewButton =
   'inline-flex min-h-[44px] items-center justify-center rounded-lg border border-blue-200 px-4 text-sm font-bold text-[var(--site-brand)] hover:bg-blue-50 disabled:opacity-50';
 
@@ -172,7 +172,7 @@ export function BookmarksView({
                 className="site-field min-h-[44px] w-full pl-10 pr-3 text-sm"
               />
             </div>
-            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <label className="flex min-w-0 max-w-full items-center gap-2 text-sm font-semibold text-slate-700">
               {c.subjectFilter}
               <select
                 id="bookmark-subject"
@@ -191,7 +191,7 @@ export function BookmarksView({
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <label className="flex min-w-0 max-w-full items-center gap-2 text-sm font-semibold text-slate-700">
               {c.testFilter}
               <select
                 id="bookmark-test"
@@ -367,7 +367,7 @@ export function BookmarksView({
                     total: paged.total,
                   })}
                 </p>
-                <nav aria-label={c.pagination} className="flex items-center gap-1.5">
+                <nav aria-label={c.pagination} className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     aria-label={c.previousPage}
