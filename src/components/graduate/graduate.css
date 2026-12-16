@@ -546,3 +546,335 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
     min-height: 2.75rem;
   }
 }
+
+.grad-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .grad-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grad-filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.grad-filter-box {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--study-line);
+  border-radius: 0.75rem;
+  background-color: var(--study-bg);
+}
+
+.grad-filter-box:focus-within {
+  border-color: var(--study-link);
+}
+
+.grad-filter-label {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--study-muted);
+  white-space: nowrap;
+}
+
+.grad-filter-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--study-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .grad-filter-select {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.grad-filter-select:focus-visible {
+  outline: 2px solid var(--study-link);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+.grad-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--study-line);
+  border-radius: 0.625rem;
+  background-color: var(--study-card);
+  color: var(--study-link);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.grad-reset-btn:hover {
+  border-color: var(--study-link);
+  background-color: var(--grad-pill-bg);
+}
+
+.grad-pyq-card {
+  overflow: hidden;
+}
+
+.grad-pyq-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.grad-pyq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.grad-pyq-table thead th {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--study-line);
+  background-color: var(--grad-tint);
+  color: var(--study-ink);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.grad-pyq-table tbody th,
+.grad-pyq-table tbody td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--study-line);
+  color: var(--study-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.grad-pyq-table tbody tr:last-child th,
+.grad-pyq-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.grad-pyq-exam-cell {
+  min-width: 12.5rem;
+  max-width: 19rem;
+}
+
+.grad-pyq-paper-link {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--study-ink);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.grad-pyq-paper-link:hover {
+  color: var(--study-link);
+  text-decoration: underline;
+}
+
+.grad-pyq-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.grad-pyq-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.grad-pyq-table .grad-launch-btn {
+  border: 1px solid var(--study-link);
+  background-color: transparent;
+  color: var(--study-link);
+}
+
+.grad-pyq-table .grad-launch-btn:hover {
+  background-color: var(--grad-pill-bg);
+}
+
+.grad-pyq-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--study-line);
+}
+
+.grad-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.grad-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--study-line);
+  border-radius: 0.5rem;
+  background-color: var(--study-card);
+  color: var(--study-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.grad-page-btn:hover:not(:disabled) {
+  border-color: var(--study-link);
+  color: var(--study-link);
+}
+
+.grad-page-btn[aria-current="page"] {
+  border-color: var(--site-brand);
+  background-color: var(--site-brand);
+  color: #ffffff;
+}
+
+.grad-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.grad-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  color: var(--study-muted);
+  font-weight: 700;
+}
+
+.grad-pyq-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  .grad-page-btn {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .grad-pyq-card {
+    padding: 0.75rem;
+  }
+
+  .grad-pyq-table-scroll {
+    overflow: visible;
+  }
+
+  .grad-pyq-table,
+  .grad-pyq-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .grad-pyq-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .grad-pyq-table tbody tr.grad-pyq-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.875rem;
+    border: 1px solid var(--study-line);
+    border-radius: 0.75rem;
+    background-color: var(--study-card);
+  }
+
+  .grad-pyq-table tbody tr.grad-pyq-row + tr.grad-pyq-row {
+    margin-top: 0.625rem;
+  }
+
+  .grad-pyq-table tbody th,
+  .grad-pyq-table tbody td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .grad-pyq-table tbody th::before,
+  .grad-pyq-table tbody td::before {
+    content: attr(data-label);
+    flex: none;
+    padding-top: 0.125rem;
+    color: var(--study-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .grad-pyq-exam-cell {
+    min-width: 0;
+  }
+
+  .grad-pyq-nowrap {
+    white-space: normal;
+  }
+
+  .grad-pyq-action {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .grad-pyq-footer {
+    padding: 0.875rem 0.25rem 0.25rem;
+  }
+}

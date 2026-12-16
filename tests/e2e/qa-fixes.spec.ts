@@ -223,14 +223,22 @@ test.describe('QA audit remediation & regression checks', () => {
     // Mock column shows the curated empty state instead of fake full-length mocks.
     await expect(page.locator('section[aria-labelledby="hub-mock-heading"]')).toContainText('being curated');
 
-    // Listing filters to 2026-03-16 and Reset Filters restores every shift row.
+    // Listing shows six PYQs per page; filters/search narrow it and Reset Filters restores page 1.
     await page.goto('/rrb-ntpc-graduate/pyq/');
+    await expect(page.locator('h1')).toHaveText('Previous Year Questions (PYQs)');
+    const pyqRows = page.locator('tr.grad-pyq-row');
+    await expect(pyqRows).toHaveCount(6);
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 24 PYQs');
     await page.getByPlaceholder(/Search by date/i).fill('16 March');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await expect(pyqRows).toHaveCount(3);
+    await expect(page.locator('main')).toContainText('Showing 1–3 of 3 PYQs');
     await page.getByRole('button', { name: 'Reset Filters' }).click();
-    await page.locator('select[aria-label="All Dates"]').selectOption('2026-03-16');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
-    await expect(page.locator('main')).toContainText('16 March 2026');
+    await expect(pyqRows).toHaveCount(6);
+    await page.locator('select[aria-label="Shift"]').selectOption('2');
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 8 PYQs');
+    await expect(pyqRows.first()).toContainText('Shift 2');
+    await page.locator('select[aria-label="Year"]').selectOption('2026');
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 8 PYQs');
   });
 
   test('FUNC-002, SEO-02, UI-04, BRAND-01, SEC-01: empty hubs noindex & omitted from sitemap, contact form & 404 clean', async ({
@@ -273,7 +281,7 @@ test.describe('QA audit remediation & regression checks', () => {
     // Legacy global PYQ list permanently redirects to the canonical Graduate PYQ listing.
     await page.goto('/previous-year-question-papers/');
     await expect(page).toHaveURL(/\/rrb-ntpc-graduate\/pyq\/$/);
-    await expect(page.locator('main')).toContainText(/Showing \d+ shifts/);
+    await expect(page.locator('main')).toContainText(/Showing 1–6 of \d+ PYQs/);
 
     // Chapter chooser landing is indexable (no noindex meta), while direct drill CBT route remains noindex
     await page.goto('/rrb-ntpc-graduate/chapter/vedic-society/');
@@ -318,25 +326,30 @@ test.describe('QA audit remediation & regression checks', () => {
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
 
-    // 2. Mobile 360x800: Graduate PYQ listing filters (stage, search, date) + Reset Filters
+    // 2. Mobile 360x800: Graduate PYQ table filters (search, shift, year, reset) + pagination
     await page.goto('/rrb-ntpc-graduate/pyq/');
-    await expect(page.locator('article.grad-paper-row').first()).toBeVisible();
-    const allRows = await page.locator('article.grad-paper-row').count();
-    expect(allRows).toBeGreaterThan(4);
+    const pyqRows = page.locator('tr.grad-pyq-row');
+    await expect(pyqRows.first()).toBeVisible();
+    await expect(pyqRows).toHaveCount(6);
 
     await page.getByPlaceholder(/Search by date/i).fill('16 March');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await expect(pyqRows).toHaveCount(3);
 
     await page.getByPlaceholder(/Search by date/i).fill('nonexistent-shift-query-xyz');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(0);
+    await expect(pyqRows).toHaveCount(0);
     const resetBtn = page.getByRole('button', { name: 'Reset Filters' }).first();
     await expect(resetBtn).toBeVisible();
     await resetBtn.click();
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(allRows);
+    await expect(pyqRows).toHaveCount(6);
 
-    await page.locator('select[aria-label="All Dates"]').selectOption('2026-03-16');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
-    await expect(page.locator('main')).toContainText('16 March 2026');
+    await page.locator('select[aria-label="Shift"]').selectOption('2');
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 8 PYQs');
+    await expect(pyqRows.first()).toContainText('Shift 2');
+    await page.locator('select[aria-label="Year"]').selectOption('2026');
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 8 PYQs');
+    await page.getByRole('button', { name: 'Go to page 2' }).click();
+    await expect(page.locator('main')).toContainText('Showing 7–8 of 8 PYQs');
+    await expect(pyqRows).toHaveCount(2);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

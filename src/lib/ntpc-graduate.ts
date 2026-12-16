@@ -104,6 +104,36 @@ const MONTHS_HI = [
   'दिसंबर',
 ] as const;
 
+const MONTHS_EN_SHORT = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+const MONTHS_HI_SHORT = [
+  'जन॰',
+  'फ़र॰',
+  'मार्च',
+  'अप्रैल',
+  'मई',
+  'जून',
+  'जुल॰',
+  'अग॰',
+  'सित॰',
+  'अक्तू॰',
+  'नव॰',
+  'दिस॰',
+] as const;
+
 export function formatIsoDateLabel(dateIso: string, lang: Lang): string {
   const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso);
   if (!parts) return dateIso;
@@ -113,6 +143,27 @@ export function formatIsoDateLabel(dateIso: string, lang: Lang): string {
   const months = lang === 'hi' ? MONTHS_HI : MONTHS_EN;
   const monthName = months[monthIdx];
   if (!monthName || !year || Number.isNaN(day)) return dateIso;
+  return `${day} ${monthName} ${year}`;
+}
+
+export function formatIsoDateLabelShort(dateIso: string, lang: Lang): string {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso);
+  if (!parts) return dateIso;
+  const year = Number(parts[1]);
+  const monthIdx = Number(parts[2]) - 1;
+  const day = Number(parts[3]);
+  const monthName = (lang === 'hi' ? MONTHS_HI_SHORT : MONTHS_EN_SHORT)[monthIdx];
+  if (!monthName || !Number.isInteger(year) || !Number.isInteger(day) || day < 1 || day > 31) {
+    return dateIso;
+  }
+  const probe = new Date(Date.UTC(year, monthIdx, day));
+  if (
+    probe.getUTCFullYear() !== year ||
+    probe.getUTCMonth() !== monthIdx ||
+    probe.getUTCDate() !== day
+  ) {
+    return dateIso;
+  }
   return `${day} ${monthName} ${year}`;
 }
 
@@ -658,8 +709,23 @@ export const graduateHubCopy = {
       mockPageTitle: 'RRB NTPC Graduate Mock Test Series & Subject Practice',
       mockPageDesc:
         'Browse published Graduate CBT 1 & CBT 2 full mocks and subject-wise chapter drills extracted from reviewed CEN 06/2025 papers.',
+      pyqListHeading: 'Previous Year Questions (PYQs)',
+      pyqListSub: 'Practise real RRB NTPC questions from past years and get exam-ready.',
+      pyqRowLabel: 'RRB NTPC Graduate – PYQ ({year})',
+      filterExam: 'Exam',
+      filterYear: 'Year',
+      filterStatus: 'Status',
+      colExamYear: 'Exam / Year',
+      colDate: 'Date',
+      colQuestions: 'Questions',
+      colAction: 'Action',
+      showingRange: 'Showing {start}–{end} of {total} PYQs',
+      goToPage: 'Go to page {page}',
+      paginationLabel: 'PYQ pages',
+      prevPage: 'Previous page',
+      nextPage: 'Next page',
+      noMatchingPyq: 'No PYQ papers match these filters.',
       searchPlaceholder: 'Search by date, month (e.g. 16 March), or shift...',
-      allDates: 'All Dates',
       allShifts: 'All Shifts',
       shiftPrefix: 'Shift',
       statusAll: 'All Status',
@@ -667,8 +733,6 @@ export const graduateHubCopy = {
       statusInProgress: 'In Progress',
       statusCompleted: 'Completed',
       resetFilters: 'Reset Filters',
-      showingPrefix: 'Showing',
-      shiftsSuffix: 'shifts',
       chaptersHeading: 'Subject-Wise NTPC Chapter Drills',
       chaptersSub: 'Practise individual high-weightage syllabus chapters directly in CBT mode.',
       backToHub: 'Back to RRB NTPC Graduate Hub',
@@ -812,8 +876,23 @@ export const graduateHubCopy = {
       mockPageTitle: 'RRB NTPC Graduate मॉक टेस्ट सीरीज़ एवं विषय अभ्यास',
       mockPageDesc:
         'CEN 06/2025 स्नातक पैटर्न पर आधारित मॉक टेस्ट और विषय-वार अध्याय अभ्यास देखें।',
+      pyqListHeading: 'पिछले वर्षों के प्रश्न (PYQs)',
+      pyqListSub: 'पिछले वर्षों के वास्तविक RRB NTPC प्रश्नों का अभ्यास करें और परीक्षा के लिए तैयार हों।',
+      pyqRowLabel: 'आरआरबी एनटीपीसी स्नातक – PYQ ({year})',
+      filterExam: 'परीक्षा',
+      filterYear: 'वर्ष',
+      filterStatus: 'स्थिति',
+      colExamYear: 'परीक्षा / वर्ष',
+      colDate: 'तिथि',
+      colQuestions: 'प्रश्न',
+      colAction: 'कार्रवाई',
+      showingRange: 'कुल {total} PYQs में से {start}–{end} दिख रहे हैं',
+      goToPage: 'पृष्ठ {page} पर जाएँ',
+      paginationLabel: 'PYQ पृष्ठ',
+      prevPage: 'पिछला पृष्ठ',
+      nextPage: 'अगला पृष्ठ',
+      noMatchingPyq: 'इन फ़िल्टरों से मेल खाता कोई PYQ पेपर नहीं मिला।',
       searchPlaceholder: 'तिथि, माह (जैसे 16 March) या शिफ्ट खोजें...',
-      allDates: 'सभी तिथियाँ',
       allShifts: 'सभी शिफ्ट',
       shiftPrefix: 'शिफ्ट',
       statusAll: 'सभी स्थिति',
@@ -821,8 +900,6 @@ export const graduateHubCopy = {
       statusInProgress: 'जारी',
       statusCompleted: 'पूर्ण',
       resetFilters: 'फ़िल्टर रीसेट',
-      showingPrefix: 'दिख रहे हैं',
-      shiftsSuffix: 'शिफ्ट',
       chaptersHeading: 'विषय-वार एनटीपीसी अध्याय अभ्यास',
       chaptersSub: 'CBT मोड में सीधे उच्च-भार वाले अध्यायों का अभ्यास करें।',
       backToHub: 'RRB NTPC Graduate हब पर वापस जाएँ',
@@ -910,8 +987,23 @@ export type NtpcHubLocaleCopy = {
     pyqPageDesc: string;
     mockPageTitle: string;
     mockPageDesc: string;
+    pyqListHeading: string;
+    pyqListSub: string;
+    pyqRowLabel: string;
+    filterExam: string;
+    filterYear: string;
+    filterStatus: string;
+    colExamYear: string;
+    colDate: string;
+    colQuestions: string;
+    colAction: string;
+    showingRange: string;
+    goToPage: string;
+    paginationLabel: string;
+    prevPage: string;
+    nextPage: string;
+    noMatchingPyq: string;
     searchPlaceholder: string;
-    allDates: string;
     allShifts: string;
     shiftPrefix: string;
     statusAll: string;
@@ -919,8 +1011,6 @@ export type NtpcHubLocaleCopy = {
     statusInProgress: string;
     statusCompleted: string;
     resetFilters: string;
-    showingPrefix: string;
-    shiftsSuffix: string;
     chaptersHeading: string;
     chaptersSub: string;
     backToHub: string;
@@ -1014,6 +1104,7 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
       mockPageDesc:
         'Browse published Undergraduate CBT 1 & CBT 2 full mocks and subject-wise chapter drills.',
       searchPlaceholder: 'Search by date, month (e.g. 7 August), or shift...',
+      pyqRowLabel: 'RRB NTPC Undergraduate – PYQ ({year})',
       backToHub: 'Back to RRB NTPC Undergraduate Hub',
     },
     detail: {
@@ -1091,6 +1182,7 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
       mockPageDesc:
         'CEN 06/2024 10+2 पैटर्न पर आधारित मॉक टेस्ट और विषय-वार अध्याय अभ्यास देखें।',
       searchPlaceholder: 'तिथि, माह (जैसे 7 August) या शिफ्ट खोजें...',
+      pyqRowLabel: 'आरआरबी एनटीपीसी अंडरग्रेजुएट – PYQ ({year})',
       backToHub: 'RRB NTPC Undergraduate हब पर वापस जाएँ',
     },
     detail: {

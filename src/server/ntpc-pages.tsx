@@ -143,6 +143,7 @@ export async function NtpcTrackListPageView({
         {JSON.stringify(schema).replaceAll('<', '\\u003c')}
       </script>
       <GraduateCatalogClient
+        key={`${track}-${mode}`}
         track={track}
         mode={mode}
         shifts={data.shifts}

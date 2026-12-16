@@ -203,6 +203,72 @@ describe('ntpc track pure helpers', () => {
     expect(ugCopy.aboutDesc).toContain('CEN 06/2024');
   });
 
+  it('defines bilingual PYQ listing copy for both tracks', () => {
+    const keys = [
+      'pyqListHeading',
+      'pyqListSub',
+      'pyqRowLabel',
+      'filterExam',
+      'filterYear',
+      'filterStatus',
+      'colExamYear',
+      'colDate',
+      'colQuestions',
+      'colAction',
+      'showingRange',
+      'goToPage',
+      'paginationLabel',
+      'prevPage',
+      'nextPage',
+      'noMatchingPyq',
+      'resetFilters',
+      'allShifts',
+      'shiftPrefix',
+      'statusAll',
+      'statusNotStarted',
+      'statusInProgress',
+      'statusCompleted',
+      'searchPlaceholder',
+      'attemptedBadge',
+      'inProgressBadge',
+      'viewResult',
+    ] as const;
+
+    for (const track of ['graduate', 'undergraduate'] as const) {
+      const enListing = getNtpcHubCopy(track, 'en').listing;
+      const hiListing = getNtpcHubCopy(track, 'hi').listing;
+      for (const key of keys) {
+        expect(enListing[key].trim().length, `${track}.${key} en`).toBeGreaterThan(0);
+        expect(hiListing[key].trim().length, `${track}.${key} hi`).toBeGreaterThan(0);
+      }
+      expect(enListing.pyqRowLabel).toContain('{year}');
+      expect(hiListing.pyqRowLabel).toContain('{year}');
+      expect(enListing.showingRange).toContain('{start}');
+      expect(enListing.showingRange).toContain('{end}');
+      expect(enListing.showingRange).toContain('{total}');
+      expect(enListing.goToPage).toContain('{page}');
+      expect(hiListing.goToPage).toContain('{page}');
+      expect(hiListing.pyqListHeading).not.toBe(enListing.pyqListHeading);
+      expect(hiListing.pyqListSub).not.toBe(enListing.pyqListSub);
+    }
+
+    expect(getNtpcHubCopy('graduate', 'en').listing.pyqRowLabel).toBe(
+      'RRB NTPC Graduate – PYQ ({year})',
+    );
+    expect(getNtpcHubCopy('undergraduate', 'en').listing.pyqRowLabel).toBe(
+      'RRB NTPC Undergraduate – PYQ ({year})',
+    );
+    expect(getNtpcHubCopy('graduate', 'en').listing.showingRange).toBe(
+      'Showing {start}–{end} of {total} PYQs',
+    );
+    expect(getNtpcHubCopy('graduate', 'en').listing.pyqListHeading).toBe(
+      'Previous Year Questions (PYQs)',
+    );
+    expect(getNtpcHubCopy('graduate', 'en').listing.pyqListSub).toBe(
+      'Practise real RRB NTPC questions from past years and get exam-ready.',
+    );
+  });
+
   it('derives public section breakdown counts strictly from PublicQuestion payloads', () => {
     const paper: PaperPayload = {
       test: {

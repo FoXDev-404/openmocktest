@@ -84,11 +84,18 @@ test.describe('RRB NTPC Graduate & Undergraduate hubs, canonical routes, direct 
     expect(bodyHtml).not.toContain('explanationEn');
     expect(bodyHtml).not.toContain('explanationHi');
 
-    // Listing /pyq/ filters by shift and search
+    // Listing /pyq/ shows the panel-7 heading, six rows per page, filters and search
     await page.goto(ROUTES.rrbNtpcGraduatePyq);
-    await expect(page.locator('h1')).toContainText('Previous Year Question Papers');
+    await expect(page.locator('h1')).toHaveText('Previous Year Questions (PYQs)');
+    await expect(page.locator('main')).toContainText(
+      'Practise real RRB NTPC questions from past years and get exam-ready.',
+    );
+    await expect(page.locator('tr.grad-pyq-row')).toHaveCount(6);
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 24 PYQs');
     await page.getByPlaceholder(/Search by date/i).fill('16 March');
-    await expect(page.locator('article.grad-paper-row')).toHaveCount(3);
+    await expect(page.locator('tr.grad-pyq-row')).toHaveCount(3);
+    await expect(page.locator('main')).toContainText('Showing 1–3 of 3 PYQs');
+    await expect(page.locator('main')).toContainText('16 Mar 2026');
 
     // Listing /mock-test/ shows honest empty state + live chapter drills with EN/HI toggle
     await page.goto(ROUTES.rrbNtpcGraduateMockTest);
@@ -120,7 +127,10 @@ test.describe('RRB NTPC Graduate & Undergraduate hubs, canonical routes, direct 
     await expect(page.locator('#detail-questions-heading')).toContainText('(100)');
 
     await page.goto(ROUTES.rrbNtpcUndergraduatePyq);
-    await expect(page.locator('article.grad-paper-row').first()).toBeVisible();
+    const ugRows = page.locator('tr.grad-pyq-row');
+    await expect(ugRows).toHaveCount(6);
+    await expect(ugRows.first()).toContainText('RRB NTPC Undergraduate – PYQ (2025)');
+    await expect(page.locator('main')).toContainText('Showing 1–6 of 57 PYQs');
     await page.goto(ROUTES.rrbNtpcUndergraduateMockTest);
     await expect(page.locator('h1')).toContainText('Undergraduate Mock Test Series');
   });

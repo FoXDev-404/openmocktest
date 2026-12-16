@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a real local guest result opens again from its Graduate PYQ card', async ({ page, baseURL }) => {
+test('a real local guest result opens again from its Graduate PYQ row', async ({ page, baseURL }) => {
   test.skip(
     !baseURL ||
       new URL(baseURL).hostname !== '127.0.0.1' ||
@@ -22,17 +22,17 @@ test('a real local guest result opens again from its Graduate PYQ card', async (
 
   await page.goto('/rrb-ntpc-graduate/pyq/');
   await page.getByPlaceholder(/Search by date/i).fill('16 March Shift 1');
-  const card = page.locator('article.grad-paper-row');
-  await expect(card).toHaveCount(1);
-  await expect(card).toContainText('16 March 2026');
-  await expect(card).toContainText('1.00/100');
-  await card.scrollIntoViewIfNeeded();
+  const row = page.locator('tr.grad-pyq-row');
+  await expect(row).toHaveCount(1);
+  await expect(row).toContainText('16 Mar 2026');
+  await expect(row).toContainText('1.00/100');
+  await row.scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'design/diffs/guest-proof.png' });
-  await card.locator('a[href*="/result/"]').click();
+  await row.locator('a[href*="/result/"]').click();
   await expect(page.locator('#kpi-score-val')).toHaveText('1.00');
 });
 
-test('mobile PYQs preserve filters and keep progress separate for each language', async ({ page }) => {
+test('mobile PYQ table preserves filters and keeps progress separate for each language', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     const slug = 'rrb-ntpc-graduate-2026-03-16-shift-1';
@@ -67,20 +67,34 @@ test('mobile PYQs preserve filters and keep progress separate for each language'
   });
 
   await page.goto('/rrb-ntpc-graduate/pyq/');
-  await page.locator('select[aria-label="All Shifts"]').selectOption('1');
-  await page.locator('select[aria-label="All Status"]').selectOption('in_progress');
-  const cards = page.locator('article.grad-paper-row');
-  await expect(cards).toHaveCount(1);
-  await expect(cards).toContainText('Resume');
+  await page.getByPlaceholder(/Search by date/i).fill('16 March');
+  const rows = page.locator('tr.grad-pyq-row');
+  await expect(rows).toHaveCount(3);
 
-  await page.locator('select[aria-label="All Status"]').selectOption('completed');
-  await expect(cards).toHaveCount(1);
-  const hiBtn = cards.getByRole('button', { name: 'हिन्दी' });
-  await hiBtn.click();
-  await expect(cards).toContainText('73/100');
-  await expect(cards.locator('a[href*="/result/"]')).toHaveAttribute('href', /shift-1-hi\/$/);
+  const firstShift = page.locator('tr.grad-pyq-row[data-paper-slug="cbt-1-16-march-2026-shift-1"]');
+  await expect(firstShift).toContainText('In Progress');
+  await expect(firstShift).toContainText('Resume');
+  await expect(firstShift).not.toContainText('73/100');
 
-  await page.getByRole('button', { name: 'Reset Filters' }).click();
-  await expect(cards.first()).toBeVisible();
+  await firstShift.getByRole('button', { name: 'हिन्दी' }).click();
+  await expect(firstShift).toContainText('73/100');
+  await expect(firstShift.locator('a[href*="/result/"]')).toHaveAttribute('href', /shift-1-hi\/$/);
+
+  await firstShift.getByRole('button', { name: 'English' }).click();
+  await expect(firstShift).toContainText('In Progress');
+  await expect(firstShift).not.toContainText('73/100');
+
+  // Item-level status treats a paper completed in either language as Completed.
+  await page.locator('select[aria-label="Status"]').selectOption('completed');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('16 Mar 2026');
+
+  await page.locator('select[aria-label="Status"]').selectOption('in_progress');
+  await expect(rows).toHaveCount(0);
+  await expect(page.locator('main')).toContainText('No PYQ papers match these filters.');
+
+  await page.getByRole('button', { name: 'Reset Filters' }).first().click();
+  await expect(rows).toHaveCount(6);
+  await expect(page.locator('main')).toContainText('Showing 1–6 of 24 PYQs');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
