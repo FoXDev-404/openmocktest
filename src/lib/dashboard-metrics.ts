@@ -81,6 +81,11 @@ export function baseTestSlug(slug: string): string {
   return slug.replace(/-(en|hi)$/, '');
 }
 
+export function publicExamSlug(examSlug: string, testSlug: string): string {
+  if (examSlug !== 'rrb-ntpc') return examSlug;
+  return testSlug.includes('-undergraduate-') ? 'rrb-ntpc-undergraduate' : 'rrb-ntpc-graduate';
+}
+
 export function coveragePercent(attempted: readonly string[], published: number): number | null {
   if (published <= 0) return null;
   const distinct = new Set(attempted.map(baseTestSlug)).size;

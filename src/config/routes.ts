@@ -20,6 +20,7 @@ export const ROUTES = {
   typingTool: '/typing-tool/',
   login: '/login/',
   dashboard: '/dashboard/',
+  dashboardTests: '/dashboard/tests/',
   weakChapters: '/dashboard/weak-chapters/',
   bookmarks: '/dashboard/bookmarks/',
   settings: '/dashboard/settings/',

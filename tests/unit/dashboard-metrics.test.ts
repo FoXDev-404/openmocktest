@@ -5,6 +5,7 @@ import {
   bestStreak,
   coveragePercent,
   istDate,
+  publicExamSlug,
   studyStreak,
   subjectAccuracy,
 } from '@/lib/dashboard-metrics';
@@ -94,6 +95,21 @@ describe('baseTestSlug', () => {
 
   it('keeps a slug without a suffix', () => {
     expect(baseTestSlug('cbt-1')).toBe('cbt-1');
+  });
+});
+
+describe('publicExamSlug', () => {
+  it('splits the NTPC base exam into its public tracks', () => {
+    expect(publicExamSlug('rrb-ntpc', 'rrb-ntpc-graduate-2026-03-16-shift-1-en')).toBe(
+      'rrb-ntpc-graduate',
+    );
+    expect(publicExamSlug('rrb-ntpc', 'rrb-ntpc-undergraduate-2024-06-01-shift-2-hi')).toBe(
+      'rrb-ntpc-undergraduate',
+    );
+  });
+
+  it('keeps every other exam slug unchanged', () => {
+    expect(publicExamSlug('ssc-gd', 'ssc-gd-2026-01-01-shift-1-en')).toBe('ssc-gd');
   });
 });
 
