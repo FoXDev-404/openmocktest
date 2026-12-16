@@ -1,6 +1,6 @@
 # Student Portal Phase 3 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build panel 8 (Profile & Settings) of the owner's showcase board: `/dashboard/profile/` and the retained `/dashboard/settings/` route sharing a four-tab Profile & Settings shell, with a Profile rail entry.
 
@@ -50,10 +50,10 @@
 
 **Rules pinned:** `formatMemberSince('2023-11-16T10:00:00Z','en') === '16 Nov 2023'`; `'2023-11-16T20:00:00Z'` rolls over to `17 Nov 2023` in IST; `hi` uses Devanagari month (`16 नव॰ 2023`). `profileInitial('Rajpal Kumar') === 'R'`; empty name falls back to email first letter; both empty → `'U'`; Devanagari initial preserved. `profileTabHref` omits `?tab=` when tab equals the base default (`/dashboard/profile/` for profile; `/dashboard/settings/` for settings with default `exam-preferences`).
 
-- [ ] **Step 1:** Write failing tests `tests/unit/profile.test.ts` and `tests/unit/theme.test.ts`.
-- [ ] **Step 2:** Run `npx vitest run tests/unit/profile.test.ts tests/unit/theme.test.ts` (expect module-not-found).
-- [ ] **Step 3:** Implement `src/lib/profile.ts`, `src/lib/theme.ts`, add `dashboardProfile` to `ROUTES`.
-- [ ] **Step 4:** Re-run tests + `npm run typecheck`; commit explicit paths.
+- [x] **Step 1:** Write failing tests `tests/unit/profile.test.ts` and `tests/unit/theme.test.ts`.
+- [x] **Step 2:** Run `npx vitest run tests/unit/profile.test.ts tests/unit/theme.test.ts` (expect module-not-found).
+- [x] **Step 3:** Implement `src/lib/profile.ts`, `src/lib/theme.ts`, add `dashboardProfile` to `ROUTES`.
+- [x] **Step 4:** Re-run tests + `npm run typecheck`; commit explicit paths.
 
 ### Task 2: EN + HI copy
 
@@ -63,9 +63,9 @@
 
 **New keys:** `profileSettingsTitle`, `profileSettingsIntro`, `profile`, `profileTabs`, `examPreferences`, `notifications`, `appearance`, `editProfile`, `fullName`, `emailAddress`, `emailNote`, `saveChanges`, `memberSince`, `profileRoleStudent`, `profileRoleAdmin`, `account`, `notificationsEmpty`, `appearanceTheme`, `appearanceIntro`, `themeSystem`, `themeLight`, `themeDark`, `appearanceLanguageNote`. Update values: `preferred_lang` EN → "Preferred Language"; `target_exam_slug` EN → "Target Exam".
 
-- [ ] **Step 1:** Add new keys to `dashboard-copy.test.ts` `newKeys`, run test (RED).
-- [ ] **Step 2:** Add English + Hindi copy (parity test green).
-- [ ] **Step 3:** Run `npx vitest run tests/unit/dashboard-copy.test.ts`; commit explicit paths.
+- [x] **Step 1:** Add new keys to `dashboard-copy.test.ts` `newKeys`, run test (RED).
+- [x] **Step 2:** Add English + Hindi copy (parity test green).
+- [x] **Step 3:** Run `npx vitest run tests/unit/dashboard-copy.test.ts`; commit explicit paths.
 
 ### Task 3: ProfileSettings components
 
@@ -82,10 +82,10 @@
 - `NotificationsPanel`: heading + `BellOff` icon + `notificationsEmpty`.
 - `AppearancePanel`: `role="radiogroup"` labelled `appearanceTheme`; three `role="radio"` buttons for System/Light/Dark reading `document.documentElement.dataset.preference` via `useSyncExternalStore` on `omt:appearance`, clicking calls `setThemePreference`; note `appearanceLanguageNote` with Link to profile tab.
 
-- [ ] **Step 1:** Add failing SSR tests to `tests/unit/dashboard.test.ts` (mock `next/navigation` already present).
-- [ ] **Step 2:** Run `npx vitest run tests/unit/dashboard.test.ts` (RED).
-- [ ] **Step 3:** Implement `ProfileSettings.tsx`; refactor `ThemeSwitch.tsx` to use the shared theme helper.
-- [ ] **Step 4:** Run `npx vitest run tests/unit/dashboard.test.ts`; commit explicit paths.
+- [x] **Step 1:** Add failing SSR tests to `tests/unit/dashboard.test.ts` (mock `next/navigation` already present).
+- [x] **Step 2:** Run `npx vitest run tests/unit/dashboard.test.ts` (RED).
+- [x] **Step 3:** Implement `ProfileSettings.tsx`; refactor `ThemeSwitch.tsx` to use the shared theme helper.
+- [x] **Step 4:** Run `npx vitest run tests/unit/dashboard.test.ts`; commit explicit paths.
 
 ### Task 4: Data loader, pages, shell, links
 
@@ -98,9 +98,9 @@
 - Modify: `src/components/dashboard/Overview.tsx`, `src/components/dashboard/ProgressOverview.tsx` (exam links → `profileTabHref('exam-preferences')`)
 - Modify: `tests/unit/dashboard.test.ts` (update `ProgressOverview` href expectation)
 
-- [ ] **Step 1:** Update `ProgressOverview` test expectation first; run RED.
-- [ ] **Step 2:** Implement loader/pages/shell/sidebar/links.
-- [ ] **Step 3:** Run `npm run typecheck`, `npx vitest run tests/unit/dashboard.test.ts`; commit explicit paths.
+- [x] **Step 1:** Update `ProgressOverview` test expectation first; run RED.
+- [x] **Step 2:** Implement loader/pages/shell/sidebar/links.
+- [x] **Step 3:** Run `npm run typecheck`, `npx vitest run tests/unit/dashboard.test.ts`; commit explicit paths.
 
 ### Task 5: E2E/audit coverage, docs, preview
 
@@ -112,6 +112,6 @@
 
 **Checks:** `npm run typecheck` 0; `npm run lint` 0 errors; `npx vitest run tests/unit` all pass (DB-less full `npm run test` has the 6 pre-existing `tests/integration/attempts.test.ts` failures); `NEXT_BUILD_CONCURRENCY=1 npm run build` 0 with `/dashboard/profile` + `/dashboard/settings` dynamic; repeated Playwright preview report with `failures: []` at 1440×900, 390×844 light/dark and 360×800 Hindi; commit docs/tests explicit paths.
 
-- [ ] **Step 1:** Update E2E and audit tests; `npx playwright test --list` exits 0.
-- [ ] **Step 2:** Run gates; run local preview; fix any failures.
-- [ ] **Step 3:** Append PROGRESS + DEVIATIONS entries, tick plan boxes, commit explicit paths.
+- [x] **Step 1:** Update E2E and audit tests; `npx playwright test --list` exits 0.
+- [x] **Step 2:** Run gates; run local preview; fix any failures.
+- [x] **Step 3:** Append PROGRESS + DEVIATIONS entries, tick plan boxes, commit explicit paths.

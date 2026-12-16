@@ -40,6 +40,7 @@ function useProfileSave() {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<SaveMessage>(null);
+  const [accountMessage, setAccountMessage] = useState<SaveMessage>(null);
 
   async function patchProfile(body: Record<string, string | null>): Promise<boolean> {
     setBusy(true);
@@ -64,7 +65,7 @@ function useProfileSave() {
 
   async function deleteAccount(): Promise<void> {
     setBusy(true);
-    setMessage(null);
+    setAccountMessage(null);
     let deleted = false;
     try {
       const response = await fetch(API_ROUTES.profile, {
@@ -75,14 +76,14 @@ function useProfileSave() {
       if (!(await responseOk(response))) throw new Error();
       deleted = true;
     } catch {
-      setMessage('error');
+      setAccountMessage('error');
     } finally {
       setBusy(false);
     }
     if (deleted) window.location.replace(ROUTES.home);
   }
 
-  return { busy, message, patchProfile, deleteAccount };
+  return { busy, message, accountMessage, patchProfile, deleteAccount };
 }
 
 function statusText(message: SaveMessage, lang: Lang): string {
@@ -169,7 +170,7 @@ export function ProfileTabPanel({
   onLangChange?: (lang: Lang) => void;
 }) {
   const c = dashboardCopy[lang];
-  const { busy, message, patchProfile, deleteAccount } = useProfileSave();
+  const { busy, message, accountMessage, patchProfile, deleteAccount } = useProfileSave();
   const name = profile.display_name?.trim() || c.learner;
   const role = profile.role === 'admin' ? c.profileRoleAdmin : c.profileRoleStudent;
 
@@ -285,7 +286,7 @@ export function ProfileTabPanel({
           {c.deleteAccount}
         </button>
         <p className="mt-1 min-h-[1.25rem] text-sm font-semibold text-slate-700" role="status">
-          {statusText(message, lang)}
+          {statusText(accountMessage, lang)}
         </p>
       </section>
     </div>

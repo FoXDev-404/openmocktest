@@ -2,7 +2,14 @@ import { createServer } from 'node:http';
 import { test, expect } from '@playwright/test';
 import { ROUTES, resultPath } from '../../src/config/routes';
 
-const paths = [ROUTES.dashboard, ROUTES.dashboardProgress, ROUTES.weakChapters, ROUTES.bookmarks, ROUTES.settings];
+const paths = [
+  ROUTES.dashboard,
+  ROUTES.dashboardProgress,
+  ROUTES.weakChapters,
+  ROUTES.bookmarks,
+  ROUTES.dashboardProfile,
+  ROUTES.settings,
+];
 
 test('guest dashboard redirects preserve destination', async ({ request }) => {
   for (const path of paths) {
@@ -27,6 +34,8 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
     category: null,
     target_exam_slug: null,
     part_d_choice: null,
+    created_at: '2023-11-16T10:00:00Z',
+    role: 'user',
   };
   const responses: Record<string, unknown> = {
     '/auth/v1/user': user,
@@ -66,6 +75,11 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
   };
   const server = createServer((req, res) => {
     const path = req.url?.split('?')[0] ?? '';
+    if (req.method === 'HEAD' && path === '/rest/v1/test_attempts') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Range': '0-1/2' });
+      res.end();
+      return;
+    }
     res.writeHead(path in responses ? 200 : 404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(responses[path]));
   });
@@ -108,9 +122,27 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
           await expect(page.locator('main')).toContainText('Algebra');
         }
         if (path === ROUTES.bookmarks) await expect(page.locator('main')).toContainText('No bookmarks yet.');
+        if (path === ROUTES.dashboardProfile) {
+          await expect(page.locator('main h1')).toHaveText('Profile & Settings');
+          await expect(page.locator('main nav[aria-label="Profile sections"] a')).toHaveCount(4);
+          await expect(
+            page.locator('main nav[aria-label="Profile sections"] a[aria-current="page"]'),
+          ).toHaveText('Profile');
+          await expect(page.getByLabel('Full Name')).toHaveValue(profile.display_name);
+          await expect(page.getByLabel('Email Address')).toHaveValue(user.email);
+          await expect(page.getByLabel('Email Address')).toHaveAttribute('readonly', '');
+          await expect(page.getByLabel('Preferred Language')).toHaveValue('en');
+          await expect(page.locator('main')).toContainText('16 Nov 2023');
+          await expect(page.locator('main')).toContainText('Tests Attempted');
+        }
         if (path === ROUTES.settings) {
-          await expect(page.getByLabel('Name', { exact: true })).toHaveValue(profile.display_name);
-          await expect(page.locator('main select')).toHaveCount(4);
+          await expect(page.locator('main h1')).toHaveText('Profile & Settings');
+          await expect(
+            page.locator('main nav[aria-label="Profile sections"] a[aria-current="page"]'),
+          ).toHaveText('Exam Preferences');
+          await expect(page.locator('main select')).toHaveCount(3);
+          await expect(page.getByLabel('Target Exam')).toHaveValue('');
+          await expect(page.getByLabel('State')).toHaveValue('');
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         await page.screenshot({

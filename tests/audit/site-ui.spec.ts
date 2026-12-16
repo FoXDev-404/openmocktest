@@ -42,6 +42,7 @@ const routes = [...new Set([
   ROUTES.dashboardProgress,
   ROUTES.weakChapters,
   ROUTES.bookmarks,
+  ROUTES.dashboardProfile,
   ROUTES.settings,
   mock,
   pyq,
