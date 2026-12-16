@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
+import { ROUTES } from '@/config/routes';
 
 type HomeHeaderProps = {
   onOpenPalette: () => void;
@@ -59,12 +61,12 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
             FAQs
           </a>
           <div className="pt-2">
-            <a
-              href="#exams"
+            <Link
+              href={ROUTES.login}
               className="site-header-cta mobile-nav-link flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold"
               onClick={closeMenu}
             >
-              <span>Start Free Mock</span>
+              <span>Sign In</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -73,7 +75,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
                   d="M13 7l5 5m0 0l-5 5m5-5H6"
                 />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       }
@@ -117,11 +119,11 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
           <span className="hidden min-[1120px]:inline">Search exams...</span> <kbd>Ctrl K</kbd>
         </button>
 
-        <a
-          href="#exams"
+        <Link
+          href={ROUTES.login}
           className="site-header-cta inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-3.5 min-[1152px]:px-4 py-2 rounded-xl text-[13px] min-[1152px]:text-sm font-semibold transition-all active:scale-[0.98]"
         >
-          <span>Start Free Mock</span>
+          <span>Sign In</span>
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
@@ -130,7 +132,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
               d="M13 7l5 5m0 0l-5 5m5-5H6"
             />
           </svg>
-        </a>
+        </Link>
       </div>
 
       {/* Mobile Quick Search + Hamburger */}
