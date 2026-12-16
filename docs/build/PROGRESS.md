@@ -210,3 +210,18 @@
 - **V-07 Runner focus:** question heading no longer shows a focus ring on programmatic focus (`outline-none`, no focus-visible ring).
 
 **Gates.** typecheck 0, lint 0 errors, unit 180/180, `cf:build` (concurrency 1) 0, post-deploy screenshots + browser gates pass, smoke unchanged. Evidence: `qa-audit/evidence/visual-verify/recheck.json`, `hi-launch.json`.
+
+### Home header CTA · 16 December 2026 · owner request (local, not deployed)
+
+- `src/components/home/HomeHeader.tsx` — the desktop and mobile-drawer `Start Free Mock` CTA (`#exams`) is now a `Sign In` link to `/login/` via Next `Link`. Same `site-header-cta` classes, arrow icon and placement; the mockup's label is intentionally gone.
+- `design/parity-map.json` — home `ignore.text` gains `Start Free Mock` (the only parity ignore touched). `docs/build/DEVIATIONS.md` logs the swap.
+- Gates: `typecheck` 0, `lint` 0 errors (29 warnings, all untracked `qa-audit/tools/*.mjs`), `npm run test` 174/180 with the 6 pre-existing `tests/integration/attempts.test.ts` failures (no local Postgres; unchanged from Wave 0a), `npm run build` (concurrency 1) 0, production-mode `npm run parity` 3 passed + 1 skipped (`exam-hub`), `visual: home` unchanged pre-existing band height mismatches (hero/exams) and no pixel-diff failure. Browser probes at 1440x900 (`100x36`) and 390x844 (`48` high drawer button) both resolve to `/login/` with text `Sign In`. Evidence: `qa-audit/evidence/headless-2026-12-16/home-header-signin-{1440,390}.png`.
+
+### Sign-in page redesign · 16 December 2026 · TDD (local, not deployed)
+
+Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/superpowers/plans/2026-12-16-login-page.md`.
+
+- `/login/` is now a split panel: navy benefit panel (`#login-panel`, four verified benefits + trust line) and a centred sign-in card (`#sign-in`) with the Google CTA (`#login-cta-google`), the guest action (`#login-guest`) and its note. Mobile stacks the panel above the card; light and dark both use the existing tokens.
+- New pure helpers: `guestHrefFor` (`src/lib/login.ts`) and `signedInRedirectTarget` (`src/app/login/session-redirect.ts`). The guest link no longer dead-ends on `/dashboard/*` or `/login*`, and a signed-in visitor is redirected to `safeNext(next)` server-side. Nine EN/HI copy keys added.
+- TDD trail: `guestHrefFor` RED (missing module) → 4/4, `signedInRedirectTarget` RED → 5/5, 9 copy keys RED (undefined) → 9/9, `tests/e2e/login.spec.ts` RED (5 failed on `#login-panel`) → 5/5. Commits `8e48549`, `18ea0e7`, `519fe02`, `be6a70b` (+ docs).
+- Gates: `typecheck` 0, `lint` 0 errors (29 warnings, all untracked `qa-audit/tools/*.mjs`), `npm run test` 198 passed / 6 failed (the pre-existing `tests/integration/attempts.test.ts` set; no local Postgres), `npm run build` (`NEXT_BUILD_CONCURRENCY=1`) 0 with 1,155 pages, production-mode `tests/e2e/login.spec.ts` 5/5, `npm run parity` 3 passed + 1 skipped, `visual: home` unchanged pre-existing hero/exams band mismatches and no pixel-diff failure. Screenshots `qa-audit/evidence/login-review/after-{1440x900,390x844}-{light,dark}.png`. Evidence: 1440 panel 438×542 px, card 536×542 px, CTA 44 px, guest button 46 px, overflow 0 at 1440/390/360.

@@ -3,6 +3,24 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Home header — Sign In replaces Start Free Mock (16 December 2026)
+
+| File / Target | Deviation | Reason |
+|---|---|---|
+| `src/components/home/HomeHeader.tsx` | The desktop and mobile-drawer `Start Free Mock` CTA (`href="#exams"`) is replaced by a `Sign In` button linking to `/login/`. The `site-header-cta` class string and arrow icon are unchanged; only the href and label changed. | Requested by the owner on 16 December 2026. The hero and `#exams` section still provide the mock-start path, and the optional Google sign-in needs a persistent header entry point. |
+| `design/parity-map.json` | The home `ignore.text` list now ignores `Start Free Mock`. | The mockup text is intentionally absent after the change above. No other parity ignore was modified. |
+
+## Sign-in page — no mockup (16 December 2026)
+
+There is no sign-in mockup in `design/`. The page uses the home/result design tokens (`--site-navy`, `--site-brand`, `.site-card`, `.site-button`, `.site-button-secondary`, Plus Jakarta Sans), so its parity is checked by browser tests rather than against a mockup file.
+
+| File / Target | Deviation | Reason |
+|---|---|---|
+| `src/app/login/LoginForm.tsx` | Replaced the single 384 px card with a split panel: a navy benefit panel (`#login-panel`) and a centred sign-in card (`#sign-in`). No mockup exists for either state. | The owner asked for a "badhiya" sign-in page on 16 December 2026 and chose the split-panel direction. |
+| `src/lib/login.ts` + `#login-guest` | The guest action is now a full-width secondary button instead of a text link, and it resolves through `guestHrefFor`: `/dashboard/*`, `/login*` and off-site `next` values fall back to `/`. | The previous text link sent guests back to the protected route they came from, which middleware redirected to `/login/` again — a dead end. |
+| `src/app/login/page.tsx` | A signed-in visitor is redirected to `safeNext(next)` (or `/` when `next` points at `/login`). | Showing a sign-in form to someone who already has a session is a dead end; the redirect rides on the existing `serverClient()` session read and fails open if Supabase is unreachable. |
+| `src/lib/i18n.ts` | Added nine EN/HI keys (`loginPanel*`, `loginBenefit*`, `loginTrust`, `loginGuestNote`). | New copy; existing `loginHelp`, `loginGoogle`, `loginBusy`, `loginError`, `loginGuest` and `navSignIn` are reused unchanged. |
+
 ## CBT chapter practice and readability
 
 - The running exam uses the shared OpenMockTest wordmark and a two-row toolbar on narrow screens. The controls stay in view while the question and palette scroll. Question navigation returns to the question panel.
