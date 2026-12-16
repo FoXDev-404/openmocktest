@@ -57,6 +57,11 @@ describe('login page wiring', () => {
     expect((await requestLogin({ next: '/result/demo/' })).redirectTo).toBe('/result/demo/');
   });
 
+  it('sends a signed-in visitor with no destination to the dashboard', async () => {
+    session({ id: 'user-1' });
+    expect((await requestLogin({})).redirectTo).toBe('/dashboard/');
+  });
+
   it('never loops a signed-in visitor back to the login page', async () => {
     session({ id: 'user-1' });
     expect((await requestLogin({ next: '/login/?next=%2Fdashboard%2F' })).redirectTo).toBe('/');

@@ -30,6 +30,16 @@ describe('signedInRedirectTarget', () => {
     expect(await signedInRedirectTarget('//evil.example', signedIn)).toBe(ROUTES.home);
   });
 
+  it('falls back to the dashboard when no destination was requested', async () => {
+    expect(await signedInRedirectTarget(undefined, signedIn)).toBe(ROUTES.dashboard);
+    expect(await signedInRedirectTarget('', signedIn)).toBe(ROUTES.dashboard);
+    expect(await signedInRedirectTarget(['/dashboard/'], signedIn)).toBe(ROUTES.dashboard);
+  });
+
+  it('honours an explicit home destination', async () => {
+    expect(await signedInRedirectTarget('/', signedIn)).toBe(ROUTES.home);
+  });
+
   it('renders the page when the session lookup fails', async () => {
     const failing = vi.fn(async () => {
       throw new Error('auth unavailable');
