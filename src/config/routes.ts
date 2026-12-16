@@ -21,6 +21,7 @@ export const ROUTES = {
   login: '/login/',
   dashboard: '/dashboard/',
   dashboardTests: '/dashboard/tests/',
+  dashboardProgress: '/dashboard/progress/',
   weakChapters: '/dashboard/weak-chapters/',
   bookmarks: '/dashboard/bookmarks/',
   settings: '/dashboard/settings/',
