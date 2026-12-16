@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { BookmarksView } from '@/components/dashboard/BookmarksView';
+import { BookmarkDialog } from '@/components/dashboard/BookmarkDialog';
 import { Dashboard } from '@/components/dashboard/Dashboard';
 import { Progress } from '@/components/dashboard/Progress';
 import { ProgressOverview } from '@/components/dashboard/ProgressOverview';
@@ -10,6 +12,8 @@ import { ScoreLineChart } from '@/components/dashboard/ScoreLineChart';
 import { SubjectDonut } from '@/components/dashboard/SubjectDonut';
 import { compareAttempts, rankChapters } from '@/lib/dashboard';
 import { paceBuckets, type ProgressSubject, type ProgressTrendPoint } from '@/lib/dashboard-progress';
+import type { BookmarkPaper, ClientBookmark } from '@/lib/bookmark-table';
+import { dashboardCopy } from '@/lib/i18n';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
@@ -333,5 +337,113 @@ describe('Progress tabs', () => {
     expect(html).toContain('href="/dashboard/progress?tab=time-analysis"');
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('No attempts yet.');
+  });
+});
+
+const bookmarkPaper: BookmarkPaper = {
+  qNo: 18,
+  subjectCode: 'A',
+  subjectNameEn: 'General Awareness',
+  subjectNameHi: 'सामान्य जागरूकता',
+  testSlug: 'mock-05',
+  testTitleEn: 'Mock Test 05',
+  testTitleHi: 'मॉक टेस्ट 05',
+};
+
+const completeBookmark: ClientBookmark = {
+  question_id: 'q1',
+  note: 'Revise algebra',
+  question: {
+    id: 'q1',
+    textEn: 'What is x?',
+    textHi: '<p>हिंदी प्रश्न</p>',
+    passageEn: null,
+    passageHi: null,
+    optionsEn: ['One', 'Two'],
+    optionsHi: ['एक', 'दो'],
+    imageUrl: null,
+  },
+  paper: bookmarkPaper,
+};
+
+const emptyBookmark: ClientBookmark = {
+  question_id: 'q2',
+  note: 'Only a note',
+  question: null,
+  paper: null,
+};
+
+describe('BookmarksView', () => {
+  it('renders filters, table columns, row data and the pagination range', () => {
+    const html = renderToStaticMarkup(
+      createElement(BookmarksView, { bookmarks: [completeBookmark, emptyBookmark], lang: 'en' }),
+    );
+    expect(html).toContain('Bookmarks');
+    expect(html).toContain('Your saved questions for quick revision.');
+    expect(html).toContain('placeholder="Search in bookmarks..."');
+    expect(html).toContain('All Subjects');
+    expect(html).toContain('All Tests');
+    expect(html).toContain('Q. No.');
+    expect(html).toContain('Question (Preview)');
+    expect(html).toContain('Subject');
+    expect(html).toContain('From Test');
+    expect(html).toContain('Action');
+    expect(html).toContain('Q. 18');
+    expect(html).toContain('General Awareness');
+    expect(html).toContain('Mock Test 05');
+    expect(html).toContain('View');
+    expect(html).toContain('Showing 1–2 of 2 bookmarked questions');
+    expect(html).toContain('—');
+    expect(html).toContain('Question unavailable');
+  });
+
+  it('renders the empty state without filter controls', () => {
+    const html = renderToStaticMarkup(createElement(BookmarksView, { bookmarks: [], lang: 'en' }));
+    expect(html).toContain('No bookmarks yet.');
+    expect(html).not.toContain('bookmark-search');
+  });
+});
+
+describe('BookmarkDialog', () => {
+  const noop = () => {};
+  const hindiBookmark: ClientBookmark = {
+    question_id: 'q1',
+    note: 'Revise <later>',
+    question: {
+      id: 'q1',
+      textEn: 'Solve',
+      textHi: '<b>हल करें</b>',
+      passageEn: null,
+      passageHi: '<p>गद्यांश</p>',
+      optionsEn: ['Two', 'One'],
+      optionsHi: ['दो', 'एक'],
+      imageUrl: null,
+    },
+    paper: bookmarkPaper,
+  };
+
+  it('renders Hindi rich text, original option order and the escaped note', () => {
+    const html = renderToStaticMarkup(
+      createElement(BookmarkDialog, { item: hindiBookmark, lang: 'hi', onClose: noop, onChanged: noop }),
+    );
+    expect(html).toContain('<b>हल करें</b>');
+    expect(html).toMatch(/दो<.*एक</);
+    expect(html).toMatch(/<textarea[^>]*maxlength="500"/i);
+    expect(html).toContain('Revise &lt;later&gt;');
+    expect(html).toContain(dashboardCopy.hi.removeBookmark);
+    expect(html).toContain(dashboardCopy.hi.close);
+    expect(html).toContain(dashboardCopy.hi.save);
+    expect(html).toContain('Q. 18');
+  });
+
+  it('renders the English actions and paper metadata', () => {
+    const html = renderToStaticMarkup(
+      createElement(BookmarkDialog, { item: completeBookmark, lang: 'en', onClose: noop, onChanged: noop }),
+    );
+    expect(html).toContain('Remove bookmark');
+    expect(html).toContain('Close');
+    expect(html).toContain('Save');
+    expect(html).toContain('Mock Test 05');
+    expect(html).toContain('Bookmarked question');
   });
 });
