@@ -21,7 +21,7 @@ const pyq = pyqPaperPath('rrb-ntpc', 'graduate-2026-03-16-shift-1-en');
 const chapterMissing = chapterPyqPath('rrb-ntpc', 'algebra');
 const chapterAlias = chapterPyqPath('rrb-ntpc', 'percentage');
 const baseline = process.env.UI_AUDIT_BASELINE === '1';
-const routes = [
+const routes = [...new Set([
   ROUTES.home,
   ROUTES.login,
   '/signup/',
@@ -39,6 +39,7 @@ const routes = [
   ROUTES.terms,
   ROUTES.disclaimer,
   ROUTES.dashboard,
+  ROUTES.dashboardProgress,
   ROUTES.weakChapters,
   ROUTES.bookmarks,
   ROUTES.settings,
@@ -47,7 +48,7 @@ const routes = [
   chapterMissing,
   result,
   ...EXAM_HUBS.flatMap(({ id }) => [examHubPath(id), examMockTestsPath(id), examPyqsPath(id)]),
-];
+])];
 
 test('site security headers, instagram redirect, and chapter alias', async ({ request }) => {
   const homeRes = await request.get(ROUTES.home);

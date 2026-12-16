@@ -2,7 +2,8 @@ import { createServer } from 'node:http';
 import { test, expect } from '@playwright/test';
 import { ROUTES, resultPath } from '../../src/config/routes';
 
-const paths = [ROUTES.dashboard, ROUTES.weakChapters, ROUTES.bookmarks, ROUTES.settings];
+const paths = [ROUTES.dashboard, ROUTES.dashboardProgress, ROUTES.weakChapters, ROUTES.bookmarks, ROUTES.settings];
+
 test('guest dashboard redirects preserve destination', async ({ request }) => {
   for (const path of paths) {
     const response = await request.get(path, { maxRedirects: 0 });
@@ -31,18 +32,32 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
     '/auth/v1/user': user,
     '/rest/v1/profiles': profile,
     '/rest/v1/test_attempts': [80, 67].map((score, i) => ({
+      id: String(i),
+      test_id: 'a',
       score,
       accuracy: score,
+      correct: 64,
+      wrong: 8,
+      unattempted: 8,
       submitted_at: '2026-03-' + (17 - i) + 'T00:00:00Z',
-      test_id: 'a',
-      id: String(i),
-      mock_tests: { slug: 'sample', title_en: 'Practice test', title_hi: 'अभ्यास परीक्षा', total_marks: 100 },
+      chapter_summary_json: [{ sectionCode: 'A', attempted: 10, right: 8 }],
+      time_taken_sec: 3000,
+      responses_json: { q1: { t: 45 }, q2: { t: 20 } },
+      mock_tests: {
+        slug: 'sample',
+        title_en: 'Practice test',
+        title_hi: 'अभ्यास परीक्षा',
+        total_marks: 100,
+        exam_id: 'exam-1',
+        kind: 'full',
+      },
     })),
     '/rest/v1/user_bookmarks': [],
     '/rest/v1/user_chapter_stats': [
       {
         chapter_id: 'a',
         attempted: 6,
+        correct: 4,
         wrong: 3,
         unattempted: 1,
         chapters: { name_en: 'Algebra', name_hi: 'बीजगणित' },
@@ -84,7 +99,14 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
             resultPath('sample') + '?attempt=0',
           );
         }
-        if (path === ROUTES.weakChapters) await expect(page.locator('main')).toContainText('Algebra');
+        if (path === ROUTES.dashboardProgress) {
+          await expect(page.locator('main h1')).toHaveText('Progress & Analytics');
+          await expect(page.locator('main nav[aria-label="Progress sections"] a')).toHaveCount(4);
+        }
+        if (path === ROUTES.weakChapters) {
+          await expect(page).toHaveURL(/\/dashboard\/progress\/\?tab=subject-wise$/);
+          await expect(page.locator('main')).toContainText('Algebra');
+        }
         if (path === ROUTES.bookmarks) await expect(page.locator('main')).toContainText('No bookmarks yet.');
         if (path === ROUTES.settings) {
           await expect(page.getByLabel('Name', { exact: true })).toHaveValue(profile.display_name);
@@ -94,6 +116,14 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
         await page.screenshot({
           path: 'design/diffs/' + path.slice(1, -1).replace('/', '-') + '-' + width + '.png',
         });
+        if (path === ROUTES.dashboardProgress) {
+          await page.goto(ROUTES.dashboardProgress + '?tab=subject-wise');
+          await expect(page.locator('main')).toContainText('Algebra');
+          await page.goto(ROUTES.dashboardProgress + '?tab=test-history');
+          await expect(page.locator('main')).toContainText('Practice test');
+          await page.goto(ROUTES.dashboardProgress + '?tab=time-analysis');
+          await expect(page.locator('main')).toContainText('Total time');
+        }
         if (path === ROUTES.weakChapters) {
           await page.locator('#lang-btn-hi').click();
           await expect(page.locator('main')).toContainText('बीजगणित');
