@@ -7,11 +7,15 @@ test.describe('login page', () => {
 
     await expect(page.locator('#login-panel')).toBeVisible();
     await expect(page.locator('#sign-in')).toBeVisible();
-    await expect(page.locator('#login-title')).toHaveText('Sign In');
-    await expect(page.locator('#login-cta-google')).toContainText('Google');
+    await expect(page.locator('#login-title')).toHaveText('Sign in');
+    await expect(page.locator('#login-cta-google')).toContainText('Sign in with Google');
     await expect(page.locator('#login-cta-google')).toBeEnabled();
+    await expect(page.locator('#login-guest')).toHaveText('Continue as a guest');
     await expect(page.locator('#login-guest')).toHaveAttribute('href', ROUTES.home);
     await expect(page.locator('#login-guest-note')).toBeVisible();
+    await expect(page.locator('#login-trust')).toContainText(
+      'No OTP, no spam calls. Google sign-in only.',
+    );
 
     const robots = page.locator('meta[name="robots"]');
     await expect(robots).toHaveAttribute('content', /noindex/);
@@ -22,7 +26,7 @@ test.describe('login page', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test('stacks panel above card on a 360px screen without overflow', async ({ page }) => {
+  test('stacks the card above the panel on a 360px screen without overflow', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(`${ROUTES.login}?next=${encodeURIComponent(ROUTES.dashboard)}`);
 
@@ -31,8 +35,8 @@ test.describe('login page', () => {
 
     const panelY = (await page.locator('#login-panel').boundingBox())?.y ?? -1;
     const cardY = (await page.locator('#sign-in').boundingBox())?.y ?? -1;
-    expect(panelY).toBeGreaterThanOrEqual(0);
-    expect(panelY).toBeLessThan(cardY);
+    expect(cardY).toBeGreaterThanOrEqual(0);
+    expect(cardY).toBeLessThan(panelY);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -46,6 +50,7 @@ test.describe('login page', () => {
     await page.locator('#lang-btn-hi').click();
 
     await expect(page.locator('#login-title')).toHaveText('साइन इन');
+    await expect(page.locator('#sign-in')).toContainText('अपना टेस्ट इतिहास और बुकमार्क सहेजें।');
     await expect(page.locator('#login-panel')).toContainText('आपकी पूरी तैयारी, एक जगह।');
     await expect(page.locator('#login-panel')).toContainText('साइन इन करना वैकल्पिक है।');
     for (const benefit of [
@@ -53,10 +58,12 @@ test.describe('login page', () => {
       'गेस्ट टेस्ट आपके अकाउंट में सिंक होते हैं',
       'दोबारा प्रयास की तुलना',
       'अपने नोट्स के साथ बुकमार्क',
-      'बिना OTP • कोई स्पैम कॉल नहीं • सिर्फ़ Google साइन-इन',
     ]) {
       await expect(page.locator('#login-panel')).toContainText(benefit);
     }
+    await expect(page.locator('#login-trust')).toContainText(
+      'बिना OTP, बिना स्पैम कॉल। सिर्फ़ Google साइन-इन।',
+    );
     await expect(page.locator('#login-guest')).toContainText('अतिथि के रूप में जारी रखें');
     await expect(page.locator('#login-guest')).toHaveAttribute('href', ROUTES.home);
     await expect(page.locator('#login-guest-note')).toContainText(

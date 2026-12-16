@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { en, hi } from '../../src/lib/i18n';
 
 const keys = [
-  'loginPanelKicker',
+  'loginTitle',
   'loginPanelTitle',
   'loginPanelLead',
   'loginBenefitHistory',
