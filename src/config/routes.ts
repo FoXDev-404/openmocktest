@@ -22,6 +22,7 @@ export const ROUTES = {
   dashboard: '/dashboard/',
   dashboardTests: '/dashboard/tests/',
   dashboardProgress: '/dashboard/progress/',
+  dashboardProfile: '/dashboard/profile/',
   weakChapters: '/dashboard/weak-chapters/',
   bookmarks: '/dashboard/bookmarks/',
   settings: '/dashboard/settings/',
