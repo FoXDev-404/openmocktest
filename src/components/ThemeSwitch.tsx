@@ -2,25 +2,17 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
+import { parseThemePreference, setThemePreference } from '@/lib/theme';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('omt:appearance', onChange);
   return () => window.removeEventListener('omt:appearance', onChange);
 }
 
-function selectTheme(preference: string) {
-  window.dispatchEvent(new CustomEvent('omt:set-theme', { detail: preference }));
-  try {
-    localStorage.setItem('omt:theme', preference);
-  } catch {
-    // The selection still works for this document if storage is unavailable.
-  }
-}
-
 export function ThemeSwitch() {
   const preference = useSyncExternalStore(
     subscribe,
-    () => document.documentElement.dataset.preference ?? 'system',
+    () => parseThemePreference(document.documentElement.dataset.preference),
     () => 'system',
   );
   const Icon = preference === 'dark' ? Moon : preference === 'light' ? Sun : Monitor;
@@ -31,7 +23,7 @@ export function ThemeSwitch() {
         id="theme-switch"
         aria-label="Theme / थीम"
         value={preference}
-        onChange={event => selectTheme(event.currentTarget.value)}
+        onChange={event => setThemePreference(parseThemePreference(event.currentTarget.value))}
       >
         <option value="system">System / डिवाइस</option>
         <option value="light">Light / हल्का</option>

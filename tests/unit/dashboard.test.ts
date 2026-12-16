@@ -7,9 +7,12 @@ import { Progress } from '@/components/dashboard/Progress';
 import { ProgressOverview } from '@/components/dashboard/ProgressOverview';
 import { ProgressSubjects } from '@/components/dashboard/ProgressSubjects';
 import { ProgressTimeAnalysis } from '@/components/dashboard/ProgressTimeAnalysis';
+import { ProfileSettings } from '@/components/dashboard/ProfileSettings';
 import { ScoreLineChart } from '@/components/dashboard/ScoreLineChart';
 import { SubjectDonut } from '@/components/dashboard/SubjectDonut';
 import { compareAttempts, rankChapters } from '@/lib/dashboard';
+import { ROUTES } from '@/config/routes';
+import type { ProfileSettingsProfile, ProfileTab } from '@/lib/profile';
 import { paceBuckets, type ProgressSubject, type ProgressTrendPoint } from '@/lib/dashboard-progress';
 import type { BookmarkPaper, ClientBookmark } from '@/lib/bookmark-table';
 import { dashboardCopy } from '@/lib/i18n';
@@ -115,7 +118,7 @@ describe('ProgressOverview', () => {
     expect(html).toContain('Attempt a test to see subject accuracy.');
     expect(html).toContain('Choose a target exam to track paper coverage.');
     expect(html).toContain('Choose exam');
-    expect(html).toContain('href="/dashboard/settings"');
+    expect(html).toContain('href="/dashboard/profile?tab=exam-preferences"');
     expect(html).toContain('—');
   });
 
@@ -413,5 +416,123 @@ describe('BookmarkDialog', () => {
     expect(html).toContain('Save');
     expect(html).toContain('Mock Test 05');
     expect(html).toContain('Bookmarked question');
+  });
+});
+
+describe('ProfileSettings', () => {
+  const profileFixture: ProfileSettingsProfile = {
+    display_name: 'Rajpal Kumar',
+    state: 'Bihar',
+    category: 'OBC',
+    target_exam_slug: 'rrb-ntpc-graduate',
+    preferred_lang: 'en',
+    part_d_choice: null,
+    created_at: '2023-11-16T10:00:00Z',
+    role: 'user',
+  };
+
+  function renderProfile(overrides: Partial<Parameters<typeof ProfileSettings>[0]> = {}) {
+    return renderToStaticMarkup(
+      createElement(ProfileSettings, {
+        profile: profileFixture,
+        tab: 'profile' as ProfileTab,
+        attemptCount: 20,
+        email: 'rajpal@example.test',
+        base: ROUTES.dashboardProfile,
+        defaultTab: 'profile',
+        lang: 'en',
+        ...overrides,
+      }),
+    );
+  }
+
+  it('renders the Profile tab summary, real member date, attempt count and edit form', () => {
+    const html = renderProfile();
+    expect(html).toContain('Profile &amp; Settings');
+    expect(html).toContain('Manage your profile, exam preferences and app settings.');
+    expect(html).toContain('href="/dashboard/profile"');
+    expect(html).toContain('href="/dashboard/profile?tab=exam-preferences"');
+    expect(html).toContain('href="/dashboard/profile?tab=notifications"');
+    expect(html).toContain('href="/dashboard/profile?tab=appearance"');
+    expect(html).toMatch(/<a aria-current="page"[^>]*href="\/dashboard\/profile">Profile<\/a>/);
+    expect(html).toContain('>R</span>');
+    expect(html).toContain('Rajpal Kumar');
+    expect(html).toContain('Student');
+    expect(html).toContain('Member Since');
+    expect(html).toContain('16 Nov 2023');
+    expect(html).toContain('Tests Attempted');
+    expect(html).toContain('>20<');
+    expect(html).toContain('Edit Profile');
+    expect(html).toContain('id="profile-name"');
+    expect(html).toContain('value="Rajpal Kumar"');
+    expect(html).toContain('id="profile-email"');
+    expect(html).toContain('value="rajpal@example.test"');
+    expect(html).toMatch(/readOnly="" aria-describedby="profile-email-note"/);
+    expect(html).toContain('This is your Google sign-in email.');
+    expect(html).toContain('id="profile-language"');
+    expect(html).toContain('name="preferred_lang"');
+    expect(html).toContain('Save Changes');
+    expect(html).toContain('Delete my account and data');
+    expect(html).not.toContain('Mobile Number');
+  });
+
+  it('renders the Exam Preferences tab with the saved profile values', () => {
+    const html = renderProfile({ tab: 'exam-preferences' });
+    expect(html).toMatch(
+      /<a aria-current="page"[^>]*href="\/dashboard\/profile\?tab=exam-preferences">Exam Preferences<\/a>/,
+    );
+    expect(html).toContain('Exam Preferences');
+    expect(html).toContain('Target Exam');
+    expect(html).toContain('id="pref-target-exam"');
+    expect(html).toContain('name="target_exam_slug"');
+    expect(html).toContain('value="Bihar"');
+    expect(html).toContain('id="pref-category"');
+    expect(html).toContain('id="pref-part-d"');
+    expect(html).toMatch(/value="rrb-ntpc-graduate"[^>]*selected=""/);
+    expect(html).toMatch(/value="OBC"[^>]*selected=""/);
+  });
+
+  it('uses the settings base route and Exam Preferences default without a query string', () => {
+    const html = renderProfile({
+      tab: 'exam-preferences',
+      base: ROUTES.settings,
+      defaultTab: 'exam-preferences',
+    });
+    expect(html).toContain('href="/dashboard/settings"');
+    expect(html).toContain('href="/dashboard/settings?tab=profile"');
+    expect(html).toContain('href="/dashboard/settings?tab=appearance"');
+    expect(html).toMatch(
+      /<a aria-current="page"[^>]*href="\/dashboard\/settings">Exam Preferences<\/a>/,
+    );
+  });
+
+  it('renders the informational Notifications tab without fake toggles', () => {
+    const html = renderProfile({ tab: 'notifications' });
+    expect(html).toContain('OpenMockTest sends no email, SMS or push notifications.');
+    expect(html).not.toContain('role="switch"');
+    expect(html).not.toContain('type="checkbox"');
+  });
+
+  it('renders the Appearance tab with a real three-option theme radio group', () => {
+    const html = renderProfile({ tab: 'appearance' });
+    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('aria-label="Theme"');
+    expect(html).toContain('id="appearance-theme-system"');
+    expect(html).toContain('id="appearance-theme-light"');
+    expect(html).toContain('id="appearance-theme-dark"');
+    expect(html.match(/role="radio"/g)).toHaveLength(3);
+    expect(html).toMatch(/id="appearance-theme-system"[^>]*aria-checked="true"|aria-checked="true"[^>]*id="appearance-theme-system"/);
+    expect(html).toContain('Change your preferred language in the Profile tab.');
+    expect(html).toContain('href="/dashboard/profile"');
+  });
+
+  it('renders Hindi copy, Hindi member date and the admin role label', () => {
+    const html = renderProfile({ lang: 'hi', profile: { ...profileFixture, role: 'admin' } });
+    expect(html).toContain('प्रोफ़ाइल और सेटिंग्स');
+    expect(html).toContain('प्रशासक');
+    expect(html).toContain('16 नव॰ 2023');
+    expect(html).toContain('सदस्य बने');
+    expect(html).toContain('प्रोफ़ाइल संपादित करें');
+    expect(html).toContain('बदलाव सहेजें');
   });
 });

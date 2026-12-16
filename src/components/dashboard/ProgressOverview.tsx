@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import type { LucideIcon } from 'lucide-react';
 import { CalendarCheck2, CheckCircle2, TrendingUp, Trophy } from 'lucide-react';
-import { ROUTES } from '@/config/routes';
 import { dashboardCopy } from '@/lib/i18n';
+import { profileTabHref } from '@/lib/profile';
 import {
   formatSignedPercent,
   type ProgressCoverage,
@@ -119,7 +119,7 @@ export function ProgressOverview({
           <>
             <p className="text-slate-600">{c.noTarget}</p>
             <Link
-              href={ROUTES.settings}
+              href={profileTabHref('exam-preferences')}
               className="site-button-secondary inline-flex min-h-[44px] items-center px-4 text-sm font-bold"
             >
               {c.chooseExam}
