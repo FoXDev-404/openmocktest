@@ -3,7 +3,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BookmarksView } from '@/components/dashboard/BookmarksView';
 import { BookmarkDialog } from '@/components/dashboard/BookmarkDialog';
-import { Dashboard } from '@/components/dashboard/Dashboard';
 import { Progress } from '@/components/dashboard/Progress';
 import { ProgressOverview } from '@/components/dashboard/ProgressOverview';
 import { ProgressSubjects } from '@/components/dashboard/ProgressSubjects';
@@ -16,37 +15,6 @@ import type { BookmarkPaper, ClientBookmark } from '@/lib/bookmark-table';
 import { dashboardCopy } from '@/lib/i18n';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
-
-it('renders saved notes and Hindi rich text without changing option order', () => {
-  const html = renderToStaticMarkup(
-    createElement(Dashboard, {
-      data: {
-        view: 'bookmarks',
-        profile: { preferred_lang: 'hi' },
-        bookmarks: [
-          {
-            question_id: 'q',
-            note: 'Revise <later>',
-            question: {
-              id: 'q',
-              textEn: 'Solve',
-              textHi: '<b>हल करें</b>',
-              passageEn: null,
-              passageHi: null,
-              imageUrl: null,
-              optionsEn: ['Two', 'One'],
-              optionsHi: ['दो', 'एक'],
-            },
-          },
-        ],
-      },
-    }),
-  );
-  expect(html).toContain('<b>हल करें</b>');
-  expect(html).toMatch(/दो<.*एक</);
-  expect(html).toMatch(/<textarea[^>]*maxlength="500"/i);
-  expect(html).toContain('Revise &lt;later&gt;');
-});
 
 it('compares each attempt to its nearest predecessor on the same paper', () => {
   const attempts = compareAttempts([

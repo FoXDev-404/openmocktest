@@ -3,13 +3,8 @@ import Link from 'next/link';
 import type { LucideIcon } from 'lucide-react';
 import {
   Bookmark,
-  BookOpenCheck,
-  CalendarDays,
-  ClipboardList,
   FileText,
-  GraduationCap,
   Home,
-  Keyboard,
   LayoutDashboard,
   ScrollText,
   Settings,
@@ -38,7 +33,7 @@ function initialsOf(name: string): string {
 const ACTIVE_HREF: Record<DashboardData['view'], string> = {
   dashboard: ROUTES.dashboard,
   tests: ROUTES.dashboardTests,
-  weakChapters: ROUTES.weakChapters,
+  progress: ROUTES.dashboardProgress,
   bookmarks: ROUTES.bookmarks,
   settings: ROUTES.settings,
 };
@@ -46,39 +41,20 @@ const ACTIVE_HREF: Record<DashboardData['view'], string> = {
 export function DashboardSidebar({ lang, userName, view }: Props) {
   const c = dashboardCopy[lang];
   const activeHref = ACTIVE_HREF[view];
-  const groups: { key: 'preparation' | 'account' | 'explore'; items: { href: string; label: string; icon: LucideIcon }[] }[] = [
-    {
-      key: 'preparation',
-      items: [
-        { href: ROUTES.dashboard, label: c.dashboard, icon: LayoutDashboard },
-        { href: ROUTES.dashboardTests, label: c.myTests, icon: FileText },
-        { href: ROUTES.bookmarks, label: c.bookmarks, icon: Bookmark },
-        { href: ROUTES.weakChapters, label: c.progress, icon: TrendingUp },
-      ],
-    },
-    {
-      key: 'account',
-      items: [
-        { href: ROUTES.mockTests, label: c.myExams, icon: GraduationCap },
-        { href: ROUTES.settings, label: c.settings, icon: Settings },
-      ],
-    },
-    {
-      key: 'explore',
-      items: [
-        { href: ROUTES.mockTests, label: c.mockTests, icon: ClipboardList },
-        { href: ROUTES.rrbNtpcGraduatePyq, label: c.pyqs, icon: ScrollText },
-        { href: ROUTES.dailyQuiz, label: c.dailyQuiz, icon: CalendarDays },
-        { href: ROUTES.typingTool, label: c.typingTest, icon: Keyboard },
-        { href: ROUTES.revision, label: c.revisionNotebook, icon: BookOpenCheck },
-      ],
-    },
+  const railItems: { href: string; label: string; icon: LucideIcon }[] = [
+    { href: ROUTES.home, label: c.home, icon: Home },
+    { href: ROUTES.dashboard, label: c.dashboard, icon: LayoutDashboard },
+    { href: ROUTES.dashboardTests, label: c.myTests, icon: FileText },
+    { href: ROUTES.bookmarks, label: c.bookmarks, icon: Bookmark },
+    { href: ROUTES.rrbNtpcGraduatePyq, label: c.pyqs, icon: ScrollText },
+    { href: ROUTES.dashboardProgress, label: c.reports, icon: TrendingUp },
+    { href: ROUTES.settings, label: c.settings, icon: Settings },
   ];
   const mobileItems = [
     { href: ROUTES.dashboard, label: c.dashboard },
     { href: ROUTES.dashboardTests, label: c.myTests },
     { href: ROUTES.bookmarks, label: c.bookmarks },
-    { href: ROUTES.weakChapters, label: c.progress },
+    { href: ROUTES.dashboardProgress, label: c.reports },
     { href: ROUTES.settings, label: c.settings },
   ];
   return (
@@ -114,39 +90,25 @@ export function DashboardSidebar({ lang, userName, view }: Props) {
             </div>
           </div>
           <nav aria-label={c.personalWorkspace} className="space-y-1">
-            <Link
-              href={ROUTES.home}
-              className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              <Home className="h-4 w-4 shrink-0" aria-hidden />
-              {c.home}
-            </Link>
-            {groups.map((group) => (
-              <div key={group.key} className="space-y-1 pt-2">
-                <p className="px-3 pt-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">
-                  {c[group.key]}
-                </p>
-                {group.items.map((item) => {
-                  const active = item.href === activeHref;
-                  return (
-                    <Link
-                      key={`${group.key}:${item.href}`}
-                      href={item.href}
-                      aria-current={active ? 'page' : undefined}
-                      className={
-                        active
-                          ? 'flex min-h-[44px] items-center gap-3 rounded-xl bg-[var(--site-brand)] px-3 text-sm font-bold text-white shadow-sm'
-                          : 'flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100'
-                      }
-                    >
-                      <item.icon className="h-4 w-4 shrink-0" aria-hidden />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-                {group.key === 'account' && <SignOutButton lang={lang} />}
-              </div>
-            ))}
+            {railItems.map((item) => {
+              const active = item.href === activeHref;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={
+                    active
+                      ? 'flex min-h-[44px] items-center gap-3 rounded-xl bg-[var(--site-brand)] px-3 text-sm font-bold text-white shadow-sm'
+                      : 'flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100'
+                  }
+                >
+                  <item.icon className="h-4 w-4 shrink-0" aria-hidden />
+                  {item.label}
+                </Link>
+              );
+            })}
+            <SignOutButton lang={lang} />
           </nav>
         </div>
       </aside>

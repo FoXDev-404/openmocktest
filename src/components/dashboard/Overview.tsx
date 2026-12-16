@@ -11,6 +11,7 @@ import {
   Target,
 } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
+import { progressTabHref } from '@/lib/dashboard-progress';
 import { dashboardCopy } from '@/lib/i18n';
 import type { DashboardData } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
@@ -154,7 +155,7 @@ export function Overview({ data, lang }: { data: OverviewData; lang: Lang }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-extrabold text-slate-900">{c.subjectAccuracy}</h2>
             <Link
-              href={ROUTES.weakChapters}
+              href={progressTabHref('subject-wise')}
               className="inline-flex min-h-[44px] items-center gap-1 text-sm font-bold text-[var(--site-brand)] hover:underline"
             >
               {c.details}

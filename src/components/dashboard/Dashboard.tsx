@@ -1,20 +1,19 @@
 'use client';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
-import { RichText } from '@/components/RichText';
 import { EXAM_HUBS } from '@/config/exams';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { dashboardCopy } from '@/lib/i18n';
 import type { DashboardData } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
 import { AttemptsTable } from './AttemptsTable';
+import { BookmarksView } from './BookmarksView';
 import { DashboardSidebar } from './DashboardSidebar';
 import { Overview } from './Overview';
+import { Progress } from './Progress';
 
-type Bookmark = Extract<DashboardData, { view: 'bookmarks' }>['bookmarks'][number];
 const card = 'site-card overflow-hidden p-5 space-y-4';
 const field = 'block w-full mt-1.5 site-field p-2.5 font-normal';
 const button = 'site-button px-5 py-2.5 text-sm font-bold disabled:opacity-50';
@@ -54,65 +53,6 @@ function useSave(lang: Lang) {
       </span>
     ),
   };
-}
-
-function SavedQuestion({ item, lang }: { item: Bookmark; lang: Lang }) {
-  const { question: q } = item;
-  const c = dashboardCopy[lang];
-  const { busy, save, status } = useSave(lang);
-  if (!q)
-    return (
-      <article className={card}>
-        {c.missing}
-        <p>{item.note}</p>
-      </article>
-    );
-  const hi = lang === 'hi' && Boolean(q.textHi);
-  const passage = hi ? (q.passageHi ?? q.passageEn) : q.passageEn ?? q.passageHi;
-  const questionText = hi ? q.textHi ?? q.textEn : q.textEn ?? q.textHi;
-  const options = hi ? (q.optionsHi ?? q.optionsEn) : q.optionsEn ?? q.optionsHi;
-  return (
-    <article className={card}>
-      {passage && <RichText html={passage} />}
-      <RichText html={questionText ?? ''} questionProse className="font-bold" />
-      {q.imageUrl && (
-        <Image
-          unoptimized
-          width={480}
-          height={270}
-          className="max-w-full h-auto"
-          src={q.imageUrl}
-          alt={c.image}
-        />
-      )}
-      <ol className="list-decimal pl-6 space-y-2">
-        {(options ?? []).map((option, i) => (
-          <li key={i}>
-            <RichText html={option} questionProse />
-          </li>
-        ))}
-      </ol>
-      <form
-        className="space-y-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void save(API_ROUTES.bookmarks, 'POST', {
-            questionId: item.question_id,
-            note: new FormData(event.currentTarget).get('note') || null,
-          });
-        }}
-      >
-        <label className="block text-sm font-bold">
-          {c.note}
-          <textarea name="note" maxLength={500} className={field} defaultValue={item.note ?? ''} />
-        </label>
-        <button disabled={busy} className={button}>
-          {c.save}
-        </button>{' '}
-        {status}
-      </form>
-    </article>
-  );
 }
 
 function Settings({ profile, lang }: { profile: DashboardData['profile']; lang: Lang }) {
@@ -202,14 +142,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
   }, [lang]);
   const c = dashboardCopy[lang];
   const userName = data.profile.display_name?.trim() || c.personalWorkspace;
-  const viewHeading =
-    data.view === 'weakChapters'
-      ? c.weakChapters
-      : data.view === 'bookmarks'
-        ? c.bookmarks
-        : data.view === 'settings'
-          ? c.settings
-          : c.dashboard;
+  const viewHeading = data.view === 'settings' ? c.settings : c.myTests;
   return (
     <div lang={lang} className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <ResultHeader
@@ -232,33 +165,8 @@ export function Dashboard({ data }: { data: DashboardData }) {
                 <AttemptsTable attempts={data.attempts} lang={lang} title={null} />
               </>
             )}
-            {data.view === 'weakChapters' && (
-              <>
-                <h1 className="text-2xl font-extrabold text-slate-900">{viewHeading}</h1>
-                <section className={card}>
-                  <p>{c.minimum}</p>
-                  {!data.chapters.length && <p>{c.none}</p>}
-                  {data.chapters.map((row) => (
-                    <div key={row.chapter_id} className="flex flex-wrap justify-between gap-3 border-t pt-4">
-                      <strong>{lang === 'hi' ? row.chapters.name_hi : row.chapters.name_en}</strong>
-                      <span>
-                        {c.attempted} {row.attempted} · {c.wrong} {row.wrong} · {c.skipped} {row.unattempted}
-                      </span>
-                    </div>
-                  ))}
-                </section>
-              </>
-            )}
-            {data.view === 'bookmarks' && (
-              <>
-                <h1 className="text-2xl font-extrabold text-slate-900">{viewHeading}</h1>
-                {data.bookmarks.length ? (
-                  data.bookmarks.map((item) => <SavedQuestion key={item.question_id} item={item} lang={lang} />)
-                ) : (
-                  <p className={card}>{c.noBookmarks}</p>
-                )}
-              </>
-            )}
+            {data.view === 'bookmarks' && <BookmarksView bookmarks={data.bookmarks} lang={lang} />}
+            {data.view === 'progress' && <Progress data={data} lang={lang} />}
             {data.view === 'settings' && (
               <>
                 <h1 className="text-2xl font-extrabold text-slate-900">{viewHeading}</h1>

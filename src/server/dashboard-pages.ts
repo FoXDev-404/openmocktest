@@ -2,7 +2,7 @@ import 'server-only';
 import { redirect } from 'next/navigation';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
-import { questions } from '@/db/schema';
+import { examSections, mockTestQuestions, mockTests, questions } from '@/db/schema';
 import { EXAM_HUBS } from '@/config/exams';
 import { ROUTES, resultPath, testPath } from '@/config/routes';
 import { compareAttempts, rankChapters } from '@/lib/dashboard';
@@ -16,6 +16,27 @@ import {
   studyStreak,
   subjectAccuracy,
 } from '@/lib/dashboard-metrics';
+import {
+  accuracyImprovement,
+  overallAccuracy,
+  paceBuckets,
+  progressTabHref,
+  resolveProgressTab,
+  type PaceBucket,
+  type ProgressCoverage,
+  type ProgressMetrics,
+  type ProgressSubject,
+  type ProgressTargetExam,
+  type ProgressTrendPoint,
+  type TimeAttempt,
+  type TimeSummary,
+} from '@/lib/dashboard-progress';
+import {
+  pickBookmarkPapers,
+  type BookmarkPaper,
+  type BookmarkQuestion,
+  type ClientBookmark,
+} from '@/lib/bookmark-table';
 import { requireUser } from './auth';
 import { getExamPublishedCounts } from './catalog';
 import { loadDashboardCatalog } from './dashboard-catalog';
@@ -51,16 +72,26 @@ type AttemptRow = z.infer<typeof attempt>;
 const chapter = z.object({
   chapter_id: z.string(),
   attempted: z.number(),
+  correct: z.number(),
   wrong: z.number(),
   unattempted: z.number(),
   chapters: z.object({ name_en: z.string(), name_hi: z.string() }),
 });
 const bookmark = z.object({ question_id: z.string(), note: z.string().nullable() });
+const timeAttempt = z.object({
+  id: z.string(),
+  time_taken_sec: z.number(),
+  responses_json: z.record(z.string(), z.object({ t: z.number() })),
+  submitted_at: z.string(),
+  mock_tests: z.object({ title_en: z.string(), title_hi: z.string() }),
+});
+type ProfileRow = z.infer<typeof profilePatchSchema>;
+type DashboardCatalogData = Awaited<ReturnType<typeof loadDashboardCatalog>>;
 
 export const DASHBOARD_VIEW_ROUTES = {
   dashboard: ROUTES.dashboard,
   tests: ROUTES.dashboardTests,
-  weakChapters: ROUTES.weakChapters,
+  progress: ROUTES.dashboardProgress,
   bookmarks: ROUTES.bookmarks,
   settings: ROUTES.settings,
 } as const;
@@ -97,7 +128,7 @@ function toClientAttempt(row: AttemptRow & { delta: number | null }, examSlug: s
   };
 }
 
-function sectionLabels(rows: readonly AttemptRow[], catalog: Awaited<ReturnType<typeof loadDashboardCatalog>>) {
+function sectionLabels(rows: readonly AttemptRow[], catalog: DashboardCatalogData) {
   const perExamSection = new Map<string, { code: string; nameEn: string; nameHi: string; attempted: number }>();
   for (const row of rows) {
     for (const entry of row.chapter_summary_json) {
@@ -119,6 +150,63 @@ function sectionLabels(rows: readonly AttemptRow[], catalog: Awaited<ReturnType<
   return bestByCode;
 }
 
+function subjectRows(rows: readonly AttemptRow[], catalog: DashboardCatalogData): ProgressSubject[] {
+  const labels = sectionLabels(rows, catalog);
+  return subjectAccuracy(
+    rows.flatMap((row) =>
+      row.chapter_summary_json.map((entry) => ({
+        sectionCode: entry.sectionCode,
+        right: entry.right,
+        attempted: entry.attempted,
+      })),
+    ),
+  )
+    .sort((a, b) => a.sectionCode.localeCompare(b.sectionCode) || b.attempted - a.attempted)
+    .map((row) => {
+      const label = labels.get(row.sectionCode);
+      return {
+        code: row.sectionCode,
+        nameEn: label?.nameEn ?? null,
+        nameHi: label?.nameHi ?? null,
+        right: row.right,
+        attempted: row.attempted,
+        accuracy: row.accuracy,
+      };
+    });
+}
+
+async function coverageFor(
+  rows: readonly AttemptRow[],
+  catalog: DashboardCatalogData,
+  profile: ProfileRow,
+): Promise<{ targetExam: ProgressTargetExam | null; coverage: ProgressCoverage | null }> {
+  const hub = profile.target_exam_slug
+    ? EXAM_HUBS.find((exam) => exam.id === profile.target_exam_slug)
+    : undefined;
+  const targetExam = hub ? { slug: hub.id, name: hub.name } : null;
+  let coverage: ProgressCoverage | null = null;
+  if (targetExam) {
+    const counts = (await getExamPublishedCounts())[targetExam.slug];
+    const published = (counts?.mocks ?? 0) + (counts?.shifts ?? 0);
+    const attemptedSlugs = rows
+      .filter(
+        (row) =>
+          publicExamSlug(catalog.examSlugById.get(row.mock_tests.exam_id) ?? '', row.mock_tests.slug) ===
+          targetExam.slug,
+      )
+      .map((row) => row.mock_tests.slug);
+    const percent = coveragePercent(attemptedSlugs, published);
+    if (percent !== null) {
+      coverage = {
+        attempted: new Set(attemptedSlugs.map(baseTestSlug)).size,
+        published,
+        percent,
+      };
+    }
+  }
+  return { targetExam, coverage };
+}
+
 async function readRows<T>(
   schema: z.ZodType<T>,
   query: (start: number, end: number) => PromiseLike<{ data: unknown; error: unknown }>,
@@ -133,9 +221,11 @@ async function readRows<T>(
   }
 }
 
-export async function loadDashboard(view: DashboardView) {
+export async function loadDashboard(view: DashboardView, progressTab?: string | string[]) {
   const auth = await requireUser();
-  if (!auth.ok) redirect(ROUTES.login + '?next=' + encodeURIComponent(DASHBOARD_VIEW_ROUTES[view]));
+  const viewHref =
+    view === 'progress' ? progressTabHref(resolveProgressTab(progressTab)) : DASHBOARD_VIEW_ROUTES[view];
+  if (!auth.ok) redirect(ROUTES.login + '?next=' + encodeURIComponent(viewHref));
   const { supabase, user } = auth;
   const { data, error } = await supabase
     .from('profiles')
@@ -177,52 +267,8 @@ export async function loadDashboard(view: DashboardView) {
       const now = new Date().toISOString();
       const days = rows.map((row) => istDate(row.submitted_at));
       const cutoff = Date.now() - 7 * 86_400_000;
-      const labels = sectionLabels(rows, catalog);
-      const subjects = subjectAccuracy(
-        rows.flatMap((row) =>
-          row.chapter_summary_json.map((entry) => ({
-            sectionCode: entry.sectionCode,
-            right: entry.right,
-            attempted: entry.attempted,
-          })),
-        ),
-      )
-        .sort((a, b) => a.sectionCode.localeCompare(b.sectionCode) || b.attempted - a.attempted)
-        .map((row) => {
-          const label = labels.get(row.sectionCode);
-          return {
-            code: row.sectionCode,
-            nameEn: label?.nameEn ?? null,
-            nameHi: label?.nameHi ?? null,
-            attempted: row.attempted,
-            accuracy: row.accuracy,
-          };
-        });
-
-      const hub = profile.target_exam_slug
-        ? EXAM_HUBS.find((exam) => exam.id === profile.target_exam_slug)
-        : undefined;
-      const targetExam = hub ? { slug: hub.id, name: hub.name } : null;
-      let coverage: { attempted: number; published: number; percent: number } | null = null;
-      if (targetExam) {
-        const counts = (await getExamPublishedCounts())[targetExam.slug];
-        const published = (counts?.mocks ?? 0) + (counts?.shifts ?? 0);
-        const attemptedSlugs = rows
-          .filter(
-            (row) =>
-              publicExamSlug(catalog.examSlugById.get(row.mock_tests.exam_id) ?? '', row.mock_tests.slug) ===
-              targetExam.slug,
-          )
-          .map((row) => row.mock_tests.slug);
-        const percent = coveragePercent(attemptedSlugs, published);
-        if (percent !== null) {
-          coverage = {
-            attempted: new Set(attemptedSlugs.map(baseTestSlug)).size,
-            published,
-            percent,
-          };
-        }
-      }
+      const subjects = subjectRows(rows, catalog);
+      const { targetExam, coverage } = await coverageFor(rows, catalog, profile);
 
       return {
         view,
@@ -262,17 +308,114 @@ export async function loadDashboard(view: DashboardView) {
           .map((row) => toClientAttempt(row, catalog.examSlugById.get(row.mock_tests.exam_id))),
       } as const;
     }
-    case 'weakChapters': {
-      const rows = await readRows(chapter, (start, end) =>
-        supabase
-          .from('user_chapter_stats')
-          .select('chapter_id,attempted,wrong,unattempted,chapters!inner(name_en,name_hi)')
-          .eq('user_id', user.id)
-          .gte('attempted', 5)
-          .order('chapter_id')
-          .range(start, end),
-      );
-      return { view, profile, chapters: rankChapters(rows) } as const;
+    case 'progress': {
+      const tab = resolveProgressTab(progressTab);
+      switch (tab) {
+        case 'overview': {
+          const rows = await readAttempts();
+          const catalog = await loadDashboardCatalog();
+          const accuracies = rows.map((row) => row.accuracy);
+          const subjects = subjectRows(rows, catalog);
+          const { targetExam, coverage } = await coverageFor(rows, catalog, profile);
+          const metrics: ProgressMetrics = {
+            count: rows.length,
+            avgAccuracy: averageAccuracy(accuracies, accuracies.length),
+            bestAccuracy: accuracies.length ? Math.round(Math.max(...accuracies) * 10) / 10 : null,
+            improvement: accuracyImprovement(rows.slice().reverse().map((row) => row.accuracy)),
+          };
+          const trend: ProgressTrendPoint[] = rows
+            .slice(0, 10)
+            .reverse()
+            .map((row) => ({
+              id: row.id,
+              accuracy: row.accuracy,
+              titleEn: row.mock_tests.title_en,
+              titleHi: row.mock_tests.title_hi,
+              submittedAt: row.submitted_at,
+            }));
+          return {
+            view,
+            profile,
+            tab: 'overview',
+            metrics,
+            trend,
+            subjects,
+            overall: overallAccuracy(subjects),
+            targetExam,
+            coverage,
+          } as const;
+        }
+        case 'subject-wise': {
+          const rows = await readAttempts();
+          const catalog = await loadDashboardCatalog();
+          const chapterRows = await readRows(chapter, (start, end) =>
+            supabase
+              .from('user_chapter_stats')
+              .select('chapter_id,attempted,correct,wrong,unattempted,chapters!inner(name_en,name_hi)')
+              .eq('user_id', user.id)
+              .gte('attempted', 5)
+              .order('chapter_id')
+              .range(start, end),
+          );
+          return {
+            view,
+            profile,
+            tab,
+            subjects: subjectRows(rows, catalog),
+            chapters: rankChapters(chapterRows),
+          } as const;
+        }
+        case 'test-history': {
+          const rows = await readAttempts();
+          const catalog = await loadDashboardCatalog();
+          return {
+            view,
+            profile,
+            tab,
+            attempts: compareAttempts(rows).map((row) =>
+              toClientAttempt(row, catalog.examSlugById.get(row.mock_tests.exam_id)),
+            ),
+          } as const;
+        }
+        case 'time-analysis': {
+          const rows = await readRows(timeAttempt, (start, end) =>
+            supabase
+              .from('test_attempts')
+              .select('id,time_taken_sec,responses_json,submitted_at,mock_tests!inner(title_en,title_hi)')
+              .eq('user_id', user.id)
+              .order('submitted_at', { ascending: false })
+              .order('attempt_no', { ascending: false })
+              .order('id')
+              .range(start, end),
+          );
+          const times = rows.flatMap((row) => Object.values(row.responses_json).map((entry) => entry.t));
+          const totalTimeSec = rows.reduce((sum, row) => sum + row.time_taken_sec, 0);
+          const summary: TimeSummary = {
+            totalTimeSec,
+            avgPerTestSec: rows.length ? totalTimeSec / rows.length : null,
+            avgPerQuestionSec: times.length
+              ? times.reduce((sum, value) => sum + value, 0) / times.length
+              : null,
+            totalQuestions: times.length,
+          };
+          const perAttempt: TimeAttempt[] = rows.slice(0, 10).map((row) => {
+            const entries = Object.values(row.responses_json);
+            return {
+              id: row.id,
+              titleEn: row.mock_tests.title_en,
+              titleHi: row.mock_tests.title_hi,
+              submittedAt: row.submitted_at,
+              timeTakenSec: row.time_taken_sec,
+              questionCount: entries.length,
+              avgSecPerQuestion: entries.length
+                ? entries.reduce((sum, entry) => sum + entry.t, 0) / entries.length
+                : null,
+            };
+          });
+          const pace: PaceBucket[] = paceBuckets(times);
+          return { view, profile, tab, summary, perAttempt, pace } as const;
+        }
+      }
     }
     case 'bookmarks': {
       const rows = await readRows(bookmark, (start, end) =>
@@ -285,9 +428,11 @@ export async function loadDashboard(view: DashboardView) {
           .range(start, end),
       );
       // Questions have no client read policy. Only project public content for RLS-selected IDs.
-      const content = rows.length
-        ? await withDb((db) =>
-            db
+      const { content, papers } = rows.length
+        ? await withDb(async (db) => {
+            const ids = rows.map((row) => row.question_id);
+            // Sequential queries: max:1 Supavisor connections must not pipeline.
+            const questionRows = await db
               .select({
                 id: questions.id,
                 textEn: questions.textEn,
@@ -299,23 +444,49 @@ export async function loadDashboard(view: DashboardView) {
                 imageUrl: questions.imageUrl,
               })
               .from(questions)
-              .where(
-                and(
-                  eq(questions.status, 'published'),
-                  inArray(
-                    questions.id,
-                    rows.map((row) => row.question_id),
-                  ),
-                ),
-              ),
-          )
-        : [];
-      const byId = new Map(content.map((q) => [q.id, q]));
-      return {
-        view,
-        profile,
-        bookmarks: rows.map((row) => ({ ...row, question: byId.get(row.question_id) })),
-      } as const;
+              .where(and(eq(questions.status, 'published'), inArray(questions.id, ids)));
+            const paperRows = await db
+              .select({
+                questionId: mockTestQuestions.questionId,
+                kind: mockTests.kind,
+                testSlug: mockTests.slug,
+                position: mockTestQuestions.position,
+                sectionCode: examSections.code,
+                sectionNameEn: examSections.nameEn,
+                sectionNameHi: examSections.nameHi,
+                testTitleEn: mockTests.titleEn,
+                testTitleHi: mockTests.titleHi,
+              })
+              .from(mockTestQuestions)
+              .innerJoin(mockTests, eq(mockTestQuestions.testId, mockTests.id))
+              .innerJoin(examSections, eq(mockTestQuestions.sectionId, examSections.id))
+              .where(and(eq(mockTests.isPublished, true), inArray(mockTestQuestions.questionId, ids)));
+            return { content: questionRows, papers: paperRows };
+          })
+        : { content: [], papers: [] };
+      const pickedPapers = pickBookmarkPapers(papers);
+      const byId = new Map<string, BookmarkQuestion>(content.map((question) => [question.id, question]));
+      const bookmarks: ClientBookmark[] = rows.map((row) => {
+        const link = pickedPapers.get(row.question_id);
+        const paper: BookmarkPaper | null = link
+          ? {
+              qNo: link.position,
+              subjectCode: link.sectionCode,
+              subjectNameEn: link.sectionNameEn,
+              subjectNameHi: link.sectionNameHi,
+              testSlug: link.testSlug,
+              testTitleEn: link.testTitleEn,
+              testTitleHi: link.testTitleHi,
+            }
+          : null;
+        return {
+          question_id: row.question_id,
+          note: row.note,
+          question: byId.get(row.question_id) ?? null,
+          paper,
+        };
+      });
+      return { view, profile, bookmarks } as const;
     }
   }
 }

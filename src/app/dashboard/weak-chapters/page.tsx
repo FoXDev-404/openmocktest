@@ -1,5 +1,6 @@
-import { Dashboard } from '@/components/dashboard/Dashboard';
-import { loadDashboard } from '@/server/dashboard-pages';
-export default async function Page() {
-  return <Dashboard data={await loadDashboard('weakChapters')} />;
+import { redirect } from 'next/navigation';
+import { progressTabHref } from '@/lib/dashboard-progress';
+
+export default function Page(): never {
+  redirect(progressTabHref('subject-wise'));
 }
