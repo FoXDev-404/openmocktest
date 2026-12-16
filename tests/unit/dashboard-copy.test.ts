@@ -60,6 +60,28 @@ const newKeys = [
   'noMatchingBookmarks',
   'clearFilters',
   'bookmarkPreview',
+  'profileSettingsTitle',
+  'profileSettingsIntro',
+  'profile',
+  'profileTabs',
+  'examPreferences',
+  'notifications',
+  'appearance',
+  'editProfile',
+  'fullName',
+  'emailAddress',
+  'emailNote',
+  'saveChanges',
+  'memberSince',
+  'profileRoleStudent',
+  'profileRoleAdmin',
+  'notificationsEmpty',
+  'appearanceTheme',
+  'appearanceIntro',
+  'themeSystem',
+  'themeLight',
+  'themeDark',
+  'appearanceLanguageNote',
 ] as const;
 
 describe('dashboard copy', () => {
@@ -78,5 +100,8 @@ describe('dashboard copy', () => {
     expect(dashboardCopy.en.testsAttempted).toBe('Tests Attempted');
     expect(dashboardCopy.en.bestAccuracy).toBe('Best Accuracy');
     expect(dashboardCopy.en.subjectAccuracy).toBe('Subject-wise Accuracy');
+    expect(dashboardCopy.en.target_exam_slug).toBe('Target Exam');
+    expect(dashboardCopy.en.preferred_lang).toBe('Preferred Language');
+    expect(dashboardCopy.en.profileSettingsTitle).toBe('Profile & Settings');
   });
 });
