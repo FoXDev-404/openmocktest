@@ -9,6 +9,7 @@ import {
   ScrollText,
   Settings,
   TrendingUp,
+  UserRound,
 } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 import { dashboardCopy } from '@/lib/i18n';
@@ -35,6 +36,7 @@ const ACTIVE_HREF: Record<DashboardData['view'], string> = {
   tests: ROUTES.dashboardTests,
   progress: ROUTES.dashboardProgress,
   bookmarks: ROUTES.bookmarks,
+  profile: ROUTES.dashboardProfile,
   settings: ROUTES.settings,
 };
 
@@ -48,6 +50,7 @@ export function DashboardSidebar({ lang, userName, view }: Props) {
     { href: ROUTES.bookmarks, label: c.bookmarks, icon: Bookmark },
     { href: ROUTES.rrbNtpcGraduatePyq, label: c.pyqs, icon: ScrollText },
     { href: ROUTES.dashboardProgress, label: c.reports, icon: TrendingUp },
+    { href: ROUTES.dashboardProfile, label: c.profile, icon: UserRound },
     { href: ROUTES.settings, label: c.settings, icon: Settings },
   ];
   const mobileItems = [
@@ -55,6 +58,7 @@ export function DashboardSidebar({ lang, userName, view }: Props) {
     { href: ROUTES.dashboardTests, label: c.myTests },
     { href: ROUTES.bookmarks, label: c.bookmarks },
     { href: ROUTES.dashboardProgress, label: c.reports },
+    { href: ROUTES.dashboardProfile, label: c.profile },
     { href: ROUTES.settings, label: c.settings },
   ];
   return (

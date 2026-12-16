@@ -13,6 +13,7 @@ import {
 import { ROUTES } from '@/config/routes';
 import { progressTabHref } from '@/lib/dashboard-progress';
 import { dashboardCopy } from '@/lib/i18n';
+import { profileTabHref } from '@/lib/profile';
 import type { DashboardData } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
 import { AttemptsTable } from './AttemptsTable';
@@ -126,7 +127,7 @@ export function Overview({ data, lang }: { data: OverviewData; lang: Lang }) {
             )}
           </div>
           <Link
-            href={ROUTES.settings}
+            href={profileTabHref('exam-preferences')}
             className="site-button-secondary inline-flex min-h-[44px] items-center px-4 text-sm font-bold"
           >
             {data.targetExam ? c.changeExam : c.chooseExam}

@@ -32,6 +32,12 @@ import {
   type TimeSummary,
 } from '@/lib/dashboard-progress';
 import {
+  profileTabHref,
+  resolveProfileTab,
+  type ProfileSettingsProfile,
+  type ProfileTab,
+} from '@/lib/profile';
+import {
   pickBookmarkPapers,
   type BookmarkPaper,
   type BookmarkQuestion,
@@ -41,7 +47,6 @@ import { requireUser } from './auth';
 import { getExamPublishedCounts } from './catalog';
 import { loadDashboardCatalog } from './dashboard-catalog';
 import { withDb } from './http';
-import { profilePatchSchema } from './user-data';
 
 const attempt = z.object({
   id: z.string(),
@@ -85,7 +90,17 @@ const timeAttempt = z.object({
   submitted_at: z.string(),
   mock_tests: z.object({ title_en: z.string(), title_hi: z.string() }),
 });
-type ProfileRow = z.infer<typeof profilePatchSchema>;
+const profileRowSchema = z.object({
+  display_name: z.string().nullable(),
+  state: z.string().nullable(),
+  category: z.enum(['UR', 'OBC', 'EWS', 'SC', 'ST']).nullable(),
+  target_exam_slug: z.string().nullable(),
+  preferred_lang: z.enum(['en', 'hi']),
+  part_d_choice: z.enum(['hindi', 'english']).nullable(),
+  created_at: z.iso.datetime({ offset: true }),
+  role: z.enum(['user', 'admin']),
+});
+type ProfileRow = ProfileSettingsProfile;
 type DashboardCatalogData = Awaited<ReturnType<typeof loadDashboardCatalog>>;
 
 export const DASHBOARD_VIEW_ROUTES = {
@@ -93,6 +108,7 @@ export const DASHBOARD_VIEW_ROUTES = {
   tests: ROUTES.dashboardTests,
   progress: ROUTES.dashboardProgress,
   bookmarks: ROUTES.bookmarks,
+  profile: ROUTES.dashboardProfile,
   settings: ROUTES.settings,
 } as const;
 export type DashboardView = keyof typeof DASHBOARD_VIEW_ROUTES;
@@ -221,19 +237,31 @@ async function readRows<T>(
   }
 }
 
-export async function loadDashboard(view: DashboardView, progressTab?: string | string[]) {
+export async function loadDashboard(view: DashboardView, rawTab?: string | string[]) {
   const auth = await requireUser();
   const viewHref =
-    view === 'progress' ? progressTabHref(resolveProgressTab(progressTab)) : DASHBOARD_VIEW_ROUTES[view];
+    view === 'progress'
+      ? progressTabHref(resolveProgressTab(rawTab))
+      : view === 'profile'
+        ? profileTabHref(resolveProfileTab(rawTab, 'profile'), ROUTES.dashboardProfile, 'profile')
+        : view === 'settings'
+          ? profileTabHref(
+              resolveProfileTab(rawTab, 'exam-preferences'),
+              ROUTES.settings,
+              'exam-preferences',
+            )
+          : DASHBOARD_VIEW_ROUTES[view];
   if (!auth.ok) redirect(ROUTES.login + '?next=' + encodeURIComponent(viewHref));
   const { supabase, user } = auth;
   const { data, error } = await supabase
     .from('profiles')
-    .select('display_name,state,category,target_exam_slug,preferred_lang,part_d_choice')
+    .select(
+      'display_name,state,category,target_exam_slug,preferred_lang,part_d_choice,created_at,role',
+    )
     .eq('id', user.id)
     .single();
   if (error) throw new Error('Profile unavailable');
-  const profile = profilePatchSchema.parse(data);
+  const profile = profileRowSchema.parse(data);
   const readAttempts = () =>
     readRows(attempt, (start, end) =>
       supabase
@@ -248,8 +276,17 @@ export async function loadDashboard(view: DashboardView, progressTab?: string | 
         .range(start, end),
     );
   switch (view) {
-    case 'settings':
-      return { view, profile } as const;
+    case 'profile':
+    case 'settings': {
+      const defaultTab: ProfileTab = view === 'profile' ? 'profile' : 'exam-preferences';
+      const tab = resolveProfileTab(rawTab, defaultTab);
+      const { count, error: countError } = await supabase
+        .from('test_attempts')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id);
+      if (countError) throw new Error('Attempt count unavailable');
+      return { view, profile, tab, attemptCount: count ?? 0, email: user.email ?? null } as const;
+    }
     case 'tests': {
       const rows = await readAttempts();
       const catalog = await loadDashboardCatalog();
@@ -309,7 +346,7 @@ export async function loadDashboard(view: DashboardView, progressTab?: string | 
       } as const;
     }
     case 'progress': {
-      const tab = resolveProgressTab(progressTab);
+      const tab = resolveProgressTab(rawTab);
       switch (tab) {
         case 'overview': {
           const rows = await readAttempts();

@@ -1,10 +1,8 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
-import { EXAM_HUBS } from '@/config/exams';
-import { API_ROUTES, ROUTES } from '@/config/routes';
+import { ROUTES } from '@/config/routes';
 import { dashboardCopy } from '@/lib/i18n';
 import type { DashboardData } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
@@ -12,124 +10,8 @@ import { AttemptsTable } from './AttemptsTable';
 import { BookmarksView } from './BookmarksView';
 import { DashboardSidebar } from './DashboardSidebar';
 import { Overview } from './Overview';
+import { ProfileSettings } from './ProfileSettings';
 import { Progress } from './Progress';
-
-const card = 'site-card overflow-hidden p-5 space-y-4';
-const field = 'block w-full mt-1.5 site-field p-2.5 font-normal';
-const button = 'site-button px-5 py-2.5 text-sm font-bold disabled:opacity-50';
-
-function useSave(lang: Lang) {
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<'saved' | 'error' | null>(null);
-  async function save(url: string, method: string, body: object) {
-    setBusy(true);
-    setMessage(null);
-    try {
-      const response = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (!response.ok || !(await response.json()).ok) throw new Error();
-      if (method === 'DELETE') {
-        window.location.replace(ROUTES.home);
-        return;
-      }
-      setMessage('saved');
-      router.refresh();
-    } catch {
-      setMessage('error');
-    } finally {
-      setBusy(false);
-    }
-  }
-  return {
-    busy,
-    save,
-    status: (
-      <span className="text-sm font-semibold" role="status">
-        {message && dashboardCopy[lang][message]}
-      </span>
-    ),
-  };
-}
-
-function Settings({ profile, lang }: { profile: DashboardData['profile']; lang: Lang }) {
-  const c = dashboardCopy[lang];
-  const { busy, save, status } = useSave(lang);
-  const choices = {
-    category: ['UR', 'OBC', 'EWS', 'SC', 'ST'].map((value) => [value, value]),
-    target_exam_slug: EXAM_HUBS.map((exam) => [exam.id, exam.name]),
-    preferred_lang: [
-      ['en', c.english],
-      ['hi', c.hindi],
-    ],
-    part_d_choice: [
-      ['english', c.english],
-      ['hindi', c.hindi],
-    ],
-  };
-  return (
-    <section className={card}>
-      <form
-        className="grid sm:grid-cols-2 gap-5 text-sm font-bold"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const body = Object.fromEntries(
-            Array.from(new FormData(event.currentTarget), ([key, value]) => [
-              key,
-              String(value).trim() || null,
-            ]),
-          );
-          void save(API_ROUTES.profile, 'PATCH', body);
-        }}
-      >
-        {(['display_name', 'state'] as const).map((name) => (
-          <label key={name}>
-            {c[name]}
-            <input
-              className={field}
-              name={name}
-              maxLength={name === 'state' ? 60 : 80}
-              defaultValue={profile[name] ?? ''}
-            />
-          </label>
-        ))}
-        {(Object.keys(choices) as (keyof typeof choices)[]).map((name) => (
-          <label key={name}>
-            {c[name]}
-            <select className={field} name={name} defaultValue={profile[name] ?? ''}>
-              {name !== 'preferred_lang' && <option value="">—</option>}
-              {choices[name].map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-        <div>
-          <button disabled={busy} className={button}>
-            {c.save}
-          </button>{' '}
-          {status}
-        </div>
-      </form>
-      <div className="border-t pt-4">
-        <button
-          disabled={busy}
-          className="text-rose-700 font-bold hover:underline"
-          onClick={() => {
-            if (window.confirm(c.confirm)) void save(API_ROUTES.profile, 'DELETE', { confirm: true });
-          }}
-        >
-          {c.deleteAccount}
-        </button>
-      </div>
-    </section>
-  );
-}
 
 export function Dashboard({ data }: { data: DashboardData }) {
   const [override, setLang] = useState<Lang>();
@@ -142,7 +24,6 @@ export function Dashboard({ data }: { data: DashboardData }) {
   }, [lang]);
   const c = dashboardCopy[lang];
   const userName = data.profile.display_name?.trim() || c.personalWorkspace;
-  const viewHeading = data.view === 'settings' ? c.settings : c.myTests;
   return (
     <div lang={lang} className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <ResultHeader
@@ -167,11 +48,17 @@ export function Dashboard({ data }: { data: DashboardData }) {
             )}
             {data.view === 'bookmarks' && <BookmarksView bookmarks={data.bookmarks} lang={lang} />}
             {data.view === 'progress' && <Progress data={data} lang={lang} />}
-            {data.view === 'settings' && (
-              <>
-                <h1 className="text-2xl font-extrabold text-slate-900">{viewHeading}</h1>
-                <Settings lang={lang} profile={data.profile} />
-              </>
+            {(data.view === 'profile' || data.view === 'settings') && (
+              <ProfileSettings
+                profile={data.profile}
+                tab={data.tab}
+                attemptCount={data.attemptCount}
+                email={data.email}
+                base={data.view === 'profile' ? ROUTES.dashboardProfile : ROUTES.settings}
+                defaultTab={data.view === 'profile' ? 'profile' : 'exam-preferences'}
+                lang={lang}
+                onLangChange={setLang}
+              />
             )}
           </div>
         </div>
