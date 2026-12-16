@@ -12,14 +12,17 @@ Unlogged deviations are bugs.
 
 ## Sign-in page — no mockup (16 December 2026)
 
-There is no sign-in mockup in `design/`. The page uses the home/result design tokens (`--site-navy`, `--site-brand`, `.site-card`, `.site-button`, `.site-button-secondary`, Plus Jakarta Sans), so its parity is checked by browser tests rather than against a mockup file.
+There is no sign-in mockup in `design/`. The page uses the home/result design tokens (`--site-navy`, `--site-brand`, `.site-button`, `.site-button-secondary`, Plus Jakarta Sans), so its parity is checked by browser tests rather than against a mockup file.
 
 | File / Target | Deviation | Reason |
 |---|---|---|
 | `src/app/login/LoginForm.tsx` | Replaced the single 384 px card with a split panel: a navy benefit panel (`#login-panel`) and a centred sign-in card (`#sign-in`). No mockup exists for either state. | The owner asked for a "badhiya" sign-in page on 16 December 2026 and chose the split-panel direction. |
-| `src/lib/login.ts` + `#login-guest` | The guest action is now a full-width secondary button instead of a text link, and it resolves through `guestHrefFor`: `/dashboard/*`, `/login*` and off-site `next` values fall back to `/`. | The previous text link sent guests back to the protected route they came from, which middleware redirected to `/login/` again — a dead end. |
+| `src/app/login/LoginForm.tsx` | The panel's decorative glow is two inline CSS radial gradients (`#1d4ed8`, `#0284c7`) at `opacity-40` inside an `aria-hidden` layer. The card itself is `bg-white` + `border-slate-200` + `shadow-xl` rather than `.site-card`, and its content is vertically centred from `lg`. | There is no mockup to copy a decoration from; the gradients are brand blues that only appear on this panel, so a token would have a single consumer. The card uses plain utilities because `.site-card` adds padding the two-column layout has to undo. |
+| `src/app/login/LoginForm.tsx` | The four benefits are one column below `sm` and two columns from `sm`; the design note said two columns on mobile. | Four two-line Hindi labels in two 150 px columns at 360 px would wrap to five or six lines each and push the sign-in card below the fold. One column keeps the card reachable. |
+| `src/lib/login.ts` + `#login-guest` | The guest action is now a full-width secondary button instead of a text link, and it resolves through `guestHrefFor`: `/dashboard`, `/dashboard/*`, `/login`, `/login?…` and off-site `next` values fall back to `/`. | The previous text link sent guests back to the protected route they came from, which middleware redirected to `/login/` again — a dead end. |
 | `src/app/login/page.tsx` | A signed-in visitor is redirected to `safeNext(next)` (or `/` when `next` points at `/login`). | Showing a sign-in form to someone who already has a session is a dead end; the redirect rides on the existing `serverClient()` session read and fails open if Supabase is unreachable. |
 | `src/lib/i18n.ts` | Added nine EN/HI keys (`loginPanel*`, `loginBenefit*`, `loginTrust`, `loginGuestNote`). | New copy; existing `loginHelp`, `loginGoogle`, `loginBusy`, `loginError`, `loginGuest` and `navSignIn` are reused unchanged. |
+| `src/app/login/LoginForm.tsx` | The panel kicker's `uppercase tracking-[0.18em]` applies to English only; the panel title is a `<p id="login-panel-title">` rather than an `h2`. | Devanagari has no letter case, and 0.18em tracking separates matras. The page keeps one `h1` (`#login-title`) and a document order that no longer reads `h2` before `h1`. |
 
 ## CBT chapter practice and readability
 
@@ -36,7 +39,7 @@ There is no sign-in mockup in `design/`. The page uses the home/result design to
 
 | Page | Deviation | Reason |
 |---|---|---|
-| `/login/` | No mockup. The Google button, guest link, and retry message use a compact card with the result page's navy accent stripe, typography, and borders. Login-specific copy is in the EN/HI dictionary. | Step 5 adds an optional sign-in flow. |
+| `/login/` | No mockup. Superseded on 16 December 2026 by the split-panel sign-in page above, which replaced the compact card and its navy accent stripe; login-specific copy is still in the EN/HI dictionary. | Step 5 adds an optional sign-in flow. |
 | Login navigation and footer | The Sign In link points to the form. Navigation uses the result header's mobile menu and language switcher. The footer lists the configured exam hubs and omits the example result route. | The login page serves all exams. Exam-specific highlights and the sample scorecard URL belong to the result mockup. |
 
 ## Step 1 — design tokens

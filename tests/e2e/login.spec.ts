@@ -40,13 +40,33 @@ test.describe('login page', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test('translates the whole page to Hindi', async ({ page }) => {
-    await page.goto(ROUTES.login);
+  test('translates the whole page to Hindi at 360px without overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${ROUTES.login}?next=${encodeURIComponent(ROUTES.dashboard)}`);
     await page.locator('#lang-btn-hi').click();
 
     await expect(page.locator('#login-title')).toHaveText('साइन इन');
     await expect(page.locator('#login-panel')).toContainText('आपकी पूरी तैयारी, एक जगह।');
+    await expect(page.locator('#login-panel')).toContainText('साइन इन करना वैकल्पिक है।');
+    for (const benefit of [
+      'सेव किया गया टेस्ट रिकॉर्ड',
+      'गेस्ट टेस्ट आपके अकाउंट में सिंक होते हैं',
+      'दोबारा प्रयास की तुलना',
+      'अपने नोट्स के साथ बुकमार्क',
+      'बिना OTP • कोई स्पैम कॉल नहीं • सिर्फ़ Google साइन-इन',
+    ]) {
+      await expect(page.locator('#login-panel')).toContainText(benefit);
+    }
     await expect(page.locator('#login-guest')).toContainText('अतिथि के रूप में जारी रखें');
+    await expect(page.locator('#login-guest')).toHaveAttribute('href', ROUTES.home);
+    await expect(page.locator('#login-guest-note')).toContainText(
+      'साइन इन करने तक गेस्ट स्कोर इसी डिवाइस पर रहते हैं।',
+    );
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
   });
 
   test('shows a recoverable alert after a failed sign-in', async ({ page }) => {
@@ -61,5 +81,12 @@ test.describe('login page', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('#login-title')).toBeVisible();
     await expect(page.locator('#login-cta-google')).toBeVisible();
+
+    const brightness = await page.locator('#login-title').evaluate((el) => {
+      const parts = getComputedStyle(el).color.match(/\d+/g) ?? [];
+      const [r = 0, g = 0, b = 0] = parts.map(Number);
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    });
+    expect(brightness).toBeGreaterThan(0.7);
   });
 });

@@ -1,0 +1,78 @@
+import { describe, expect, it, vi } from 'vitest';
+
+const { redirectSpy, getUserSpy } = vi.hoisted(() => ({
+  redirectSpy: vi.fn((target: string): never => {
+    throw new Error(`NEXT_REDIRECT:${target}`);
+  }),
+  getUserSpy: vi.fn(),
+}));
+
+vi.mock('next/navigation', () => ({
+  redirect: (target: string) => redirectSpy(target),
+}));
+
+vi.mock('@/lib/supabase/server', () => ({
+  serverClient: async () => ({ auth: { getUser: getUserSpy } }),
+}));
+
+import LoginPage from '../../src/app/login/page';
+
+type Params = Record<string, string | string[] | undefined>;
+
+async function requestLogin(searchParams: Params) {
+  try {
+    const element = await LoginPage({ searchParams: Promise.resolve(searchParams) });
+    return {
+      redirectTo: null,
+      formProps: element.props as unknown as { next: string; callbackFailed: boolean },
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!message.startsWith('NEXT_REDIRECT:')) throw error;
+    return { redirectTo: message.slice('NEXT_REDIRECT:'.length), formProps: null };
+  }
+}
+
+function session(user: { id: string } | null) {
+  getUserSpy.mockResolvedValue({ data: { user }, error: null });
+}
+
+describe('login page wiring', () => {
+  it('shows the form to a signed-out visitor', async () => {
+    session(null);
+    const result = await requestLogin({ next: '/dashboard/' });
+    expect(result.redirectTo).toBeNull();
+    expect(result.formProps?.next).toBe('/dashboard/');
+  });
+
+  it('forwards a failure flag from the OAuth callback', async () => {
+    session(null);
+    const result = await requestLogin({ error: 'oauth' });
+    expect(result.formProps?.callbackFailed).toBe(true);
+  });
+
+  it('sends an already-signed-in visitor to the requested destination', async () => {
+    session({ id: 'user-1' });
+    expect((await requestLogin({ next: '/dashboard/' })).redirectTo).toBe('/dashboard/');
+    expect((await requestLogin({ next: '/result/demo/' })).redirectTo).toBe('/result/demo/');
+  });
+
+  it('never loops a signed-in visitor back to the login page', async () => {
+    session({ id: 'user-1' });
+    expect((await requestLogin({ next: '/login/?next=%2Fdashboard%2F' })).redirectTo).toBe('/');
+    expect((await requestLogin({ next: '/login' })).redirectTo).toBe('/');
+  });
+
+  it('drops an off-site destination for a signed-in visitor', async () => {
+    session({ id: 'user-1' });
+    expect((await requestLogin({ next: 'https://evil.example/' })).redirectTo).toBe('/');
+    expect((await requestLogin({ next: '//evil.example' })).redirectTo).toBe('/');
+  });
+
+  it('still renders the form when the session lookup throws', async () => {
+    getUserSpy.mockRejectedValue(new Error('auth unavailable'));
+    const result = await requestLogin({ next: '/dashboard/' });
+    expect(result.redirectTo).toBeNull();
+    expect(result.formProps?.next).toBe('/dashboard/');
+  });
+});

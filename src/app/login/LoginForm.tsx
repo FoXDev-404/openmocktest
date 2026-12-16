@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Bookmark, CloudUpload, History, TrendingUp } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BrandLockup } from '@/components/BrandLockup';
 import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
@@ -46,6 +46,11 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
   const [lang, setLang] = useState<Lang>('en');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(callbackFailed);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (failed) errorRef.current?.focus();
+  }, [failed]);
 
   async function signIn() {
     setBusy(true);
@@ -87,15 +92,19 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
             />
             <div className="relative">
               <BrandLockup size="compact" />
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300">
+              <p
+                className={`mt-6 text-[11px] font-bold text-blue-300 ${
+                  lang === 'en' ? 'uppercase tracking-[0.18em]' : ''
+                }`}
+              >
                 {t(lang, 'loginPanelKicker')}
               </p>
-              <h2
+              <p
                 id="login-panel-title"
                 className="mt-2 font-display text-2xl font-extrabold leading-tight sm:text-3xl"
               >
                 {t(lang, 'loginPanelTitle')}
-              </h2>
+              </p>
               <p className="mt-3 text-sm text-slate-300">{t(lang, 'loginPanelLead')}</p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {benefits.map(({ key, Icon }) => (
@@ -115,7 +124,11 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
             </div>
           </aside>
 
-          <section id="sign-in" aria-labelledby="login-title" className="p-6 sm:p-8 lg:p-10">
+          <section
+            id="sign-in"
+            aria-labelledby="login-title"
+            className="p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:p-10"
+          >
             <h1
               id="login-title"
               className="font-display text-2xl font-extrabold text-[var(--site-navy)]"
@@ -135,7 +148,13 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
               {t(lang, busy ? 'loginBusy' : 'loginGoogle')}
             </button>
             {failed && (
-              <p id="login-error" role="alert" className="mt-3 text-sm text-rose-700">
+              <p
+                id="login-error"
+                ref={errorRef}
+                role="alert"
+                tabIndex={-1}
+                className="mt-3 text-sm text-rose-700 focus:outline-none"
+              >
                 {t(lang, 'loginError')}
               </p>
             )}

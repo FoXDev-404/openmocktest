@@ -17,6 +17,12 @@ describe('signedInRedirectTarget', () => {
 
   it('never redirects a signed-in visitor back to the login page', async () => {
     expect(await signedInRedirectTarget('/login/?next=%2Fdashboard%2F', signedIn)).toBe(ROUTES.home);
+    expect(await signedInRedirectTarget('/login', signedIn)).toBe(ROUTES.home);
+    expect(await signedInRedirectTarget('/login?error=oauth', signedIn)).toBe(ROUTES.home);
+  });
+
+  it('keeps the destination query string for a signed-in visitor', async () => {
+    expect(await signedInRedirectTarget('/dashboard?tab=1', signedIn)).toBe('/dashboard?tab=1');
   });
 
   it('drops off-site destinations', async () => {

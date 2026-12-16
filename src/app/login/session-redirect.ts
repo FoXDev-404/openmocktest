@@ -1,4 +1,5 @@
 import { ROUTES } from '@/config/routes';
+import { withinPath } from '@/lib/next-path';
 import { safeNext } from '@/lib/safe-next';
 
 export type SessionLookup = () => Promise<{ user: unknown | null }>;
@@ -16,5 +17,5 @@ export async function signedInRedirectTarget(
   }
   if (!user) return null;
   const target = safeNext(next);
-  return target.startsWith(ROUTES.login) ? ROUTES.home : target;
+  return withinPath(target, ROUTES.login) ? ROUTES.home : target;
 }
