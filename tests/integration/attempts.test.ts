@@ -26,6 +26,7 @@ import {
   submitUserAttempt,
   syncUserAttempt,
 } from '@/server/attempts';
+import { buildDashboardReport } from '@/server/dashboard-report';
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL?.trim();
 
@@ -362,6 +363,43 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       .where(eq(userChapterStats.userId, userId));
     expect(stats).toMatchObject({ attempted: 1, correct: 1, wrong: 0, unattempted: 1 });
     expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId))).toHaveLength(0);
+  });
+
+  it('scopes portal report loading to the owner and rejects invalid attempt ids', async () => {
+    const submitted = await submitUserAttempt(
+      userId,
+      {
+        testSlug,
+        lang: 'en',
+        partD: null,
+        responses: {
+          [q1Id]: { sel: 0, t: 8, m: false },
+          [q2Id]: { sel: 1, t: 9, m: false },
+        },
+        timeTakenSec: 17,
+        clientAttemptUid: '20000000-0000-4000-8000-000000000009',
+      },
+      db,
+    );
+    expect(submitted.ok).toBe(true);
+    if (!submitted.ok) return;
+
+    const owner = await buildDashboardReport(userId, submitted.data.attemptId, db);
+    expect(owner).not.toBeNull();
+    expect(owner?.profile).toEqual({ display_name: 'Test Aspirant', preferred_lang: 'en' });
+    expect(owner?.report.attemptId).toBe(submitted.data.attemptId);
+    expect(owner?.report.result.score).toBe(1.75);
+    expect(owner?.report.result.percentile).toBeNull();
+    expect(owner?.report.test.slug).toBe(testSlug);
+    expect(owner?.report.sections.some((section) => section.code === 'A')).toBe(true);
+    expect(owner?.report.result.solutions).toHaveLength(2);
+    expect(owner?.report.result.solutions.map((question) => question.timeSpentSec)).toEqual([8, 9]);
+
+    expect(await buildDashboardReport(otherUserId, submitted.data.attemptId, db)).toBeNull();
+    expect(await buildDashboardReport(userId, 'not-a-uuid', db)).toBeNull();
+    expect(
+      await buildDashboardReport(userId, '99999999-9999-4999-8999-999999999999', db),
+    ).toBeNull();
   });
 
   it('serves /api/revision prompts without answer keys and grades selected options', async () => {
