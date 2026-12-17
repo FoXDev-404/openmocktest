@@ -4,7 +4,8 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { examSections, mockTestQuestions, mockTests, questions } from '@/db/schema';
 import { EXAM_HUBS } from '@/config/exams';
-import { ROUTES, resultPath, testPath } from '@/config/routes';
+import { ROUTES, reportPath, testPath } from '@/config/routes';
+import type { DashboardReportData } from './dashboard-report';
 import { compareAttempts, rankChapters } from '@/lib/dashboard';
 import {
   averageAccuracy,
@@ -137,7 +138,7 @@ function toClientAttempt(row: AttemptRow & { delta: number | null }, examSlug: s
     submitted_at: row.submitted_at,
     mock_tests: row.mock_tests,
     delta: row.delta,
-    resultHref: resultPath(row.mock_tests.slug) + '?attempt=' + encodeURIComponent(row.id),
+    resultHref: reportPath(row.id),
     retakeHref: resolvedExamSlug
       ? testPath({ examSlug: resolvedExamSlug, slug: row.mock_tests.slug, kind: row.mock_tests.kind })
       : null,
@@ -527,4 +528,4 @@ export async function loadDashboard(view: DashboardView, rawTab?: string | strin
     }
   }
 }
-export type DashboardData = Awaited<ReturnType<typeof loadDashboard>>;
+export type DashboardData = Awaited<ReturnType<typeof loadDashboard>> | DashboardReportData;

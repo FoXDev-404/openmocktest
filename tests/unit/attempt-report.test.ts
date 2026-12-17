@@ -88,13 +88,13 @@ describe('buildReportSubjects', () => {
       [solution('B', 0, 0), solution('B', 1, 0), solution('B', 2, 0)],
       sections,
     );
-    expect(third.subjects[0].accuracy).toBe(33.3);
+    expect(third.subjects[0]?.accuracy).toBe(33.3);
   });
 
   it('keeps unknown section codes after exam pattern sections and handles empty input', () => {
     const { subjects } = buildReportSubjects([solution('Q', 0, 0)], sections);
     expect(subjects).toHaveLength(1);
-    expect(subjects[0].nameEn).toBeNull();
+    expect(subjects[0]?.nameEn).toBeNull();
     expect(buildReportSubjects([], sections)).toEqual({ subjects: [], hasTiming: false });
   });
 
@@ -104,7 +104,7 @@ describe('buildReportSubjects', () => {
       sections,
     );
     expect(hasTiming).toBe(false);
-    expect(subjects[0].timeSpentSec).toBe(0);
+    expect(subjects[0]?.timeSpentSec).toBe(0);
   });
 });
 

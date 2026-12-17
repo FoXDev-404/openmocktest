@@ -8,6 +8,9 @@ import { ProgressOverview } from '@/components/dashboard/ProgressOverview';
 import { ProgressSubjects } from '@/components/dashboard/ProgressSubjects';
 import { ProgressTimeAnalysis } from '@/components/dashboard/ProgressTimeAnalysis';
 import { ProfileSettings } from '@/components/dashboard/ProfileSettings';
+import { ReportResultTab } from '@/components/dashboard/ReportResultTab';
+import { ReportSolutionsTab } from '@/components/dashboard/ReportSolutionsTab';
+import { ReportView } from '@/components/dashboard/ReportView';
 import { ScoreLineChart } from '@/components/dashboard/ScoreLineChart';
 import { SubjectDonut } from '@/components/dashboard/SubjectDonut';
 import { compareAttempts, rankChapters } from '@/lib/dashboard';
@@ -15,7 +18,15 @@ import { ROUTES } from '@/config/routes';
 import type { ProfileSettingsProfile, ProfileTab } from '@/lib/profile';
 import { paceBuckets, type ProgressSubject, type ProgressTrendPoint } from '@/lib/dashboard-progress';
 import type { BookmarkPaper, ClientBookmark } from '@/lib/bookmark-table';
-import { dashboardCopy } from '@/lib/i18n';
+import { dashboardCopy, t } from '@/lib/i18n';
+import type {
+  ChapterSummary,
+  ExamPatternSection,
+  SolutionQuestion,
+  SubmitAttemptResponse,
+  TestSummary,
+} from '@/types/domain';
+import type { DashboardReportData } from '@/server/dashboard-report';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
@@ -534,5 +545,371 @@ describe('ProfileSettings', () => {
     expect(html).toContain('सदस्य बने');
     expect(html).toContain('प्रोफ़ाइल संपादित करें');
     expect(html).toContain('बदलाव सहेजें');
+  });
+});
+
+
+const noop = () => undefined;
+
+const reportSections: ExamPatternSection[] = [
+  {
+    code: 'C',
+    subjectKey: 'gk',
+    nameEn: 'General Awareness',
+    nameHi: 'सामान्य जागरूकता',
+    topicsEn: '',
+    topicsHi: '',
+    questionCount: 10,
+    sortOrder: 1,
+  },
+  {
+    code: 'A',
+    subjectKey: 'reasoning',
+    nameEn: 'Reasoning',
+    nameHi: 'तर्कशक्ति',
+    topicsEn: '',
+    topicsHi: '',
+    questionCount: 10,
+    sortOrder: 2,
+  },
+  {
+    code: 'B',
+    subjectKey: 'maths',
+    nameEn: 'Quantitative Aptitude',
+    nameHi: 'मात्रात्मक योग्यता',
+    topicsEn: '',
+    topicsHi: '',
+    questionCount: 10,
+    sortOrder: 3,
+  },
+  {
+    code: 'D',
+    subjectKey: 'english',
+    nameEn: 'General English',
+    nameHi: 'सामान्य अंग्रेज़ी',
+    topicsEn: '',
+    topicsHi: '',
+    questionCount: 10,
+    sortOrder: 4,
+  },
+];
+
+const pattern: Record<string, { right: number; wrong: number; skipped: number; timeSec: number }> = {
+  C: { right: 9, wrong: 0, skipped: 1, timeSec: 1080 },
+  A: { right: 6, wrong: 2, skipped: 2, timeSec: 1260 },
+  B: { right: 7, wrong: 1, skipped: 2, timeSec: 1440 },
+  D: { right: 3, wrong: 4, skipped: 3, timeSec: 840 },
+};
+
+function buildSolutions(): SolutionQuestion[] {
+  const rows: SolutionQuestion[] = [];
+  let overall = 0;
+  for (const section of reportSections) {
+    const counts = pattern[section.code];
+    if (!counts) continue;
+    for (let index = 0; index < counts.right + counts.wrong + counts.skipped; index += 1) {
+      overall += 1;
+      const isRight = index < counts.right;
+      const isWrong = !isRight && index < counts.right + counts.wrong;
+      const chapterSlug = `chapter-${section.code.toLowerCase()}`;
+      rows.push({
+        id: `report-q-${overall}`,
+        externalId: `report-ext-${overall}`,
+        sectionCode: section.code,
+        textEn: `Question ${overall}`,
+        textHi: `प्रश्न ${overall}`,
+        optionsEn: ['Option A', 'Option B', 'Option C', 'Option D'],
+        optionsHi: ['विकल्प A', 'विकल्प B', 'विकल्प C', 'विकल्प D'],
+        passageEn: null,
+        passageHi: null,
+        imageUrl: null,
+        partDVariant: null,
+        selectedIndex: isRight ? 0 : isWrong ? 1 : null,
+        markedForReview: false,
+        timeSpentSec: index === 0 ? counts.timeSec : 0,
+        correctIndex: 0,
+        explanationEn: `<p>Explanation for <strong>question ${overall}</strong>.</p>`,
+        explanationHi: `<p>प्रश्न ${overall} का समाधान।</p>`,
+        chapterId: `chapter-id-${section.code}`,
+        chapterSlug,
+        chapterNameEn: section.nameEn,
+        chapterNameHi: section.nameHi,
+        links: overall === 1 ? { short: 'https://youtu.be/report-short' } : null,
+      });
+    }
+  }
+  return rows;
+}
+
+function buildChapters(): ChapterSummary[] {
+  return reportSections.map((section) => {
+    const counts = pattern[section.code];
+    if (!counts) throw new Error('Missing report pattern');
+    const attempted = counts.right + counts.wrong;
+    const accuracy = Math.round((counts.right * 10_000) / attempted) / 100;
+    const netMarks = Number((counts.right - counts.wrong / 3).toFixed(2));
+    return {
+      chapterId: `chapter-id-${section.code}`,
+      chapterSlug: `chapter-${section.code.toLowerCase()}`,
+      nameEn: section.nameEn,
+      nameHi: section.nameHi,
+      sectionCode: section.code,
+      total: 10,
+      attempted,
+      right: counts.right,
+      wrong: counts.wrong,
+      unattempted: counts.skipped,
+      maxMarks: 10,
+      netMarks,
+      accuracy,
+      status: accuracy >= 80 ? 'strong' : accuracy >= 65 ? 'average' : 'needs_focus',
+    };
+  });
+}
+
+const reportTest: TestSummary = {
+  slug: 'rrb-ntpc-graduate-2026-03-16-shift-1-en',
+  setSlug: '2026-03-16-shift-1',
+  examSlug: 'rrb-ntpc-graduate',
+  language: 'en',
+  examNameEn: 'RRB NTPC',
+  examNameHi: 'आरआरबी एनटीपीसी',
+  titleEn: 'RRB NTPC Graduate CBT-1 | 16 Mar 2026 | Shift 1 | English',
+  titleHi: 'आरआरबी एनटीपीसी स्नातक CBT-1 | 16 मार्च 2026 | शिफ्ट 1 | हिंदी',
+  kind: 'pyq_shift',
+  durationSec: 5400,
+  totalQuestions: 40,
+  totalMarks: 40,
+  marksCorrect: 1,
+  marksWrong: 1 / 3,
+  cutoff: null,
+  youtubeUrl: null,
+  sourceLabel: null,
+  startsAt: null,
+};
+
+function buildResult(): SubmitAttemptResponse {
+  return {
+    attemptId: '10000000-0000-4000-8000-000000000123',
+    attemptNo: 1,
+    submittedAt: '2026-03-16T04:54:00.000Z',
+    testSlug: reportTest.slug,
+    lang: 'en',
+    partD: null,
+    score: 22.67,
+    totalMarks: 40,
+    correct: 25,
+    wrong: 7,
+    attempted: 32,
+    unattempted: 8,
+    accuracy: 78.13,
+    chapters: buildChapters(),
+    scoreBand: 'mid',
+    timeTakenSec: 4620,
+    cutoff: null,
+    percentile: 92.4,
+    solutions: buildSolutions(),
+    chapterLinks: null,
+  };
+}
+
+function makeReportData(overrides: Partial<SubmitAttemptResponse> = {}): DashboardReportData {
+  const result = { ...buildResult(), ...overrides };
+  return {
+    view: 'report',
+    profile: { display_name: 'Rajpal Kumar', preferred_lang: 'en' },
+    report: {
+      attemptId: result.attemptId,
+      attemptNo: result.attemptNo,
+      submittedAt: result.submittedAt,
+      result,
+      test: reportTest,
+      sections: reportSections,
+      previews: { subjects: {} },
+    },
+  };
+}
+
+function renderResult(data: DashboardReportData, lang: 'en' | 'hi' = 'en') {
+  return renderToStaticMarkup(
+    createElement(ReportResultTab, {
+      report: data.report,
+      lang,
+      onReview: noop,
+      onToast: noop,
+    }),
+  );
+}
+
+describe('ReportView', () => {
+  it('renders the real title, attempt meta, completed pill, tabs and default Result & Analysis panel', () => {
+    const html = renderToStaticMarkup(
+      createElement(ReportView, { data: makeReportData(), lang: 'en' }),
+    );
+    expect(html).toContain('RRB NTPC Graduate CBT-1 | 16 Mar 2026 | Shift 1 | English');
+    expect(html).toContain('Attempted on:');
+    expect(html).toContain('16 Mar 2026, 10:24 am IST');
+    expect(html).toContain('Test Type: Previous Year Paper');
+    expect(html).toContain('Completed');
+    expect(html).toContain('role="tablist"');
+    expect(html).toContain('aria-label="Report sections"');
+    expect(html.match(/role="tab" id="report-tab-/g)).toHaveLength(3);
+    expect(html).toMatch(/id="report-tab-result"[^>]*aria-selected="true"/);
+    expect(html).toMatch(/id="report-tab-review"[^>]*aria-selected="false"/);
+    expect(html).toMatch(/id="report-tab-solutions"[^>]*aria-selected="false"/);
+    expect(html).toContain('aria-controls="report-panel-result"');
+    expect(html).toContain('role="tabpanel"');
+    expect(html).toContain('id="report-panel-result"');
+    expect(html).toContain('Result &amp; Analysis');
+    expect(html).toContain('Question Review');
+    expect(html).toContain('Solutions');
+    expect(html).toContain('Performance Overview');
+    expect(html).not.toContain('id="question-review-section"');
+    expect(html).not.toContain('report-solutions-heading');
+    expect(html).not.toContain('Your Rank');
+    expect(html).not.toContain('1,246');
+  });
+
+  it('renders Hindi report copy and the Hindi title', () => {
+    const html = renderToStaticMarkup(
+      createElement(ReportView, { data: makeReportData(), lang: 'hi' }),
+    );
+    const hi = dashboardCopy.hi;
+    expect(html).toContain(reportTest.titleHi);
+    expect(html).toContain(hi.reportAttemptedOn);
+    expect(html).toContain(hi.reportTestType);
+    expect(html).toContain(hi.reportCompleted);
+    expect(html).toContain(hi.reportTabResult);
+    expect(html).toContain(hi.reportTabReview);
+    expect(html).toContain(hi.reportTabSolutions);
+    expect(html).toContain(hi.reportYourScore);
+    expect(html).toContain(hi.reportPercentile);
+    expect(html).toContain(hi.reportBandMid);
+    expect(html).toContain(hi.reportPerformanceTitle);
+    expect(html).toContain(hi.reportReviewQuestions);
+    expect(html).toContain(hi.reportDownloadPdf);
+  });
+});
+
+describe('ReportResultTab', () => {
+  it('renders four real KPI cards without a fake rank', () => {
+    const html = renderResult(makeReportData());
+    expect(html.match(/data-report-kpi=/g)).toHaveLength(4);
+    expect(html).toContain('data-report-kpi="score"');
+    expect(html).toContain('data-report-kpi="accuracy"');
+    expect(html).toContain('data-report-kpi="percentile"');
+    expect(html).toContain('data-report-kpi="band"');
+    expect(html).toContain('Your Score');
+    expect(html).toContain('22.67');
+    expect(html).toContain('/ 40');
+    expect(html).toContain('78.1%');
+    expect(html).toContain('92.4%ile');
+    expect(html).toContain('Steady Performance');
+    expect(html).not.toContain('Acuracy');
+    expect(html).not.toContain('out of 5,280');
+  });
+
+  it('falls back to Time Taken when no percentile is available', () => {
+    const html = renderResult(makeReportData({ percentile: null }));
+    expect(html).toContain('data-report-kpi="time"');
+    expect(html).toContain(t('en', 'kpiTime'));
+    expect(html).toContain('1h 17m');
+    expect(html).not.toContain('%ile');
+    expect(html).not.toContain('Your Rank');
+  });
+
+  it('shows positive band labels for high and low scores', () => {
+    const high = renderResult(makeReportData({ score: 36 }));
+    expect(high).toContain('Good Performance');
+    expect(high).not.toContain('Steady Performance');
+    const low = renderResult(makeReportData({ score: 10 }));
+    expect(low).toContain('Keep Practising');
+    expect(low).not.toContain('Steady Performance');
+  });
+
+  it('renders Performance Overview rows, accuracy pills and the Overall footer', () => {
+    const html = renderResult(makeReportData());
+    expect(html).toContain('Performance Overview');
+    expect(html).toContain('Correct / Total');
+    expect(html).toContain('data-report-subject="C"');
+    expect(html).toMatch(/data-report-subject="C"[^>]*>General Awareness</);
+    expect(html).toMatch(/data-report-accuracy="C"[^>]*>100%</);
+    expect(html).toMatch(/data-report-subject="A"[^>]*>Reasoning</);
+    expect(html).toMatch(/data-report-accuracy="A"[^>]*>75%</);
+    expect(html).toMatch(/data-report-subject="B"[^>]*>Quantitative Aptitude</);
+    expect(html).toMatch(/data-report-accuracy="B"[^>]*>87.5%</);
+    expect(html).toMatch(/data-report-subject="D"[^>]*>General English</);
+    expect(html).toMatch(/data-report-accuracy="D"[^>]*>42.9%</);
+    expect(html).toContain('data-report-overall="true"');
+    expect(html).toContain('25 / 40');
+    expect(html).toContain('Overall');
+    expect(html).toContain('78.1%');
+    expect(html).not.toContain('NaN');
+  });
+
+  it('renders Subject-wise Time Analysis in minutes and the total footer', () => {
+    const html = renderResult(makeReportData());
+    expect(html).toContain('Subject-wise Time Analysis');
+    expect(html).toMatch(/data-report-time="C"[^>]*>18 min</);
+    expect(html).toMatch(/data-report-time="A"[^>]*>21 min</);
+    expect(html).toMatch(/data-report-time="B"[^>]*>24 min</);
+    expect(html).toMatch(/data-report-time="D"[^>]*>14 min</);
+    expect(html).toContain('Total time');
+    expect(html).toContain('77 min / 90 min');
+  });
+
+  it('shows em dashes for per-subject timing when timing data is absent', () => {
+    const base = buildResult();
+    const html = renderResult(
+      makeReportData({
+        solutions: base.solutions.map((row) => ({ ...row, timeSpentSec: undefined })),
+      }),
+    );
+    expect(html).toContain('Subject-wise Time Analysis');
+    expect(html).not.toContain('18 min');
+    expect(html).toMatch(/data-report-time="C"[^>]*>—</);
+    expect(html).toContain('77 min / 90 min');
+  });
+
+  it('renders the Review Questions and Download Result actions plus chapter analysis', () => {
+    const html = renderResult(makeReportData());
+    expect(html).toContain('Review Questions');
+    expect(html).toContain('Download Result (PDF)');
+    expect(html).toContain('id="chapterwise-section"');
+    expect(html).toContain('Diagnostics and Next Steps');
+    expect(html).toContain('data-report-action="review"');
+    expect(html).toContain('data-report-action="download"');
+  });
+});
+
+describe('ReportSolutionsTab', () => {
+  it('lists the correct option and explanation without the full review cards', () => {
+    const data = makeReportData();
+    const html = renderToStaticMarkup(
+      createElement(ReportSolutionsTab, { report: data.report, lang: 'en' }),
+    );
+    expect(html).toContain('Step-by-Step Solution');
+    expect(html).toContain(dashboardCopy.en.reportSolutionsIntro);
+    expect(html).toContain('Q.1');
+    expect(html).toContain('Q.40');
+    expect(html).toContain('Correct Answer');
+    expect(html).toMatch(/Option A/);
+    expect(html).toContain('Explanation for');
+    expect(html).toContain('href="https://youtu.be/report-short"');
+    expect(html).not.toContain('id="question-review-section"');
+    expect(html).not.toContain('Bookmark');
+    expect(html).not.toContain('Report issue');
+  });
+
+  it('uses the localized solution content and part label in Hindi', () => {
+    const data = makeReportData();
+    const html = renderToStaticMarkup(
+      createElement(ReportSolutionsTab, { report: data.report, lang: 'hi' }),
+    );
+    expect(html).toContain(dashboardCopy.hi.reportSolutionsIntro);
+    expect(html).not.toContain('Correct Answer');
+    expect(html).toContain(t('hi', 'correctAnswer'));
+    expect(html).toContain('विकल्प A');
+    expect(html).toContain('प्रश्न 1 का समाधान।');
   });
 });

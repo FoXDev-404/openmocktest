@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { test, expect } from '@playwright/test';
-import { ROUTES, resultPath } from '../../src/config/routes';
+import { ROUTES, reportPath } from '../../src/config/routes';
 
 const paths = [
   ROUTES.dashboard,
@@ -12,7 +12,7 @@ const paths = [
 ];
 
 test('guest dashboard redirects preserve destination', async ({ request }) => {
-  for (const path of paths) {
+  for (const path of [...paths, reportPath('10000000-0000-4000-8000-000000000123')]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     const location = new URL(response.headers().location ?? '');
@@ -110,7 +110,7 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
           await expect(page.locator('main')).toContainText('+13');
           await expect(page.locator('main a').filter({ hasText: 'Practice test' }).first()).toHaveAttribute(
             'href',
-            resultPath('sample') + '?attempt=0',
+            reportPath('0'),
           );
         }
         if (path === ROUTES.dashboardProgress) {

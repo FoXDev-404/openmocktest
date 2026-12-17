@@ -38,6 +38,7 @@ const ACTIVE_HREF: Record<DashboardData['view'], string> = {
   bookmarks: ROUTES.bookmarks,
   profile: ROUTES.dashboardProfile,
   settings: ROUTES.settings,
+  report: ROUTES.dashboardProgress,
 };
 
 export function DashboardSidebar({ lang, userName, view }: Props) {
@@ -63,7 +64,10 @@ export function DashboardSidebar({ lang, userName, view }: Props) {
   ];
   return (
     <>
-      <nav aria-label={c.personalWorkspace} className="mb-4 flex items-start gap-2 lg:hidden">
+      <nav
+        aria-label={c.personalWorkspace}
+        className="no-print mb-4 flex items-start gap-2 lg:hidden"
+      >
         <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1">
           {mobileItems.map((item) => (
             <Link
@@ -82,7 +86,7 @@ export function DashboardSidebar({ lang, userName, view }: Props) {
         </div>
         <SignOutButton lang={lang} compact />
       </nav>
-      <aside className="hidden lg:block">
+      <aside className="no-print hidden lg:block">
         <div className="site-card space-y-5 p-4 lg:sticky lg:top-6">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-extrabold text-blue-700">

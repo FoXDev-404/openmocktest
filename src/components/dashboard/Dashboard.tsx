@@ -12,6 +12,7 @@ import { DashboardSidebar } from './DashboardSidebar';
 import { Overview } from './Overview';
 import { ProfileSettings } from './ProfileSettings';
 import { Progress } from './Progress';
+import { ReportView } from './ReportView';
 
 export function Dashboard({ data }: { data: DashboardData }) {
   const [override, setLang] = useState<Lang>();
@@ -33,7 +34,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
         userName={data.profile.display_name || c.dashboard}
       />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-6 xl:gap-8">
+        <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-6 xl:gap-8 print:block">
           <DashboardSidebar lang={lang} userName={userName} view={data.view} />
           <div className="min-w-0 space-y-6">
             {data.view === 'dashboard' && <Overview data={data} lang={lang} />}
@@ -48,6 +49,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
             )}
             {data.view === 'bookmarks' && <BookmarksView bookmarks={data.bookmarks} lang={lang} />}
             {data.view === 'progress' && <Progress data={data} lang={lang} />}
+            {data.view === 'report' && <ReportView data={data} lang={lang} />}
             {(data.view === 'profile' || data.view === 'settings') && (
               <ProfileSettings
                 profile={data.profile}
