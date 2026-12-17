@@ -19,7 +19,8 @@
     "visual": "playwright test tests/visual",
     "design:css": "tailwindcss -i ./src/app/globals.css -o ./design/.compiled.css --content \"./design/*.html\"",
     "import:dry": "tsx data/scripts/import-dataset.ts --dry-run",
-    "import": "tsx data/scripts/import-dataset.ts"
+    "import": "tsx data/scripts/import-dataset.ts",
+    "quiz:schedule": "tsx data/scripts/schedule-daily-quizzes.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

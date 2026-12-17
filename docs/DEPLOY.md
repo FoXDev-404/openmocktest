@@ -173,6 +173,24 @@ npm run import
 > - The reviewed CEN 06/2025 practice edition records 1,632 edits and 4 same-topic replacements and is a practice edition, not an official answer key.
 > - Seed at least 3 published questions per IST day in `daily_quizzes` and an English passage in `typing_passages` so `/daily-quiz/`, `/typing-tool/`, and home practice widgets have live data at launch.
 
+### Daily Quiz schedule
+
+`daily_quizzes` needs one row per IST day with three ordered question IDs (GK, Reasoning, Maths). After the NTPC papers are published, schedule fresh bilingual days from existing reviewed paper questions:
+
+```bash
+# Preview the next 30 days from the day after the latest quiz (no writes)
+npm run quiz:schedule
+npm run quiz:schedule -- --days 60
+
+# Insert the questions and daily_quizzes rows in one transaction
+npm run quiz:schedule -- --apply --days 30
+
+# Backfill or extend a specific range; already-scheduled dates are skipped
+npm run quiz:schedule -- --from 2026-12-26 --days 30 --apply
+```
+
+The script pairs each published `pyq_shift` English row (`…-en-qNNN`) with its Hindi counterpart (`…-hi-qNNN`) only when the chapter, correct-answer index, four options and both explanations exist and no image, passage, or HTML/entity markup is present. Each selected pair becomes one merged bilingual `questions` row (`daily-quiz-<pair key>`) used by exactly one quiz date; the source rows are untouched. The latest scheduled quiz date sets the default start, and reruns skip dates already present. The expected answer-key/dataset audit (`audit-ntpc.mjs`) only inspects dataset JSON, so these unlinked daily rows do not affect it. `GET /api/daily-quiz/` caches today's payload in KV until midnight IST; no cache warm-up is needed for future dates.
+
 For an existing deployment, check that the 12 retained keys are available on the configured asset host. Publish the replacement and refresh paper entries before deploying the Worker build that drops the old images.
 
 ```bash
