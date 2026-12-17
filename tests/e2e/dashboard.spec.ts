@@ -11,11 +11,11 @@ const paths = [
   ROUTES.settings,
 ];
 
-test('guest dashboard redirects preserve destination', async ({ request }) => {
+test('guest dashboard redirects preserve destination', async ({ request, baseURL }) => {
   for (const path of [...paths, reportPath('10000000-0000-4000-8000-000000000123')]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
-    const location = new URL(response.headers().location ?? '');
+    const location = new URL(response.headers().location ?? '', baseURL);
     expect(location.pathname).toBe(ROUTES.login);
     expect(location.searchParams.get('next')).toBe(path);
   }
@@ -106,7 +106,9 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
         await expect(page.locator('main h1')).toBeVisible();
         await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex.*nofollow/);
         if (path === ROUTES.dashboard) {
-          await expect(page.locator('main svg')).toBeVisible();
+          await expect(
+            page.getByRole('heading', { name: 'Your performance', exact: true }),
+          ).toBeVisible();
           await expect(page.locator('main')).toContainText('+13');
           await expect(page.locator('main a').filter({ hasText: 'Practice test' }).first()).toHaveAttribute(
             'href',

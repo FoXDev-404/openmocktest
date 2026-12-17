@@ -104,7 +104,8 @@ for (const width of [1440, 390, 360]) {
         return;
       }
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
-      const name = route.split('/').filter(Boolean).join('--') || 'home';
+      const name =
+        route.split('/').filter(Boolean).join('--').replace(/[^a-zA-Z0-9._-]+/g, '-') || 'home';
       const folder = baseline ? 'before-fixture' : 'after';
       await page.screenshot({
         path: `design/diffs/site-audit/${folder}/${name}-${width}.png`,
