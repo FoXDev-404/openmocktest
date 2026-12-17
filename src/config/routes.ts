@@ -204,6 +204,10 @@ export function resultPath(testSlug: string): string {
   return `/result/${segment(testSlug)}/`;
 }
 
+export function reportPath(attemptId: string): string {
+  return `/dashboard/reports/${segment(attemptId)}/`;
+}
+
 export function graduatePyqDetailPath(slug: string): string {
   return ntpcTrackPyqDetailPath('graduate', slug);
 }
