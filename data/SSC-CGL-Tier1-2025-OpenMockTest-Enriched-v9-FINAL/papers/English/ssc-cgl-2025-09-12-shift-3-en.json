@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-12-shift-3-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (12 Sep 2025, Shift 3) - English",
+  "title_hi": "SSC CGL Tier 1 (12 Sep 2025, Shift 3) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-12",
+  "exam_shift_label": "Shift 3 (04:00 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nAEI, EIM, IMQ, MQU, ?",
+        "options": [
+          "QUY",
+          "QKS",
+          "LMX",
+          "KJS"
+        ],
+        "explanation": "Core Concept: Split the continuous string into 3-letter clusters (AEI, EIM, IMQ, MQU, ?) and track the positional increment (+4) in alphabetical order.\nStep-by-Step Solution: Each cluster shifts +4 from the previous one: A(1)→E(5)→I(9)→M(13)→Q(17), E(5)→I(9)→M(13)→Q(17)→U(21), and I(9)→M(13)→Q(17)→U(21)→Y(25). Combining these gives QUY.\nOption Check: Option 1 (QUY) matches the +4 progression exactly; QKS, LMX, and KJS break the uniform +4 letter spacing."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nACE EIM IOU MUC ?",
+        "options": [
+          "QSA",
+          "UHG",
+          "QAK",
+          "CGD"
+        ],
+        "explanation": "Core Concept: In multi-letter cluster series, track each letter position independently using alphabetical values (A = 1 to Z = 26, wrapping around after 26).\nStep-by-Step Solution: 1st letter (+4): A(1)→E(5)→I(9)→M(13)→Q(17). 2nd letter (+6): C(3)→I(9)→O(15)→U(21)→A(1). 3rd letter (+8): E(5)→M(13)→U(21)→C(3)→K(11). This forms QAK.\nOption Check: Option 3 (QAK) matches all three shifts; QSA fails on the 2nd and 3rd letters, while UHG and CGD fail on the 1st letter."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What comes next: 12, 30, 56, 90, 132, ?",
+        "options": [
+          "182",
+          "250",
+          "190",
+          "293"
+        ],
+        "explanation": "Core Concept: Identify consecutive differences or a product pattern of consecutive integers n × (n + 1).\nStep-by-Step Solution: The terms are 3×4 = 12, 5×6 = 30, 7×8 = 56, 9×10 = 90, 11×12 = 132 (differences: +18, +26, +34, +42, increasing by +8). The next term is 13×14 = 182 (or 132 + 50 = 182).\nOption Check: Option 1 (182) satisfies the second-order difference (+8); 250, 190, and 293 do not fit the progression."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What will be come at the place of question mark? 1, 2, 5, 26, 677, ?",
+        "options": [
+          "458330",
+          "456976",
+          "453625",
+          "458329"
+        ],
+        "explanation": "Core Concept: Rapidly exploding number series typically follow a recursive squaring rule: next term = (previous term)² + k.\nStep-by-Step Solution: Check the rule aₙ = aₙ₋₁² + 1: 1² + 1 = 2, 2² + 1 = 5, 5² + 1 = 26, 26² + 1 = 677. Therefore, next term = 677² + 1 = 458329 + 1 = 458330.\nOption Check: Option 1 (458330) is exact; 458329 is just 677² without adding 1, and the other two options do not match 677² + 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the number that fits: 2, 5, 10, 17, ?",
+        "options": [
+          "26",
+          "24",
+          "21",
+          "20"
+        ],
+        "explanation": "Core Concept: Match terms against consecutive squares plus a constant (n² + 1) or consecutive odd differences.\nStep-by-Step Solution: 1² + 1 = 2, 2² + 1 = 5, 3² + 1 = 10, 4² + 1 = 17 (differences: +3, +5, +7). The next term is 5² + 1 = 26 (or 17 + 9 = 26).\nOption Check: Option 1 (26) completes the odd-difference and n² + 1 pattern; 24, 21, and 20 break the sequence."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement: While the world is moving towards automation, it is essential to ensure that ethical frameworks evolve alongside\ntechnological advancements to prevent misuse.\nAssumptions:\nI. Automation can lead to ethical dilemmas.\nII. Ethical frameworks must be updated to keep pace with technological advancements.\nIII. Automation will eventually replace human labor in all sectors.",
+        "options": [
+          "Only I and II are implicit",
+          "Only I and III are implicit",
+          "All are implicit",
+          "Only I is implicit"
+        ],
+        "explanation": "Core Concept: An implicit assumption is an unstated premise that must be true for the statement's recommendation to make sense, without making extreme extrapolations.\nStep-by-Step Solution: The statement urges evolving ethical frameworks with automation to prevent misuse. This presupposes that automation creates ethical issues (I is implicit) and that ethical frameworks need updating alongside technology (II is implicit). Claiming automation will replace human labor in 'all sectors' (III) is an extreme, unsupported claim.\nOption Check: Option 1 (Only I and II are implicit) is correct; options including III fail because III overgeneralizes beyond the statement."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The position of how many letters will remain unchanged if each of the letters in the word DEVELOP is arranged in alphabetical order?",
+        "options": [
+          "Two",
+          "Four",
+          "Three",
+          "Five"
+        ],
+        "explanation": "Core Concept: Compare the original letter sequence of a word position-by-position with its alphabetically sorted sequence.\nStep-by-Step Solution: Original word: D E V E L O P. Alphabetical order: D E E L O P V. Comparing each position (1 to 7): 1st (D = D) and 2nd (E = E) stay unchanged, while positions 3 to 7 all change. Total unchanged = 2.\nOption Check: Option 1 (Two) matches the count of 2; Four, Three, and Five overcount the fixed positions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Identify the similar address: No. 45, First Avenue, Raja Annamalaipuram, Chennai, Tamil Nadu - 600028",
+        "options": [
+          "No. 45, 1st Avenue, R.A. Puram, Chennai, TN 600028",
+          "No. 45, First Avenue, Raja Annamalaipuram, Chennai, Tamil Nadu - 600028",
+          "45, First Avenue, Raja Annamalai Puram, Chennai, Tamil Nadu - 600028",
+          "No. 45/1, First Avenue, R. Annamalaipuram, Chennai, Tamil Nadu - 600028"
+        ],
+        "explanation": "Core Concept: In address-matching questions, verify every character, abbreviation, spacing, punctuation mark, and house number for an exact match.\nStep-by-Step Solution: Target: 'No. 45, First Avenue, Raja Annamalaipuram, Chennai, Tamil Nadu - 600028'. Option 2 matches every word, hyphen, and number identically.\nOption Check: Option 1 abbreviates '1st', 'R.A.', and 'TN'; Option 3 omits 'No.' and splits 'Annamalai Puram'; Option 4 alters '45' to '45/1' and abbreviates 'R.'. Only Option 2 is an exact match."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "From the given options, find the word which cannot be formed using the letters of the given word:\nINTELLIGENCE",
+        "options": [
+          "CANCEL",
+          "NEGLECT",
+          "GENTLE",
+          "INCITE"
+        ],
+        "explanation": "Core Concept: A word cannot be formed from a source word if it requires a letter absent from the source or uses a letter more times than available.\nStep-by-Step Solution: The letters in INTELLIGENCE are I(2), N(2), T(1), E(3), L(2), G(1), C(1). The word CANCEL requires the letter 'A' (and two 'C's), neither of which is available in INTELLIGENCE.\nOption Check: Option 1 (CANCEL) cannot be formed; NEGLECT, GENTLE, and INCITE all use only letters within the available frequencies."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement-puzzles",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Eight persons A, B, C, D, E, F, G, and H are sitting around a circle facing the center.\nC is second to the right of A.\nE is opposite C.\nF is to the immediate left of E.\nB is to the immediate right of A.\nG is to the immediate left of D.\nWho is sitting to the right of D?",
+        "options": [
+          "H",
+          "G",
+          "B",
+          "F"
+        ],
+        "explanation": "Core Concept: For circular seating facing the center, moving to a person's right goes counter-clockwise and moving to their left goes clockwise.\nStep-by-Step Solution: Label seats 1 to 8 moving rightward (counter-clockwise). Place A at 1 → B (immediate right of A) at 2 → C (2nd right of A) at 3 → E (opposite C) at 7 → F (immediate left of E) at 6. Only seats 4, 5, 8 remain; since G is immediate left of D, G = 4 and D = 5 (with H = 8). Immediate right of D (seat 5) is seat 6, which is F.\nOption Check: Option 4 (F) is directly to the right of D; H is opposite C's neighbor, B is right of A, and G is left of D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, a specific alphabetic coding pattern has been applied to the first word to form the second word. Identify the same coding logic and apply it to the third word to determine the correct answer from the given options.\nCOUNTRY : FRXQWUB :: EXAMINE : ?",
+        "options": [
+          "HAPDLQH",
+          "HADPLQH",
+          "HAHPLDQ",
+          "SBQDVWB"
+        ],
+        "explanation": "Core Concept: Determine the fixed alphabetical shift applied to each letter of the first word and replicate it on the third word.\nStep-by-Step Solution: Comparing COUNTRY → FRXQWUB: C(+3)→F, O(+3)→R, U(+3)→X, N(+3)→Q, T(+3)→W, R(+3)→U, Y(+3)→B. Applying +3 to EXAMINE: E→H, X→A, A→D, M→P, I→L, N→Q, E→H gives HADPLQH.\nOption Check: Option 2 (HADPLQH) matches every letter; Option 1 swaps D and P, while Options 3 and 4 break the +3 shift."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, the second word is formed by rearranging the letters of the first word using a specific\ntransformation, such as reversal or block shifting. Identify that transformation and apply it to the third word to choose the correct\noption.\nKITCAT : CATTIK :: PENTOP : ?",
+        "options": [
+          "TOPPEN",
+          "TOPNEP",
+          "POPTEN",
+          "POPNET"
+        ],
+        "explanation": "Core Concept: Analyze block-level splitting and reversal transformations between the first pair of words.\nStep-by-Step Solution: Split KITCAT into two 3-letter halves: KIT | CAT. Move the second half to the front (CAT) and reverse the first half (KIT → TIK) to get CATTIK. Applying the same rule to PENTOP (PEN | TOP): move TOP to the front and reverse PEN → NEP, giving TOPNEP.\nOption Check: Option 2 (TOPNEP) matches the rule; TOPPEN does not reverse PEN, while POPTEN and POPNET alter the second block."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, a group of three numbers/symbols is given in each option. Identify the group that does NOT follow\nthe same pattern as the others.",
+        "options": [
+          "Z1# : Y2@ : X3$",
+          "W4% : V5^ : U6&",
+          "T7* : S8( : R9)",
+          "Q10_ : P9@ : O8$"
+        ],
+        "explanation": "Core Concept: In odd-one-out alphanumeric groups, check the direction of progression for both letters and numbers across all four options.\nStep-by-Step Solution: In Options 1 (Z1#, Y2@, X3$), 2 (W4%, V5^, U6&), and 3 (T7*, S8(, R9)), the letters decrease by 1 step while the numbers increase by +1 (1→2→3, 4→5→6, 7→8→9). In Option 4 (Q10_, P9@, O8$), the letters decrease by 1, but the numbers decrease (10→9→8) instead of increasing.\nOption Check: Option 4 is the odd one out because its numerical sequence runs backwards compared to the first three options."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Instruction: In a certain coding system:\n‘dream focus build skill’ is coded as ‘trq, xnz, hmd, clv’\n‘focus logic dream’ is coded as ‘trq, jkp, xnz’\n‘trust logic build dream’ is coded as ‘xnj, clv, jkp, trq’\nQuestion: What is the code for ‘build skill logic trust’?",
+        "options": [
+          "clv, hmd, jkp, xnj",
+          "clv, xnj, jkp, trq",
+          "hmd, xnz, jkp, xnj",
+          "hmd, clv, xnj, xnz"
+        ],
+        "explanation": "Core Concept: In substitution (Chinese) coding, isolate common words across sentences to uniquely map each word to its code.\nStep-by-Step Solution: 'dream' appears in all 3 statements → trq. 'focus' is common to statements 1 & 2 → xnz. Remaining in statement 2: 'logic' → jkp. 'build' is common to statements 1 & 3 → clv. Remaining in statement 1: 'skill' → hmd. Remaining in statement 3: 'trust' → xnj. Thus 'build skill logic trust' = clv, hmd, jkp, xnj.\nOption Check: Option 1 (clv, hmd, jkp, xnj) contains all four exact codes; Options 2, 3, and 4 include trq (dream) or xnz (focus), which are not asked."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If x + 2y = 14 and x − y = 5, find x.",
+        "options": [
+          "6",
+          "4",
+          "8",
+          "10"
+        ],
+        "explanation": "Core Concept: Solve a system of two linear equations in two variables by elimination.\nStep-by-Step Solution: Given x + 2y = 14 and x - y = 5. Subtract the second equation from the first: (x + 2y) - (x - y) = 14 - 5 → 3y = 9 → y = 3. Substitute y = 3 into x - y = 5 to get x = 5 + 3 = 8.\nOption Check: Option 3 (8) satisfies both equations (8 + 6 = 14 and 8 - 3 = 5); 6, 4, and 10 fail to satisfy both simultaneously."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 6 $ 2 = 20 and 4 $ 3 = 19, then 5 $ 2 = ?",
+        "options": [
+          "18",
+          "17",
+          "16",
+          "15"
+        ],
+        "explanation": "Core Concept: Decode a custom binary operator a $ b by testing simple arithmetic combinations of product and sum.\nStep-by-Step Solution: Check a $ b = (a × b) + (a + b): for 6 $ 2 → (6 × 2) + (6 + 2) = 12 + 8 = 20; for 4 $ 3 → (4 × 3) + (4 + 3) = 12 + 7 = 19. Applying to 5 $ 2: (5 × 2) + (5 + 2) = 10 + 7 = 17.\nOption Check: Option 2 (17) matches the derived rule; 18, 16, and 15 do not satisfy the operator definition."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If ‘SAVE’ is coded as ‘★3#5’, and ‘VASE’ as ‘#3★5’, then what is the code for ‘EVAS’?",
+        "options": [
+          "5★3#",
+          "★5#7",
+          "★5#3",
+          "5#3★"
+        ],
+        "explanation": "Core Concept: When two words share the same letters in different orders and use the same symbols, it is a direct one-to-one letter-to-symbol substitution.\nStep-by-Step Solution: From SAVE = ★3#5 and VASE = #3★5, comparing positions gives S = ★, A = 3, V = #, and E = 5. Reordering for EVAS gives E(5), V(#), A(3), S(★) → 5#3★.\nOption Check: Option 4 (5#3★) matches the direct symbol mapping; the other options scramble the positions of #, 3, and ★."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If the ratio of two numbers is 3:5 and their sum is 64, find the numbers.",
+        "options": [
+          "24, 40",
+          "20, 44",
+          "18, 46",
+          "16, 48"
+        ],
+        "explanation": "Core Concept: Divide the total sum in proportion to the sum of the ratio parts.\nStep-by-Step Solution: Let the numbers be 3x and 5x. Their sum is 3x + 5x = 8x = 64 → x = 8. The two numbers are 3 × 8 = 24 and 5 × 8 = 40.\nOption Check: Option 1 (24, 40) sums to 64 and simplifies to 3:5; 20:44 (5:11), 18:46 (9:23), and 16:48 (1:3) have different ratios."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 5 @ 3 = 28 and 4 @ 2 = 18, then what is 6 @ 4?",
+        "options": [
+          "40",
+          "52",
+          "54",
+          "76"
+        ],
+        "explanation": "Core Concept: Identify the algebraic formula behind the symbol @ using the two given examples.\nStep-by-Step Solution: Test a @ b = a² + b: 5 @ 3 = 5² + 3 = 25 + 3 = 28, and 4 @ 2 = 4² + 2 = 16 + 2 = 18. Applying this to 6 @ 4 gives 6² + 4 = 36 + 4 = 40.\nOption Check: Option 1 (40) follows a² + b exactly; 52, 54, and 76 do not match the pattern."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Pointing to a girl, a man said, \"She is the daughter of my mother’s only son.\" How is the girl related to the man?",
+        "options": [
+          "Daughter",
+          "Niece",
+          "Sister",
+          "Cousin"
+        ],
+        "explanation": "Core Concept: Break down pointing-type blood relation statements starting from 'my' (the speaker) and working outward.\nStep-by-Step Solution: The speaker is a man. 'My mother's only son' refers to the man himself. Therefore, 'the daughter of my mother's only son' means the man's own daughter.\nOption Check: Option 1 (Daughter) is exact; Niece, Sister, and Cousin would require a sibling or aunt/uncle."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If P is the maternal uncle of Q, how is Q related to P’s sister?",
+        "options": [
+          "Niece/Nephew",
+          "Cousin",
+          "Son",
+          "Cannot be determined"
+        ],
+        "explanation": "Core Concept: A maternal uncle is the brother of one's mother; relationships to another sibling of the uncle make the child a niece or nephew.\nStep-by-Step Solution: Since P is Q's maternal uncle, P is the brother of Q's mother. Treating P's sister as another sister of P (Q's maternal aunt), Q is her Niece/Nephew (gender of Q is not specified).\nOption Check: Option 1 (Niece/Nephew) matches the standard exam interpretation; 'Son' assumes male gender, and 'Cousin' is the wrong generation."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "After interchanging + & × and 3 & 9, which of the following equations will hold true?",
+        "options": [
+          "(3 + 5) × 9 = 48",
+          "(9 + 2) × 3 = 10",
+          "(3 + 7) × 9 = 60",
+          "(9 + 1) × 3 = 15"
+        ],
+        "explanation": "Core Concept: Swap both the specified operators (+ ↔ ×) and digits (3 ↔ 9), then evaluate each equation using BODMAS.\nStep-by-Step Solution: Transforming Option 1: (3 + 5) × 9 = 48 becomes (9 × 5) + 3 = 45 + 3 = 48, which is true.\nOption Check: Option 1 holds true; Option 2 gives (3 × 2) + 9 = 15 ≠ 10, Option 3 gives (9 × 7) + 3 = 66 ≠ 60, and Option 4 gives (3 × 1) + 9 = 12 ≠ 15."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If a % b = 37, where a % b = a + 2b, what is the value of a and b?",
+        "options": [
+          "25, 5",
+          "27, 5",
+          "16, 10",
+          "27, 10"
+        ],
+        "explanation": "Core Concept: Substitute each option's (a, b) pair into the defined operation a % b = a + 2b to find which yields 37.\nStep-by-Step Solution: Test Option 2 (a = 27, b = 5): 27 + 2(5) = 27 + 10 = 37.\nOption Check: Option 2 (27, 5) equals 37; Option 1 gives 25 + 10 = 35, Option 3 gives 16 + 20 = 36, and Option 4 gives 27 + 20 = 47."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If + = ×, − = +, × = ÷; then 10 + 2 − 4 × 2 = ?",
+        "options": [
+          "10",
+          "19",
+          "22",
+          "24"
+        ],
+        "explanation": "Core Concept: Replace each operator according to the symbol-redefinition rule (+ → ×, − → +, × → ÷) and evaluate via BODMAS.\nStep-by-Step Solution: Rewriting 10 + 2 − 4 × 2 with the new signs gives 10 × 2 + 4 ÷ 2. Evaluate division and multiplication first: 20 + 2 = 22.\nOption Check: Option 3 (22) matches the BODMAS evaluation; 10, 19, and 24 result from incorrect sign substitution or order of operations."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In a tournament of 7 players, each player plays every other player once. How many matches are there?",
+        "options": [
+          "21",
+          "42",
+          "36",
+          "28"
+        ],
+        "explanation": "Core Concept: In a single round-robin tournament of n players where each plays every other player once, total matches = n(n − 1) ÷ 2.\nStep-by-Step Solution: For n = 7 players, total matches = 7 × (7 − 1) ÷ 2 = (7 × 6) ÷ 2 = 21.\nOption Check: Option 1 (21) is exact; 42 counts each match twice (double round-robin), while 36 and 28 correspond to n = 9 and n = 8."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Arrange the following classical dances in chronological order of earliest historical references (oldest to newest):\n1. Bharatanatyam\n2. Mohiniyattam\n3. Kathak\n4. Manipuri",
+        "options": [
+          "1-3-2-4",
+          "1-2-4-3",
+          "1-3-4-2",
+          "1-4-3-2"
+        ],
+        "explanation": "Core Concept: Trace the earliest documented historical and textual origins of India's classical dance forms from ancient to late-medieval eras.\nStep-by-Step Solution: Bharatanatyam (1) is the oldest, rooted in the Natya Shastra and Sangam texts; Kathak (3) evolved from ancient North Indian Kathakars and medieval Bhakti/court traditions; Manipuri (4) grew from early Lai Haraoba and 18th-century Vaishnavite Rasa Lila; Mohiniyattam (2) was codified most recently in Kerala (18th–19th century). Sequence: 1–3–4–2.\nOption Check: Option 3 (1-3-4-2) gives the accurate oldest-to-newest order; the other sequences misplace Mohiniyattam ahead of Manipuri or Kathak."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following pairs is correctly matched with the shape of its roof?",
+        "options": [
+          "Latina — rectangular, wagon-shaped",
+          "Phamsana — slabs rising to a point, straight incline",
+          "Valabhi — tall, curving inward sharply",
+          "Latina — low and broad with stepped roofing"
+        ],
+        "explanation": "Core Concept: Nagara temple architecture classifies shikharas into three main roof forms: Latina (curving inward), Phamsana (stepped straight-incline slabs), and Valabhi (rectangular vaulted/wagon-shaped).\nStep-by-Step Solution: Phamsana roofs are broader and shorter than Latina roofs, composed of multiple horizontal slabs rising gently to a single point along a straight incline.\nOption Check: Option 2 correctly defines Phamsana; Option 1 describes Valabhi as Latina, Option 3 describes Latina as Valabhi, and Option 4 describes Phamsana as Latina."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The Pongtu Festival, celebrated by the Tutsa tribe of Arunachal Pradesh, is primarily observed to seek blessings from which deity\nbefore millet harvesting?",
+        "options": [
+          "Donyi-Polo",
+          "Rangkhothak",
+          "Rangfraa",
+          "Nyegi-Nyapa"
+        ],
+        "explanation": "Core Concept: Pongtu is the major agricultural festival of the Tutsa tribe of Arunachal Pradesh, celebrated before the millet harvest.\nStep-by-Step Solution: During Pongtu (celebrated in April), the Tutsa community offers prayers and seeks protection and a bountiful harvest from their supreme deity, Rangkhothak.\nOption Check: Option 2 (Rangkhothak) is the Tutsa deity; Donyi-Polo is revered by Tani tribes (Adi, Nyishi, Apatani) and Rangfraa by the Tangsa tribe."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Fill in the blanks:\nIn Teen Taal of Hindustani Classical Music, the Khali is marked on the ____ matra.",
+        "options": [
+          "1",
+          "5",
+          "9",
+          "13"
+        ],
+        "explanation": "Core Concept: Teen Taal is a 16-matra Hindustani rhythmic cycle divided into 4 equal vibhags (4 + 4 + 4 + 4) with 3 Talis and 1 Khali.\nStep-by-Step Solution: In Teen Taal, Sam (first clap) falls on matra 1, Talis fall on matras 5 and 13, and the Khali (empty/wave beat) is marked on matra 9.\nOption Check: Option 3 (9) is the exact Khali matra; matras 1, 5, and 13 carry Talis (claps), not Khali."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Why is the weight and circumference of a cricket ball strictly regulated in official matches?",
+        "options": [
+          "Heavier balls suit bowlers, lighter ones suit batsmen, so balance is needed",
+          "Variations affect bounce, swing, and fairness on standard pitches",
+          "ICC mandates it to cut costs and simplify logistics",
+          "Only red balls follow this; white balls have separate norms"
+        ],
+        "explanation": "Core Concept: MCC Laws of Cricket (Law 4) standardize cricket ball mass (155.9–163 g) and circumference (22.4–22.9 cm) to ensure fair, consistent play.\nStep-by-Step Solution: Even slight changes in weight or size alter air resistance, seam movement, swing, and bounce off the pitch, creating unfair advantages.\nOption Check: Option 2 captures the aerodynamic and fairness rationale; both red and white balls follow the same weight/circumference standards, ruling out Option 4, and Options 1 and 3 are inaccurate."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which Indian athlete won the first-ever Paralympic gold in archery at the Paris 2024 Paralympics?",
+        "options": [
+          "Sheetal Devi",
+          "Harvinder Singh",
+          "Rakesh Kumar",
+          "Preethi Pal"
+        ],
+        "explanation": "Core Concept: India achieved a historic milestone in para-archery at the Paris 2024 Paralympic Games.\nStep-by-Step Solution: Harvinder Singh defeated Poland's Lukasz Ciszek in the Men's Individual Recurve Open final to win India's first-ever Paralympic gold medal in archery.\nOption Check: Option 2 (Harvinder Singh) is correct; Sheetal Devi and Rakesh Kumar won bronze in mixed team compound archery, while Preethi Pal won two bronzes in para-athletics."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "computer-static-gk",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which city hosted the Meeting of the BRICS Ministers of Foreign Affairs on 4 June 2018?",
+        "options": [
+          "Pretoria, South Africa",
+          "Brasilia, Brazil",
+          "Beijing, China",
+          "New Delhi, India"
+        ],
+        "explanation": "Core Concept: BRICS ministerial meetings are hosted by the country holding the rotating annual BRICS chairmanship.\nStep-by-Step Solution: South Africa held the 2018 BRICS presidency (ahead of the 10th BRICS Summit in Johannesburg) and hosted the BRICS Foreign Ministers' Meeting on 4 June 2018 in Pretoria.\nOption Check: Option 1 (Pretoria, South Africa) is correct; Brasilia, Beijing, and New Delhi hosted in other presidency years."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following best describes the theme of the book 'Hot Stage’?",
+        "options": [
+          "A collection of modern Indian plays on social issues",
+          "A historical account of India's independence movement",
+          "A novel about ancient Indian mythology",
+          "A travelogue about the Himalayas"
+        ],
+        "explanation": "Core Concept: Recognize the literary genre and central theme of contemporary Indian dramatic anthologies.\nStep-by-Step Solution: 'Hot Stage' is an anthology of modern Indian plays focusing on contemporary social issues, urban dilemmas, and human relationships.\nOption Check: Option 1 accurately describes its theme; it is neither an independence-movement history, a mythological novel, nor a Himalayan travelogue."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following is not typically considered a weather element?",
+        "options": [
+          "Temperature",
+          "Humidity",
+          "Soil pH",
+          "Wind"
+        ],
+        "explanation": "Core Concept: Weather elements describe short-term atmospheric conditions such as temperature, humidity, wind, precipitation, and atmospheric pressure.\nStep-by-Step Solution: Soil pH measures the acidity or alkalinity of soil (an edaphic/pedological factor), not an atmospheric or meteorological condition.\nOption Check: Option 3 (Soil pH) is not a weather element; Temperature, Humidity, and Wind are core meteorological elements of weather."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following about the 61st National Chess Championship is/are correct?\n1.) GM Karthik Venkataraman won in Gurgaon and got ₹6 lakh.\n2.) IM Neelash Saha finished 2nd but lost due to a tiebreak game vs Ganguly.",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2 are correct",
+          "Neither 1 nor 2 is correct"
+        ],
+        "explanation": "Core Concept: Verify the winner, venue, prize purse, and runner-up details of the 61st National Chess Championship (2024).\nStep-by-Step Solution: Statement 1 is correct: GM Karthik Venkataraman won the 61st National Chess Championship held in Gurgaon (Gurugram) and received the ₹6 lakh winner's prize. Statement 2 is incorrect: Surya Shekhar Ganguly finished 2nd and Neelash Saha finished 3rd on tiebreak scores, not via a direct tiebreak game loss for 2nd.\nOption Check: Option 1 (Only 1) is correct; options claiming Statement 2 is correct or both are wrong are inaccurate."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What was launched on Electrical Safety Day 2025 by MoS Power and New & Renewable Energy, Shri Shripad Naik?",
+        "options": [
+          "National Fire Safety Code",
+          "Suraksha Shakti safety mascot",
+          "Smart Meter Adoption Program",
+          "Digital Grid Optimization Tool"
+        ],
+        "explanation": "Core Concept: Track key national public-awareness initiatives launched by the Ministry of Power on Electrical Safety Day 2025.\nStep-by-Step Solution: On Electrical Safety Day 2025, MoS for Power and New & Renewable Energy Shri Shripad Naik launched the 'Suraksha Shakti' safety mascot to promote electrical safety habits among citizens.\nOption Check: Option 2 (Suraksha Shakti safety mascot) is the exact launch; the other three options were not launched on this occasion."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following Assertion (A) and Reason (R) carefully and choose the correct option:\nAssertion (A): The Chotanagpur Plateau is considered an eastern extension of the Central Highlands.\nReason (R): The Chotanagpur Plateau is drained primarily by the Chambal and Betwa rivers.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: Know the physiographic location and major drainage rivers of India's Peninsular Plateau subdivisions.\nStep-by-Step Solution: Assertion (A) is true: the Chotanagpur Plateau (Jharkhand and adjoining states) forms the eastern extension of the Central Highlands. Reason (R) is false: it is drained mainly by the Damodar, Subarnarekha, and Barakar rivers, whereas the Chambal and Betwa drain the Malwa/Bundelkhand region.\nOption Check: Option 3 (A is true, but R is false) is correct; options treating R as true fail due to the wrong river system."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In which year is the first module of the Bharatiya Antariksh Station (BAS) scheduled for launch?",
+        "options": [
+          "2028",
+          "2030",
+          "2035",
+          "2040"
+        ],
+        "explanation": "Core Concept: Know the Union Cabinet-approved timeline for India's indigenous space station, the Bharatiya Antariksh Station (BAS).\nStep-by-Step Solution: ISRO is scheduled to launch the first module (BAS-1) in 2028, with the complete five-module space station targeted to be fully operational by 2035.\nOption Check: Option 1 (2028) is the launch year for the first module; 2035 is the full-station completion target, and 2040 is India's crewed Moon landing target."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which statement best reflects the role of non-metallic minerals in India?",
+        "options": [
+          "India lacks enough reserves for industrial use.",
+          "Mostly used as gems, with minimal industrial use.",
+          "India has rich reserves vital for major industries.",
+          "Only metallic minerals drive industrial growth."
+        ],
+        "explanation": "Core Concept: Non-metallic minerals (limestone, mica, gypsum, dolomite, phosphate) are essential raw materials for core industries like cement, fertilizers, glass, and ceramics.\nStep-by-Step Solution: India possesses rich, commercially significant reserves of non-metallic minerals (such as limestone for cement and mica for electrical/electronic industries) that directly sustain major industrial sectors.\nOption Check: Option 3 accurately reflects India's mineral resource base; Options 1, 2, and 4 wrongly understate India's reserves or industrial utility."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A Proclamation of National Emergency must be approved by each House within how many months?",
+        "options": [
+          "1",
+          "3",
+          "6",
+          "9"
+        ],
+        "explanation": "Core Concept: Article 352(4) of the Indian Constitution (modified by the 44th Amendment Act, 1978) governs parliamentary approval of a National Emergency.\nStep-by-Step Solution: A Proclamation of National Emergency must be approved by both Houses of Parliament by a special majority within 1 month from its date of issue (reduced from 2 months by the 44th Amendment).\nOption Check: Option 1 (1 month) is exact; 6 months is the duration for which an approved emergency remains in force at a time, not the approval deadline."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following statements marked as Assertion (A) and Reason (R). Choose the correct option:\nAssertion (A): The Polar Satellite Launch Vehicle (PSLV) is widely recognized as the workhorse launch vehicle of ISRO.\nReason (R): PSLV is highly versatile, capable of launching a diverse range of payloads into various Earth orbits (including Earth\nObservation, small Geosynchronous, and Navigation satellites), and boasts an exceptionally high mission success rate across its\ndifferent variants.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: Evaluate both factual accuracy and causal link in Assertion–Reason questions on ISRO's launch vehicles.\nStep-by-Step Solution: Assertion (A) is true because PSLV is widely called ISRO's workhorse. Reason (R) is also true—PSLV's proven reliability, high success rate, and versatility across Earth Observation, Navigation, and small GTO missions are precisely why it earned the 'workhorse' title.\nOption Check: Option 1 (Both A and R are true, and R is the correct explanation of A) is correct; Options 2, 3, and 4 deny either the truth or the direct causal link."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following is true regarding the Anglo-Indian representation in State Assemblies?",
+        "options": [
+          "The Governor still nominates one Anglo-Indian member to the Assembly.",
+          "The provision was abolished by the 42nd Constitutional Amendment.",
+          "The provision was abolished by the 104th Constitutional Amendment.",
+          "Anglo-Indian members are elected through proportional representation."
+        ],
+        "explanation": "Core Concept: Articles 331 and 333 previously provided for nominating Anglo-Indian members to the Lok Sabha and State Legislative Assemblies.\nStep-by-Step Solution: The 104th Constitutional Amendment Act, 2019 (effective January 2020) extended SC/ST reservation for 10 years while discontinuing/abolishing the nomination of Anglo-Indian members in Parliament and State Assemblies.\nOption Check: Option 3 (104th Constitutional Amendment) is correct; Governors no longer nominate Anglo-Indian members, the 42nd Amendment did not abolish it, and they were never elected via proportional representation."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following changes has Bharatiya Nagarik Suraksha Sanhita (BNSS) brought to criminal procedure?",
+        "options": [
+          "Replaced all IPC sections",
+          "Video-recorded confessions",
+          "Presumption of guilt",
+          "Scrapping of all bail rights"
+        ],
+        "explanation": "Core Concept: The Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 replaced the Code of Criminal Procedure (CrPC), 1973 to modernize criminal procedure with digital safeguards.\nStep-by-Step Solution: BNSS introduces electronic/audio-video recording of statements, confessions (Section 183), and search-and-seizure operations to boost transparency. IPC was replaced by BNS (not BNSS), and presumption of innocence and bail rights remain intact.\nOption Check: Option 2 (Video-recorded confessions) is correct; Options 1, 3, and 4 misstate what BNSS replaced or falsely claim bail/presumption of innocence were removed."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which scheme supports financial services through postmen?",
+        "options": [
+          "NSAP",
+          "IPPB",
+          "PMJAY",
+          "PRAGATI"
+        ],
+        "explanation": "Core Concept: Identify the government financial inclusion initiative leveraging India Post's nationwide postman network.\nStep-by-Step Solution: India Post Payments Bank (IPPB), under the Department of Posts, delivers doorstep banking, AePS cash withdrawals, DBT, and bill payments through postmen and Gramin Dak Sevaks.\nOption Check: Option 2 (IPPB) is correct; NSAP is a social-assistance pension scheme, PMJAY is health insurance, and PRAGATI is a project-monitoring platform."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Fill in the Blank:\nKalbelia dance represents the movement of ______.",
+        "options": [
+          "Camels",
+          "Snakes",
+          "Birds",
+          "Horses"
+        ],
+        "explanation": "Core Concept: Kalbelia is a traditional folk dance of Rajasthan performed by the Kalbelia (snake-charmer) community and inscribed on UNESCO's Intangible Cultural Heritage list.\nStep-by-Step Solution: Dressed in flowing black costumes embroidered with mirror work, dancers perform swift, sinuous movements that imitate the slithering motion of snakes to the tune of the pungi (been).\nOption Check: Option 2 (Snakes) is exact; camels, birds, and horses are not the movements represented by Kalbelia."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "According to the IMD World Competitiveness Ranking 2025, which dimension does the country Switzerland hold 1st position in for\nboth 2024 and 2025?",
+        "options": [
+          "Business Efficiency",
+          "Infrastructure",
+          "Economic Performance",
+          "Employment"
+        ],
+        "explanation": "Core Concept: The IMD World Competitiveness Ranking evaluates economies across four pillars: Economic Performance, Government Efficiency, Business Efficiency, and Infrastructure.\nStep-by-Step Solution: In the IMD World Competitiveness Ranking 2025, Switzerland retained the 1st position in the Infrastructure dimension for both 2024 and 2025.\nOption Check: Option 2 (Infrastructure) is correct; Switzerland did not hold 1st in both years in Economic Performance or Employment (which is a sub-factor, not a primary pillar)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The 'Mangrove Cell’ initiative in 2025 is primarily linked to which Indian state?",
+        "options": [
+          "Odisha",
+          "Andhra Pradesh",
+          "Maharashtra",
+          "West Bengal"
+        ],
+        "explanation": "Core Concept: Identify the Indian coastal state pioneering dedicated institutional conservation of mangrove ecosystems through a specialized Mangrove Cell.\nStep-by-Step Solution: Maharashtra established India's first dedicated Mangrove Cell under its Forest Department and continues to spearhead Mangrove Cell conservation and coastal biodiversity initiatives in 2025.\nOption Check: Option 3 (Maharashtra) is correct; while Odisha, Andhra Pradesh, and West Bengal have major mangrove forests, the 'Mangrove Cell' institutional model is specifically associated with Maharashtra."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following statements carefully and choose the correct option:\nAssertion (A): Iron and steel is considered a heavy industry.\nReason (R): It requires lightweight raw materials like cotton and rubber.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: Industries are classified as heavy or light based on the bulk and weight of their raw materials and finished goods.\nStep-by-Step Solution: Assertion (A) is true: iron and steel is a heavy industry. Reason (R) is false: it relies on heavy, bulky raw materials like iron ore, coking coal, and limestone—not lightweight materials like cotton and rubber.\nOption Check: Option 3 (A is true, but R is false) is exact; options assuming R is true contradict the actual raw materials of steelmaking."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Consider the following statements about the MISHTI Scheme:\n1. It aims at mangrove plantation using scientific methods.\n2. It was announced under Budget 2023-24.\n3. It includes commercial leasing of mangrove forests.",
+        "options": [
+          "Only 1 and 2 are correct",
+          "Only 2 and 3 are correct",
+          "Only 1 and 3 are correct",
+          "All 1, 2 and 3 are correct"
+        ],
+        "explanation": "Core Concept: MISHTI (Mangrove Initiative for Shoreline Habitats & Tangible Incomes) is a Government of India coastal conservation scheme.\nStep-by-Step Solution: Statement 1 is correct (promotes mangrove plantation along coastlines using scientific methods) and Statement 2 is correct (announced in Union Budget 2023–24). Statement 3 is incorrect because MISHTI focuses on conservation and community livelihood support, not commercial leasing of mangrove forests.\nOption Check: Option 1 (Only 1 and 2 are correct) matches the scheme's provisions; options containing Statement 3 are invalid."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Article 370, which granted special status to Jammu and Kashmir, was abrogated by which constitutional mechanism?",
+        "options": [
+          "Presidential Order under Article 370(3)",
+          "Amendment by Parliament under Article 368",
+          "Ordinance by the President",
+          "Order under Article 356"
+        ],
+        "explanation": "Core Concept: Article 370(3) empowered the President of India to declare by public notification that Article 370 shall cease to be operative.\nStep-by-Step Solution: In August 2019, the special status of Jammu and Kashmir under Article 370 was effectively abrogated through Presidential Orders (C.O. 272 and C.O. 273) issued under Article 370(3) following resolutions passed by Parliament.\nOption Check: Option 1 (Presidential Order under Article 370(3)) is correct; it was not done via an Article 368 constitutional amendment, a presidential ordinance, or an Article 356 order alone."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 60% of A = 0.3 of B = 1/6 of C, find A : B : C.",
+        "options": [
+          "5 : 10 : 18",
+          "18 : 10 : 5",
+          "6 : 3 : 10",
+          "10 : 5 : 18"
+        ],
+        "explanation": "Core Concept: Convert percentages and decimals into simple fractions and equate all three expressions to a common constant k to find A : B : C.\nStep-by-Step Solution: Given 60% of A = 0.3 of B = 1/6 of C → (3/5)A = (3/10)B = (1/6)C = k. Hence A = 5k/3, B = 10k/3, and C = 6k. Multiplying through by 3 gives A : B : C = 5 : 10 : 18.\nOption Check: Option 1 (5 : 10 : 18) matches; Options 2 and 4 reverse or swap the terms."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A car travels 0.875 km in 1 minute. How far does it travel in 1 hour 45 minutes?",
+        "options": [
+          "91.875 km",
+          "94.576 km",
+          "95.444 km",
+          "92.582 km"
+        ],
+        "explanation": "Core Concept: Distance = Speed × Time; convert hours and minutes into the same time unit (minutes) before multiplying.\nStep-by-Step Solution: Total time = 1 hour 45 minutes = 60 + 45 = 105 minutes. Distance = 0.875 km/min × 105 min = (7/8) × 105 = 735/8 = 91.875 km.\nOption Check: Option 1 (91.875 km) is exact; the other options overestimate the product."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Simplify: (1/(7 + √2)) + (1/(7 - √2)) - (14/(49 - 2))",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "√2"
+        ],
+        "explanation": "Core Concept: Combine conjugate surd fractions using the difference of squares identity: (a + b)(a − b) = a² − b².\nStep-by-Step Solution: 1/(7 + √2) + 1/(7 − √2) = [(7 − √2) + (7 + √2)] ÷ (7² − (√2)²) = 14 ÷ (49 − 2) = 14/47. Subtracting 14/(49 − 2) = 14/47 gives 14/47 − 14/47 = 0.\nOption Check: Option 1 (0) is exact; 1, 2, and √2 result from sign or denominator errors."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The expenditure of a household on food, clothing, and entertainment is in the ratio 2 : 4 : 4. In the coming year, the cost of food is expected to fall by 10%, clothing to rise by 5%, and entertainment to fall by 15%. What is the percent change (increase or decrease) in the total household expenditure?",
+        "options": [
+          "5% decrease",
+          "5% increase",
+          "6% decrease",
+          "6% increase"
+        ],
+        "explanation": "Core Concept: Compute overall percentage change as the weighted average of individual percentage changes using the expenditure ratio as weights.\nStep-by-Step Solution: Take initial expenditures as 200, 400, and 400 (total = 1000). Changes: Food = −10% of 200 = −20; Clothing = +5% of 400 = +20; Entertainment = −15% of 400 = −60. Net change = −20 + 20 − 60 = −60. Percentage change = (−60 ÷ 1000) × 100 = −6% (6% decrease).\nOption Check: Option 3 (6% decrease) is exact; the increase options have the wrong sign and 5% miscalculates the weighted net change."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A and B invested ₹1,20,000 and ₹1,60,000 respectively. A remained for 10 months and B for 7 months. What is the total profit if B's share is ₹16,800?",
+        "options": [
+          "₹34,800",
+          "₹34,000",
+          "₹10,000",
+          "₹10,500"
+        ],
+        "explanation": "Core Concept: In a partnership, profit is shared in the ratio of (Capital × Time) of each partner.\nStep-by-Step Solution: Profit ratio A : B = (1,20,000 × 10) : (1,60,000 × 7) = 12,00,000 : 11,20,000 = 15 : 14. Given B's share (14 parts) = ₹16,800 → 1 part = ₹16,800 ÷ 14 = ₹1,200. Total profit = (15 + 14) × ₹1,200 = 29 × ₹1,200 = ₹34,800.\nOption Check: Option 1 (₹34,800) is exact; ₹34,000, ₹10,000, and ₹10,500 do not match 29 parts."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Two individuals, A and B, have rented a field. A places 21 horses in the field for 6 months and 15 cows for 2 months. B adds 15 cows for 6 months and 40 sheep for 7.5 months. If 3 horses consume the same amount of food as 5 cows, and 6 cows eat as much as 10 sheep, what portion of the rent should A cover?",
+        "options": [
+          "8/17",
+          "19/17",
+          "16/17",
+          "20/17"
+        ],
+        "explanation": "Core Concept: Convert all animals into a single common consumption unit (cows), then split rent in the ratio of total (unit × months).\nStep-by-Step Solution: 3 horses = 5 cows → 1 horse = 5/3 cows; 6 cows = 10 sheep → 1 sheep = 3/5 cow. A's usage = 21 × (5/3) × 6 + 15 × 2 = 210 + 30 = 240 cow-months. B's usage = 15 × 6 + 40 × (3/5) × 7.5 = 90 + 180 = 270 cow-months. A's share = 240 ÷ (240 + 270) = 240/510 = 8/17.\nOption Check: Option 1 (8/17) is exact; Options 2 and 4 exceed 1 (impossible for a share of rent), and 16/17 ignores B's usage."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Two individuals, A and B rent a pasture. A uses 16 cows for a duration of 3 months and 20 sheep for 4 months and B uses 30 sheep for 6 months. If 4 cows are equivalent to 8 sheep, determine A's portion of the rent.",
+        "options": [
+          "44/89",
+          "54/89",
+          "64/89",
+          "74/89"
+        ],
+        "explanation": "Core Concept: Convert cows into equivalent sheep units and divide the pasture rent in proportion to total sheep-months.\nStep-by-Step Solution: Since 4 cows = 8 sheep, 1 cow = 2 sheep. A's usage = (16 × 2) × 3 + 20 × 4 = 96 + 80 = 176 sheep-months. B's usage = 30 × 6 = 180 sheep-months. Total = 176 + 180 = 356 sheep-months. A's portion = 176/356 = 44/89.\nOption Check: Option 1 (44/89) matches 176/356 reduced by 4; the other options have inflated numerators."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Three groups of students have average ages 18, 20, and 22 respectively. If the number of students in the three groups is in the ratio\n2:3:5, what is the overall average age?",
+        "options": [
+          "19.6",
+          "20.6",
+          "15.6",
+          "14.6"
+        ],
+        "explanation": "Core Concept: Overall average of combined groups = (Σ group size × group average) ÷ (Σ group sizes).\nStep-by-Step Solution: Using ratio weights 2, 3, and 5 (sum = 10): Overall average = (2 × 18 + 3 × 20 + 5 × 22) ÷ (2 + 3 + 5) = (36 + 60 + 110) ÷ 10 = 206 ÷ 10 = 20.6.\nOption Check: Option 2 (20.6) is exact; 15.6 and 14.6 fall below the minimum group average (18), and 19.6 misweights the largest group."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The average of 11 numbers is 68. If the average of the first five is 63 and the average of the last five is 72, find the 6th number.",
+        "options": [
+          "73",
+          "74",
+          "75",
+          "76"
+        ],
+        "explanation": "Core Concept: Sum of observations = Average × Count; the middle number equals the total sum minus the sums of the first five and last five numbers.\nStep-by-Step Solution: Sum of 11 numbers = 11 × 68 = 748. Sum of first 5 = 5 × 63 = 315; sum of last 5 = 5 × 72 = 360. Thus, 6th number = 748 − (315 + 360) = 748 − 675 = 73.\nOption Check: Option 1 (73) is exact; using deviations from 68: 5(−5) + 5(+4) = −5, so 6th number = 68 + 5 = 73."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What is the average of all integers between 300 and 450 that are exactly divisible by 13?",
+        "options": [
+          "277",
+          "377",
+          "477",
+          "577"
+        ],
+        "explanation": "Core Concept: The average of any arithmetic progression (such as consecutive multiples of 13) equals (First term + Last term) ÷ 2.\nStep-by-Step Solution: First multiple of 13 above 300: 13 × 24 = 312. Last multiple of 13 below 450: 13 × 34 = 442. Average = (312 + 442) ÷ 2 = 754 ÷ 2 = 377.\nOption Check: Option 2 (377) lies squarely inside [300, 450] and matches the AP midpoint; 277, 477, and 577 fall outside the range [300, 450]."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Evaluate: 12(1/2)% of 560 km + 66(2/3)% of 240 km",
+        "options": [
+          "140 km",
+          "230 km",
+          "320 km",
+          "450 km"
+        ],
+        "explanation": "Core Concept: Convert standard mixed percentages into exact fractions: 12(1/2)% = 1/8 and 66(2/3)% = 2/3.\nStep-by-Step Solution: (1/8) × 560 km + (2/3) × 240 km = 70 km + 160 km = 230 km.\nOption Check: Option 2 (230 km) is exact; 140, 320, and 450 km do not match the sum 70 + 160."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A vendor sells shirts at ₹500 each, earning a 2% commission, and ties at ₹150 each, with a 12% commission. If he sells 3 shirts and 4 ties per day, what will be his total commission earned in 30 days?",
+        "options": [
+          "₹2850",
+          "₹3000",
+          "₹3060",
+          "₹3200"
+        ],
+        "explanation": "Core Concept: Total commission = (Daily commission on shirts + Daily commission on ties) × Number of days.\nStep-by-Step Solution: Daily shirt commission = 3 × (2% of ₹500) = 3 × ₹10 = ₹30. Daily tie commission = 4 × (12% of ₹150) = 4 × ₹18 = ₹72. Total daily commission = ₹30 + ₹72 = ₹102. In 30 days: 30 × ₹102 = ₹3,060.\nOption Check: Option 3 (₹3060) is exact; ₹2850, ₹3000, and ₹3200 do not equal 30 × 102."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A fruit seller sells apples at a loss of 5% on the cost price but uses a weight that is 20% less than the actual weight. Find his total profit percentage.",
+        "options": [
+          "20.62%",
+          "19.25%",
+          "16.28%",
+          "18.75%"
+        ],
+        "explanation": "Core Concept: In dishonest-weight problems, compare the selling price collected against the actual cost of the reduced quantity delivered.\nStep-by-Step Solution: Let CP of 1000 g = ₹1,000 (₹1/g). Selling at 5% loss gives SP = ₹950 for a nominal 1000 g. Using 20% less weight, he actually delivers 800 g, whose real CP = ₹800. Profit% = [(950 − 800) ÷ 800] × 100 = (150 ÷ 800) × 100 = 18.75%.\nOption Check: Option 4 (18.75%) is exact; the other percentages arise from dividing by 950 or 1000 instead of actual CP (800)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The profit made on an item sold for ₹2200 is equal to the loss incurred when it is sold for ₹1800. What will be the profit or loss percentage if the item is sold for ₹2050?",
+        "options": [
+          "Profit of 2.25%",
+          "Loss of 3.5%",
+          "Profit of 2.5%",
+          "Loss of 4.25%"
+        ],
+        "explanation": "Core Concept: When profit at SP₁ equals loss at SP₂, the Cost Price is their midpoint: CP = (SP₁ + SP₂) ÷ 2.\nStep-by-Step Solution: CP = (₹2,200 + ₹1,800) ÷ 2 = ₹2,000. If sold at ₹2,050, Profit = ₹2,050 − ₹2,000 = ₹50. Profit% = (50 ÷ 2,000) × 100 = 2.5%.\nOption Check: Option 3 (Profit of 2.5%) is exact; since ₹2,050 > ₹2,000 it must be a profit, eliminating the loss options, and 2.25% is incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A mobile phone retailer sells a phone for ₹P and earns a profit of 20%. For a special festive offer, he marks the same phone at ₹1.5P. At the offer, he provides a discount of 10%. What will be the percentage profit that he will make during the festive offer?",
+        "options": [
+          "26%",
+          "56%",
+          "62%",
+          "60%"
+        ],
+        "explanation": "Core Concept: Express both the Cost Price and the festive Selling Price in terms of P (or assume CP = ₹100) to find the new profit percentage.\nStep-by-Step Solution: Let CP = ₹100. At 20% profit, P = ₹120. Festive Marked Price = 1.5P = 1.5 × 120 = ₹180. After a 10% discount, Festive SP = 0.9 × 180 = ₹162. Profit% = [(162 − 100) ÷ 100] × 100 = 62%.\nOption Check: Option 3 (62%) is exact; 26%, 56%, and 60% do not match 1.2 × 1.5 × 0.9 − 1 = 0.62."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A shopkeeper marked an item 25% above its cost price. During a sale, he offered a discount of 10%. What was his profit percentage?",
+        "options": [
+          "10%",
+          "12.50%",
+          "15%",
+          "17.5%"
+        ],
+        "explanation": "Core Concept: For a markup of +m% followed by a discount of −d%, net profit% = m − d − (m × d)/100.\nStep-by-Step Solution: With m = 25% and d = 10%: Profit% = 25 − 10 − (25 × 10)/100 = 15 − 2.5 = 12.5% (or CP = 100 → MP = 125 → SP = 125 × 0.9 = 112.5).\nOption Check: Option 2 (12.50%) is exact; 15% ignores the −2.5% cross-term."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A shopkeeper marks his goods at 60% above the cost price. He allows a discount of 25% on the marked price. If he also gives an additional cash discount of ₹150, and still makes a profit of 14% on the cost price, what is the cost price of the goods?",
+        "options": [
+          "₹2000",
+          "₹2500",
+          "₹3000",
+          "₹3500"
+        ],
+        "explanation": "Core Concept: Equate the final Selling Price (after percentage discount and flat cash discount) to CP × (1 + Profit%) to solve for CP.\nStep-by-Step Solution: Let CP = x. MP = 1.6x. After 25% discount, price = 0.75 × 1.6x = 1.2x. After ₹150 cash discount, SP = 1.2x − 150. Given 14% profit, SP = 1.14x. Thus 1.2x − 150 = 1.14x → 0.06x = 150 → x = 150 ÷ 0.06 = ₹2,500.\nOption Check: Option 2 (₹2500) is exact: MP = ₹4,000, after 25% = ₹3,000, minus ₹150 = ₹2,850, which is 14% above ₹2,500."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "How many approximate kgs of sugar costing ₹45 per kg must be mixed with 25 kg of sugar costing ₹32 per kg so that a 15% gain may be obtained by selling the mixture at ₹43.70 per kg?",
+        "options": [
+          "15 kg",
+          "25 kg",
+          "21 kg",
+          "18 kg"
+        ],
+        "explanation": "Core Concept: First find the cost price of the mixture from SP and gain%, then apply the Rule of Alligation to get the mixing ratio.\nStep-by-Step Solution: Mixture CP = ₹43.70 ÷ 1.15 = ₹38/kg. By alligation between ₹45 and ₹32 for mean ₹38: Qty(₹45) : Qty(₹32) = (38 − 32) : (45 − 38) = 6 : 7. Since Qty(₹32) = 25 kg, Qty(₹45) = (6/7) × 25 = 150/7 ≈ 21.43 kg ≈ 21 kg.\nOption Check: Option 3 (21 kg) is the closest integer approximation to 21.43 kg; 15, 18, and 25 kg are much further off."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A right circular cone has a radius of 7 cm and height of 24 cm. What is the slant height?",
+        "options": [
+          "25 cm",
+          "30 cm",
+          "35 cm",
+          "40 cm"
+        ],
+        "explanation": "Core Concept: The slant height l of a right circular cone relates to radius r and height h via the Pythagorean theorem: l = √(r² + h²).\nStep-by-Step Solution: Given r = 7 cm and h = 24 cm: l = √(7² + 24²) = √(49 + 576) = √625 = 25 cm (standard 7–24–25 Pythagorean triplet).\nOption Check: Option 1 (25 cm) is exact; 30, 35, and 40 cm do not satisfy √(7² + 24²)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A lent Rs. 5000 to B for a duration of 2 years and Rs. 3000 to C for a period of 4 years both at the same simple interest rate. In total,\nhe received Rs. 2200 as interest from both borrowers. What is the rate of interest per annum?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "17%"
+        ],
+        "explanation": "Core Concept: Simple Interest SI = (P × R × T) ÷ 100; sum the interests from both loans to solve for the common rate R.\nStep-by-Step Solution: Total SI = (5000 × R × 2)/100 + (3000 × R × 4)/100 = 100R + 120R = 220R. Given 220R = 2200 → R = 2200 ÷ 220 = 10% per annum.\nOption Check: Option 1 (10%) gives ₹1,000 + ₹1,200 = ₹2,200 exactly; 12%, 15%, and 17% yield higher interest."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A triangular prism has base area of 25 cm². If height is increased by 20%, what is the new volume (original height was 10 cm)?",
+        "options": [
+          "250 cm³",
+          "275 cm³",
+          "300 cm³",
+          "225 cm³"
+        ],
+        "explanation": "Core Concept: Volume of a prism = Base Area × Height.\nStep-by-Step Solution: Original height = 10 cm; after a 20% increase, new height = 10 × 1.2 = 12 cm. New volume = 25 cm² × 12 cm = 300 cm³.\nOption Check: Option 3 (300 cm³) is exact; 250 cm³ is the original volume before the 20% height increase."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A circular disc's radius is decreased by 10%. What is the percentage decrease in its area?",
+        "options": [
+          "10%",
+          "19%",
+          "18%",
+          "15%"
+        ],
+        "explanation": "Core Concept: Area of a circle is proportional to r²; for an x% decrease in radius, area decreases by (2x − x²/100)%.\nStep-by-Step Solution: New radius = 0.9r → New area = π(0.9r)² = 0.81πr². Percentage decrease = (1 − 0.81) × 100 = 19% (or 20 − 100/100 = 19%).\nOption Check: Option 2 (19%) is exact; 10% ignores squaring, and 18% or 15% misapply the successive decrease formula."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A builder has 100 m of fencing wire. He can use this wire to enclose a circular garden or a square garden. If he wants to maximize the enclosed area, what is the approximate ratio of the area of the largest possible circular garden to the area of the largest possible square garden, using the entire 100 m of wire?",
+        "options": [
+          "1:1",
+          "1.27:1",
+          "1.57:1",
+          "2:1"
+        ],
+        "explanation": "Core Concept: For a fixed perimeter P, Circle Area = P² ÷ (4π) and Square Area = P² ÷ 16, so their ratio is 4/π independent of P.\nStep-by-Step Solution: With P = 100 m: Circle radius = 100/(2π) → Area = 100²/(4π) ≈ 795.77 m². Square side = 100/4 = 25 m → Area = 625 m². Ratio = (100²/4π) ÷ (100²/16) = 4/π ≈ 4 ÷ 3.1416 ≈ 1.273 ≈ 1.27 : 1.\nOption Check: Option 2 (1.27 : 1) matches 4/π accurately; 1.57 : 1 corresponds to π/2, not 4/π."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A vertical cylindrical container is filled with oil. A solid hemispherical stone of radius 7cm is immersed completely, and the oil level\nrises by 3cm. What is the radius of the cylinder?",
+        "options": [
+          "6.29 cm",
+          "7.43 cm",
+          "8.73 cm",
+          "11.41 cm"
+        ],
+        "explanation": "Core Concept: By Archimedes' principle, the volume of displaced oil in the cylinder equals the volume of the immersed hemisphere: πR²h = (2/3)πr³.\nStep-by-Step Solution: Cancel π: R² × 3 = (2/3) × 7³ = (2 × 343)/3 = 686/3. Thus R² = 686/9 → R = √686 ÷ 3 ≈ 26.19 ÷ 3 ≈ 8.73 cm.\nOption Check: Option 3 (8.73 cm) is exact; 6.29, 7.43, and 11.41 cm do not satisfy R² = 686/9."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sector of a circle has a central angle of 120° and a radius of 7 cm. Another sector of the same circle has a central angle of 2π/3 radians. What is the ratio of the area of the first sector to the area of the second sector?",
+        "options": [
+          "3:5",
+          "2:3",
+          "1:1",
+          "4:5"
+        ],
+        "explanation": "Core Concept: For sectors of the same circle (equal radius), the ratio of their areas equals the ratio of their central angles in the same unit (π rad = 180°).\nStep-by-Step Solution: Convert the second sector's angle to degrees: 2π/3 radians = (2 × 180°) ÷ 3 = 120°. Since both sectors have the same radius (7 cm) and equal central angles (120° and 120°), their area ratio is 120° : 120° = 1 : 1.\nOption Check: Option 3 (1 : 1) is exact; the other ratios wrongly treat 120° and 2π/3 radians as different angles."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: NEBULOUS",
+        "options": [
+          "Vague",
+          "Precise",
+          "Obvious",
+          "Clear"
+        ],
+        "explanation": "Core Concept: 'Nebulous' (from Latin nebula, meaning cloud/mist) describes something hazy, unclear, or ill-defined.\nStep-by-Step Solution: Among the options, 'Vague' directly matches the meaning of unclear or indistinct.\nOption Check: Option 1 (Vague) is the exact synonym; Precise, Obvious, and Clear are all antonyms of nebulous."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Erudite",
+        "options": [
+          "Scholarly",
+          "Uninformed",
+          "Learned",
+          "Intellectual"
+        ],
+        "explanation": "Core Concept: 'Erudite' means having or showing great scholarly knowledge and learning.\nStep-by-Step Solution: Its direct opposite is someone lacking knowledge or awareness—'Uninformed'.\nOption Check: Option 2 (Uninformed) is the exact antonym; Scholarly, Learned, and Intellectual are all synonyms of erudite."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nFly off the handle",
+        "options": [
+          "To escape quietly",
+          "To disappear quickly",
+          "To become suddenly angry",
+          "To handle a situation smartly"
+        ],
+        "explanation": "Core Concept: The idiom 'fly off the handle' originates from a loose axe head flying off its wooden handle without warning.\nStep-by-Step Solution: Figuratively, it means to lose self-control and become suddenly, uncontrollably angry.\nOption Check: Option 3 (To become suddenly angry) is exact; escaping quietly, disappearing quickly, and handling smartly are unrelated distractors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Encomium",
+        "options": [
+          "Panegyric",
+          "Praise",
+          "Castigation",
+          "Tribute"
+        ],
+        "explanation": "Core Concept: 'Encomium' refers to a speech or piece of writing that warmly praises someone or something.\nStep-by-Step Solution: Its opposite is severe criticism or harsh reprimand—'Castigation'.\nOption Check: Option 3 (Castigation) is the exact antonym; Panegyric, Praise, and Tribute are all synonyms of encomium."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Spot the correct spelling of a chromosomal “three copies” term.",
+        "options": [
+          "Trisomie",
+          "Trissomy",
+          "Trisomy",
+          "Trissomie"
+        ],
+        "explanation": "Core Concept: In genetics, 'trisomy' combines the prefix 'tri-' (three) + '-somy' (from soma/chromosome), denoting three copies of a chromosome (e.g., Trisomy 21).\nStep-by-Step Solution: The standard English spelling uses a single 's' and ends in '-y': T-R-I-S-O-M-Y.\nOption Check: Option 3 (Trisomy) is correctly spelled; Options 1, 2, and 4 add an extra 's' or use the French/non-standard '-ie' ending."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A state of disuse or inactivity’.",
+        "options": [
+          "Hiatus",
+          "Oblivion",
+          "Interregnum",
+          "Desuetude"
+        ],
+        "explanation": "Core Concept: Match the exact definition 'a state of disuse or inactivity' to the precise formal noun.\nStep-by-Step Solution: 'Desuetude' specifically means a state of disuse or discontinuance (often used for outdated customs or laws).\nOption Check: Option 4 (Desuetude) is exact; Hiatus means a temporary pause/gap, Oblivion means being forgotten, and Interregnum is an interval between reigns/governments."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nSo delicate __ the negotiations that a single leak could derail them.",
+        "options": [
+          "are",
+          "were",
+          "is",
+          "was"
+        ],
+        "explanation": "Core Concept: In inverted clauses ('So + adjective + verb + subject'), the verb must agree in number with the post-verbal subject and match the tense of the result clause.\nStep-by-Step Solution: The subject 'the negotiations' is plural (confirmed by 'them'), and 'could derail' indicates past/hypothetical tense, requiring the plural past verb 'were': 'So delicate were the negotiations that a single leak could derail them.'\nOption Check: Option (2) 'were' is grammatically exact; 'was' and 'is' are singular, and 'are' clashes with 'could derail'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nHer interpretation was ___ than insightful; it bordered on the revelatory.",
+        "options": [
+          "less",
+          "more",
+          "other",
+          "rather"
+        ],
+        "explanation": "Core Concept: The idiomatic phrase 'more than + adjective' means exceeding that quality to an extraordinary degree.\nStep-by-Step Solution: Since the second clause intensifies the praise ('it bordered on the revelatory'), the blank must escalate beyond 'insightful': 'more than insightful'.\nOption Check: Option 2 (more) fits the escalating meaning; 'less' contradicts 'revelatory', while 'other than' and 'rather than' do not fit the amplifying context."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe reforms, while ostensibly motivated by economic exigencies, were in effect a veiled attempt to___ dissent under the guise of\nausterity.",
+        "options": [
+          "quell",
+          "swell",
+          "rebut",
+          "impugn"
+        ],
+        "explanation": "Core Concept: Choose the verb that collocates idiomatically with 'dissent' to mean putting down or suppressing opposition.\nStep-by-Step Solution: 'Quell' means to suppress, subdue, or put an end to rebellion or dissent ('quell dissent').\nOption Check: Option 1 (quell) is the exact collocation; 'swell' means increase (opposite), 'rebut' means refute an argument, and 'impugn' means call someone's integrity into question."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe more senior the position was (1)/ the more urgent became the need (2)/ for discretion, decorum, and (3)/ refraining from\npremature disclosure. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Coordinate elements in a list joined by 'and' must follow parallel grammatical structure (all nouns or all gerund phrases).\nStep-by-Step Solution: Part (3) lists two abstract nouns—'discretion, decorum'—after 'for', but part (4) switches abruptly to a gerund phrase ('refraining from premature disclosure') instead of a parallel noun phrase (e.g., 'restraint from premature disclosure').\nOption Check: Option 4 ((4)) contains the parallelism error; parts (1), (2), and (3) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe report's emphasis on techno-optimism, while commendable, (1)/ overlook the structural inequities (2)/ that persist in data\naccessibility and digital literacy (3)/ across demographic and regional divides. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: A verb must agree in number with the true head noun of the subject phrase, not a nearby parenthetical phrase or object of a preposition.\nStep-by-Step Solution: The singular head subject is 'The report's emphasis'. Therefore, the verb in part (2) must be singular 'overlooks', not plural 'overlook'.\nOption Check: Option 2 ((2)) contains the subject-verb agreement error; parts (1), (3), and (4) are grammatically correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nWhy did the editor overlook the substantial stylistic anomalies?",
+        "options": [
+          "Why have the substantial stylistic anomalies been overlooked by the editor?",
+          "Why are the substantial stylistic anomalies being overlooked by the editor?",
+          "Why did the substantial stylistic anomalies be overlooked by the editor?",
+          "Why were the substantial stylistic anomalies overlooked by the editor?"
+        ],
+        "explanation": "Core Concept: Simple past interrogative active ('Why did + subject + V1 + object?') converts to passive as 'Why + was/were + object + V3 + by + subject?'.\nStep-by-Step Solution: Object 'the substantial stylistic anomalies' is plural → takes 'were' + past participle 'overlooked': 'Why were the substantial stylistic anomalies overlooked by the editor?'.\nOption Check: Option 4 preserves simple past tense and interrogative form; Options 1 and 2 change tense to present perfect/continuous, and Option 3 uses ungrammatical 'did ... be overlooked'."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe historian referenced a bailey in Norman military architecture.",
+        "options": [
+          "The shepherd gathered his sheep in the bailey.",
+          "The bailey was reinforced with wooden palisades.",
+          "The outer bailey surrounded the motte.",
+          "The king’s guard patrolled the lower bailey."
+        ],
+        "explanation": "Core Concept: A homonym shares the same spelling and pronunciation as another word but carries a distinct meaning in context.\nStep-by-Step Solution: In the given sentence, 'bailey' means the fortified outer wall or courtyard of a Norman castle. In Option 1 ('The shepherd gathered his sheep in the bailey'), 'bailey' is used in a different sense—a farmyard or livestock enclosure/pen.\nOption Check: Option 1 uses a distinct sense of 'bailey'; Options 2, 3, and 4 all use 'bailey' in the exact same Norman castle-fortification sense as the prompt."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nIt has been alleged that confidential data was being leaked by insiders within the firm.",
+        "options": [
+          "Insiders were leaking confidential data within the firm.",
+          "Confidential data had been leaked by insiders, it is alleged.",
+          "Insiders have allegedly been leaking confidential data within the firm.",
+          "The firm was allegedly leaking insider data."
+        ],
+        "explanation": "Core Concept: Convert an impersonal passive reporting clause ('It has been alleged that...') + passive continuous clause ('was being leaked by insiders') into a concise active sentence retaining both the allegation and agency.\nStep-by-Step Solution: Make 'Insiders' the active subject, convert 'has been alleged' into the adverb 'allegedly', and change 'was being leaked' into active progressive 'have allegedly been leaking confidential data within the firm'.\nOption Check: Option 3 preserves all key elements (agent, allegation, ongoing action); Option 1 drops 'allegedly', Option 2 remains passive, and Option 4 alters the subject and meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nGroup thinking, often referred to as groupthink, is a psychological phenomenon wherein the desire for unanimity within a group\noverrides the motivation to appraise alternative viewpoints critically. It frequently leads to flawed decision-making because dissent is\neither internally suppressed or socially penalized. Social conformity, its close ally, describes the act of aligning one's beliefs or\nbehaviours with those of a majority, often subconsciously, in pursuit of acceptance or avoidance of conflict. In tightly knit groups—\nsuch as corporate boards, political committees, or academic panels—individual members may refrain from expressing contrarian\nideas, fearing ostracization or reputational risk. Over time, this collective homogeneity breeds intellectual stagnation, reducing\ninnovation and enhancing vulnerability to strategic errors. The infamous Bay of Pigs invasion and the Challenger space shuttle\ndisaster are frequently cited as textbook examples of decisions marred by groupthink. Psychologically, the roots of group conformity\nlie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk. In modern\nsociety, the same instinct manifests through peer pressure, organizational culture, and digital echo chambers. Algorithms reinforce\nconformity by curating information bubbles that validate existing biases while filtering out divergent thought. However, the remedy to\nsuch cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities,\nacts as an intellectual safeguard against tunnel vision. Promoting a culture where counterarguments are respected rather than\nreprimanded can lead to more robust, balanced, and resilient decision-making. In an age dominated by viral trends, polarized\ndiscourse, and performative alignment, the courage to question consensus is both rare and essential. True progress emerges not from\nblind allegiance to majority norms, but from critical inquiry and the audacity to challenge the comfortable.\nWhat is the central idea of groupthink as discussed in the passage?",
+        "options": [
+          "Collaborative brainstorming",
+          "Valuing consensus over critique",
+          "Trusting only experts",
+          "Promoting decentralization"
+        ],
+        "explanation": "Core Concept: Locate the explicit definition of the core term ('groupthink') in the opening sentence of the passage.\nStep-by-Step Solution: The passage defines groupthink as a phenomenon where 'the desire for unanimity within a group overrides the motivation to appraise alternative viewpoints critically'—i.e., valuing consensus over critique.\nOption Check: Option 2 (Valuing consensus over critique) paraphrases the definition accurately; brainstorming, trusting experts, and decentralization are not what groupthink means."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nGroup thinking, often referred to as groupthink, is a psychological phenomenon wherein the desire for unanimity within a group\noverrides the motivation to appraise alternative viewpoints critically. It frequently leads to flawed decision-making because dissent is\neither internally suppressed or socially penalized. Social conformity, its close ally, describes the act of aligning one's beliefs or\nbehaviours with those of a majority, often subconsciously, in pursuit of acceptance or avoidance of conflict. In tightly knit groups—\nsuch as corporate boards, political committees, or academic panels—individual members may refrain from expressing contrarian\nideas, fearing ostracization or reputational risk. Over time, this collective homogeneity breeds intellectual stagnation, reducing\ninnovation and enhancing vulnerability to strategic errors. The infamous Bay of Pigs invasion and the Challenger space shuttle\ndisaster are frequently cited as textbook examples of decisions marred by groupthink. Psychologically, the roots of group conformity\nlie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk. In modern\nsociety, the same instinct manifests through peer pressure, organizational culture, and digital echo chambers. Algorithms reinforce\nconformity by curating information bubbles that validate existing biases while filtering out divergent thought. However, the remedy to\nsuch cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities,\nacts as an intellectual safeguard against tunnel vision. Promoting a culture where counterarguments are respected rather than\nreprimanded can lead to more robust, balanced, and resilient decision-making. In an age dominated by viral trends, polarized\ndiscourse, and performative alignment, the courage to question consensus is both rare and essential. True progress emerges not from\nblind allegiance to majority norms, but from critical inquiry and the audacity to challenge the comfortable.\nAccording to the passage, what evolutionary trait contributes to social conformity?",
+        "options": [
+          "Hunger for dominance",
+          "Need for speed",
+          "Instinct for tribal survival",
+          "Desire for luxury"
+        ],
+        "explanation": "Core Concept: Scan the passage for keywords 'evolutionary' and 'conformity' to extract the exact stated cause.\nStep-by-Step Solution: The passage states: 'the roots of group conformity lie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk.'\nOption Check: Option 3 (Instinct for tribal survival) directly matches the passage; dominance, speed, and luxury are never mentioned."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nGroup thinking, often referred to as groupthink, is a psychological phenomenon wherein the desire for unanimity within a group\noverrides the motivation to appraise alternative viewpoints critically. It frequently leads to flawed decision-making because dissent is\neither internally suppressed or socially penalized. Social conformity, its close ally, describes the act of aligning one's beliefs or\nbehaviours with those of a majority, often subconsciously, in pursuit of acceptance or avoidance of conflict. In tightly knit groups—\nsuch as corporate boards, political committees, or academic panels—individual members may refrain from expressing contrarian\nideas, fearing ostracization or reputational risk. Over time, this collective homogeneity breeds intellectual stagnation, reducing\ninnovation and enhancing vulnerability to strategic errors. The infamous Bay of Pigs invasion and the Challenger space shuttle\ndisaster are frequently cited as textbook examples of decisions marred by groupthink. Psychologically, the roots of group conformity\nlie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk. In modern\nsociety, the same instinct manifests through peer pressure, organizational culture, and digital echo chambers. Algorithms reinforce\nconformity by curating information bubbles that validate existing biases while filtering out divergent thought. However, the remedy to\nsuch cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities,\nacts as an intellectual safeguard against tunnel vision. Promoting a culture where counterarguments are respected rather than\nreprimanded can lead to more robust, balanced, and resilient decision-making. In an age dominated by viral trends, polarized\ndiscourse, and performative alignment, the courage to question consensus is both rare and essential. True progress emerges not from\nblind allegiance to majority norms, but from critical inquiry and the audacity to challenge the comfortable.\nWhich event is cited as a real-world consequence of groupthink?",
+        "options": [
+          "Cold War treaty signing",
+          "Challenger disaster",
+          "Brexit vote",
+          "The Dot-com crash"
+        ],
+        "explanation": "Core Concept: Identify specific historical examples cited directly in the passage to illustrate the consequences of groupthink.\nStep-by-Step Solution: The passage explicitly names two textbook examples of decisions marred by groupthink: 'The infamous Bay of Pigs invasion and the Challenger space shuttle disaster'.\nOption Check: Option 2 (Challenger disaster) is directly cited; Cold War treaty signing, Brexit vote, and the Dot-com crash are not mentioned."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nGroup thinking, often referred to as groupthink, is a psychological phenomenon wherein the desire for unanimity within a group\noverrides the motivation to appraise alternative viewpoints critically. It frequently leads to flawed decision-making because dissent is\neither internally suppressed or socially penalized. Social conformity, its close ally, describes the act of aligning one's beliefs or\nbehaviours with those of a majority, often subconsciously, in pursuit of acceptance or avoidance of conflict. In tightly knit groups—\nsuch as corporate boards, political committees, or academic panels—individual members may refrain from expressing contrarian\nideas, fearing ostracization or reputational risk. Over time, this collective homogeneity breeds intellectual stagnation, reducing\ninnovation and enhancing vulnerability to strategic errors. The infamous Bay of Pigs invasion and the Challenger space shuttle\ndisaster are frequently cited as textbook examples of decisions marred by groupthink. Psychologically, the roots of group conformity\nlie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk. In modern\nsociety, the same instinct manifests through peer pressure, organizational culture, and digital echo chambers. Algorithms reinforce\nconformity by curating information bubbles that validate existing biases while filtering out divergent thought. However, the remedy to\nsuch cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities,\nacts as an intellectual safeguard against tunnel vision. Promoting a culture where counterarguments are respected rather than\nreprimanded can lead to more robust, balanced, and resilient decision-making. In an age dominated by viral trends, polarized\ndiscourse, and performative alignment, the courage to question consensus is both rare and essential. True progress emerges not from\nblind allegiance to majority norms, but from critical inquiry and the audacity to challenge the comfortable.\nHow does digital media reinforce conformity, according to the passage?",
+        "options": [
+          "By removing controversial content",
+          "By presenting data in charts",
+          "Through curated echo chambers",
+          "By enabling anonymous posts"
+        ],
+        "explanation": "Core Concept: Locate the passage's explanation of how modern digital algorithms and media strengthen conformity.\nStep-by-Step Solution: The passage states that conformity manifests through 'digital echo chambers' and that 'Algorithms reinforce conformity by curating information bubbles that validate existing biases while filtering out divergent thought.'\nOption Check: Option 3 (Through curated echo chambers) matches the text directly; removing controversial content, charts, and anonymous posts are not cited."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nGroup thinking, often referred to as groupthink, is a psychological phenomenon wherein the desire for unanimity within a group\noverrides the motivation to appraise alternative viewpoints critically. It frequently leads to flawed decision-making because dissent is\neither internally suppressed or socially penalized. Social conformity, its close ally, describes the act of aligning one's beliefs or\nbehaviours with those of a majority, often subconsciously, in pursuit of acceptance or avoidance of conflict. In tightly knit groups—\nsuch as corporate boards, political committees, or academic panels—individual members may refrain from expressing contrarian\nideas, fearing ostracization or reputational risk. Over time, this collective homogeneity breeds intellectual stagnation, reducing\ninnovation and enhancing vulnerability to strategic errors. The infamous Bay of Pigs invasion and the Challenger space shuttle\ndisaster are frequently cited as textbook examples of decisions marred by groupthink. Psychologically, the roots of group conformity\nlie in our evolutionary inclination toward tribal belonging, where deviation was historically associated with survival risk. In modern\nsociety, the same instinct manifests through peer pressure, organizational culture, and digital echo chambers. Algorithms reinforce\nconformity by curating information bubbles that validate existing biases while filtering out divergent thought. However, the remedy to\nsuch cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities,\nacts as an intellectual safeguard against tunnel vision. Promoting a culture where counterarguments are respected rather than\nreprimanded can lead to more robust, balanced, and resilient decision-making. In an age dominated by viral trends, polarized\ndiscourse, and performative alignment, the courage to question consensus is both rare and essential. True progress emerges not from\nblind allegiance to majority norms, but from critical inquiry and the audacity to challenge the comfortable.\nWhat is suggested as a solution to groupthink and conformity?",
+        "options": [
+          "Hiring more senior leaders",
+          "Mandating compliance",
+          "Encouraging constructive dissent",
+          "Expanding digital networks"
+        ],
+        "explanation": "Core Concept: Find the explicit remedy or solution proposed by the author in the concluding section of the passage.\nStep-by-Step Solution: The passage states: 'the remedy to such cognitive myopia lies in institutionalizing dissent. Constructive disagreement, when encouraged within teams or communities, acts as an intellectual safeguard against tunnel vision.'\nOption Check: Option 3 (Encouraging constructive dissent) matches the author's recommendation; mandating compliance worsens conformity, while senior leaders and digital networks are not proposed solutions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nShe insisted me to take the medicine.",
+        "options": [
+          "that I take the medicine",
+          "me that I take medicine",
+          "me taking the medicine",
+          "to take medicine by me"
+        ],
+        "explanation": "Core Concept: The verb 'insist' is intransitive with respect to a person; it does not take 'person + to-infinitive', instead using 'insist that + subject + base verb' (subjunctive) or 'insist on + V-ing'.\nStep-by-Step Solution: Replacing 'me to take the medicine' with 'that I take the medicine' yields the grammatically correct sentence: 'She insisted that I take the medicine.'\nOption Check: Option 1 ('that I take the medicine') follows standard subjunctive usage; Options 2, 3, and 4 wrongly retain 'me' directly after 'insisted' or use awkward passive phrasing."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nNo one knows where is he hiding.",
+        "options": [
+          "where is he hide",
+          "where he is hiding at",
+          "where he is hiding",
+          "where he has hidden is"
+        ],
+        "explanation": "Core Concept: Embedded (indirect) wh-questions inside a statement follow normal declarative word order (wh-word + subject + verb), not inverted question order.\nStep-by-Step Solution: Replace the inverted 'where is he hiding' with declarative order 'where he is hiding' → 'No one knows where he is hiding.'\nOption Check: Option 3 ('where he is hiding') is grammatically exact; Option 1 keeps inversion with wrong verb form, Option 2 adds redundant 'at', and Option 4 has broken syntax."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.\nHe said, “I am not feeling well.”",
+        "options": [
+          "He said that he is not feeling well.",
+          "He said that he was not feeling well.",
+          "He said that he didn’t felt well.",
+          "He said he not feeling well."
+        ],
+        "explanation": "Core Concept: When the reporting verb is in the past tense ('said'), present continuous ('am not feeling') backshifts to past continuous ('was not feeling') and first-person 'I' changes to 'he'.\nStep-by-Step Solution: 'He said, “I am not feeling well.”' → 'He said that he was not feeling well.'\nOption Check: Option 2 applies both pronoun and tense backshift accurately; Option 1 fails to backshift 'is', Option 3 uses ungrammatical 'didn't felt', and Option 4 omits the auxiliary verb."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nThe manager told the staff that deadlines must be followed strictly.",
+        "options": [
+          "“Deadlines must be followed strictly,” said the manager.",
+          "“You should follow deadlines strictly,” said the manager.",
+          "“Follow deadlines strictly,” the manager said.",
+          "“Deadlines are to be followed,” said the manager."
+        ],
+        "explanation": "Core Concept: In indirect-to-direct conversion, 'must' expressing a strict rule or permanent obligation remains 'must' in the quoted direct speech.\nStep-by-Step Solution: Converting 'The manager told the staff that deadlines must be followed strictly' back to direct speech preserves the modal and passive voice: '“Deadlines must be followed strictly,” said the manager.'\nOption Check: Option 1 preserves the exact obligation ('must') and phrasing; Options 2, 3, and 4 alter the modal ('should'), change to imperative, or drop 'strictly'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage:\n1. The team analyzed the survey data.\n2. Insights were used to improve the customer experience.\n3. A targeted marketing campaign was created.\n4. The data was collected through various channels.",
+        "options": [
+          "1-4-3-2",
+          "3-1-2-4",
+          "4-3-1-2",
+          "4-1-3-2"
+        ],
+        "explanation": "Core Concept: Arrange process-based sentences in chronological cause-and-effect order: data collection → analysis → action/campaign → outcome.\nStep-by-Step Solution: First, data is collected (4); next, the team analyzes the collected survey data (1); then a targeted marketing campaign is created from those findings (3); finally, insights improve the customer experience (2). Sequence: 4–1–3–2.\nOption Check: Option 4 (4-1-3-2) follows the natural workflow; Options 1 and 2 start before data is collected, and Option 3 creates a campaign before analyzing the data."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-12-shift-3-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-12",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. These factors include the amount of sunlight received, the composition of the atmosphere, and the Earth's orbit.\n2. The long-term variations in Earth's climate are influenced by a complex interplay of natural and anthropogenic factors.\n3. The most significant anthropogenic factor is the emission of greenhouse gases from industrial activities.\n4. Together, these elements determine the planet's overall energy balance and, consequently, its average temperature.",
+        "options": [
+          "2, 1,4, 3",
+          "1,2,3,4",
+          "3,4,1,2",
+          "4,2,3,1"
+        ],
+        "explanation": "Core Concept: Identify the topic sentence introducing the broad subject, then link demonstratives ('These factors', 'these elements') directly to their antecedents.\nStep-by-Step Solution: Sentence 2 introduces Earth's climate being shaped by natural and anthropogenic factors; Sentence 1 ('These factors include...') elaborates the natural factors; Sentence 4 ('Together, these elements...') summarizes their combined effect on energy balance and temperature; Sentence 3 then highlights the key anthropogenic factor (greenhouse gases). Sequence: 2, 1, 4, 3.\nOption Check: Option 1 (2, 1, 4, 3) opens with the standalone topic sentence and keeps pronoun references coherent; Options 2, 3, and 4 open with dependent sentences."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-14-shift-2-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (14 Sep 2025, Shift 2) - English",
+  "title_hi": "SSC CGL Tier 1 (14 Sep 2025, Shift 2) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-14",
+  "exam_shift_label": "Shift 2 (12:30 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nGHZ, HIY, IJX, JKW, ?",
+        "options": [
+          "JHG",
+          "KLV",
+          "KMN",
+          "HGK"
+        ],
+        "explanation": "Core Concept: In a multi-letter series, track each letter position independently using alphabetical shift values.\nStep-by-Step Solution: 1st letters advance by +1 (G → H → I → J → K); 2nd letters advance by +1 (H → I → J → K → L); 3rd letters decrease by −1 (Z → Y → X → W → V). Combining gives KLV.\nOption Check: Option 2 (KLV) matches the exact shift pattern; JHG, KMN, and HGK break the +1, +1, −1 progression."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nRXD RUJ RRP ROV ?",
+        "options": [
+          "RLC",
+          "RDA",
+          "RDF",
+          "RLB"
+        ],
+        "explanation": "Core Concept: Analyze each position across the letter-clusters for constant or arithmetic alphabetical shifts.\nStep-by-Step Solution: 1st letter stays constant (R). 2nd letter shifts by −3: X(24) → U(21) → R(18) → O(15) → L(12). 3rd letter shifts by +6 (cyclic): D(4) → J(10) → P(16) → V(22) → 28 − 26 = B(2). Thus the next term is RLB.\nOption Check: Option 4 (RLB) matches all three positions; RLC has the wrong 3rd letter, while RDA and RDF fail the −3 rule on the 2nd letter."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If '÷' means '+', '−' means '×', '+' means '−' and '×' means '÷', then which of the following equations is CORRECT?",
+        "options": [
+          "42 × 28 − 30 ÷ 48 + 45 = 45",
+          "42 × 28 − 30 ÷ 48 + 45 = 40",
+          "42 × 28 − 30 ÷ 48 + 45 = 50",
+          "42 × 28 − 30 ÷ 48 + 45 = 48"
+        ],
+        "explanation": "Core Concept: Substitute each coded mathematical operator (here ÷ → +, − → ×, + → −, × → ÷) and evaluate using BODMAS.\nStep-by-Step Solution: Replacing symbols in the left-hand expression 42 × 28 − 30 ÷ 48 + 45 gives 42 ÷ 28 × 30 + 48 − 45. Applying BODMAS: (42/28) × 30 + 48 − 45 = (3/2) × 30 + 48 − 45 = 45 + 48 − 45 = 48.\nOption Check: Option 4 gives 48, which matches the evaluated LHS; options 1 (45), 2 (40), and 3 (50) do not equal 48."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What comes next? 3, 8, 18, 35, 61, ?",
+        "options": [
+          "88",
+          "98",
+          "97",
+          "100"
+        ],
+        "explanation": "Core Concept: When first differences are not constant, inspect the second-order differences to uncover the progression.\nStep-by-Step Solution: Terms: 3, 8, 18, 35, 61. First differences: 5, 10, 17, 26. Second differences: 5, 7, 9 (consecutive odd numbers, so next is 11). Next first difference = 26 + 11 = 37, giving 61 + 37 = 98.\nOption Check: Option 2 (98) is exact; 88, 97, and 100 do not fit the +11 second-difference increment."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement: The rapid advancement of automation and artificial intelligence could lead to significant job displacement, but it also\npresents an opportunity to create new jobs in emerging industries.\nAssumptions:\nI. Automation and AI could cause job losses in some sectors.\nII. New industries will emerge as a result of automation and AI.\nIII. The displacement caused by automation is temporary and will be reversed by new industries.",
+        "options": [
+          "Only I and II are implicit",
+          "Only II and III are implicit",
+          "All are implicit",
+          "Only I is implicit"
+        ],
+        "explanation": "Core Concept: An assumption is implicit only if it is directly required by or logically underlying the statement without adding unwarranted claims.\nStep-by-Step Solution: The statement says automation and AI could cause significant job displacement (directly supporting Assumption I) while creating jobs in emerging industries (supporting Assumption II). It never claims displacement is temporary or will be fully reversed, so Assumption III is not implicit.\nOption Check: Option 1 (Only I and II are implicit) is correct; options including III overreach the given statement, and Option 4 misses II."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The position of how many letters will remain unchanged if each of the letters in the word FRIEND is arranged in alphabetical order?",
+        "options": [
+          "One",
+          "Four",
+          "Three",
+          "Five"
+        ],
+        "explanation": "Core Concept: Sort all letters of the word in alphabetical order and compare position-by-position with the original word.\nStep-by-Step Solution: Original word: F R I E N D. Alphabetical order: D E F I N R. Comparing positions 1 to 6: F≠D, R≠E, I≠F, E≠I, N=N, D≠R. Only 1 letter (N, at position 5) keeps its original spot.\nOption Check: Option 1 (One) is correct; Four, Three, and Five overcount the unchanged positions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Identify the similar address: Shruti Bansal E-55, Palm Greens, Faridabad , 121002",
+        "options": [
+          "Shruti Bansal E-55, Palm Green, Faridabad , 121002",
+          "Shruti Bansal E-55, Palm Greens, Faridabad , 121002",
+          "Shruti Bansal E-55, Palm Greens, Faridabad , 121200",
+          "Shruti Bansel E-55, Palm Greens, Faridabad , 121002"
+        ],
+        "explanation": "Core Concept: Address-matching questions require character-by-character verification of name, street/society, city, and PIN code.\nStep-by-Step Solution: Reference address: 'Shruti Bansal E-55, Palm Greens, Faridabad , 121002'. Checking each field shows Option 2 reproduces every spelling and digit identically.\nOption Check: Option 2 is an exact match; Option 1 omits 's' in 'Palm Green', Option 3 changes PIN to 121200, and Option 4 misspells 'Bansel'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Each of the letters in the word UNIVERSAL is arranged in alphabetical order. How many letters are there in the English alphabetical\nseries between the letter that is second from the left and the one that is fifth from the right in the new letter-cluster formed?",
+        "options": [
+          "7",
+          "8",
+          "6",
+          "9"
+        ],
+        "explanation": "Core Concept: Arrange the word's letters alphabetically, locate the two target positions, and count letters strictly between them in the standard English alphabet.\nStep-by-Step Solution: UNIVERSAL sorted alphabetically is A E I L N R S U V (9 letters). 2nd from left = E (position 5). 5th from right = N (position 14). Letters strictly between E and N = 14 − 5 − 1 = 8 (F, G, H, I, J, K, L, M).\nOption Check: Option 2 (8) matches the exact count; 7, 6, and 9 are off by 1 or 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the odd one out from the given alternatives.",
+        "options": [
+          "Photoshop",
+          "Illustrator",
+          "CorelDRAW",
+          "Linux"
+        ],
+        "explanation": "Core Concept: Odd-one-out classification groups items sharing a common functional category and isolates the outlier.\nStep-by-Step Solution: Photoshop, Illustrator, and CorelDRAW are all graphic design / image-editing application software, whereas Linux is an operating system.\nOption Check: Option 4 (Linux) belongs to a different software category; the first three are all design applications."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In each of the following questions, a specific pattern of alphabetic transformation has been applied to the first word to produce the\nsecond. Identify that pattern and apply it to the third word to determine the correct option. DEVIL : ABSFI :: OTHER : ?",
+        "options": [
+          "MRFCP",
+          "RWKHU",
+          "LQEBO",
+          "LRECO"
+        ],
+        "explanation": "Core Concept: In letter-analogy questions, determine the positional shift from the first word to the second and apply the same rule to the third word.\nStep-by-Step Solution: Comparing DEVIL → ABSFI: D(4)→A(1), E(5)→B(2), V(22)→S(19), I(9)→F(6), L(12)→I(9) — every letter shifts by −3. Applying −3 to OTHER: O(15)→L(12), T(20)→Q(17), H(8)→E(5), E(5)→B(2), R(18)→O(15) gives LQEBO.\nOption Check: Option 3 (LQEBO) matches every letter; MRFCP, RWKHU (+3), and LRECO fail the −3 shift."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In each of the following questions, the second word is derived from the first word by applying a specific letter-coding pattern, such as\nshifting letters forward or backward in the alphabet. Identify the pattern and apply it to the third word to choose the correct answer\nfrom the options given. MASTER : OCUVGT :: LABOUR: ?",
+        "options": [
+          "NCDQWT",
+          "NDERWT",
+          "NBCRWT",
+          "NEDRWT"
+        ],
+        "explanation": "Core Concept: Identify the uniform alphabetical shift between the given pair and apply it to each letter of the target word.\nStep-by-Step Solution: MASTER → OCUVGT: M(+2)→O, A(+2)→C, S(+2)→U, T(+2)→V, E(+2)→G, R(+2)→T. Applying +2 to LABOUR: L→N, A→C, B→D, O→Q, U→W, R→T gives NCDQWT.\nOption Check: Option 1 (NCDQWT) follows +2 on all six letters; NDERWT, NBCRWT, and NEDRWT deviate on middle letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Complete the series.\n11, 13, 17, 19, ?",
+        "options": [
+          "21",
+          "23",
+          "25",
+          "27"
+        ],
+        "explanation": "Core Concept: Recognize standard number sequences such as consecutive prime numbers.\nStep-by-Step Solution: The series 11, 13, 17, 19 consists of consecutive prime numbers. The next prime number after 19 is 23.\nOption Check: Option 2 (23) is prime; 21 (3×7), 25 (5×5), and 27 (3×9) are composite numbers."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In each of the following questions, a group of three numbers/symbols is given in each option. Identify the group that does NOT follow\nthe same pattern as the others.",
+        "options": [
+          "A1@ : C3# : E5$",
+          "B2% : D4^ : F6&",
+          "C3* : E5( : G7)",
+          "D4_ : F6@ : I9&"
+        ],
+        "explanation": "Core Concept: Check both the letter-to-number correspondence (alphabetical rank) and the step increment between consecutive triplets.\nStep-by-Step Solution: In Options 1 (A1→C3→E5), 2 (B2→D4→F6), and 3 (C3→E5→G7), each letter matches its alphabetical rank and advances uniformly by +2. In Option 4 (D4→F6→I9), D→F is +2 but F(6)→I(9) is +3 instead of +2 (H8).\nOption Check: Option 4 (D4_ : F6@ : I9&) breaks the uniform +2 progression and is the odd one out."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A box has 5 red, 3 blue, 2 green balls. Probability of drawing a non-green ball?",
+        "options": [
+          "0.5",
+          "0.8",
+          "0.6",
+          "0.7"
+        ],
+        "explanation": "Core Concept: Basic probability is the ratio of favorable outcomes to total equally likely outcomes: P(E) = Favorable / Total.\nStep-by-Step Solution: Total balls = 5 red + 3 blue + 2 green = 10. Non-green balls = 5 + 3 = 8. Probability of drawing a non-green ball = 8/10 = 0.8.\nOption Check: Option 2 (0.8) matches 8/10; 0.5, 0.6, and 0.7 correspond to 5, 6, or 7 favorable balls."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If 9 @ 3 = 36 and 6 @ 2 = 16, then 8 @ 2 = ?",
+        "options": [
+          "20",
+          "18",
+          "19",
+          "17"
+        ],
+        "explanation": "Core Concept: Deduce the hidden algebraic rule for the custom operator '@' from the given examples.\nStep-by-Step Solution: Rule: a @ b = (a + b) × b. Check: 9 @ 3 = (9 + 3) × 3 = 12 × 3 = 36; 6 @ 2 = (6 + 2) × 2 = 8 × 2 = 16. Applying to 8 @ 2: (8 + 2) × 2 = 10 × 2 = 20.\nOption Check: Option 1 (20) satisfies the verified rule; 18, 19, and 17 do not fit."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Instruction: In a code language, “The music sounds sweet” is coded as “la ma na ta”, “The music sounds loud” is coded as “la ma pa\nta”, “The song sounds sweet” is coded as “ka ma na ta”.\nQuestion: What is the code for “The song sounds loud”?",
+        "options": [
+          "pa na ka ta",
+          "ma na ra ka",
+          "la na ya ka",
+          "ka ma ta pa"
+        ],
+        "explanation": "Core Concept: In substitution coding, compare pairs of sentences to eliminate common words and isolate individual word codes.\nStep-by-Step Solution: Comparing sentences 1 ('The music sounds sweet' = la ma na ta) and 2 ('The music sounds loud' = la ma pa ta) gives sweet = na, loud = pa. Comparing sentences 1 and 3 ('The song sounds sweet' = ka ma na ta) gives music = la, song = ka, and {The, sounds} = {ma, ta}. Thus 'The song sounds loud' = ka ma ta pa.\nOption Check: Option 4 (ka ma ta pa) contains the exact four codes; other options include 'na' (sweet) or invalid codes like 'ra'/'ya'."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "if 'ABCDE' is coded as 'EDCBA', 'FGHIJ' is coded as 'JIHGF', and 'KLMNO' is coded as 'ONMLK', then how is 'PQRST' coded?",
+        "options": [
+          "TSRQP",
+          "TSRQQ",
+          "TSSQP",
+          "TSRRP"
+        ],
+        "explanation": "Core Concept: Identify the letter-rearrangement rule applied to each 5-letter block.\nStep-by-Step Solution: Each given block is simply written in reverse order: ABCDE → EDCBA, FGHIJ → JIHGF, KLMNO → ONMLK. Reversing PQRST yields TSRQP.\nOption Check: Option 1 (TSRQP) is the exact reverse of PQRST; TSRQQ, TSSQP, and TSRRP have repeated or altered letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If 9 $ 3 = 18, 8 $ 2 = 12, then what is 6 $ 4?",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "14"
+        ],
+        "explanation": "Core Concept: Find a consistent arithmetic formula for the custom symbol '$' that holds for all given pairs.\nStep-by-Step Solution: Rule: a $ b = (a − b) × b. Check: 9 $ 3 = (9 − 3) × 3 = 6 × 3 = 18; 8 $ 2 = (8 − 2) × 2 = 6 × 2 = 12. Applying to 6 $ 4: (6 − 4) × 4 = 2 × 4 = 8.\nOption Check: Option 1 (8) matches the formula; 10, 12, and 14 do not satisfy (a − b) × b."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A 25 L solution has sugar : water = 3:2. How much water to make sugar : water = 1:1?",
+        "options": [
+          "2.5 L",
+          "5 L",
+          "7.5 L",
+          "10 L"
+        ],
+        "explanation": "Core Concept: When only one component (water) is added to a mixture, the quantity of the other component (sugar) remains constant.\nStep-by-Step Solution: In 25 L with sugar : water = 3 : 2, sugar = (3/5) × 25 = 15 L and water = (2/5) × 25 = 10 L. For a 1 : 1 ratio, water must equal 15 L, so water to be added = 15 − 10 = 5 L.\nOption Check: Option 2 (5 L) balances sugar and water at 15 L each; 2.5 L, 7.5 L, and 10 L yield unequal ratios."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Ravi is married to Rekha. Rekha’s brother is Ramesh. Ramesh’s wife is Rina. Rina’s son is Raj. How is Raj related to Ravi?",
+        "options": [
+          "Nephew",
+          "Son",
+          "Cousin",
+          "Brother-in-law"
+        ],
+        "explanation": "Core Concept: Trace the family tree step by step from the reference person (Ravi) to the target person (Raj).\nStep-by-Step Solution: Ravi is married to Rekha → Ramesh is Rekha's brother (Ravi's brother-in-law) → Rina is Ramesh's wife → Raj is Rina and Ramesh's son. The son of one's brother-in-law is one's nephew.\nOption Check: Option 1 (Nephew) accurately describes the relationship; Son, Cousin, and Brother-in-law are incorrect generations/links."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Pointing to a man, Seema said, 'His mother is the only daughter of my mother's father.' How is the man related to Seema?",
+        "options": [
+          "Cousin",
+          "Nephew",
+          "Brother",
+          "Son"
+        ],
+        "explanation": "Core Concept: Break down pointing-based blood-relation statements from 'my' (the speaker) outward.\nStep-by-Step Solution: 'My mother's father' = Seema's maternal grandfather. His 'only daughter' = Seema's mother. Therefore, the man's mother is Seema's mother, making the man Seema's brother.\nOption Check: Option 3 (Brother) is correct; Cousin, Nephew, and Son do not share the same mother."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "After interchanging + & × and 15 & 30, which of the following equations will hold true?",
+        "options": [
+          "(15 + 2) × 30 = 60",
+          "(30 + 3) × 15 = 40",
+          "(15 + 4) × 30 = 135",
+          "(30 + 1) × 15 = 40"
+        ],
+        "explanation": "Core Concept: Apply both specified interchanges (+ ↔ × and 15 ↔ 30) simultaneously, then evaluate using BODMAS.\nStep-by-Step Solution: Testing Option 3: (15 + 4) × 30 becomes (30 × 4) + 15 = 120 + 15 = 135, which matches the RHS.\nOption Check: Option 3 holds true (135 = 135); Options 1, 2, and 4 evaluate to 75, 75, and 45 respectively, none matching their RHS."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In the following questions, the symbols @, #, $, © and % are used with the following meaning as illustrated below:\nP @ Q ⇒ P ≥ Q\nP # Q ⇒ P ≤ Q\nP $ Q ⇒ P < Q\nP © Q ⇒ P > Q\nP % Q ⇒ P = Q\nStatements:\nM © N\nN # O\nConclusions:\nI. M © O\nII. M @ O",
+        "options": [
+          "If only conclusion I is true.",
+          "If only conclusion II is true.",
+          "If only conclusion III is true.",
+          "Neither I nor II is true"
+        ],
+        "explanation": "Core Concept: Decode each inequality symbol and combine statements; opposite inequality signs between two elements prevent any definite conclusion.\nStep-by-Step Solution: Decoding: © means >, # means <, @ means ≥. Statements give M > N and N < O, i.e., M > N < O. Because the signs oppose between M and O, neither M > O (Conclusion I) nor M ≥ O (Conclusion II) can be definitely established.\nOption Check: Option 4 (Neither I nor II is true) is correct; no definite ordering exists between M and O."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If '+' means '×', '×' means '−', '−' means '÷', then 20 + 5 × 2 − 10 = ?",
+        "options": [
+          "89",
+          "67",
+          "78.89",
+          "99.8"
+        ],
+        "explanation": "Core Concept: Substitute the coded operators (+ → ×, × → −, − → ÷) and evaluate strictly by BODMAS.\nStep-by-Step Solution: Replacing symbols in 20 + 5 × 2 − 10 yields 20 × 5 − 2 ÷ 10. Evaluating division and multiplication first: 100 − 0.2 = 99.8.\nOption Check: Option 4 (99.8) is exact; 89, 67, and 78.89 do not result from BODMAS evaluation."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A two-digit number is 4 times the sum of its digits. If the digits are reversed, the new number is 18 more than the original. What is\nthe number?",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "32"
+        ],
+        "explanation": "Core Concept: Represent a two-digit number as 10x + y (tens digit x, units digit y) and translate the two conditions into linear equations.\nStep-by-Step Solution: Condition 1: 10x + y = 4(x + y) ⇒ 6x = 3y ⇒ y = 2x. Condition 2: (10y + x) − (10x + y) = 18 ⇒ 9(y − x) = 18 ⇒ y − x = 2. Substituting y = 2x gives x = 2, y = 4, so the number is 24.\nOption Check: Option 1 (24) satisfies both: 24 = 4×(2+4) and 42 − 24 = 18; 30, 36, and 32 fail the conditions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following best describes the cultural significance of \"Mim\" in the \"Mim Kut festival\"?",
+        "options": [
+          "A rare millet stored for famine",
+          "The sacred herb for tribal healing",
+          "The last harvest representing survival and love",
+          "A mythological offering for spirits only"
+        ],
+        "explanation": "Core Concept: Mim Kut is a traditional post-harvest festival celebrated by the Mizo community in Mizoram (usually in August–September) to honor deceased loved ones.\nStep-by-Step Solution: 'Mim' refers to maize, the last crop harvested in the agricultural cycle; offering freshly harvested maize symbolizes survival, remembrance, and love for departed ancestors.\nOption Check: Option 3 accurately captures this cultural meaning; 'Mim' is neither a famine millet, a healing herb, nor solely a mythological offering."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The Kharchi Puja of Tripura is associated with worship of how many deities?",
+        "options": [
+          "12",
+          "14",
+          "15",
+          "16"
+        ],
+        "explanation": "Core Concept: Kharchi Puja is a major week-long traditional festival of Tripura celebrated in July–August at the Chaturdasha Devata Temple in Old Agartala.\nStep-by-Step Solution: The festival centers on worshipping the 14 tutelary deities (Chaturdasha Devata) of the Tripuri people, symbolizing purification of the Earth and community well-being.\nOption Check: Option 2 (14) is exact; 12, 15, and 16 do not match the Chaturdasha (fourteen) Devata tradition."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statements about Mughal architecture:\n1. Mughal architecture is known for blending Persian, Islamic, Turkish, and Indian styles to create a unique Indo-Islamic aesthetic.\n2. Red sandstone and white marble were the two most commonly used materials in Mughal construction.",
+        "options": [
+          "Only 1 is correct",
+          "Only 2 is correct",
+          "Both 1 and 2 are correct",
+          "Neither 1 nor 2 is correct"
+        ],
+        "explanation": "Core Concept: Mughal architecture (16th–18th century) synthesized Persian, Islamic, Turkish, and indigenous Indian traditions into a distinctive Indo-Islamic style.\nStep-by-Step Solution: Statement 1 is correct (featuring domes, arches, charbagh gardens, and Indian chhatris/jharokhas). Statement 2 is also correct, as red sandstone (e.g., Red Fort, Fatehpur Sikri) and white marble (e.g., Taj Mahal) were the primary building materials.\nOption Check: Option 3 (Both 1 and 2 are correct) is right; Options 1, 2, and 4 wrongly exclude one or both true statements."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following is a correct statement regarding violations in basketball?",
+        "options": [
+          "A player may stay in the restricted area for 5 seconds.",
+          "A team must shoot the ball within 8 seconds of play.",
+          "A dribble ends when both hands touch the ball once.",
+          "A player remains in play while standing on sideline."
+        ],
+        "explanation": "Core Concept: Under FIBA basketball rules, a dribble ends once the player touches the ball with both hands simultaneously or lets it come to rest in one or both hands.\nStep-by-Step Solution: After touching the ball with both hands, resuming a dribble is a double-dribble violation. Hence Option 3 is a valid rule statement.\nOption Check: Option 3 is correct; Option 1 fails (restricted area limit is 3 seconds, not 5), Option 2 fails (shot clock is 24 seconds; 8 seconds is for crossing half-court), and Option 4 fails (standing on the sideline is out of bounds)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which sports player won the bronze medal in the Mixed Team Compound Open Archery event at the Paris 2024 Paralympics?",
+        "options": [
+          "Harvinder Singh and Jyoti Baliyan",
+          "Sheetal Devi and Rakesh Kumar",
+          "Sheetal Devi and Harvinder Singh",
+          "Rakesh Kumar and Vivek Chikara"
+        ],
+        "explanation": "Core Concept: At the Paris 2024 Paralympics, India won a historic bronze medal in the Mixed Team Compound Open Archery event.\nStep-by-Step Solution: Armless archer Sheetal Devi and Rakesh Kumar defeated Italy's Eleonora Sarti and Matteo Bonacina (156–155) to clinch the bronze medal.\nOption Check: Option 2 (Sheetal Devi and Rakesh Kumar) is the exact medal-winning pair; Harvinder Singh competed in recurve archery, and the other pairings are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Where was the Americas Regional Office of the New Development Bank (NDB) announced to be established during the BRICS Foreign\nMinisters’ Meeting in 2018?",
+        "options": [
+          "Mexico City",
+          "Buenos Aires",
+          "Sao Paulo",
+          "Lima"
+        ],
+        "explanation": "Core Concept: The New Development Bank (NDB), established by BRICS nations with headquarters in Shanghai, set up regional offices to expand project operations.\nStep-by-Step Solution: During the BRICS Foreign Ministers' Meeting in 2018, the Americas Regional Office (ARO) of the NDB was announced to be established in São Paulo, Brazil (a founding BRICS member).\nOption Check: Option 3 (São Paulo) is correct; Mexico City, Buenos Aires, and Lima are not in BRICS member nations."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements best captures the essence of the book Because Words Matter?",
+        "options": [
+          "Language’s role in social justice",
+          "Ancient Sanskrit grammar",
+          "Novel on colonial India",
+          "Linguist’s critique of post-colonial English"
+        ],
+        "explanation": "Core Concept: Identifying the central theme of contemporary non-fiction books requires focusing on their core social or cultural argument.\nStep-by-Step Solution: 'Because Words Matter' examines how everyday language shapes perceptions, equity, and inclusion, highlighting language's role in advancing social justice.\nOption Check: Option 1 (Language's role in social justice) captures the book's thesis; it is not about Sanskrit grammar, colonial fiction, or post-colonial English critique."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements about rockslide is correct?",
+        "options": [
+          "It affects only the top layers of soil",
+          "It is slower than geological erosion",
+          "It involves only wind-driven soil movement",
+          "It affects material to considerable depth"
+        ],
+        "explanation": "Core Concept: A rockslide is a rapid mass-wasting movement in which a coherent mass of bedrock detaches and slides down a steep structural plane (bedding or joint plane).\nStep-by-Step Solution: Unlike superficial rockfall or rotational slumping, a rockslide typically involves large rock masses moving along deep planes of weakness, affecting material to considerable depth.\nOption Check: Option 4 is correct; Option 1 is false (not merely surface-level), Option 2 is misleading as rockslides are rapid, and Option 3 describes a slump (backward rotation), not a rockslide."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What correctly describes Neeraj Chopra’s performance at the Paris Diamond League 2025?",
+        "options": [
+          "He secured victory with his third throw measuring 88.16m at Stade de France.",
+          "His only valid attempt, 88.16m, came in the final round.",
+          "He won with his opening throw of 88.16m at Stade Sébastien Charléty.",
+          "He placed second with a best throw of 88.16m."
+        ],
+        "explanation": "Core Concept: Neeraj Chopra returned to the Paris Diamond League in June 2025 at Stade Sébastien Charléty and clinched first place.\nStep-by-Step Solution: He secured victory with his opening-round throw of 88.16 m at Stade Sébastien Charléty, ahead of Julian Weber.\nOption Check: Option 3 accurately gives the venue (Stade Sébastien Charléty), attempt (opening throw), distance (88.16 m), and result (win); Options 1, 2, and 4 misstate the venue, round, or finishing position."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Following a significant change in leadership at India's premier space agency, which distinguished scientist was appointed as the new\nChairman of ISRO and Secretary of the Department of Space in January 2025, succeeding S. Somanath?",
+        "options": [
+          "K Radhakrishnan",
+          "K. Sivan",
+          "V. Narayanan",
+          "S. Sashidhar Sinha"
+        ],
+        "explanation": "Core Concept: In January 2025, the Government of India appointed a new Chairman of ISRO and Secretary of the Department of Space to succeed S. Somanath.\nStep-by-Step Solution: Dr. V. Narayanan, a distinguished cryogenic propulsion scientist and former Director of the Liquid Propulsion Systems Centre (LPSC), assumed charge as ISRO Chairman in January 2025.\nOption Check: Option 3 (V. Narayanan) is correct; K. Radhakrishnan and K. Sivan are former ISRO Chairmen from earlier tenures."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements about dams is/are correct?\n1.A dam always refers to a concrete or structural wall built to block water.\n2. Spillways in dams help in regulating water flow, either intermittently or continuously.\n3. Dams can be classified based on structure, purpose, and height.",
+        "options": [
+          "Both 1 and 2",
+          "Both 2 and 3",
+          "Both 1 and 3",
+          "1, 2 and 3 all are correct"
+        ],
+        "explanation": "Core Concept: A dam is a barrier built across flowing water (using earth, rockfill, timber, masonry, or concrete) to impound water, creating a reservoir.\nStep-by-Step Solution: Statement 1 is false because dams are not always concrete walls (many are earthen or embankment dams). Statement 2 is true (spillways regulate overflow intermittently or continuously). Statement 3 is true (dams are classified by structure, intended purpose, and height).\nOption Check: Option 2 (Both 2 and 3) is correct; any option including Statement 1 is incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Aditya-L1 spacecraft primarily studies which part of the Sun?",
+        "options": [
+          "Regolith",
+          "Corona",
+          "Craters",
+          "Magnetosphere"
+        ],
+        "explanation": "Core Concept: Aditya-L1 is India's first space-based solar observatory, placed in a halo orbit around the Sun–Earth Lagrange point L1.\nStep-by-Step Solution: Its primary payload (VELC and other instruments) continuously observes the Sun's outermost atmosphere—the corona—along with the chromosphere, photosphere, and solar wind.\nOption Check: Option 2 (Corona) is correct; regolith and craters pertain to rocky bodies like the Moon, and magnetosphere is a planetary magnetic shield."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which group consists of non-ferrous metallic minerals that are scarce in India?",
+        "options": [
+          "Iron",
+          "Copper, Zinc, Lead",
+          "Manganese, Bauxite, Limestone",
+          "Mica, Dolomite, Felspar"
+        ],
+        "explanation": "Core Concept: Non-ferrous metallic minerals do not contain iron; India has rich iron-ore and bauxite reserves but limited reserves of several base non-ferrous metals.\nStep-by-Step Solution: Copper, zinc, and lead are all non-ferrous metallic minerals whose domestic reserves and production in India are relatively scarce compared to demand.\nOption Check: Option 2 (Copper, Zinc, Lead) is exact; Option 1 contains iron (ferrous) and coal (non-metallic), Option 3 includes manganese (ferrous) and limestone (non-metallic), and Option 4 lists non-metallic minerals."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the blanks:\nZonal Councils were created by the Act, 1956 ___.",
+        "options": [
+          "States Reorganisation",
+          "Finance Commission",
+          "Panchayati Raj",
+          "Representation of People"
+        ],
+        "explanation": "Core Concept: Zonal Councils are statutory advisory bodies created to promote interstate cooperation and coordination in India.\nStep-by-Step Solution: Five Zonal Councils (Northern, Central, Eastern, Western, and Southern) were established under Part III of the States Reorganisation Act, 1956 (with the North Eastern Council added later by a separate 1971 Act).\nOption Check: Option 1 (States Reorganisation) is correct; the other Acts do not establish Zonal Councils."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements regarding the distribution of legislative powers between the Union and State legislatures is\ncorrect?",
+        "options": [
+          "The State legislature can legislate on matters enumerated in the Union List",
+          "The Union legislature can legislate on matters in the Concurrent List only with State approval",
+          "The Union Government can issue directions to the States under Article 256",
+          "The Union and States have equal powers on matters in the Union List"
+        ],
+        "explanation": "Core Concept: Articles 245–255 divide legislative powers across Union, State, and Concurrent Lists, while Article 256 empowers the Union to ensure States comply with Parliamentary laws.\nStep-by-Step Solution: Under Article 256, the executive power of the Union extends to giving directions to a State to ensure compliance with laws made by Parliament. Thus Option 3 is constitutionally accurate.\nOption Check: Option 3 is correct; Options 1 and 4 are false (Parliament has exclusive power over the Union List), and Option 2 is false (Parliament needs no State approval to legislate on the Concurrent List)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following statements marked as Assertion (A) and Reason (R). Choose the correct option:\nAssertion (A): The PSLV-C59 mission, launched in October 2024, achieved a notable milestone for international space cooperation.\nReason (R): This mission successfully deployed the Proba-3 satellites, marking the first dedicated satellite launch for ESA's unique\nformation-flying experiment.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: ISRO's PSLV-C59 mission (launched in late 2024) served as a dedicated commercial launch for the European Space Agency's (ESA) Proba-3 mission.\nStep-by-Step Solution: Proba-3 consists of two spacecraft performing the world's first precision formation-flying experiment to create artificial solar eclipses and study the solar corona. Deploying ESA's flagship experiment directly explains why PSLV-C59 marked a major milestone in international space cooperation.\nOption Check: Option 1 (Both A and R are true, and R is the correct explanation of A) matches the causal link between the mission and its milestone."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Bharatiya Nagarik suraksha Samhita(BNSS) ensures access to FIR through which portal?",
+        "options": [
+          "National Crime Portal",
+          "CCTNS",
+          "BHAVISHYA",
+          "DIGI-FIR"
+        ],
+        "explanation": "Core Concept: The Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 modernized criminal procedure by enabling electronic registration (e-FIR) and digital tracking of FIRs.\nStep-by-Step Solution: Citizens and police access digital FIRs and case status through the Crime and Criminal Tracking Network & Systems (CCTNS) portal, integrated with the Inter-Operable Criminal Justice System (ICJS).\nOption Check: Option 2 (CCTNS) is the official national policing portal; BHAVISHYA is a pension-tracking portal, while the other two names are distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following pairs of Government Scheme and its associated Nodal Ministry/Department is correctly matched?\n1. PM-AASHA = Ministry of Consumer Affairs, Food & Public Distribution\n2. e-NAM - Ministry of Agriculture & Farmers Welfare\n3. PMKSY - Ministry of Water Resources, River Development & Ganga Rejuvenation\n4. RODTEP = Ministry of Finance",
+        "options": [
+          "1 and 2 only",
+          "2 and 3 only",
+          "2 only",
+          "1, 2 and 4"
+        ],
+        "explanation": "Core Concept: Match each flagship central scheme to its exact nodal ministry.\nStep-by-Step Solution: Pair 2 is correct: e-NAM (National Agriculture Market) is implemented by the Ministry of Agriculture & Farmers Welfare. Pair 1 is wrong (PM-AASHA is under Agriculture & Farmers Welfare, not Consumer Affairs). Pair 3 is wrong (Water Resources was merged into Ministry of Jal Shakti, and PMKSY spans multiple ministries). Pair 4 is wrong (RoDTEP is under the Ministry of Commerce & Industry).\nOption Check: Option 3 (2 only) is correct; all other options include wrongly matched ministries."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the Blank:\nPanthi dance is linked to the followers of in Chhattisgarh.",
+        "options": [
+          "Guru Ghasidas",
+          "Kabir",
+          "Kabuli",
+          "Nanak"
+        ],
+        "explanation": "Core Concept: Panthi is a renowned devotional folk dance of Chhattisgarh performed by the Satnami community.\nStep-by-Step Solution: The dance celebrates the teachings of social reformer and spiritual leader Guru Ghasidas (founder of the Satnami sect in Chhattisgarh), emphasizing equality and devotion.\nOption Check: Option 1 (Guru Ghasidas) is directly linked to Panthi dance; Kabir, Kabuli, and Guru Nanak are not associated with this Chhattisgarh folk tradition."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "According to the 2024 Corruption Perceptions Index (CPI) findings, how does corruption most directly undermine global climate\naction?",
+        "options": [
+          "By weakening financial markets in developing countries",
+          "By discouraging public participation in environmental protests",
+          "By diverting climate funds and allowing undue influence over environmental policies",
+          "By increasing competition among fossil fuel companies"
+        ],
+        "explanation": "Core Concept: Transparency International's 2024 Corruption Perceptions Index (CPI) highlighted the direct nexus between public-sector corruption and the global climate crisis.\nStep-by-Step Solution: The report found that corruption directly derails climate action by embezzling or diverting climate finance and allowing vested interests to exert undue influence over environmental laws and policies.\nOption Check: Option 3 matches the CPI 2024 core finding; the other options do not reflect the report's primary mechanism."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Objective of India’s new Eco-Tourism Policy in protected areas?",
+        "options": [
+          "Ban human activity",
+          "Maximize profit w/o community",
+          "Balance conservation and livelihoods",
+          "Turn areas into resorts"
+        ],
+        "explanation": "Core Concept: India's eco-tourism guidelines for protected areas (MoEFCC) adopt a sustainable, community-inclusive conservation model.\nStep-by-Step Solution: Rather than banning all human presence or commercializing wildlife zones into resorts, the policy aims to balance biodiversity conservation with sustainable local livelihoods for forest-dependent communities.\nOption Check: Option 3 (Balance conservation and livelihoods) reflects this dual mandate; Options 1, 2, and 4 contradict sustainable eco-tourism principles."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements about the sugar industry is/are correct?\n1. Sugarcane's sucrose content decreases during transportation.\n2. Sugar industry is seasonal in nature.\n3. The industry is unsuitable for cooperative management.\n4. Major sugar-producing states include Maharashtra and Tamil Nadu.",
+        "options": [
+          "Only 1 and 3",
+          "Only 1, 2 and 4",
+          "Only 2, 3 and 4",
+          "Only 1 and 4"
+        ],
+        "explanation": "Core Concept: India's sugar industry is a weight-losing, seasonal agro-based industry concentrated near sugarcane-growing belts.\nStep-by-Step Solution: Statement 1 is true (sucrose content drops during haulage, so mills locate near farms). Statement 2 is true (crushing is seasonal). Statement 3 is false (the sugar industry is ideally suited to the cooperative sector, especially in Maharashtra). Statement 4 is true (Maharashtra and Tamil Nadu are major producers alongside Uttar Pradesh).\nOption Check: Option 2 (Only 1, 2 and 4) is exact; any option containing Statement 3 is incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements correctly describe the MISHTI initiative launched in India?\n1. The MISHTI programme is designed to increase mangrove forest cover and enhance livelihood opportunities in coastal areas.\n2. It is a project initiated under the Ministry of Rural Development.\n3. The program is financed with a mix of fundings coming from the CAMPA (Compensatory Afforestation Fund Management and\nPlanning Authority) Fund and the MGNREGS (Mahatma Gandhi National Rural Employment Guarantee Scheme).",
+        "options": [
+          "1 and 2",
+          "1 and 3",
+          "2 and 3",
+          "1, 2, and 3 all"
+        ],
+        "explanation": "Core Concept: MISHTI (Mangrove Initiative for Shoreline Habitats & Tangible Incomes), announced in Union Budget 2023–24, promotes coastal mangrove restoration.\nStep-by-Step Solution: Statement 1 is true (aims to expand mangrove cover and coastal livelihoods). Statement 2 is false (it is implemented by the Ministry of Environment, Forest and Climate Change, not Rural Development). Statement 3 is true (funded via convergence of CAMPA Fund, MGNREGS, and other sources).\nOption Check: Option 2 (1 and 3) is correct; Options 1, 3, and 4 wrongly include Statement 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements are correct?\n1. Kalbelia performers rarely document their art due to its oral nomadic heritage.\n2. Costumes avoid stitched elements in honor of serpent rituals.\n3. The community’s art was included in UNESCO ICH list without any written application process.",
+        "options": [
+          "Only 1",
+          "Only 2 & 3",
+          "All 1,2 &3",
+          "Only 1 & 3"
+        ],
+        "explanation": "Core Concept: Kalbelia folk songs and dances of Rajasthan were inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2010.\nStep-by-Step Solution: Statement 1 is true (Kalbelia is an oral, nomadic tradition transmitted across generations rather than formally written down). Statement 2 is false (performers wear stitched, mirror-embroidered black ghagras and cholis). Statement 3 is false (UNESCO ICH inscription requires a formal written nomination dossier).\nOption Check: Option 1 (Only 1) is correct; Statements 2 and 3 are factually inaccurate."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statements:\n1. Every Money Bill is a Financial Bill.\n2. Every Financial Bill is a Money Bill.\nWhich of the above statements is/are correct?",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: In the Indian Constitution, Money Bills (Article 110) are a special subset of Financial Bills (Article 117).\nStep-by-Step Solution: Statement 1 is true because every Money Bill deals exclusively with financial matters listed under Article 110 and is therefore a Financial Bill. Statement 2 is false because Financial Bills of Category I (Art. 117(1)) and Category II (Art. 117(3)) are not Money Bills.\nOption Check: Option 1 (Only 1) is correct; Options 2, 3, and 4 misstate the subset relationship."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If M : N = 4 : 5, N : O = 6 : 7, and O : P = 9 : 11, then find N : P.",
+        "options": [
+          "54:77",
+          "45:77",
+          "42:55",
+          "36 : 63"
+        ],
+        "explanation": "Core Concept: To combine chained ratios N : O and O : P into N : P, multiply the corresponding fractions N/O × O/P.\nStep-by-Step Solution: Given N : O = 6 : 7 and O : P = 9 : 11, we get N/P = (6/7) × (9/11) = 54/77, so N : P = 54 : 77.\nOption Check: Option 1 (54 : 77) is exact; 45 : 77, 42 : 55, and 36 : 63 do not equal (6×9) : (7×11)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the result of 2¼ ÷ 0.5?",
+        "options": [
+          "4.25",
+          "4.5",
+          "4.75",
+          "5.25"
+        ],
+        "explanation": "Core Concept: Convert mixed fractions to improper fractions or decimals before performing division.\nStep-by-Step Solution: 2¼ = 9/4 = 2.25. Dividing by 0.5 (= 1/2) is equivalent to multiplying by 2: 2.25 ÷ 0.5 = 2.25 × 2 = 4.5.\nOption Check: Option (2) '4.5' is exact; 4.25, 4.75, and 5.25 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What should be subtracted from 10, 12, 13, 16 so that the remaining numbers may be proportional?",
+        "options": [
+          "3",
+          "9",
+          "4",
+          "12"
+        ],
+        "explanation": "Core Concept: Four numbers a, b, c, d are in proportion when a/b = c/d, i.e., a × d = b × c.\nStep-by-Step Solution: Subtracting x from each gives (10 − x)(16 − x) = (12 − x)(13 − x) ⇒ 160 − 26x + x² = 156 − 25x + x² ⇒ x = 4. Check: 6/8 = 9/12 = 3/4.\nOption Check: Option 3 (4) satisfies the proportion; 3, 9, and 12 yield unequal ratios."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If 45% of a number is 0.9 more than 30% of it, what is the number?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "explanation": "Core Concept: Convert percentage differences directly into a single percentage of the unknown number.\nStep-by-Step Solution: 45% of x − 30% of x = 0.9 ⇒ 15% of x = 0.9 ⇒ (15/100) × x = 0.9 ⇒ x = 0.9 × 100 / 15 = 6.\nOption Check: Option 1 (6) is exact (15% of 6 = 0.9); 7, 8, and 9 give 1.05, 1.2, and 1.35."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Sohan started a business with ₹90,000. After 5 months, Rohan joined with ₹1,50,000. After another 3 months, Sohan withdrew ₹30,000. What is the ratio of their profits at the end of the year?",
+        "options": [
+          "32:35",
+          "15:16",
+          "12:15",
+          "11:12"
+        ],
+        "explanation": "Core Concept: In partnership problems, profit share is proportional to the sum of (Capital × Time in months).\nStep-by-Step Solution: Sohan invested ₹90,000 for 8 months (5 + 3) and ₹60,000 for the remaining 4 months: 90,000×8 + 60,000×4 = ₹9,60,000. Rohan invested ₹1,50,000 for 7 months (12 − 5): 1,50,000×7 = ₹10,50,000. Ratio = 96 : 105 = 32 : 35.\nOption Check: Option 1 (32 : 35) matches the reduced ratio; the other options do not simplify from 96 : 105."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Two individuals, A and B, rent a pasture together. A has 18 horses that they graze for 4 months. B grazes 24 cows for 6 months and 36 sheep for 4 months.\nThe following relationships are given:\n- 3 horses are equivalent to 6 cows,\n- 4 cows are equivalent to 8 sheep.\nWhat amount of rent should A pay?",
+        "options": [
+          "2/5",
+          "3/5",
+          "4/5",
+          "1/5"
+        ],
+        "explanation": "Core Concept: Convert all animals into a single equivalent unit (cows) and split pasture rent in proportion to (equivalent units × months).\nStep-by-Step Solution: Given 3 horses = 6 cows (1 horse = 2 cows) and 4 cows = 8 sheep (1 sheep = 1/2 cow). A's share = 18 horses × 4 months = 36 cows × 4 = 144 cow-months. B's share = 24 cows × 6 + 36 sheep × 4 = 144 + 18×4 = 216 cow-months. A's fraction of rent = 144 / (144 + 216) = 144/360 = 2/5.\nOption Check: Option 1 (2/5) is exact; 3/5 is B's share, while 4/5 and 1/5 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "X, Y, and Z started a business with capitals in the ratio 2:3:5. After 3 months, Z withdrew 40% of his capital. After another 3 months, Y withdrew half of his capital. The business continued for a total of 18 months. If total profit is ₹3,24,000, find the ratio of profit shares of X : Y : Z.",
+        "options": [
+          "3:3:5",
+          "3:3:4",
+          "1:2:2",
+          "1:3:1"
+        ],
+        "explanation": "Core Concept: Compute each partner's effective capital-months over the 18-month period to obtain the profit-sharing ratio.\nStep-by-Step Solution: Let initial capitals be X = 2, Y = 3, Z = 5. X = 2 × 18 = 36. Z withdraws 40% after 3 months (leaving 3 for 15 months): Z = 5×3 + 3×15 = 15 + 45 = 60. Y withdraws half after 6 months (3 + 3), leaving 1.5 for 12 months: Y = 3×6 + 1.5×12 = 18 + 18 = 36. Ratio X : Y : Z = 36 : 36 : 60 = 3 : 3 : 5.\nOption Check: Option 1 (3 : 3 : 5) is exact; other ratios miscalculate the withdrawal timings."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The average age of 40 students in a class is 16 years. When a new student is admitted, the average increases by 0.2 years. What is\nthe age of the new student?",
+        "options": [
+          "24.2",
+          "20.2",
+          "19.2",
+          "16.2"
+        ],
+        "explanation": "Core Concept: New member's value = Old average + (New total count × Increase in average).\nStep-by-Step Solution: Old average = 16 years for 40 students. With 1 new student (total 41), average rises by 0.2 years. New student's age = 16 + (41 × 0.2) = 16 + 8.2 = 24.2 years.\nOption Check: Option 1 (24.2) is exact; 20.2, 19.2, and 16.2 do not account for the full +0.2 shift across all 41 students."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The monthly average salary for 8 employees plus one supervisor is ₹15,000. If the supervisor earns ₹25,000, what is the average salary of the 8 employees?",
+        "options": [
+          "₹14,750",
+          "₹13,000",
+          "₹13,750",
+          "₹13,500"
+        ],
+        "explanation": "Core Concept: Sum of observations = Average × Count; subtract the known individual value to find the remaining group's average.\nStep-by-Step Solution: Total salary of 9 people (8 employees + 1 supervisor) = 9 × ₹15,000 = ₹1,35,000. Subtracting the supervisor's ₹25,000 leaves ₹1,10,000 for 8 employees. Average = ₹1,10,000 ÷ 8 = ₹13,750.\nOption Check: Option 3 (₹13,750) is exact; ₹14,750, ₹13,000, and ₹13,500 do not multiply by 8 to ₹1,10,000."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A company has 80 employees, of whom 35% are women. The average monthly salary of the women is ₹72,000, while that of the men is ₹68,000. What is the overall average monthly salary (in ₹'000) of the whole workforce?",
+        "options": [
+          "70.8",
+          "599.4",
+          "245.4",
+          "69.4"
+        ],
+        "explanation": "Core Concept: Overall weighted average = (Share of women × Women's average) + (Share of men × Men's average).\nStep-by-Step Solution: Women = 35% at ₹72,000 and Men = 65% at ₹68,000. Overall average = 0.35 × 72 + 0.65 × 68 = 25.2 + 44.2 = 69.4 (in ₹'000, i.e., ₹69,400).\nOption Check: Option (4) '69.4' is exact; 70.8, 599.4, and 245.4 do not match."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A dress is marked at ₹3,500. A discount offer changes from 10% to 15%. How much extra discount does a customer get?",
+        "options": [
+          "₹175",
+          "₹185",
+          "₹195",
+          "₹200"
+        ],
+        "explanation": "Core Concept: Extra discount amount = Marked Price × (New Discount % − Old Discount %).\nStep-by-Step Solution: Discount increases from 10% to 15%, an extra 5%. Extra discount = 5% of ₹3,500 = (5/100) × 3,500 = ₹175.\nOption Check: Option 1 (₹175) is exact; ₹185, ₹195, and ₹200 exceed 5% of ₹3,500."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rohan ordered 5 kg of premium coffee and some additional kilograms of ordinary coffee. The price of the premium coffee per kg was three times that of the ordinary coffee. When the order was delivered, it was found that the quantities of premium and ordinary coffee had been swapped. This change increased his bill by 40%. Find the ratio of the original quantity of premium coffee to the original quantity of ordinary coffee.",
+        "options": [
+          "2 : 1",
+          "1 : 3",
+          "1 : 2",
+          "3 : 1"
+        ],
+        "explanation": "Core Concept: Set unit prices in the given ratio (3 : 1) and form an equation from the 40% increase in the swapped bill.\nStep-by-Step Solution: Let ordinary coffee cost ₹1/kg, premium ₹3/kg, and original ordinary quantity = x kg (premium = 5 kg). Original bill = 5×3 + x×1 = 15 + x. Swapped bill = 3x + 5. Given 3x + 5 = 1.4(15 + x) = 21 + 1.4x ⇒ 1.6x = 16 ⇒ x = 10 kg. Original ratio (premium : ordinary) = 5 : 10 = 1 : 2.\nOption Check: Option 3 (1 : 2) is exact; other ratios do not yield a 40% bill increase on swapping."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A certain amount grows to ₹6400 in 2 years and ₹7040 in 3 years. Determine the interest rate.",
+        "options": [
+          "10%",
+          "9%",
+          "8%",
+          "11%"
+        ],
+        "explanation": "Core Concept: Under annual compound interest, the growth between consecutive years (Year 2 to Year 3) equals one year's interest on the Year-2 amount.\nStep-by-Step Solution: Amount after 2 years = ₹6,400; after 3 years = ₹7,040. Interest for the 3rd year = 7,040 − 6,400 = ₹640. Rate r = (640 / 6,400) × 100 = 10% per annum.\nOption Check: Option 1 (10%) is exact; 9%, 8%, and 11% do not grow ₹6,400 to ₹7,040 in one year."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A bookseller sells 10 pens for ₹300, but in doing so, he incurs a loss equal to the cost price of 4 pens. The loss percent is:",
+        "options": [
+          "40%",
+          "70%",
+          "60%",
+          "50%"
+        ],
+        "explanation": "Core Concept: Loss % = (Loss / Total Cost Price) × 100; here the selling price ₹300 is extraneous once loss is expressed directly in terms of CP.\nStep-by-Step Solution: Selling 10 pens incurs a loss equal to the CP of 4 pens. Thus Loss % = (4 CP / 10 CP) × 100 = 40%.\nOption Check: Option 1 (40%) is exact; 70%, 60%, and 50% misapply the base."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A fruit seller buys three varieties of mangoes. The first variety is bought at 4 for ₹10, the second at 5 for ₹12, and the third at 2 for ₹5. He mixes them in the ratio 2 : 3 : 1 respectively. If he sells all the mangoes at 3 for ₹7, what is his approximate gain or loss percentage?",
+        "options": [
+          "Profit of 4.76%",
+          "Loss of 4.76%",
+          "Loss of 6%",
+          "Profit of 6%"
+        ],
+        "explanation": "Core Concept: Calculate weighted total cost price and total selling price using the exact mixing ratio quantities (2, 3, and 1).\nStep-by-Step Solution: Unit CPs: Variety 1 = ₹10/4 = ₹2.50, Variety 2 = ₹12/5 = ₹2.40, Variety 3 = ₹5/2 = ₹2.50. For 2 + 3 + 1 = 6 mangoes: Total CP = 2(2.50) + 3(2.40) + 1(2.50) = 5 + 7.20 + 2.50 = ₹14.70. Total SP at 3 for ₹7 = 6 × (7/3) = ₹14.00. Loss = ₹0.70, so Loss % = (0.70 / 14.70) × 100 = 100/21 ≈ 4.76%.\nOption Check: Option 2 (Loss of 4.76%) is exact; Option 1 has the wrong sign (profit), and 6% is inaccurate."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A dealer sets the marked price of a television 20% higher than its cost price. If he gives a discount of 15% and makes a profit of ₹300, what is the cost price of the television?",
+        "options": [
+          "₹10,000",
+          "₹12,500",
+          "₹15,000",
+          "₹18,000"
+        ],
+        "explanation": "Core Concept: Relate Cost Price (CP), Marked Price (MP), and Selling Price (SP) using successive percentage multipliers.\nStep-by-Step Solution: Let CP = 100%. Then MP = 120%. After a 15% discount, SP = 120% × 0.85 = 102% of CP. Profit = 2% of CP = ₹300 ⇒ CP = 300 / 0.02 = ₹15,000.\nOption Check: Option 3 (₹15,000) gives 2% profit = ₹300; ₹10,000, ₹12,500, and ₹18,000 yield ₹200, ₹250, and ₹360."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A merchant marked an article such that its price was 25% above its cost price. He offered two consecutive discounts of 10% and 20% to a buyer. If he incurred a loss of ₹400, what was the marked price of the article?",
+        "options": [
+          "₹5000",
+          "₹2000",
+          "₹2500",
+          "₹1080"
+        ],
+        "explanation": "Core Concept: Apply markup and successive discounts to CP = 100 units, equate the resulting loss units to ₹400, and scale up to MP.\nStep-by-Step Solution: Let CP = 100 units ⇒ MP = 125 units. After 10% and 20% discounts, SP = 125 × 0.9 × 0.8 = 90 units. Loss = 100 − 90 = 10 units = ₹400 ⇒ 1 unit = ₹40. Therefore, MP = 125 × ₹40 = ₹5,000.\nOption Check: Option 1 (₹5,000) is exact (CP = ₹4,000, SP = ₹3,600, loss = ₹400); other options do not satisfy the loss condition."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A drum contains a blend of three chemicals: P, Q, and R, in the ratio of 3:5:2. 30 litres of this blend are removed, and then 12 litres of chemical P and 8 litres of chemical Q are poured into the drum. If the resultant quantity of chemical Q is 20 litres more than the resultant quantity of chemical P, what was the initial total quantity of the mixture in the drum (in litres)?",
+        "options": [
+          "100",
+          "120",
+          "150",
+          "180"
+        ],
+        "explanation": "Core Concept: Removing part of a homogeneous mixture leaves the remaining chemicals in the original ratio.\nStep-by-Step Solution: Let initial P, Q, R be 3x, 5x, 2x (total = 10x). Removing 30 L removes 9 L of P, 15 L of Q, and 6 L of R. After adding 12 L of P and 8 L of Q: P = 3x − 9 + 12 = 3x + 3 and Q = 5x − 15 + 8 = 5x − 7. Given Q − P = 20 ⇒ (5x − 7) − (3x + 3) = 20 ⇒ 2x = 30 ⇒ x = 15. Initial total = 10x = 150 L.\nOption Check: Option 3 (150) satisfies Q − P = 20; 100, 120, and 180 give different gaps."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rahul borrowed a sum of money at simple interest of 5% per annum for the first 3 years, 7% per annum for the next 5 years, and 9% per annum for the period beyond 8 years. If he pays a total of ₹6800 as interest only at the end of 10 years, how much money did he borrow?",
+        "options": [
+          "₹8000",
+          "₹9000",
+          "₹10000",
+          "₹12000"
+        ],
+        "explanation": "Core Concept: For variable-rate simple interest, total SI% = Σ(Rate × Time) applied to the same principal P.\nStep-by-Step Solution: Over 10 years, the periods are 3 years at 5%, 5 years at 7%, and 2 years (10 − 8) at 9%. Total SI% = (3×5) + (5×7) + (2×9) = 15% + 35% + 18% = 68%. Given 68% of P = ₹6,800 ⇒ P = ₹6,800 / 0.68 = ₹10,000.\nOption Check: Option 3 (₹10,000) yields ₹6,800 interest; ₹8,000, ₹9,000, and ₹12,000 do not."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A cone is such that the area of its base equals its lateral surface area. If radius is r, find the slant height l.",
+        "options": [
+          "r",
+          "2r",
+          "3r",
+          "4r"
+        ],
+        "explanation": "Core Concept: For a right circular cone of radius r and slant height l, Base Area = πr² and Lateral Surface Area = πrl.\nStep-by-Step Solution: Equating the two areas gives πr² = πrl. Dividing both sides by πr (r > 0) directly yields l = r.\nOption Check: Option 1 (r) is exact; 2r, 3r, and 4r would make the lateral area 2, 3, or 4 times the base area."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A square field of side 28 m has a circular pond in the center. If the area of the pond is 616 m², what is the area of the remaining field?",
+        "options": [
+          "148 m²",
+          "168 m²",
+          "678 m²",
+          "682 m²"
+        ],
+        "explanation": "Core Concept: Remaining area = Area of square (side²) − Area of circular pond.\nStep-by-Step Solution: Area of square field = 28² = 784 m². Given pond area = 616 m². Remaining field area = 784 − 616 = 168 m².\nOption Check: Option 2 (168 m²) is exact; 148 m², 678 m², and 682 m² are calculation errors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If the height of a right prism is increased by 50% and base area remains the same, what is the percentage increase in volume?",
+        "options": [
+          "25%",
+          "50%",
+          "75%",
+          "100%"
+        ],
+        "explanation": "Core Concept: Volume of a right prism is directly proportional to its height: V = Base Area × Height.\nStep-by-Step Solution: Since base area stays constant, increasing height by 50% (h → 1.5h) multiplies volume by 1.5, which is a 50% increase in volume.\nOption Check: Option 2 (50%) is exact; 25%, 75%, and 100% break direct proportionality."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A circular decorative wall clock with a radius of 20 cm has a design where a chord connects two points on the circumference. This chord, along with two radii, forms an equilateral triangle at the center of the clock face. The smaller segment created by this chord is painted in a contrasting color. What percentage of the clock's total area does this smaller painted segment represent? (Use π≈3.14, √3≈1.732)",
+        "options": [
+          "2.88%",
+          "5.6%",
+          "9.08%",
+          "12.5%"
+        ],
+        "explanation": "Core Concept: Minor segment area = Sector area (θ/360° × πr²) − Triangle area (√3/4 × r² for an equilateral triangle with θ = 60°).\nStep-by-Step Solution: Ratio of segment area to circle area (πr²) = [π/6 − √3/4] / π = 1/6 − √3/(4π). Substituting π ≈ 3.14 and √3 ≈ 1.732: 0.1667 − 1.732/12.56 = 0.1667 − 0.1379 = 0.0288 = 2.88%.\nOption Check: Option 1 (2.88%) is exact; 5.6%, 9.08%, and 12.5% overestimate the minor segment share."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A cylinder (r = 4cm, h = 10cm) is bored through by a hole (r = 2cm, full height). What percentage of original volume is removed?",
+        "options": [
+          "25%",
+          "50%",
+          "75%",
+          "37.5%"
+        ],
+        "explanation": "Core Concept: For two coaxial cylinders of identical height h, the volume ratio depends solely on the ratio of squared radii: (r_hole / r_orig)².\nStep-by-Step Solution: Percentage of volume removed = (π × 2² × h) / (π × 4² × h) × 100 = (4/16) × 100 = 25%.\nOption Check: Option 1 (25%) is exact; 50% forgets to square the radii, and 75% is the remaining volume."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A sector of a circle with a radius of 15 cm has a central angle of 45°. Another sector of the same circle has a central angle of π/4 radians. What is the ratio of the area of the first sector to the area of the second sector?",
+        "options": [
+          "1:2",
+          "2:3",
+          "1:1",
+          "3:4"
+        ],
+        "explanation": "Core Concept: Convert radians to degrees using π radians = 180°; for sectors of the same circle, areas are proportional to their central angles.\nStep-by-Step Solution: First sector angle = 45°. Second sector angle = π/4 radians = 180°/4 = 45°. Because both sectors have the same radius (15 cm) and equal central angles (45°), their areas are equal, giving a ratio of 1 : 1.\nOption Check: Option 3 (1 : 1) is exact; 1 : 2, 2 : 3, and 3 : 4 wrongly assume different angles."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: CALLOW",
+        "options": [
+          "Inexperienced",
+          "Experienced",
+          "Wise",
+          "Mature"
+        ],
+        "explanation": "Core Concept: 'Callow' is an adjective describing someone who is young, immature, and lacking worldly experience.\nStep-by-Step Solution: Its closest synonym is 'Inexperienced'.\nOption Check: Option 1 (Inexperienced) matches directly; Experienced, Wise, and Mature are all antonyms of callow."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Placatory",
+        "options": [
+          "Pacifying",
+          "Soothing",
+          "Aggravating",
+          "Conciliatory"
+        ],
+        "explanation": "Core Concept: 'Placatory' means intended to appease, calm, or reduce anger and hostility.\nStep-by-Step Solution: Its direct antonym is 'Aggravating', which means worsening a situation or provoking greater anger.\nOption Check: Option 3 (Aggravating) is the exact opposite; Pacifying, Soothing, and Conciliatory are all synonyms of placatory."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nBlow hot and cold",
+        "options": [
+          "To change one’s mood or opinion frequently",
+          "To talk boastfully",
+          "To enjoy both success and failure",
+          "To remain consistent in behavior"
+        ],
+        "explanation": "Core Concept: The idiom 'blow hot and cold' describes vacillating between enthusiasm and indifference or support and opposition.\nStep-by-Step Solution: It means to change one's mood, attitude, or opinion frequently.\nOption Check: Option 1 captures the exact idiomatic sense; boasting, enjoying success/failure, and remaining consistent are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Fulsome",
+        "options": [
+          "Overdone",
+          "Sincere",
+          "Excessive",
+          "Lavish"
+        ],
+        "explanation": "Core Concept: 'Fulsome' (especially regarding praise) means excessively flattering, overdone, and insincere.\nStep-by-Step Solution: The antonym of insincere, exaggerated praise is 'Sincere' (genuine and heartfelt).\nOption Check: Option 2 (Sincere) is the correct antonym; Overdone, Excessive, and Lavish are synonyms of fulsome."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Spot the correct spelling of body-position sense.",
+        "options": [
+          "Propriozeption",
+          "Propioception",
+          "Proprioception",
+          "Proprioseption"
+        ],
+        "explanation": "Core Concept: 'Proprioception' (from Latin proprius 'one's own' + perception) is the body's ability to sense its own position and movement.\nStep-by-Step Solution: The standard English spelling retains both 'r's in 'proprio-' and uses '-ception': P-r-o-p-r-i-o-c-e-p-t-i-o-n.\nOption Check: Option 3 (Proprioception) is correctly spelled; Propriozeption, Propioception (missing 'r'), and Proprioseption are misspelled."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A statement that appears self-contradictory yet may be true’.",
+        "options": [
+          "Axiom",
+          "Maxim",
+          "Paradox",
+          "Irony"
+        ],
+        "explanation": "Core Concept: One-word substitution replaces a definitional phrase with its exact lexical term.\nStep-by-Step Solution: A 'Paradox' is a seemingly self-contradictory statement that, upon closer inspection, reveals a valid truth.\nOption Check: Option 3 (Paradox) is exact; an Axiom is a self-evident truth, a Maxim is a concise rule of conduct, and Irony is a contrast between expectation and reality."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option:\nScarcely had the satellite deployed ___ it transmitted its first data packet.",
+        "options": [
+          "than",
+          "when",
+          "before",
+          "until"
+        ],
+        "explanation": "Core Concept: The correlative conjunction pair 'Scarcely ... when' (like 'Hardly ... when') links two events occurring in immediate succession.\nStep-by-Step Solution: Because the clause opens with 'Scarcely had ...', it must be paired with 'when': 'Scarcely had the satellite deployed when it transmitted its first data packet.'\nOption Check: Option 2 (when) follows the grammatical pairing rule; 'than' pairs with 'No sooner', while 'before' and 'until' do not fit the correlative structure."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option:\n__ having completed the feasibility study, the team requested additional funding.",
+        "options": [
+          "Having",
+          "On",
+          "Upon",
+          "Despite"
+        ],
+        "explanation": "Core Concept: The preposition 'Upon' before a perfect gerund ('having completed') formally indicates immediate sequence—right after completing an action.\nStep-by-Step Solution: 'Upon having completed the feasibility study, the team requested additional funding' expresses clear temporal sequence.\nOption Check: Option 3 (Upon) fits grammatically and idiomatically; 'Having having' is redundant, 'on' is less formal/incomplete here, and 'Despite' conveys contradiction rather than sequence."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option:\nIt was imperative that the document ___ signed before the close of business.",
+        "options": [
+          "will be",
+          "was",
+          "be",
+          "had been"
+        ],
+        "explanation": "Core Concept: Adjectives expressing urgency or necessity (imperative, essential, vital) followed by a 'that'-clause take the mandative subjunctive (base verb form).\nStep-by-Step Solution: In passive subjunctive, use 'be + past participle': 'It was imperative that the document be signed before the close of business.'\nOption Check: Option 3 (be) is the required subjunctive form; 'will be', 'was', and 'had been' are indicative forms that break standard mandative subjunctive grammar."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe perception that the guidelines are optional (1)/ rather than compulsory have led (2)/ to widespread inconsistencies in\ncompliance (3)/ across state-level implementations. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Subject–verb agreement requires the main verb to agree with the head noun of the subject, not with nouns inside a subordinate clause.\nStep-by-Step Solution: The main subject is singular ('The perception'), while 'that the guidelines are optional rather than compulsory' is a noun clause modifier. Therefore, 'have led' in part (2) must be singular 'has led'.\nOption Check: Option 2 (part 2) contains the verb-agreement error; parts (1), (3), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nHistorians may well reinterpret the artifact after new evidence emerges.",
+        "options": [
+          "The artifact may well be reinterpreted by historians after new evidence emerges.",
+          "The artifact may have been reinterpreted by historians after new evidence emerges.",
+          "The artifact will be reinterpreted well by historians after new evidence emerges.",
+          "The artifact could well be reinterpreting by historians after new evidence emerges."
+        ],
+        "explanation": "Core Concept: Active modal structure 'Modal + (adverb) + V1' converts to passive as 'Modal + (adverb) + be + V3', keeping the subordinate clause unchanged.\nStep-by-Step Solution: Subject 'Historians' and object 'the artifact' swap roles, and 'may well reinterpret' becomes 'may well be reinterpreted': 'The artifact may well be reinterpreted by historians after new evidence emerges.'\nOption Check: Option 1 preserves the exact modal, adverb, and tense; Option 2 shifts to past perfect ('may have been'), Option 3 changes 'may' to 'will', and Option 4 uses 'reinterpreting'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe fact that dissenting opinions are stifled (1)/ without due institutional safeguards (2)/ reflect a worrying trend in democratic\nregression (3)/ observed across multiple levels of governance. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: A singular head noun ('The fact') requires a singular main verb, regardless of plural nouns in the modifying 'that'-clause.\nStep-by-Step Solution: The main subject is 'The fact' (singular). Thus the verb 'reflect' in part (3) must be 'reflects'.\nOption Check: Option 3 (part 3) holds the subject–verb agreement error; parts (1), (2), and (4) are correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe tripos system at Cambridge remains a model of academic rigor.",
+        "options": [
+          "The tripos involved oral defense and written modules.",
+          "He broke his tripos into discrete phases of analysis.",
+          "The ceremonial tripos stool toppled during the investiture.",
+          "She passed the natural sciences tripos with distinction."
+        ],
+        "explanation": "Core Concept: A homonym shares the same spelling/pronunciation as the given word but carries a completely different meaning.\nStep-by-Step Solution: In the given sentence, 'tripos' refers to the Cambridge honours examination. In Option 3 ('The ceremonial tripos stool toppled...'), 'tripos' is used in its distinct sense of a three-legged stool/tripod.\nOption Check: Option 3 uses the different meaning; Options 1, 2, and 4 all refer to academic examinations/analysis."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe land is believed to have been acquired illegally by the company through forged documents.",
+        "options": [
+          "The company is believed to have acquired the land illegally.",
+          "The company acquired the land illegally, as believed.",
+          "Someone believed the company acquired land illegally.",
+          "The company had acquired land using forged documents."
+        ],
+        "explanation": "Core Concept: Reporting passives ('X is believed to have been + V3 by Y') convert to active infinitive form as 'Y is believed to have + V3 + X'.\nStep-by-Step Solution: Promoting the agent 'The company' to subject and changing the passive perfect infinitive 'to have been acquired' to active 'to have acquired' gives: 'The company is believed to have acquired the land illegally.'\nOption Check: Option 1 correctly converts the perfect infinitive to active voice while keeping the reporting frame; Options 2, 3, and 4 distort the tense or drop the reporting structure."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nCricket, as a sport, has continually evolved in response to changing audience preferences and technological advancements. Among its\nmany formats, Test cricket and One Day Internationals (ODIs) represent two contrasting philosophies—one rooted in endurance and\nstrategy, the other in dynamism and entertainment. Test cricket, often regarded as the pinnacle of the sport, is a format that unfolds\nover five days, demanding exceptional levels of patience, technique, and mental resilience. It offers players the opportunity to exhibit\nclassical skills and tactical acumen, where the fluctuating tempo mirrors the rhythm of real life—unpredictable, slow-burning, and\nlayered. For purists, Test cricket is an art form, rewarding not merely flamboyance but consistency and grit. In contrast, ODIs compress\nthe drama into a single day. With limited overs, this format prioritizes aggressive batting, innovative bowling variations, and strategic\nfield placements. The adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention\nspans and time constraints. For broadcasters and advertisers, the shorter format offers commercial viability, making it a lucrative\nspectacle. However, critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of\nviewership, substance often gives way to spectacle. Conversely, defenders of Test cricket lament its declining audience, attributing it\nto an increasingly entertainment-driven sports culture. Yet, occasional high-stakes encounters—like the Ashes or India-Australia\nseries—still manage to ignite global interest. The ongoing debate between formats is not merely about preference, but about the\nidentity of the sport itself. While both formats have their merits, the challenge lies in preserving the sanctity of Test cricket without\nundermining the accessibility of ODIs—a delicate balance that cricketing authorities must negotiate in the years ahead.\nWhich of the following best captures the essence of Test cricket, as described in the passage?",
+        "options": [
+          "It is long and often boring",
+          "It reflects complexity and unpredictability",
+          "ltincludes domestic and emotional elements",
+          "It is nostalgic and traditional"
+        ],
+        "explanation": "Core Concept: Reading comprehension questions require matching the option directly to textual evidence in the passage.\nStep-by-Step Solution: The passage states that Test cricket's fluctuating tempo 'mirrors the rhythm of real life—unpredictable, slow-burning, and layered', which directly corresponds to reflecting complexity and unpredictability.\nOption Check: Option 2 matches the passage's exact characterization; calling it 'boring', 'domestic', or merely 'nostalgic' is unsupported."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nCricket, as a sport, has continually evolved in response to changing audience preferences and technological advancements. Among its\nmany formats, Test cricket and One Day Internationals (ODIs) represent two contrasting philosophies—one rooted in endurance and\nstrategy, the other in dynamism and entertainment. Test cricket, often regarded as the pinnacle of the sport, is a format that unfolds\nover five days, demanding exceptional levels of patience, technique, and mental resilience. It offers players the opportunity to exhibit\nclassical skills and tactical acumen, where the fluctuating tempo mirrors the rhythm of real life—unpredictable, slow-burning, and\nlayered. For purists, Test cricket is an art form, rewarding not merely flamboyance but consistency and grit. In contrast, ODIs compress\nthe drama into a single day. With limited overs, this format prioritizes aggressive batting, innovative bowling variations, and strategic\nfield placements. The adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention\nspans and time constraints. For broadcasters and advertisers, the shorter format offers commercial viability, making it a lucrative\nspectacle. However, critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of\nviewership, substance often gives way to spectacle. Conversely, defenders of Test cricket lament its declining audience, attributing it\nto an increasingly entertainment-driven sports culture. Yet, occasional high-stakes encounters—like the Ashes or India-Australia\nseries—still manage to ignite global interest. The ongoing debate between formats is not merely about preference, but about the\nidentity of the sport itself. While both formats have their merits, the challenge lies in preserving the sanctity of Test cricket without\nundermining the accessibility of ODIs—a delicate balance that cricketing authorities must negotiate in the years ahead.\nWhich of the following is a criticism of ODIs mentioned in the passage?",
+        "options": [
+          "Too long for modern viewers",
+          "Lack of competitiveness",
+          "Loss of depth due to over-commercialization",
+          "Fewer international tournaments"
+        ],
+        "explanation": "Core Concept: Locate explicit criticisms attributed to 'critics' in the passage.\nStep-by-Step Solution: The passage explicitly states: 'critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of viewership, substance often gives way to spectacle.'\nOption Check: Option 3 (Loss of depth due to over-commercialization) directly paraphrases this line; Options 1, 2, and 4 are never mentioned as criticisms."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nCricket, as a sport, has continually evolved in response to changing audience preferences and technological advancements. Among its\nmany formats, Test cricket and One Day Internationals (ODIs) represent two contrasting philosophies—one rooted in endurance and\nstrategy, the other in dynamism and entertainment. Test cricket, often regarded as the pinnacle of the sport, is a format that unfolds\nover five days, demanding exceptional levels of patience, technique, and mental resilience. It offers players the opportunity to exhibit\nclassical skills and tactical acumen, where the fluctuating tempo mirrors the rhythm of real life—unpredictable, slow-burning, and\nlayered. For purists, Test cricket is an art form, rewarding not merely flamboyance but consistency and grit. In contrast, ODIs compress\nthe drama into a single day. With limited overs, this format prioritizes aggressive batting, innovative bowling variations, and strategic\nfield placements. The adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention\nspans and time constraints. For broadcasters and advertisers, the shorter format offers commercial viability, making it a lucrative\nspectacle. However, critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of\nviewership, substance often gives way to spectacle. Conversely, defenders of Test cricket lament its declining audience, attributing it\nto an increasingly entertainment-driven sports culture. Yet, occasional high-stakes encounters—like the Ashes or India-Australia\nseries—still manage to ignite global interest. The ongoing debate between formats is not merely about preference, but about the\nidentity of the sport itself. While both formats have their merits, the challenge lies in preserving the sanctity of Test cricket without\nundermining the accessibility of ODIs—a delicate balance that cricketing authorities must negotiate in the years ahead.\nHow are Test cricket and ODIs contrasted in terms of viewer appeal?",
+        "options": [
+          "Tests are faster and more entertaining",
+          "ODIs are only popular among senior fans",
+          "Tests reward showmanship over skills",
+          "ODIs cater to shorter attention spans"
+        ],
+        "explanation": "Core Concept: Identify the direct contrast drawn between Test cricket and ODIs regarding audience appeal.\nStep-by-Step Solution: The passage notes that the fast, 'adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention spans and time constraints.'\nOption Check: Option 4 (ODIs cater to shorter attention spans) matches verbatim; Options 1, 2, and 3 contradict the passage."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nCricket, as a sport, has continually evolved in response to changing audience preferences and technological advancements. Among its\nmany formats, Test cricket and One Day Internationals (ODIs) represent two contrasting philosophies—one rooted in endurance and\nstrategy, the other in dynamism and entertainment. Test cricket, often regarded as the pinnacle of the sport, is a format that unfolds\nover five days, demanding exceptional levels of patience, technique, and mental resilience. It offers players the opportunity to exhibit\nclassical skills and tactical acumen, where the fluctuating tempo mirrors the rhythm of real life—unpredictable, slow-burning, and\nlayered. For purists, Test cricket is an art form, rewarding not merely flamboyance but consistency and grit. In contrast, ODIs compress\nthe drama into a single day. With limited overs, this format prioritizes aggressive batting, innovative bowling variations, and strategic\nfield placements. The adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention\nspans and time constraints. For broadcasters and advertisers, the shorter format offers commercial viability, making it a lucrative\nspectacle. However, critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of\nviewership, substance often gives way to spectacle. Conversely, defenders of Test cricket lament its declining audience, attributing it\nto an increasingly entertainment-driven sports culture. Yet, occasional high-stakes encounters—like the Ashes or India-Australia\nseries—still manage to ignite global interest. The ongoing debate between formats is not merely about preference, but about the\nidentity of the sport itself. While both formats have their merits, the challenge lies in preserving the sanctity of Test cricket without\nundermining the accessibility of ODIs—a delicate balance that cricketing authorities must negotiate in the years ahead.\nWhat tone does the author adopt toward the preservation of Test cricket?",
+        "options": [
+          "Indifferent",
+          "Hopeful and critical",
+          "Mocking and dismissive",
+          "Casual and informal"
+        ],
+        "explanation": "Core Concept: Author's tone is inferred from word choices, balanced evaluation, and concluding outlook.\nStep-by-Step Solution: The author critically notes declining audiences and commercial pressures, yet remains hopeful—highlighting that marquee contests like the Ashes and India–Australia series still ignite global interest and calling for a 'delicate balance'.\nOption Check: Option 2 (Hopeful and critical) captures both dimensions accurately; indifferent, mocking, and casual contradict the reflective tone."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nCricket, as a sport, has continually evolved in response to changing audience preferences and technological advancements. Among its\nmany formats, Test cricket and One Day Internationals (ODIs) represent two contrasting philosophies—one rooted in endurance and\nstrategy, the other in dynamism and entertainment. Test cricket, often regarded as the pinnacle of the sport, is a format that unfolds\nover five days, demanding exceptional levels of patience, technique, and mental resilience. It offers players the opportunity to exhibit\nclassical skills and tactical acumen, where the fluctuating tempo mirrors the rhythm of real life—unpredictable, slow-burning, and\nlayered. For purists, Test cricket is an art form, rewarding not merely flamboyance but consistency and grit. In contrast, ODIs compress\nthe drama into a single day. With limited overs, this format prioritizes aggressive batting, innovative bowling variations, and strategic\nfield placements. The adrenaline-infused pace of ODIs appeals to a broader demographic, especially in an era of dwindling attention\nspans and time constraints. For broadcasters and advertisers, the shorter format offers commercial viability, making it a lucrative\nspectacle. However, critics argue that the commercialization of ODIs has come at the expense of depth and nuance. In pursuit of\nviewership, substance often gives way to spectacle. Conversely, defenders of Test cricket lament its declining audience, attributing it\nto an increasingly entertainment-driven sports culture. Yet, occasional high-stakes encounters—like the Ashes or India-Australia\nseries—still manage to ignite global interest. The ongoing debate between formats is not merely about preference, but about the\nidentity of the sport itself. While both formats have their merits, the challenge lies in preserving the sanctity of Test cricket without\nundermining the accessibility of ODIs—a delicate balance that cricketing authorities must negotiate in the years ahead.\nWhat is the central concern raised in the passage?",
+        "options": [
+          "Lack of good players for both formats",
+          "Scheduling difficulties between formats",
+          "Balancing tradition with commercial interests",
+          "Reducing cricket formats to two only"
+        ],
+        "explanation": "Core Concept: The central concern of a passage is usually summarized in its concluding synthesis.\nStep-by-Step Solution: The final sentence states that 'the challenge lies in preserving the sanctity of Test cricket without undermining the accessibility of ODIs'—i.e., balancing tradition with commercial/modern appeal.\nOption Check: Option 3 (Balancing tradition with commercial interests) captures the thesis; player quality, scheduling, and cutting formats are not the central focus."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nI was discussing about the issue with him.",
+        "options": [
+          "discussed regarding the issue",
+          "had discussion on issue",
+          "discussing the issue with him",
+          "had been discussing about issue"
+        ],
+        "explanation": "Core Concept: The verb 'discuss' is transitive and takes a direct object without the superfluous preposition 'about'.\nStep-by-Step Solution: Removing 'about' from 'I was discussing about the issue with him' yields the correct past continuous clause 'I was discussing the issue with him.'\nOption Check: Option 3 (discussing the issue with him) fixes the redundancy while keeping the original tense; Options 1 and 4 retain superfluous prepositions ('regarding', 'about'), and Option 2 omits articles."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nYou must prevent your brother to do such things.",
+        "options": [
+          "from doing such things",
+          "of doing such things",
+          "not to do such things",
+          "doing such things"
+        ],
+        "explanation": "Core Concept: The verb 'prevent' is followed by the fixed preposition 'from' + gerund (V-ing), not by an infinitive ('to + V1').\nStep-by-Step Solution: Replacing 'to do such things' with 'from doing such things' gives: 'You must prevent your brother from doing such things.'\nOption Check: Option 1 (from doing such things) follows the exact collocation 'prevent + object + from + V-ing'; Options 2, 3, and 4 are ungrammatical."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nShe said to me, “Open the window.”",
+        "options": [
+          "She told me open the window.",
+          "She told me to open the window.",
+          "She told me opening the window.",
+          "She said me to open the window."
+        ],
+        "explanation": "Core Concept: Imperative sentences in direct speech change to indirect speech using 'told/ordered/asked + object + to + V1'.\nStep-by-Step Solution: 'She said to me, \"Open the window.\"' becomes 'She told me to open the window.'\nOption Check: Option 2 uses the exact 'told me to + V1' pattern; Option 1 omits 'to', Option 3 uses 'opening', and Option 4 wrongly uses 'said me'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nShe said that they had already left before she arrived.",
+        "options": [
+          "“They have already left before I arrived,” she said.",
+          "“They already left before I arrived,” she said.",
+          "“They had already left before I arrived,” she said.",
+          "“They left before I had arrived,” she said."
+        ],
+        "explanation": "Core Concept: When converting indirect speech back to direct speech, past perfect ('had + V3') denoting an action completed before another past event remains past perfect, while third-person 'she' reverts to first-person 'I'.\nStep-by-Step Solution: 'She said that they had already left before she arrived' reverts directly to: '\"They had already left before I arrived,\" she said.'\nOption Check: Option 3 preserves the exact past-before-past time sequence; Option 1 mixes present perfect ('have left') with past ('arrived'), Option 2 weakens the sequence, and Option 4 reverses the sequence."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This process, known as photosynthesis, is fundamental to life on Earth as it forms the base of most food webs. 2. Plants, algae, and\nsome bacteria possess a unique ability to convert light energy into chemical energy. 3. The captured light energy is then used to\nsynthesize glucose molecules from water and carbon dioxide. 4. It begins with the absorption of photons by chlorophyll pigments\nwithin the plant cells.",
+        "options": [
+          "1, 4, 3, 2",
+          "2, 1, 4, 3",
+          "4, 3, 2, 1",
+          "3, 2, 1, 4"
+        ],
+        "explanation": "Core Concept: In para-jumbles, identify the independent opening topic sentence and trace pronoun/demonstrative links ('This process', 'It', 'The captured light energy').\nStep-by-Step Solution: Sentence 2 introduces the core ability (converting light energy to chemical energy). Sentence 1 links via 'This process, known as photosynthesis'. Sentence 4 starts the mechanism ('It begins with the absorption of photons'). Sentence 3 follows with 'The captured light energy is then used...'. Order: 2, 1, 4, 3.\nOption Check: Option 2 (2, 1, 4, 3) establishes a seamless logical chain; other sequences begin with dependent references ('This process', 'It', 'The captured...')."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-2-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This process, a crucial part of the plant's life cycle, is vital for the continued existence of many plant species.\n2. Pollination is the transfer of pollen from the male part of a flower to the female part.\n3. The transfer can be carried out by various agents, including insects, birds, and wind.\n4. Successful pollination leads to fertilization and the subsequent production of seeds and fruits.",
+        "options": [
+          "2, 3, 4, 1",
+          "3, 4, 1, 2",
+          "1, 2, 3, 4",
+          "4, 1, 2, 3"
+        ],
+        "explanation": "Core Concept: Start with the definitional sentence, follow with mechanism/agents, then outcome, and end with the concluding significance.\nStep-by-Step Solution: Sentence 2 defines pollination ('the transfer of pollen...'). Sentence 3 links via 'The transfer can be carried out by various agents...'. Sentence 4 gives the result ('Successful pollination leads to fertilization...'). Sentence 1 concludes ('This process... is vital...'). Order: 2, 3, 4, 1.\nOption Check: Option 1 (2, 3, 4, 1) follows a clear definition → mechanism → result → conclusion flow; other orders break the noun-reference links."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-18-shift-3-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (18 Sep 2025, Shift 3) - English",
+  "title_hi": "SSC CGL Tier 1 (18 Sep 2025, Shift 3) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-18",
+  "exam_shift_label": "Shift 3 (04:00 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nDIN, INS, NSX, SXC, ?",
+        "options": [
+          "LKA",
+          "JNA",
+          "GVA",
+          "XCH"
+        ],
+        "explanation": "Core Concept: Track each letter position in a letter-cluster series modulo 26 (A = 1 to Z = 26).\nStep-by-Step Solution: Every position shifts forward by +5: 1st letter D(4)→I(9)→N(14)→S(19)→X(24); 2nd letter I(9)→N(14)→S(19)→X(24)→C(3); 3rd letter N(14)→S(19)→X(24)→C(3)→H(8). Combining gives XCH.\nOption Check: Option 4 (XCH) matches all three positions; LKA, JNA, and GVA break the +5 cycle."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If 6 @ 2 = 9, 15 @ 3 = 125, then 8 @ 4 = ?",
+        "options": [
+          "4",
+          "8",
+          "16",
+          "10"
+        ],
+        "explanation": "Core Concept: Identify the custom arithmetic rule behind the '@' operator from the given examples.\nStep-by-Step Solution: Check a @ b = (a ÷ b)^b: 6 @ 2 = (6 ÷ 2)² = 3² = 9; 15 @ 3 = (15 ÷ 3)³ = 5³ = 125. Applying the same rule to 8 @ 4: (8 ÷ 4)⁴ = 2⁴ = 16.\nOption Check: Option 3 (16) fits the exact pattern; 4, 8, and 10 do not satisfy (a ÷ b)^b."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the correct signs to swap.\n40 ÷ 8 + 10 − 5 × 2 = 5",
+        "options": [
+          "÷ and ×",
+          "+ and −",
+          "÷ and +",
+          "− and ×"
+        ],
+        "explanation": "Core Concept: Interchange the given pair of operators and evaluate strictly by BODMAS.\nStep-by-Step Solution: Swapping '+' and '−' in 40 ÷ 8 + 10 − 5 × 2 = 5 gives 40 ÷ 8 − 10 + 5 × 2 = 5 − 10 + 10 = 5.\nOption Check: Option 2 (+ and −) balances the equation to 5; swapping other pairs gives values other than 5."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A is the brother of B. B is the sister of C. C is the brother of D. How is B related to D?",
+        "options": [
+          "Sister",
+          "Aunt",
+          "Niece",
+          "Can’t say"
+        ],
+        "explanation": "Core Concept: Sibling relationships are transitive within the same generation; gender determines sister vs. brother.\nStep-by-Step Solution: A is B's brother, B is C's sister (so B is female), and C is D's brother. Therefore A, B, C, and D are all siblings, making B the sister of D.\nOption Check: Option 1 (Sister) is exact; Aunt and Niece are wrong generations, and B's gender is clearly known."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Solve:\nFD : KH :: QM : ?",
+        "options": [
+          "VP",
+          "WT",
+          "VQ",
+          "UW"
+        ],
+        "explanation": "Core Concept: Determine the positional shifts applied to each letter of the first pair and apply them identically to the third cluster.\nStep-by-Step Solution: In FD → KH: F(6) + 5 = K(11), D(4) + 4 = H(8). Applying (+5, +4) to QM: Q(17) + 5 = V(22), M(13) + 4 = Q(17), yielding VQ.\nOption Check: Option 3 (VQ) matches both shifts; VP, WT, and UW break the (+5, +4) rule."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What comes next: 13, 16, 21, 30, 45, ?",
+        "options": [
+          "70",
+          "56",
+          "57",
+          "68"
+        ],
+        "explanation": "Core Concept: Analyze first and second differences of the number series.\nStep-by-Step Solution: First differences of 13, 16, 21, 30, 45 are +3, +5, +9, +15. Second differences are +2, +4, +6, so the next second difference is +8, giving a first difference of 15 + 8 = +23. Next term = 45 + 23 = 68.\nOption Check: Option (4) '68' is exact; 70, 56, and 57 do not fit the second-difference pattern."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement: Rising noise pollution in urban areas is affecting children’s concentration.\nConclusion I: Urban children can’t study well.\nConclusion II: Controlling noise pollution may improve children’s concentration.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both follow",
+          "Neither follows"
+        ],
+        "explanation": "Core Concept: Accept conclusions that logically follow with appropriate moderation, and reject sweeping absolutes.\nStep-by-Step Solution: Saying urban children 'can't study well' (Conclusion I) is an extreme overstatement not proven by 'affecting concentration'. Conversely, if rising noise pollution harms concentration, controlling it may improve concentration (Conclusion II follows).\nOption Check: Option 2 (Only II follows) is correct; Options 1, 3, and 4 wrongly accept I or reject II."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Identify the odd one out:",
+        "options": [
+          "121",
+          "131",
+          "444",
+          "544"
+        ],
+        "explanation": "Core Concept: Check digit symmetry (palindromes) when comparing 3-digit numbers.\nStep-by-Step Solution: 121, 131, and 444 are palindromic numbers (identical when read forwards and backwards), whereas 544 reads as 445 backwards and is not a palindrome.\nOption Check: Option 4 (544) is the odd one out; Options 1, 2, and 3 are all palindromes."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement: The introduction of Artificial Intelligence into healthcare systems can enhance diagnostic accuracy, but its widespread implementation may lead to ethical dilemmas in patient care.\nAssumptions:\nI. AI can improve healthcare diagnostics.\nII. The ethical concerns surrounding AI in healthcare are significant.\nIII. AI will eventually replace human healthcare professionals.",
+        "options": [
+          "Only I and II are implicit",
+          "Only I and III are implicit",
+          "All I, II and III are implicit",
+          "Only I is implicit"
+        ],
+        "explanation": "Core Concept: An implicit assumption must be directly grounded in the statement without leaping to unstated future claims.\nStep-by-Step Solution: The statement explicitly notes AI can enhance diagnostic accuracy (Assumption I implicit) and its widespread use may cause ethical dilemmas in patient care (Assumption II implicit). Claiming AI will eventually replace human professionals (Assumption III) goes beyond the statement.\nOption Check: Option 1 (Only I and II are implicit) is correct."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement: All metro stations are under CCTV surveillance.\nConclusions:\nI. Activities at metro stations are being monitored.\nII. No criminal activity can happen in metro stations.",
+        "options": [
+          "Only Conclusion I follows",
+          "Only Conclusion II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: Distinguish what directly follows from surveillance ('being monitored') from unrealistic guarantees ('no criminal activity can happen').\nStep-by-Step Solution: CCTV surveillance at all metro stations directly implies activities are being monitored (Conclusion I follows). Cameras deter crime but cannot guarantee zero criminal activity (Conclusion II does not follow).\nOption Check: Option 1 (Only Conclusion I follows) is correct."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement-puzzles",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Direction: Study the information carefully and answer the given questions.\nEight People Tina, Raj, Dia, Viraj, Soma, Meena, Neha and Ria are living in an eight-storey building, but not necessarily in the same\norder. The ground floor is numbered 1 and the floor above it is numbered 2, and so on, until the topmost floor is numbered 8. Dia\nlives on the lowermost floor. Only three people live between Dia and Ria. Tina lives on the 4th floor. Only two people live between\nTina and Raj. Only five people live between Viraj and Soma. Neha lives on an odd numbered floor. Only one person lives between\nMeena and Viraj.\nWho lives three floors below the one who lives immediate below Raj?",
+        "options": [
+          "Neha",
+          "Tina",
+          "Dia",
+          "Raj"
+        ],
+        "explanation": "Core Concept: Fix definite floor positions first and narrow remaining slots using gap constraints.\nStep-by-Step Solution: Floor 1 = Dia; 3 people between Dia(1) and Ria → Floor 5 = Ria; Floor 4 = Tina; 2 people between Tina(4) and Raj → Floor 7 = Raj. Five people between Viraj and Soma places them on Floors 2 and 8; since 1 person is between Meena and Viraj (and Floor 4 is Tina), Viraj = Floor 8, Meena = Floor 6, Soma = Floor 2. Remaining odd Floor 3 = Neha. Immediate below Raj(7) is Meena(6); three floors below Floor 6 is Floor 3 = Neha.\nOption Check: Option 1 (Neha) is exact; Tina(4), Dia(1), and Raj(7) are on other floors."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement:\nNo painters are athletes. Some artists are athletes. All artists are painters.\nConclusions:\nI. Some painters are athletes.\nII. Some athletes are not painters.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: In syllogisms, 'No A are B' immediately implies its converse 'No B are A' and the subaltern 'Some B are not A', while directly contradicting 'Some A are B'.\nStep-by-Step Solution: From 'No painters are athletes', Conclusion I ('Some painters are athletes') is directly false, whereas 'No athletes are painters' guarantees Conclusion II ('Some athletes are not painters').\nOption Check: Option 2 (Only II follows) is correct; Options 1, 3, and 4 wrongly accept I or reject II."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the odd one out:\nPacific, Atlantic, Indian, Arctic, Mediterranean",
+        "options": [
+          "Pacific",
+          "Atlantic",
+          "Mediterranean",
+          "Arctic"
+        ],
+        "explanation": "Core Concept: Classify geographical water bodies by type (oceans vs. seas).\nStep-by-Step Solution: Pacific, Atlantic, Indian, and Arctic are major oceans of the world, whereas the Mediterranean is an intercontinental sea.\nOption Check: Option 3 (Mediterranean) is the odd one out."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If CLOUD is coded as BKNTC, how is RAINY written?",
+        "options": [
+          "QZHMX",
+          "QZHLX",
+          "QZHLW",
+          "QZHMV"
+        ],
+        "explanation": "Core Concept: Check uniform letter shifts across all positions of a coded word.\nStep-by-Step Solution: CLOUD → BKNTC shifts every letter backward by −1 (C→B, L→K, O→N, U→T, D→C). Shifting RAINY by −1 gives R→Q, A→Z, I→H, N→M, Y→X = QZHMX.\nOption Check: Option 1 (QZHMX) matches all five letters; other options err on the last two letters."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "In each of the following questions, a specific alphabetical pattern is applied to the first set of letters to form the second. Apply the\nsame logic to find the missing term that relates to the third set in the same way. Choose the correct option from the given\nalternatives.\nAEFJ : KOPT:: ? : QUVZ",
+        "options": [
+          "HKQL",
+          "GLKP",
+          "GKLP",
+          "HLKP"
+        ],
+        "explanation": "Core Concept: Find the constant shift between corresponding letters of the first pair and reverse it to recover the missing left-hand term.\nStep-by-Step Solution: AEFJ → KOPT shifts every letter by +10 (A+10=K, E+10=O, F+10=P, J+10=T). Reversing (+10 → −10) from QUVZ: Q(17)−10=G(7), U(21)−10=K(11), V(22)−10=L(12), Z(26)−10=P(16) → GKLP.\nOption Check: Option 3 (GKLP) is exact; HKQL, GLKP, and HLKP misalign the letters."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "TEACHER is to CLASSROOM as SURGEON is to:",
+        "options": [
+          "PATIENT",
+          "SCALPEL",
+          "OPERATION",
+          "OT (Operation Theatre)"
+        ],
+        "explanation": "Core Concept: Identify the worker-to-workplace relationship in a verbal analogy.\nStep-by-Step Solution: A Teacher works primarily in a Classroom; similarly, a Surgeon performs surgeries in an OT (Operation Theatre).\nOption Check: Option 4 (OT / Operation Theatre) matches the workplace relation; Patient is the recipient, Scalpel is a tool, and Operation is the action."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What is the sum of the first 10 terms of the series?\n1, 3, 5, 7, ...?",
+        "options": [
+          "90",
+          "100",
+          "110",
+          "120"
+        ],
+        "explanation": "Core Concept: The sum of the first n consecutive odd natural numbers (1 + 3 + 5 + 7 + ...) equals n².\nStep-by-Step Solution: For the odd-number sequence 1, 3, 5, 7, ..., the sum of the first n = 10 terms is 10² = 100 (also via AP formula: (10 ÷ 2) × (2(1) + 9(2)) = 5 × 20 = 100).\nOption Check: Option 2 (100) is exact; 90, 110, and 120 do not equal 10²."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What comes next?\nBYD, DWF, FUH, ?",
+        "options": [
+          "HSJ",
+          "IQK",
+          "HQJ",
+          "JQL"
+        ],
+        "explanation": "Core Concept: Track each letter position in a 3-letter cluster independently.\nStep-by-Step Solution: 1st letter (+2): B(2)→D(4)→F(6)→H(8). 2nd letter (−2): Y(25)→W(23)→U(21)→S(19). 3rd letter (+2): D(4)→F(6)→H(8)→J(10). Combining gives HSJ.\nOption Check: Option 1 (HSJ) fits all three shifts; IQK, HQJ, and JQL fail the middle or outer shifts."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the odd one out from the given alternatives:",
+        "options": [
+          "Troposphere",
+          "Stratosphere",
+          "Hydrosphere",
+          "Mesosphere"
+        ],
+        "explanation": "Core Concept: Group Earth-science terms by domain (atmospheric layers vs. water sphere).\nStep-by-Step Solution: Troposphere, Stratosphere, and Mesosphere are vertical layers of Earth's atmosphere, whereas Hydrosphere refers to all water bodies on Earth.\nOption Check: Option 3 (Hydrosphere) is the odd one out."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the odd one out from the given alternatives:",
+        "options": [
+          "Retina",
+          "Cornea",
+          "Iris",
+          "Femur"
+        ],
+        "explanation": "Core Concept: Group anatomical structures by the organ system they belong to.\nStep-by-Step Solution: Retina, Cornea, and Iris are parts of the human eye, whereas Femur is the thigh bone (skeletal system).\nOption Check: Option 4 (Femur) is the odd one out."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "In a certain code, NIGHT is written as OHJIS. How will LIGHT be written?",
+        "options": [
+          "MHJIS",
+          "KJHIS",
+          "LIHIS",
+          "MIHIS"
+        ],
+        "explanation": "Core Concept: Find the position-wise letter shift in the example and apply the identical positional shifts to the target word.\nStep-by-Step Solution: NIGHT → OHJIS uses position shifts (+1, −1, +3, +1, −1): N→O, I→H, G→J, H→I, T→S. Applying (+1, −1, +3, +1, −1) to LIGHT gives L+1=M, I−1=H, G+3=J, H+1=I, T−1=S = MHJIS.\nOption Check: Option 1 (MHJIS) matches every position; other options break the 1st or 3rd letter shift."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Pointing to a woman, John says, “She is the wife of my uncle's only son.” How is the woman related to John?",
+        "options": [
+          "Sister",
+          "Cousin",
+          "Sister-in-law",
+          "Niece"
+        ],
+        "explanation": "Core Concept: Break possessive blood-relation chains step by step from the speaker outward.\nStep-by-Step Solution: 'My uncle's only son' is John's male cousin (cousin brother). The wife of John's cousin brother is John's sister-in-law (Bhabhi).\nOption Check: Option 3 (Sister-in-law) is exact; Sister, Cousin, and Niece do not match the spousal link."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If × = +, + = −, − = ×; then 4 × 5 + 2 − 3 = ?",
+        "options": [
+          "3",
+          "7",
+          "35",
+          "29"
+        ],
+        "explanation": "Core Concept: Replace every symbol with its redefined operator first, then evaluate strictly by BODMAS.\nStep-by-Step Solution: Given × → +, + → −, − → ×: the expression 4 × 5 + 2 − 3 becomes 4 + 5 − 2 × 3 = 4 + 5 − 6 = 9 − 6 = 3.\nOption Check: Option 1 (3) is exact; evaluating left-to-right without BODMAS wrongly gives 21 or other distractors."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If the sum of 13 and 39 is multiplied by 2, what is the result?",
+        "options": [
+          "100",
+          "104",
+          "106",
+          "110"
+        ],
+        "explanation": "Core Concept: Perform the stated addition first, then multiply the resulting sum by 2.\nStep-by-Step Solution: Sum = 13 + 39 = 52. Multiplying by 2: 52 × 2 = 104.\nOption Check: Option 2 (104) is exact; 100, 106, and 110 are off."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The series given below contains a sequence of numbers. Accordingly identify the incorrect combination.\n25, 32, 46, 67, 97",
+        "options": [
+          "32",
+          "46",
+          "97",
+          "57"
+        ],
+        "explanation": "Core Concept: Check consecutive differences for an arithmetic progression (multiples of 7) to spot the wrong term.\nStep-by-Step Solution: 25 + 7 = 32, 32 + 14 = 46, 46 + 21 = 67. The next difference should be +28, giving 67 + 28 = 95, not 97.\nOption Check: Option 3 (97) is the incorrect term; 32, 46, and 67 fit the +7, +14, +21 pattern."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What is the contribution of Vikram Sarabhai Space Centre (VSSC) to India’s space program?",
+        "options": [
+          "Launch site for ISRO missions",
+          "Designs and builds launch vehicles",
+          "Trains Indian astronauts",
+          "Controls ISRO satellites"
+        ],
+        "explanation": "Core Concept: ISRO centers have specialized mandates across launch vehicles, satellites, launch operations, and human spaceflight.\nStep-by-Step Solution: Vikram Sarabhai Space Centre (VSSC) in Thiruvananthapuram is ISRO's lead center responsible for designing and developing launch vehicles such as SLV, PSLV, GSLV, and LVM3.\nOption Check: Option 2 is exact; Sriharikota (SDSC) is the launch site, HSFC handles astronaut training, and ISTRAC/MCF control satellites."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The \"Atal Innovation Mission (AIM)\" is a flagship initiative to promote innovation and entrepreneurship in India. Which of the\nfollowing is a key component or program under AIM?",
+        "options": [
+          "Skill India Centers",
+          "Startup India Seed Fund Scheme",
+          "Atal Tinkering Labs (ATLs)",
+          "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)"
+        ],
+        "explanation": "Core Concept: Atal Innovation Mission (AIM) is NITI Aayog's flagship initiative to foster a culture of innovation and entrepreneurship.\nStep-by-Step Solution: Atal Tinkering Labs (ATLs) in schools — alongside Atal Incubation Centres (AICs) — are core flagship programs established directly under AIM.\nOption Check: Option 3 (Atal Tinkering Labs) is correct; Skill India/PMKVY are under MSDE and Startup India Seed Fund is under DPIIT."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The integration of the princely states into the Indian Union after 1947 involved a complex interplay of political negotiation, popular\nmovements, and, at times, coercion. Which of the following factors most significantly undermined the initial aspirations of some\nprincely rulers to maintain independent or autonomous status?",
+        "options": [
+          "The overwhelming military superiority of the newly formed Pakistani state, compelling the rulers to seek protection within India.",
+          "The consistent and unwavering support provided by the British government to the princely states seeking independence.",
+          "The strong undercurrent of popular will within the princely states favoring accession to India, often expressed through organized\nmovements and protests.",
+          "The economic prosperity and stability offered by remaining independent, making integration into the financially strained Indian Union\nunattractive."
+        ],
+        "explanation": "Core Concept: Integration of over 560 princely states into India (1947–49) relied on diplomacy (Sardar Patel & V.P. Menon) backed by strong popular pro-India sentiment.\nStep-by-Step Solution: Organized Praja Mandal movements, popular protests, and widespread democratic aspirations among subjects within princely states made independent autocratic rule politically untenable for rulers.\nOption Check: Option 3 accurately identifies popular will as the decisive factor; Options 1, 2, and 4 are historically inaccurate."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The Bharatiya Nyaya Sanhita (BNS) was introduced as part of:",
+        "options": [
+          "The effort to codify personal laws.",
+          "The effort to modernize and decolonize India’s criminal justice system.",
+          "The new taxation policy.",
+          "A trade agreement."
+        ],
+        "explanation": "Core Concept: The Bharatiya Nyaya Sanhita (BNS), 2023 replaced the colonial-era Indian Penal Code (IPC) of 1860 from July 1, 2024.\nStep-by-Step Solution: Alongside BNSS and BSA, the BNS was enacted to modernize, streamline, and decolonize India's criminal justice framework, shifting focus from colonial punishment to justice.\nOption Check: Option 2 is exact; BNS does not deal with personal laws, taxation, or trade agreements."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Digboi, Moran, Sivasagar, and Naharkatiya oil fields are located in which of the following regions of India?",
+        "options": [
+          "Aravalli and Delhi Ridge",
+          "Deccan Plateau",
+          "North-Eastern India",
+          "Western Coastal Plains"
+        ],
+        "explanation": "Core Concept: India's oldest onshore petroleum belt lies in the Upper Assam (Brahmaputra) valley.\nStep-by-Step Solution: Digboi (Asia's oldest refinery/oilfield), Moran, Sivasagar, and Naharkatiya are all prominent oil fields located in Assam in North-Eastern India.\nOption Check: Option 3 (North-Eastern India) is exact; other regions do not contain these Assam fields."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The term 'svaravalis' refers to what in the context of Indian classical music?",
+        "options": [
+          "A specific type of raga",
+          "A melody composed using the seven notes of the scale",
+          "Ornamentation and embellishment of a raga",
+          "A rhythmic cycle used in Carnatic music"
+        ],
+        "explanation": "Core Concept: Indian classical music pedagogy uses foundational melodic sequences built on the seven svaras (Sa, Re, Ga, Ma, Pa, Dha, Ni).\nStep-by-Step Solution: 'Svaravalis' (such as Sarali Varisai in Carnatic music) are structured melodic patterns composed using the seven notes of the musical scale for foundational practice.\nOption Check: Option 2 is exact; ornamentation is 'gamaka/alankar', and rhythmic cycle is 'tala'."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Consider the following physiographic features.\n1. Tors\n2. Spurs\n3. Block Mountains\nWhich of the feature/features given above is/are found in the peninsular plateau of India?",
+        "options": [
+          "1 and 3 only",
+          "3 only",
+          "2 and 3 only",
+          "1, 2, and 3"
+        ],
+        "explanation": "Core Concept: The Peninsular Plateau of India is an ancient geological block characterized by diverse erosional and tectonic landforms.\nStep-by-Step Solution: All three features occur in the Peninsular Plateau: Tors (granitic rock outcrops in Chotanagpur/Deccan), Spurs (projecting ridges of Western/Eastern Ghats), and Block Mountains (Satpura and Vindhya ranges bordering rift valleys).\nOption Check: Option 4 (1, 2, and 3) includes all three valid landforms."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which of the following building materials were primarily used in constructing Purana Qila?",
+        "options": [
+          "Granite and lime plaster",
+          "Concrete and red bricks",
+          "Sandstone and marble",
+          "Wood and terracotta"
+        ],
+        "explanation": "Core Concept: Mughal and Sur dynasty monuments in Delhi characteristically combined red sandstone with white marble inlays.\nStep-by-Step Solution: Purana Qila (built by Humayun and Sher Shah Suri in Delhi), including its Qila-i-Kuhna Mosque and grand gateways, was constructed primarily using red sandstone and marble.\nOption Check: Option 3 (Sandstone and marble) is accurate; concrete, wood/terracotta, or granite were not the primary materials."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "During the Solung festival celebrated by the Adi tribe of Arunachal Pradesh, which traditional drink is shared to promote social\nbonding?",
+        "options": [
+          "Soma",
+          "Apong",
+          "Thukpa",
+          "Chhang"
+        ],
+        "explanation": "Core Concept: Solung is the most prominent agricultural festival of the Adi tribe of Arunachal Pradesh, celebrated in early September.\nStep-by-Step Solution: During Solung, the Adi community prepares and shares 'Apong' (a traditional fermented rice beer) to strengthen social bonding and hospitality.\nOption Check: Option 2 (Apong) is correct; Thukpa is a noodle soup, Chhang is a Tibetan/Ladakhi/Sikkimese brew, and Soma is a Vedic ritual drink."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The drainage system at Mohenjodaro was notable because each house was connected to:",
+        "options": [
+          "An underground water tank",
+          "A central pillar for support",
+          "A covered street drain",
+          "A rooftop reservoir"
+        ],
+        "explanation": "Core Concept: Indus Valley Civilization urban planning (especially at Mohenjodaro) is renowned for its advanced underground sanitation.\nStep-by-Step Solution: Almost every house at Mohenjodaro had bathing areas with drains that discharged directly into brick-lined, covered street drains equipped with inspection manholes.\nOption Check: Option 3 (A covered street drain) is exact; Options 1, 2, and 4 do not describe Harappan drainage."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which of the following statements is correct regarding the Golden Raid and card system in Kabaddi?",
+        "options": [
+          "A team is allowed two Golden Raids before the result is decided.",
+          "A Green Card leads to a 2-minute suspension from the game.",
+          "A fresh toss is taken if the match is tied even after 5-5 raids.",
+          "A Red Card results in a warning with no match suspension."
+        ],
+        "explanation": "Core Concept: Standard Kabaddi tie-breaker and disciplinary card rules govern overtime raids and fouls.\nStep-by-Step Solution: If a match remains tied after the 5-5 raid tie-breaker, a fresh toss is held to decide who performs the Golden Raid (only one Golden Raid is played, not two). In the card system, Green = warning, Yellow = 2-minute suspension, and Red = match suspension.\nOption Check: Option 3 is the only accurate statement; Options 1, 2, and 4 misstate Golden Raid count or card penalties."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What was a major challenge for agriculture in the Chola kingdom apart from rocky land?",
+        "options": [
+          "Lack of seeds",
+          "Lack of labour",
+          "Irrigation water",
+          "Pest infestation"
+        ],
+        "explanation": "Core Concept: Chola agriculture flourished in the Kaveri delta, yet upland and non-delta areas faced seasonal water scarcity.\nStep-by-Step Solution: Apart from rocky terrain in interior areas, securing reliable irrigation water was a major challenge, prompting Chola rulers to build extensive tanks (eris), canals, sluices, and embankments.\nOption Check: Option 3 (Irrigation water) is correct; seeds, labour, or pests were not the defining structural challenge."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Consider the following statements about recent National Basketball Championships:\n1) Tamil Nadu won the 74th Senior Men’s title; Punjab and Indian Railways were runner-up and second runner-up.\n2) Rajasthan won the 39th Youth Boys, and Karnataka won the Youth Girls tournament.\nWhich of the statements is/are correct?",
+        "options": [
+          "Only 1 is Correct",
+          "Only 2 is Correct",
+          "1 and 2 are Correct",
+          "Neither 1 nor 2 is Correct"
+        ],
+        "explanation": "Core Concept: Verify winners of recent Indian National Basketball Championships (Senior and Youth).\nStep-by-Step Solution: At the 74th Senior National Basketball Championship (Men), Tamil Nadu won the gold medal, with Punjab as runner-up and Indian Railways as second runner-up (Statement 1 correct). At the 39th Youth National Basketball Championship, Rajasthan won the Boys' title and Karnataka won the Girls' title (Statement 2 correct).\nOption Check: Option 3 (1 and 2 are Correct) is exact."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The “Kaladan Multimodal Transit Transport Project” links India with which country?",
+        "options": [
+          "China",
+          "Myanmar",
+          "Bangladesh",
+          "Nepal"
+        ],
+        "explanation": "Core Concept: The Kaladan Multimodal Transit Transport Project (KMTTP) is a key Act East connectivity project linking India's mainland to the Northeast via sea and river routes.\nStep-by-Step Solution: KMTTP connects Kolkata Port to Sittwe Port in Myanmar, then along the Kaladan River to Paletwa and by road to Zorinpui in Mizoram, linking India with Myanmar.\nOption Check: Option 2 (Myanmar) is exact; China, Bangladesh, and Nepal are not part of the Kaladan route."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "‘The Namesake’ is a famous novel by which Indian-American author?",
+        "options": [
+          "Jhumpa Lahiri",
+          "Arundhati Roy",
+          "Chitra Banerjee",
+          "Kiran Desai"
+        ],
+        "explanation": "Core Concept: Recall famous works of Indian diaspora authors.\nStep-by-Step Solution: 'The Namesake' (2003) is the acclaimed debut novel by Pulitzer Prize-winning Indian-American author Jhumpa Lahiri, depicting the Ganguli family's immigrant experience.\nOption Check: Option 1 (Jhumpa Lahiri) is correct; Arundhati Roy wrote 'The God of Small Things', Kiran Desai wrote 'The Inheritance of Loss', and Chitra Banerjee Divakaruni wrote 'The Palace of Illusions'."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which of the following statements is correct regarding population stabilization?",
+        "options": [
+          "Stabilization occurs when birth rate exceeds death rate",
+          "Stabilization is reached when fertility rate drops to zero",
+          "Stabilization occurs when birth and death rates are nearly equal",
+          "Stabilization refers to doubling of population every decade"
+        ],
+        "explanation": "Core Concept: Population stabilization (zero natural growth) occurs when the population size stops growing over time.\nStep-by-Step Solution: Stabilization is achieved when the crude birth rate and crude death rate become nearly equal (corresponding to replacement-level fertility of ~2.1, not zero fertility).\nOption Check: Option 3 is exact; birth > death causes growth, zero fertility causes rapid decline, and doubling every decade is rapid expansion."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Ajit Doval is known as a key figure in India's strategic affairs, remains the National Security Advisor (NSA). In light of his ongoing\ntenure and recent developments, which of the following statements best reflects his current status as of July 2025?",
+        "options": [
+          "Ajit Doval's current tenure as NSA, which began in June 2025, is his first independent term after serving as Principal Advisor on\nNational Security for a decade.",
+          "He holds the ex-officio rank equivalent to a Cabinet Secretary, with his appointment typically for a fixed five-year term irrespective of\nthe government's tenure.",
+          "Having been reappointed for a fresh term in June 2024, his current position is co-terminus with the Prime Minister's term and he\nholds the rank of a Cabinet Minister.",
+          "As NSA, his primary role is to chair the National Security Council (NSC), where he holds voting power on all key security policy\ndecisions, including those related to defence procurement."
+        ],
+        "explanation": "Core Concept: Know the tenure rules and rank of India's National Security Advisor (NSA).\nStep-by-Step Solution: Ajit Doval was reappointed as NSA for a third consecutive term in June 2024; his appointment is co-terminus with the Prime Minister's term, and he holds the rank of a Cabinet Minister in the Table of Precedence.\nOption Check: Option 3 is accurate; it is not his first term, not a fixed 5-year term independent of the government, and the Prime Minister (not the NSA) chairs the National Security Council."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which of the following combinations of athletics winners at the 2025 National Games is entirely correct?",
+        "options": [
+          "Parul Chaudhary - 3000m steeplechase; Jyothi Yarraji - 100m hurdles",
+          "Lovlina - 100m hurdles; Amoj Jacob - Shot Put",
+          "Swapnil Kusale - Boxing; Sarabjot - Sprint",
+          "Amoj Jacob - Wrestling; Jyothi - Relay"
+        ],
+        "explanation": "Core Concept: Match Indian track-and-field athletes with their signature events and 2025 National Games titles.\nStep-by-Step Solution: At the 38th National Games (2025, Uttarakhand), Parul Chaudhary won gold in the women's 3000m steeplechase and Jyothi Yarraji won gold in the women's 100m hurdles.\nOption Check: Option 1 is entirely accurate; Lovlina Borgohain is a boxer, Swapnil Kusale and Sarabjot Singh are shooters, and Amoj Jacob is a 400m/relay sprinter."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Under Article 258A, what power is granted to States?",
+        "options": [
+          "States need Presidential assent to assign functions to Union",
+          "Governor can entrust Union tasks to State Legislature with President's consent",
+          "State Legislature can entrust Union work to State officers with Centre’s approval",
+          "State Government can, with Union's consent, assign Union functions to its officers"
+        ],
+        "explanation": "Core Concept: Article 258A (inserted by the 7th Constitutional Amendment Act, 1956) enables cooperative delegation of executive functions between a State and the Union.\nStep-by-Step Solution: Article 258A empowers the Governor of a State, with the consent of the Government of India, to entrust executive functions of the State to the Union or its officers (complementary to Article 258 where the Union entrusts functions to States). Among the printed choices, Option 4 is the intended key highlighting consent-based executive function assignment between State and Union.\nOption Check: Option 4 is the official key; Options 1, 2, and 3 wrongly require Presidential assent or involve the State Legislature."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following statements about the photoelectric effect:\n1. The kinetic energy of emitted photoelectrons increases with increasing intensity of incident light.\n2. The photoelectric effect demonstrates the particle nature of light.\n3. There is a threshold frequency below which no photoemission occurs, regardless of light intensity.\nWhich of the above statements are correct?",
+        "options": [
+          "1 and 2 only",
+          "2 and 3 only",
+          "1 and 3 only",
+          "1, 2 and 3"
+        ],
+        "explanation": "Core Concept: Einstein's photoelectric equation (KE_max = hν − φ) shows that photoelectron kinetic energy depends on light frequency (ν), not intensity.\nStep-by-Step Solution: Statement 1 is false because increasing intensity increases the number of emitted photoelectrons (photocurrent), not their kinetic energy. Statement 2 is true (proves photon/particle nature of light). Statement 3 is true (below threshold frequency ν₀, no electrons are emitted regardless of intensity).\nOption Check: Option 2 (2 and 3 only) is correct."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Fill in the Blank:\nGhoomar was originally performed to worship ______.",
+        "options": [
+          "Shiva",
+          "Saraswati",
+          "Krishna",
+          "Ganesha"
+        ],
+        "explanation": "Core Concept: Ghoomar is a traditional folk dance of Rajasthan originally developed by the Bhil tribe.\nStep-by-Step Solution: Historically, the Bhil tribe performed Ghoomar as a devotional dance to worship Goddess Saraswati, and it was later adopted and popularized by Rajput royal communities.\nOption Check: Option 2 (Saraswati) is correct; Shiva, Krishna, and Ganesha are not the original deity associated with Ghoomar."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which new element was incorporated in the 2023 edition of the Logistics Performance Index (LPI)?",
+        "options": [
+          "It evaluates only land-based transport systems",
+          "It ranks countries based on tourism potential",
+          "It includes indicators measuring trade speed using big data",
+          "It excludes lower-income economies from the analysis"
+        ],
+        "explanation": "Core Concept: The World Bank's Logistics Performance Index (LPI) benchmarks national trade logistics across 139 countries.\nStep-by-Step Solution: For the first time, the 2023 LPI edition incorporated empirical big-data indicators tracking container shipping, aviation, and postal dwell times to measure actual trade speed.\nOption Check: Option 3 is exact; LPI covers multimodal transport (not only land), does not rank tourism, and includes developing economies."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which institute has been studying the Pensilungpa Glacier in Zanskar, Ladakh, to monitor its retreat and mass balance?",
+        "options": [
+          "Indian National Centre for Ocean Information Services (INCOIS)",
+          "Wadia Institute of Himalayan Geology (WIHG)",
+          "Central Marine Fisheries Research Institute (CMFRI)",
+          "Zoological Survey of India (ZSI)"
+        ],
+        "explanation": "Core Concept: Identify premier Indian scientific institutes and their geographical research mandates.\nStep-by-Step Solution: The Wadia Institute of Himalayan Geology (WIHG, Dehradun — an autonomous DST institute) has been conducting field studies on the Pensilungpa Glacier in Zanskar, Ladakh, documenting its retreat and mass balance.\nOption Check: Option 2 (WIHG) is exact; INCOIS and CMFRI are ocean/marine bodies and ZSI studies fauna."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Earth's atmosphere reaches what height approximately(Karman line )?",
+        "options": [
+          "100 km",
+          "1000 km",
+          "10,000 km",
+          "100,000 km"
+        ],
+        "explanation": "Core Concept: The Kármán line is the internationally recognized boundary between Earth's atmosphere and outer space.\nStep-by-Step Solution: Defined by the Fédération Aéronautique Internationale (FAI), the Kármán line lies at an altitude of 100 km (62 miles) above mean sea level.\nOption Check: Option 1 (100 km) is exact; 1000 km, 10,000 km, and 100,000 km extend well into the exosphere and outer space."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Consider the following statements:\n1. Article 300 allows legal suits against State Governments.\n2. The term ‘Government of India’ is a legal entity under Article 300.\nWhich of the above is/are correct?",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: Article 300 of the Constitution of India governs the juristic personality of the Union and States for legal suits and proceedings.\nStep-by-Step Solution: Under Article 300(1), the Government of India may sue or be sued by the name of the Union of India (recognizing it as a legal entity), and the Government of a State may sue or be sued by the name of the State (allowing suits against State Governments). Both statements are correct.\nOption Check: Option 3 (Both 1 and 2) is correct."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Solve: (√6400 − √2401) × (1/4)",
+        "options": [
+          "7.75",
+          "8.75",
+          "9.75",
+          "10.75"
+        ],
+        "explanation": "Core Concept: Evaluate exact square roots inside brackets first, then multiply by the fraction outside.\nStep-by-Step Solution: √6400 = 80 and √2401 = 49. Thus (80 − 49) × (1/4) = 31 ÷ 4 = 7.75.\nOption Check: Option 1 (7.75) is exact; 8.75, 9.75, and 10.75 do not equal 31 ÷ 4."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Solve: (√5776 - √4761) × (1/2)",
+        "options": [
+          "3.5",
+          "4.5",
+          "6.5",
+          "7.5"
+        ],
+        "explanation": "Core Concept: Find the exact square roots using unit-digit and range estimation, then multiply by 1/2.\nStep-by-Step Solution: 76² = 5776 and 69² = 4761, so (√5776 − √4761) × (1/2) = (76 − 69) × (1/2) = 7 ÷ 2 = 3.5.\nOption Check: Option 1 (3.5) is exact; 4.5, 6.5, and 7.5 are incorrect."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If 40% of A = 0.5 of B = 1/4 of C, then what is A : B : C?",
+        "options": [
+          "5 : 4 : 2",
+          "10 : 8 : 5",
+          "5 : 4 : 8",
+          "5 : 10 : 20"
+        ],
+        "explanation": "Core Concept: Equate all three proportional expressions to a common constant k and clear denominators.\nStep-by-Step Solution: 40% of A = 0.5B = (1/4)C → (2/5)A = (1/2)B = (1/4)C = k. Hence A = 5k/2, B = 2k, C = 4k. Multiplying by 2 to get integers gives A : B : C = 5 : 4 : 8.\nOption Check: Option 3 (5 : 4 : 8) verifies: 0.4(5) = 2, 0.5(4) = 2, and 0.25(8) = 2."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Two containers of equal capacity filled with milk and water. The first contains milk and water in the ratio 2 : 3, and the second in the ratio 3 : 2. The mixtures are then combined. What is the ratio of milk to water in the resulting mixture?",
+        "options": [
+          "1 : 1",
+          "2 : 3",
+          "3 : 2",
+          "5 : 5"
+        ],
+        "explanation": "Core Concept: When mixing equal volumes of two solutions, add their respective fractions of milk and water directly.\nStep-by-Step Solution: Total parts in each container = 2 + 3 = 5. Combined milk = 2 + 3 = 5 parts; combined water = 3 + 2 = 5 parts. Resulting ratio = 5 : 5 = 1 : 1.\nOption Check: Option 1 (1 : 1) is the simplified form; Option 4 (5 : 5) is unsimplified."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A pair of shoes is listed at ₹800. After two successive discounts, it is sold for ₹612. If the first discount offered was 10%, what was the second discount percentage?",
+        "options": [
+          "12%",
+          "14%",
+          "15%",
+          "18%"
+        ],
+        "explanation": "Core Concept: Apply successive discounts step by step: Price after 1st discount = MP × (1 − d₁/100), then compute d₂ from the remaining drop.\nStep-by-Step Solution: After 10% discount on ₹800, price = 800 × 0.90 = ₹720. Final SP = ₹612, so second discount = ₹720 − ₹612 = ₹108. Second discount % = (108 ÷ 720) × 100 = 15%.\nOption Check: Option 3 (15%) verifies: 720 × 0.85 = ₹612."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A retailer marked a product 60% above its cost price. He provided two successive discounts of 25% and 10%. If he earned a profit of ₹160, what was the cost price of the product?",
+        "options": [
+          "₹2000",
+          "₹2500",
+          "₹1080",
+          "₹1000"
+        ],
+        "explanation": "Core Concept: Express MP and SP as percentages of CP = 100 to relate percentage profit to actual rupee profit.\nStep-by-Step Solution: Let CP = 100 → MP = 160. After successive discounts of 25% and 10%: SP = 160 × 0.75 × 0.90 = 120 × 0.90 = 108. Profit = 108 − 100 = 8% of CP. Given 8% of CP = ₹160 → CP = (160 ÷ 8) × 100 = ₹2,000.\nOption Check: Option 1 (₹2000) verifies: 8% of ₹2000 = ₹160."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If (x + 2/x = 7), find the value of x³ + 8/x³.",
+        "options": [
+          "256",
+          "301",
+          "352",
+          "298"
+        ],
+        "explanation": "Core Concept: Use the cubic identity (a + b)³ = a³ + b³ + 3ab(a + b).\nStep-by-Step Solution: Cubing both sides of x + 2/x = 7 gives (x + 2/x)³ = x³ + 8/x³ + 3(x)(2/x)(x + 2/x) → 7³ = x³ + 8/x³ + 6(7) → x³ + 8/x³ = 343 − 42 = 301.\nOption Check: Option 2 (301) is exact; 256, 352, and 298 do not match 343 − 42."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "An educational fund of ₹6,00,000 earns simple interest at 9% per annum. This annual interest is used to grant three scholarships. If the first and third scholarships are ₹18,000 and ₹22,000 respectively, what is the value of the second scholarship?",
+        "options": [
+          "₹14,000",
+          "₹16,000",
+          "₹18,000",
+          "₹20,000"
+        ],
+        "explanation": "Core Concept: Annual Simple Interest = (Principal × Rate) ÷ 100; subtract the known scholarships to find the remaining one.\nStep-by-Step Solution: Annual interest = ₹6,00,000 × 9% = ₹54,000. Sum of 1st and 3rd scholarships = ₹18,000 + ₹22,000 = ₹40,000. Second scholarship = ₹54,000 − ₹40,000 = ₹14,000.\nOption Check: Option 1 (₹14,000) verifies: 18,000 + 14,000 + 22,000 = ₹54,000."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Suppose ₹X is invested, and after 2 years at 5% simple interest, it yields ₹Y interest. If ₹Y is then invested for 2 years at 5% simple interest, it yields ₹Z interest. Which of the following is true?",
+        "options": [
+          "Y = X + Z",
+          "Y² = XZ",
+          "X = Y + Z",
+          "X² = Y + Z"
+        ],
+        "explanation": "Core Concept: Under identical rate R and time T, Simple Interest is directly proportional to the principal: Y ÷ X = Z ÷ Y = RT ÷ 100.\nStep-by-Step Solution: Y = (X × 5 × 2) ÷ 100 = 0.1X, and Z = (Y × 5 × 2) ÷ 100 = 0.1Y. Equating the constant ratio 0.1 gives Y ÷ X = Z ÷ Y → Y² = XZ.\nOption Check: Option 2 (Y² = XZ) holds for any positive principal X; the additive relations fail."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "An airplane flying at a height of 300 m notices the angles of depression to two boats located on opposite sides as 45° and 30°. Find the distance between the two boats.",
+        "options": [
+          "300(√3 - 1) m",
+          "300√3 m",
+          "300(1 + 1/√3) m",
+          "300(√3 + 1) m"
+        ],
+        "explanation": "Core Concept: When two objects lie on opposite sides of a vertical height h, total horizontal distance = h(cot θ₁ + cot θ₂).\nStep-by-Step Solution: Distance of 1st boat = 300 × cot 45° = 300 m. Distance of 2nd boat = 300 × cot 30° = 300√3 m. Since they are on opposite sides, total distance = 300 + 300√3 = 300(√3 + 1) m.\nOption Check: Option 4 (300(√3 + 1) m) is exact; Option 1 applies when both boats are on the same side."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A statue that is 1.6 meters in height is positioned on top of a pedestal. From a location on the ground, the angle of elevation to the top of the statue measures 60 degrees, while the angle of elevation to the top of the pedestal from the same point is 45 degrees. Determine the height of the pedestal.",
+        "options": [
+          "0.8(√3 - 1) m",
+          "1.6(√3 - 1) m",
+          "0.8(√3 + 1) m",
+          "1.6(√3 + 1) m"
+        ],
+        "explanation": "Core Concept: Use tan θ = Opposite ÷ Adjacent from the common observation point to relate pedestal height h and statue height.\nStep-by-Step Solution: Let pedestal height = h and horizontal distance = d. From tan 45° = h ÷ d, we get d = h. From tan 60° = (h + 1.6) ÷ h = √3 → h(√3 − 1) = 1.6 → h = 1.6 ÷ (√3 − 1). Rationalizing: h = 1.6(√3 + 1) ÷ (3 − 1) = 0.8(√3 + 1) m.\nOption Check: Option 3 (0.8(√3 + 1) m) is exact; other options drop the factor of 1/2 or use the wrong sign."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "The inner and outer radius of a hollow hemispherical shell are 7 cm and 14 cm respectively. Find the approximate volume of the metal used.",
+        "options": [
+          "5987.25 cm³",
+          "5026.33 cm³",
+          "4500.8 cm³",
+          "5500 cm³"
+        ],
+        "explanation": "Core Concept: Volume of metal in a hollow hemispherical shell = (2/3)π(R³ − r³).\nStep-by-Step Solution: With R = 14 cm and r = 7 cm: R³ − r³ = 2744 − 343 = 2401. Volume = (2/3) × 3.14 × 2401 ≈ 5026.09 cm³ (≈ 5026.33 cm³).\nOption Check: Option 2 (5026.33 cm³) is the closest match; 5987.25, 4500.8, and 5500 cm³ are off by over 450 cm³."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A right circular cone is divided into two sections by a plane that is parallel to the base, with the volumes of the frustum and the smaller cone having a ratio of 7 : 1. Determine the ratio of their heights.",
+        "options": [
+          "1 : 1",
+          "1 : 7",
+          "5 : 1",
+          "6 : 1"
+        ],
+        "explanation": "Core Concept: A plane parallel to a cone's base creates a similar smaller cone whose volume ratio to the whole cone equals (h ÷ H)³.\nStep-by-Step Solution: Frustum : smaller cone = 7 : 1, so whole cone : smaller cone = (7 + 1) : 1 = 8 : 1. Hence H ÷ h = ∛8 ÷ ∛1 = 2 : 1. Height of frustum = H − h = 2 − 1 = 1 unit, so ratio of heights (frustum : smaller cone) = 1 : 1.\nOption Check: Option 1 (1 : 1) is exact; 1 : 7 confuses volume ratio with height ratio."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If the side of a regular hexagon is doubled, what happens to its area?",
+        "options": [
+          "Doubled",
+          "Tripled",
+          "Quadrupled",
+          "Increases 6 times"
+        ],
+        "explanation": "Core Concept: For any 2D similar polygon, scaling all linear dimensions by factor k multiplies the area by k².\nStep-by-Step Solution: Doubling the side of a regular hexagon (k = 2) scales its area by 2² = 4 times (quadrupled).\nOption Check: Option 3 (Quadrupled) is exact; Doubled applies to perimeter, not area."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A cylindrical storage container has a base radius of 3 cm. It is designed with sections whose heights form an arithmetic progression, starting from 2 cm for the bottom section and reaching 10 cm for the topmost section, covering a total of 5 sections. What is the total volume of the container? (Use π ≈ 3.14)",
+        "options": [
+          "753.6 cm³",
+          "847.8 cm³",
+          "942.0 cm³",
+          "1130.4 cm³"
+        ],
+        "explanation": "Core Concept: Total cylinder volume = πr² × (sum of section heights), where the sum of an AP is (n/2)(first + last).\nStep-by-Step Solution: Sum of 5 section heights from 2 cm to 10 cm = (5 ÷ 2) × (2 + 10) = 30 cm. With r = 3 cm and π = 3.14: Volume = 3.14 × 3² × 30 = 3.14 × 270 = 847.8 cm³.\nOption Check: Option 2 (847.8 cm³) matches to the exact tenth."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "coordinate-geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find slope of line 7x + 4y = 8.",
+        "options": [
+          "−7/4",
+          "7/4",
+          "−4/7",
+          "4/7"
+        ],
+        "explanation": "Core Concept: For a linear equation Ax + By = C, the slope is m = −A ÷ B.\nStep-by-Step Solution: Rewriting 7x + 4y = 8 in slope-intercept form: 4y = −7x + 8 → y = (−7/4)x + 2. Thus slope m = −7/4.\nOption Check: Option 1 (−7/4) is exact; 7/4 has the wrong sign, and ±4/7 invert the ratio."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "What is the total sum of the exterior angles of any polygon, one at each vertex?",
+        "options": [
+          "180°",
+          "360°",
+          "Depends on the number of sides",
+          "540°"
+        ],
+        "explanation": "Core Concept: The sum of the exterior angles (one at each vertex) of any convex polygon is always constant, independent of the number of sides.\nStep-by-Step Solution: Walking once around any closed convex polygon turns a full circle of 360°.\nOption Check: Option 2 (360°) is exact; 180° is the interior angle sum of a triangle, and exterior sum does not depend on the number of sides."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "In triangle ABC, medians AD, BE, and CF intersect at the Centroid G. If the area of triangle ABC is 60 cm², what is the area of triangle GBC?",
+        "options": [
+          "10 cm²",
+          "15 cm²",
+          "20 cm²",
+          "30 cm²"
+        ],
+        "explanation": "Core Concept: The centroid G divides a triangle into three smaller triangles (△GAB, △GBC, △GCA) of equal area.\nStep-by-Step Solution: Area(△GBC) = (1/3) × Area(△ABC) = 60 ÷ 3 = 20 cm².\nOption Check: Option 3 (20 cm²) is exact; 10 cm² is 1/6 (one of the six median sub-triangles), and 30 cm² is 1/2."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Given, (√(5 + x) + √(5 - x)) / (√(5 + x) - √(5 - x)) = 3, then what is the value of x?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        "explanation": "Core Concept: Apply Componendo and Dividendo: if (a + b) ÷ (a − b) = c ÷ d, then a ÷ b = (c + d) ÷ (c − d).\nStep-by-Step Solution: Given (√(5 + x) + √(5 − x)) ÷ (√(5 + x) − √(5 − x)) = 3/1, Componendo & Dividendo gives √(5 + x) ÷ √(5 − x) = (3 + 1) ÷ (3 − 1) = 2/1. Squaring both sides: (5 + x) ÷ (5 − x) = 4 → 5 + x = 20 − 4x → 5x = 15 → x = 3.\nOption Check: Option 1 (3) verifies: (√8 + √2) ÷ (√8 − √2) = 3√2 ÷ √2 = 3."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Two circles have radii in the ratio 2 : 1. The length of a direct common tangent is 8 cm, and the distance between their centers is 10 cm. What is the radius of the smaller circle?",
+        "options": [
+          "3 cm",
+          "4 cm",
+          "5 cm",
+          "6 cm"
+        ],
+        "explanation": "Core Concept: Length of direct common tangent L = √(d² − (R − r)²), where d is the distance between centers.\nStep-by-Step Solution: Let radii be 2r and r, so R − r = r. Given L = 8 cm and d = 10 cm: 8² = 10² − r² → 64 = 100 − r² → r² = 36 → r = 6 cm.\nOption Check: Option 4 (6 cm) is exact (6-8-10 right triangle); 3, 4, and 5 cm do not satisfy d² − L² = 36."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "In a circle having a radius 10 cm, a chord is 6 cm away from the center. Find the length of the chord.",
+        "options": [
+          "16 cm",
+          "12 cm",
+          "14 cm",
+          "18 cm"
+        ],
+        "explanation": "Core Concept: A perpendicular from the circle's center to a chord bisects the chord, forming a right triangle with the radius as hypotenuse.\nStep-by-Step Solution: Half-chord = √(r² − d²) = √(10² − 6²) = √(100 − 36) = √64 = 8 cm. Full chord length = 2 × 8 = 16 cm.\nOption Check: Option 1 (16 cm) is exact; 12, 14, and 18 cm fail Pythagoras."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If tanA + cotA = 4 and tanA · cotA = 1, find tan²A + sec²A.",
+        "options": [
+          "14 + 8√3",
+          "15 + 8√3",
+          "16 + 6√2",
+          "13 + 4√3"
+        ],
+        "explanation": "Core Concept: Solve the quadratic in tan A from tan A + 1/tan A = 4, then use sec²A = 1 + tan²A.\nStep-by-Step Solution: tan A + 1/tan A = 4 → tan²A − 4 tan A + 1 = 0 → tan A = (4 ± √12) ÷ 2 = 2 ± √3. Taking tan A = 2 + √3: tan²A = (2 + √3)² = 7 + 4√3. Then tan²A + sec²A = 1 + 2 tan²A = 1 + 2(7 + 4√3) = 15 + 8√3.\nOption Check: Option 2 (15 + 8√3) matches exactly; Option 1 (14 + 8√3) forgets the +1 from sec²A = 1 + tan²A."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "If sin A = 2x/(1 + x²), what is cosA?",
+        "options": [
+          "(1 + x²)/(1 - x²)",
+          "(1 - x²)/(1 + x²)",
+          "2x/(1 - x²)",
+          "(1 - x²)/(2x)"
+        ],
+        "explanation": "Core Concept: Use the Pythagorean identity cos A = √(1 − sin²A) with the algebraic identity (1 + x²)² − (2x)² = (1 − x²)².\nStep-by-Step Solution: cos²A = 1 − (2x ÷ (1 + x²))² = ((1 + x²)² − 4x²) ÷ (1 + x²)² = (1 − x²)² ÷ (1 + x²)². Taking the square root gives cos A = (1 − x²) ÷ (1 + x²).\nOption Check: Option 2 ((1 − x²)/(1 + x²)) is exact; Option 1 is sec A and Option 3 is tan A."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Simplify: (0.25³ + 0.05³) ÷ (0.5³ + 0.1³)",
+        "options": [
+          "0.25",
+          "0.125",
+          "0.5",
+          "0.75"
+        ],
+        "explanation": "Core Concept: Factor out the common scale ratio from the numerator cubes to cancel the denominator.\nStep-by-Step Solution: Since 0.25 = 0.5 × 0.5 and 0.05 = 0.5 × 0.1, factoring out 0.5³ gives (0.5³ × (0.5³ + 0.1³)) ÷ (0.5³ + 0.1³) = 0.5³ = 0.125.\nOption Check: Option 2 (0.125) is exact; 0.25 is 0.5² and 0.5 is 0.5¹."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the value of (0.05³ + 0.005³) ÷ (0.25³ + 0.025³)",
+        "options": [
+          "1/5",
+          "1/25",
+          "1/125",
+          "1/625"
+        ],
+        "explanation": "Core Concept: Factor out the ratio (1/5)³ from the numerator cubes when each numerator base is 1/5 of its corresponding denominator base.\nStep-by-Step Solution: Since 0.05 = (1/5) × 0.25 and 0.005 = (1/5) × 0.025, factoring out (1/5)³ from (0.05³ + 0.005³) ÷ (0.25³ + 0.025³) leaves (1/5)³ = 1/125.\nOption Check: Option 3 (1/125) is exact; 1/5 and 1/25 correspond to powers 1 and 2."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: COMPLAISANT",
+        "options": [
+          "Insecure",
+          "Anxious",
+          "Alert",
+          "Submissive"
+        ],
+        "explanation": "Core Concept: 'Complaisant' (not to be confused with 'complacent') means willing to please, obliging, or inclined to yield to others' wishes.\nStep-by-Step Solution: Among the options, 'Submissive' best matches the yielding, eager-to-please meaning of 'complaisant'.\nOption Check: Option 4 (Submissive) is the closest synonym; Insecure, Anxious, and Alert carry unrelated meanings."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Opprobrium",
+        "options": [
+          "Disgrace",
+          "Contempt",
+          "Honor",
+          "Censure"
+        ],
+        "explanation": "Core Concept: 'Opprobrium' means harsh criticism, public disgrace, or shame arising from shameful conduct.\nStep-by-Step Solution: The direct antonym of public disgrace and reproach is 'Honor' (high respect and esteem).\nOption Check: Option 3 (Honor) is the antonym; Disgrace, Contempt, and Censure are synonyms of 'opprobrium'."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nThe sword of Damocles",
+        "options": [
+          "A pleasant illusion",
+          "A constant threat hanging over someone",
+          "A royal invitation",
+          "A wise judgment"
+        ],
+        "explanation": "Core Concept: Classical allusion idioms derive from Greek/Roman legends; Damocles sat beneath a sword hung by a single horsehair.\nStep-by-Step Solution: 'The sword of Damocles' signifies an imminent, ever-present danger or constant threat hanging over someone.\nOption Check: Option 2 (A constant threat hanging over someone) is exact; the other options miss the sense of looming peril."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nKeeps a good table",
+        "options": [
+          "Serves generous and high-quality meals",
+          "Maintains a disciplined home",
+          "Follows religious rules strictly",
+          "Provides food to the poor regularly"
+        ],
+        "explanation": "Core Concept: Idioms about hospitality ('table') refer to the quality and generosity of food served to guests.\nStep-by-Step Solution: 'Keeps a good table' means providing generous, delicious, and high-quality meals.\nOption Check: Option 1 (Serves generous and high-quality meals) is exact; Options 2, 3, and 4 misinterpret 'table'."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Which is the correct spelling of a word meaning ‘clever or skillful’?",
+        "options": [
+          "Adept",
+          "Adapt",
+          "Addept",
+          "Adeptt"
+        ],
+        "explanation": "Core Concept: Distinguish commonly confused words 'adept' (highly skilled) and 'adapt' (adjust).\nStep-by-Step Solution: 'Adept' (A-D-E-P-T) is an adjective meaning clever, proficient, or highly skillful.\nOption Check: Option 1 (Adept) is exact; Adapt is a verb meaning adjust, while Addept and Adeptt are misspellings."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the correct one-word substitution for: ‘One who lives entirely for pleasure’.",
+        "options": [
+          "Hermit",
+          "Reveler",
+          "Glutton",
+          "Epicure"
+        ],
+        "explanation": "Core Concept: Match the definition 'one who lives entirely for sensual/refined pleasure' to its classic one-word noun.\nStep-by-Step Solution: An 'Epicure' is a person devoted to refined pleasure, especially in fine food and drink.\nOption Check: Option 4 (Epicure) is exact; Hermit is a recluse, Reveler is a noisy partygoer, and Glutton eats excessively."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the correct one-word substitution for: ‘A person who believes in fate or destiny’.",
+        "options": [
+          "Dreamer",
+          "Realist",
+          "Idealist",
+          "Fatalist"
+        ],
+        "explanation": "Core Concept: Identify the '-ist' noun for belief in predetermined fate.\nStep-by-Step Solution: A 'Fatalist' is a person who believes that all events are predetermined by fate or destiny and therefore inevitable.\nOption Check: Option 4 (Fatalist) is exact; Dreamer, Realist, and Idealist describe different outlooks."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the appropriate word form:\nThe policy's lack of clarity led to widespread ______.",
+        "options": [
+          "confuse",
+          "confusing",
+          "confusion",
+          "confused"
+        ],
+        "explanation": "Core Concept: An adjective ('widespread') modifying the object of a preposition ('to') must be followed by a noun.\nStep-by-Step Solution: 'Confusion' is the noun form needed after 'widespread' → 'led to widespread confusion'.\nOption Check: Option 3 (confusion) is the noun; confuse (verb) and confusing/confused (adjectives/participles) do not fit."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the correct option:\nShe arrived at the interview ten minutes early, ___ showed professionalism.",
+        "options": [
+          "what",
+          "which",
+          "that",
+          "this"
+        ],
+        "explanation": "Core Concept: A non-defining relative clause preceded by a comma that refers back to an entire preceding clause requires the relative pronoun 'which'.\nStep-by-Step Solution: 'She arrived at the interview ten minutes early, which showed professionalism.' ('which' refers to the whole act of arriving early).\nOption Check: Option 2 (which) is standard; 'that' cannot follow a comma in a non-defining clause, and 'what'/'this' create a comma splice."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe CEO demanded that the report is submitted (1)/ to the board (2)/ not later than Wednesday afternoon (3)/ for immediate\nevaluation. (4)/",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Verbs of demand, insistence, or recommendation ('demand that', 'insist that', 'suggest that') take the mandative subjunctive (base verb 'be', not 'is/are/was').\nStep-by-Step Solution: In part (1), 'The CEO demanded that the report is submitted' must be corrected to 'The CEO demanded that the report be submitted'.\nOption Check: Option 1 ((1)) contains the subjunctive mood error; parts (2), (3), and (4) are error-free."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nNo sooner had the proposal been circulated (1)/ that objections were raised (2)/ regarding its feasibility and financial implications\n(3)/ across all departments. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: The correlative conjunction 'No sooner' is always paired with 'than' (never 'that' or 'when').\nStep-by-Step Solution: In part (2), 'that objections were raised' should be 'than objections were raised'.\nOption Check: Option 2 ((2)) contains the conjunction pairing error; part (1) correctly uses inversion ('No sooner had...')."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Change the following from active to passive:\nThey feed the animals twice a day.",
+        "options": [
+          "The animals are fed twice a day.",
+          "The animals were fed twice a day.",
+          "The animals are being fed twice a day.",
+          "The animals have been fed twice a day."
+        ],
+        "explanation": "Core Concept: Simple present active (Subject + V1 + Object) converts to passive as Object + is/am/are + V3 (omitting vague agents like 'they').\nStep-by-Step Solution: 'They feed the animals twice a day' becomes 'The animals are fed twice a day.'\nOption Check: Option 1 preserves simple present tense; Options 2, 3, and 4 wrongly shift to past, continuous, or present perfect."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe cleric wore a silk amice over his alb during the liturgy.",
+        "options": [
+          "The altar server retrieved the amice from the vestry.",
+          "The novelist described her protagonist's scarf as an amice.",
+          "The bishop adjusted the amice before the blessing.",
+          "The amice was embroidered with gold thread."
+        ],
+        "explanation": "Core Concept: A homonym shares identical spelling and pronunciation with another word while conveying a distinct meaning/usage.\nStep-by-Step Solution: In the prompt and Options 1, 3, and 4, 'amice' specifically denotes the liturgical linen vestment worn by clergy. In Option 2, 'amice' is used in its distinct historical/secular homonymous sense of a fur-lined hood or cape/scarf worn by a character.\nOption Check: Option 2 contrasts the secular garment sense against the clerical vestment sense used in Options 1, 3, and 4."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe draft is understood to have been reviewed by the legal department last week.",
+        "options": [
+          "The legal department is understood to have reviewed the draft last week.",
+          "The draft was reviewed last week, as is understood.",
+          "It was understood the legal team is reviewing the draft.",
+          "The draft understood itself to be reviewed."
+        ],
+        "explanation": "Core Concept: To make a passive perfect infinitive ('to have been reviewed by the legal department') active, promote the agent to subject and change 'to have been V3' to 'to have V3'.\nStep-by-Step Solution: Promoting 'The legal department' gives: 'The legal department is understood to have reviewed the draft last week.'\nOption Check: Option 1 keeps both tense ('is understood') and action ('to have reviewed') intact; Options 2, 3, and 4 distort voice, tense, or meaning."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe is having a car for five years.",
+        "options": [
+          "has",
+          "had",
+          "has had",
+          "is having"
+        ],
+        "explanation": "Core Concept: Stative 'have' (meaning 'possess/own') is not used in continuous tense; with a duration phrase ('for five years'), use present perfect ('has had').\nStep-by-Step Solution: Replace 'is having' with 'has had' → 'He has had a car for five years.'\nOption Check: Option 3 (has had) correctly combines stative ownership with duration 'for five years'; 'has' and 'had' fail the ongoing duration sense."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe worked very hard lest he may fail.",
+        "options": [
+          "in order that he does not fail",
+          "for not failing",
+          "lest he should fail",
+          "so that he did not fail"
+        ],
+        "explanation": "Core Concept: The conjunction 'lest' (meaning 'for fear that') is always followed by the auxiliary 'should' and never takes a negative word.\nStep-by-Step Solution: Replace 'lest he may fail' with 'lest he should fail' → 'He worked very hard lest he should fail.'\nOption Check: Option 3 (lest he should fail) follows the fixed grammatical rule; other options are awkward or ungrammatical."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nIn the tapestry of human civilization, communication functions as the warp thread—a foundational axis around which all societal\npatterns are woven. Far from being a mere conduit of information, communication embodies the dynamic interplay of perception,\ncognition, intention, and empathy. The profound necessity of communication arises not solely from the need to disseminate\nknowledge or coordinate actions, but from the imperative to construct meaning, cultivate understanding, and negotiate the complex\nterrain of human relationships. Historically, communication has been the catalytic force behind societal transformation—from the oral\ntraditions that preserved mythological cosmologies to the written word that enabled legal systems and codified morality. The printing\npress, the telegraph, and now digital media are not just technological milestones; they are paradigmatic shifts in the communicative\ncapacity of humankind. Each advancement has not only expanded the velocity and reach of messages but has also redefined the\nepistemological contours of truth, authority, and discourse. At the interpersonal level, communication is far from unidirectional. It\nencompasses verbal, non-verbal, and paralinguistic dimensions that function in concert to convey nuance and intention. Eye contact,\nsilence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word. The failure to\ndecode or acknowledge these layers frequently leads to misapprehension, conflict, or alienation. Thus, effective communication is not\nmerely the transmission of speech, but the art of calibrated expression and attentive reception. In professional and organizational\ncontexts, the strategic deployment of communication is pivotal. It determines leadership efficacy, influences team cohesion, and\ngoverns decision-making processes. Hierarchical structures often obfuscate open communication, resulting in informational\nasymmetries and the erosion of institutional trust. In contrast, transparent, dialogic, and inclusive communication frameworks nurture\na culture of accountability and innovation. Cultural semiotics also shape communication, embedding within language a constellation\nof values, assumptions, and power dynamics. What is deemed assertive in one cultural matrix may be interpreted as aggressive in\nanother. Consequently, intercultural communication necessitates a heightened awareness of contextual sensitivity, linguistic\npluralism, and implicit biases. In an era marked by algorithmic echo chambers and hyper-mediated realities, the ethical imperative of\nresponsible communication becomes paramount. The virality of misinformation, the commodification of attention, and the erosion of\ndiscourse norms threaten the democratic fabric of societies. Hence, communicative competence today must be coupled with critical\nmedia literacy, epistemic humility, and ethical discernment. Ultimately, communication is not ancillary to human existence—it is\nconstitutive of it. To communicate is to assert presence, to co-create reality, and to engage in the continuous reconstitution of the\nsocial world. In its highest form, communication becomes a moral act: a commitment to understanding, mutuality, and the\ntranscendence of solipsism.\nWhich of the following best encapsulates the primary thesis of the passage?",
+        "options": [
+          "Communication is a tool for fast information delivery.",
+          "It is an act of linguistic persuasion.",
+          "Communication is foundational to constructing shared human realities.",
+          "It functions primarily as a cultural symbol across civilizations."
+        ],
+        "explanation": "Core Concept: Synthesize the opening metaphor ('warp thread' of civilization) and closing claim ('co-create reality... constitutive of human existence') to identify the primary thesis.\nStep-by-Step Solution: The passage argues throughout that communication is not merely a conduit for data, but the constitutive force through which humans construct meaning, relationships, and shared social realities.\nOption Check: Option 3 captures this central thesis; Options 1, 2, and 4 reduce communication to narrow aspects explicitly rejected by the author."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nIn the tapestry of human civilization, communication functions as the warp thread—a foundational axis around which all societal\npatterns are woven. Far from being a mere conduit of information, communication embodies the dynamic interplay of perception,\ncognition, intention, and empathy. The profound necessity of communication arises not solely from the need to disseminate\nknowledge or coordinate actions, but from the imperative to construct meaning, cultivate understanding, and negotiate the complex\nterrain of human relationships. Historically, communication has been the catalytic force behind societal transformation—from the oral\ntraditions that preserved mythological cosmologies to the written word that enabled legal systems and codified morality. The printing\npress, the telegraph, and now digital media are not just technological milestones; they are paradigmatic shifts in the communicative\ncapacity of humankind. Each advancement has not only expanded the velocity and reach of messages but has also redefined the\nepistemological contours of truth, authority, and discourse. At the interpersonal level, communication is far from unidirectional. It\nencompasses verbal, non-verbal, and paralinguistic dimensions that function in concert to convey nuance and intention. Eye contact,\nsilence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word. The failure to\ndecode or acknowledge these layers frequently leads to misapprehension, conflict, or alienation. Thus, effective communication is not\nmerely the transmission of speech, but the art of calibrated expression and attentive reception. In professional and organizational\ncontexts, the strategic deployment of communication is pivotal. It determines leadership efficacy, influences team cohesion, and\ngoverns decision-making processes. Hierarchical structures often obfuscate open communication, resulting in informational\nasymmetries and the erosion of institutional trust. In contrast, transparent, dialogic, and inclusive communication frameworks nurture\na culture of accountability and innovation. Cultural semiotics also shape communication, embedding within language a constellation\nof values, assumptions, and power dynamics. What is deemed assertive in one cultural matrix may be interpreted as aggressive in\nanother. Consequently, intercultural communication necessitates a heightened awareness of contextual sensitivity, linguistic\npluralism, and implicit biases. In an era marked by algorithmic echo chambers and hyper-mediated realities, the ethical imperative of\nresponsible communication becomes paramount. The virality of misinformation, the commodification of attention, and the erosion of\ndiscourse norms threaten the democratic fabric of societies. Hence, communicative competence today must be coupled with critical\nmedia literacy, epistemic humility, and ethical discernment. Ultimately, communication is not ancillary to human existence—it is\nconstitutive of it. To communicate is to assert presence, to co-create reality, and to engage in the continuous reconstitution of the\nsocial world. In its highest form, communication becomes a moral act: a commitment to understanding, mutuality, and the\ntranscendence of solipsism.\nIn the context of intercultural communication, what is implied by the phrase “constellation of values\"?",
+        "options": [
+          "Cultures are astronomically defined.",
+          "Values are isolated and static in different cultures.",
+          "Communication patterns are random across cultures.",
+          "Communication carries embedded assumptions and norms shaped by culture."
+        ],
+        "explanation": "Core Concept: Interpret figurative phrases ('constellation of values') directly from the sentence in which they appear.\nStep-by-Step Solution: The passage states: 'Cultural semiotics also shape communication, embedding within language a constellation of values, assumptions, and power dynamics.' This directly means communication carries embedded cultural assumptions and norms.\nOption Check: Option 4 matches the text; Options 1, 2, and 3 misread 'constellation' literally or contradict the passage."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nIn the tapestry of human civilization, communication functions as the warp thread—a foundational axis around which all societal\npatterns are woven. Far from being a mere conduit of information, communication embodies the dynamic interplay of perception,\ncognition, intention, and empathy. The profound necessity of communication arises not solely from the need to disseminate\nknowledge or coordinate actions, but from the imperative to construct meaning, cultivate understanding, and negotiate the complex\nterrain of human relationships. Historically, communication has been the catalytic force behind societal transformation—from the oral\ntraditions that preserved mythological cosmologies to the written word that enabled legal systems and codified morality. The printing\npress, the telegraph, and now digital media are not just technological milestones; they are paradigmatic shifts in the communicative\ncapacity of humankind. Each advancement has not only expanded the velocity and reach of messages but has also redefined the\nepistemological contours of truth, authority, and discourse. At the interpersonal level, communication is far from unidirectional. It\nencompasses verbal, non-verbal, and paralinguistic dimensions that function in concert to convey nuance and intention. Eye contact,\nsilence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word. The failure to\ndecode or acknowledge these layers frequently leads to misapprehension, conflict, or alienation. Thus, effective communication is not\nmerely the transmission of speech, but the art of calibrated expression and attentive reception. In professional and organizational\ncontexts, the strategic deployment of communication is pivotal. It determines leadership efficacy, influences team cohesion, and\ngoverns decision-making processes. Hierarchical structures often obfuscate open communication, resulting in informational\nasymmetries and the erosion of institutional trust. In contrast, transparent, dialogic, and inclusive communication frameworks nurture\na culture of accountability and innovation. Cultural semiotics also shape communication, embedding within language a constellation\nof values, assumptions, and power dynamics. What is deemed assertive in one cultural matrix may be interpreted as aggressive in\nanother. Consequently, intercultural communication necessitates a heightened awareness of contextual sensitivity, linguistic\npluralism, and implicit biases. In an era marked by algorithmic echo chambers and hyper-mediated realities, the ethical imperative of\nresponsible communication becomes paramount. The virality of misinformation, the commodification of attention, and the erosion of\ndiscourse norms threaten the democratic fabric of societies. Hence, communicative competence today must be coupled with critical\nmedia literacy, epistemic humility, and ethical discernment. Ultimately, communication is not ancillary to human existence—it is\nconstitutive of it. To communicate is to assert presence, to co-create reality, and to engage in the continuous reconstitution of the\nsocial world. In its highest form, communication becomes a moral act: a commitment to understanding, mutuality, and the\ntranscendence of solipsism.\nAccording to the passage, what role do non-verbal cues primarily serve in interpersonal communication?",
+        "options": [
+          "They replace verbal communication entirely.",
+          "They act as secondary embellishments.",
+          "They convey subtle or latent meanings often missed by verbal speech.",
+          "They are irrelevant in professional contexts."
+        ],
+        "explanation": "Core Concept: Locate the passage's explicit description of non-verbal cues in interpersonal communication.\nStep-by-Step Solution: The passage states that 'Eye contact, silence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word.'\nOption Check: Option 3 directly paraphrases this sentence; Options 1, 2, and 4 contradict the text."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nIn the tapestry of human civilization, communication functions as the warp thread—a foundational axis around which all societal\npatterns are woven. Far from being a mere conduit of information, communication embodies the dynamic interplay of perception,\ncognition, intention, and empathy. The profound necessity of communication arises not solely from the need to disseminate\nknowledge or coordinate actions, but from the imperative to construct meaning, cultivate understanding, and negotiate the complex\nterrain of human relationships. Historically, communication has been the catalytic force behind societal transformation—from the oral\ntraditions that preserved mythological cosmologies to the written word that enabled legal systems and codified morality. The printing\npress, the telegraph, and now digital media are not just technological milestones; they are paradigmatic shifts in the communicative\ncapacity of humankind. Each advancement has not only expanded the velocity and reach of messages but has also redefined the\nepistemological contours of truth, authority, and discourse. At the interpersonal level, communication is far from unidirectional. It\nencompasses verbal, non-verbal, and paralinguistic dimensions that function in concert to convey nuance and intention. Eye contact,\nsilence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word. The failure to\ndecode or acknowledge these layers frequently leads to misapprehension, conflict, or alienation. Thus, effective communication is not\nmerely the transmission of speech, but the art of calibrated expression and attentive reception. In professional and organizational\ncontexts, the strategic deployment of communication is pivotal. It determines leadership efficacy, influences team cohesion, and\ngoverns decision-making processes. Hierarchical structures often obfuscate open communication, resulting in informational\nasymmetries and the erosion of institutional trust. In contrast, transparent, dialogic, and inclusive communication frameworks nurture\na culture of accountability and innovation. Cultural semiotics also shape communication, embedding within language a constellation\nof values, assumptions, and power dynamics. What is deemed assertive in one cultural matrix may be interpreted as aggressive in\nanother. Consequently, intercultural communication necessitates a heightened awareness of contextual sensitivity, linguistic\npluralism, and implicit biases. In an era marked by algorithmic echo chambers and hyper-mediated realities, the ethical imperative of\nresponsible communication becomes paramount. The virality of misinformation, the commodification of attention, and the erosion of\ndiscourse norms threaten the democratic fabric of societies. Hence, communicative competence today must be coupled with critical\nmedia literacy, epistemic humility, and ethical discernment. Ultimately, communication is not ancillary to human existence—it is\nconstitutive of it. To communicate is to assert presence, to co-create reality, and to engage in the continuous reconstitution of the\nsocial world. In its highest form, communication becomes a moral act: a commitment to understanding, mutuality, and the\ntranscendence of solipsism.\nWhat does the passage suggest is the consequence of informational asymmetry within hierarchical institutions?",
+        "options": [
+          "Increased productivity due to streamlined authority.",
+          "Erosion of institutional trust and communication breakdown.",
+          "Faster decision-making due to lack of dissent.",
+          "Decentralization of organizational roles."
+        ],
+        "explanation": "Core Concept: Match cause and consequence directly from the organizational communication paragraph.\nStep-by-Step Solution: The passage explicitly states: 'Hierarchical structures often obfuscate open communication, resulting in informational asymmetries and the erosion of institutional trust.'\nOption Check: Option 2 (Erosion of institutional trust and communication breakdown) matches verbatim; Options 1, 3, and 4 state the opposite."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nIn the tapestry of human civilization, communication functions as the warp thread—a foundational axis around which all societal\npatterns are woven. Far from being a mere conduit of information, communication embodies the dynamic interplay of perception,\ncognition, intention, and empathy. The profound necessity of communication arises not solely from the need to disseminate\nknowledge or coordinate actions, but from the imperative to construct meaning, cultivate understanding, and negotiate the complex\nterrain of human relationships. Historically, communication has been the catalytic force behind societal transformation—from the oral\ntraditions that preserved mythological cosmologies to the written word that enabled legal systems and codified morality. The printing\npress, the telegraph, and now digital media are not just technological milestones; they are paradigmatic shifts in the communicative\ncapacity of humankind. Each advancement has not only expanded the velocity and reach of messages but has also redefined the\nepistemological contours of truth, authority, and discourse. At the interpersonal level, communication is far from unidirectional. It\nencompasses verbal, non-verbal, and paralinguistic dimensions that function in concert to convey nuance and intention. Eye contact,\nsilence, body posture, and even prosody become carriers of latent meaning—often transcending the spoken word. The failure to\ndecode or acknowledge these layers frequently leads to misapprehension, conflict, or alienation. Thus, effective communication is not\nmerely the transmission of speech, but the art of calibrated expression and attentive reception. In professional and organizational\ncontexts, the strategic deployment of communication is pivotal. It determines leadership efficacy, influences team cohesion, and\ngoverns decision-making processes. Hierarchical structures often obfuscate open communication, resulting in informational\nasymmetries and the erosion of institutional trust. In contrast, transparent, dialogic, and inclusive communication frameworks nurture\na culture of accountability and innovation. Cultural semiotics also shape communication, embedding within language a constellation\nof values, assumptions, and power dynamics. What is deemed assertive in one cultural matrix may be interpreted as aggressive in\nanother. Consequently, intercultural communication necessitates a heightened awareness of contextual sensitivity, linguistic\npluralism, and implicit biases. In an era marked by algorithmic echo chambers and hyper-mediated realities, the ethical imperative of\nresponsible communication becomes paramount. The virality of misinformation, the commodification of attention, and the erosion of\ndiscourse norms threaten the democratic fabric of societies. Hence, communicative competence today must be coupled with critical\nmedia literacy, epistemic humility, and ethical discernment. Ultimately, communication is not ancillary to human existence—it is\nconstitutive of it. To communicate is to assert presence, to co-create reality, and to engage in the continuous reconstitution of the\nsocial world. In its highest form, communication becomes a moral act: a commitment to understanding, mutuality, and the\ntranscendence of solipsism.\nThe phrase “epistemic humility” in the passage most likely refers to which of the following?",
+        "options": [
+          "Reluctance to speak in public discourse.",
+          "Acceptance of one’s cultural superiority.",
+          "Awareness of the limits of one’s knowledge in communicative contexts.",
+          "Dependence on traditional forms of communication."
+        ],
+        "explanation": "Core Concept: Deduce the meaning of 'epistemic humility' from root meaning ('epistemic' = relating to knowledge) and its ethical context in the passage.\nStep-by-Step Solution: Paired with 'critical media literacy' and 'ethical discernment' against echo chambers and misinformation, 'epistemic humility' refers to recognizing the limits and fallibility of one's own knowledge in communication.\nOption Check: Option 3 accurately defines 'epistemic humility'; Options 1, 2, and 4 misinterpret the term."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Select the correct option for the Direct Speech conversion of the sentence below.\nHe remarked that the sculpture would have commanded greater gravitas had the pedestal been proportionally austere.",
+        "options": [
+          "He said, \"The sculpture would have commanded greater gravitas had the pedestal been proportionally austere.\"",
+          "He said, \"If the pedestal is proportionally austere, the sculpture commands greater gravitas.”",
+          "He said, \"The sculpture will command greater gravitas if the pedestal had been austere.\"",
+          "He said, \"Had the pedestal been austere, the sculpture must have commanded greater gravitas.\""
+        ],
+        "explanation": "Core Concept: Type 3 conditionals ('would have + V3 ... had + subject + V3') remain unchanged in tense when converting between indirect and direct speech.\nStep-by-Step Solution: Removing 'that' and enclosing the clause in quotes directly gives: 'He said, \"The sculpture would have commanded greater gravitas had the pedestal been proportionally austere.\"' \nOption Check: Option 1 preserves the exact Type 3 conditional structure; Options 2, 3, and 4 alter the tense or modal ('must have')."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nShe said, “Why did you lie to me?”",
+        "options": [
+          "She asked why I lied to her.",
+          "She asked why I had lied to her.",
+          "She asked why had I lied to her.",
+          "She asked why did I lie to her."
+        ],
+        "explanation": "Core Concept: When converting a past-simple wh-question ('Why did you lie to me?') to indirect speech, backshift to past perfect ('had lied'), use statement word order (subject before verb), and adjust pronouns (you→I, me→her).\nStep-by-Step Solution: 'She said, \"Why did you lie to me?\"' becomes 'She asked why I had lied to her.'\nOption Check: Option 2 applies correct backshift and assertive word order; Option 1 fails to backshift, and Options 3 and 4 wrongly retain question inversion."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Rearrange the following sentences to form a meaningful passage:\n1. Machine learning models require large datasets to train. 2. Data preprocessing ensures that the input is clean and formatted\ncorrectly. 3. The model is tested to evaluate its accuracy. 4. Once trained, the model can be deployed for real-world applications.",
+        "options": [
+          "2-1-3-4",
+          "3-1-2-4",
+          "1-2-3-4",
+          "4-3-2-1"
+        ],
+        "explanation": "Core Concept: Order technical workflow steps chronologically from data preparation → training → testing → deployment.\nStep-by-Step Solution: Sentence 2 introduces data preprocessing first, followed by Sentence 1 (training on datasets), Sentence 3 (testing accuracy), and Sentence 4 ('Once trained, the model can be deployed...'). Order: 2-1-3-4.\nOption Check: Option 1 (2-1-3-4) matches the official key and logical ML pipeline progression."
+      },
+      "hi": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-18-shift-3-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-18",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null,
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage.\n1. The first step is to recognize unhealthy patterns.\n2. Breaking bad habits requires discipline and self-awareness.\n3. Seeking support from friends or professionals can be helpful.\n4. Consistency in applying new behaviors is key to lasting change.",
+        "options": [
+          "2-1-3-4",
+          "2-4-1-3",
+          "3-4-2-1",
+          "2-3-1-4"
+        ],
+        "explanation": "Core Concept: Arrange advice paragraphs from general topic thesis → first step → supporting step → concluding key to lasting results.\nStep-by-Step Solution: Sentence 2 states the topic (breaking bad habits requires discipline and self-awareness). Sentence 1 gives the first step (recognizing unhealthy patterns). Sentence 3 adds support from friends/professionals. Sentence 4 concludes with consistency for lasting change. Order: 2-1-3-4.\nOption Check: Option 1 (2-1-3-4) follows the exact logical sequence."
+      },
+      "hi": null
+    }
+  ]
+}

@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-15-shift-1-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (15 Sep 2025, Shift 1) - English",
+  "title_hi": "SSC CGL Tier 1 (15 Sep 2025, Shift 1) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-15",
+  "exam_shift_label": "Shift 1 (09:00 AM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Sentence: \"The quantum universe expands silently into infinity.\" If the 3rd letter of every 2nd word is written in order, what word is formed?",
+        "options": [
+          "tufe",
+          "tule",
+          "apf",
+          "apt"
+        ],
+        "explanation": "Core Concept: Positional letter extraction requires picking specific letters from indexed words in order.\nStep-by-Step Solution: Number the words in the sentence: 1-The, 2-quantum, 3-universe, 4-expands, 5-silently, 6-into, 7-infinity. Every 2nd word is quantum (3rd letter = a), expands (3rd letter = p), and into (3rd letter = t). Combining them in order yields 'apt'.\nOption Check: Option (4) 'apt' matches directly; options (1) and (2) have 4 letters, and (3) 'apf' misreads the 3rd letter of 'into'."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nGEA, IJH, KOO, MTV ?",
+        "options": [
+          "OYC",
+          "OYD",
+          "OYB",
+          "PZD"
+        ],
+        "explanation": "Core Concept: In letter-cluster series, track the alphabetical position shift (A=1 to Z=26) of each letter slot independently.\nStep-by-Step Solution: 1st letter (+2): G(7) → I(9) → K(11) → M(13) → O(15). 2nd letter (+5): E(5) → J(10) → O(15) → T(20) → Y(25). 3rd letter (+7, wrap around 26): A(1) → H(8) → O(15) → V(22) → C(29−26=3). Thus the next cluster is OYC.\nOption Check: Option (1) OYC matches all three positions; OYD and OYB err on the 3rd letter, while PZD shifts every slot by +1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series:\nHLPT, HOUA, HRZH, HUEO,?",
+        "options": [
+          "HXJV",
+          "HXIT",
+          "HWJT",
+          "HVKU"
+        ],
+        "explanation": "Core Concept: Multi-letter series follow constant positional increments across each corresponding letter position.\nStep-by-Step Solution: 1st letter stays constant: H. 2nd letter (+3): L(12) → O(15) → R(18) → U(21) → X(24). 3rd letter (+5): P(16) → U(21) → Z(26) → E(5) → J(10). 4th letter (+7): T(20) → A(1) → H(8) → O(15) → V(22). Combining gives HXJV.\nOption Check: Option (1) HXJV matches exactly; HXIT, HWJT, and HVKU fail the +3, +5, and +7 progressions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If ‘P’ denotes ‘addition’, ‘D’ denotes ‘subtraction’, ‘S’ denotes ‘multiplication’, and ‘V’ denotes ‘division’, then what will be the value of the following expression?\n5(7S3)D3(8P6)V7D11(3S13S2)P2(41S9)",
+        "options": [
+          "96",
+          "42",
+          "−21",
+          "21"
+        ],
+        "explanation": "Core Concept: Replace each coded letter with its arithmetic operator (P = +, D = −, S = ×, V = ÷) and evaluate using BODMAS.\nStep-by-Step Solution: Decoding 5(7 S 3) D 3(8 P 6) V 7 D 11(3 S 13 S 2) P 2(41 S 9) gives 5(7×3) − 3(8+6) ÷ 7 − 11(3×13×2) + 2(41×9) = 5(21) − 3(14) ÷ 7 − 11(78) + 2(369) = 105 − 6 − 858 + 738 = −21.\nOption Check: Option (3) −21 matches the computed value; 21 misses the negative sign, while 96 and 42 result from BODMAS errors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What will come at the place of question mark? 1, 2, 6, 21, 88, ?",
+        "options": [
+          "445",
+          "441",
+          "443",
+          "440"
+        ],
+        "explanation": "Core Concept: Fast-growing number series often follow a multiplicative-plus-incremental rule: T(n) = T(n−1) × n + n.\nStep-by-Step Solution: Check consecutive terms: 1×1 + 1 = 2; 2×2 + 2 = 6; 6×3 + 3 = 21; 21×4 + 4 = 88. Applying the next step (×5 + 5): 88×5 + 5 = 440 + 5 = 445.\nOption Check: Option (1) 445 fits the exact rule; 440 forgets to add 5, while 441 and 443 add wrong constants."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement: The advancement of biotechnology has the potential to revolutionize medicine by allowing for the development of\npersonalized treatments, but it also raises ethical questions regarding genetic manipulation and the potential for inequality in access\nto these treatments.\nAssumptions:\nI. Biotechnology has the power to create personalized medical treatments.\nII. The ethical implications of biotechnology need to be addressed to prevent misuse.\nIII. Biotechnology will be accessible to everyone, ensuring equality in treatment access.",
+        "options": [
+          "Only I and II are implicit",
+          "Only I and III are implicit",
+          "Only I is implicit",
+          "All assumptions are implicit"
+        ],
+        "explanation": "Core Concept: An implicit assumption is an unstated premise that logically supports the given statement without contradicting it.\nStep-by-Step Solution: Assumption I is implicit because the statement affirms biotechnology's potential to develop personalized treatments. Assumption II is implicit because raising ethical questions about genetic manipulation implies they must be addressed to prevent misuse. Assumption III contradicts the statement's warning about potential inequality in access.\nOption Check: Option (1) 'Only I and II are implicit' is correct; options (2) and (4) wrongly include III, and (3) omits valid assumption II."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement: The economy grew by 8% this year, the highest in a decade.\nConclusions:\nI. Economic reforms have been successful.\nII. Growth in previous years was below 8%.",
+        "options": [
+          "Only Conclusion I follows",
+          "Only Conclusion II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: A valid conclusion must follow strictly and necessarily from the given statement without introducing outside causes.\nStep-by-Step Solution: Conclusion I assumes 'economic reforms' caused the 8% growth, which is never mentioned in the statement—so I does not follow. Conclusion II directly follows because 8% being 'the highest in a decade' mathematically implies every previous year in that decade had growth below 8%.\nOption Check: Option (2) 'Only Conclusion II follows' is correct; options (1) and (3) wrongly accept the unsupported cause in I."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "How many meaningful four-letter English words can be formed using the first, second, third, and fourth letters of the word \"CAMERA\"\n(when counted from left to right), using each letter only once in each word?",
+        "options": [
+          "One",
+          "Four",
+          "Two",
+          "Three"
+        ],
+        "explanation": "Core Concept: Extract the specified letters and find all valid English anagrams using each letter exactly once.\nStep-by-Step Solution: The 1st, 2nd, 3rd, and 4th letters of 'CAMERA' are C, A, M, and E. Meaningful four-letter English words formed from {C, A, M, E} are: (1) CAME (past tense of come), (2) ACME (highest point/peak), and (3) MACE (a spice or ceremonial staff)—total 3 words.\nOption Check: Option (4) 'Three' matches the exact count; 'One' and 'Two' miss valid words like ACME or MACE."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following is/are identical to the address given: Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148001\n1. Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148001\n2. Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148002\n3. Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148003\n4. Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148004",
+        "options": [
+          "1 Only",
+          "3 Only",
+          "4 Only",
+          "2 Only"
+        ],
+        "explanation": "Core Concept: Address verification requires an exact character-by-character match, especially on numeric PIN codes.\nStep-by-Step Solution: Compare each candidate against 'Vill: Sangrur, PO: Sangrur, PS: Patiala, Dist: Punjab - 148001'. Address 1 matches every field and PIN code (148001). Addresses 2, 3, and 4 differ in the last digit of the PIN code (148002, 148003, 148004).\nOption Check: Option (1) '1 Only' is correct; options (2), (3), and (4) point to addresses with mismatched PIN codes."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following question, a pair of letters is given, followed by its corresponding product of alphabetical positions (A = 1, B = 2, ..., Z = 26). A second pair of letters is given without its product. Identify the correct product for the second pair that maintains the same relationship as the first.\nB × D : 2 × 4 :: G × J : ?",
+        "options": [
+          "5 × 11",
+          "7 × 10",
+          "8 × 9",
+          "5 × 12"
+        ],
+        "explanation": "Core Concept: Map each letter to its standard alphabetical position (A = 1, B = 2, ..., Z = 26) to mirror the given analogy.\nStep-by-Step Solution: In B × D : 2 × 4, B is the 2nd letter and D is the 4th letter. Applying the same rule to G × J: G is the 7th letter and J is the 10th letter, giving 7 × 10.\nOption Check: Option (2) '7x10' matches directly; 5x11, 8x9, and 5x12 do not correspond to G(7) and J(10)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If a geometric progression (GP) starts at 3.6 and the common ratio (CR) = 1.5, what is the 3rd term?",
+        "options": [
+          "7.2",
+          "8.1",
+          "5.0",
+          "5.6"
+        ],
+        "explanation": "Core Concept: In a geometric progression (GP) with first term a and common ratio r, the nth term is T(n) = a × r^(n−1).\nStep-by-Step Solution: Given a = 3.6 and r = 1.5. The 3rd term is T(3) = 3.6 × (1.5)² = 3.6 × 2.25 = 8.1 (alternatively: 2nd term = 3.6 × 1.5 = 5.4; 3rd term = 5.4 × 1.5 = 8.1).\nOption Check: Option (2) 8.1 is exact; 7.2 equals 3.6 × 2, while 5.0 and 5.6 are below even the 2nd term's progression."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the odd one out from the given alternatives:",
+        "options": [
+          "Lok Sabha",
+          "Rajya Sabha",
+          "Vidhan Sabha",
+          "Supreme Court"
+        ],
+        "explanation": "Core Concept: Classification questions group three items under a shared constitutional/functional category and isolate the outlier.\nStep-by-Step Solution: Lok Sabha, Rajya Sabha, and Vidhan Sabha are all legislative bodies (law-making organs at the Union and State levels). The Supreme Court is the apex judicial body (judiciary).\nOption Check: Option (4) 'Supreme Court' is the odd one out; the other three belong to the legislature."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which term is wrong in the series: 2, 5, 10, 17, 26, 36",
+        "options": [
+          "5",
+          "10",
+          "36",
+          "26"
+        ],
+        "explanation": "Core Concept: Wrong-number series are solved by checking second differences or standard n² + k patterns.\nStep-by-Step Solution: Every term follows n² + 1: 1²+1 = 2, 2²+1 = 5, 3²+1 = 10, 4²+1 = 17, 5²+1 = 26, and the 6th term should be 6²+1 = 37 (consecutive differences +3, +5, +7, +9, +11 also give 26 + 11 = 37). Hence 36 is wrong.\nOption Check: Option (3) 36 identifies the faulty term; 5, 10, and 26 all fit n² + 1 accurately."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Rani said, “The man in the photo is my mother’s son-in-law.” Who is the man to Rani?",
+        "options": [
+          "Husband",
+          "Father",
+          "Uncle",
+          "Cousin"
+        ],
+        "explanation": "Core Concept: Solve blood-relation statements by tracing relationships step-by-step from the speaker ('my').\nStep-by-Step Solution: Rani says the man is 'my mother's son-in-law'. A mother's son-in-law is the husband of her daughter. Since Rani is the daughter speaking (with no sister mentioned), the man is Rani's husband.\nOption Check: Option (1) 'Husband' matches directly; Father, Uncle, and Cousin belong to different generational or collateral links."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Evaluate (2 + 3) × (7 − 4)² = ?",
+        "options": [
+          "45",
+          "75",
+          "40",
+          "30"
+        ],
+        "explanation": "Core Concept: Evaluate bracketed expressions first, then exponents, and finally multiplication (BODMAS).\nStep-by-Step Solution: In (2 + 3) × (7 − 4)², simplify inside brackets: 2 + 3 = 5 and 7 − 4 = 3. Square 3 to get 3² = 9, then multiply: 5 × 9 = 45.\nOption Check: Option (1) 45 is exact; 75 comes from squaring 5 instead of 3 (5² × 3), while 40 and 30 do not match."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 4 # 2 = 10 and 6 # 3 = 21, what is 8 # 4?",
+        "options": [
+          "36",
+          "40",
+          "44",
+          "48"
+        ],
+        "explanation": "Core Concept: Deduce the hidden algebraic rule for the custom operator '#' from the given examples.\nStep-by-Step Solution: Test a # b = (a × b) + b: for 4 # 2, (4 × 2) + 2 = 8 + 2 = 10; for 6 # 3, (6 × 3) + 3 = 18 + 3 = 21. Applying this rule to 8 # 4 gives (8 × 4) + 4 = 32 + 4 = 36.\nOption Check: Option (1) 36 matches the derived formula; 40 adds 8 instead of 4, while 44 and 48 do not fit."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A person buys 4 apples at ₹18 each and 2 melons at ₹35 each. What is the total cost?",
+        "options": [
+          "₹142",
+          "₹128",
+          "₹144",
+          "₹150"
+        ],
+        "explanation": "Core Concept: Total cost equals the sum of (quantity × unit price) across all purchased items.\nStep-by-Step Solution: Cost of 4 apples = 4 × ₹18 = ₹72. Cost of 2 melons = 2 × ₹35 = ₹70. Total cost = ₹72 + ₹70 = ₹142.\nOption Check: Option (1) ₹142 matches the total; ₹128, ₹144, and ₹150 result from arithmetic slips."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 'MANGO' is coded as 'NZOHQ', how is 'PEACH' written?",
+        "options": [
+          "QFBDI",
+          "QDBDJ",
+          "PFBID",
+          "FBIDP"
+        ],
+        "explanation": "Core Concept: In letter coding, find the exact positional shift applied to each letter of the reference word and replicate it.\nStep-by-Step Solution: Compare MANGO → NZOHQ: M(+1)→N, A(−1)→Z, N(+1)→O, G(+1)→H, O(+2)→Q. Applying the same (+1, −1, +1, +1, +2) shift to PEACH: P(+1)→Q, E(−1)→D, A(+1)→B, C(+1)→D, H(+2)→J, giving QDBDJ.\nOption Check: Option (2) QDBDJ matches every slot; QFBDI applies +1 to all letters, while PFBID and FBIDP break the pattern."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If FLOWER is written as GNQXFS, how is GARDEN written in that code?",
+        "options": [
+          "HBSEFO",
+          "HBSDFO",
+          "HASEFO",
+          "HCTEFO"
+        ],
+        "explanation": "Core Concept: Determine the position-wise alphabetical shifts from the coded pair and apply the same sequence to the target word.\nStep-by-Step Solution: Compare FLOWER → GNQXFS: F(+1)→G, L(+2)→N, O(+2)→Q, W(+1)→X, E(+1)→F, R(+1)→S. Applying (+1, +2, +2, +1, +1, +1) to GARDEN: G(+1)→H, A(+2)→C, R(+2)→T, D(+1)→E, E(+1)→F, N(+1)→O → HCTEFO.\nOption Check: Option (4) HCTEFO matches all six shifts; HBSEFO, HBSDFO, and HASEFO miss the +2 shifts on the 2nd and 3rd letters."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If the given symbols mean:\n'+' means 'divided by'\n'−' means 'multiplied by'\n'×' means 'minus'\n'÷' means 'plus'\nThen, find the value of the following expression: 7 × 3 ÷ 4 + 20 − 5 = ?",
+        "options": [
+          "7",
+          "9",
+          "5",
+          "11"
+        ],
+        "explanation": "Core Concept: Substitute each symbol with its assigned operation ('+' → ÷, '−' → ×, '×' → −, '÷' → +) and apply BODMAS.\nStep-by-Step Solution: Substituting into the intended expression 7 × 3 ÷ 4 + 20 − 5 gives 7 − 3 + 4 ÷ 20 × 5. Evaluating division and multiplication first: 4 ÷ 20 × 5 = 0.2 × 5 = 1. Then 7 − 3 + 1 = 5.\nOption Check: Option (3) 5 matches the BODMAS evaluation; 7, 9, and 11 fail the sign substitution."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A is the brother of B. C is the father of A. D is the brother of C. E is the son of D. How is E related to B?",
+        "options": [
+          "Cousin",
+          "Nephew",
+          "Uncle",
+          "Brother-in-law"
+        ],
+        "explanation": "Core Concept: Build a concise family tree separating generations (parents above children) and siblings horizontally.\nStep-by-Step Solution: A is B's brother and C is A's father, so C is also B's father. D is C's brother, making D the paternal uncle of B. E is D's son, so E is the son of B's paternal uncle—i.e., B's cousin.\nOption Check: Option (1) 'Cousin' is exact; Nephew, Uncle, and Brother-in-law misplace E's generation or relation."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If '×' means '−', '−' means '+', '/' means '×', and '+' means '÷', which of the following is correct?",
+        "options": [
+          "20+4-2x5=10",
+          "15-3+6/2=12",
+          "48/8+3-5x1=15",
+          "10x2-4+8/2=9"
+        ],
+        "explanation": "Core Concept: Substitute all operators simultaneously (× → −, − → +, / → ×, + → ÷) and test each equation by BODMAS.\nStep-by-Step Solution: Testing Option (4): 10 × 2 − 4 + 8 / 2 = 10 − 2 + 4 ÷ 8 × 2 = 8 + (0.5 × 2) = 8 + 1 = 9 (exact match).\nOption Check: Option (4) equals 9; Options (1), (2), and (3) evaluate to 2, 16, and 132 respectively."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If '+' means '÷', '−' means '×', '×' means '+', and '÷' means '−', then 18 + 6 − 2 × 3 = ?",
+        "options": [
+          "9",
+          "6",
+          "5",
+          "15"
+        ],
+        "explanation": "Core Concept: Apply the symbol mapping ('+' → ÷, '−' → ×, '×' → +, '÷' → −) and evaluate strictly by BODMAS.\nStep-by-Step Solution: Replacing symbols in 18 + 6 − 2 × 3 gives 18 ÷ 6 × 2 + 3. Divide first: 18 ÷ 6 = 3. Multiply next: 3 × 2 = 6. Add last: 6 + 3 = 9.\nOption Check: Option (1) 9 is correct; 6, 5, and 15 do not follow the substituted BODMAS order."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Statements: No circles are squares. Some squares are triangles.\nConclusions:\nI. Some triangles are not circles.\nII. No triangle is a circle.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: In syllogisms, a conclusion follows only if it holds true in every valid Venn diagram of the statements.\nStep-by-Step Solution: 'No circles are squares' means the Circle and Square sets are disjoint. 'Some squares are triangles' means an overlapping region of triangles lies inside squares—and therefore cannot be circles. Hence Conclusion I ('Some triangles are not circles') definitely follows. Conclusion II ('No triangle is a circle') is not guaranteed because triangles outside squares may overlap circles.\nOption Check: Option (1) 'Only I follows' is correct; options (2), (3), and (4) either accept invalid II or reject valid I."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If # = +, @ = ×, % = −, then (5 # 2) @ 3 % 4 = ?",
+        "options": [
+          "20",
+          "17",
+          "18",
+          "21"
+        ],
+        "explanation": "Core Concept: Substitute the defined custom symbols (# = +, @ = ×, % = −) and follow BODMAS.\nStep-by-Step Solution: Replacing symbols in (5 # 2) @ 3 % 4 gives (5 + 2) × 3 − 4. Evaluate brackets first: 7 × 3 − 4 = 21 − 4 = 17.\nOption Check: Option (2) 17 matches the exact calculation; 20, 18, and 21 are arithmetic distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "How many pairs of decorative wheels are found on the Konark Sun Temple chariot?",
+        "options": [
+          "10 pairs",
+          "11 pairs",
+          "12 pairs",
+          "13 pairs"
+        ],
+        "explanation": "Core Concept: The 13th-century Konark Sun Temple in Odisha (built by Narasimhadeva I) is sculpted as Surya's colossal stone chariot.\nStep-by-Step Solution: The chariot rests on 12 pairs (24 total) of intricately carved stone wheels—symbolizing the 12 months of the year (or 24 hours of the day)—and is pulled by 7 horses representing the 7 days of the week.\nOption Check: Option (3) '12 pairs' is exact; 10, 11, and 13 pairs are numerical distractors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following best captures the cultural essence and rituals of Baran’s Dol Mela in Rajasthan?",
+        "options": [
+          "The fair opens with Dev Viman stunts by akhada artists and concludes with an Amavasya night immersion across the city.",
+          "Lord Shreeji and Raghunathji's processions on Jaljhulani Gyaras attract traders from several states.",
+          "Known as Annapurna Gyaras, Baran's Dol Mela is celebrated only in Madhya Pradesh after the monsoon harvest.",
+          "Held between Shravan and Ashwin, the event is led by monks in caves, separate from temple traditions."
+        ],
+        "explanation": "Core Concept: Dol Mela is a major cultural and religious fair of Baran district in Rajasthan, held on Jaljhulani Gyaras (Bhadrapada Shukla Ekadashi).\nStep-by-Step Solution: The highlight of the fair is the grand procession of ornate Dev Vimans (palanquins) carrying idols of Lord Shreeji and Raghunathji to Dol Talab for ceremonial bathing, attracting devotees and traders from multiple states.\nOption Check: Option (2) accurately describes the Jaljhulani Gyaras processions and interstate trade; options (1), (3), and (4) misstate the rituals, state, or organizers."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following correctly describes the Sarthavaha in Gupta dynasty's administration?",
+        "options": [
+          "Chief artisan overseeing temples and sculpture guilds.",
+          "Officer-in-charge of military recruitment.",
+          "Head of the trading guilds representing various trading communities.",
+          "Official supervising irrigation and waterworks."
+        ],
+        "explanation": "Core Concept: In Gupta provincial and urban administration, key guild leaders served on the city advisory council (Adhishthana Adhikarana).\nStep-by-Step Solution: The 'Sarthavaha' was the leader of caravan merchants and head of trading guilds representing various mercantile communities, alongside the Nagarashreshthi (chief banker) and Prathama-Kulika (chief artisan).\nOption Check: Option (3) correctly identifies the Sarthavaha; chief artisan was Prathama-Kulika (1), while (2) and (4) describe unrelated military or irrigation roles."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following best reflects Kerala’s musical instrument heritage?",
+        "options": [
+          "Ravana-Hatta originated in Kerala and spread northward",
+          "Kerala's music uses only wind instruments like Turi and Kombu",
+          "Kerala's instruments are recent and mostly Western-influenced",
+          "Drums like Timila and Maddalam are mentioned in Silappadikaram and still used today"
+        ],
+        "explanation": "Core Concept: Kerala's classical temple percussion tradition (such as Panchavadyam) has deep roots in ancient Sangam-era literature.\nStep-by-Step Solution: Traditional Kerala drums like Timila (hourglass-shaped drum) and Maddalam (barrel-shaped drum) find early mention in the Tamil epic Silappadikaram and remain central to Kerala's temple festivals today.\nOption Check: Option (4) is historically accurate; Ravana-Hatta belongs to Rajasthan/Gujarat (1), and Kerala's music is renowned for percussion, not solely wind or Western instruments (2, 3)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Why is fiberglass preferred over metal for making high jump bars?",
+        "options": [
+          "Metal is too flexible for accurate performance",
+          "Fibreglass is light, flexible, and safer on impact",
+          "Metal bends permanently; fibreglass is rigid",
+          "Fibreglass is cheaper and easier to shape"
+        ],
+        "explanation": "Core Concept: High jump crossbars must balance low weight, elastic flexibility, and athlete safety upon collision.\nStep-by-Step Solution: Fibreglass is lightweight, bends elastically without permanently deforming, and reduces injury risk when an athlete falls onto or hits the bar, whereas metal bars are heavier and can bend permanently or cause injury.\nOption Check: Option (2) captures all three key physical advantages; options (1) and (3) invert the properties of metal and fibreglass, and (4) ignores safety/performance."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Arrange the following rulers of the Delhi Sultanate in the correct chronological order of their reigns, starting from the earliest:\n1. Razia Sultan\n2. Ghiyas ud din Balban\n3. Qutb al-Din Aibak\n4. Iltutmish",
+        "options": [
+          "3 - 4 - 1 - 2",
+          "4 - 3 - 1 - 2",
+          "3 - 1 - 4 - 2",
+          "1 - 3 - 4 - 2"
+        ],
+        "explanation": "Core Concept: The Slave (Mamluk) Dynasty (1206–1290 CE) was the first ruling dynasty of the Delhi Sultanate.\nStep-by-Step Solution: Order the reigns from earliest to latest: (3) Qutb al-Din Aibak (1206–1210), (4) Iltutmish (1211–1236), (1) Razia Sultan (1236–1240), and (2) Ghiyas ud din Balban (1266–1287). This gives the sequence 3-4-1-2.\nOption Check: Option (1) '3-4-1-2' is exact; all other options misplace Iltutmish, Razia Sultan, or Aibak."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is a “brace” in football?",
+        "options": [
+          "Two consecutive wins",
+          "Two yellow cards",
+          "Scoring two goals in a match",
+          "Saving two penalties"
+        ],
+        "explanation": "Core Concept: Football terminology uses specific nouns for multiple goals scored by one player in a single match.\nStep-by-Step Solution: Scoring two goals in a single match is called a 'brace' (just as scoring three goals is called a 'hat-trick').\nOption Check: Option (3) 'Scoring two goals in a match' is correct; consecutive wins, yellow cards, or penalty saves are not called a brace."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the primary purpose of the BRICS Startup Knowledge Hub launched in 2025?",
+        "options": [
+          "Financial trade platform",
+          "Startup knowledge repository",
+          "Cultural archive",
+          "Capital control system"
+        ],
+        "explanation": "Core Concept: India launched the BRICS Startup Knowledge Hub in January 2025 under DPIIT to strengthen startup collaboration among BRICS nations.\nStep-by-Step Solution: Its primary role is to serve as a centralized startup knowledge repository, sharing best practices, policies, mentor networks, and ecosystem resources across member countries.\nOption Check: Option (2) 'Startup knowledge repository' directly matches its mandate; it is not a financial trade platform, cultural archive, or capital control system."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Who wrote the novel Sahela Re?",
+        "options": [
+          "Vasanti Muzumdar",
+          "Mrinal Pande",
+          "Priyanka Sarkar",
+          "Shubhangi Tiwari"
+        ],
+        "explanation": "Core Concept: *Sahela Re* (originally written in Hindi and later translated into English) is a celebrated novel exploring Hindustani classical music and women artists.\nStep-by-Step Solution: The novel was authored by renowned Hindi writer and journalist Mrinal Pande, portraying the lives of female classical vocalists in early 20th-century India.\nOption Check: Option (2) 'Mrinal Pande' is correct; the other three names are distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following Assertion (A) and Reason (R) carefully about-The Khelo India Youth Games (Table Tennis Doubles Finals) and\nchoose the correct option:\nAssertion (A): Kavya Bhatt and Divyanshi Bhowmick dropped only one game in the girls’ doubles tournament.\nReason (R): They beat Subhankrita Datta and Avisha Karmakar 3-0 in the final.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is false, but R is true.",
+          "A is true, but R is false."
+        ],
+        "explanation": "Core Concept: Evaluate Assertion (A) and Reason (R) independently against the Khelo India Youth Games 2025 table tennis results.\nStep-by-Step Solution: In the 2025 Khelo India Youth Games girls' doubles table tennis event, Kavya Bhatt and Divyanshi Bhowmick clinched gold by defeating Subhankrita Datta and Avisha Karmakar 3–0 in the final (so R is true), completing the tournament without dropping a single game (making A's claim of dropping one game false).\nOption Check: Option (3) 'A is false, but R is true' matches the verified result; options (1), (2), and (4) wrongly mark A as true."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Who was honoured with the Padma Shri in 2025 for empowering women by teaching traditional Bengali folk percussion?",
+        "options": [
+          "Gokul Chandra Das",
+          "Farooq Ahmad Mir",
+          "Shyam Bihari Agrawal",
+          "Sheen Kaaf Nizam"
+        ],
+        "explanation": "Core Concept: The Padma Shri 2025 awards recognized grassroots cultural icons preserving traditional Indian folk arts.\nStep-by-Step Solution: Gokul Chandra Das, a veteran Dhak (traditional Bengali folk drum) player from West Bengal, received the Padma Shri in 2025 for breaking gender barriers and training over 150 women in playing the Dhak.\nOption Check: Option (1) 'Gokul Chandra Das' is correct; Farooq Ahmad Mir (Kani shawl weaving), Shyam Bihari Agrawal (painting), and Sheen Kaaf Nizam (Urdu poetry) were honoured in other fields."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "India's land area covers what percentage of the world's total area?",
+        "options": [
+          "1.4%",
+          "2.4%",
+          "3.4%",
+          "4.4%"
+        ],
+        "explanation": "Core Concept: India is the 7th largest country in the world by total geographical area.\nStep-by-Step Solution: India's total land area is approximately 3.287 million km² (32,87,263 km²), which accounts for about 2.4% of the world's total geographical land surface.\nOption Check: Option (2) '2.4%' is the standard geographic figure; 1.4%, 3.4%, and 4.4% are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the orbital regime of the NISAR (NASA-ISRO Synthetic Aperture Radar) satellite?",
+        "options": [
+          "GEO",
+          "HEO",
+          "LEO",
+          "SSO"
+        ],
+        "explanation": "Core Concept: NISAR (NASA-ISRO Synthetic Aperture Radar) is a joint dual-frequency Earth-observation satellite mission.\nStep-by-Step Solution: To capture consistent global radar measurements of land deformation, ice sheets, and ecosystems under uniform lighting conditions, NISAR operates in a Sun-Synchronous Orbit (SSO) at an altitude of about 747 km.\nOption Check: Option (4) 'SSO' is exact; GEO (geostationary), HEO (highly elliptical), and generic LEO do not specify NISAR's sun-synchronous orbital regime."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following district-state combinations is correctly matched with respect to iron ore reserves in India?",
+        "options": [
+          "Singhbhum - Jharkhand",
+          "Mayurbhanj - Uttar Pradesh",
+          "Sundargarh - Meghalaya",
+          "Keonjhar - Rajasthan"
+        ],
+        "explanation": "Core Concept: India's richest hematite iron ore belt spans Jharkhand (Singhbhum) and Odisha (Mayurbhanj, Sundargarh, Keonjhar).\nStep-by-Step Solution: Check each pair: Singhbhum is correctly in Jharkhand (famous for Noamundi, Gua, and Chiria mines). Mayurbhanj, Sundargarh, and Keonjhar are all major iron-ore districts in Odisha—not Uttar Pradesh, Meghalaya, or Rajasthan.\nOption Check: Option (1) 'Singhbhum - Jharkhand' is the only correct match; options (2), (3), and (4) assign Odisha districts to wrong states."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of these biomolecules is an essential component of the plasma membrane?",
+        "options": [
+          "Cellulose",
+          "Phospholipids",
+          "DNA",
+          "Glycogen"
+        ],
+        "explanation": "Core Concept: According to the Fluid Mosaic Model, the plasma (cell) membrane is primarily a selectively permeable lipid bilayer embedded with proteins.\nStep-by-Step Solution: Phospholipids have hydrophilic (polar) heads and hydrophobic (non-polar) fatty acid tails that spontaneously arrange into a bilayer, forming the fundamental structural framework of the plasma membrane.\nOption Check: Option (2) 'Phospholipids' is correct; cellulose forms plant cell walls (1), DNA is genetic material (3), and glycogen is a storage polysaccharide (4)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which Constitutional Amendment Act is often referred to as the “Mini-Constitution” due to the extensive changes it introduced to the\nIndian Constitution?",
+        "options": [
+          "44th Amendment Act, 1978",
+          "52nd Amendment Act, 1985",
+          "42nd Amendment Act, 1976",
+          "86th Amendment Act, 2002"
+        ],
+        "explanation": "Core Concept: The 42nd Constitutional Amendment Act (1976), enacted during the Emergency, made the most sweeping revisions in Indian constitutional history.\nStep-by-Step Solution: It added 'Socialist', 'Secular', and 'Integrity' to the Preamble, introduced Fundamental Duties (Part IV-A, Article 51A), added new DPSPs, and altered federal and judicial provisions—earning the title 'Mini-Constitution'.\nOption Check: Option (3) '42nd Amendment Act, 1976' is exact; 44th (1978) reversed several 42nd changes, 52nd (1985) added anti-defection, and 86th (2002) added Right to Education."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Why is it generally more severe to be burnt by steam at 100°C than by boiling water at 100°C?",
+        "options": [
+          "Steam is hotter than boiling water.",
+          "Steam contains more latent heat of vaporization.",
+          "Steam has a higher specific heat capacity.",
+          "Steam molecules are moving faster."
+        ],
+        "explanation": "Core Concept: Phase change from liquid water at 100°C to steam at 100°C absorbs extra thermal energy called the latent heat of vaporization (~2,260 J/g).\nStep-by-Step Solution: When steam at 100°C condenses on skin, it first releases this large latent heat of vaporization before cooling down as water at 100°C—transferring far more total heat energy than boiling water at the same temperature.\nOption Check: Option (2) correctly cites latent heat of vaporization; both are at the same 100°C temperature (eliminating 1), and specific heat capacity of water is actually higher than steam (eliminating 3)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the following statements about the eSanjeevani initiative:\nStatement 1: eSanjeevani OPD enables remote doctor consultations for citizens via online mode.\nStatement 2: eSanjeevani AB-HWC connects citizens with Ayushman Bharat Health and Wellness Centers (AB-HWC).\nWhich of the above is/are correct?",
+        "options": [
+          "Only Statement 1 is correct",
+          "Only Statement 2 is correct",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: eSanjeevani is the Ministry of Health and Family Welfare's national telemedicine service operating in two distinct modes.\nStep-by-Step Solution: Statement 1 is correct: eSanjeevani OPD provides free doctor-to-patient online consultations directly to citizens from home. Statement 2 is correct: eSanjeevani AB-HWC operates in a hub-and-spoke model connecting Ayushman Bharat Health and Wellness Centres (and their patients/health workers) with specialist doctors.\nOption Check: Option (3) 'Both 1 and 2' is correct; options (1), (2), and (4) wrongly exclude one or both valid components."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the statements about Jhora:\n1. It is danced in Kumaon by mixed circles of men and women during spring fairs.\n2. The dance is accompanied primarily by the Hurka drum.\nWhich is/are correct?",
+        "options": [
+          "Only 1 correct",
+          "Only 2 correct",
+          "Both 1 & 2 correct",
+          "Neither 1 nor 2 correct"
+        ],
+        "explanation": "Core Concept: Jhora is a traditional community folk dance of the Kumaon region in Uttarakhand.\nStep-by-Step Solution: Statement 1 is correct: Jhora is performed in Kumaon during spring fairs and festivals by mixed circles of men and women holding hands. Statement 2 is correct: Its rhythm is primarily led by the traditional Hurka (hourglass-shaped) drum.\nOption Check: Option (3) 'Both 1 & 2 correct' matches both cultural facts accurately."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): Global Ease of Doing Business (EoDB) indicators excluded informal sectors.\nReason (R): Informal enterprises are difficult to measure consistently across nations.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: The World Bank's Ease of Doing Business (EoDB) index measured standardized regulatory procedures for formal, registered firms.\nStep-by-Step Solution: Assertion (A) is true because EoDB indicators excluded the informal sector. Reason (R) is true and directly explains A: informal enterprises lack uniform registration and data across countries, making cross-national benchmarking inconsistent.\nOption Check: Option (1) 'Both A and R are true, and R is the correct explanation of A' is exact; the other options deny the truth or causal link."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "How is Indian Railways cutting carbon emissions?",
+        "options": [
+          "Return to coal",
+          "Shift to road freight",
+          "Electrify broad gauge & use renewables",
+          "End passenger services"
+        ],
+        "explanation": "Core Concept: Indian Railways aims to become a Net Zero Carbon Emitter by 2030 through clean traction and green energy.\nStep-by-Step Solution: Its two core decarbonization pillars are achieving 100% electrification of the Broad Gauge network (replacing diesel locomotives) and scaling up solar/wind renewable power generation for traction and stations.\nOption Check: Option (3) 'Electrify broad gauge & use renewables' is correct; coal (1), road freight (2), and ending passenger trains (4) would increase emissions or halt public transport."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "computer-static-gk",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following Assertion (A) and Reason (R) carefully and choose the correct option.\nAssertion (A): The Mahalanobis strategy prioritized heavy industries and capital goods.\nReason (R): It was believed that investing in such industries would create long-term capacity for growth.",
+        "options": [
+          "Both A and R are true and R is the correct explanation of A.",
+          "Both A and R are true but R is not the correct explanation of A.",
+          "A is true but R is false.",
+          "A is false but R is true."
+        ],
+        "explanation": "Core Concept: The Nehru–Mahalanobis strategy guided India's Second Five-Year Plan (1956–1961) toward rapid industrialization.\nStep-by-Step Solution: Assertion (A) is true: the model prioritized heavy industries and capital goods (steel, machinery, power). Reason (R) is true and directly explains A: planners believed building a domestic capital-goods base would expand long-term productive capacity and self-reliant growth.\nOption Check: Option (1) correctly identifies both statements as true with R explaining A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Under which Article of the Indian Constitution is Hindi in Devanagari script declared as the official language of the Union?",
+        "options": [
+          "Article 348",
+          "Article 343",
+          "Article 344",
+          "Article 351"
+        ],
+        "explanation": "Core Concept: Part XVII (Articles 343–351) of the Indian Constitution deals with the Official Language of the Union and States.\nStep-by-Step Solution: Article 343(1) explicitly declares that the official language of the Union shall be Hindi in Devanagari script, with numerals in the international form of Indian numerals.\nOption Check: Option (2) 'Article 343' is exact; Article 344 covers the Official Language Commission, Article 348 covers language of the Supreme Court/High Courts, and Article 351 gives directives for developing Hindi."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Match the geological feature with its primary plate boundary type:\n1. Mid-ocean ridge\n2. Mariana Trench\n3. San Andreas Fault",
+        "options": [
+          "1-Divergent,\n2-Convergent,\n3-Transform",
+          "1-Convergent\n2-Divergent\n3-Transform",
+          "1-Transform\n2-Convergent\n3-Divergent",
+          "1-Divergent\n2-Transform\n3-Convergent"
+        ],
+        "explanation": "Core Concept: Plate tectonics classifies lithospheric boundaries into divergent (moving apart), convergent (colliding/subducting), and transform (sliding past).\nStep-by-Step Solution: (1) Mid-ocean ridges form where plates pull apart and magma rises → Divergent. (2) The Mariana Trench forms where the Pacific Plate subducts under the Mariana Plate → Convergent. (3) The San Andreas Fault is a strike-slip boundary where plates slide laterally → Transform.\nOption Check: Option (1) '1-Divergent, 2-Convergent, 3-Transform' matches all three features; options (2), (3), and (4) swap boundary types."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the following statements:\n1. Parliament can create All India Services with approval of Rajya Sabha.\n2. Article 312 mentions 'Security Services' as part of All India Services.\nWhich of the above statements is/are correct?",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: Article 312 of the Indian Constitution governs the creation of All India Services common to the Union and the States.\nStep-by-Step Solution: Statement 1 is correct: Parliament can create new All India Services if the Rajya Sabha passes a resolution supported by at least two-thirds of members present and voting. Statement 2 is incorrect: Article 312 mentions the All-India Judicial Service (added by the 42nd Amendment) alongside IAS and IPS, not 'Security Services'.\nOption Check: Option (1) 'Only 1' is correct; options (2), (3), and (4) wrongly validate Statement 2 or reject Statement 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If A : B = 7 : 5, B : C = 2 : 3, and C : D = 4 : 5, find the ratio A : D.",
+        "options": [
+          "14:25",
+          "28:25",
+          "56:75",
+          "75:56"
+        ],
+        "explanation": "Core Concept: To find a compound ratio A : D from chained ratios, multiply the consecutive fractional ratios: A/D = (A/B) × (B/C) × (C/D).\nStep-by-Step Solution: A/D = (7/5) × (2/3) × (4/5) = (7 × 2 × 4) / (5 × 3 × 5) = 56/75. Hence A : D = 56 : 75.\nOption Check: Option (3) 56:75 is exact; 75:56 reverses the ratio, while 14:25 and 28:25 miss factors of 4 or 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Simplify: (7/5 ÷ 14/15) × (10/7 ÷ 5/3)",
+        "options": [
+          "9/7",
+          "5/7",
+          "6/7",
+          "8/7"
+        ],
+        "explanation": "Core Concept: Dividing by a fraction equals multiplying by its reciprocal: (a/b) ÷ (c/d) = (a/b) × (d/c).\nStep-by-Step Solution: First bracket: (7/5) × (15/14) = 3/2. Second bracket: (10/7) × (3/5) = 6/7. Multiplying both: (3/2) × (6/7) = 18/14 = 9/7.\nOption Check: Option (1) 9/7 matches the simplified fraction; 5/7, 6/7, and 8/7 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Simplify: (1.5 + 3/8)³ - (9/5 × 1.25)",
+        "options": [
+          "4.3418",
+          "5.3418",
+          "6.5526",
+          "7.5526"
+        ],
+        "explanation": "Core Concept: Convert fractions to decimals (or common fractions) and follow BODMAS: brackets first, then cube, then subtract.\nStep-by-Step Solution: 1.5 + 3/8 = 1.5 + 0.375 = 1.875 (= 15/8). Cube it: (15/8)³ = 3375/512 ≈ 6.5918. Second term: (9/5) × 1.25 = 1.8 × 1.25 = 2.25. Subtract: 6.5918 − 2.25 = 4.3418.\nOption Check: Option (1) 4.3418 is exact; 5.3418, 6.5526, and 7.5526 are off by whole-number or cubing errors."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Simplify: ((1.5 + 3/4) ÷ (2.25 - 1/2)) + 0.6",
+        "options": [
+          "1.8857",
+          "2.8857",
+          "3.8857",
+          "4.8857"
+        ],
+        "explanation": "Core Concept: Simplify numerator and denominator inside brackets first, perform the division, and add the trailing decimal.\nStep-by-Step Solution: 1.5 + 3/4 = 1.5 + 0.75 = 2.25. Denominator: 2.25 − 1/2 = 2.25 − 0.5 = 1.75. Divide: 2.25 ÷ 1.75 = 9/7 ≈ 1.2857. Add 0.6: 1.2857 + 0.6 = 1.8857.\nOption Check: Option (1) 1.8857 matches to four decimal places; 2.8857, 3.8857, and 4.8857 are shifted by integers."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A container holds a mixture of three liquids A, B, and C in ratio 2:3: 5. If 6 liters of liquid A, 12 liters of liquid B, and a certain\namount of liquid C are added to the container, the new ratio of liquids A, B, and C becomes 3 : 5: 8. Find the quantity (in liters) of\nliquid C added.",
+        "options": [
+          "15 liters",
+          "16 liters",
+          "18 liters",
+          "20 liters"
+        ],
+        "explanation": "Core Concept: Represent initial quantities using a common multiplier x, solve for x from the known ratio change of A and B, then deduce the added amount of C.\nStep-by-Step Solution: Let initial A, B, C be 2x, 3x, 5x. After adding 6 L of A and 12 L of B: (2x + 6)/(3x + 12) = 3/5 ⇒ 10x + 30 = 9x + 36 ⇒ x = 6. Thus new A = 18 L and new B = 30 L (which is 3×6 and 5×6). For new ratio 3 : 5 : 8, new C = 8 × 6 = 48 L. Since initial C = 5 × 6 = 30 L, added C = 48 − 30 = 18 liters.\nOption Check: Option (3) '18 liters' is exact; 15, 16, and 20 do not maintain the 3 : 5 : 8 ratio."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Gautam started a business with a sum of ₹ 60,000. Jatin joined him 8 months later with a sum of ₹ 35,000. At what respective ratio will the two share the profit after two years?",
+        "options": [
+          "18:7",
+          "15:7",
+          "12:7",
+          "5:7"
+        ],
+        "explanation": "Core Concept: In a partnership, profit is shared in the ratio of (Capital × Time invested).\nStep-by-Step Solution: Total duration = 2 years = 24 months. Gautam invests ₹60,000 for 24 months; Jatin joins 8 months later, investing ₹35,000 for 24 − 8 = 16 months. Profit ratio = (60,000 × 24) : (35,000 × 16) = (12 × 3) : (7 × 2) = 36 : 14 = 18 : 7.\nOption Check: Option (1) 18:7 is exact; 15:7, 12:7, and 5:7 miscalculate the time periods or simplification."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The average weight of 12 people is 65 kg. If one person leaves and the new average becomes 64.5 kg, what is the weight of the\nperson who left?",
+        "options": [
+          "70.5",
+          "80.5",
+          "90.5",
+          "50.5"
+        ],
+        "explanation": "Core Concept: Weight of the person leaving = (Initial total weight) − (New total weight), or Old average + (Remaining count × drop in average).\nStep-by-Step Solution: Initial total weight of 12 people = 12 × 65 = 780 kg. New total weight of 11 people = 11 × 64.5 = 709.5 kg. Weight of the person who left = 780 − 709.5 = 70.5 kg (shortcut: 65 + 11 × 0.5 = 70.5 kg).\nOption Check: Option (1) 70.5 is exact; 80.5, 90.5, and 50.5 fail the total-weight difference."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Table - Monthly Sales (in ₹000)\nSalesperson Jan Feb Mar Apr\nP 50 60 70 55\nQ 65 68 62 64\nWhat are the average monthly sales of Q?",
+        "options": [
+          "₹63.5",
+          "₹64.75",
+          "₹65.75",
+          "₹65"
+        ],
+        "explanation": "Core Concept: Average monthly sales = (Sum of monthly sales) ÷ (Number of months).\nStep-by-Step Solution: From the table, salesperson Q's sales (in ₹000) for Jan–Apr are 65, 68, 62, and 64. Total = 65 + 68 + 62 + 64 = 259. Average = 259 ÷ 4 = 64.75 (in ₹000).\nOption Check: Option (2) ₹64.75 matches the exact average; ₹63.5, ₹65.75, and ₹65 do not equal 259/4."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": "images/ssc-cgl-2025-09-15-shift-1/q058.png",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In how many years will ₹50,000 become ₹66,550 at 10% compound interest per annum?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "3"
+        ],
+        "explanation": "Core Concept: Under annual compound interest, A = P × (1 + r/100)^n, so (1 + r/100)^n = A/P.\nStep-by-Step Solution: Given P = ₹50,000, A = ₹66,550, r = 10%. Thus (1.1)^n = 66,550 / 50,000 = 1331 / 1000 = (11/10)³ = (1.1)³. Comparing exponents gives n = 3 years.\nOption Check: Option (4) 3 is exact; 4, 5, and 6 years yield amounts well above ₹66,550."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The ratio of the profit to the cost price of a product is 2:7. What is the ratio of its selling price to its profit?",
+        "options": [
+          "9:2",
+          "9:10",
+          "5:15",
+          "6:17"
+        ],
+        "explanation": "Core Concept: Selling Price (SP) equals Cost Price (CP) plus Profit: SP = CP + Profit.\nStep-by-Step Solution: Given Profit : CP = 2 : 7. Let Profit = 2 units and CP = 7 units. Then SP = 7 + 2 = 9 units. Therefore, SP : Profit = 9 : 2.\nOption Check: Option (1) 9:2 matches directly; 9:10, 5:15, and 6:17 do not satisfy SP = CP + Profit."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sweet shop owner buys 10 boxes of sweets for the price of 8 boxes from a wholesaler. If he sells each box at a 2% discount on its\nmarked price, what is his profit percentage?",
+        "options": [
+          "20%",
+          "24.36%",
+          "22.5%",
+          "25.86%"
+        ],
+        "explanation": "Core Concept: Compare effective Cost Price (CP) per box and Selling Price (SP) per box against a common Marked Price (MP) of ₹100.\nStep-by-Step Solution: Let MP of 1 box = ₹100. The owner buys 10 boxes for the price of 8 boxes (= ₹800), so CP per box = ₹800 ÷ 10 = ₹80. Selling each box at a 2% discount on MP gives SP = ₹100 × 0.98 = ₹98. Profit% = [(98 − 80) / 80] × 100 = (18/80) × 100 = 22.5%.\nOption Check: Option (3) 22.5% is exact; 20%, 24.36%, and 25.86% misapply the CP base or discount."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A book publisher offers a novel to a bookstore at a 30% discount on the cover price. However, they charge an additional 5% on the discounted price for shipping. The bookstore sells the novel for ₹1620 more, earning a profit of 40%. What was the original cover price of the novel?",
+        "options": [
+          "₹5,510.20",
+          "₹19,254.62",
+          "₹18,181.82",
+          "₹20,654.67"
+        ],
+        "explanation": "Core Concept: Find the bookstore's effective Cost Price (CP) as a percentage of Cover Price (M), then equate 40% profit to ₹1,620.\nStep-by-Step Solution: After 30% discount, price = 0.70M. Adding 5% shipping on the discounted price gives CP = 0.70M × 1.05 = 0.735M. Selling for ₹1,620 more yields a 40% profit, so 0.40 × CP = 1,620 ⇒ CP = ₹4,050. Therefore, 0.735M = 4,050 ⇒ M = 4,050 ÷ 0.735 ≈ ₹5,510.20.\nOption Check: Option (1) ₹5,510.20 matches precisely; the other options are more than triple the true cover price."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A cistern contains 100 liters of pure syrup. 10 liters of syrup are drawn out and replaced by water. Then, 10 liters of the mixture are\ndrawn out and replaced by water again. What is the ratio of syrup to water in the final mixture?",
+        "options": [
+          "18:1",
+          "89:14",
+          "81:19",
+          "18:17"
+        ],
+        "explanation": "Core Concept: For n repeated replacements of x liters from a vessel of capacity V, remaining pure liquid = V × (1 − x/V)^n.\nStep-by-Step Solution: Here V = 100 L, x = 10 L, n = 2. Remaining syrup = 100 × (1 − 10/100)² = 100 × (0.9)² = 81 L. Water = 100 − 81 = 19 L. Final ratio of syrup to water = 81 : 19.\nOption Check: Option (3) 81:19 matches the formula; 18:1, 89:14, and 18:17 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A metal sphere having a radius of 10 centimeters is melted down and molded into 8 identical smaller solid spheres. What is the ratio\nof the surface area of the original sphere to the total surface area of all 8 smaller spheres?",
+        "options": [
+          "1:2",
+          "2:1",
+          "1:4",
+          "1:1"
+        ],
+        "explanation": "Core Concept: Volume is conserved during melting: (4/3)πR³ = n × (4/3)πr³, so r = R / n^(1/3), while Surface Area scales with r².\nStep-by-Step Solution: With R = 10 cm and n = 8 identical spheres: R³ = 8r³ ⇒ r = 10/2 = 5 cm. Original surface area = 4π(10²) = 400π. Total surface area of 8 smaller spheres = 8 × 4π(5²) = 800π. Ratio = 400π : 800π = 1 : 2.\nOption Check: Option (1) 1:2 is exact; 2:1 reverses the ratio, while 1:4 and 1:1 ignore the factor of 8."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "How many hemispheres with a radius of 3 cm can be produced by melting down a hemisphere with a radius of 12 cm?",
+        "options": [
+          "32",
+          "64",
+          "12",
+          "54"
+        ],
+        "explanation": "Core Concept: Number of smaller identical hemispheres = (Volume of large hemisphere) ÷ (Volume of one small hemisphere) = (R/r)³.\nStep-by-Step Solution: Since both solids are hemispheres, the (2/3)π factor cancels out: Number = (12 / 3)³ = 4³ = 64.\nOption Check: Option (2) 64 is exact; 32, 12, and 54 do not equal 4³."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A cylinder and hemisphere have the same radius. Their combined height is 30 cm. If the cylinder and hemisphere have equal\nvolumes, find the radius.",
+        "options": [
+          "12 cm",
+          "15 cm",
+          "16 cm",
+          "18 cm"
+        ],
+        "explanation": "Core Concept: Equate cylinder volume (πr²h) and hemisphere volume ((2/3)πr³) to express h in terms of r, then use combined height h + r = 30.\nStep-by-Step Solution: πr²h = (2/3)πr³ ⇒ h = (2/3)r. Combined height (cylinder height + hemisphere radius): h + r = 30 ⇒ (2/3)r + r = 30 ⇒ (5/3)r = 30 ⇒ r = 30 × 3 / 5 = 18 cm.\nOption Check: Option (4) 18 cm is exact; 12, 15, and 16 cm fail the combined height condition."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A pyramid has a base area of 60 cm² and height 9 cm. What is its volume?",
+        "options": [
+          "180 cm³",
+          "280 cm³",
+          "240 cm³",
+          "160 cm³"
+        ],
+        "explanation": "Core Concept: The volume of any pyramid is V = (1/3) × Base Area × Height.\nStep-by-Step Solution: Substitute Base Area = 60 cm² and Height = 9 cm: V = (1/3) × 60 × 9 = 60 × 3 = 180 cm³.\nOption Check: Option (1) 180 cm³ matches the exact formula; 280, 240, and 160 cm³ are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A circular disc of radius 7 cm is inscribed inside an equilateral triangle. What is the approximate area of the remaining portion of the triangle?",
+        "options": [
+          "100.66 cm²",
+          "148.2 cm²",
+          "200.3 cm²",
+          "155.6 cm²"
+        ],
+        "explanation": "Core Concept: For an equilateral triangle of side a with inradius r, r = a/(2√3), so a = 2√3·r and Triangle Area = 3√3·r².\nStep-by-Step Solution: With r = 7 cm: Area of equilateral triangle = 3√3 × 7² = 147√3 ≈ 147 × 1.732 = 254.60 cm². Area of inscribed circle = πr² ≈ 3.1416 × 49 ≈ 153.94 cm². Remaining area = 254.60 − 153.94 = 100.66 cm².\nOption Check: Option (1) 100.66 cm² matches precisely; 148.2, 200.3, and 155.6 cm² are far off."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In triangle ABC, medians AD, BE, and CF intersect at the centroid G. What is the ratio of the area of triangle GAB to the area of triangle ABC?",
+        "options": [
+          "1:2",
+          "1:3",
+          "2:3",
+          "1:4"
+        ],
+        "explanation": "Core Concept: Joining the centroid G of a triangle to its three vertices divides the triangle into three smaller triangles of equal area.\nStep-by-Step Solution: Since G is the centroid of △ABC, Area(△GAB) = Area(△GBC) = Area(△GCA) = (1/3) × Area(△ABC). Hence Area(△GAB) : Area(△ABC) = 1 : 3.\nOption Check: Option (2) 1:3 is a standard centroid property; 1:2, 2:3, and 1:4 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In △ABC, a line segment DE is parallel to BC, with D on AB and E on AC. If the ratio of the area of △ADE to the area of the trapezoid\nDECB is 4:21, what is the ratio of AD to DB?",
+        "options": [
+          "2:3",
+          "2:5",
+          "3:5",
+          "4:5"
+        ],
+        "explanation": "Core Concept: When DE ∥ BC in △ABC, △ADE ~ △ABC, so Area(△ADE) / Area(△ABC) = (AD / AB)².\nStep-by-Step Solution: Given Area(△ADE) : Area(DECB) = 4 : 21, so Area(△ADE) : Area(△ABC) = 4 : (4 + 21) = 4 : 25. Taking square roots: AD / AB = √(4/25) = 2/5. Since DB = AB − AD = 5 − 2 = 3 parts, AD : DB = 2 : 3.\nOption Check: Option (1) 2:3 is exact; 2:5 is AD : AB (not AD : DB), while 3:5 and 4:5 are wrong."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A right triangle has sides 3, 4, and 5. A smaller triangle is drawn inside it with its vertices on the sides of the larger triangle, such that\nit is similar to the larger triangle. If its perimeter is 6, what is its area?",
+        "options": [
+          "1.5",
+          "2.4",
+          "3",
+          "6"
+        ],
+        "explanation": "Core Concept: For similar triangles, the ratio of areas equals the square of the ratio of their perimeters: Area₂ / Area₁ = (P₂ / P₁)².\nStep-by-Step Solution: The 3–4–5 right triangle has perimeter P₁ = 3 + 4 + 5 = 12 and area Area₁ = (1/2) × 3 × 4 = 6. The similar smaller triangle has perimeter P₂ = 6, so scale factor k = 6/12 = 1/2. Its area = 6 × (1/2)² = 6/4 = 1.5.\nOption Check: Option (1) 1.5 is exact; 3 forgets to square the scale factor, while 2.4 and 6 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Two circles have radii of 12 cm and 4 cm. If the length of a direct common tangent is 15 cm, what is the distance between their centers?",
+        "options": [
+          "15 cm",
+          "17 cm",
+          "18 cm",
+          "20 cm"
+        ],
+        "explanation": "Core Concept: The length of a Direct Common Tangent (DCT) between two circles of radii R and r with center distance d is DCT = √[d² − (R − r)²].\nStep-by-Step Solution: Given R = 12 cm, r = 4 cm, and DCT = 15 cm. Then 15² = d² − (12 − 4)² ⇒ 225 = d² − 64 ⇒ d² = 289 ⇒ d = 17 cm (recognizing the 8–15–17 Pythagorean triple).\nOption Check: Option (2) 17 cm is exact; 15, 18, and 20 cm do not satisfy d² = 15² + 8²."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The distance between the centers of two circles is d. The lengths of their direct and transverse common tangents are L and M, respectively. If L² + M² = 200 and the sum of the squares of their radii is 100, what is the value of d?",
+        "options": [
+          "10",
+          "10√2",
+          "5√2",
+          "20"
+        ],
+        "explanation": "Core Concept: For two circles with radii R, r and center distance d, direct tangent L² = d² − (R − r)² and transverse tangent M² = d² − (R + r)².\nStep-by-Step Solution: Adding both equations cancels the 2Rr terms: L² + M² = 2d² − 2(R² + r²). Substituting L² + M² = 200 and R² + r² = 100: 200 = 2d² − 2(100) ⇒ 2d² = 400 ⇒ d² = 200 ⇒ d = √200 = 10√2.\nOption Check: Option (2) 10√2 is exact; 10, 5√2, and 20 do not satisfy d² = 200."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "There are two parallel chords measuring 16 cm and 12 cm, both situated on the same side of the center of a circle. The space\nbetween the two chords is 2 cm. What is the radius of the circle?",
+        "options": [
+          "8 cm",
+          "10 cm",
+          "12 cm",
+          "15 cm"
+        ],
+        "explanation": "Core Concept: A perpendicular from the center bisects any chord; for parallel chords on the same side of the center, distance between them = √(r² − (c₂/2)²) − √(r² − (c₁/2)²).\nStep-by-Step Solution: Half-chords are 16/2 = 8 cm and 12/2 = 6 cm. We need √(r² − 6²) − √(r² − 8²) = 2. Testing r = 10 cm (using the 6–8–10 triple): √(100 − 36) − √(100 − 64) = 8 − 6 = 2 cm, which matches exactly.\nOption Check: Option (2) 10 cm satisfies the distance of 2 cm; 8, 12, and 15 cm do not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the area of the segment formed by a chord in a circle of radius 12 cm, if the angle subtended at the center is 150°?",
+        "options": [
+          "60π − 36",
+          "36π − 36",
+          "60π − 72",
+          "36π − 72"
+        ],
+        "explanation": "Core Concept: Area of a circular segment = Area of sector − Area of triangle = (θ/360°)πr² − (1/2)r² sin θ.\nStep-by-Step Solution: For r = 12 cm and θ = 150°: Sector area = (150/360) × π × 12² = (5/12) × 144π = 60π cm². Triangle area = (1/2) × 144 × sin 150° = 72 × (1/2) = 36 cm². Segment area = 60π − 36 cm².\nOption Check: Option (1) '60π − 36' is exact; options (2)–(4) have wrong sector or triangle areas."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: NONCHALANT",
+        "options": [
+          "Anxious",
+          "Tense",
+          "Worried",
+          "Carefree"
+        ],
+        "explanation": "Core Concept: A synonym shares the closest contextual meaning with the target word.\nStep-by-Step Solution: 'Nonchalant' means feeling or appearing casually calm, relaxed, and unconcerned. Among the choices, 'Carefree' (free from anxiety or worry) matches this meaning directly.\nOption Check: Option (4) 'Carefree' is exact; Anxious, Tense, and Worried are direct antonyms."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nKeep at bay",
+        "options": [
+          "To monitor closely",
+          "To keep away or at a safe distance",
+          "To defeat completely",
+          "To take advantage of"
+        ],
+        "explanation": "Core Concept: Idioms carry figurative meanings derived from historical usage rather than literal words.\nStep-by-Step Solution: 'Keep at bay' originates from hunting imagery (keeping hounds at a distance) and means to prevent someone or something harmful from approaching—i.e., to keep away or at a safe distance.\nOption Check: Option (2) 'To keep away or at a safe distance' is exact; monitoring, defeating completely, or taking advantage do not match."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Quixotic",
+        "options": [
+          "Romantic",
+          "Visionary",
+          "Pragmatic",
+          "Idealistic"
+        ],
+        "explanation": "Core Concept: An antonym expresses the opposite quality of the given word.\nStep-by-Step Solution: 'Quixotic' (from Don Quixote) means exceedingly idealistic, unrealistic, and impractical. Its direct opposite is 'Pragmatic' (dealing with things sensibly and realistically).\nOption Check: Option (3) 'Pragmatic' is the antonym; Romantic, Visionary, and Idealistic are near-synonyms of quixotic."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Identify the misspelt word",
+        "options": [
+          "Apothegm",
+          "Esoterica",
+          "Onomatopiea",
+          "Sesquipedalian"
+        ],
+        "explanation": "Core Concept: Verify vowel combinations in Greek-origin English words to spot spelling errors.\nStep-by-Step Solution: 'Onomatopoeia' (words imitating sounds, like buzz or hiss) ends in '-poeia' (not '-piea'). Thus 'Onomatopiea' is misspelt. Apothegm (pithy saying), Esoterica (obscure knowledge), and Sesquipedalian (long-worded) are all correctly spelt.\nOption Check: Option (3) 'Onomatopiea' is the misspelt word; options (1), (2), and (4) are standard correct spellings."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Spot the correct spelling of adjective ‘relating to the muscular tissue of the heart' .",
+        "options": [
+          "Myocardiac",
+          "Myocordial",
+          "Myocardial",
+          "Myocardiol"
+        ],
+        "explanation": "Core Concept: Medical adjectives combine Greek roots: 'myo-' (muscle) + 'cardi-' (heart) + '-al' (pertaining to).\nStep-by-Step Solution: Combining 'myo-' + 'cardi-' + '-al' yields 'Myocardial', meaning relating to the muscular tissue (myocardium) of the heart.\nOption Check: Option (3) 'Myocardial' is the exact spelling; Myocardiac, Myocordial, and Myocardiol misspell the root or suffix."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct one-word substitution for: ‘An act of intentionally setting fire to property’.",
+        "options": [
+          "Burglary",
+          "Vandalism",
+          "Arson",
+          "Sabotage"
+        ],
+        "explanation": "Core Concept: One-word substitution replaces a legal or descriptive phrase with its exact technical noun.\nStep-by-Step Solution: The criminal act of deliberately setting fire to property is called 'Arson'.\nOption Check: Option (3) 'Arson' is exact; Burglary is illegal entry for theft, Vandalism is general property destruction, and Sabotage is deliberate obstruction/damage for political or military ends."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'Fear of public speaking.'",
+        "options": [
+          "Glossophobia",
+          "Sociophobia",
+          "Anthophobia",
+          "Ergophobia"
+        ],
+        "explanation": "Core Concept: Phobia terms combine a Greek root for the feared object with '-phobia' (fear).\nStep-by-Step Solution: 'Glosso-' (from Greek 'glossa', meaning tongue/speech) + '-phobia' gives 'Glossophobia'—the fear of public speaking.\nOption Check: Option (1) 'Glossophobia' is exact; Sociophobia is fear of society/social situations, Anthophobia is fear of flowers, and Ergophobia is fear of work."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the correct option:\nNot until the data was independently verified ___ accepted by the journal.",
+        "options": [
+          "it was",
+          "was it",
+          "did it",
+          "had it"
+        ],
+        "explanation": "Core Concept: When a negative adverbial phrase like 'Not until...' opens a sentence, the main clause requires subject-auxiliary inversion (Auxiliary + Subject).\nStep-by-Step Solution: The sentence begins with 'Not until the data was independently verified', and the main clause is passive ('___ accepted by the journal'). Applying past passive inversion gives 'was it accepted by the journal'.\nOption Check: Option (2) 'was it' gives proper passive inversion; 'it was' lacks inversion, while 'did it' and 'had it' cannot form a past passive with 'accepted'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the correct option:\nThough the board remained divided on procedural issues, the chairperson, ___ authority was rarely contested, pushed the resolution\nthrough.",
+        "options": [
+          "whose",
+          "whom",
+          "who's",
+          "which"
+        ],
+        "explanation": "Core Concept: Relative pronouns must match their grammatical case—'whose' is the possessive relative pronoun indicating ownership or association.\nStep-by-Step Solution: In 'the chairperson, ___ authority was rarely contested', the blank modifies the noun 'authority' to show it belongs to the chairperson. Thus the possessive form 'whose' is required.\nOption Check: Option (1) 'whose' is exact; 'whom' is objective case, 'who's' is a contraction of 'who is/has', and 'which' does not denote human possession."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe spokesperson refused to comment (1)/ until the investigation would be completed (2)/ to avoid jeopardising (3)/ ongoing\nproceedings. (4)/",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Adverbial clauses of time introduced by 'until', 'when', 'before', or 'after' do not take 'will/would'; they use simple present or simple past tense.\nStep-by-Step Solution: In part (2), 'until the investigation would be completed' erroneously uses 'would be' inside a time clause. Since the main verb 'refused' is in the simple past, part (2) should be 'until the investigation was completed'.\nOption Check: Option (2) '(2)' pinpoints the tense error; parts (1), (3), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Change the following from active to passive:\nDid the council approve the comprehensive zoning plan?",
+        "options": [
+          "Has the comprehensive zoning plan been approved by the council?",
+          "Is the comprehensive zoning plan being approved by the council?",
+          "Was the comprehensive zoning plan being approved by the council?",
+          "Was the comprehensive zoning plan approved by the council?"
+        ],
+        "explanation": "Core Concept: Simple Past interrogative active ('Did + Subject + V1 + Object?') converts to passive as 'Was/Were + Object + V3 + by + Subject?'.\nStep-by-Step Solution: In 'Did the council approve the comprehensive zoning plan?', the singular object 'the comprehensive zoning plan' takes 'Was' + past participle 'approved' + 'by the council' → 'Was the comprehensive zoning plan approved by the council?'.\nOption Check: Option (4) is exact; (1) shifts to present perfect, (2) to present continuous, and (3) to past continuous."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nWere he to have responded promptly (1)/ the crisis could have been (2)/ averted far earlier than it ultimately was (3)/ saving\nvaluable diplomatic capital. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Inverted third-conditional clauses expressing unfulfilled past conditions use 'Had + Subject + V3', not 'Were + Subject + to have + V3'.\nStep-by-Step Solution: The main clause 'the crisis could have been averted' signals a past counterfactual (third conditional). Part (1) 'Were he to have responded promptly' is non-standard/awkward here and should be 'Had he responded promptly'.\nOption Check: Option (1) '(1)' identifies the conditional inversion error; parts (2), (3), and (4) are grammatically accurate."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nShe placed a compact mirror in her purse.",
+        "options": [
+          "The team formed a compact defensive unit.",
+          "He compacted the soil using a roller.",
+          "They signed a compact to maintain peace.",
+          "The book was written in a compact style."
+        ],
+        "explanation": "Core Concept: Homonyms are words that share the same spelling and/or pronunciation but have completely unrelated meanings and origins.\nStep-by-Step Solution: In 'compact mirror', 'compact' means small or neatly packed (from Latin 'compactus'). In Option (3), 'signed a compact to maintain peace', 'compact' is a noun meaning a formal agreement or treaty (a different Latin root 'compactum')—a true homonym.\nOption Check: Option (3) uses the unrelated homonym ('agreement'); options (1), (2), and (4) all derive from the same 'tightly packed/concise' sense."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe accused was believed to have been hiding in the hills before being captured.",
+        "options": [
+          "The accused believed he was hiding in the hills.",
+          "Someone believed the accused had hidden in the hills.",
+          "It was believed that the accused had been hiding in the hills.",
+          "Authorities believed the accused was hiding in the hills."
+        ],
+        "explanation": "Core Concept: Converting an agentless passive ('X was believed to have been doing...') to active requires supplying a logical subject (e.g., Authorities) while preserving the reporting verb and continuous sense.\nStep-by-Step Solution: 'The accused was believed to have been hiding in the hills' reports a past belief about the accused's ongoing hiding. Making 'Authorities' the active subject gives 'Authorities believed the accused was hiding in the hills.'\nOption Check: Option (4) is active and preserves meaning; (1) wrongly makes the accused the believer, (2) changes continuous 'hiding' to 'had hidden', and (3) remains passive ('It was believed')."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nTo bifurcate life into immutable dichotomies of joy and sorrow is to misread its most intrinsic rhythm. Human existence unfolds not as\na linear progression of happiness or despair, but as a dynamic interplay where each emotion deepens the resonance of the other. The\necstasy of triumph is never as poignant as when preceded by failure; likewise, the pang of loss finds contour only because we have\nonce cherished the presence of what is now absent. Joy and sorrow, then, are not adversaries but co-authors of the same narrative.\nFrom antiquity to modernity, philosophical traditions have acknowledged this existential polarity. The Stoics embraced the\ninevitability of suffering as a precursor to tranquility, while Eastern philosophies like Buddhism anchor themselves in the\nimpermanence of all experiences. In both frameworks, the pursuit of enduring happiness necessitates an acceptance of transience.\nWithout sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value. This interdependence is vividly\nmanifest in the mundane. The delight of spring is intensified by the memory of a harsh winter; the serenity of solitude is meaningful\nonly to one who has tasted the cacophony of crowds. Even our personal growth often emerges from crucibles of pain—grief chisels\ndepth into our emotional landscape, refining our capacity for empathy, resilience, and gratitude. To demand unbroken happiness is to\nseek a monochromatic life—an existence devoid of emotional texture. The beauty of being lies not in circumventing sorrow, but in\nembracing it as a necessary foil to joy. These twin sentiments coalesce to form the chiaroscuro of consciousness, rendering our lives\nmore vivid, more intricate, more human.\nWhich of the following best completes the analogy: Joy is to presence as sorrow is to — ?",
+        "options": [
+          "Freedom",
+          "Anticipation",
+          "Absence",
+          "Stagnation"
+        ],
+        "explanation": "Core Concept: Solve passage-based analogies by locating the exact parallel phrasing in the text.\nStep-by-Step Solution: Paragraph 1 states: 'the pang of loss finds contour only because we have once cherished the presence of what is now absent.' Thus joy corresponds to 'presence', and sorrow/loss corresponds to 'absence'.\nOption Check: Option (3) 'Absence' directly completes the contrast; Freedom, Anticipation, and Stagnation are not paired with sorrow in the passage."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nTo bifurcate life into immutable dichotomies of joy and sorrow is to misread its most intrinsic rhythm. Human existence unfolds not as\na linear progression of happiness or despair, but as a dynamic interplay where each emotion deepens the resonance of the other. The\necstasy of triumph is never as poignant as when preceded by failure; likewise, the pang of loss finds contour only because we have\nonce cherished the presence of what is now absent. Joy and sorrow, then, are not adversaries but co-authors of the same narrative.\nFrom antiquity to modernity, philosophical traditions have acknowledged this existential polarity. The Stoics embraced the\ninevitability of suffering as a precursor to tranquility, while Eastern philosophies like Buddhism anchor themselves in the\nimpermanence of all experiences. In both frameworks, the pursuit of enduring happiness necessitates an acceptance of transience.\nWithout sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value. This interdependence is vividly\nmanifest in the mundane. The delight of spring is intensified by the memory of a harsh winter; the serenity of solitude is meaningful\nonly to one who has tasted the cacophony of crowds. Even our personal growth often emerges from crucibles of pain—grief chisels\ndepth into our emotional landscape, refining our capacity for empathy, resilience, and gratitude. To demand unbroken happiness is to\nseek a monochromatic life—an existence devoid of emotional texture. The beauty of being lies not in circumventing sorrow, but in\nembracing it as a necessary foil to joy. These twin sentiments coalesce to form the chiaroscuro of consciousness, rendering our lives\nmore vivid, more intricate, more human.\nBased on the passage, what can be reasonably inferred about the author's perspective on human emotions?",
+        "options": [
+          "Life should be devoid of emotional pain",
+          "Emotions exist in strict binaries",
+          "Sorrow deepens the meaning of joy",
+          "Joy is an artificial construct"
+        ],
+        "explanation": "Core Concept: Inference questions require selecting a conclusion directly supported by the passage's central argument.\nStep-by-Step Solution: The author states that 'each emotion deepens the resonance of the other' and 'Without sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value.' This directly supports that sorrow deepens the meaning of joy.\nOption Check: Option (3) matches the author's core thesis; (1) and (2) contradict the passage, and (4) is never claimed."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nTo bifurcate life into immutable dichotomies of joy and sorrow is to misread its most intrinsic rhythm. Human existence unfolds not as\na linear progression of happiness or despair, but as a dynamic interplay where each emotion deepens the resonance of the other. The\necstasy of triumph is never as poignant as when preceded by failure; likewise, the pang of loss finds contour only because we have\nonce cherished the presence of what is now absent. Joy and sorrow, then, are not adversaries but co-authors of the same narrative.\nFrom antiquity to modernity, philosophical traditions have acknowledged this existential polarity. The Stoics embraced the\ninevitability of suffering as a precursor to tranquility, while Eastern philosophies like Buddhism anchor themselves in the\nimpermanence of all experiences. In both frameworks, the pursuit of enduring happiness necessitates an acceptance of transience.\nWithout sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value. This interdependence is vividly\nmanifest in the mundane. The delight of spring is intensified by the memory of a harsh winter; the serenity of solitude is meaningful\nonly to one who has tasted the cacophony of crowds. Even our personal growth often emerges from crucibles of pain—grief chisels\ndepth into our emotional landscape, refining our capacity for empathy, resilience, and gratitude. To demand unbroken happiness is to\nseek a monochromatic life—an existence devoid of emotional texture. The beauty of being lies not in circumventing sorrow, but in\nembracing it as a necessary foil to joy. These twin sentiments coalesce to form the chiaroscuro of consciousness, rendering our lives\nmore vivid, more intricate, more human.\nWhat is the author's primary purpose in writing this passage?",
+        "options": [
+          "To highlight philosophical traditions",
+          "To argue that sorrow should be embraced as essential to experiencing true joy",
+          "To lament the fragility of happiness",
+          "To critique modern emotional detachment"
+        ],
+        "explanation": "Core Concept: Primary purpose captures the overarching thesis the entire passage builds toward, not a supporting detail.\nStep-by-Step Solution: From opening to conclusion ('The beauty of being lies not in circumventing sorrow, but in embracing it as a necessary foil to joy'), the author argues that sorrow must be accepted as essential for experiencing genuine joy.\nOption Check: Option (2) captures the main argument; philosophical traditions (1) are only supporting examples, while (3) and (4) misread the author's intent."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nTo bifurcate life into immutable dichotomies of joy and sorrow is to misread its most intrinsic rhythm. Human existence unfolds not as\na linear progression of happiness or despair, but as a dynamic interplay where each emotion deepens the resonance of the other. The\necstasy of triumph is never as poignant as when preceded by failure; likewise, the pang of loss finds contour only because we have\nonce cherished the presence of what is now absent. Joy and sorrow, then, are not adversaries but co-authors of the same narrative.\nFrom antiquity to modernity, philosophical traditions have acknowledged this existential polarity. The Stoics embraced the\ninevitability of suffering as a precursor to tranquility, while Eastern philosophies like Buddhism anchor themselves in the\nimpermanence of all experiences. In both frameworks, the pursuit of enduring happiness necessitates an acceptance of transience.\nWithout sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value. This interdependence is vividly\nmanifest in the mundane. The delight of spring is intensified by the memory of a harsh winter; the serenity of solitude is meaningful\nonly to one who has tasted the cacophony of crowds. Even our personal growth often emerges from crucibles of pain—grief chisels\ndepth into our emotional landscape, refining our capacity for empathy, resilience, and gratitude. To demand unbroken happiness is to\nseek a monochromatic life—an existence devoid of emotional texture. The beauty of being lies not in circumventing sorrow, but in\nembracing it as a necessary foil to joy. These twin sentiments coalesce to form the chiaroscuro of consciousness, rendering our lives\nmore vivid, more intricate, more human.\nWhat tone does the author primarily adopt throughout the passage?",
+        "options": [
+          "Whimsical",
+          "Philosophical",
+          "Satirical",
+          "Indifferent"
+        ],
+        "explanation": "Core Concept: Tone is identified through the author's diction, references, and reflective stance.\nStep-by-Step Solution: The author cites Stoicism and Buddhism, explores existential polarity, and meditates deeply on human consciousness and emotional contrast—clear markers of a reflective, philosophical tone.\nOption Check: Option (2) 'Philosophical' fits accurately; Whimsical (playful), Satirical (mocking), and Indifferent (uncaring) contradict the earnest reflective style."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nTo bifurcate life into immutable dichotomies of joy and sorrow is to misread its most intrinsic rhythm. Human existence unfolds not as\na linear progression of happiness or despair, but as a dynamic interplay where each emotion deepens the resonance of the other. The\necstasy of triumph is never as poignant as when preceded by failure; likewise, the pang of loss finds contour only because we have\nonce cherished the presence of what is now absent. Joy and sorrow, then, are not adversaries but co-authors of the same narrative.\nFrom antiquity to modernity, philosophical traditions have acknowledged this existential polarity. The Stoics embraced the\ninevitability of suffering as a precursor to tranquility, while Eastern philosophies like Buddhism anchor themselves in the\nimpermanence of all experiences. In both frameworks, the pursuit of enduring happiness necessitates an acceptance of transience.\nWithout sorrow, joy would be indistinct—a flat and shallow sensation lacking contrast or value. This interdependence is vividly\nmanifest in the mundane. The delight of spring is intensified by the memory of a harsh winter; the serenity of solitude is meaningful\nonly to one who has tasted the cacophony of crowds. Even our personal growth often emerges from crucibles of pain—grief chisels\ndepth into our emotional landscape, refining our capacity for empathy, resilience, and gratitude. To demand unbroken happiness is to\nseek a monochromatic life—an existence devoid of emotional texture. The beauty of being lies not in circumventing sorrow, but in\nembracing it as a necessary foil to joy. These twin sentiments coalesce to form the chiaroscuro of consciousness, rendering our lives\nmore vivid, more intricate, more human.\nIn the context of the passage, what does the word chiaroscuro most likely mean?",
+        "options": [
+          "Emotional paralysis",
+          "A blend of light and shadow",
+          "A musical variation",
+          "A specific type of sorrow"
+        ],
+        "explanation": "Core Concept: Determine advanced vocabulary meaning from both word knowledge and surrounding textual clues.\nStep-by-Step Solution: In art, 'chiaroscuro' (Italian for light-dark) refers to the interplay/contrast of light and shadow. Here the author uses it metaphorically for joy (light) and sorrow (shadow) coalescing to give consciousness vivid texture.\nOption Check: Option (2) 'A blend of light and shadow' is exact; options (1), (3), and (4) misstate the word's meaning."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nShe do not knows the answer to this question.",
+        "options": [
+          "do not knew",
+          "does not know",
+          "is not knowing",
+          "do not know"
+        ],
+        "explanation": "Core Concept: In Simple Present negative sentences, a third-person singular subject ('She') takes 'does not' followed by the base verb (V1 without '-s').\nStep-by-Step Solution: 'She do not knows' has two errors: 'do' disagrees with singular 'She', and 'knows' wrongly retains '-s' after an auxiliary. Correcting both gives 'does not know'.\nOption Check: Option (2) 'does not know' is exact; 'do not knew' and 'do not know' fail subject-verb agreement, and 'know' is a stative verb not used in continuous form ('is not knowing')."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe is senior than me in age.",
+        "options": [
+          "more senior than me",
+          "senior to me by age",
+          "senior to me in age",
+          "older to me"
+        ],
+        "explanation": "Core Concept: Latin-origin comparative adjectives ('senior', 'junior', 'superior', 'inferior', 'prior') always take the preposition 'to', never 'than' or 'more'.\nStep-by-Step Solution: Replace 'senior than me in age' with 'senior to me in age'.\nOption Check: Option (3) 'senior to me in age' is exact; (1) commits double comparison ('more senior than'), (2) uses the wrong preposition 'by age', and (4) incorrectly pairs 'older' with 'to'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nI said, “He will be here by noon.”",
+        "options": [
+          "I said he will be there by noon.",
+          "I said that he would be here by noon.",
+          "I said that he would be there by noon.",
+          "I said he shall be there by noon."
+        ],
+        "explanation": "Core Concept: When the reporting verb ('said') is in the past tense, direct-to-indirect speech backshifts 'will' → 'would' and changes place adverb 'here' → 'there'.\nStep-by-Step Solution: Converting `I said, \"He will be here by noon.\"` with connector 'that', 'will' → 'would', and 'here' → 'there' yields: 'I said that he would be there by noon.'\nOption Check: Option (3) applies both changes accurately; (1) keeps 'will', (2) forgets to change 'here' to 'there', and (4) wrongly uses 'shall'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nThe assistant said that she was not feeling well and would leave early.",
+        "options": [
+          "“I am not feeling well and will leave early,” the assistant said.",
+          "\"I was not feeling well and would leave early,” said the assistant.",
+          "\"I'm not well and am leaving,” she said.",
+          "“I am not well and I leave now,” said the assistant."
+        ],
+        "explanation": "Core Concept: Reversing indirect speech back to direct speech undoes pronoun shifts ('she' → 'I') and tense backshifts ('was not feeling' → 'am not feeling'; 'would leave' → 'will leave').\nStep-by-Step Solution: Reversing 'The assistant said that she was not feeling well and would leave early' gives: '\"I am not feeling well and will leave early,\" the assistant said.'\nOption Check: Option (1) reverses both verb tenses and pronoun accurately; (2) fails to undo tense backshift, while (3) and (4) alter the verbs and omit 'early'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This is particularly challenging in industries such as steel and cement production, where emissions are an integral part of the\nmanufacturing process. 2. As a result, carbon capture and storage (CCS) technologies have emerged as a crucial component of\nstrategies aimed at reducing industrial greenhouse gas emissions. 3. Achieving carbon neutrality requires a significant reduction in\nemissions across all economic sectors. 4. These technologies capture carbon dioxide at the source, preventing its release into the\natmosphere and either utilizing it or storing it permanently underground.",
+        "options": [
+          "1, 2, 3, 4",
+          "3, 1, 2, 4",
+          "2, 1, 3, 4",
+          "4, 3, 1, 2"
+        ],
+        "explanation": "Core Concept: Solve para-jumbles by identifying the independent topic sentence first, then linking pronoun/cause-effect connectors.\nStep-by-Step Solution: Sentence 3 introduces the broad topic (achieving carbon neutrality requires cutting emissions). Sentence 1 links via 'This is particularly challenging in... steel and cement'. Sentence 2 follows with cause-effect ('As a result, carbon capture and storage (CCS) technologies...'). Sentence 4 explains them via 'These technologies capture carbon dioxide...'. Correct order: 3, 1, 2, 4.\nOption Check: Option (2) (intended '3, 1, 2, 4') follows the exact logical chain; options (1), (3), and (4) start with dependent pronouns ('This', 'As a result', 'These')."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-15-shift-1-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-15",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This allows a programmer to specify the structure and behavior of an object-oriented program.\n2. Object-Oriented Programming (OOP) is a programming paradigm based on the concept of \"objects,\" which can contain data and\ncode.\n3. A central tenet of OOP is the concept of a \"class,\" which acts as a blueprint for creating objects.\n4. The key advantage of this approach is that it models real-world entities, making complex systems easier to manage and debug.",
+        "options": [
+          "2, 3, 1, 4",
+          "4, 3, 2, 1",
+          "3, 1, 4, 2",
+          "1, 2, 3, 4"
+        ],
+        "explanation": "Core Concept: Order technical paragraphs from broad definition → core component → immediate function → overall benefit.\nStep-by-Step Solution: Sentence 2 defines Object-Oriented Programming (OOP). Sentence 3 introduces its central tenet ('class' as a blueprint for objects). Sentence 1 refers back to this blueprint ('This allows a programmer to specify...'). Sentence 4 concludes with 'The key advantage of this approach...'. Correct order: 2, 3, 1, 4.\nOption Check: Option (1) '2, 3, 1, 4' flows seamlessly; options (2), (3), and (4) open with concluding or pronoun-dependent sentences."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

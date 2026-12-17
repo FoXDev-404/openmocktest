@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-26-shift-2-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (26 Sep 2025, Shift 2) - English",
+  "title_hi": "SSC CGL Tier 1 (26 Sep 2025, Shift 2) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-26",
+  "exam_shift_label": "Shift 2 (12:30 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "direction-sense",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the address that is the same as the one given below.\nFlat No. 6A, Pearl View, Salt Lake, Kolkata, West Bengal - 700091",
+        "options": [
+          "Flat No. 6A, Pearl View, Salt Lake, Kolkata, West Bengal - 700091",
+          "Flat No. 6A, Pearl View, Salt Lake, Kolkata, Assam - 700091",
+          "Flat No. 6A, Pearl View, Salt Lake, Kolkata, Odisha - 700091",
+          "Flat No, 6A, Pearl View, Salt Lake, Kolkata, Bihar - 700091"
+        ],
+        "explanation": "Core Concept: Exact character-by-character address verification.\nStep-by-Step Solution: Compare the target address 'Flat No. 6A, Pearl View, Salt Lake, Kolkata, West Bengal - 700091' against all options. Only Option A matches every field including state (West Bengal) and PIN (700091).\nOption Check: Option A is an exact match; Options B, C, and D substitute the wrong states (Assam, Odisha, and Bihar)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement-puzzles",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Seminars were held in Bhopal, Indore, and Raipur on 7th, 9th, and 11th August.\n• Indore's seminar was held after Bhopal's.\n• Raipur's seminar was not on 11th August.\nWhen was the Indore seminar held?",
+        "options": [
+          "7th August",
+          "9th August",
+          "11th August",
+          "8th August"
+        ],
+        "explanation": "Core Concept: Logical scheduling using elimination of date constraints.\nStep-by-Step Solution: Since Indore is after Bhopal, Bhopal cannot be on 11th August. Raipur is explicitly not on 11th August. Therefore, Indore must be on 11th August.\nOption Check: Option (3) '11th August' is logically forced; 7th, 9th, and 8th August violate the constraints."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What should come in place of the question mark '?' in the following number series?\n76, 80, 71, 87, 62, ?",
+        "options": [
+          "86",
+          "98",
+          "72",
+          "106"
+        ],
+        "explanation": "Core Concept: Alternating add/subtract series of consecutive squares.\nStep-by-Step Solution: Check consecutive differences: 80 − 76 = +4 (+2²), 71 − 80 = −9 (−3²), 87 − 71 = +16 (+4²), 62 − 87 = −25 (−5²). The next step adds +6² = +36: 62 + 36 = 98.\nOption Check: 98 matches Option B; 86, 72, and 106 do not fit the alternating square pattern."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In the following number series, a wrong number is given. Find out the WRONG number.\n9, 19, 39, 78, 159, 319",
+        "options": [
+          "9",
+          "39",
+          "78",
+          "159"
+        ],
+        "explanation": "Core Concept: Wrong number series following a multiplicative-plus-constant rule.\nStep-by-Step Solution: Each term follows T(n) = 2 × T(n−1) + 1: 9 × 2 + 1 = 19, 19 × 2 + 1 = 39, 39 × 2 + 1 = 79 (printed as 78), 79 × 2 + 1 = 159, 159 × 2 + 1 = 319. Thus 78 is the wrong number.\nOption Check: 78 matches Option C; 9, 39, and 159 all satisfy the ×2 + 1 rule."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the remainder when 987654321 is divided by 9?",
+        "options": [
+          "1",
+          "3",
+          "0",
+          "9"
+        ],
+        "explanation": "Core Concept: Divisibility rule of 9 — a number leaves the same remainder mod 9 as the sum of its digits.\nStep-by-Step Solution: Sum of digits of 987654321 = 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45. Since 45 ÷ 9 = 5 with remainder 0, the remainder is 0.\nOption Check: 0 matches Option C; 1, 3, and 9 are incorrect (a remainder on division by 9 is always between 0 and 8)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If 11 → 1331, 12 → 1728, then 13 → ?",
+        "options": [
+          "2028",
+          "2400",
+          "2197",
+          "2500"
+        ],
+        "explanation": "Core Concept: Number-to-cube analogy (n → n³).\nStep-by-Step Solution: 11³ = 1331 and 12³ = 1728. Applying the same cube rule to 13 gives 13³ = 13 × 13 × 13 = 2197.\nOption Check: 2197 matches Option C; 2028, 2400, and 2500 are not equal to 13³."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If P + Q = 2R and R + S = 2P, then:",
+        "options": [
+          "P + R = Q + S",
+          "P + R = 2S",
+          "P + S = Q + R",
+          "P + R = 2Q"
+        ],
+        "explanation": "Core Concept: Combining linear algebraic equations by addition.\nStep-by-Step Solution: Given P + Q = 2R and R + S = 2P. Add both equations: (P + Q) + (R + S) = 2R + 2P. Subtract (P + R) from both sides to get Q + S = P + R, i.e., P + R = Q + S.\nOption Check: P + R = Q + S matches Option A; Options B, C, and D do not follow from the given equations."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the odd one out.\nLucknow, Kanpur, Varanasi, Jaipur, Agra",
+        "options": [
+          "Varanasi",
+          "Lucknow",
+          "Jaipur",
+          "Kanpur"
+        ],
+        "explanation": "Core Concept: Geographic classification (Indian cities by state).\nStep-by-Step Solution: Lucknow, Kanpur, Varanasi, and Agra are all major cities in Uttar Pradesh, whereas Jaipur is the capital of Rajasthan.\nOption Check: Jaipur (Option C) is the odd one out; Varanasi, Lucknow, and Kanpur all belong to Uttar Pradesh."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Given in the table are the number codes for the given letters. Select the combination of numbers so that the letters arranged accordingly will form a meaningful word.\n5 4 3 2 1\nR O I C D",
+        "options": [
+          "2,4,5,3,3,1,4,5",
+          "2,4,5,5,3,1,4,5",
+          "2,5,5,3,1,4,5,4",
+          "2,4, 4, 5, 3, 1,3, 5"
+        ],
+        "explanation": "Core Concept: Forming a meaningful English word from letter-number codes.\nStep-by-Step Solution: Mapping the table codes 5=R, 4=O, 3=I, 2=C, 1=D onto sequence 2,4,5,5,3,1,4,5 produces C-O-R-R-I-D-O-R ('CORRIDOR'), a valid English word.\nOption Check: Option B (2,4,5,5,3,1,4,5) forms CORRIDOR; Options A, C, and D yield nonsensical letter strings."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "When all the digits of the number ‘8372625374895’ are arranged in descending order, what is the number obtained when the\n3rd digit from the right end is subtracted from the 4th digit from the left, after replacement?",
+        "options": [
+          "4",
+          "8",
+          "5",
+          "6"
+        ],
+        "explanation": "Core Concept: Sorting digits in descending order and finding positional difference.\nStep-by-Step Solution: The 13 digits of 8372625374895 arranged in descending order are: 9, 8, 8, 7, 7, 6, 5, 5, 4, 3, 3, 2, 2. The 4th digit from the left is 7, and the 3rd digit from the right is 3. Their difference is 7 − 3 = 4.\nOption Check: 4 matches Option A; 8, 5, and 6 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A man rows 12 km downstream in 3 hours and 6 km upstream in 2 hours. What is the speed of the stream?",
+        "options": [
+          "1 km/h",
+          "0.5 km/h",
+          "2 km/h",
+          "1.5 km/h"
+        ],
+        "explanation": "Core Concept: Boat and stream — Speed of stream = (Downstream speed − Upstream speed) ÷ 2.\nStep-by-Step Solution: Downstream speed = 12 ÷ 3 = 4 km/h. Upstream speed = 6 ÷ 2 = 3 km/h. Speed of stream = (4 − 3) ÷ 2 = 0.5 km/h.\nOption Check: 0.5 km/h matches Option B; 1, 2, and 1.5 km/h do not match the formula."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the missing number: 12 : 441 :: 13 : ?",
+        "options": [
+          "961",
+          "967",
+          "964",
+          "965"
+        ],
+        "explanation": "Core Concept: Digit-reversal and squaring analogy.\nStep-by-Step Solution: Reversing the digits of 12 gives 21, and 21² = 441. Applying the same rule to 13, reversing the digits gives 31, and 31² = 961.\nOption Check: 961 matches Option A; 967, 964, and 965 are not perfect squares."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement:\nSome trees are tall. All tall things are visible.\nConclusions:\nI. Some trees are visible.\nII. All trees are visible.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: Syllogism using 'Some A are B' and 'All B are C' → 'Some A are C'.\nStep-by-Step Solution: Since some trees are tall and all tall things are visible, those trees that are tall must be visible — so Conclusion I ('Some trees are visible') definitely follows. However, we have no information about the remaining trees, so Conclusion II ('All trees are visible') does not follow.\nOption Check: Only I follows matches Option A; Options B, C, and D incorrectly accept II or reject I."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following statement carefully and identify the assumption that follows.\nStatement:\nA school circular states: \"Mobile phones are not allowed inside classrooms.\"\nAssumptions:\nI. Phones distract students.\nII. Students often bring phones to class.",
+        "options": [
+          "Only I is implicit",
+          "Only II is implicit",
+          "Both are implicit",
+          "Neither is implicit"
+        ],
+        "explanation": "Core Concept: Statement and Assumptions — identifying unstated premises behind a rule.\nStep-by-Step Solution: A school bans mobile phones inside classrooms because it assumes phones distract students during class (Assumption I) and that students do bring phones to class, making the rule necessary (Assumption II). Both assumptions are implicit.\nOption Check: Option C ('Both are implicit') is correct; Options A, B, and D omit one or both valid underlying premises."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the next number in the series?\n625, 125, 25, __",
+        "options": [
+          "10",
+          "5",
+          "15",
+          "1"
+        ],
+        "explanation": "Core Concept: Geometric progression with common ratio 1/5 (divide by 5).\nStep-by-Step Solution: 625 ÷ 5 = 125, 125 ÷ 5 = 25, so the next term is 25 ÷ 5 = 5.\nOption Check: 5 matches Option B; 10, 15, and 1 do not continue the ÷5 ratio."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What comes next?\nAZ, BY, CX, DW, ?",
+        "options": [
+          "EV",
+          "FU",
+          "GT",
+          "HS"
+        ],
+        "explanation": "Core Concept: Opposite-letter pair series (first letter +1, second letter −1).\nStep-by-Step Solution: A(1)Z(26), B(2)Y(25), C(3)X(24), D(4)W(23). Advancing the first letter by +1 gives E(5), and moving the second letter by −1 gives V(22), forming EV.\nOption Check: EV matches Option A; FU, GT, and HS come later in the same sequence."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If \"DELHI\" is coded as \"CDKGH\", how is \"MUMBAI\" coded?",
+        "options": [
+          "LTLABH",
+          "LTLAZH",
+          "LULABH",
+          "KTLAAH"
+        ],
+        "explanation": "Core Concept: Letter-shift coding where each letter moves backward by 1 position (−1).\nStep-by-Step Solution: In DELHI → CDKGH: D−1=C, E−1=D, L−1=K, H−1=G, I−1=H. Applying −1 to MUMBAI: M→L, U→T, M→L, B→A, A→Z, I→H gives LTLAZH.\nOption Check: LTLAZH matches Option B; Options A, C, and D miscode A→B, M→U, or M→K."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What comes next?\nAG, BH, CI, ?",
+        "options": [
+          "DJ",
+          "EK",
+          "FL",
+          "GM"
+        ],
+        "explanation": "Core Concept: Two-letter alphabetical series with +1 shift in both positions.\nStep-by-Step Solution: First letters progress A → B → C → D (+1). Second letters progress G → H → I → J (+1). Combining them gives DJ.\nOption Check: DJ matches Option A; EK, FL, and GM are subsequent terms in the same progression."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Complete the series.\n2, 3, 5, 7, ?",
+        "options": [
+          "9",
+          "11",
+          "13",
+          "15"
+        ],
+        "explanation": "Core Concept: Consecutive prime number series.\nStep-by-Step Solution: The given series is 2, 3, 5, 7, ?, which lists consecutive prime numbers. The next prime number after 7 is 11.\nOption Check: Option B (11) is the exact next prime; 9 and 15 are composite, and 13 skips 11."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A rectangular field has a length of 50 meters and a width of 30 meters. What is the length of its diagonal?",
+        "options": [
+          "58m",
+          "56m",
+          "50m",
+          "54m"
+        ],
+        "explanation": "Core Concept: Diagonal of a rectangle = √(length² + width²) by Pythagoras theorem.\nStep-by-Step Solution: Diagonal = √(50² + 30²) = √(2500 + 900) = √3400 ≈ 58.31 m, which rounds to 58 m.\nOption Check: 58 m matches Option A; 56 m, 50 m, and 54 m are significantly less than √3400."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If SMART is coded as UNCTU, how is TRICK coded?",
+        "options": [
+          "UTJDL",
+          "VSKEL",
+          "WKIRT",
+          "XPQYU"
+        ],
+        "explanation": "Core Concept: Positional letter-shift coding (+2, +1, +2, +2, +1).\nStep-by-Step Solution: Comparing SMART to UNCTU: S+2=U, M+1=N, A+2=C, R+2=T, T+1=U. Applying the exact same shifts (+2, +1, +2, +2, +1) to TRICK: T+2=V, R+1=S, I+2=K, C+2=E, K+1=L → VSKEL.\nOption Check: VSKEL matches Option B; UTJDL, WKIRT, and XPQYU do not follow the shift pattern."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the product of all the digits on a calculator keypad (0-9)?",
+        "options": [
+          "0",
+          "326592",
+          "5040",
+          "45360"
+        ],
+        "explanation": "Core Concept: Zero property of multiplication — any product containing 0 equals 0.\nStep-by-Step Solution: A standard calculator keypad contains all digits from 0 to 9: 0 × 1 × 2 × 3 × 4 × 5 × 6 × 7 × 8 × 9 = 0.\nOption Check: 0 matches Option A; 326592, 5040, and 45360 ignore the digit 0."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If BRIDGE is coded as CSJEHF, how is CSJEHF coded?",
+        "options": [
+          "DTKFIG",
+          "DTJFGI",
+          "DSJFGI",
+          "DTKFHI"
+        ],
+        "explanation": "Core Concept: Uniform +1 forward alphabetical shift coding.\nStep-by-Step Solution: In BRIDGE → CSJEHF, every letter advances by +1 (B→C, R→S, I→J, D→E, G→H, E→F). Applying +1 to CSJEHF: C→D, S→T, J→K, E→F, H→I, F→G gives DTKFIG.\nOption Check: DTKFIG matches Option A; Options B, C, and D have errors in the 2nd, 3rd, or last letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If in a code language, MOBILITY is written as NPCJMJUZ, how is EXAMPLE written in that code?",
+        "options": [
+          "FYBNQMF",
+          "EYBNQMF",
+          "FYBNRME",
+          "FZBNQMF"
+        ],
+        "explanation": "Core Concept: Uniform +1 forward letter-shift coding.\nStep-by-Step Solution: In MOBILITY → NPCJMJUZ, each letter moves +1 forward in the alphabet. Applying +1 to EXAMPLE: E→F, X→Y, A→B, M→N, P→Q, L→M, E→F yields FYBNQMF.\nOption Check: FYBNQMF matches Option A; Options B, C, and D miscode the 1st, 2nd, or 5th–7th letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following is not an anagram of the word \"INTEGRAL\"?",
+        "options": [
+          "ALERTING",
+          "RELATING",
+          "TRIANGLE",
+          "LITERAL"
+        ],
+        "explanation": "Core Concept: Anagrams use the exact same letters with the exact same frequencies.\nStep-by-Step Solution: INTEGRAL has 8 letters: {A, E, G, I, L, N, R, T}. ALERTING, RELATING, and TRIANGLE all use these exact 8 letters once. LITERAL has only 7 letters, repeats 'L', and lacks 'G' and 'N', so it is not an anagram.\nOption Check: LITERAL matches Option D; Options A, B, and C are valid anagrams of INTEGRAL."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The Chandrayaan-3 lander, Vikram, used which advanced technology for hazard detection and avoidance during landing?",
+        "options": [
+          "Lander Hazard Detection and Avoidance Camera and Processing Algorithm",
+          "Synthetic Aperture Radar (SAR)",
+          "Laser Doppler Imaging and AI-assisted navigation",
+          "Laser Doppler Velocimeter"
+        ],
+        "explanation": "Core Concept: ISRO Chandrayaan-3 Vikram lander autonomous navigation sensors.\nStep-by-Step Solution: During powered descent, Vikram used the Lander Hazard Detection and Avoidance Camera (LHDAC) paired with onboard processing algorithms to spot boulders and craters and steer to a safe landing site.\nOption Check: Option A accurately names the LHDAC and processing algorithm; SAR and standalone Doppler imaging/velocimeters were not the hazard-avoidance camera system."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The process of \"coral bleaching\" within the Indian Ocean is most directly linked to:",
+        "options": [
+          "Anthropogenically induced sea surface temperature increases",
+          "Increased deep-sea mining",
+          "Increased levels of ocean acidification from river runoff",
+          "The effects of increased Arctic ice melt"
+        ],
+        "explanation": "Core Concept: Marine ecology — primary trigger of mass coral bleaching.\nStep-by-Step Solution: Coral bleaching occurs when abnormally warm sea surface temperatures (driven largely by anthropogenic climate change) stress corals into expelling their symbiotic zooxanthellae algae, turning them white.\nOption Check: Option A identifies rising sea surface temperatures as the direct driver; deep-sea mining, river runoff acidification, and Arctic melt are not the primary direct cause."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The \"Jal Jeevan Mission\" aims to provide functional household tap connections (FHTCs) to all rural households by 2024. Which of the\nfollowing is a key challenge in achieving this ambitious goal?",
+        "options": [
+          "Lack of sufficient funding allocation for the mission.",
+          "Ensuring the long-term sustainability of water sources and the quality of water supplied.",
+          "Limited participation of local communities in the planning and implementation process.",
+          "Absence of a robust monitoring mechanism to track progress."
+        ],
+        "explanation": "Core Concept: Jal Jeevan Mission (Har Ghar Jal) implementation challenges.\nStep-by-Step Solution: Beyond laying pipes for Functional Household Tap Connections (FHTCs), the mission's foremost long-term challenge is source sustainability (preventing groundwater depletion) and maintaining potable water quality.\nOption Check: Option B highlights source sustainability and water quality; funding, community Pani Samitis, and digital dashboards/monitoring are already built into the mission."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is a “mandapa” in traditional Indian temple architecture?",
+        "options": [
+          "Gateway tower",
+          "Outer boundary wall",
+          "Pillared hall for worshippers",
+          "Water tank"
+        ],
+        "explanation": "Core Concept: Elements of traditional Indian (Nagara/Dravida) temple architecture.\nStep-by-Step Solution: A mandapa is a pillared hall or pavilion situated in front of the sanctum (garbhagriha) where devotees gather for prayers, rituals, and cultural performances.\nOption Check: Option C is correct; a gateway tower is a gopuram (A), an outer wall is a prakara (B), and a water tank is a kalyani/pushkarini (D)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which is the largest and most famous monastery in Sikkim, known for its colorful murals and mask dances?",
+        "options": [
+          "Enchey Monastery",
+          "Rumtek Monastery",
+          "Pemayangtse Monastery",
+          "Tashiding Monastery"
+        ],
+        "explanation": "Core Concept: Buddhist monasteries of Sikkim (Indian Art & Culture).\nStep-by-Step Solution: Rumtek Monastery (Dharmachakra Centre), located near Gangtok, is the largest and most famous monastery in Sikkim and the seat of the Karma Kagyu lineage, renowned for its murals and Cham mask dances.\nOption Check: Rumtek Monastery matches Option B; Enchey, Pemayangtse, and Tashiding are smaller historic monasteries in Sikkim."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of these writers won the International Booker Prize in 2021, along with translator Megan McDowell?",
+        "options": [
+          "Olga Tokarczuk",
+          "Jokha Alharthi",
+          "David Diop",
+          "Mariana Enriquez"
+        ],
+        "explanation": "Core Concept: International Booker Prize 2021 laureate.\nStep-by-Step Solution: French-Senegalese author David Diop won the 2021 International Booker Prize for his novel 'At Night All Blood is Black' (note: his actual translator was Anna Moschovakis, whereas Megan McDowell translated shortlisted author Mariana Enriquez).\nOption Check: David Diop matches Option C; Olga Tokarczuk won in 2018, Jokha Alharthi won in 2019, and Mariana Enriquez was shortlisted in 2021."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Who won India’s first gold in athletics at the CWG 2022?",
+        "options": [
+          "Avinash Sable",
+          "Eldhose Paul",
+          "Murali Sreeshankar",
+          "Neeraj Chopra"
+        ],
+        "explanation": "Core Concept: India's athletics performance at the 2022 Birmingham Commonwealth Games.\nStep-by-Step Solution: Eldhose Paul won India's first-ever CWG gold medal in men's triple jump (17.03 m) and India's first athletics gold at CWG 2022, ahead of compatriot Abdulla Aboobacker (silver).\nOption Check: Eldhose Paul matches Option B; Avinash Sable and Murali Sreeshankar won silver medals, and Neeraj Chopra missed CWG 2022 due to injury."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The Subsidiary Alliance system had which of the following conditions for the allied Indian rulers?",
+        "options": [
+          "They were allowed to maintain their own independent armies.",
+          "They had to keep a British Resident in their court.",
+          "They were free to enter into alliances with other Indian rulers without British consent.",
+          "They were not required to pay any revenue to the British."
+        ],
+        "explanation": "Core Concept: Lord Wellesley's Subsidiary Alliance system (1798) in Modern Indian History.\nStep-by-Step Solution: Under the Subsidiary Alliance, an allied Indian ruler had to disband their own army, maintain a British force at their expense, avoid external alliances without British approval, and station a British Resident at their court.\nOption Check: Option B correctly states the British Resident requirement; Options A, C, and D state the exact opposite of the treaty terms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What does the BSA, 2023 provide about secondary evidence (like photocopies or scanned documents)?",
+        "options": [
+          "It is always preferred over primary evidence",
+          "It is admissible only if the original is lost, destroyed, or unavailable for valid reasons",
+          "It must be printed in color only",
+          "It cannot be used in criminal cases"
+        ],
+        "explanation": "Core Concept: Bharatiya Sakshya Adhiniyam (BSA), 2023 — admissibility of secondary evidence.\nStep-by-Step Solution: Under Section 60 of the BSA, 2023 (mirroring Section 65 of the Indian Evidence Act), secondary evidence such as copies or scanned documents is admissible only when the original is lost, destroyed, held by the opposite party, or otherwise unavailable for legally valid reasons.\nOption Check: Option B accurately states the rule; primary evidence always takes precedence (ruling out A), color printing is not required (C), and it is usable in criminal cases too (D)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "computer-static-gk",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following Air Chiefs in India was commissioned into the fighter stream of IAF in Dec 1984?",
+        "options": [
+          "RKS Bhadauria",
+          "AP Singh",
+          "BS Dhanoa",
+          "Vivek Ram Chaudhari"
+        ],
+        "explanation": "Core Concept: Leadership of the Indian Air Force (IAF).\nStep-by-Step Solution: Air Chief Marshal Amar Preet Singh (A. P. Singh), who became Chief of the Air Staff on 30 September 2024, was commissioned into the fighter stream of the IAF on 21 December 1984.\nOption Check: AP Singh matches Option B; RKS Bhadauria (1980), BS Dhanoa (1978), and VR Chaudhari (1982) were commissioned earlier."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which among the following is NOT true about the Harappan culture?",
+        "options": [
+          "They worshipped a male deity called Pashupati.",
+          "Women wore ornaments made of gold, silver, copper, and bronze.",
+          "There is clear evidence for the practice of Sati.",
+          "Wheat and barley were the main crops grown."
+        ],
+        "explanation": "Core Concept: Key archaeological features of the Indus Valley (Harappan) Civilization.\nStep-by-Step Solution: Harappan sites provide evidence of Pashupati (proto-Shiva) worship, gold/silver/copper/bronze ornaments, and wheat and barley cultivation, but there is NO clear evidence of the practice of Sati.\nOption Check: Option C is NOT true and is therefore the right answer; Options A, B, and D are well-established Harappan features."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statements regarding minerals in India.\n1. The Himalayan belt of India consists of copper, zinc, cobalt, and lead.\n2. Most of the building stones, such as granite, marble, and gypsum, are found in Rajasthan.\nWhich of the statement(s) given above is/are CORRECT?",
+        "options": [
+          "1 only",
+          "2 only",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: Mineral belts of India (NCERT Geography).\nStep-by-Step Solution: Statement 1 is correct — the Himalayan belt contains deposits of copper, lead, zinc, cobalt, and tungsten. Statement 2 is also correct — Rajasthan is India's leading source of building stones such as granite, marble, sandstone, and gypsum.\nOption Check: Both 1 and 2 are correct, matching Option C; Options A, B, and D exclude a valid statement."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "With reference to the theory of demographic transition, consider the following statements:\n1. For the initial two state of the demographic cycle, a high fertility rate and death rate would result in high population growth.\n2. In the third stage, both fertility and mortality factors would decline significantly.\n3. The demographic transition theory does not explicitly take into account the migration factor.\n4. Social and cultural factors can greatly affect the population, which can impact what the theory predicts.\nWhich of the statements given above is/are CORRECT?",
+        "options": [
+          "1, 2, and 3 only",
+          "2, 3, and 4 only",
+          "1, 3, and 4 only",
+          "2 and 4 only"
+        ],
+        "explanation": "Core Concept: Demographic Transition Theory — stages and limitations.\nStep-by-Step Solution: Statement 1 is false because high fertility paired with a high death rate (Stage 1) yields low/stable population growth, not high growth. Statements 2 (fertility and mortality both decline significantly in Stage 3), 3 (migration is not explicitly modeled), and 4 (social/cultural factors affect actual outcomes) are correct.\nOption Check: 2, 3, and 4 only matches Option B; Options A and C wrongly include Statement 1, and D omits Statement 3."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which gharana was influenced directly by the dhrupad tradition?",
+        "options": [
+          "Gwalior Gharana",
+          "Agra Gharana",
+          "Jaipur Atroli Gharana",
+          "Rampur Saheswan Gharana"
+        ],
+        "explanation": "Core Concept: Hindustani classical vocal gharanas and their musical lineage.\nStep-by-Step Solution: The Agra Gharana (Rangeela Gharana), traced back to Haji Sujan Khan and Ustad Ghagghe Khuda Baksh, is directly rooted in the Nauhar Bani of the dhrupad-dhamar tradition, reflected in its nom-tom alap and rhythmic laykari.\nOption Check: Agra Gharana matches Option B; Gwalior, Jaipur-Atrauli, and Rampur-Sahaswan developed distinct khayal styles without Agra's direct dhrupad-dhamar foundation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements about basketball rules and skills is/are correct?\n1) A team gaining ball possession must attempt a shot within 24 seconds, or it results in a shot clock violation.\n2) A disqualification foul is awarded only when a player accumulates five personal fouls.\n3) Reverse spin dribble is a defensive maneuver used exclusively for ball interception.",
+        "options": [
+          "Only 1 is Correct",
+          "Only 2 is Correct",
+          "Only 3 is correct",
+          "1, 2 and 3 all are Correct"
+        ],
+        "explanation": "Core Concept: FIBA Basketball rules and offensive/defensive skills.\nStep-by-Step Solution: Statement 1 is correct (FIBA/NBA shot clock is 24 seconds). Statement 2 is false (5 personal fouls in FIBA foul a player out; a disqualifying foul is for flagrant unsportsmanlike conduct). Statement 3 is false (reverse spin dribble is an offensive move to beat a defender, not a defensive interception).\nOption Check: Only 1 is correct matches Option A; Options B, C, and D include false statements."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In the context of medieval Islamic taxation, what did Khums refer to?",
+        "options": [
+          "A tax on agricultural produce",
+          "One-fifth of war booty and hidden wealth",
+          "A levy on trade caravans",
+          "A land revenue assessed annually"
+        ],
+        "explanation": "Core Concept: Taxation system under the Delhi Sultanate / medieval Islamic law.\nStep-by-Step Solution: Khums (literally 'one-fifth') was a tax equal to one-fifth (20%) of war booty (ghanimah), mines, and buried treasure/hidden wealth, traditionally going to the state treasury while soldiers kept four-fifths.\nOption Check: Option B is correct; agricultural land tax was Kharaj (A/D), not Khums."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Where was the Yonex-Sunrise 47th Inter State - Inter Zonal & Junior National Badminton Championships 2024 held?",
+        "options": [
+          "Bhubaneswar, Odisha",
+          "Hyderabad, Telangana",
+          "Lucknow, Uttar Pradesh",
+          "Guwahati, Assam"
+        ],
+        "explanation": "Core Concept: National badminton championships hosted in India in 2024.\nStep-by-Step Solution: The Yonex-Sunrise 47th Inter State – Inter Zonal & Junior National Badminton Championships 2024 was held in November 2024 at the Kalinga Stadium / Odisha Badminton High Performance Centre in Bhubaneswar, Odisha.\nOption Check: Bhubaneswar, Odisha matches Option A; Hyderabad, Lucknow, and Guwahati did not host the 47th Junior Nationals."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What does an alpha particle represent in the process of alpha decay?",
+        "options": [
+          "Hydrogen",
+          "Helium",
+          "Lithium",
+          "Deuterium"
+        ],
+        "explanation": "Core Concept: Nuclear physics — composition of an alpha (α) particle.\nStep-by-Step Solution: During alpha decay, an unstable nucleus emits an alpha particle consisting of 2 protons and 2 neutrons, which is identical to a Helium-4 nucleus (⁴₂He).\nOption Check: Helium matches Option B; Hydrogen (1 proton), Lithium (3 protons), and Deuterium (1 proton, 1 neutron) have different nuclear compositions."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the Blank:\nJhumar is a folk dance of ________.",
+        "options": [
+          "Odisha",
+          "West Bengal",
+          "Jharkhand",
+          "Gujarat"
+        ],
+        "explanation": "Core Concept: Traditional folk dances of Indian states.\nStep-by-Step Solution: Jhumar (Jhumair) is a traditional harvest and festival folk dance of Jharkhand (especially the Chotanagpur plateau region), performed in groups to the beats of mandar and dhol.\nOption Check: Jharkhand matches Option C; Odisha (Odissi/Chhau), West Bengal (Baul/Gambhira), and Gujarat (Garba/Dandiya) are not the primary answer here."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The Logistics Performance Index (LPI) is published by which international organization?",
+        "options": [
+          "World Bank",
+          "IMF",
+          "WTO",
+          "UNCTAD"
+        ],
+        "explanation": "Core Concept: International economic indices and their publishing organizations.\nStep-by-Step Solution: The Logistics Performance Index (LPI), which benchmarks countries on customs efficiency, infrastructure, and trade logistics, is published biennially by the World Bank.\nOption Check: World Bank matches Option A; IMF publishes World Economic Outlook, WTO tracks trade rules, and UNCTAD publishes the World Investment Report."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statements and choose the correct option:\nStatement 1: Income tax and dividends from PSUs are classified as revenue receipts in the government budget.\nStatement 2: Disinvestment in PSUs is also a revenue receipt as it brings income to the government.",
+        "options": [
+          "Only Statement 1 is correct",
+          "Only Statement 2 is correct",
+          "Both Statement 1 and Statement 2 are correct",
+          "Neither Statement 1 nor Statement 2 is correct"
+        ],
+        "explanation": "Core Concept: Government Budget classification — Revenue Receipts vs. Capital Receipts.\nStep-by-Step Solution: Statement 1 is correct: income tax (tax revenue) and PSU dividends (non-tax revenue) are revenue receipts because they neither create a liability nor reduce assets. Statement 2 is false: disinvestment in PSUs reduces government assets, making it a capital receipt.\nOption Check: Only Statement 1 is correct matches Option A; Options B, C, and D misclassify disinvestment."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Alluri Sitarama Raju led the Rampa Rebellion in the 1920s, mobilizing tribal communities against British rule. He primarily operated in\nwhich modern-day Indian state?",
+        "options": [
+          "Odisha",
+          "Madhya Pradesh",
+          "Andhra Pradesh",
+          "Chhattisgarh"
+        ],
+        "explanation": "Core Concept: Tribal uprisings against British rule in Modern Indian History.\nStep-by-Step Solution: Alluri Sitarama Raju led the Rampa Rebellion (Manyam Rebellion, 1922–1924) in the Godavari agency / Eastern Ghats region of present-day Andhra Pradesh against oppressive British forest laws.\nOption Check: Andhra Pradesh matches Option C; Odisha, Madhya Pradesh, and Chhattisgarh were not the main theatre of the Rampa Rebellion."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What was the aim of the Sixth Plan (1980-85)?",
+        "options": [
+          "Defense expansion",
+          "Faster industrialization",
+          "Poverty reduction and modernization",
+          "Export-led growth"
+        ],
+        "explanation": "Core Concept: Objectives of India's Five-Year Plans.\nStep-by-Step Solution: The Sixth Five-Year Plan (1980–85) marked the beginning of economic liberalization and focused primarily on direct poverty eradication ('Garibi Hatao' via IRDP, NREP) and technological modernization.\nOption Check: Poverty reduction and modernization matches Option C; faster industrialization was the 2nd Plan's hallmark, and defense/export-led growth were not the 6th Plan's core theme."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Identify the tribal leader who led the Kol Revolt (1831-1832) in Chotanagpur against British exploitation.",
+        "options": [
+          "Budhu Bhagat mobilized tribal peasantry in Chotanagpur during the Kol uprising.",
+          "Raghunath Mahato initiated a farmers’ revolt against forced taxation.",
+          "Raghoji Bhangre led uprisings in Maharashtra’s hilly terrain against colonial forces.",
+          "Tantiya Tope fought alongside Rani Laxmibai during the 1857 Rebellion."
+        ],
+        "explanation": "Core Concept: Early 19th-century tribal revolts in Chotanagpur.\nStep-by-Step Solution: Budhu Bhagat (along with Joa Bhagat and Madara Mahato) led the Kol Revolt (1831–1832) in the Chotanagpur region against British revenue policies and exploitation by outsiders (dikus).\nOption Check: Option A correctly identifies Budhu Bhagat; Raghunath Mahato led the Chuar Rebellion (1769), Raghoji Bhangre led Koli uprisings in Maharashtra, and Tantiya Tope fought in 1857."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following statements carefully and choose the correct option regarding Assertion (A) and Reason (R).\nAssertion (A): Globalization has led to increased outsourcing of services to India.\nReason (R): India offers high-cost, low-skill services to foreign companies.",
+        "options": [
+          "Both A and R are true and R is the correct explanation of A.",
+          "Both A and R are true but R is not the correct explanation of A.",
+          "A is true but R is false.",
+          "A is false but R is true."
+        ],
+        "explanation": "Core Concept: Impact of Globalization on India's IT and BPO/KPO service sector.\nStep-by-Step Solution: Assertion (A) is true — globalization dramatically expanded business process and IT outsourcing to India. Reason (R) is false — foreign companies outsource to India because it offers cost-effective (low-cost), high-skill English-speaking talent, not high-cost, low-skill services.\nOption Check: 'A is true but R is false' matches Option C; Options A, B, and D misjudge the truth value of A or R."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Solve: √(7 × 447 ÷ 21 + 73 − 26)",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "explanation": "Core Concept: BODMAS order of operations inside a square root.\nStep-by-Step Solution: Evaluate √(7 × 447 ÷ 21 + 73 − 26). First, 7 × 447 ÷ 21 = 447 ÷ 3 = 149. Next, 149 + 73 − 26 = 196. Taking the square root gives √196 = 14.\nOption Check: 14 matches Option A; 15² = 225, 16² = 256, and 17² = 289 do not equal 196."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If the simple interest on a certain sum of money for 4 years at 5% per annum is ₹500, what would be the simple interest on the same sum for 6 years at 7% per annum?",
+        "options": [
+          "₹950",
+          "₹1,000",
+          "₹1,050",
+          "₹1,100"
+        ],
+        "explanation": "Core Concept: Simple Interest formula SI = (P × R × T) ÷ 100.\nStep-by-Step Solution: For 4 years at 5%, SI = 20% of P = ₹500, so P = (500 × 100) ÷ 20 = ₹2,500. For 6 years at 7%, SI = (2500 × 7 × 6) ÷ 100 = 42% of ₹2,500 = ₹1,050.\nOption Check: ₹1,050 matches Option C; Options A, B, and D correspond to ₹950, ₹1,000, and ₹1,100."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Sahil travelled a certain distance by bike at the rate of 25 kmph. And walked back at the rate of 4 kmph. If the whole journey took 5 hours 48 minutes, what was the distance?",
+        "options": [
+          "25 km",
+          "22 km",
+          "20 km",
+          "18 km"
+        ],
+        "explanation": "Core Concept: Total time = (d ÷ v₁) + (d ÷ v₂) for a round trip of one-way distance d.\nStep-by-Step Solution: Total time = 5 hours 48 minutes = 5 + 48/60 = 29/5 hours. Setting up d/25 + d/4 = 29/5 gives (4d + 25d)/100 = 29/5 → 29d/100 = 29/5 → d = 20 km.\nOption Check: 20 km matches Option C; 25, 22, and 18 km yield different total times."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The angles of elevation of the top of a cliff from two points on the ground, 200 m apart, and on opposite sides of the cliff, are 30° and 45°. What is the height of the cliff?",
+        "options": [
+          "100(√3 + 1) m",
+          "200(√3 − 1) m",
+          "100(√3 − 1) m",
+          "200 m"
+        ],
+        "explanation": "Core Concept: Heights and distances — for two points on opposite sides of a cliff of height h, total distance D = h(cot θ₁ + cot θ₂).\nStep-by-Step Solution: Given D = 200 m, θ₁ = 30°, and θ₂ = 45°: 200 = h(cot 30° + cot 45°) = h(√3 + 1). Therefore, h = 200 ÷ (√3 + 1) = 200(√3 − 1) ÷ (3 − 1) = 100(√3 − 1) m.\nOption Check: 100(√3 − 1) m matches Option C; Options A, B, and D do not satisfy the rationalization."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A cuboid has a volume of 350 cm³ and its length is twice its height. If the breadth is 7 cm, find its dimensions.",
+        "options": [
+          "14 cm × 7 cm × 7 cm",
+          "12 cm × 7 cm × 6 cm",
+          "10 cm × 7 cm × 5 cm",
+          "8 cm × 7 cm × 4 cm"
+        ],
+        "explanation": "Core Concept: Volume of a cuboid V = l × b × h.\nStep-by-Step Solution: Given V = 350 cm³, b = 7 cm, and l = 2h. Substituting into V = l × b × h gives (2h) × 7 × h = 350 → 14h² = 350 → h² = 25 → h = 5 cm. Thus l = 2 × 5 = 10 cm, and dimensions are 10 cm × 7 cm × 5 cm.\nOption Check: 10 cm × 7 cm × 5 cm matches Option C; Options A (686), B (504), and D (224) do not equal 350 cm³."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "P starts a business with Rs. 8,000. Q joins after 5 months with Rs. 12,000. If the profit at the end of the year is Rs. 6,800, what is Q's share (approx.)?",
+        "options": [
+          "Rs. 1,173.33",
+          "Rs. 2,173.33",
+          "Rs. 3,173.33",
+          "Rs. 4,173.33"
+        ],
+        "explanation": "Core Concept: Partnership profit is shared in the ratio of (Investment × Time).\nStep-by-Step Solution: P invests ₹8,000 for 12 months → 8,000 × 12 = 96,000. Q joins after 5 months and invests ₹12,000 for 7 months → 12,000 × 7 = 84,000. Profit ratio P : Q = 96 : 84 = 8 : 7. Q's share = (7/15) × ₹6,800 = ₹47,600 ÷ 15 ≈ ₹3,173.33.\nOption Check: ₹3,173.33 matches Option C; Options A, B, and D are off by multiples of ₹1,000."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The sum of the interior angles of a regular polygon is six times the sum of its exterior angles. Determine the number of diagonals in\nthe polygon.",
+        "options": [
+          "67",
+          "77",
+          "59",
+          "97"
+        ],
+        "explanation": "Core Concept: Polygon interior angle sum = (n − 2) × 180°, exterior angle sum = 360°, and number of diagonals = n(n − 3) ÷ 2.\nStep-by-Step Solution: Given (n − 2) × 180° = 6 × 360° → n − 2 = 12 → n = 14 sides. Number of diagonals = 14 × (14 − 3) ÷ 2 = 14 × 11 ÷ 2 = 77.\nOption Check: 77 matches Option B; 67, 59, and 97 cannot equal n(n − 3)/2 for n = 14."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A trader marks his goods 40% above the cost price and gives a discount of 25%. If he gains Rs. 75 on an item, what is the cost price of the item?",
+        "options": [
+          "Rs. 2500",
+          "Rs. 3000",
+          "Rs. 4000",
+          "Rs. 1500"
+        ],
+        "explanation": "Core Concept: Marked Price (MP), Discount, Selling Price (SP), and Profit percentage on Cost Price (CP).\nStep-by-Step Solution: Let CP = 100. Then MP = 140 (+40%). After a 25% discount, SP = 140 × (1 − 0.25) = 105. Net gain = 5% of CP = ₹75 → CP = (75 × 100) ÷ 5 = ₹1,500.\nOption Check: ₹1,500 matches Option D; ₹2,500, ₹3,000, and ₹4,000 would yield gains of ₹125, ₹150, and ₹200."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A plot has an area of 625 m². If a footpath 1 m wide is constructed around it, what is the total area including the footpath?",
+        "options": [
+          "729 m²",
+          "676 m²",
+          "784 m²",
+          "756 m²"
+        ],
+        "explanation": "Core Concept: Area of a square plot with a uniform border of width w around it: outer side = s + 2w.\nStep-by-Step Solution: Side of square plot s = √625 = 25 m. With a 1 m wide footpath all around, outer side = 25 + 2(1) = 27 m. Total area = 27² = 729 m².\nOption Check: 729 m² matches Option A; 676 m² (= 26²) adds the path width on only one side, while 784 and 756 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A bag contains red, blue, and green balls in the ratio 4:5:6. If 6 red balls are removed and 3 green balls are added, the new ratio\nbecomes 2:5:7. How many red balls were originally in the bag?",
+        "options": [
+          "12",
+          "24",
+          "36",
+          "40"
+        ],
+        "explanation": "Core Concept: Solving ratio changes by anchoring the unchanged quantity.\nStep-by-Step Solution: Let original Red, Blue, Green balls be 4x, 5x, 6x. Blue stays unchanged (5 parts in both 4:5:6 and 2:5:7), so the ratio scale remains x. Removing 6 red balls drops red from 4x to 2x → 4x − 6 = 2x → x = 3 (check green: 6(3) + 3 = 21 = 7 × 3). Original red balls = 4x = 4 × 3 = 12.\nOption Check: 12 matches Option A; 24, 36, and 40 fail the ratio condition."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A train covers 3 equal distances at speeds in the ratio 4:5:6. What is the ratio of the average speed over the entire journey to the lowest speed?",
+        "options": [
+          "15:4",
+          "60:17",
+          "45:37",
+          "60:13"
+        ],
+        "explanation": "Core Concept: Harmonic mean for average speed over 3 equal distances: v_avg = 3 ÷ (1/v₁ + 1/v₂ + 1/v₃).\nStep-by-Step Solution: Let speeds be 4, 5, and 6 units. Average speed = 3 ÷ (1/4 + 1/5 + 1/6) = 3 ÷ ((15 + 12 + 10)/60) = 180/37. Ratio of average speed to lowest speed (4) = (180/37) : 4 = 45 : 37.\nOption Check: 45 : 37 matches Option C; Options A, B, and D do not match the harmonic mean ratio."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A reduction of 20% in the price of sugar enables a person to buy 5 kg more for Rs. 200. What is the original price per kg?",
+        "options": [
+          "Rs. 20",
+          "Rs. 10",
+          "Rs. 5",
+          "Rs. 15"
+        ],
+        "explanation": "Core Concept: Percentage price reduction and quantity gain for fixed expenditure.\nStep-by-Step Solution: A 20% reduction on ₹200 saves 20% of 200 = ₹40, which buys the extra 5 kg. Reduced price = ₹40 ÷ 5 = ₹8/kg. Since ₹8 is 80% of the original price, original price = 8 ÷ 0.8 = ₹10/kg.\nOption Check: ₹10 matches Option B; ₹20, ₹5, and ₹15 do not yield a 5 kg increase for ₹200."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The average temperature of a city from Monday to Friday is 40° C. If the temperature on Saturday is 45° C, what will be the average\ntemperature from Monday to Saturday?",
+        "options": [
+          "41.35° C",
+          "42° C",
+          "40.83° C",
+          "41° C"
+        ],
+        "explanation": "Core Concept: Updated average = (Previous sum + New value) ÷ New count.\nStep-by-Step Solution: Sum of temperatures for Monday–Friday (5 days) = 5 × 40°C = 200°C. Adding Saturday's 45°C gives 245°C across 6 days. New average = 245 ÷ 6 = 40.83°C.\nOption Check: 40.83°C matches Option C; 41.35°C and 42°C overestimate the average."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "An online retailer offers a Rs. 150 discounts on an item originally priced at Rs. 1200. What percentage discount is being offered?",
+        "options": [
+          "10.5%",
+          "12.5%",
+          "15.5%",
+          "20.5%"
+        ],
+        "explanation": "Core Concept: Discount % = (Discount ÷ Marked Price) × 100.\nStep-by-Step Solution: Discount % = (150 ÷ 1200) × 100 = (1/8) × 100 = 12.5%.\nOption Check: 12.5% matches Option B; 10.5%, 15.5%, and 20.5% do not equal 1/8."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A shopkeeper marks an article at Rs. 720 and gives a discount of Rs. 144. He earns a profit of Rs. 36. What is the cost price?",
+        "options": [
+          "Rs. 500",
+          "Rs. 520",
+          "Rs. 540",
+          "Rs. 560"
+        ],
+        "explanation": "Core Concept: SP = MP − Discount, and CP = SP − Profit.\nStep-by-Step Solution: SP = ₹720 − ₹144 = ₹576. Since profit is ₹36, CP = ₹576 − ₹36 = ₹540.\nOption Check: ₹540 matches Option C; ₹500, ₹520, and ₹560 yield profits of ₹76, ₹56, and ₹16 instead of ₹36."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A train travels the first 100 km at 50 km/h and the next 100 km at 25 km/h. What is the average speed for the total journey?",
+        "options": [
+          "33.33 km/h",
+          "37.5 km/h",
+          "35 km/h",
+          "40.33 km/h"
+        ],
+        "explanation": "Core Concept: Average speed for two equal distances = (2 × v₁ × v₂) ÷ (v₁ + v₂).\nStep-by-Step Solution: Average speed = (2 × 50 × 25) ÷ (50 + 25) = 2500 ÷ 75 = 100/3 ≈ 33.33 km/h.\nOption Check: 33.33 km/h matches Option A; 37.5 km/h is the arithmetic mean (50 + 25)/2, which is a common trap."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "66 women can do a piece of work in 79 days. Find the number of days required by 6 women to complete 1 / 11th of the work.",
+        "options": [
+          "75",
+          "77",
+          "80",
+          "79"
+        ],
+        "explanation": "Core Concept: Chain rule / MDH formula: (M₁ × D₁) ÷ W₁ = (M₂ × D₂) ÷ W₂.\nStep-by-Step Solution: (66 × 79) ÷ 1 = (6 × D₂) ÷ (1/11) → 66 × 79 = 66 × D₂ → D₂ = 79 days.\nOption Check: 79 matches Option D; 75, 77, and 80 do not satisfy the proportional work relation."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A rectangle has a length that is four times its width. If the perimeter is 100 cm, what is the area of the rectangle?",
+        "options": [
+          "400 cm²",
+          "500 cm²",
+          "540 cm²",
+          "640 cm²"
+        ],
+        "explanation": "Core Concept: Rectangle perimeter P = 2(l + w) and area A = l × w.\nStep-by-Step Solution: Given l = 4w and 2(4w + w) = 100 → 10w = 100 → w = 10 cm, so l = 40 cm. Area = 40 × 10 = 400 cm².\nOption Check: 400 cm² matches Option A; 500, 540, and 640 cm² do not match l = 40, w = 10."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If sinA = 2x/(1 + x²), then what is tanA in terms of x?",
+        "options": [
+          "2x/(1 − x²)",
+          "x",
+          "1/x",
+          "(1 − x²)/(2x)"
+        ],
+        "explanation": "Core Concept: Trigonometric identity sin²A + cos²A = 1 and tan A = sin A ÷ cos A.\nStep-by-Step Solution: Given sin A = 2x/(1 + x²), we get cos A = √(1 − [2x/(1 + x²)]²) = √([(1 − x²)²]/(1 + x²)²) = (1 − x²)/(1 + x²). Therefore, tan A = sin A ÷ cos A = 2x/(1 − x²).\nOption Check: Option A '2x/(1 − x²)' is exact; Options B, C, and D do not match."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A tank contains 120 litres of liquid, 30% of which is alcohol. If 30 litres of this mixture is replaced by another liquid containing 50% alcohol, what is the percentage of alcohol in the resulting solution?",
+        "options": [
+          "34%",
+          "35%",
+          "36%",
+          "37%"
+        ],
+        "explanation": "Core Concept: Replacement in mixtures — track pure alcohol quantity before and after replacement.\nStep-by-Step Solution: Initial alcohol = 30% of 120 = 36 L. Removing 30 L removes 30% of 30 = 9 L alcohol, leaving 27 L alcohol in 90 L. Adding 30 L of 50% alcohol adds 15 L alcohol. Final alcohol = 27 + 15 = 42 L in 120 L → (42 ÷ 120) × 100 = 35%.\nOption Check: 35% matches Option B; 34%, 36%, and 37% are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the radian measure of 270°?",
+        "options": [
+          "3π/2",
+          "π/2",
+          "π/3",
+          "π/4"
+        ],
+        "explanation": "Core Concept: Degree-to-radian conversion: radians = degrees × (π ÷ 180°).\nStep-by-Step Solution: 270° = 270 × (π/180) = 3π/2 radians.\nOption Check: Option A '3π/2' is exact; Options B, C, and D do not equal 3π/2."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If sin x = cos y and cos x = sin y, then x + y equals:",
+        "options": [
+          "45°",
+          "60°",
+          "90°",
+          "180°"
+        ],
+        "explanation": "Core Concept: Complementary angle identities: sin x = cos(90° − x) and cos x = sin(90° − x).\nStep-by-Step Solution: Since sin x = cos y and cos x = sin y, x and y are complementary acute angles, so y = 90° − x, which yields x + y = 90°.\nOption Check: 90° matches Option C; 45°, 60°, and 180° do not satisfy both identities simultaneously."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A triangle with sides 5 cm, 12 cm, and 13 cm has an inradius of 2 cm. What is its area?",
+        "options": [
+          "10 cm²",
+          "20 cm²",
+          "30 cm²",
+          "40 cm²"
+        ],
+        "explanation": "Core Concept: Area of a triangle = r × s (inradius × semi-perimeter), and 5-12-13 is a right-angled triangle.\nStep-by-Step Solution: Semi-perimeter s = (5 + 12 + 13) ÷ 2 = 15 cm. Area = r × s = 2 × 15 = 30 cm² (also verified by (1/2) × 5 × 12 = 30 cm²).\nOption Check: 30 cm² matches Option C; 10, 20, and 40 cm² are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In a circle, there is a chord measuring 20 cm that is located 15 cm away from the center. What is the approximate radius of the circle?",
+        "options": [
+          "10 cm",
+          "18 cm",
+          "20 cm",
+          "25 cm"
+        ],
+        "explanation": "Core Concept: A perpendicular from the center bisects a chord, forming a right triangle with r² = (chord/2)² + d².\nStep-by-Step Solution: Half-chord = 20 ÷ 2 = 10 cm, distance d = 15 cm. Radius r = √(10² + 15²) = √(100 + 225) = √325 ≈ 18.03 cm ≈ 18 cm.\nOption Check: 18 cm matches Option B; 10, 20, and 25 cm are not close to √325."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A tangent is drawn to a circle with a radius of 5 cm. At the point of tangency, what is the angle between the tangent and the radius?",
+        "options": [
+          "45°",
+          "60°",
+          "90°",
+          "180°"
+        ],
+        "explanation": "Core Concept: Circle tangent theorem — the tangent at any point of a circle is perpendicular to the radius through the point of contact.\nStep-by-Step Solution: Regardless of the radius (5 cm), the angle between a tangent and the radius at the point of tangency is always 90°.\nOption Check: 90° matches Option C; 45°, 60°, and 180° violate the tangent-radius theorem."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the passage and answer the questions:\nModern research increasingly underscores the indispensable role of sleep in maintaining cognitive function, emotional stability, and\nphysical health. Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate\nneural and hormonal regulation. During sleep, the brain undergoes vital activities such as memory consolidation, synaptic pruning,\nand the detoxification of metabolic waste. Deprivation or disruption of this process has been conclusively linked to a heightened risk\nof chronic illnesses, including cardiovascular disease, diabetes, and depression.\nEstablishing a consistent sleep routine is pivotal in optimizing the quality and restorative power of sleep. Erratic sleep schedules,\noften exacerbated by artificial lighting and digital device usage, desynchronize the body's circadian rhythms—an internal clock that\ngoverns sleep-wake cycles. This misalignment can lead to a condition known as social jetlag, wherein individuals experience chronic\nfatigue and impaired performance due to conflicts between biological and social time.\nExperts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily, creating a dark and cool sleeping\nenvironment, and disengaging from stimulating activities at least an hour before bedtime. Moreover, while occasional short naps may\nbe beneficial, reliance on irregular napping patterns can further fragment night time sleep and erode circadian stability. Ultimately,\ntreating sleep with the same seriousness accorded to nutrition and exercise is essential for fostering resilience, productivity, and long-\nterm well-being.\nIdentify the correct form of the verb to complete the sentence:\n\"Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate neural and\nhormonal ________.\"",
+        "options": [
+          "regulates",
+          "regulation",
+          "regulating",
+          "regulated"
+        ],
+        "explanation": "Core Concept: Parts of speech — adjectives ('neural and hormonal') must modify a noun.\nStep-by-Step Solution: In the passage sentence '...involving intricate neural and hormonal ___', a noun is required after the coordinate adjectives 'neural and hormonal'. The noun form is 'regulation'.\nOption Check: 'regulation' matches Option B; 'regulates' (verb), 'regulating' (participle), and 'regulated' (past participle) do not fit grammatically as the head noun."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the passage and answer the questions:\nModern research increasingly underscores the indispensable role of sleep in maintaining cognitive function, emotional stability, and\nphysical health. Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate\nneural and hormonal regulation. During sleep, the brain undergoes vital activities such as memory consolidation, synaptic pruning,\nand the detoxification of metabolic waste. Deprivation or disruption of this process has been conclusively linked to a heightened risk\nof chronic illnesses, including cardiovascular disease, diabetes, and depression.\nEstablishing a consistent sleep routine is pivotal in optimizing the quality and restorative power of sleep. Erratic sleep schedules,\noften exacerbated by artificial lighting and digital device usage, desynchronize the body's circadian rhythms—an internal clock that\ngoverns sleep-wake cycles. This misalignment can lead to a condition known as social jetlag, wherein individuals experience chronic\nfatigue and impaired performance due to conflicts between biological and social time.\nExperts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily, creating a dark and cool sleeping\nenvironment, and disengaging from stimulating activities at least an hour before bedtime. Moreover, while occasional short naps may\nbe beneficial, reliance on irregular napping patterns can further fragment night time sleep and erode circadian stability. Ultimately,\ntreating sleep with the same seriousness accorded to nutrition and exercise is essential for fostering resilience, productivity, and long-\nterm well-being.\nChoose the correct relative clause connector:\n\"This misalignment can lead to a condition ___ individuals experience chronic fatigue.\"",
+        "options": [
+          "who",
+          "which",
+          "where",
+          "when"
+        ],
+        "explanation": "Core Concept: Relative adverbs ('where' / 'wherein') introducing a clause modifying an abstract state or condition.\nStep-by-Step Solution: The passage uses 'wherein' ('a condition wherein individuals experience chronic fatigue'). Among the options, 'where' functions equivalently to 'in which / wherein' to describe a condition or situation.\nOption Check: 'where' matches Option C; 'who' refers to people, 'which' lacks a preposition ('in which'), and 'when' refers to time."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the passage and answer the questions:\nModern research increasingly underscores the indispensable role of sleep in maintaining cognitive function, emotional stability, and\nphysical health. Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate\nneural and hormonal regulation. During sleep, the brain undergoes vital activities such as memory consolidation, synaptic pruning,\nand the detoxification of metabolic waste. Deprivation or disruption of this process has been conclusively linked to a heightened risk\nof chronic illnesses, including cardiovascular disease, diabetes, and depression.\nEstablishing a consistent sleep routine is pivotal in optimizing the quality and restorative power of sleep. Erratic sleep schedules,\noften exacerbated by artificial lighting and digital device usage, desynchronize the body's circadian rhythms—an internal clock that\ngoverns sleep-wake cycles. This misalignment can lead to a condition known as social jetlag, wherein individuals experience chronic\nfatigue and impaired performance due to conflicts between biological and social time.\nExperts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily, creating a dark and cool sleeping\nenvironment, and disengaging from stimulating activities at least an hour before bedtime. Moreover, while occasional short naps may\nbe beneficial, reliance on irregular napping patterns can further fragment night time sleep and erode circadian stability. Ultimately,\ntreating sleep with the same seriousness accorded to nutrition and exercise is essential for fostering resilience, productivity, and long-\nterm well-being.\nWhat does \"synaptic pruning\" most likely refer to in the context of sleep?",
+        "options": [
+          "Growing new brain cells",
+          "Strengthening all neural connections",
+          "Removing unnecessary brain connections",
+          "Halting brain activity completely"
+        ],
+        "explanation": "Core Concept: Contextual vocabulary inference from a scientific reading passage.\nStep-by-Step Solution: 'Pruning' means trimming away excess or unneeded parts. In neuroscience and sleep research, 'synaptic pruning' refers to the brain eliminating weak or unnecessary synaptic connections to optimize efficiency.\nOption Check: Option C accurately defines synaptic pruning; Options A, B, and D contradict the meaning of 'pruning'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the passage and answer the questions:\nModern research increasingly underscores the indispensable role of sleep in maintaining cognitive function, emotional stability, and\nphysical health. Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate\nneural and hormonal regulation. During sleep, the brain undergoes vital activities such as memory consolidation, synaptic pruning,\nand the detoxification of metabolic waste. Deprivation or disruption of this process has been conclusively linked to a heightened risk\nof chronic illnesses, including cardiovascular disease, diabetes, and depression.\nEstablishing a consistent sleep routine is pivotal in optimizing the quality and restorative power of sleep. Erratic sleep schedules,\noften exacerbated by artificial lighting and digital device usage, desynchronize the body's circadian rhythms—an internal clock that\ngoverns sleep-wake cycles. This misalignment can lead to a condition known as social jetlag, wherein individuals experience chronic\nfatigue and impaired performance due to conflicts between biological and social time.\nExperts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily, creating a dark and cool sleeping\nenvironment, and disengaging from stimulating activities at least an hour before bedtime. Moreover, while occasional short naps may\nbe beneficial, reliance on irregular napping patterns can further fragment night time sleep and erode circadian stability. Ultimately,\ntreating sleep with the same seriousness accorded to nutrition and exercise is essential for fostering resilience, productivity, and long-\nterm well-being.\nWhat is the meaning of \"desynchronize” as used in the passage?",
+        "options": [
+          "To align with a schedule",
+          "To disrupt coordination",
+          "To improve timing",
+          "To duplicate patterns"
+        ],
+        "explanation": "Core Concept: Word-part analysis ('de-' reversal + 'synchronize' align in time) in passage context.\nStep-by-Step Solution: The passage states that erratic sleep schedules 'desynchronize the body's circadian rhythms', leading to 'misalignment'. Thus 'desynchronize' means to disrupt coordination or alignment.\nOption Check: Option B ('To disrupt coordination') is exact; Options A, C, and D mean the opposite or something unrelated."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the passage and answer the questions:\nModern research increasingly underscores the indispensable role of sleep in maintaining cognitive function, emotional stability, and\nphysical health. Sleep is not a passive state of rest but an active, meticulously orchestrated biological process involving intricate\nneural and hormonal regulation. During sleep, the brain undergoes vital activities such as memory consolidation, synaptic pruning,\nand the detoxification of metabolic waste. Deprivation or disruption of this process has been conclusively linked to a heightened risk\nof chronic illnesses, including cardiovascular disease, diabetes, and depression.\nEstablishing a consistent sleep routine is pivotal in optimizing the quality and restorative power of sleep. Erratic sleep schedules,\noften exacerbated by artificial lighting and digital device usage, desynchronize the body's circadian rhythms—an internal clock that\ngoverns sleep-wake cycles. This misalignment can lead to a condition known as social jetlag, wherein individuals experience chronic\nfatigue and impaired performance due to conflicts between biological and social time.\nExperts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily, creating a dark and cool sleeping\nenvironment, and disengaging from stimulating activities at least an hour before bedtime. Moreover, while occasional short naps may\nbe beneficial, reliance on irregular napping patterns can further fragment night time sleep and erode circadian stability. Ultimately,\ntreating sleep with the same seriousness accorded to nutrition and exercise is essential for fostering resilience, productivity, and long-\nterm well-being.\nAccording to the passage, what is a recommended practice to enhance sleep quality?",
+        "options": [
+          "Taking long naps throughout the day",
+          "Using digital devices right before bed",
+          "Maintaining consistent sleeping and waking times",
+          "Sleeping at random times depending on tiredness"
+        ],
+        "explanation": "Core Concept: Direct factual detail retrieval from a reading comprehension passage.\nStep-by-Step Solution: Paragraph 3 explicitly states: 'Experts advocate for the cultivation of disciplined habits: retiring and rising at the same times daily...'\nOption Check: Option C matches the passage directly; Options A, B, and D are all listed in the passage as harmful to sleep quality."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the blank with the correctly spelt word.\nTheir explanation was filled with ________, making it hard to discern the truth.",
+        "options": [
+          "obfuscation",
+          "obfusscation",
+          "obfascation",
+          "obfescation"
+        ],
+        "explanation": "Core Concept: Standard English spelling of 'obfuscation' (the action of making something obscure or unclear).\nStep-by-Step Solution: 'Obfuscation' is spelled O-B-F-U-S-C-A-T-I-O-N (single 's', 'u' after 'f').\nOption Check: 'obfuscation' matches Option A; Options B (double 's'), C ('a' instead of 'u'), and D ('e' instead of 'u') are misspelled."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Complete the collocation by choosing a suitable word to fill in the blank.\nAlthough the candidate lacked the conventional qualifications, she managed to secure the prestigious internship after her mentor discreetly ________ within the organization.",
+        "options": [
+          "call it a day",
+          "to the point",
+          "in the long term",
+          "pulled a few strings"
+        ],
+        "explanation": "Core Concept: Idiomatic collocation matching sentence context.\nStep-by-Step Solution: Securing a prestigious internship despite lacking conventional qualifications through a mentor's discreet influence calls for the idiom 'pulled a few strings' (used personal influence behind the scenes).\nOption Check: 'pulled a few strings' matches Option D; 'call it a day' (stop working), 'to the point' (concise), and 'in the long term' (eventually) do not fit grammatically or semantically."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Quell",
+        "options": [
+          "Suppress",
+          "Provoke",
+          "Subdue",
+          "Restrain"
+        ],
+        "explanation": "Core Concept: Antonym of 'quell' (to suppress, subdue, or put an end to).\nStep-by-Step Solution: 'Quell' means to calm or put down (e.g., quell a rebellion). Its direct opposite is 'provoke' (to incite or stir up).\nOption Check: 'Provoke' matches Option B; 'Suppress', 'Subdue', and 'Restrain' are all synonyms of 'quell'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nSitting on the fence",
+        "options": [
+          "Supporting the weaker side",
+          "Remaining undecided",
+          "Taking immediate action",
+          "Speaking openly"
+        ],
+        "explanation": "Core Concept: Standard English idiom meaning.\nStep-by-Step Solution: 'Sitting on the fence' means remaining neutral or undecided and avoiding choosing between two sides or options.\nOption Check: 'Remaining undecided' matches Option B; Options A, C, and D describe taking a stand or acting immediately."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nMake a clean breast of it",
+        "options": [
+          "To admit something honestly",
+          "To run away quickly",
+          "To change sides",
+          "To start a new job"
+        ],
+        "explanation": "Core Concept: Standard English idiom meaning.\nStep-by-Step Solution: 'Make a clean breast of it' means to confess fully and honestly about something wrong or secret.\nOption Check: 'To admit something honestly' matches Option A; Options B, C, and D are unrelated."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nRising to the occasion",
+        "options": [
+          "Performing exceptionally under pressure",
+          "Evading failure with excuses",
+          "Taking advantage of a mistake",
+          "Over-preparing for a situation"
+        ],
+        "explanation": "Core Concept: Standard English idiom meaning.\nStep-by-Step Solution: 'Rising to the occasion' means performing exceptionally well and meeting the challenge when faced with a demanding or high-pressure situation.\nOption Check: 'Performing exceptionally under pressure' matches Option A; Options B, C, and D distort or contradict the idiom."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of these is the correct spelling of a concept describing moral independence?",
+        "options": [
+          "Autarky",
+          "Autarke",
+          "Autarcky",
+          "Autarchey"
+        ],
+        "explanation": "Core Concept: Exact spelling of 'autarky' (self-sufficiency / moral or economic independence).\nStep-by-Step Solution: Derived from Greek 'autarkeia', the correct English spelling is A-U-T-A-R-K-Y.\nOption Check: 'Autarky' matches Option A; 'Autarke', 'Autarcky', and 'Autarchey' are invalid spellings."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Spot the correct spelling of a schizotypal personality adj.",
+        "options": [
+          "Schizotipal",
+          "Schizotypal",
+          "Schizotypical",
+          "Schitzotypal"
+        ],
+        "explanation": "Core Concept: Exact spelling of the clinical psychology adjective 'schizotypal'.\nStep-by-Step Solution: Formed from 'schizo-' + 'typal', the correct spelling is S-C-H-I-Z-O-T-Y-P-A-L.\nOption Check: 'Schizotypal' matches Option B; Options A ('i' for 'y'), C ('typical'), and D ('schitzo') are misspelled."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A person who is fond of luxury and indulgence in sensual pleasures '.",
+        "options": [
+          "Stoic",
+          "Aesthete",
+          "Ascetic",
+          "Sybarite"
+        ],
+        "explanation": "Core Concept: One-word substitution for a luxury-loving pleasure seeker.\nStep-by-Step Solution: A 'sybarite' is a person self-indulgently fond of sensuous luxury and pleasure (named after ancient Greek Sybaris).\nOption Check: 'Sybarite' matches Option D; a Stoic endures hardship calmly, an Aesthete appreciates beauty/art, and an Ascetic practices severe self-denial."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: A substance that induces insensitivity to pain",
+        "options": [
+          "Sedative",
+          "Analgesic",
+          "Stimulant",
+          "Tranquilizer"
+        ],
+        "explanation": "Core Concept: Medical one-word substitution.\nStep-by-Step Solution: An 'analgesic' (from Greek an- 'without' + algesis 'pain') is a medication or substance that relieves pain or induces insensitivity to pain without loss of consciousness.\nOption Check: 'Analgesic' matches Option B; Sedative and Tranquilizer induce calm/sleep, and a Stimulant increases alertness."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nSeveral of the evidences (1)/ presented during the hearing (2)/ were considered circumstantial at best (3)/ and irrelevant at worst.\n(4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Uncountable nouns do not take plural '-s' or 'several of the + plural'.\nStep-by-Step Solution: 'Evidence' is an uncountable noun in standard English and cannot be pluralized as 'evidences'. Part (1) should be corrected to 'Several pieces of evidence' or 'Much of the evidence'.\nOption Check: Part (1) contains the error, matching Option A; Parts (2), (3), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nThey had instructed us to prioritize systemic reforms.",
+        "options": [
+          "We were instructed by them to prioritize systemic reforms.",
+          "We have been instructed by them to prioritize systemic reforms.",
+          "We are being instructed by them to prioritize systemic reforms.",
+          "We had been instructed by them to prioritize systemic reforms."
+        ],
+        "explanation": "Core Concept: Active to Passive transformation in Past Perfect tense: 'had + V3' → 'had been + V3'.\nStep-by-Step Solution: Active: 'They (S) had instructed (V) us (O) to prioritize systemic reforms.' Moving the object 'us' to subject 'We' and converting 'had instructed' to 'had been instructed' yields: 'We had been instructed by them to prioritize systemic reforms.'\nOption Check: Option D preserves Past Perfect passive; Options A (Simple Past), B (Present Perfect), and C (Present Continuous) change the tense."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe professor's dispatch of the rebuttal was swift and unyielding.",
+        "options": [
+          "The war correspondent filed a dispatch from the front lines.",
+          "The diplomat's dispatch was firm but delayed.",
+          "The minister's dispatch of aid drew criticism.",
+          "The editor hailed the dispatch of bureaucratic red tape."
+        ],
+        "explanation": "Core Concept: Homonyms — same spelling and pronunciation, different meanings.\nStep-by-Step Solution: In the stem ('dispatch of the rebuttal was swift'), 'dispatch' means promptness/efficiency in dealing with something. In Option A ('filed a dispatch from the front lines'), 'dispatch' is a homonym meaning an official news report or written message.\nOption Check: Option A uses the distinct 'news report' meaning; Options B, C, and D use 'dispatch' in the same sense of sending off/handling promptly."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe suggestion that the vote had been manipulated was vehemently denied.",
+        "options": [
+          "The vote denied the manipulation of the suggestion.",
+          "Someone denied manipulating the vote.",
+          "It was denied that the vote had been manipulated.",
+          "It was denied that someone manipulated the vote suggestion."
+        ],
+        "explanation": "Core Concept: Transforming an impersonal passive reporting clause while preserving meaning.\nStep-by-Step Solution: The given sentence 'The suggestion that the vote had been manipulated was vehemently denied' reports a denial without a named agent. Among the choices, Option C ('It was denied that the vote had been manipulated') preserves the original factual proposition (note: it restructures the clause using dummy-'it' rather than a true active agent).\nOption Check: Option C is the official key; Option A makes 'the vote' the subject (nonsensical), Option B alters the meaning to someone confessing/denying personal manipulation, and Option D is ungrammatical ('vote suggestion')."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe suggested that we should to leave early.",
+        "options": [
+          "should leave early",
+          "will leave early",
+          "must to leave early",
+          "would leave early"
+        ],
+        "explanation": "Core Concept: Modal auxiliary verbs ('should', 'must', 'will', 'would') are followed by the bare infinitive (without 'to').\nStep-by-Step Solution: 'should to leave' is ungrammatical because 'to' cannot follow the modal 'should'. Replacing it with 'should leave early' fixes the error and matches the past-tense reporting verb 'suggested'.\nOption Check: 'should leave early' matches Option A; 'will' mismatches past tense, 'must to' repeats the same error, and 'would' alters the advisory tone of 'suggested'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option for the Direct Speech conversion of the sentence below.\nThe lecturer argued that, given sufficient entropic isolation, the reaction rate could asymptotically approach zero.",
+        "options": [
+          "The lecturer said, \"Given sufficient entropic isolation, the reaction rate could asymptotically approach zero.\"",
+          "The lecturer said, \"If sufficient entropic isolation was given, the reaction rate will asymptotically approach zero.\"",
+          "The lecturer said, \"Given sufficient entropic isolation, the reaction rate can asymptotically approach zero.\"",
+          "The lecturer said, \"If the reaction rate approached zero, it must have had sufficient entropic isolation.\""
+        ],
+        "explanation": "Core Concept: Indirect to Direct Speech conversion — modals like 'could' expressing theoretical/conditional possibility remain unchanged.\nStep-by-Step Solution: Removing 'that' and restoring quotation marks with the reporting verb 'said' yields: 'The lecturer said, \"Given sufficient entropic isolation, the reaction rate could asymptotically approach zero.\"' Retaining 'could' preserves the tentative scientific modality.\nOption Check: Option A is exact; Option B mismatches tense ('was... will'), Option C shifts 'could' to 'can' (altering modality), and Option D reverses the logical implication."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nFather said, “Don’t speak loudly.”",
+        "options": [
+          "Father said don’t speak loudly.",
+          "Father told me not to speak loudly.",
+          "Father asked not to speak loudly.",
+          "Father said to me not speaking loudly."
+        ],
+        "explanation": "Core Concept: Direct to Indirect Speech for negative imperatives: 'Don't + V1' → 'told/asked + object + not to + V1'.\nStep-by-Step Solution: 'Father said, \"Don't speak loudly.\"' converts by introducing an implied object ('me') and changing 'Don't speak' to 'not to speak': 'Father told me not to speak loudly.'\nOption Check: Option B follows the exact negative-imperative rule; Options A, C, and D omit the object or use faulty infinitive/gerund syntax."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage:\n1. The team identified the core issues that needed to be addressed.\n2. Solutions were proposed to resolve these issues.\n3. A report was compiled to outline the findings.\n4. The team implemented the solutions based on priority.",
+        "options": [
+          "3-1-2-4",
+          "1-2-4-3",
+          "4-1-3-2",
+          "2-3-4-1"
+        ],
+        "explanation": "Core Concept: Chronological workflow ordering in para-jumbles.\nStep-by-Step Solution: A logical project sequence moves from identifying core issues (1) → proposing solutions for 'these issues' (2) → implementing 'the solutions' (4) → compiling a report outlining the findings (3), giving 1-2-4-3.\nOption Check: 1-2-4-3 matches Option B; Options A, C, and D break the cause-effect pronoun chain ('core issues' → 'these issues' → 'the solutions')."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. The process involves a specific set of tools and commands that allow for the manipulation and tracking of changes.\n2. Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later.\n3. This is especially useful in software development, where multiple programmers can work on the same codebase simultaneously\nwithout conflict.\n4. By using version control, a project can maintain a complete history of its development, allowing for easy rollback and collaboration.",
+        "options": [
+          "2,4,1,3",
+          "2,1,4,3",
+          "1,2, 3,4",
+          "4,1,2,3"
+        ],
+        "explanation": "Core Concept: Topic-sentence identification and general-to-specific flow in para-jumbles.\nStep-by-Step Solution: Sentence 2 introduces and defines 'Version control'. Sentence 4 expands on its core benefit ('By using version control...'). Sentence 1 explains how 'The process' works using tools and commands. Sentence 3 ('This is especially useful in software development...') gives the concrete application, forming 2, 4, 1, 3.\nOption Check: 2, 4, 1, 3 matches Option A; Options C and D lack an opening definition, and Option B places the mechanism before the general overview."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-26-shift-2-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-26",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage.\n1. This can be achieved through regular reading and practice.\n2. Improving vocabulary is essential for effective writing.\n3. A wide vocabulary allows for greater precision and nuance.\n4. It also enhances comprehension of complex texts.",
+        "options": [
+          "2-1-3-4",
+          "2-4-1-3",
+          "4-3-2-1",
+          "2-3-4-1"
+        ],
+        "explanation": "Core Concept: Opening thesis followed by supporting benefits and concluding method.\nStep-by-Step Solution: Sentence 2 states the thesis ('Improving vocabulary is essential...'). Sentence 3 explains the first benefit ('A wide vocabulary allows...'). Sentence 4 adds a second benefit ('It also enhances...'). Sentence 1 concludes with how to do it ('This can be achieved through regular reading...'), giving 2-3-4-1.\nOption Check: 2-3-4-1 matches Option D; Options A, B, and C break the 'allows...' → 'It also enhances...' link."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

@@ -1,0 +1,2692 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-17-shift-2-hi",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (17 Sep 2025, Shift 2) - English",
+  "title_hi": "SSC CGL Tier 1 (17 Sep 2025, Shift 2) - Hindi",
+  "total_questions": 99,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-17",
+  "exam_shift_label": "Shift 2 (12:30 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगर प्रत्येक अक्षर को उसके स्थान के अनुसार उलटा कोड किया जाए (Z=1, Y=2,...A=26), तो ROAD क्या होगा?",
+        "options": [
+          "10, 12, 25, 23",
+          "9, 12, 25, 23",
+          "9, 13, 25, 23",
+          "9, 12, 26, 23"
+        ],
+        "explanation": "मुख्य अवधारणा: विपरीत वर्णमाला स्थान कोडिंग, जहाँ प्रत्येक अक्षर का मान 27 − (सामान्य क्रम) होता है।\nचरण-दर-चरण हल: R, O, A, D के सामान्य क्रम क्रमशः 18, 15, 1, 4 हैं। इन्हें 27 से घटाने पर R = 9, O = 12, A = 26, D = 23 प्राप्त होता है, अतः ROAD = 9, 12, 26, 23।\nविकल्प जाँच: विकल्प D सही उत्तर है; अन्य विकल्पों में अक्षरों के कूट गलत हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "वह पता चुनें जो नीचे दिए गए पते के बिल्कुल समान हो।\nA-5, Lotus Enclave, Patliputra Colony, Patna, Bihar - 800013",
+        "options": [
+          "A-5, Lotus Enclave, Patliputra Colony, Patna, Biharr - 800013",
+          "A-5, Lotus Enclave, Patliputra Colony, Patna, Bihar - 800013",
+          "A5, Lotus Enclave, Patliputra Colony, Patna, Bihar - 800013",
+          "A-5, Lotus Enclave, Patliputra Colonny, Patna, Bihar - 800013"
+        ],
+        "explanation": "मुख्य अवधारणा: दिए गए पते का अक्षर-दर-अक्षर सटीक मिलान।\nचरण-दर-चरण हल: मूल पता 'A-5, Lotus Enclave, Patliputra Colony, Patna, Bihar - 800013' की तुलना प्रत्येक विकल्प से करने पर केवल विकल्प B पूरी तरह समान है।\nविकल्प जाँच: विकल्प B सटीक मिलान है; विकल्प A में 'Biharr', विकल्प C में 'A5' तथा विकल्प D में 'Colonny' में त्रुटियाँ हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन करें जो निम्नलिखित श्रृंखला में प्रश्न चिह्न (?) को प्रतिस्थापित कर सके।\nDAC, GWH, JSM, MOR, ?",
+        "options": [
+          "PKW",
+          "QKV",
+          "PWK",
+          "PJV"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षर-श्रृंखला में प्रत्येक स्थान के अक्षर पर अलग-अलग नियत अंतर का नियम।\nचरण-दर-चरण हल: पहला अक्षर +3: D → G → J → M → P; दूसरा अक्षर −4: A → W → S → O → K; तीसरा अक्षर +5: C → H → M → R → W। इस प्रकार अगला पद PKW होगा।\nविकल्प जाँच: विकल्प A (PKW) सही है; शेष विकल्प इस क्रम का पालन नहीं करते।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन करें जो निम्नलिखित श्रृंखला में प्रश्न चिह्न (?) को प्रतिस्थापित कर सके:\nDAPR, FESU, HIVX, JMYA ?",
+        "options": [
+          "ZBCX",
+          "QCTR",
+          "PYSB",
+          "LQBD"
+        ],
+        "explanation": "मुख्य अवधारणा: चार-अक्षरीय समूहों में प्रत्येक स्थान के अनुसार वर्णमाला क्रम वृद्धि।\nचरण-दर-चरण हल: पहला अक्षर +2: D → F → H → J → L; तीसरा अक्षर +3: P → S → V → Y → B; चौथा अक्षर +3: R → U → X → A → D। इससे L_BD रूप निश्चित होता है।\nविकल्प जाँच: केवल विकल्प D (LOBD) इस पैटर्न से मेल खाता है; अन्य सभी विकल्प गलत हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "समीकरण को सही करने के लिए दो चिह्नों को आपस में बदलकर सही करें।\n30 − 12 ÷ 3 × 2 + 4 = 122",
+        "options": [
+          "÷ और −",
+          "− और ×",
+          "× और +",
+          "÷ और +"
+        ],
+        "explanation": "मुख्य अवधारणा: चिह्नों के परस्पर परिवर्तन के बाद BODMAS नियम का प्रयोग।\nचरण-दर-चरण हल: मूल समीकरण 30 − 12 ÷ 3 × 2 + 4 = 122 में − और × को आपस में बदलने पर: 30 × 12 ÷ 3 − 2 + 4 = 30 × 4 − 2 + 4 = 120 − 2 + 4 = 122 प्राप्त होता है।\nविकल्प जाँच: विकल्प B (− और ×) समीकरण को संतुष्ट करता है; अन्य विकल्पों से 122 नहीं आता।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "X, Y की पुत्री है। Y, Z का पुत्र है। W, Z की पत्नी है। W का X से क्या संबंध है?",
+        "options": [
+          "माँ",
+          "दादी",
+          "चाची",
+          "बहन"
+        ],
+        "explanation": "मुख्य अवधारणा: वंश-वृक्ष (Family Tree) के माध्यम से रक्त संबंध निर्धारित करना।\nचरण-दर-चरण हल: Y, Z का पुत्र है और W, Z की पत्नी है, अतः W, Y की माँ है। चूँकि X, Y की पुत्री है, इसलिए W, X की दादी हुई।\nविकल्प जाँच: विकल्प B (दादी) सही है; माँ, चाची और बहन इस संबंध के अनुरूप नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "लुप्त पद ज्ञात करें: 7, 22, 89, ______, 2677, 18740",
+        "options": [
+          "446",
+          "436",
+          "448",
+          "457"
+        ],
+        "explanation": "मुख्य अवधारणा: बढ़ते गुणज के साथ नियत जोड़ (×n + 1) पर आधारित संख्या श्रृंखला।\nचरण-दर-चरण हल: 7 × 3 + 1 = 22; 22 × 4 + 1 = 89; 89 × 5 + 1 = 446। जाँच: 446 × 6 + 1 = 2677 और 2677 × 7 + 1 = 18740।\nविकल्प जाँच: विकल्प A (446) सही है; अन्य विकल्प आगे के पदों को संतुष्ट नहीं करते।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "विषम चुनें:",
+        "options": [
+          "6 # 2 = 12",
+          "5 # 3 = 15",
+          "4 # 4 = 16",
+          "7 # 1 = 21"
+        ],
+        "explanation": "मुख्य अवधारणा: संख्या युग्मों में समान गणितीय संबंध (# = गुणन) से भिन्न विकल्प की पहचान।\nचरण-दर-चरण हल: पैटर्न a # b = a × b के अनुसार पहले तीन विकल्प सीधे गुणनफल दर्शाते हैं (6 × 2 = 12, 5 × 3 = 15, 4 × 4 = 16), जबकि 7 # 1 = 21 में 7 × 1 = 7 होना चाहिए था, 21 नहीं।\nविकल्प जाँच: विकल्प D (7#1=21) विषम है; शेष विकल्प गुणन नियम के अनुरूप हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निर्देश: इस कथन के मान्य होने के लिए आवश्यक मान्यताओं की पहचान कीजिए, फिर सही विकल्प चुनिए।\nकथन: गुरुत्वाकर्षण तरंगों की खोज ने आइंस्टीन के सामान्य सापेक्षता सिद्धांत के लिए मजबूत प्रमाण प्रदान किए हैं, लेकिन यह ब्रह्मांड की सबसे चरम घटनाओं, जैसे ब्लैक होल और न्यूट्रॉन तारों को समझने की नई संभावनाओं को भी खोलती है।\nमान्यताएँ:\nI. गुरुत्वाकर्षण तरंगें ब्रह्मांड की प्रकृति के बारे में नई अंतर्दृष्टि प्रदान करती हैं।\nII. गुरुत्वाकर्षण तरंगों की खोज से आइंस्टीन का सामान्य सापेक्षता सिद्धांत निर्णायक रूप से सिद्ध हो गया है।\nIII. गुरुत्वाकर्षण तरंगों के अध्ययन से खगोल भौतिकी में नई सफलताएँ प्राप्त होंगी।",
+        "options": [
+          "केवल I और II निहित हैं",
+          "केवल I और III निहित हैं",
+          "केवल I निहित है",
+          "सभी I, II और III निहित हैं"
+        ],
+        "explanation": "मुख्य अवधारणा: दिए गए कथन में निहित मान्यताओं की पहचान करना।\nचरण-दर-चरण हल: कथन में स्पष्ट है कि गुरुत्वाकर्षण तरंगें ब्रह्मांड की चरम घटनाओं को समझने की नई संभावनाएँ खोलती हैं (मान्यता I) और आइंस्टीन के सामान्य सापेक्षता सिद्धांत के लिए मजबूत प्रमाण देती हैं (आधिकारिक कुंजी के अनुसार मान्यता II निहित है)। मान्यता III भविष्य की निश्चित भविष्यवाणी करती है जो कथन में निहित नहीं है।\nविकल्प जाँच: विकल्प A (केवल I और II निहित हैं) सही है; अन्य विकल्प III को शामिल करते हैं या II को छोड़ देते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित कथन को ध्यानपूर्वक पढ़ें और निष्कर्ष निकालें।\nकथन: इस वर्ष शिक्षण पदों के लिए कम लोगों ने आवेदन किया।\nनिष्कर्ष:\nI. शिक्षण की लोकप्रियता कम हो रही है।\nII. आवेदक बेहतर वेतन वाली नौकरियों की तलाश में हो सकते हैं।",
+        "options": [
+          "केवल निष्कर्ष I अनुसरण करता है",
+          "केवल निष्कर्ष II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ],
+        "explanation": "मुख्य अवधारणा: कथन में दिए गए तथ्य से तार्किक निष्कर्ष निकालना।\nचरण-दर-चरण हल: शिक्षण पदों के लिए आवेदन कम होने से यह निष्कर्ष निकलता है कि शिक्षण की लोकप्रियता घट रही है (निष्कर्ष I) तथा संभवतः आवेदक बेहतर वेतन वाली नौकरियों की ओर जा रहे हैं (निष्कर्ष II में 'हो सकते हैं' संभावना दर्शाता है)।\nविकल्प जाँच: विकल्प C (I और II दोनों अनुसरण करते हैं) सही है; अन्य विकल्प अधूरे हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए अक्षर परिवर्तन पैटर्न के आधार पर सादृश्य को सर्वोत्तम रूप से पूरा करने वाले अक्षरों का समूह ज्ञात कीजिए।\nCIRCLE : DJSFMD :: SQUARE : ?",
+        "options": [
+          "YTUBN",
+          "TRVDSD",
+          "CVBGF",
+          "QWERTY"
+        ],
+        "explanation": "मुख्य अवधारणा: स्थान-आधारित अक्षर परिवर्तन सादृश्य।\nचरण-दर-चरण हल: CIRCLE से DJSFMD में क्रमशः (+1, +1, +1, +3, +1, −1) का नियम लागू होता है। यही नियम SQUARE पर लगाने पर: S+1=T, Q+1=R, U+1=V, A+3=D, R+1=S, E−1=D → TRVDSD प्राप्त होता है।\nविकल्प जाँच: विकल्प B (TRVDSD) सही है; अन्य विकल्प इस पैटर्न से मेल नहीं खाते।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित कथन को ध्यानपूर्वक पढ़ें और निष्कर्ष निकालें।\nकथन: सभी पौधे जीवित प्राणी हैं। कुछ जीवित प्राणी जानवर हैं।\nनिष्कर्ष:\nI. कुछ पौधे जानवर हैं।\nII. सभी जानवर पौधे हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ],
+        "explanation": "मुख्य अवधारणा: न्याय-निगमन (Syllogism) में वेन आरेख का प्रयोग।\nचरण-दर-चरण हल: सभी पौधे जीवित प्राणियों के अंतर्गत आते हैं और कुछ जीवित प्राणी जानवर हैं। चूँकि जीवित प्राणियों का जो भाग जानवर है वह पौधों से पूरी तरह अलग भी हो सकता है, इसलिए न तो निष्कर्ष I और न ही निष्कर्ष II निश्चित रूप से सत्य है।\nविकल्प जाँच: विकल्प D (न तो I और न ही II अनुसरण करता है) सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अंग्रेजी वर्णमाला श्रृंखला के अनुसार निम्नलिखित शब्द के पहले और चौथे अक्षरों के बीच में आने वाला अक्षर ज्ञात कीजिए।\nCUTE",
+        "options": [
+          "F",
+          "D",
+          "V",
+          "Z"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी वर्णमाला क्रम में दो अक्षरों के मध्य स्थित अक्षर की पहचान।\nचरण-दर-चरण हल: शब्द CUTE का पहला अक्षर C और चौथा अक्षर E है। अंग्रेजी वर्णमाला में C और E के ठीक बीच D आता है।\nविकल्प जाँच: विकल्प B (D) सही है; F, V और Z इनके बीच नहीं आते।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित श्रृंखला को पूरा करें।\nA1, C2, E3, G4, ?",
+        "options": [
+          "J5",
+          "K5",
+          "H5",
+          "I5"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरांकीय श्रृंखला जिसमें अक्षरों और संख्याओं के अलग-अलग क्रम होते हैं।\nचरण-दर-चरण हल: अक्षर +2 से बढ़ते हैं: A → C → E → G → I। संख्याएँ +1 से बढ़ती हैं: 1 → 2 → 3 → 4 → 5। अतः अगला पद I5 होगा।\nविकल्प जाँच: विकल्प D (I5) सही है; J5, K5 और H5 में अक्षर क्रम गलत है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दिए गए विकल्पों में से विषम विकल्प को चुनिए:",
+        "options": [
+          "एकाधिकार",
+          "अल्पाधिकार",
+          "वस्तु-विनिमय",
+          "द्वयाधिकार"
+        ],
+        "explanation": "मुख्य अवधारणा: अर्थशास्त्र वर्गीकरण — बाजार संरचनाएँ बनाम विनिमय प्रणाली।\nचरण-दर-चरण हल: एकाधिकार (Monopoly), अल्पाधिकार (Oligopoly) और द्वयाधिकार (Duopoly) बाजार की संरचनाएँ हैं, जबकि वस्तु-विनिमय (Barter) बिना मुद्रा के वस्तुओं के आदान-प्रदान की प्रणाली है।\nविकल्प जाँच: विकल्प C (वस्तु-विनिमय) विषम है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "किसी विशिष्ट कूट भाषा में, प्रत्येक अक्षर को एक विशिष्ट अंक दिया जाता है। विशिष्ट शब्दों के लिए दिए गए कूटों के आधार पर, उसी तर्क का उपयोग करके लक्ष्य\nशब्द के लिए कूट निर्धारित कीजिए। यदि MOUSE को 45291 और RAT को 786 के रूप में कूटबद्ध किया जाता है, तो STORE को किस प्रकार कूटबद्ध किया\nजाएगा?",
+        "options": [
+          "96571",
+          "97653",
+          "98345",
+          "96278"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रत्यक्ष अक्षर-से-अंक प्रतिस्थापन कोडिंग।\nचरण-दर-चरण हल: MOUSE = 45291 (M=4, O=5, U=2, S=9, E=1) और RAT = 786 (R=7, A=8, T=6) से STORE के अक्षरों के मान रखने पर: S=9, T=6, O=5, R=7, E=1 → 96571।\nविकल्प जाँच: विकल्प A (96571) सही है; अन्य विकल्पों में अंक क्रम गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 4 @ 3 = 19 और 2 @ 5 = 9, तो 5 @ 2 = ?",
+        "options": [
+          "21",
+          "23",
+          "25",
+          "27"
+        ],
+        "explanation": "मुख्य अवधारणा: दिए गए उदाहरणों से गुप्त गणितीय संक्रिया का नियम पहचानना।\nचरण-दर-चरण हल: नियम a @ b = a² + b लागू होता है: 4² + 3 = 19 और 2² + 5 = 9। इसी प्रकार 5 @ 2 = 5² + 2 = 25 + 2 = 27।\nविकल्प जाँच: विकल्प D (27) सही है; 21, 23 और 25 इस नियम से प्राप्त नहीं होते।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक कूट भाषा में, 'FLOW' को 'G#3X' और 'WOLF' को 'X3#G' लिखा जाता है। 'FOWL' को कैसे लिखा जाएगा?",
+        "options": [
+          "G#X3",
+          "XG3#",
+          "G3X#",
+          "X#G3"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रत्यक्ष अक्षर-से-प्रतीक प्रतिस्थापन कोडिंग।\nचरण-दर-चरण हल: FLOW = G#3X और WOLF = X3#G से स्पष्ट है कि F = G, L = #, O = 3, W = X। अतः FOWL का कूट G3X# होगा।\nविकल्प जाँच: विकल्प C सही क्रम दर्शाता है; अन्य विकल्पों में प्रतीकों का स्थान गलत है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 2 $ 2 = 16 और 3 $ 3 = 36, तो 4 $ 4 क्या है?",
+        "options": [
+          "48",
+          "64",
+          "72",
+          "80"
+        ],
+        "explanation": "मुख्य अवधारणा: दिए गए संख्या युग्मों से विशेष संक्रिया ($) का नियम ज्ञात करना।\nचरण-दर-चरण हल: नियम a $ b = (a + b)² है: (2 + 2)² = 16 और (3 + 3)² = 36। अतः 4 $ 4 = (4 + 4)² = 8² = 64।\nविकल्प जाँच: विकल्प B (64) सही उत्तर है; 48, 72 और 80 गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "40 लीटर के एक घोल में अम्ल और पानी का अनुपात 5:3 है। इसे 1:1 करने के लिए कितना पानी मिलाना होगा?",
+        "options": [
+          "5 लीटर",
+          "6 लीटर",
+          "17 लीटर",
+          "10 लीटर"
+        ],
+        "explanation": "मुख्य अवधारणा: मिश्रण में केवल एक घटक (पानी) मिलाने पर अनुपात संतुलन।\nचरण-दर-चरण हल: 40 लीटर घोल में अम्ल : पानी = 5 : 3 है, अतः अम्ल = (5/8) × 40 = 25 लीटर और पानी = 15 लीटर। अनुपात 1 : 1 करने के लिए पानी भी 25 लीटर होना चाहिए, इसलिए मिलाया जाने वाला पानी = 25 − 15 = 10 लीटर।\nविकल्प जाँच: विकल्प D (10 लीटर) सही है; अन्य विकल्पों से अनुपात 1 : 1 नहीं बनता।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "X + Y का अर्थ है X, Y की माँ है, X − Y का अर्थ है X, Y का भाई है, X * Y का अर्थ है X, Y की बहन है। तो A − B + C का क्या अर्थ है?",
+        "options": [
+          "A, C का साला है",
+          "A, C का मामा है",
+          "A, C का भाई है",
+          "A, C का पिता है"
+        ],
+        "explanation": "मुख्य अवधारणा: कूटबद्ध रक्त संबंधों का चरणबद्ध विश्लेषण।\nचरण-दर-चरण हल: A − B का अर्थ है A, B का भाई है। B + C का अर्थ है B, C की माँ है। माँ का भाई मामा होता है, अतः A, C का मामा है।\nविकल्प जाँच: विकल्प B (A, C का मामा है) सही है; साला, भाई और पिता गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 'M' का अर्थ '+', 'N' का अर्थ '−', 'O' का अर्थ '×' और 'P' का अर्थ '÷' है, तो निम्नलिखित व्यंजक का मान क्या है?\n18 P 3 M 5 O 2 = ?",
+        "options": [
+          "16",
+          "22",
+          "28",
+          "8"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरों को गणितीय चिह्नों से बदलकर BODMAS नियम से हल करना।\nचरण-दर-चरण हल: यहाँ P = ÷, M = + और O = × रखने पर: 18 ÷ 3 + 5 × 2 = 6 + 10 = 16 प्राप्त होता है।\nविकल्प जाँच: विकल्प A (16) सही है; 22, 28 और 8 गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 'P' = ×, 'Q' = ÷, 'R' = +, 'S' = −, तो कौन सा समीकरण सही है?",
+        "options": [
+          "18R2P4S2Q1=15",
+          "12P3S4Q2R1=13",
+          "20Q5R2P3S1=9",
+          "30S5R2Q1P3=32"
+        ],
+        "explanation": "मुख्य अवधारणा: कूटबद्ध चिह्नों (P = ×, Q = ÷, R = +, S = −) के साथ BODMAS द्वारा समीकरण जाँचना।\nचरण-दर-चरण हल: विकल्प C में मान रखने पर: 20 ÷ 5 + 2 × 3 − 1 = 4 + 6 − 1 = 9, जो दाएँ पक्ष के बराबर है।\nविकल्प जाँच: विकल्प C सही समीकरण है; अन्य विकल्प संतुलित नहीं होते।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि $ = −, % = ×, # = +, तो 18 % 2 $ 3 # 1 = ?",
+        "options": [
+          "33",
+          "34",
+          "32",
+          "35"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रतीकों का प्रतिस्थापन और BODMAS नियम का अनुप्रयोग।\nचरण-दर-चरण हल: % = ×, $ = − और # = + रखने पर: 18 × 2 − 3 + 1 = 36 − 3 + 1 = 34।\nविकल्प जाँच: विकल्प B (34) सही है; 33, 32 और 35 गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "80 विद्यार्थियों की एक कक्षा में 60% लड़कियाँ हैं। यदि 75% लड़कियाँ उत्तीर्ण हुईं, तो कितनी लड़कियाँ अनुत्तीर्ण हुईं?",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "explanation": "मुख्य अवधारणा: क्रमिक प्रतिशत गणना।\nचरण-दर-चरण हल: कुल लड़कियाँ = 80 का 60% = 48। चूँकि 75% लड़कियाँ उत्तीर्ण हुईं, अतः 25% अनुत्तीर्ण हुईं। अनुत्तीर्ण लड़कियाँ = 48 का 25% = 48 ÷ 4 = 12।\nविकल्प जाँच: विकल्प A (12) सही है; 15, 18 और 20 गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सी पुदुचेरी में नोट्रे डेम डेस एंजेस चर्च की उल्लेखनीय वास्तुशिल्प विशेषता है?",
+        "options": [
+          "आमलक के साथ शिखर",
+          "खम्भों सहित पारदर्शी घेरा",
+          "बालकनी के साथ मीनार",
+          "जालीदार कार्य के साथ कोर्बेल्ड मेहराब"
+        ],
+        "explanation": "मुख्य अवधारणा: पुडुचेरी की इंडो-फ्रेंच ग्रीको-रोमन चर्च वास्तुकला।\nचरण-दर-चरण हल: 1855 में ग्रीको-रोमन शैली में निर्मित नोट्रे डेम डेस एंजेस चर्च (पुडुचेरी) अपनी स्तंभों/खम्भों सहित पारदर्शी घेरा (Transparent enclosure with piers) वाली वास्तुकला के लिए प्रसिद्ध है।\nविकल्प जाँच: विकल्प B सही है; शिखर-आमलक नागर मंदिर शैली, मीनार इस्लामी और कोर्बेल्ड मेहराब इंडो-इस्लामी वास्तुकला की विशेषताएँ हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन उत्तराखंड के बिस्सू मेले के सांस्कृतिक और ऐतिहासिक सार को सर्वोत्तम रूप से दर्शाता है?",
+        "options": [
+          "गढ़वाल में गोरखा वासियों द्वारा भगवान कार्तिकेय की फसल के देवता के रूप में पूजा करने के लिए तीन दिवसीय मार्शल आर्ट कार्यक्रम।",
+          "चकराता में एक सप्ताह तक चलने वाला जौनसारी जनजातीय मेला, जिसमें फसल के लिए धन्यवाद दिया जाता है तथा दुर्गा के एक रूप संतूरा देवी का सम्मान किया जाता है।",
+          "एक तीर्थस्थल जहां हिमाचली ब्राह्मण अनुष्ठानों के माध्यम से पत्थर की वेदियों पर पांडवों की पूजा की जाती है।",
+          "यह एक व्रत-आधारित मेला है जिसमें पैतृक रीति-रिवाजों के कारण महिलाओं को नृत्य करने से प्रतिबंधित किया जाता है।"
+        ],
+        "explanation": "मुख्य अवधारणा: उत्तराखंड के प्रमुख जनजातीय फसल उत्सव।\nचरण-दर-चरण हल: बिस्सू मेला उत्तराखंड के चकराता (जौनसार-बावर) क्षेत्र में जौनसारी जनजाति द्वारा मनाया जाने वाला एक सप्ताह लंबा मेला है, जिसमें अच्छी फसल के लिए आभार व्यक्त किया जाता है और माँ दुर्गा के रूप संतूरा देवी की पूजा होती है।\nविकल्प जाँच: विकल्प B सटीक विवरण देता है; अन्य विकल्प समुदाय या परंपरा के बारे में गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "गुप्त वंश के कराधान के संदर्भ में कौन सा युग्म सही है?",
+        "options": [
+          "अदेया - अपमानजनक भाषण के लिए दंड",
+          "भाग - उपज में राजा का हिस्सा",
+          "हिरण्य - जबरन मजदूरी",
+          "धान्य - स्वर्ण बुलियन शुल्क"
+        ],
+        "explanation": "मुख्य अवधारणा: गुप्तकालीन राजस्व एवं कर प्रणाली की शब्दावली।\nचरण-दर-चरण हल: गुप्त वंश में 'भाग' (Bhaga) कृषि उपज में राजा का नियमित हिस्सा (सामान्यतः 1/6) था। हिरण्य नकद/स्वर्ण में दिया जाने वाला कर था (जबरन मजदूरी को विष्टि कहते थे) और धान्य अनाज कर था।\nविकल्प जाँच: विकल्प B (भाग - उपज में राजा का हिस्सा) एकमात्र सही सुमेलित युग्म है।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा भारतीय शास्त्रीय संगीत में अचल और चल स्वरों का सबसे अच्छा वर्णन करता है?",
+        "options": [
+          "दोनों प्रणालियों में सभी स्वरों का सुर निश्चित होता है",
+          "सा और पा निश्चित हैं; अन्य में कोमल या तीवरा जैसे रूप हैं",
+          "कोमल और तीवरा स्वरों का प्रयोग केवल कर्नाटक संगीत में किया जाता है",
+          "गा और नि को सभी शैलियों में हमेशा शुद्ध रूप में गाया जाता है"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय शास्त्रीय संगीत में अचल (स्थिर) और चल (परिवर्तनशील) स्वरों का वर्गीकरण।\nचरण-दर-चरण हल: षड्ज (सा) और पंचम (पा) अचल स्वर हैं जिनका स्थान निश्चित रहता है, जबकि रे, ग, म, ध, नि चल स्वर हैं जिनके कोमल या तीव्र रूप होते हैं।\nविकल्प जाँच: विकल्प B सही है; शेष विकल्प स्वरों के प्रकारों के बारे में गलत कथन हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "शतरंज में \"एन पासेंट\" के बारे में निम्नलिखित में से कौन सा कथन सत्य है?",
+        "options": [
+          "केवल तभी जब मोहरा दो वर्ग आगे बढ़ जाए और एक बारी का इंतजार करे।",
+          "मोहरे के आगे बढ़ने के बाद दो चालों के भीतर ऐसा किया जा सकता है।",
+          "यह कार्य मोहरे के दो वर्ग आगे बढ़ने के तुरंत बाद किया जाना चाहिए।",
+          "केवल तभी जब कब्जा करने वाला मोहरा अंधेरे वर्ग पर हो।"
+        ],
+        "explanation": "मुख्य अवधारणा: शतरंज में 'एन पासेंट' (En passant) चाल का आधिकारिक नियम।\nचरण-दर-चरण हल: जब कोई प्यादा अपनी प्रारंभिक पंक्ति से एक साथ दो घर आगे बढ़कर विपक्षी प्यादे के बगल में आता है, तो विपक्षी खिलाड़ी उसे 'एन पासेंट' द्वारा मार सकता है, लेकिन यह चाल ठीक अगली ही बारी में तुरंत चलनी होती है।\nविकल्प जाँच: विकल्प C सही है; अन्य विकल्पों में समय या रंग की गलत शर्तें दी गई हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "स्तम्भ A में सूचीबद्ध राजवंशों का मिलान स्तम्भ B में उल्लिखित उनके संबंधित संस्थापकों से करें:\nस्तम्भ A (वंश) | स्तम्भ B (संस्थापक)\nA. तोमर | 1. बहलोल लोदी\nB. खिलजी राजवंश | 2. अनंग पाल\nC. सैय्यद राजवंश | 3. जलालुद्दीन खिलजी\nD. लोदी राजवंश | 4. खिज्र ख़ान",
+        "options": [
+          "A-2, B-3, C-4, D-1",
+          "A-3, B-2, C-4, D-1",
+          "A-4, B-3, C-2, D-1",
+          "A-1, B-3, C-4, D-2"
+        ],
+        "explanation": "मुख्य अवधारणा: मध्यकालीन दिल्ली के प्रमुख राजवंश और उनके संस्थापक।\nचरण-दर-चरण हल: तोमर वंश — अनंग पाल (A-2), खिलजी वंश — जलालुद्दीन खिलजी (B-3), सैय्यद वंश — खिज्र खान (C-4) तथा लोदी वंश — बहलोल लोदी (D-1)।\nविकल्प जाँच: विकल्प A (A-2, B-3, C-4, D-1) सही सुमेलित है; अन्य विकल्पों में मिलान गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "images/ssc-cgl-2025-09-17-shift-2/q031.png",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगले संस्करण में भारत के लिए पहला ओलंपिक टेनिस पदक जीतने से पहले लिएंडर पेस ने किस ओलंपिक खेल में पदार्पण किया था?",
+        "options": [
+          "बार्सिलोना ओलंपिक खेल",
+          "अटलांटा ओलंपिक खेल",
+          "सिडनी ओलंपिक खेल",
+          "नई दिल्ली ओलंपिक खेल"
+        ],
+        "explanation": "मुख्य अवधारणा: ओलंपिक टेनिस में भारत का इतिहास।\nचरण-दर-चरण हल: लिएंडर पेस ने 1992 के बार्सिलोना ओलंपिक खेलों में पदार्पण किया था और इसके अगले संस्करण (अटलांटा 1996) में पुरुष एकल का कांस्य पदक जीतकर भारत को पहला ओलंपिक टेनिस पदक दिलाया।\nविकल्प जाँच: विकल्प A (बार्सिलोना ओलंपिक खेल) सही है; अटलांटा में उन्होंने पदक जीता था।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "कोलंबो में प्रौद्योगिकी हस्तांतरण सुविधा स्थापित करने के समझौते पर किस बिम्सटेक शिखर सम्मेलन में हस्ताक्षर किए गए थे?",
+        "options": [
+          "तीसरा शिखर सम्मेलन",
+          "चौथा शिखर सम्मेलन",
+          "पाँचवाँ शिखर सम्मेलन",
+          "छठा शिखर सम्मेलन"
+        ],
+        "explanation": "मुख्य अवधारणा: बिम्सटेक (BIMSTEC) शिखर सम्मेलन और प्रमुख समझौते।\nचरण-दर-चरण हल: श्रीलंका के कोलंबो में बिम्सटेक प्रौद्योगिकी हस्तांतरण सुविधा (TTF) स्थापित करने के समझौते पर मार्च 2022 में आयोजित पाँचवें बिम्सटेक शिखर सम्मेलन में हस्ताक्षर किए गए थे।\nविकल्प जाँच: विकल्प C (पाँचवाँ शिखर सम्मेलन) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "'एन एरा ऑफ डार्कनेस: द ब्रिटिश एम्पायर इन इंडिया' किसने लिखी है?",
+        "options": [
+          "शशि थरूर",
+          "विक्रम सेठ",
+          "पवन वर्मा",
+          "रोमिला थापर"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रसिद्ध भारतीय पुस्तकें और उनके लेखक।\nचरण-दर-चरण हल: 'एन एरा ऑफ डार्कनेस: द ब्रिटिश एम्पायर इन इंडिया' (2016) पुस्तक के लेखक शशि थरूर हैं, जिसमें ब्रिटिश औपनिवेशिक शासन के प्रभावों का विश्लेषण किया गया है।\nविकल्प जाँच: विकल्प A (शशि थरूर) सही है; अन्य लेखक इस पुस्तक से संबंधित नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "भारत के आपदा प्रबंधन क्षेत्र में 2024 में एक महत्वपूर्ण नियुक्ति की गई। किस भारतीय पुलिस सेवा (आईपीएस) अधिकारी ने देश के प्राथमिक आपदा राहत\nप्रयासों का नेतृत्व करते हुए \"राष्ट्रीय आपदा प्रतिक्रिया बल के महानिदेशक\" के रूप में कार्यभार संभाला?",
+        "options": [
+          "पीयूष आनंद",
+          "अतुल करवाल",
+          "राजीव कपूर",
+          "प्रदीप कुमार"
+        ],
+        "explanation": "मुख्य अवधारणा: वर्ष 2024 की प्रमुख राष्ट्रीय नियुक्तियाँ।\nचरण-दर-चरण हल: वरिष्ठ आईपीएस अधिकारी पीयूष आनंद ने अप्रैल 2024 में अतुल करवाल के स्थान पर राष्ट्रीय आपदा प्रतिक्रिया बल (NDRF) के महानिदेशक का कार्यभार संभाला।\nविकल्प जाँच: विकल्प A (पीयूष आनंद) सही है; अतुल करवाल पूर्व महानिदेशक थे।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "गगनयान को पृथ्वी की लगभग कितनी ऊंचाई पर परिक्रमा करने की योजना है?",
+        "options": [
+          "100 किमी",
+          "400 किमी",
+          "1000 किमी",
+          "36,000 किमी"
+        ],
+        "explanation": "मुख्य अवधारणा: इसरो के गगनयान मानव अंतरिक्ष मिशन के कक्षीय मानक।\nचरण-दर-चरण हल: गगनयान मिशन के तहत अंतरिक्ष यात्रियों को पृथ्वी से लगभग 400 किमी की ऊँचाई पर निम्न पृथ्वी कक्षा (LEO) में 3 दिनों के लिए भेजने की योजना है।\nविकल्प जाँच: विकल्प B (400 किमी) सही है; 36,000 किमी भू-स्थिर कक्षा की ऊँचाई है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा जनसंख्या परिवर्तन के घटकों से असंबंधित है?",
+        "options": [
+          "जन्म",
+          "मौतें",
+          "प्रवास",
+          "रोज़गार"
+        ],
+        "explanation": "मुख्य अवधारणा: जनसंख्या परिवर्तन के तीन मूलभूत जनसांख्यिकीय घटक।\nचरण-दर-चरण हल: जनसंख्या परिवर्तन के तीन प्रत्यक्ष घटक जन्म, मृत्यु और प्रवास हैं। रोज़गार एक आर्थिक संकेतक है, जनसंख्या परिवर्तन का प्रत्यक्ष घटक नहीं।\nविकल्प जाँच: विकल्प D (रोज़गार) सही उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अखिल भारतीय अंतर-क्लब U21 पुरुष एवं महिला वाटर पोलो लीग - 2025 के संदर्भ में, निम्नलिखित में से कौन से कथन सही हैं?\n1. यह टूर्नामेंट राजस्थान के अजमेर स्थित मेयो कॉलेज में आयोजित किया गया था।\n2. इसका आयोजन पश्चिमी नौसेना कमान के तत्वावधान में किया गया था।\n3. यह आयोजन 14 से 18 अप्रैल 2025 तक हुआ था।",
+        "options": [
+          "केवल 1 और 2",
+          "केवल 2 और 3",
+          "केवल 1 और 3",
+          "1, 2 और 3"
+        ],
+        "explanation": "मुख्य अवधारणा: वर्ष 2025 की प्रमुख राष्ट्रीय खेल प्रतियोगिताएँ।\nचरण-दर-चरण हल: अखिल भारतीय अंतर-क्लब U21 वाटर पोलो लीग 2025 का आयोजन 14 से 18 अप्रैल 2025 तक अजमेर (राजस्थान) के मेयो कॉलेज में हुआ था (कथन 1 व 3 सही)। यह पश्चिमी नौसेना कमान के अंतर्गत आयोजित नहीं हुई थी (कथन 2 गलत)।\nविकल्प जाँच: विकल्प C (केवल 1 और 3) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा राज्य भारत के लौह अयस्क भंडार में प्रमुख योगदानकर्ता है?",
+        "options": [
+          "महाराष्ट्र",
+          "आंध्र प्रदेश",
+          "कर्नाटक",
+          "तमिलनाडु"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत में लौह अयस्क भंडार का भौगोलिक वितरण।\nचरण-दर-चरण हल: भारत के प्रमुख लौह अयस्क भंडार ओडिशा, झारखंड, छत्तीसगढ़ और कर्नाटक (बेल्लारी-होस्पेट, कुद्रेमुख क्षेत्र) में स्थित हैं। दिए गए राज्यों में कर्नाटक प्रमुख योगदानकर्ता है।\nविकल्प जाँच: विकल्प C (कर्नाटक) सही है; अन्य राज्यों का हिस्सा अपेक्षाकृत कम है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "इनमें से कौन सा विषम है?",
+        "options": [
+          "एटीपी",
+          "शर्करा",
+          "डीएनए",
+          "एनएडीएच"
+        ],
+        "explanation": "मुख्य अवधारणा: कोशिकीय ऊर्जा उपापचय बनाम आनुवंशिक जैव-अणु।\nचरण-दर-चरण हल: शर्करा (ग्लूकोज़), एटीपी (ATP) और एनएडीएच (NADH) कोशिकीय ऊर्जा उत्पादन एवं स्थानांतरण से जुड़े हैं, जबकि डीएनए (DNA) आनुवंशिक सूचना का संवाहक है।\nविकल्प जाँच: विकल्प C (डीएनए) विषम है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "किस संवैधानिक संशोधन के माध्यम से अनुच्छेद 21A पेश किया गया था, जिसमें 6 से 14 वर्ष की आयु के बच्चों के लिए मुफ्त और अनिवार्य शिक्षा को मौलिक अधिकार के रूप में अनिवार्य बनाया गया था?",
+        "options": [
+          "42वां संशोधन अधिनियम",
+          "86वां संशोधन अधिनियम",
+          "93वां संशोधन अधिनियम",
+          "44वां संशोधन अधिनियम"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय संविधान में मौलिक अधिकारों से जुड़े प्रमुख संशोधन।\nचरण-दर-चरण हल: 86वें संविधान संशोधन अधिनियम, 2002 द्वारा अनुच्छेद 21A जोड़ा गया, जिसने 6 से 14 वर्ष के बच्चों के लिए निःशुल्क एवं अनिवार्य शिक्षा को मौलिक अधिकार बनाया।\nविकल्प जाँच: विकल्प B (86वां संशोधन अधिनियम) सही है; अन्य संशोधन भिन्न विषयों से संबंधित हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "क्या होता है जब एक आदर्श तरल पदार्थ एक संकीर्ण क्षितिज पाइप से होकर बहता है?",
+        "options": [
+          "गति घटती है, दबाव बढ़ता है",
+          "गति बढ़ती है, दबाव घटता है",
+          "गति और दबाव दोनों बढ़ जाते हैं",
+          "गति और दबाव दोनों कम हो जाते हैं"
+        ],
+        "explanation": "मुख्य अवधारणा: सातत्य समीकरण (A₁v₁ = A₂v₂) और बर्नौली का सिद्धांत।\nचरण-दर-चरण हल: क्षैतिज पाइप के संकीर्ण होने (अनुप्रस्थ काट क्षेत्रफल घटने) पर द्रव की गति बढ़ती है। बर्नौली के सिद्धांत (P + ½ρv² = नियतांक) के अनुसार गति बढ़ने पर दाब घटता है।\nविकल्प जाँच: विकल्प B (गति बढ़ती है, दबाव घटता है) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा कथन वाणिज्य एवं उद्योग मंत्रालय द्वारा शुरू किए गए राष्ट्रीय एकल खिड़की प्रणाली (NSWS) पोर्टल के उद्देश्य का सबसे अच्छा वर्णन करता है?",
+        "options": [
+          "असंगठित श्रमिकों के लिए पेंशन वितरण तंत्र को सुव्यवस्थित करना",
+          "एकल डिजिटल प्लेटफॉर्म के माध्यम से औद्योगिक मंजूरी और अनुमोदन की सुविधा प्रदान करना",
+          "आधार लिंकेज का उपयोग करके राज्यों में स्कूल नामांकन की निगरानी करना",
+          "शहरी और ग्रामीण क्षेत्रों में जल गुणवत्ता परीक्षण को केंद्रीकृत करना"
+        ],
+        "explanation": "मुख्य अवधारणा: वाणिज्य एवं उद्योग मंत्रालय की ईज़ ऑफ डूइंग बिज़नेस पहल।\nचरण-दर-चरण हल: राष्ट्रीय एकल खिड़की प्रणाली (NSWS) पोर्टल निवेशकों को एक ही डिजिटल मंच पर केंद्रीय और राज्य स्तरीय औद्योगिक स्वीकृतियाँ एवं मंजूरियाँ प्राप्त करने की सुविधा देता है।\nविकल्प जाँच: विकल्प B सही है; अन्य विकल्प असंबद्ध योजनाओं से जुड़े हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "टिप्पाणी के बारे में निम्नलिखित कथनों पर विचार करें:\n1. इसकी उत्पत्ति सौराष्ट्र की महिलाओं द्वारा लकड़ी की छड़ों से चूने के फर्श पर पटकने से हुई।\n2. पुरुष ढोल वादक ढोल-नगाड़ा की संगत करते हैं।\nकौन सा/से सही है/हैं?",
+        "options": [
+          "केवल 1 सही",
+          "केवल 2 सही",
+          "1 और 2 दोनों सही हैं",
+          "न तो 1 और न ही 2 सही है"
+        ],
+        "explanation": "मुख्य अवधारणा: गुजरात (सौराष्ट्र) के पारंपरिक लोक नृत्य।\nचरण-दर-चरण हल: टिप्पाणी नृत्य की उत्पत्ति सौराष्ट्र की महिलाओं द्वारा लकड़ी की छड़ों (टिप्पाणी) से चूने के फर्श को पीटने की श्रम परंपरा से हुई (कथन 1 सही), जिसमें पुरुष वादक ढोल-नगाड़े की संगत करते हैं (कथन 2 सही)।\nविकल्प जाँच: विकल्प C (1 और 2 दोनों सही हैं) सही उत्तर है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "नीचे दिए गए कथनों को अभिकथन (A) और कारण (R) से चिह्नित करके पढ़िए। सही विकल्पों पर निशान लगाइए:\nअभिकथन (A): भारत में मानव विकास सूचकांक (HDI) में 2010 के बाद उल्लेखनीय सुधार हुआ है।\nकारण (R): असमानता-समायोजित मानव विकास सूचकांक (HDI) को शामिल करने के लिए कार्यप्रणाली को वैश्विक स्तर पर संशोधित किया गया।",
+        "options": [
+          "A और R दोनों सत्य हैं, तथा R, A का सही स्पष्टीकरण है।",
+          "A और R दोनों सत्य हैं, लेकिन R, A का सही स्पष्टीकरण नहीं है।",
+          "A सत्य है, लेकिन R असत्य है।",
+          "A असत्य है, लेकिन R सत्य है।"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत के मानव विकास सूचकांक (HDI) और 2010 के UNDP संशोधन पर अभिकथन-कारण विश्लेषण।\nचरण-दर-चरण हल: 2010 के बाद जीवन प्रत्याशा, शिक्षा और आय में वृद्धि से भारत का HDI सुधरा (A सत्य)। 2010 में UNDP ने असमानता-समायोजित HDI (IHDI) भी प्रारंभ किया (R सत्य), परंतु IHDI को शामिल करना भारत के HDI सुधार का कारण नहीं था।\nविकल्प जाँच: विकल्प B (A और R दोनों सत्य हैं, लेकिन R, A का सही स्पष्टीकरण नहीं है) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यूनेस्को (UNESCO) के अनुसार पश्चिमी घाट को विश्व स्तर पर महत्वपूर्ण क्यों माना जाता है?",
+        "options": [
+          "वे शहरी नदियों को शहर में उनके आर्थिक योगदान के आधार पर वर्गीकृत करते हैं।",
+          "वे भारतीय मानसून को प्रभावित करते हैं और विश्व के शीर्ष जैव विविधता हॉटस्पॉट में से एक हैं।",
+          "वे भूमध्य रेखा के निकट स्थित हैं और ध्रुवीय प्रजातियों के पोषक हैं।",
+          "वे प्रायद्वीपीय भारत में रेगिस्तानी वनस्पतियों वाला एकमात्र ज्वालामुखीय पठार बनाते हैं।"
+        ],
+        "explanation": "मुख्य अवधारणा: पश्चिमी घाट (यूनेस्को विश्व धरोहर स्थल) का पारिस्थितिक और जलवायु महत्व।\nचरण-दर-चरण हल: पश्चिमी घाट दक्षिण-पश्चिम मानसून को प्रभावित करके भारत की वर्षा प्रणाली को नियंत्रित करते हैं और उच्च स्थानिक प्रजातियों के साथ विश्व के प्रमुख जैव विविधता हॉटस्पॉट में शामिल हैं।\nविकल्प जाँच: विकल्प B सही है; शेष विकल्प भौगोलिक रूप से असत्य हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अनुच्छेद 312 संसद द्वारा नई ______ के निर्माण का प्रावधान करता है।",
+        "options": [
+          "केंद्र शासित प्रदेश",
+          "संवैधानिक संशोधन",
+          "अखिल भारतीय सेवाएँ",
+          "वित्त आयोग"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय संविधान में अखिल भारतीय सेवाओं के प्रावधान।\nचरण-दर-चरण हल: अनुच्छेद 312 संसद को यह अधिकार देता है कि यदि राज्यसभा उपस्थित एवं मतदान करने वाले सदस्यों के दो-तिहाई बहुमत से प्रस्ताव पारित करे, तो संसद नई अखिल भारतीय सेवाएँ सृजित कर सकती है।\nविकल्प जाँच: विकल्प C (अखिल भारतीय सेवाएँ) सही है; वित्त आयोग अनुच्छेद 280 और संविधान संशोधन अनुच्छेद 368 के अंतर्गत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित अभिकथन (A) और कारण (R) को ध्यानपूर्वक पढ़ें और सही विकल्प चुनें।\nअभिकथन (A): आत्मनिर्भरता भारत के प्रारंभिक नियोजन युग का एक प्रमुख उद्देश्य था।\nकारण (R): भारत ने स्वतंत्रता के बाद विदेशी सहायता और आयात पर निर्भरता कम करने का प्रयास किया।",
+        "options": [
+          "A और R दोनों सत्य हैं और R, A का सही स्पष्टीकरण है।",
+          "A और R दोनों सत्य हैं लेकिन R, A का सही स्पष्टीकरण नहीं है।",
+          "A सत्य है लेकिन R असत्य है।",
+          "A असत्य है लेकिन R सत्य है।"
+        ],
+        "explanation": "मुख्य अवधारणा: स्वतंत्रता के बाद भारत की पंचवर्षीय योजनाओं के प्रमुख उद्देश्य।\nचरण-दर-चरण हल: प्रारंभिक नियोजन युग में आत्मनिर्भरता एक प्रमुख लक्ष्य था (A सत्य), क्योंकि भारत विदेशी सहायता और आयात पर निर्भरता घटाकर घरेलू उत्पादन बढ़ाना चाहता था (R सत्य और A की सही व्याख्या)।\nविकल्प जाँच: विकल्प A सही उत्तर है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "भारत का पहला सफल अंतरग्रहीय मिशन कौन सा है?",
+        "options": [
+          "चंद्रयान-1",
+          "मंगलयान",
+          "गगनयान",
+          "आदित्य-L1"
+        ],
+        "explanation": "मुख्य अवधारणा: इसरो (ISRO) के प्रमुख अंतरिक्ष मिशन।\nचरण-दर-चरण हल: मंगलयान (मार्स ऑर्बिटर मिशन), जिसे 2013 में प्रक्षेपित किया गया और 2014 में मंगल की कक्षा में स्थापित हुआ, भारत का पहला सफल अंतरग्रहीय मिशन था। चंद्रयान-1 चंद्र मिशन और आदित्य-L1 सौर मिशन है।\nविकल्प जाँच: विकल्प B (मंगलयान) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित कथनों पर विचार कीजिए:\n1. अनुच्छेद 262 संसद को नदी विवादों के लिए न्यायाधिकरण स्थापित करने का अधिकार देता है।\n2. ऐसे विवादों में सर्वोच्च न्यायालय को अपीलीय क्षेत्राधिकार प्राप्त है।\nउपर्युक्त में से कौन सा/से सही है/हैं?",
+        "options": [
+          "केवल 1",
+          "केवल 2",
+          "1 और 2 दोनों",
+          "न तो 1 और न ही 2"
+        ],
+        "explanation": "मुख्य अवधारणा: अंतर-राज्यीय नदी जल विवादों से संबंधित अनुच्छेद 262।\nचरण-दर-चरण हल: अनुच्छेद 262(1) संसद को नदी जल विवादों के निपटारे हेतु न्यायाधिकरण गठित करने का अधिकार देता है (कथन 1 सही)। अनुच्छेद 262(2) के तहत संसद ऐसे विवादों में सर्वोच्च न्यायालय के क्षेत्राधिकार को वर्जित कर सकती है (कथन 2 गलत)।\nविकल्प जाँच: विकल्प A (केवल 1) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "सरल करें: (2.4 + 3.125) × 0.25 - (0.75 ÷ 0.3)",
+        "options": [
+          "-1.11875",
+          "1.11875",
+          "2.8756",
+          "-2.8756"
+        ],
+        "explanation": "मुख्य अवधारणा: दशमलव संख्याओं में BODMAS क्रम का प्रयोग।\nचरण-दर-चरण हल: पहले कोष्ठक हल करें: 2.4 + 3.125 = 5.525 तथा 0.75 ÷ 0.3 = 2.5। अब गुणा करें: 5.525 × 0.25 = 1.38125। अंत में घटाएँ: 1.38125 − 2.5 = −1.11875।\nविकल्प जाँच: विकल्प A (−1.11875) सही है; विकल्प B में ऋणात्मक चिह्न छूट गया है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि (P + Q) का 20% = (P - Q) का 50% है, तो P : Q का अनुपात ज्ञात कीजिए।",
+        "options": [
+          "3 : 7",
+          "7 : 3",
+          "2 : 5",
+          "5 : 2"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रतिशत समीकरण को अनुपात में बदलना।\nचरण-दर-चरण हल: (P + Q) का 20% = (P − Q) का 50% ⇒ 2(P + Q) = 5(P − Q) ⇒ 2P + 2Q = 5P − 5Q ⇒ 7Q = 3P ⇒ P : Q = 7 : 3।\nविकल्प जाँच: विकल्प B (7 : 3) सही है; 3 : 7 विपरीत अनुपात है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक दुकानदार दो प्रकार की दालों को मिलाता है - एक की कीमत 80 रुपये प्रति किलोग्राम और दूसरी की कीमत 100 रुपये प्रति किलोग्राम है, अनुपात 3 : 1 है। यदि वह मिश्रित किस्म को 91.80 रुपये प्रति किलोग्राम पर बेचता है, तो उसका लाभ या हानि प्रतिशत ज्ञात कीजिए।",
+        "options": [
+          "8% हानि",
+          "10% लाभ",
+          "8% लाभ",
+          "10% हानि"
+        ],
+        "explanation": "मुख्य अवधारणा: मिश्रण का भारित औसत क्रय मूल्य और लाभ प्रतिशत।\nचरण-दर-चरण हल: औसत क्रय मूल्य = (3 × 80 + 1 × 100) ÷ 4 = 340 ÷ 4 = ₹85 प्रति किग्रा। विक्रय मूल्य = ₹91.80 प्रति किग्रा, अतः लाभ = ₹6.80। लाभ % = (6.80 ÷ 85) × 100 = 8% लाभ।\nविकल्प जाँच: विकल्प C (8% लाभ) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "A और B ने क्रमशः ₹45,000 और ₹60,000 का निवेश किया। A 8 महीने तक व्यवसाय में रहा, B 6 महीने तक। यदि कुल लाभ ₹36,000 है, तो A का हिस्सा क्या है?",
+        "options": [
+          "₹16,000",
+          "₹18,000",
+          "₹20,000",
+          "₹24,000"
+        ],
+        "explanation": "मुख्य अवधारणा: साझेदारी में लाभ का विभाजन (निवेश × समय) के अनुपात में होता है।\nचरण-दर-चरण हल: A का अनुपात = 45,000 × 8 = 3,60,000 और B का = 60,000 × 6 = 3,60,000। लाभ अनुपात = 1 : 1। अतः A का हिस्सा = ₹36,000 ÷ 2 = ₹18,000।\nविकल्प जाँच: विकल्प B (₹18,000) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "30 छात्रों का औसत वजन 60 किलोग्राम है। यदि एक छात्र को हटा दिया जाए, तो औसत वजन 59.5 किलोग्राम हो जाता है। हटाए गए छात्र का वजन क्या है?",
+        "options": [
+          "74.5 किलोग्राम",
+          "84.5 किलोग्राम",
+          "70.5 किलोग्राम",
+          "16.5 किलोग्राम"
+        ],
+        "explanation": "मुख्य अवधारणा: किसी एक मान को हटाने पर औसत में परिवर्तन।\nचरण-दर-चरण हल: 30 छात्रों का कुल वजन = 30 × 60 = 1800 किग्रा। शेष 29 छात्रों का कुल वजन = 29 × 59.5 = 1725.5 किग्रा। हटाए गए छात्र का वजन = 1800 − 1725.5 = 74.5 किग्रा।\nविकल्प जाँच: विकल्प A (74.5 किलोग्राम) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "40 लड़कों के एक समूह में, औसत ऊंचाई शुरू में 160 सेमी निर्धारित की गई थी। हालांकि, बाद में पता चला कि एक लड़के की ऊंचाई गलत तरीके से 165 सेमी दर्ज की गई थी, जबकि यह 156 सेमी होनी चाहिए थी। सटीक औसत ऊंचाई की गणना करें।",
+        "options": [
+          "129.675 सेमी",
+          "150.845 सेमी",
+          "159.775 सेमी",
+          "179.275 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: गलत दर्ज मान को सुधारकर सही औसत ज्ञात करना।\nचरण-दर-चरण हल: अतिरिक्त दर्ज ऊँचाई = 165 − 156 = 9 सेमी। 40 लड़कों पर औसत सुधार = −9 ÷ 40 = −0.225 सेमी। सही औसत = 160 − 0.225 = 159.775 सेमी।\nविकल्प जाँच: विकल्प C (159.775 सेमी) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 2 वर्ष में चक्रवृद्धि ब्याज के साथ ₹5000 की राशि ₹6050 हो जाती है, तो वार्षिक ब्याज दर क्या है?",
+        "options": [
+          "10%",
+          "9%",
+          "8%",
+          "11%"
+        ],
+        "explanation": "मुख्य अवधारणा: चक्रवृद्धि मिश्रधन सूत्र A = P(1 + r/100)ⁿ।\nचरण-दर-चरण हल: 6050 = 5000(1 + r/100)² ⇒ (1 + r/100)² = 1.21 ⇒ 1 + r/100 = 1.1 ⇒ r = 10%।\nविकल्प जाँच: विकल्प A (10%) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक फल विक्रेता 15 किलोग्राम सेब ₹750 में बेचता है, जिससे उसे 5 किलोग्राम सेब के क्रय मूल्य का लाभ होता है। उसका लाभ प्रतिशत क्या है?",
+        "options": [
+          "28.65%",
+          "33.33%",
+          "26.32%",
+          "31.56%"
+        ],
+        "explanation": "मुख्य अवधारणा: जब लाभ क्रय मूल्य के पदों में दिया हो तब लाभ प्रतिशत ज्ञात करना।\nचरण-दर-चरण हल: 15 किग्रा बेचने पर 5 किग्रा के क्रय मूल्य के बराबर लाभ होता है। अतः लाभ % = (5 ÷ 15) × 100 = 33.33%।\nविकल्प जाँच: विकल्प B (33.33%) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक ओवन का अंकित मूल्य ₹12,000 है। इसे दो क्रमिक छूटों के साथ बेचा जाता है। यदि दूसरी छूट 20% है और अंतिम विक्रय मूल्य ₹8,400 है, तो पहली छूट का प्रतिशत क्या है?",
+        "options": [
+          "10%",
+          "12%",
+          "12.5%",
+          "15%"
+        ],
+        "explanation": "मुख्य अवधारणा: क्रमिक छूट सूत्र SP = MP × (1 − d₁/100) × (1 − d₂/100)।\nचरण-दर-चरण हल: 8400 = 12000 × (1 − d₁/100) × 0.8 ⇒ 1 − d₁/100 = 8400 ÷ 9600 = 7/8 = 0.875 ⇒ d₁ = 12.5%।\nविकल्प जाँच: विकल्प C (12.5%) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक बैरल में शराब और पानी का मिश्रण क्रमशः 7:4 के अनुपात में है। यदि इसमें 12 लीटर पानी मिलाया जाए, तो शराब और पानी का अनुपात 7:6 हो जाता है। बैरल में मिश्रण की प्रारंभिक कुल मात्रा ज्ञात कीजिए।",
+        "options": [
+          "33 लीटर",
+          "44 लीटर",
+          "55 लीटर",
+          "66 लीटर"
+        ],
+        "explanation": "मुख्य अवधारणा: मिश्रण में केवल पानी मिलाने पर अनुपात में अंतर।\nचरण-दर-चरण हल: शराब 7 भाग पर स्थिर है जबकि पानी 4 भाग से 6 भाग हो जाता है, अर्थात 2 भाग = 12 लीटर ⇒ 1 भाग = 6 लीटर। प्रारंभिक कुल मिश्रण = 7 + 4 = 11 भाग = 66 लीटर।\nविकल्प जाँच: विकल्प D (66 लीटर) सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक फर्नीचर स्टोर अपने सामान की कीमत लागत मूल्य से 80% अधिक पर अंकित करता है। वे अंकित मूल्य पर 30% की छूट देते हैं। यदि किसी ग्राहक को ₹250 की अतिरिक्त लॉयल्टी छूट मिलती है, और स्टोर को अभी भी लागत मूल्य पर 12% का लाभ होता है, तो फर्नीचर आइटम की लागत कीमत क्या है?",
+        "options": [
+          "₹1,785.71",
+          "₹2,585.36",
+          "₹1,528.24",
+          "₹2,879.45"
+        ],
+        "explanation": "मुख्य अवधारणा: अंकित मूल्य वृद्धि, प्रतिशत छूट, नकद छूट और शुद्ध लाभ का समीकरण।\nचरण-दर-चरण हल: माना क्रय मूल्य = x, तो अंकित मूल्य = 1.8x। 30% छूट के बाद मूल्य = 1.8x × 0.7 = 1.26x। ₹250 अतिरिक्त छूट के बाद SP = 1.26x − 250 = 1.12x ⇒ 0.14x = 250 ⇒ x = 250 ÷ 0.14 ≈ ₹1,785.71।\nविकल्प जाँच: विकल्प A (₹1,785.71) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक गोलाकार गेंद को एक बेलनाकार बर्तन में पानी में डुबोया गया है। बेलनाकार बर्तन की त्रिज्या 5 सेमी है, और ऊंचाई 30 सेमी है। यदि गेंद की त्रिज्या 4 सेमी है, तो गेंद द्वारा हटाए गए पानी का आयतन क्या है?",
+        "options": [
+          "(640/3)π सेमी³",
+          "(320/3)π सेमी³",
+          "(160/3)π सेमी³",
+          "(256/3)π सेमी³"
+        ],
+        "explanation": "मुख्य अवधारणा: आर्किमिडीज़ का सिद्धांत — विस्थापित जल का आयतन डूबे हुए गोले के आयतन (4/3)πr³ के बराबर होता है।\nचरण-दर-चरण हल: गोले की त्रिज्या r = 4 सेमी रखने पर आयतन = (4/3)π × 4³ = (256/3)π सेमी³।\nविकल्प जाँच: विकल्प D ((256/3)π सेमी³) सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक अर्धगोलाकार गुंबद 20 मीटर व्यास के एक वृत्ताकार क्षेत्र को कवर करता है। इस गुंबद का अनुमानित वक्र पृष्ठीय क्षेत्रफल क्या है?",
+        "options": [
+          "628 मीटर²",
+          "514 मीटर²",
+          "408 मीटर²",
+          "762 मीटर²"
+        ],
+        "explanation": "मुख्य अवधारणा: अर्धगोले का वक्र पृष्ठीय क्षेत्रफल = 2πr²।\nचरण-दर-चरण हल: व्यास = 20 मीटर ⇒ त्रिज्या r = 10 मीटर। वक्र पृष्ठीय क्षेत्रफल = 2 × 3.14 × 10² = 628 मीटर²।\nविकल्प जाँच: विकल्प A (628 मीटर²) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक खोखले अर्धगोले की मोटाई एक समान है। इसकी आंतरिक त्रिज्या r है, और बाहरी त्रिज्या R है। यदि R = 2r है, तो बाहरी और आंतरिक वक्र पृष्ठीय क्षेत्रफलों का अनुपात ज्ञात कीजिए।",
+        "options": [
+          "4 : 1",
+          "7 : 4",
+          "6 : 5",
+          "2 : 5"
+        ],
+        "explanation": "मुख्य अवधारणा: अर्धगोलों के वक्र पृष्ठीय क्षेत्रफलों का अनुपात उनकी त्रिज्याओं के वर्गों के अनुपात के बराबर होता है।\nचरण-दर-चरण हल: बाहरी CSA : आंतरिक CSA = 2πR² : 2πr² = (2r)² : r² = 4 : 1।\nविकल्प जाँच: विकल्प A (4 : 1) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वर्गाकार पिरामिड का पार्श्व पृष्ठीय क्षेत्रफल आधार के क्षेत्रफल के दोगुने के बराबर है। यदि आधार भुजा = 6 सेमी है, तो तिर्यक ऊँचाई ज्ञात कीजिए।",
+        "options": [
+          "6 सेमी",
+          "5 सेमी",
+          "4 सेमी",
+          "2 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: वर्गाकार पिरामिड का पार्श्व पृष्ठीय क्षेत्रफल = (1/2) × आधार का परिमाप × तिर्यक ऊँचाई।\nचरण-दर-चरण हल: आधार भुजा = 6 सेमी ⇒ आधार क्षेत्रफल = 36 सेमी² और परिमाप = 24 सेमी। प्रश्नानुसार पार्श्व क्षेत्रफल = 2 × 36 = 72 सेमी² ⇒ (1/2) × 24 × l = 72 ⇒ l = 6 सेमी।\nविकल्प जाँच: विकल्प A (6 सेमी) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक गोलाकार बगीचे का व्यास 28 मीटर है। यदि कोई माली बगीचे की परिधि के 75% हिस्से पर बाड़ लगाना चाहता है, तो कितनी लंबाई की बाड़ की आवश्यकता होगी? (π = 22/7 का प्रयोग करें)",
+        "options": [
+          "56 मीटर",
+          "66 मीटर",
+          "64 मीटर",
+          "62 मीटर"
+        ],
+        "explanation": "मुख्य अवधारणा: वृत्त की परिधि = π × व्यास।\nचरण-दर-चरण हल: कुल परिधि = (22/7) × 28 = 88 मीटर। परिधि के 75% (3/4) भाग की लंबाई = (3/4) × 88 = 66 मीटर।\nविकल्प जाँच: विकल्प B (66 मीटर) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "भुजा की लंबाई 'a' वाले एक समबाहु त्रिभुज में, परित्रिज्या और अंतःत्रिज्या का अनुपात क्या है?",
+        "options": [
+          "2:1",
+          "3:1",
+          "4:1",
+          "1:2"
+        ],
+        "explanation": "मुख्य अवधारणा: समबाहु त्रिभुज की परित्रिज्या (R) और अंतःत्रिज्या (r) का अनुपात।\nचरण-दर-चरण हल: भुजा 'a' वाले समबाहु त्रिभुज में R = a/√3 तथा r = a/(2√3) होता है। अतः R : r = 2 : 1।\nविकल्प जाँच: विकल्प A (2 : 1) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वृत्त के अंतर्गत एक त्रिभुज ABC अंकित है। वृत्त पर बिंदु A पर एक स्पर्श रेखा खींची गई है जो भुजा BC के विस्तार को D पर प्रतिच्छेद करती है। यदि AD = 6 सेमी और CD = 4 सेमी है, तो भुजा BC की लंबाई क्या है?",
+        "options": [
+          "5 सेमी",
+          "6 सेमी",
+          "7 सेमी",
+          "8 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: स्पर्शरेखा-छेदक प्रमेय (Tangent-Secant Theorem): AD² = CD × BD।\nचरण-दर-चरण हल: 6² = 4 × BD ⇒ BD = 36 ÷ 4 = 9 सेमी। अतः BC = BD − CD = 9 − 4 = 5 सेमी।\nविकल्प जाँच: विकल्प A (5 सेमी) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक समलम्ब चतुर्भुज ABCD में AB, CD के समान्तर है, विकर्ण AC और BD एक दूसरे को E पर प्रतिच्छेद करते हैं। △ABE के क्षेत्रफल का △CDE के क्षेत्रफल से अनुपात क्या है?",
+        "options": [
+          "AB से CD का वर्गानुपात।",
+          "AB से CD का अनुपात।",
+          "△ABE के परिमाप का △CDE के परिमाप से अनुपात।",
+          "△ABC के क्षेत्रफल का △BCD के क्षेत्रफल से अनुपात।"
+        ],
+        "explanation": "मुख्य अवधारणा: समरूप त्रिभुजों के क्षेत्रफलों का अनुपात उनकी संगत भुजाओं के वर्गों के अनुपात के बराबर होता है।\nचरण-दर-चरण हल: AB ∥ CD होने से एकांतर कोण बराबर होते हैं, जिससे △ABE ~ △CDE (AA समरूपता)। अतः क्षेत्रफल(△ABE) : क्षेत्रफल(△CDE) = (AB/CD)²।\nविकल्प जाँच: विकल्प A (AB से CD का वर्गानुपात) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "त्रिज्या x वाला एक वृत्त 2x त्रिज्या वाले दूसरे वृत्त को बाह्य रूप से स्पर्श करता है। एक सीधी उभयनिष्ठ स्पर्श रेखा की लंबाई क्या है?",
+        "options": [
+          "2x",
+          "3x",
+          "2x√2",
+          "3x√2"
+        ],
+        "explanation": "मुख्य अवधारणा: बाह्य रूप से स्पर्श करने वाले दो वृत्तों की सीधी उभयनिष्ठ स्पर्श रेखा की लंबाई = 2√(r₁ × r₂)।\nचरण-दर-चरण हल: r₁ = x और r₂ = 2x रखने पर लंबाई = 2√(x × 2x) = 2x√2।\nविकल्प जाँच: विकल्प C (2x√2) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "6 सेमी और 2 सेमी त्रिज्याओं वाले दो वृत्तों के केंद्र 10 सेमी दूर हैं। उनके बीच कितनी उभयनिष्ठ स्पर्श रेखाएँ खींची जा सकती हैं, और वे किस प्रकार की स्पर्श रेखाएँ हैं?",
+        "options": [
+          "4 स्पर्शरेखाएँ: 2 प्रत्यक्ष और 2 अनुप्रस्थ",
+          "3 स्पर्शरेखाएँ: 2 प्रत्यक्ष और 1 अनुप्रस्थ",
+          "2 स्पर्शरेखाएँ: केवल प्रत्यक्ष स्पर्शरेखाएँ",
+          "0 स्पर्शरेखाएँ: बड़ा वृत्त छोटे वृत्त को पूरी तरह से समाहित करता है"
+        ],
+        "explanation": "मुख्य अवधारणा: दो वृत्तों के केंद्रों की दूरी (d) और त्रिज्याओं के योग (r₁ + r₂) से उभयनिष्ठ स्पर्श रेखाओं की संख्या।\nचरण-दर-चरण हल: यहाँ d = 10 सेमी तथा r₁ + r₂ = 6 + 2 = 8 सेमी। चूँकि d > r₁ + r₂, दोनों वृत्त एक-दूसरे से बाहर स्थित हैं, अतः कुल 4 स्पर्श रेखाएँ (2 प्रत्यक्ष और 2 अनुप्रस्थ) खींची जा सकती हैं।\nविकल्प जाँच: विकल्प A सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दो जीवाएँ AB और CD एक वृत्त के अन्दर बिंदु P पर प्रतिच्छेद करती हैं। यदि AP = 6 सेमी, PB = 8 सेमी और CP = 4 सेमी है, तो PD की लंबाई क्या है?",
+        "options": [
+          "10 सेमी",
+          "12 सेमी",
+          "16 सेमी",
+          "18 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रतिच्छेदी जीवा प्रमेय (Intersecting Chords Theorem): AP × PB = CP × PD।\nचरण-दर-चरण हल: 6 × 8 = 4 × PD ⇒ PD = 48 ÷ 4 = 12 सेमी।\nविकल्प जाँच: विकल्प B (12 सेमी) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वृत्त में, एक जीवा AB 12 सेमी लंबी है और केंद्र से 4 सेमी की दूरी पर है। वृत्त की त्रिज्या क्या है?",
+        "options": [
+          "√52 सेमी",
+          "√65 सेमी",
+          "8 सेमी",
+          "इनमें से कोई नहीं"
+        ],
+        "explanation": "मुख्य अवधारणा: केंद्र से जीवा पर डाला गया लंब जीवा को समद्विभाजित करता है (पाइथागोरस प्रमेय)।\nचरण-दर-चरण हल: आधी जीवा = 12 ÷ 2 = 6 सेमी तथा केंद्र से दूरी = 4 सेमी। त्रिज्या r = √(6² + 4²) = √(36 + 16) = √52 सेमी।\nविकल्प जाँच: विकल्प A (√52 सेमी) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "(0.02³ + 0.004³) ÷ (0.2³ + 0.04³) का मान क्या है?",
+        "options": [
+          "0.002",
+          "0.0045",
+          "0.0102",
+          "0.001"
+        ],
+        "explanation": "मुख्य अवधारणा: घनों के अनुपात (0.02³ + 0.004³) ÷ (0.2³ + 0.04³) में 10³ को उभयनिष्ठ लेना।\nचरण-दर-चरण हल: चूँकि 0.2 = 10 × 0.02 और 0.04 = 10 × 0.004, अतः हर = 10³ × अंश = 1000 × अंश। भाग देने पर 1 ÷ 1000 = 0.001 प्राप्त होता है।\nविकल्प जाँच: विकल्प D (0.001) सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "(0.4×0.4×0.4 + 0.02×0.02×0.02) ÷ (1.2×1.2×1.2 + 0.06×0.06×0.06) का मान क्या है?",
+        "options": [
+          "1/27",
+          "5/27",
+          "11/67",
+          "41/27"
+        ],
+        "explanation": "मुख्य अवधारणा: हर में उभयनिष्ठ घन गुणांक बाहर निकालकर सरलीकरण।\nचरण-दर-चरण हल: चूँकि 1.2 = 3 × 0.4 तथा 0.06 = 3 × 0.02, इसलिए हर = 3³(0.4³ + 0.02³) = 27(0.4³ + 0.02³)। उभयनिष्ठ पद कटने पर 1/27 बचता है।\nविकल्प जाँच: विकल्प A (1/27) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the most appropriate synonym of the given word: HAPHAZARD",
+        "options": [
+          "Organized",
+          "Intentional",
+          "Random",
+          "Planned"
+        ],
+        "explanation": "मुख्य अवधारणा: समानार्थी शब्द (Synonym) की पहचान।\nचरण-दर-चरण हल: 'Haphazard' का अर्थ अव्यवस्थित, बेतरतीब या बिना किसी योजना के (Random) होता है।\nविकल्प जाँच: विकल्प C (Random) सही समानार्थी है; Organized, Intentional और Planned इसके विलोम हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the most appropriate antonym of the given word. Reverence",
+        "options": [
+          "Respect",
+          "Devotion",
+          "Contempt",
+          "Worship"
+        ],
+        "explanation": "मुख्य अवधारणा: विलोम शब्द (Antonym) की पहचान।\nचरण-दर-चरण हल: 'Reverence' का अर्थ गहरा सम्मान या श्रद्धा है, जिसका सीधा विलोम 'Contempt' (तिरस्कार/अवमानना) होता है।\nविकल्प जाँच: विकल्प C (Contempt) सही विलोम है; Respect, Devotion और Worship समानार्थी हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct meaning of idiom:\nNot fit to hold a candle to",
+        "options": [
+          "Excellent in comparison",
+          "Similar in ability",
+          "Greatly inferior to",
+          "Superior to in some aspects"
+        ],
+        "explanation": "मुख्य अवधारणा: मुहावरे (Idiom) का सटीक अर्थ।\nचरण-दर-चरण हल: 'Not fit to hold a candle to' का अर्थ किसी की तुलना में बहुत कमतर या अत्यधिक हीन होना (greatly inferior to) होता है।\nविकल्प जाँच: विकल्प C सही अर्थ दर्शाता है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the most appropriate antonym of the given word. Incandescent",
+        "options": [
+          "Dusky",
+          "Resplendent",
+          "Glistening",
+          "Fulgent"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रकाश/चमक से जुड़े विशेषण का विलोम शब्द।\nचरण-दर-चरण हल: 'Incandescent' का अर्थ अत्यंत चमकीला या दीप्त होता है, जिसका विलोम 'Dusky' (धुंधला/मंद/अँधेरा) है।\nविकल्प जाँच: विकल्प A (Dusky) सही विलोम है; Resplendent, Glistening और Fulgent चमक के समानार्थी हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Spot the correct spelling of a lab toxicity assay term.",
+        "options": [
+          "cytotoxisity",
+          "cytotoxicity",
+          "Cytotoxicety",
+          "Cytotoxcity"
+        ],
+        "explanation": "मुख्य अवधारणा: वैज्ञानिक अंग्रेजी शब्द की शुद्ध वर्तनी।\nचरण-दर-चरण हल: 'cyto-' (कोशिका) + 'toxic' + '-ity' से शुद्ध शब्द 'cytotoxicity' बनता है।\nविकल्प जाँच: विकल्प B (cytotoxicity) की वर्तनी बिल्कुल सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct one-word substitute for: 'A person who is indifferent to pain or pleasure’.",
+        "options": [
+          "Apathetic",
+          "Stoic",
+          "Ascetic",
+          "Hedonist"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्यांश के लिए एक शब्द (One-word Substitution)।\nचरण-दर-चरण हल: सुख और दुख दोनों के प्रति समभाव/उदासीन रहने वाले व्यक्ति को 'Stoic' (स्थितप्रज्ञ/वैरागी भाव वाला) कहा जाता है।\nविकल्प जाँच: विकल्प B (Stoic) सही है; Hedonist सुखवादी और Ascetic तपस्वी होता है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct one-word substitute for: ‘One who pretends to have knowledge or skills’.",
+        "options": [
+          "Savante",
+          "Charlatan",
+          "Virtuoso",
+          "Connoisseur"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्यांश के लिए एक शब्द (One-word Substitution)।\nचरण-दर-चरण हल: जो व्यक्ति ज्ञान या कौशल होने का झूठा दिखावा करे, उसे 'Charlatan' (ढोंगी/नीम-हकीम) कहते हैं।\nविकल्प जाँच: विकल्प B (Charlatan) सही है; Virtuoso और Connoisseur वास्तविक विशेषज्ञ होते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the correct phrasal verb:\nWe need to the old files before moving the new ones.",
+        "options": [
+          "clean out",
+          "clear off",
+          "wipe over",
+          "go over"
+        ],
+        "explanation": "मुख्य अवधारणा: संदर्भ के अनुसार उपयुक्त Phrasal Verb का चयन।\nचरण-दर-चरण हल: पुरानी फाइलों को पूरी तरह हटाकर जगह खाली करने के लिए 'clean out' का प्रयोग होता है।\nविकल्प जाँच: विकल्प A (clean out) सही है; अन्य विकल्प संदर्भ के अनुकूल नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the correct option:\nIn light of recent discoveries, the theory has been subject to rigorous ___ and reinterpretation.",
+        "options": [
+          "scrutiny",
+          "sanction",
+          "insinuation",
+          "subversion"
+        ],
+        "explanation": "मुख्य अवधारणा: संदर्भ-आधारित शब्दावली एवं उचित शब्द-संयोजन (Collocation)।\nचरण-दर-चरण हल: नई खोजों के संदर्भ में किसी सिद्धांत की गहन जाँच के लिए 'rigorous scrutiny' (कठोर समीक्षा/परीक्षण) का प्रयोग होता है।\nविकल्प जाँच: विकल्प A (scrutiny) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Find the part of the sentence that contains an error:\nMuch efforts have been made (1)/ by the development team (2)/ to reduce the application's loading time (3)/ without compromising\nfeatures. (4)/",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "मुख्य अवधारणा: गणनीय (Countable) और अगणनीय (Uncountable) संज्ञाओं के साथ निर्धारक (Determiner) का नियम।\nचरण-दर-चरण हल: 'efforts' बहुवचन गणनीय संज्ञा है, जिसके साथ 'Much' नहीं बल्कि 'Many' ('Many efforts have been made') का प्रयोग होना चाहिए।\nविकल्प जाँच: त्रुटि भाग (1) अर्थात विकल्प A में है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Change the following from active to passive:\nThe professor could have been explaining differential topology for hours.",
+        "options": [
+          "Differential topology could have be being explained for hours by the professor.",
+          "Differential topology could have explained for hours by the professor.",
+          "Differential topology could have been being explained for hours by the professor.",
+          "Differential topology could have had been been explained for hours by the professor."
+        ],
+        "explanation": "मुख्य अवधारणा: Modal Perfect Continuous का Passive Voice रूपांतरण (could have been + V-ing → could have been being + V₃)।\nचरण-दर-चरण हल: कर्म 'Differential topology' को कर्ता बनाकर क्रिया 'could have been explaining' को 'could have been being explained' में बदला जाता है।\nविकल्प जाँच: विकल्प C व्याकरणिक रूप से सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Find the part of the sentence that contains an error:\nRarely if ever have there been a time (1)/ when dissent was met (2)/ with such institutional disregard (3)/ as in the present\nadministration. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "मुख्य अवधारणा: नकारात्मक व्युत्क्रमण (Inversion) में कर्ता-क्रिया अन्वय (Subject-Verb Agreement)।\nचरण-दर-चरण हल: 'Rarely if ever have there been a time' में वास्तविक कर्ता 'a time' एकवचन है, अतः 'have' के स्थान पर 'has' ('has there been a time') होना चाहिए।\nविकल्प जाँच: त्रुटि भाग (1) अर्थात विकल्प A में है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe ancient sconce held a flickering torch along the corridor.",
+        "options": [
+          "The thief smashed the wall sconce and fled.",
+          "The student was sconced for violating tradition.",
+          "The bronze sconce was engraved with floral motifs.",
+          "The hallway featured a new LED sconce."
+        ],
+        "explanation": "मुख्य अवधारणा: समान उच्चारण व वर्तनी किंतु भिन्न अर्थ वाले शब्द (Homonym) की पहचान।\nचरण-दर-चरण हल: मूल वाक्य में 'sconce' का अर्थ दीवार पर मशाल/बत्ती रखने का स्टैंड है, जबकि विकल्प B में 'sconced' क्रिया का अर्थ परंपरा तोड़ने पर छात्र पर जुर्माना/दंड लगाना है।\nविकल्प जाँच: विकल्प B में सही homonym प्रयुक्त है; अन्य तीनों में वही दीवार-स्टैंड वाला अर्थ है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe documents had been submitted by the assistant before the deadline.",
+        "options": [
+          "The assistant submits the documents before the deadline.",
+          "The assistant had submitted the documents before the deadline.",
+          "The assistant was submitting the documents before the deadline.",
+          "The assistant is submitting the documents before the deadline."
+        ],
+        "explanation": "मुख्य अवधारणा: Past Perfect Tense का Passive से Active Voice रूपांतरण (had been + V₃ → had + V₃)।\nचरण-दर-चरण हल: 'the assistant' को कर्ता बनाकर 'had been submitted' को 'had submitted' में बदला जाता है।\nविकल्प जाँच: विकल्प B सही Active Voice है; अन्य विकल्पों में काल (Tense) बदल गया है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nShe is senior than me in college.",
+        "options": [
+          "is more senior than",
+          "is senior from",
+          "is elder than",
+          "is senior to"
+        ],
+        "explanation": "मुख्य अवधारणा: Latin तुलनात्मक विशेषण (senior, junior, superior, inferior) के साथ 'than' नहीं बल्कि 'to' का प्रयोग होता है।\nचरण-दर-चरण हल: 'is senior than' के स्थान पर शुद्ध रूप 'is senior to' होगा।\nविकल्प जाँच: विकल्प D (is senior to) सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe did not know where was the book kept.",
+        "options": [
+          "where the book was kept",
+          "where was the book",
+          "where did the book kept",
+          "where the book has kept"
+        ],
+        "explanation": "मुख्य अवधारणा: अप्रत्यक्ष प्रश्नवाचक उपवाक्य (Indirect Question) में शब्द-क्रम (कर्ता + क्रिया)।\nचरण-दर-चरण हल: 'He did not know' के बाद प्रश्नवाचक व्युत्क्रमण नहीं होता, इसलिए 'where was the book kept' के स्थान पर 'where the book was kept' सही होगा।\nविकल्प जाँच: विकल्प A सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Read the following passage and answer the questions based on the passage :\nWhile financial inclusion is often praised as a driver of equitable growth, its implementation in rural India presents a paradox. On\npaper, schemes such as the Pradhan Mantri Jan Dhan Yojana (PMJDY), Aadhaar-enabled payment systems, and mobile banking have\nrevolutionized access. Yet, in practice, access does not necessarily translate into utility. A significant number of rural account holders\nremain dormant users, often constrained by digital illiteracy, infrastructural limitations, and deeply entrenched socio-cultural barriers.\nIn numerous villages, banking correspondents (BCs)—the foot soldiers of India’s rural financial architecture—are overburdened,\nundertrained, and often unsupported by robust technological infrastructure. The notion that a biometric fingerprint or a one-time\npassword could substitute for financial literacy is naive at best. Many beneficiaries, especially women, face systemic exclusion, not\njust due to lack of documentation, but because patriarchal norms often discourage or control women’s interactions with banking\nservices. Moreover, while financial inclusion aims to integrate the rural poor into the formal economy, the informal credit system\ncontinues to flourish. This coexistence is not accidental but symptomatic of a trust deficit and functional inefficiencies within formal\ninstitutions. Local moneylenders, albeit exploitative, offer immediacy and familiarity, elements often absent in bureaucratic banking\nprocesses. The digital push, accelerated post-2016 demonetization and COVID-19, has undoubtedly expanded the ecosystem.\nHowever, digital penetration without digital comprehension can widen the exclusion gap. Without focused digital education,\ngrievance redressal mechanisms, and gender-sensitive outreach, financial inclusion may remain more rhetorical than real. In essence,\ntrue inclusion cannot be measured merely by the number of accounts opened but must reflect active participation, trust, and\naccessibility across gender, literacy, and regional lines. Until then, the dream of a financially empowered rural India will remain\naspirational.\nAccording to the passage, what is the main paradox of financial inclusion in rural India?",
+        "options": [
+          "Lack of infrastructure",
+          "Overreliance on technology",
+          "Access without actual usage",
+          "Excess of digital banking"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश (Reading Comprehension) से मुख्य विरोधाभास की पहचान।\nचरण-दर-चरण हल: गद्यांश के प्रारंभ में स्पष्ट कहा गया है कि कागज़ पर खातों की पहुँच (access) तो बढ़ी है, किंतु व्यवहार में उसका वास्तविक उपयोग (utility) नहीं हो रहा और अनेक खाते निष्क्रिय हैं।\nविकल्प जाँच: विकल्प C (Access without actual usage) सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Read the following passage and answer the questions based on the passage :\nWhile financial inclusion is often praised as a driver of equitable growth, its implementation in rural India presents a paradox. On\npaper, schemes such as the Pradhan Mantri Jan Dhan Yojana (PMJDY), Aadhaar-enabled payment systems, and mobile banking have\nrevolutionized access. Yet, in practice, access does not necessarily translate into utility. A significant number of rural account holders\nremain dormant users, often constrained by digital illiteracy, infrastructural limitations, and deeply entrenched socio-cultural barriers.\nIn numerous villages, banking correspondents (BCs)—the foot soldiers of India’s rural financial architecture—are overburdened,\nundertrained, and often unsupported by robust technological infrastructure. The notion that a biometric fingerprint or a one-time\npassword could substitute for financial literacy is naive at best. Many beneficiaries, especially women, face systemic exclusion, not\njust due to lack of documentation, but because patriarchal norms often discourage or control women’s interactions with banking\nservices. Moreover, while financial inclusion aims to integrate the rural poor into the formal economy, the informal credit system\ncontinues to flourish. This coexistence is not accidental but symptomatic of a trust deficit and functional inefficiencies within formal\ninstitutions. Local moneylenders, albeit exploitative, offer immediacy and familiarity, elements often absent in bureaucratic banking\nprocesses. The digital push, accelerated post-2016 demonetization and COVID-19, has undoubtedly expanded the ecosystem.\nHowever, digital penetration without digital comprehension can widen the exclusion gap. Without focused digital education,\ngrievance redressal mechanisms, and gender-sensitive outreach, financial inclusion may remain more rhetorical than real. In essence,\ntrue inclusion cannot be measured merely by the number of accounts opened but must reflect active participation, trust, and\naccessibility across gender, literacy, and regional lines. Until then, the dream of a financially empowered rural India will remain\naspirational.\nWhy do informal credit systems persist despite formal financial inclusion efforts?",
+        "options": [
+          "Due to strict documentation",
+          "Trust and familiarity of local lenders",
+          "Higher interest rates attract borrowers",
+          "Government incentives are unavailable"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश के आधार पर कारण-परिणाम विश्लेषण।\nचरण-दर-चरण हल: गद्यांश बताता है कि औपचारिक बैंकों में विश्वास की कमी है, जबकि स्थानीय साहूकार तत्काल सहायता और परिचित व्यवहार (immediacy and familiarity) प्रदान करते हैं।\nविकल्प जाँच: विकल्प B (Trust and familiarity of local lenders) सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Read the following passage and answer the questions based on the passage :\nWhile financial inclusion is often praised as a driver of equitable growth, its implementation in rural India presents a paradox. On\npaper, schemes such as the Pradhan Mantri Jan Dhan Yojana (PMJDY), Aadhaar-enabled payment systems, and mobile banking have\nrevolutionized access. Yet, in practice, access does not necessarily translate into utility. A significant number of rural account holders\nremain dormant users, often constrained by digital illiteracy, infrastructural limitations, and deeply entrenched socio-cultural barriers.\nIn numerous villages, banking correspondents (BCs)—the foot soldiers of India’s rural financial architecture—are overburdened,\nundertrained, and often unsupported by robust technological infrastructure. The notion that a biometric fingerprint or a one-time\npassword could substitute for financial literacy is naive at best. Many beneficiaries, especially women, face systemic exclusion, not\njust due to lack of documentation, but because patriarchal norms often discourage or control women’s interactions with banking\nservices. Moreover, while financial inclusion aims to integrate the rural poor into the formal economy, the informal credit system\ncontinues to flourish. This coexistence is not accidental but symptomatic of a trust deficit and functional inefficiencies within formal\ninstitutions. Local moneylenders, albeit exploitative, offer immediacy and familiarity, elements often absent in bureaucratic banking\nprocesses. The digital push, accelerated post-2016 demonetization and COVID-19, has undoubtedly expanded the ecosystem.\nHowever, digital penetration without digital comprehension can widen the exclusion gap. Without focused digital education,\ngrievance redressal mechanisms, and gender-sensitive outreach, financial inclusion may remain more rhetorical than real. In essence,\ntrue inclusion cannot be measured merely by the number of accounts opened but must reflect active participation, trust, and\naccessibility across gender, literacy, and regional lines. Until then, the dream of a financially empowered rural India will remain\naspirational.\nWhich factor does not contribute to dormant rural bank accounts, as per the passage?",
+        "options": [
+          "Patriarchal social norms",
+          "Digital illiteracy",
+          "Mobile network expansion",
+          "Lack of financial literacy"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश में असत्य या अनुल्लिखित कारण की पहचान।\nचरण-दर-चरण हल: गद्यांश में डिजिटल निरक्षरता, वित्तीय साक्षरता की कमी और पितृसत्तात्मक मानदंडों को निष्क्रिय खातों का कारण बताया गया है, न कि मोबाइल नेटवर्क विस्तार को।\nविकल्प जाँच: विकल्प C (Mobile network expansion) सही उत्तर है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Read the following passage and answer the questions based on the passage :\nWhile financial inclusion is often praised as a driver of equitable growth, its implementation in rural India presents a paradox. On\npaper, schemes such as the Pradhan Mantri Jan Dhan Yojana (PMJDY), Aadhaar-enabled payment systems, and mobile banking have\nrevolutionized access. Yet, in practice, access does not necessarily translate into utility. A significant number of rural account holders\nremain dormant users, often constrained by digital illiteracy, infrastructural limitations, and deeply entrenched socio-cultural barriers.\nIn numerous villages, banking correspondents (BCs)—the foot soldiers of India’s rural financial architecture—are overburdened,\nundertrained, and often unsupported by robust technological infrastructure. The notion that a biometric fingerprint or a one-time\npassword could substitute for financial literacy is naive at best. Many beneficiaries, especially women, face systemic exclusion, not\njust due to lack of documentation, but because patriarchal norms often discourage or control women’s interactions with banking\nservices. Moreover, while financial inclusion aims to integrate the rural poor into the formal economy, the informal credit system\ncontinues to flourish. This coexistence is not accidental but symptomatic of a trust deficit and functional inefficiencies within formal\ninstitutions. Local moneylenders, albeit exploitative, offer immediacy and familiarity, elements often absent in bureaucratic banking\nprocesses. The digital push, accelerated post-2016 demonetization and COVID-19, has undoubtedly expanded the ecosystem.\nHowever, digital penetration without digital comprehension can widen the exclusion gap. Without focused digital education,\ngrievance redressal mechanisms, and gender-sensitive outreach, financial inclusion may remain more rhetorical than real. In essence,\ntrue inclusion cannot be measured merely by the number of accounts opened but must reflect active participation, trust, and\naccessibility across gender, literacy, and regional lines. Until then, the dream of a financially empowered rural India will remain\naspirational.\nWhat is implied about women’s financial inclusion in rural India?",
+        "options": [
+          "They benefit more from informal lenders",
+          "Lack of Aadhaar is the main barrier",
+          "Cultural factors hinder their financial agency",
+          "They lead financial decisions at home"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश से महिलाओं के वित्तीय समावेशन संबंधी निहितार्थ निकालना।\nचरण-दर-चरण हल: गद्यांश के अनुसार पितृसत्तात्मक सामाजिक मानदंड महिलाओं को बैंकिंग सेवाओं के उपयोग से हतोत्साहित या नियंत्रित करते हैं, अर्थात सांस्कृतिक कारक उनकी वित्तीय स्वतंत्रता में बाधा डालते हैं।\nविकल्प जाँच: विकल्प C सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the correct option for the Direct Speech conversion of the sentence below.\nThe composer explained that, were the leitmotif transposed an octave higher, the tension might dissipate prematurely.",
+        "options": [
+          "The composer said, \"If the leitmotif was transposed an octave higher, the tension will dissipate prematurely.\"",
+          "The composer said, \"Were the leitmotif transposed an octave higher, the tension might dissipate prematurely.\"",
+          "The composer said, \"The tension will dissipate prematurely if the leitmotif had been transposed an octave higher.\"",
+          "The composer said, \"Had the leitmotif been transposed an octave higher, the tension must have dissipated prematurely.\""
+        ],
+        "explanation": "मुख्य अवधारणा: काल्पनिक/Subjunctive शर्तवाचक वाक्य (were ... might) का Indirect से Direct Speech रूपांतरण।\nचरण-दर-चरण हल: 'Were the leitmotif transposed..., the tension might dissipate...' जैसे काल्पनिक उपवाक्यों में काल या मोडल नहीं बदलता।\nविकल्प जाँच: विकल्प B सही Direct Speech है; अन्य विकल्पों में काल या क्रिया बदल गई है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.\nHe said, “I have seen that movie already.”",
+        "options": [
+          "He said that he saw that movie already.",
+          "He said that he had seen that movie already.",
+          "He said that he have seen that movie already.",
+          "He said that he was seeing that movie already."
+        ],
+        "explanation": "मुख्य अवधारणा: Direct से Indirect Speech में काल परिवर्तन (Present Perfect → Past Perfect)।\nचरण-दर-चरण हल: रिपोर्टिंग वर्ब 'said' भूतकाल में होने से 'I' का 'he' और 'have seen' का 'had seen' हो जाता है।\nविकल्प जाँच: विकल्प B सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. The most prevalent of these is the peer review process, where a manuscript is evaluated by other experts in the same field.\n2. The integrity of scientific publications is upheld by a series of rigorous checks and balances.\n3. The goal of this process is to validate the methodology, findings, and conclusions of the research before it is made public.\n4. This external scrutiny helps to ensure that only high-quality, credible research is disseminated to the scientific community.",
+        "options": [
+          "2,1,3,4",
+          "1,2,3,4",
+          "3,4, 1,2",
+          "4, 3,2, 1"
+        ],
+        "explanation": "मुख्य अवधारणा: अनुच्छेद-व्यवस्थापन (Para-jumble) में विषय वाक्य और सर्वनाम कड़ी की पहचान।\nचरण-दर-चरण हल: वाक्य 2 मुख्य विषय ('rigorous checks and balances') प्रस्तुत करता है, वाक्य 1 ('these') पीयर रिव्यू को जोड़ता है, वाक्य 3 ('this process') उसका उद्देश्य बताता है, और वाक्य 4 ('This external scrutiny') निष्कर्ष देता है। सही क्रम: 2, 1, 3, 4।\nविकल्प जाँच: विकल्प A (2, 1, 3, 4) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-17-shift-2-hi-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-17",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This allows them to navigate and perform tasks with a high degree of precision in various environments, from factory floors to\nsurgical theaters. 2. Robotics is an interdisciplinary field of engineering and computer science that deals with the design,\nconstruction, and operation of robots. 3. The core of a modern robot is its programming, which utilizes sophisticated algorithms and\nsensors to process information. 4. These machines are designed to assist humans by automating tasks that are either repetitive,\nhazardous, or require a level of accuracy beyond human capability.",
+        "options": [
+          "2,4, 3,1",
+          "4,3,1,2",
+          "3,1,2,4",
+          "2,3,4, 1"
+        ],
+        "explanation": "मुख्य अवधारणा: परिभाषा → उद्देश्य → कार्यप्रणाली → परिणाम के तार्किक क्रम से अनुच्छेद-व्यवस्थापन।\nचरण-दर-चरण हल: वाक्य 2 रोबोटिक्स की परिभाषा देता है, वाक्य 4 ('These machines') रोबोट का उद्देश्य बताता है, वाक्य 3 उनकी प्रोग्रामिंग समझाता है, और वाक्य 1 ('This allows them') उसका परिणाम बताता है। सही क्रम: 2, 4, 3, 1।\nविकल्प जाँच: विकल्प A (2, 4, 3, 1) सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

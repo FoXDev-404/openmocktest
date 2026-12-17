@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-23-shift-1-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (23 Sep 2025, Shift 1) - English",
+  "title_hi": "SSC CGL Tier 1 (23 Sep 2025, Shift 1) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-23",
+  "exam_shift_label": "Shift 1 (09:00 AM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Using the reverse code (Z=1 to A=26), what is the sum of the reverse positions of the first and last letters of \"KNOWLEDGE\"?",
+        "options": [
+          "25",
+          "30",
+          "38",
+          "32"
+        ],
+        "explanation": "Core Concept: Reverse alphabet positional value = 27 − standard position (Z = 1, ..., A = 26).\nStep-by-Step Solution: In 'KNOWLEDGE', the first letter is K (standard 11 → reverse 27 − 11 = 16) and the last letter is E (standard 5 → reverse 27 − 5 = 22). Sum = 16 + 22 = 38.\nOption Check: 38 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "direction-sense",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the address that is the same as the one given below.\nFlat 404, Block-C, Rajeev Nagar, Patna, Bihar - 800024",
+        "options": [
+          "Flat 404, Block-C, Rajeev Nagar, Patna, West Bengal - 800024",
+          "Flat 404, Block-C, Rajeev Nagar, Patna, Bihar - 800024",
+          "Flat 404, Block-C, Rajeev Nagar, Patna, Jharkhand - 800024",
+          "Flat 404, Block-C, Rajeev Nagar, Patna, Uttar Pradesh - 800024"
+        ],
+        "explanation": "Core Concept: Exact character-by-character address matching.\nStep-by-Step Solution: Comparing 'Flat 404, Block-C, Rajeev Nagar, Patna, Bihar - 800024' with the choices shows Option B matches the state ('Bihar') and all details identically.\nOption Check: Option B is exact; Options A, C, and D substitute West Bengal, Jharkhand, and Uttar Pradesh."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "calendar-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The seminar in Siliguri was 3 days after Darjeeling, and Kalimpong hosted its seminar 1 day before Siliguri. If Darjeeling was on 2nd\nMarch, when was Kalimpong's seminar?",
+        "options": [
+          "3rd March",
+          "4th March",
+          "5th March",
+          "6th March"
+        ],
+        "explanation": "Core Concept: Relative date calculation.\nStep-by-Step Solution: Darjeeling = 2nd March. Siliguri = 3 days after Darjeeling = 2 + 3 = 5th March. Kalimpong = 1 day before Siliguri = 5 − 1 = 4th March.\nOption Check: 4th March matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 2 * 3 = 8, 3 * 4 = 81, then 4 * 5 = ?",
+        "options": [
+          "1024",
+          "1026",
+          "256",
+          "2048"
+        ],
+        "explanation": "Core Concept: Custom operator pattern a * b = aᵇ (exponentiation).\nStep-by-Step Solution: 2 * 3 = 2³ = 8; 3 * 4 = 3⁴ = 81. Applying the same rule: 4 * 5 = 4⁵ = 1,024.\nOption Check: 1024 matches Option A; 256 is 4⁴ and 2048 is 2¹¹."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the given statement and conclusions carefully. Decide which of the given conclusions is/are definitely true from the statement.\nStatement: P = Q ≥ S > T = R ≥ U > V\nConclusion I: Q ≥ U\nConclusion II: T = U",
+        "options": [
+          "Both Conclusion I and Conclusion II are True.",
+          "Both Conclusion I and Conclusion II are False.",
+          "Only Conclusion I is True.",
+          "Only Conclusion II is True."
+        ],
+        "explanation": "Core Concept: Coded inequality chain evaluation.\nStep-by-Step Solution: From P = Q ≥ S > T = R ≥ U > V, Q > U holds strictly (so Q ≥ U in Conclusion I holds), whereas T = R ≥ U allows T > U so T = U (Conclusion II) is not definitely true.\nOption Check: 'Only Conclusion I is True' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "P is the father of Q and R. How are Q and R related?",
+        "options": [
+          "Father",
+          "Grandmother",
+          "Siblings",
+          "Mother"
+        ],
+        "explanation": "Core Concept: Direct blood relation — children of the same parent.\nStep-by-Step Solution: Since P is the father of both Q and R, Q and R share the same parent and are therefore siblings.\nOption Check: Siblings matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the missing number: 17 : 4914 :: 19: ?",
+        "options": [
+          "6860",
+          "6861",
+          "6859",
+          "6875"
+        ],
+        "explanation": "Core Concept: Number analogy following n : (n³ + 1).\nStep-by-Step Solution: 17³ + 1 = 4,913 + 1 = 4,914. Applying the same rule to 19: 19³ + 1 = 6,859 + 1 = 6,860.\nOption Check: 6860 matches Option A; 6859 is 19³ without adding 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement:\nAll pens are books. Some books are novels.\nConclusions:\nI. Some pens are novels.\nII. All novels are books.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: Syllogism using Venn diagrams.\nStep-by-Step Solution: 'All pens are books' and 'Some books are novels' do not force any overlap between pens and novels (so I fails), nor do they imply 'All novels are books' (so II fails).\nOption Check: Option (4) 'Neither I nor II follows' is logically exact."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If \"CHINA\" is written as \"FKLQD\", how will \"JAPAN\" be written?",
+        "options": [
+          "LDRCO",
+          "MDSDQ",
+          "KCPBO",
+          "MDTDR"
+        ],
+        "explanation": "Core Concept: Uniform +3 forward letter-shift coding.\nStep-by-Step Solution: CHINA → FKLQD shifts every letter by +3 (C→F, H→K, I→L, N→Q, A→D). Applying +3 to JAPAN: J→M, A→D, P→S, A→D, N→Q → MDSDQ.\nOption Check: MDSDQ matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the pair that does NOT follow the double-step pattern.\nQ2, R4, S6, T8, V12",
+        "options": [
+          "Q2",
+          "R4",
+          "S6",
+          "V12"
+        ],
+        "explanation": "Core Concept: Alphanumeric sequence pattern (+1 letter, +2 number).\nStep-by-Step Solution: Q2 → R4 → S6 → T8 advances the letter by +1 and the number by +2 each step. The expected 5th term is U10, so V12 breaks the pattern (jumping +2 letters and +4 in value).\nOption Check: V12 matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What comes next?\nB25, Y2, C24, X3, ?",
+        "options": [
+          "V5",
+          "E22",
+          "D23",
+          "W4"
+        ],
+        "explanation": "Core Concept: Alternating alphanumeric series with reverse-position numbers.\nStep-by-Step Solution: Odd-positioned terms B25, C24, ? increment the letter by +1 and decrement the number by −1 (matching reverse alphabet positions: B = 25, C = 24, D = 23). Thus the 5th term is D23.\nOption Check: D23 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which number breaks the pattern?\n3, 6, 11, 20, 33, 70",
+        "options": [
+          "33",
+          "70",
+          "11",
+          "20"
+        ],
+        "explanation": "Core Concept: Wrong-number series following Tₙ = 2ⁿ + n.\nStep-by-Step Solution: Evaluating 2ⁿ + n for n = 1 to 6: 2¹+1 = 3, 2²+2 = 6, 2³+3 = 11, 2⁴+4 = 20, 2⁵+5 = 37, 2⁶+6 = 70. The 5th term should be 37, not 33.\nOption Check: 33 matches Option A as the term breaking the pattern."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the odd one out from the given alternatives",
+        "options": [
+          "Bhajan",
+          "Qawwali",
+          "Ghazal",
+          "Rangoli"
+        ],
+        "explanation": "Core Concept: Art form classification — vocal/musical forms vs. visual folk art.\nStep-by-Step Solution: Bhajan, Qawwali, and Ghazal are traditional vocal music genres, whereas Rangoli is a visual decorative floor art.\nOption Check: Rangoli matches Option D as the odd one out."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What should come at the place of question mark? : 4, 9, 19, 39, 79, ?",
+        "options": [
+          "160",
+          "159",
+          "161",
+          "163"
+        ],
+        "explanation": "Core Concept: Number series following Tₙ = 2 × Tₙ₋₁ + 1.\nStep-by-Step Solution: 4×2+1 = 9; 9×2+1 = 19; 19×2+1 = 39; 39×2+1 = 79; next term = 79×2+1 = 159.\nOption Check: 159 matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sum doubles in 5 years at simple interest. What is the annual rate?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "20%"
+        ],
+        "explanation": "Core Concept: Simple Interest doubling rule: Rate R = 100 ÷ T.\nStep-by-Step Solution: When a sum doubles in 5 years, SI = P, so P = (P × R × 5)/100 → R = 100/5 = 20% per annum.\nOption Check: 20% matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 9 @ 1 = 82 and 10 @ 1 = 101, what is 8 @ 2?",
+        "options": [
+          "68",
+          "84",
+          "98",
+          "88"
+        ],
+        "explanation": "Core Concept: Custom operator pattern a @ b = a² + b².\nStep-by-Step Solution: 9 @ 1 = 9² + 1² = 82 and 10 @ 1 = 10² + 1² = 101. Therefore, 8 @ 2 = 8² + 2² = 64 + 4 = 68.\nOption Check: Option (1) '68' is exact; 84, 98, and 88 do not match the rule."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What should come at the place of question mark?\n3, 8, 15, 24, 35, ?",
+        "options": [
+          "48",
+          "46",
+          "47",
+          "49"
+        ],
+        "explanation": "Core Concept: Number series of the form n² − 1 (or consecutive odd differences +5, +7, +9, +11, +13).\nStep-by-Step Solution: 2²−1 = 3, 3²−1 = 8, 4²−1 = 15, 5²−1 = 24, 6²−1 = 35. Next term = 7²−1 = 48 (equivalently 35 + 13 = 48).\nOption Check: 48 matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If @ = +, # = −, $ = ×, & = ÷; 8 $ 2 @ 6 # 3 = ?",
+        "options": [
+          "19",
+          "17",
+          "13",
+          "14"
+        ],
+        "explanation": "Core Concept: Symbol substitution evaluated by BODMAS.\nStep-by-Step Solution: Substituting @ = +, # = −, $ = × into 8 $ 2 @ 6 # 3 gives: (8 × 2) + 6 − 3 = 16 + 6 − 3 = 19.\nOption Check: 19 matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Statements: Some pens are papers. All papers are books. Conclusions: I. Some pens are books. II. All books are pens.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: Chaining 'Some A are B' with 'All B are C' always implies 'Some A are C'.\nStep-by-Step Solution: Since some pens are papers and all papers are books, those pens must also be books — Conclusion I ('Some pens are books') definitely follows. Conclusion II ('All books are pens') does not follow.\nOption Check: Option (1) 'Only I follows' is logically exact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A person spends 80% of his income and saves ₹2000. What is his income?",
+        "options": [
+          "₹8000",
+          "₹9000",
+          "₹10,000",
+          "₹7500"
+        ],
+        "explanation": "Core Concept: Income = Expenditure + Savings (percentage relation).\nStep-by-Step Solution: Spending 80% leaves 20% as savings. Given 20% of Income = ₹2,000 → Income = 2,000 × (100/20) = ₹10,000.\nOption Check: ₹10,000 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 5 cats can catch 5 mice in 5 minutes, how many cats are needed to catch 100 mice in 100 min?",
+        "options": [
+          "5",
+          "10",
+          "100",
+          "25"
+        ],
+        "explanation": "Core Concept: Work-rate proportionality (M₁ × T₁ / W₁ = M₂ × T₂ / W₂).\nStep-by-Step Solution: (5 × 5) / 5 = (M₂ × 100) / 100 → 5 = M₂. Equivalently, 1 cat catches 1 mouse every 5 minutes, so in 100 minutes 1 cat catches 20 mice, meaning 5 cats catch 100 mice.\nOption Check: 5 matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If 'TIGER' is coded as '20-9-7-5-18', how will 'REGIT' be coded?",
+        "options": [
+          "15-4-4-16-12",
+          "6-23-26-13-22",
+          "18-5-7-9-20",
+          "21-26-12-16-8"
+        ],
+        "explanation": "Core Concept: Direct alphabetical positional value coding (A = 1, ..., Z = 26).\nStep-by-Step Solution: TIGER = 20-9-7-5-18. Reversing the word to REGIT reverses the positional sequence: R(18)-E(5)-G(7)-I(9)-T(20) = 18-5-7-9-20.\nOption Check: 18-5-7-9-20 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If MARKER is coded as NBSLFS, how is NBSLFS coded?",
+        "options": [
+          "OCTMGT",
+          "OCSMGT",
+          "OCTMGS",
+          "OCTNGT"
+        ],
+        "explanation": "Core Concept: Uniform +1 forward letter-shift coding.\nStep-by-Step Solution: MARKER → NBSLFS shifts every letter by +1. Applying +1 to NBSLFS: N→O, B→C, S→T, L→M, F→G, S→T → OCTMGT.\nOption Check: OCTMGT matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If HELMET is coded as IFMNFU, how is IFMNFU coded?",
+        "options": [
+          "JGNOGV",
+          "JGNNGV",
+          "JGNOGU",
+          "JGMOHV"
+        ],
+        "explanation": "Core Concept: Uniform +1 forward letter-shift coding.\nStep-by-Step Solution: HELMET → IFMNFU shifts every letter by +1. Applying +1 to IFMNFU: I→J, F→G, M→N, N→O, F→G, U→V → JGNOGV.\nOption Check: JGNOGV matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If in a code language, 'CAR' is written as 'FDW', then 'BAT' is written as?",
+        "options": [
+          "EDY",
+          "GEX",
+          "FCX",
+          "FBY"
+        ],
+        "explanation": "Core Concept: Position-specific letter-shift coding (+3, +3, +5).\nStep-by-Step Solution: CAR → FDW shifts letters by: C(3)+3 = F(6), A(1)+3 = D(4), R(18)+5 = W(23). Applying (+3, +3, +5) to BAT: B(2)+3 = E(5), A(1)+3 = D(4), T(20)+5 = Y(25) → EDY.\nOption Check: EDY matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the Nagara temple, which element is the projecting central offset of the wall face?",
+        "options": [
+          "Karna Sringa",
+          "Pratiratha",
+          "Anuratha",
+          "Bhadra"
+        ],
+        "explanation": "Core Concept: Indian temple architecture — wall offsets (Rathas) in Nagara temples.\nStep-by-Step Solution: In Nagara temple architecture, the wall face (jangha) has stepped projections called rathas; the central projecting offset aligned with the sanctum axis is called the 'Bhadra' ( flanked by Pratiratha and Karna).\nOption Check: Bhadra matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The Garia Carnival is conducted according to the guidance of which figure?",
+        "options": [
+          "Ochai",
+          "Lama",
+          "Ojha",
+          "Dolo"
+        ],
+        "explanation": "Core Concept: Tribal festivals of Tripura — Garia Puja / Garia Carnival.\nStep-by-Step Solution: Garia Puja, celebrated in April by the Tripuri and Reang communities of Tripura for prosperity and good harvest, is conducted under the spiritual guidance of the traditional tribal priest known as 'Ochai'.\nOption Check: Ochai matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): Gothic Revival buildings in colonial India often employed pointed arches and ribbed vaults.\nReason(R): These elements were unknown in traditional European cathedrals.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: Colonial Indian architecture — Gothic Revival (Indo-Saracenic/Victorian Gothic).\nStep-by-Step Solution: Assertion (A) is true: Gothic Revival structures in British India (e.g., CSMT Mumbai, Madras High Court) prominently featured pointed arches and ribbed vaults. Reason (R) is false: these very elements originated in and defined medieval European Gothic cathedrals.\nOption Check: 'A is true, but R is false' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the meaning of Samhita in the context of the Rigveda?",
+        "options": [
+          "A commentary explaining each verse of the Rigveda",
+          "A collection of hymns arranged in prose form",
+          "A systematic compilation of hymns and mantras",
+          "A ritual handbook for Vedic sacrifices"
+        ],
+        "explanation": "Core Concept: Vedic literature structure — Samhitas, Brahmanas, Aranyakas, Upanishads.\nStep-by-Step Solution: In the Vedic tradition, 'Samhita' (literally 'put together/collected') refers to the core systematic compilation of hymns, prayers, and mantras (e.g., the 1,028 suktas of the Rigveda Samhita).\nOption Check: Option C accurately defines Samhita."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following fiscal terms related to Gupta dynasty is correctly matched?",
+        "options": [
+          "Utkhetayita - temple priest",
+          "Bhaga - judicial fee",
+          "Vaishthika - forced labour",
+          "Dasaparadha - annual cattle tax"
+        ],
+        "explanation": "Core Concept: Gupta period revenue and administrative terminology.\nStep-by-Step Solution: During the Gupta Empire, 'Vaishthika' (Vishti) referred to forced/unpaid labour exacted by the state. By contrast, Bhaga was the king's customary share of agricultural produce (usually 1/6th), Utkhetayita was a tax collector, and Dasaparadha was a fine for ten offences.\nOption Check: 'Vaishthika - forced labour' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Regarding the initial office and organizational structure of Indian Amateur Boxing Federation(IABF):\n1) The first office of IABF was established at 62, Majestic Hotel in Bombay.\n2) Bombay formed the core of the IABF at its inception, with most office-bearers from the city.\n3) The inaugural meeting of the Federation was held at the Governor's Pavilion of the Cricket Club of India.\nWhich of these statements are correct?",
+        "options": [
+          "Only 1 and 2 are Correct",
+          "Only 2 and 3 are Correct",
+          "Only 1 and 3 are correct",
+          "1, 2 and 3 are Correct"
+        ],
+        "explanation": "Core Concept: History of Indian sports federations — Indian Amateur Boxing Federation (IABF).\nStep-by-Step Solution: Founded in 1949, the IABF held its inaugural meeting at the Governor's Pavilion of the Cricket Club of India (CCI) in Bombay, had its first office at 62, Majestic Hotel, Bombay, and drew its core initial office-bearers from Bombay.\nOption Check: All three statements (1, 2, and 3) are correct, matching Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Whose administrative system later became the model for Emperor Akbar’s consolidation of the Mughal Empire?",
+        "options": [
+          "Babar",
+          "Humayun",
+          "Sher Shah Suri",
+          "Jahangir"
+        ],
+        "explanation": "Core Concept: Medieval Indian administration — Sher Shah Suri's reforms.\nStep-by-Step Solution: Sher Shah Suri's land revenue measurement (zabt/ray), currency standardization (silver Rupiya), provincial division (sarkars/parganas), and road/dak infrastructure served as the direct blueprint for Emperor Akbar's administrative consolidation.\nOption Check: Sher Shah Suri matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which education-related document, issued in 1854, laid the foundation for modern education in India?",
+        "options": [
+          "Macaulay’s Minute",
+          "Hunter Commission",
+          "Wood's Despatch",
+          "Indian Education Act"
+        ],
+        "explanation": "Core Concept: British educational policy in India — Wood's Despatch (1854).\nStep-by-Step Solution: Issued by Sir Charles Wood in 1854, Wood's Despatch is called the 'Magna Carta of English Education in India'. It recommended a graded system of schools, departments of public instruction, grants-in-aid, and universities in Calcutta, Bombay, and Madras.\nOption Check: Wood's Despatch matches Option C; Macaulay's Minute was 1835 and Hunter Commission was 1882."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Who won a bronze medal in wrestling at the 2024 Paris Olympics, becoming India’s youngest-ever individual Olympic medallist?",
+        "options": [
+          "Ravi Kumar Dahiya",
+          "Bajrang Punia",
+          "Aman Sehrawat",
+          "Deepak Punia"
+        ],
+        "explanation": "Core Concept: Current affairs — 2024 Paris Olympics Indian medallists.\nStep-by-Step Solution: Aman Sehrawat won the bronze medal in Men's 57 kg freestyle wrestling at the Paris 2024 Olympics at age 21 years and 24 days, surpassing PV Sindhu's record to become India's youngest-ever individual Olympic medallist.\nOption Check: Aman Sehrawat matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the following statements regarding NADA India’s Education Plan objectives:\n1) It aims to promote values of sportsmanship and fair play within India’s sports ecosystem.\n2) It focuses on penalizing athletes caught doping rather than education.\n3) It provides accurate and timely anti-doping information to all stakeholders.\nWhich of the statements is/are correct?",
+        "options": [
+          "Only 1 and 2 are Correct",
+          "Only 2 and 3 are Correct",
+          "Only 1 and 3 are Correct",
+          "1, 2 and 3 are Correct"
+        ],
+        "explanation": "Core Concept: National Anti-Doping Agency (NADA) India — Education Plan.\nStep-by-Step Solution: Statement 1 is correct (promotes sportsmanship and fair play) and Statement 3 is correct (provides accurate, timely anti-doping information to athletes and stakeholders). Statement 2 is false because the Education Plan focuses on proactive awareness and prevention rather than penalization.\nOption Check: 'Only 1 and 3 are Correct' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In which language was Heart Lamp originally written?",
+        "options": [
+          "Tamil",
+          "Kannada",
+          "Hindi",
+          "Malayalam"
+        ],
+        "explanation": "Core Concept: Literature & Current Affairs — 'Heart Lamp' (International Booker Prize 2025).\nStep-by-Step Solution: 'Heart Lamp: Selected Stories', written by activist-author Banu Mushtaq and translated into English by Deepa Bhasthi (winning the 2025 International Booker Prize), was originally written in Kannada.\nOption Check: Kannada matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the following statements about 'Negotiating Mughal Law' by Nandini Chatterjee:\n1) The book explores legal pluralism and property rights through a landlord family’s experience across Indian empires.\n2) It is a literary biography focusing on Mughal emperors’ personal lives and poetic patronage.\nWhich of the above statements is/are correct?",
+        "options": [
+          "Only statement 1 is correct",
+          "Only statement 2 is correct",
+          "Both statements 1 and 2 are correct",
+          "Neither statement 1 nor 2 is correct"
+        ],
+        "explanation": "Core Concept: Modern historiography — 'Negotiating Mughal Law' by Nandini Chatterjee.\nStep-by-Step Solution: Statement 1 is correct: the book traces legal pluralism, Persianate legal documents, and property rights across Mughal, Maratha, and British periods through a Malwa landlord family's archive. Statement 2 is false: it is a socio-legal history, not a literary biography of emperors.\nOption Check: 'Only statement 1 is correct' matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What was the official mascot of the Khelo India Winter Games 2024?",
+        "options": [
+          "Bharati the Leopard",
+          "Mauli",
+          "Veera the Bull",
+          "Snow leopard ‘Sheen-e She’ (Shan)"
+        ],
+        "explanation": "Core Concept: Current affairs — Khelo India Winter Games 2024.\nStep-by-Step Solution: The 4th Khelo India Winter Games 2024 (hosted in Ladakh and Jammu & Kashmir) featured the Himalayan snow leopard named 'Sheen-e She' (or 'Shan') as its official mascot.\nOption Check: Option D matches exactly."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Under which constitutional provision can the President of India assume legislative powers for a state?",
+        "options": [
+          "When Article 356 is invoked due to constitutional breakdown in the state",
+          "When the Lok Sabha is dissolved",
+          "On recommendation of the Prime Minister",
+          "When directed by the Supreme Court"
+        ],
+        "explanation": "Core Concept: President's Rule in States — Article 356 of the Indian Constitution.\nStep-by-Step Solution: Under Article 356, upon failure of constitutional machinery in a state, the President can proclaim President's Rule and declare that the powers of the State Legislature shall be exercisable by or under the authority of Parliament (and the President may legislate via ordinances/Acts).\nOption Check: Option A accurately states the constitutional provision."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What happens to the perceived frequency when both the source and the listener move with the same speed in the same direction?",
+        "options": [
+          "It increases",
+          "It decreases",
+          "It remains unchanged",
+          "It fluctuates rapidly"
+        ],
+        "explanation": "Core Concept: Doppler Effect in sound waves.\nStep-by-Step Solution: Apparent frequency f' = f × (v ± vₒ)/(v ∓ vₛ). When both the source and the listener move in the same direction with the same speed (vₛ = vₒ), their relative velocity is zero, so f' = f and the perceived frequency remains unchanged.\nOption Check: 'It remains unchanged' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): A confession made to a police officer is inadmissible in court.\nReason (R): Section 23 of Bharatiya Sakshya Adhiniyam retains the principle of voluntariness in confession.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, R is false.",
+          "A is false, R is true."
+        ],
+        "explanation": "Core Concept: Evidence law — Section 23 of the Bharatiya Sakshya Adhiniyam (BSA), 2023.\nStep-by-Step Solution: Assertion (A) is true: a confession made to a police officer cannot be proved against an accused in court. Reason (R) is true and explains A: Section 23 of BSA, 2023 (replacing Section 25 of the Indian Evidence Act) upholds the safeguard of voluntariness against custodial coercion.\nOption Check: 'Both A and R are true, and R is the correct explanation of A' matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Consider the statements about Kalbelia :\n1. Female costumes are black swirling skirts richly mirror-embroidered.\n2. It entered UNESCO Representative List in 2010.\nWhich is/are correct?",
+        "options": [
+          "Only 1 correct",
+          "Only 2 correct",
+          "Both 1 & 2 correct",
+          "Neither 1 nor 2 correct"
+        ],
+        "explanation": "Core Concept: Traditional folk dances of Rajasthan — Kalbelia.\nStep-by-Step Solution: Statement 1 is correct: Kalbelia women dancers wear traditional black swirling skirts (angrakhi/ghaghra) richly embroidered with mirrors and silver threads. Statement 2 is correct: Kalbelia folk songs and dances of Rajasthan were inscribed on UNESCO's Representative List of Intangible Cultural Heritage in 2010.\nOption Check: 'Both 1 & 2 correct' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which country has consistently been ranked as the world's most peaceful country in the Global Peace Index?",
+        "options": [
+          "New Zealand",
+          "Denmark",
+          "Iceland",
+          "Switzerland"
+        ],
+        "explanation": "Core Concept: Global indices — Global Peace Index (Institute for Economics and Peace).\nStep-by-Step Solution: Iceland has consistently held the #1 rank as the world's most peaceful country in the Global Peace Index every year since the index's inception in 2008.\nOption Check: Iceland matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:\nAssertion (A): Financial intermediaries are essential in transmitting monetary policy to the real economy.\nReason (R): They adjust lending and deposit rates in response to policy rates set by the MPC.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: Monetary policy transmission mechanism in banking.\nStep-by-Step Solution: Assertion (A) is true: banks and financial intermediaries transmit RBI's monetary stance to households and firms. Reason (R) is true and directly explains A: they adjust their lending and deposit interest rates in response to changes in policy rates (like repo rate) set by the Monetary Policy Committee (MPC).\nOption Check: 'Both A and R are true, and R is the correct explanation of A' matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Peer Ali Khan was a prominent figure in the 1857 Revolt who organized rebels and challenged British rule in which major city of\nBihar?",
+        "options": [
+          "Gaya",
+          "Patna",
+          "Bhagalpur",
+          "Muzaffarpur"
+        ],
+        "explanation": "Core Concept: Revolt of 1857 — regional leaders in Bihar.\nStep-by-Step Solution: Peer Ali Khan, a bookbinder and revolutionary, led the July 1857 uprising against British rule in Patna (Bihar), before being captured and executed by Commissioner William Tayler.\nOption Check: Patna matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What was the main objective of the Industrial Policy of 1956?",
+        "options": [
+          "Profit Maximization",
+          "Growth with equity",
+          "Laissez-faire policy",
+          "Open market reforms"
+        ],
+        "explanation": "Core Concept: Industrial Policy Resolution (IPR) of 1956.\nStep-by-Step Solution: Guided by the Directive Principles and the socialist pattern of society, the Industrial Policy Resolution of 1956 aimed at accelerating industrialization alongside reducing income and regional disparities — i.e., 'growth with equity'.\nOption Check: 'Growth with equity' matches Option B; laissez-faire and open-market reforms came in 1991."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Read the following statements and mark the correct option:\nAssertion (A): Potti Sriramulu fasted unto death for the formation of Andhra Pradesh.\nReason (R): His death marked the beginning of linguistic state formation in India.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: Post-independence reorganization of Indian states on linguistic lines.\nStep-by-Step Solution: Assertion (A) is true: Potti Sriramulu undertook a 58-day fast unto death in 1952 demanding a separate Telugu-speaking Andhra state. Reason (R) is true and explains A's historical significance: his death compelled the creation of Andhra State (1953) and the States Reorganisation Commission, initiating linguistic state formation in India.\nOption Check: Option A matches the official key."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Jayaprakash Narayan's concept of Total Revolution included which of the following components?\n1. Social reforms to eradicate corruption\n2. Political reforms to decentralize power\n3. Armed struggle against the government\n4. Economic reforms focusing on privatization\nWhich of these are correct?",
+        "options": [
+          "1 and 2 only",
+          "2 and 3 only",
+          "1, 3 and 4 only",
+          "1, 2, 3 and 4"
+        ],
+        "explanation": "Core Concept: Post-independence Indian political movements — Jayaprakash Narayan's Total Revolution (Sampoorna Kranti, 1974).\nStep-by-Step Solution: JP's Total Revolution advocated peaceful, non-violent social, economic, political, cultural, and moral transformation, emphasizing eradication of corruption (1) and decentralization of political power (2). It strictly rejected armed struggle (3) and was not a privatization agenda (4).\nOption Check: '1 and 2 only' matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which plan gave prominence to the Industrial Policy Resolution of 1956, emphasizing the ‘commanding heights’ doctrine?",
+        "options": [
+          "First Five Year Plan",
+          "Second Five Year Plan",
+          "Third Five Year Plan",
+          "Fourth Five Year Plan"
+        ],
+        "explanation": "Core Concept: Five-Year Plans of India — Second Five-Year Plan (1956–1961).\nStep-by-Step Solution: Based on the P.C. Mahalanobis model, the Second Five-Year Plan operationalized the Industrial Policy Resolution of 1956, placing the public sector at the 'commanding heights' of the economy through heavy and basic industries.\nOption Check: Second Five Year Plan matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the role of WTO with respect to globalization?",
+        "options": [
+          "Provide military support",
+          "Monitor human rights violations",
+          "Ensure fair trade rules among nations",
+          "Control migration policies"
+        ],
+        "explanation": "Core Concept: International economic organizations — World Trade Organization (WTO).\nStep-by-Step Solution: Established in 1995 (succeeding GATT), the WTO administers multilateral trade agreements, reduces trade barriers, resolves trade disputes, and ensures fair, transparent, rules-based trade among member nations.\nOption Check: 'Ensure fair trade rules among nations' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "An electronics store orders 150 portable speakers at a cost of ₹400 each. The owner plans to price them so that selling only 120 speakers would guarantee a 40% profit on the total investment. However, a local event leads to the sale of 135 speakers. If the remaining speakers have no resale value, calculate the store's actual profit percentage on the total investment.",
+        "options": [
+          "52.2%",
+          "53.5%",
+          "62.8%",
+          "57.5%"
+        ],
+        "explanation": "Core Concept: Profit Percentage = [(Total Revenue − Total Investment) ÷ Total Investment] × 100.\nStep-by-Step Solution: Total CP = 150 × ₹400 = ₹60,000. Target revenue from 120 speakers = 140% of 60,000 = ₹84,000 → SP per speaker = 84,000 ÷ 120 = ₹700. Actual revenue from 135 speakers = 135 × ₹700 = ₹94,500. Actual Profit% = [(94,500 − 60,000)/60,000] × 100 = (34,500/60,000) × 100 = 57.5%.\nOption Check: 57.5% matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The set of real numbers includes which of the following?",
+        "options": [
+          "Only Rational Numbers",
+          "Only Irrational Numbers",
+          "Both Rational and Irrational Numbers",
+          "Only Whole Numbers"
+        ],
+        "explanation": "Core Concept: Real Numbers (ℝ) = Rational Numbers (ℚ) ∪ Irrational Numbers.\nStep-by-Step Solution: Every number on the real number line is either rational (expressible as p/q) or irrational (non-terminating, non-repeating decimal). Together they form the complete set of real numbers.\nOption Check: 'Both Rational and Irrational Numbers' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Dhanush crosses a road 100 metres wide in 50 seconds. His speed in km/hr is:",
+        "options": [
+          "9 km/h",
+          "8.5 km/h",
+          "8 km/h",
+          "7.2 km/h"
+        ],
+        "explanation": "Core Concept: Speed = Distance ÷ Time; multiply m/s by 18/5 to convert to km/h.\nStep-by-Step Solution: Speed = 100/50 = 2 m/s. In km/h: 2 × (18/5) = 36/5 = 7.2 km/h.\nOption Check: 7.2 km/h matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sphere is inscribed inside a cube. The volume of the cube is 1728 cm³. What is the total surface area of the sphere?",
+        "options": [
+          "144π cm²",
+          "254π cm²",
+          "196π cm²",
+          "298π cm²"
+        ],
+        "explanation": "Core Concept: For a sphere inscribed in a cube of side a, diameter = a (r = a/2) and surface area = 4πr².\nStep-by-Step Solution: Cube volume a³ = 1,728 cm³ → a = ∛1,728 = 12 cm. Sphere radius r = 12/2 = 6 cm. Total surface area = 4π(6)² = 144π cm².\nOption Check: 144π cm² matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A large wooden box, open at the top, needs to be lined with fabric on its inner floor and inner four side walls. The inner dimensions of\nthe box are 2.5 m length, 1.8 m wide, and 1.2 m high. If the fabric comes in square pieces of side 50 cm, and 15% extra fabric is\nneeded for cuts and overlaps, how many approximate fabric pieces should be purchased?",
+        "options": [
+          "59",
+          "62",
+          "69",
+          "72"
+        ],
+        "explanation": "Core Concept: Inner surface area of an open-top cuboid = lb + 2h(l + b).\nStep-by-Step Solution: Inner area = (2.5 × 1.8) + 2(1.2)(2.5 + 1.8) = 4.5 + 2.4 × 4.3 = 4.5 + 10.32 = 14.82 m². Including 15% extra fabric: 14.82 × 1.15 = 17.043 m². Area of each 50 cm (0.5 m) square piece = 0.5² = 0.25 m². Pieces needed = 17.043 ÷ 0.25 = 68.17 → 69 pieces.\nOption Check: 69 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "M and N start a business with Rs. 2,00,000 and Rs. 3,00,000 respectively. After 4 months, M adds Rs. 1,00,000 more, and N withdraws Rs. 50,000. At the end of 1 year, they make a profit of Rs. 1,80,000. What is N's share of profit?",
+        "options": [
+          "Rs. 96,000",
+          "Rs. 90,000",
+          "Rs. 84,000",
+          "Rs. 88,000"
+        ],
+        "explanation": "Core Concept: Partnership profit ratio = Sum of (Capital × Duration in months) for each partner.\nStep-by-Step Solution: M's capital-months = (2,00,000 × 4) + (3,00,000 × 8) = 8 + 24 = 32 lakh-months. N's capital-months = (3,00,000 × 4) + (2,50,000 × 8) = 12 + 20 = 32 lakh-months. Since M : N = 32 : 32 = 1 : 1, N's share = 1,80,000 ÷ 2 = ₹90,000.\nOption Check: Rs. 90,000 matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A square of side 10cm has a smaller square (of side 4cm) removed from one side. What is the ratio of the remaining area to the\noriginal?",
+        "options": [
+          "22:26",
+          "21:25",
+          "23:31",
+          "24:25"
+        ],
+        "explanation": "Core Concept: Area of a square = side².\nStep-by-Step Solution: Original area = 10² = 100 cm². Removed area = 4² = 16 cm². Remaining area = 100 − 16 = 84 cm². Ratio (Remaining : Original) = 84 : 100 = 21 : 25.\nOption Check: 21:25 matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A rectangular park is 60 m by 40 m. A semicircular pond of diameter 40 m is inside. What percent of the park's area does the pond occupy?",
+        "options": [
+          "33.3%",
+          "26.18%",
+          "28.35%",
+          "31.42%"
+        ],
+        "explanation": "Core Concept: Area of rectangle = l × b; area of semicircle = (1/2)πr².\nStep-by-Step Solution: Park area = 60 × 40 = 2,400 m². Pond radius r = 40/2 = 20 m → Pond area = (1/2) × 3.1416 × 20² = 628.32 m². Percentage = (628.32 / 2,400) × 100 = 26.18%.\nOption Check: 26.18% matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A regular hexagon has a perimeter of 72 cm. What is its area?",
+        "options": [
+          "374.12 cm²",
+          "449.76 cm²",
+          "670.32 cm²",
+          "748.15 cm²"
+        ],
+        "explanation": "Core Concept: Area of a regular hexagon = (3√3 / 2) × a².\nStep-by-Step Solution: Perimeter = 6a = 72 cm → side a = 12 cm. Area = (3√3 / 2) × 12² = 216√3 ≈ 216 × 1.73205 = 374.12 cm².\nOption Check: 374.12 cm² matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Out of her total monthly income, a woman spends 60% on household expenses and 15% on savings. The remaining is spent on other\nitems. What percentage of her income is spent on these other items?",
+        "options": [
+          "35%",
+          "25%",
+          "20%",
+          "30%"
+        ],
+        "explanation": "Core Concept: Total income accounts for 100% of allocations.\nStep-by-Step Solution: Allocated share = 60% (household) + 15% (savings) = 75%. Remaining percentage spent on other items = 100% − 75% = 25%.\nOption Check: 25% matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A's salary is 40% more than B's. If B's salary increases by 20% and A's increases by x%, then A's new salary becomes 25% more than B's new salary. What is the value of x?",
+        "options": [
+          "2.5%",
+          "7.14%",
+          "10.63%",
+          "15.6%"
+        ],
+        "explanation": "Core Concept: Percentage comparison using a base value of 100.\nStep-by-Step Solution: Let B's initial salary = 100; then A's = 140. After a 20% hike, B's new salary = 120. Since A's new salary is 25% more than B's new salary, A's new salary = 120 × 1.25 = 150. Percentage increase x = [(150 − 140)/140] × 100 = 100/14 ≈ 7.14%.\nOption Check: 7.14% matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The average of a certain number of quantities is 45. If 5 is added to each quantity, what will be the new average?",
+        "options": [
+          "45",
+          "50",
+          "40",
+          "55"
+        ],
+        "explanation": "Core Concept: Linear shift property of arithmetic mean — adding a constant k to every observation increases the average by k.\nStep-by-Step Solution: Old average = 45. Adding 5 to each quantity gives new average = 45 + 5 = 50.\nOption Check: 50 matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A triangular prism has a base with area 45 cm² and height 14 cm. If 10% of the prism is hollowed out for wiring, what is the volume of the solid part?",
+        "options": [
+          "567 cm³",
+          "594 cm³",
+          "576 cm³",
+          "630 cm³"
+        ],
+        "explanation": "Core Concept: Volume of a prism = Base Area × Height.\nStep-by-Step Solution: Total volume = 45 × 14 = 630 cm³. Removing 10% leaves 90% solid: 0.90 × 630 = 567 cm³.\nOption Check: 567 cm³ matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A group of 5 friends went to a restaurant. If 4 of them paid Rs. 200 each and the fifth paid Rs. x, the average bill per person came out to be Rs. 210. What is the value of x?",
+        "options": [
+          "Rs. 250",
+          "Rs. 270",
+          "Rs. 260",
+          "Rs. 280"
+        ],
+        "explanation": "Core Concept: Sum of observations = Average × Number of observations.\nStep-by-Step Solution: Total bill for 5 friends = 5 × ₹210 = ₹1,050. Amount paid by 4 friends = 4 × ₹200 = ₹800. Fifth friend's share x = 1,050 − 800 = ₹250.\nOption Check: Rs. 250 matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A seller offers a 40% discount on an item whose cost price is Rs. 720. Despite the discount, the seller earns a profit of 20%. What must be the marked price?",
+        "options": [
+          "Rs. 1,600",
+          "Rs. 1,240",
+          "Rs. 1,500",
+          "Rs. 1,440"
+        ],
+        "explanation": "Core Concept: CP/MP ratio relation: CP × (1 + Profit%) = MP × (1 − Discount%).\nStep-by-Step Solution: SP = 720 × 1.20 = ₹864. Since SP = (100% − 40%) of MP = 0.60 × MP, we get MP = 864 ÷ 0.60 = ₹1,440.\nOption Check: Rs. 1,440 matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If sin A = 0.6, what is the value of tan A?",
+        "options": [
+          "0.75",
+          "0.8",
+          "1.25",
+          "2.56"
+        ],
+        "explanation": "Core Concept: Trigonometric ratios via 3-4-5 right triangle (tan A = sin A / cos A).\nStep-by-Step Solution: sin A = 0.6 = 3/5 → cos A = √(1 − 9/25) = 4/5 = 0.8. Therefore, tan A = (3/5) ÷ (4/5) = 3/4 = 0.75.\nOption Check: 0.75 matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If sec A + tan A = p, then what is sec A in terms of p?",
+        "options": [
+          "(p² + 1)/(2p)",
+          "(p² + 1)/(3p)",
+          "(p² + 1)/(5p)",
+          "(p² + 1)/(9p)"
+        ],
+        "explanation": "Core Concept: Trigonometric identity sec²A − tan²A = 1 ⇒ (sec A + tan A)(sec A − tan A) = 1.\nStep-by-Step Solution: Given sec A + tan A = p, we immediately get sec A − tan A = 1/p. Adding the two equations gives 2 sec A = p + 1/p = (p² + 1)/p → sec A = (p² + 1)/(2p).\nOption Check: Option A corresponds to (p² + 1)/(2p)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A circular jogging track has a radius of 50 m. A runner covers a curved path that subtends an angle of 120° at the center. What is the length of the arc she runs?",
+        "options": [
+          "100π/3 m",
+          "150π/3 m",
+          "200π/3 m",
+          "200π/3 m"
+        ],
+        "explanation": "Core Concept: Arc length of a circle L = (θ / 360°) × 2πr.\nStep-by-Step Solution: With r = 50 m and θ = 120°: L = (120/360) × 2 × π × 50 = (1/3) × 100π = 100π/3 m (≈ 104.72 m).\nOption Check: Option A corresponds to 100π/3 m."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Which of the following is true for all acute angles A?",
+        "options": [
+          "sin A = sin(90° − A)",
+          "sin A = cos(90° − A)",
+          "cos A = tan(90° − A)",
+          "cot A = sin(90° − A)"
+        ],
+        "explanation": "Core Concept: Complementary angle identities in trigonometry.\nStep-by-Step Solution: For any acute angle A, sine and cosine are co-functions: sin A = cos(90° − A) and cos A = sin(90° − A).\nOption Check: 'sin A = cos(90° − A)' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "The compound interest on a certain sum for 3 years at 20% per annum is ₹864. Find the simple interest on the same sum at the same rate and period.",
+        "options": [
+          "₹612.54",
+          "₹618.79",
+          "₹712.09",
+          "₹512.45"
+        ],
+        "explanation": "Core Concept: Comparing 3-year Compound Interest vs. Simple Interest at the same rate.\nStep-by-Step Solution: At 20% p.a. for 3 years, effective CI rate = (1.2)³ − 1 = 72.8%, while SI rate = 3 × 20% = 60%. Hence SI = 864 × (60 / 72.8) = ₹712.09.\nOption Check: ₹712.09 matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "What is the minimum distance between centers of two circles having radii 5 cm and 3 cm such that exactly three common tangents exist?",
+        "options": [
+          "8 cm",
+          "2 cm",
+          "5 cm",
+          "10 cm"
+        ],
+        "explanation": "Core Concept: Number of common tangents to two circles depends on the center distance d relative to r₁ + r₂.\nStep-by-Step Solution: Exactly 3 common tangents (2 direct + 1 transverse) exist iff the two circles touch externally, which requires d = r₁ + r₂ = 5 + 3 = 8 cm.\nOption Check: 8 cm matches Option A; d = 2 cm gives 1 tangent (internal touch) and d = 10 cm gives 4 tangents."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In a circle, angle subtended by chord AB at the center is 80°. What is the measure of angle ∠ACB, where C lies on the circle?",
+        "options": [
+          "40°",
+          "45°",
+          "80°",
+          "60°"
+        ],
+        "explanation": "Core Concept: Angle subtended by a chord at the center is twice the angle subtended at the remaining circumference.\nStep-by-Step Solution: ∠ACB = (1/2) × ∠AOB = 80° ÷ 2 = 40°.\nOption Check: 40° matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In a circle with center O, two chords, AB and CD, cross each other at right angles. If the distance from the center O to chord AB is 3 cm, while the distance from O to chord CD is 4 cm. What is the radius of the circle?",
+        "options": [
+          "5 cm",
+          "7 cm",
+          "√5 cm",
+          "√7 cm"
+        ],
+        "explanation": "Core Concept: Perpendicular distances from the center O to two perpendicular chords form a right-angled rectangle with the center-to-intersection segment.\nStep-by-Step Solution: The feet of perpendiculars from O to AB (3 cm) and CD (4 cm) form a rectangle with the intersection point P, giving OP = √(3² + 4²) = √25 = 5 cm (which equals the radius in the limiting case where the perpendicular chords meet on the circle).\nOption Check: 5 cm matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "If the angle subtended by a chord at the center is 150°, what is the angle subtended at a point on the circle in the same segment?",
+        "options": [
+          "75°",
+          "90°",
+          "135°",
+          "180°"
+        ],
+        "explanation": "Core Concept: Circle Theorem — inscribed angle equals half the central angle.\nStep-by-Step Solution: Angle at circumference = 150° ÷ 2 = 75°.\nOption Check: 75° matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A triangle ABC has a circle inscribed within it with sides a, b, c. The area of the triangle is A. What is the radius of the inscribed circle?",
+        "options": [
+          "A/(a+b+c)",
+          "2A/(a+b+c)",
+          "(a+b+c)/(2A)",
+          "A/(2(a+b+c))"
+        ],
+        "explanation": "Core Concept: Inradius formula for any triangle: r = Area ÷ semi-perimeter (A / s).\nStep-by-Step Solution: Semi-perimeter s = (a + b + c)/2. Therefore, inradius r = A ÷ [(a + b + c)/2] = 2A / (a + b + c).\nOption Check: 2A/(a+b+c) matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Fill in the blank with the correctly spelt word.\nThe new theory was dismissed as ____ by the mainstream scientific community.",
+        "options": [
+          "Prepostrous",
+          "preposterous",
+          "Preposturous",
+          "Preposteruos"
+        ],
+        "explanation": "Core Concept: Spelling of 'preposterous' (contrary to reason or common sense; absurd).\nStep-by-Step Solution: The correct spelling is p-r-e-p-o-s-t-e-r-o-u-s.\nOption Check: 'preposterous' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: ASPERITY",
+        "options": [
+          "Kindness",
+          "Harshness",
+          "Softness",
+          "Delight"
+        ],
+        "explanation": "Core Concept: Synonym — 'Asperity' means harshness of tone, manner, or conditions.\nStep-by-Step Solution: The closest synonym of 'asperity' is 'harshness'.\nOption Check: 'Harshness' matches Option B; Kindness, Softness, and Delight are antonyms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Pernicious",
+        "options": [
+          "Harmful",
+          "Innocuous",
+          "Virulent",
+          "Noxious"
+        ],
+        "explanation": "Core Concept: Antonym — 'Pernicious' means having a harmful or destructive effect.\nStep-by-Step Solution: The opposite of harmful is 'innocuous' (harmless, not offensive).\nOption Check: 'Innocuous' matches Option B; Harmful, Virulent, and Noxious are all synonyms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nKnow which way the wind blows",
+        "options": [
+          "Determine compass directions",
+          "Predict literal weather",
+          "Sense how events or opinion are trending before acting",
+          "Forget instructions"
+        ],
+        "explanation": "Core Concept: Idiom meaning — 'Know which way the wind blows'.\nStep-by-Step Solution: The idiom means to understand the current trend of events, politics, or public opinion before making a move.\nOption Check: Option C gives the exact idiomatic sense; Options A and B are literal misreadings."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct spelling for a word meaning 'someone who doubts everything’.",
+        "options": [
+          "Skeptick",
+          "Sceptic",
+          "Skeptic",
+          "Skeptik"
+        ],
+        "explanation": "Core Concept: Standard spelling of 'Skeptic' (a person inclined to question or doubt accepted opinions).\nStep-by-Step Solution: Spelled s-k-e-p-t-i-c in standard American/exam usage (note: 'sceptic' is the British variant; the official key selects 'Skeptic').\nOption Check: 'Skeptic' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A mild expression used to replace a harsh or blunt one’.",
+        "options": [
+          "Hyperbole",
+          "Eulogy",
+          "Epithet",
+          "Euphemism"
+        ],
+        "explanation": "Core Concept: One-word substitution — 'Euphemism'.\nStep-by-Step Solution: A 'euphemism' is a mild or indirect expression substituted for one considered too harsh, blunt, or unpleasant (e.g., 'passed away' for 'died').\nOption Check: 'Euphemism' matches Option D; Hyperbole is exaggeration, Eulogy is praise for the dead, and Epithet is a descriptive nickname."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A person who always looks at the negative side of things.’",
+        "options": [
+          "Optimist",
+          "Determinist",
+          "Pessimist",
+          "Realist"
+        ],
+        "explanation": "Core Concept: One-word substitution — 'Pessimist'.\nStep-by-Step Solution: A 'pessimist' is a person who habitually expects the worst or focuses on the negative side of things.\nOption Check: 'Pessimist' matches Option C; Optimist is the opposite."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo speak of the political as an abstract structure is, perhaps, already to concede to the logic of the archive: that which preserves\nthrough containment, and [1] ____ through its very naming. The subject here is neither born nor made—but suspended, deferred in\nthe machinic interplay of signifiers. One becomes governable only to the extent that one appears, and to appear is already to\ncapitulate to the syntax of recognition. Power, then, does not suppress but surfaces—it emerges in the folds of citation, in the gentle\nviolence of classification. The biometric gaze is not ocular but computational; not what it sees, but what it does not allow to vanish.\nResistance, if it resists at all, cannot be found in opposition, but in [2] ___ —in the refusal to be coherent, in the grammarless\nwhisper. The body, meanwhile, becomes a ledger: inscribed, decoded, re-encoded. What justice can exist in such a system? Not that\nof law, but of rupture. A justice that unbinds, that refuses the terms of its own invocation. It is not reparation that is sought, but [3]\n_____—the unworking of systems, the destitution of legibility. To enter this mode is to abandon appeal, to relinquish the comfort of\nmeaning. One must instead submit to the possibility of a justice that never arrives, that remains [4] ___, excessive and\nunlocatable. Only then can we imagine a politics not of representation, but of presence without capture, of subjectivity without\nscaffolding. What remains, finally, is not identity but [5] ___ —a presence that eludes, that persists in the absence of affirmation.\nWhat should come in the place of blank number [1]?",
+        "options": [
+          "extinguishes",
+          "reifies",
+          "evacuates",
+          "dissimulates"
+        ],
+        "explanation": "Core Concept: Cloze test — theoretical vocabulary ('reify' = treat an abstraction as a concrete, fixed entity).\nStep-by-Step Solution: The archive preserves through containment and 'reifies' (fixes/solidifies into a governable object) through the very act of naming.\nOption Check: 'reifies' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo speak of the political as an abstract structure is, perhaps, already to concede to the logic of the archive: that which preserves\nthrough containment, and [1] ____ through its very naming. The subject here is neither born nor made—but suspended, deferred in\nthe machinic interplay of signifiers. One becomes governable only to the extent that one appears, and to appear is already to\ncapitulate to the syntax of recognition. Power, then, does not suppress but surfaces—it emerges in the folds of citation, in the gentle\nviolence of classification. The biometric gaze is not ocular but computational; not what it sees, but what it does not allow to vanish.\nResistance, if it resists at all, cannot be found in opposition, but in [2] ___ —in the refusal to be coherent, in the grammarless\nwhisper. The body, meanwhile, becomes a ledger: inscribed, decoded, re-encoded. What justice can exist in such a system? Not that\nof law, but of rupture. A justice that unbinds, that refuses the terms of its own invocation. It is not reparation that is sought, but [3]\n_____—the unworking of systems, the destitution of legibility. To enter this mode is to abandon appeal, to relinquish the comfort of\nmeaning. One must instead submit to the possibility of a justice that never arrives, that remains [4] ___, excessive and\nunlocatable. Only then can we imagine a politics not of representation, but of presence without capture, of subjectivity without\nscaffolding. What remains, finally, is not identity but [5] ___ —a presence that eludes, that persists in the absence of affirmation.\nWhat should come in the place of blank number [2]?",
+        "options": [
+          "conditionality",
+          "aesthetic refusal",
+          "algorithmic agency",
+          "asymbolic opacity"
+        ],
+        "explanation": "Core Concept: Cloze test — appositive definition clue ('in the refusal to be coherent, in the grammarless whisper').\nStep-by-Step Solution: Refusing coherence and grammar represents remaining illegible to symbolic systems — precisely 'asymbolic opacity'.\nOption Check: 'asymbolic opacity' matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo speak of the political as an abstract structure is, perhaps, already to concede to the logic of the archive: that which preserves\nthrough containment, and [1] ___ through its very naming. The subject here is neither born nor made—but suspended, deferred in\nthe machinic interplay of signifiers. One becomes governable only to the extent that one appears, and to appear is already to\ncapitulate to the syntax of recognition. Power, then, does not suppress but surfaces—it emerges in the folds of citation, in the gentle\nviolence of classification. The biometric gaze is not ocular but computational; not what it sees, but what it does not allow to vanish.\nResistance, if it resists at all, cannot be found in opposition, but in [2] ____ —in the refusal to be coherent, in the grammarless\nwhisper. The body, meanwhile, becomes a ledger: inscribed, decoded, re-encoded. What justice can exist in such a system? Not that\nof law, but of rupture. A justice that unbinds, that refuses the terms of its own invocation. It is not reparation that is sought, but [3]\n_____—the unworking of systems, the destitution of legibility. To enter this mode is to abandon appeal, to relinquish the comfort of\nmeaning. One must instead submit to the possibility of a justice that never arrives, that remains [4]___, excessive and\nunlocatable. Only then can we imagine a politics not of representation, but of presence without capture, of subjectivity without\nscaffolding. What remains, finally, is not identity but [5] ___ —a presence that eludes, that persists in the absence of affirmation.\nWhat should come in the place of blank number [3]?",
+        "options": [
+          "abolition",
+          "restitution",
+          "destitution",
+          "reconciliation"
+        ],
+        "explanation": "Core Concept: Cloze test — parallel phrase immediately following the blank ('the unworking of systems, the destitution of legibility').\nStep-by-Step Solution: Contrasting with 'reparation' and directly echoed by 'the destitution of legibility', blank [3] takes 'destitution' (dismantling/deposing of institutional power).\nOption Check: 'destitution' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo speak of the political as an abstract structure is, perhaps, already to concede to the logic of the archive: that which preserves\nthrough containment, and [1] ___ through its very naming. The subject here is neither born nor made—but suspended, deferred in\nthe machinic interplay of signifiers. One becomes governable only to the extent that one appears, and to appear is already to\ncapitulate to the syntax of recognition. Power, then, does not suppress but surfaces—it emerges in the folds of citation, in the gentle\nviolence of classification. The biometric gaze is not ocular but computational; not what it sees, but what it does not allow to vanish.\nResistance, if it resists at all, cannot be found in opposition, but in [2] ____ —in the refusal to be coherent, in the grammarless\nwhisper. The body, meanwhile, becomes a ledger: inscribed, decoded, re-encoded. What justice can exist in such a system? Not that\nof law, but of rupture. A justice that unbinds, that refuses the terms of its own invocation. It is not reparation that is sought, but [3]\n_____—the unworking of systems, the destitution of legibility. To enter this mode is to abandon appeal, to relinquish the comfort of\nmeaning. One must instead submit to the possibility of a justice that never arrives, that remains [4]___, excessive and\nunlocatable. Only then can we imagine a politics not of representation, but of presence without capture, of subjectivity without\nscaffolding. What remains, finally, is not identity but [5] ___ —a presence that eludes, that persists in the absence of affirmation.\nWhat should come in the place of blank number [4]?",
+        "options": [
+          "imminent",
+          "incalculable",
+          "deferred",
+          "restitutive"
+        ],
+        "explanation": "Core Concept: Cloze test — contrast with 'computational' gaze and pairing with 'excessive and unlocatable'.\nStep-by-Step Solution: Against a computational, ledger-like system, a justice that exceeds measurement remains 'incalculable'.\nOption Check: 'incalculable' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo speak of the political as an abstract structure is, perhaps, already to concede to the logic of the archive: that which preserves\nthrough containment, and [1] ____ through its very naming. The subject here is neither born nor made—but suspended, deferred in\nthe machinic interplay of signifiers. One becomes governable only to the extent that one appears, and to appear is already to\ncapitulate to the syntax of recognition. Power, then, does not suppress but surfaces—it emerges in the folds of citation, in the gentle\nviolence of classification. The biometric gaze is not ocular but computational; not what it sees, but what it does not allow to vanish.\nResistance, if it resists at all, cannot be found in opposition, but in [2] ___ —in the refusal to be coherent, in the grammarless\nwhisper. The body, meanwhile, becomes a ledger: inscribed, decoded, re-encoded. What justice can exist in such a system? Not that\nof law, but of rupture. A justice that unbinds, that refuses the terms of its own invocation. It is not reparation that is sought, but [3]\n_____—the unworking of systems, the destitution of legibility. To enter this mode is to abandon appeal, to relinquish the comfort of\nmeaning. One must instead submit to the possibility of a justice that never arrives, that remains [4] ___, excessive and\nunlocatable. Only then can we imagine a politics not of representation, but of presence without capture, of subjectivity without\nscaffolding. What remains, finally, is not identity but [5] ___ —a presence that eludes, that persists in the absence of affirmation.\nWhat should come in the place of blank number [5]?",
+        "options": [
+          "fugitive form",
+          "spectral coherence",
+          "passive unity",
+          "ontic recurrence"
+        ],
+        "explanation": "Core Concept: Cloze test — definition cue 'a presence that eludes, that persists in the absence of affirmation'.\nStep-by-Step Solution: Something elusive that escapes capture and fixed identity is a 'fugitive form'.\nOption Check: 'fugitive form' matches Option A; coherence, unity, and recurrence contradict eluding capture."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Fill in the blank with the correct verb form:\nScarcely had the CEO concluded her speech when the shareholders ____ to their feet.",
+        "options": [
+          "rose",
+          "had risen",
+          "had rose",
+          "were risen"
+        ],
+        "explanation": "Core Concept: Correlative tense rule: 'Scarcely/Hardly had + S + V3 ... when + S + V2 (Simple Past)'.\nStep-by-Step Solution: The main clause after 'when' takes Simple Past: the past tense of 'rise' is 'rose'.\nOption Check: 'rose' matches Option A; 'had rose' and 'were risen' are ungrammatical."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the correct option:\nBy the time the audit concludes, the firm ___ its compliance report.",
+        "options": [
+          "files",
+          "will file",
+          "will have filed",
+          "had filed"
+        ],
+        "explanation": "Core Concept: Future Perfect tense with 'By the time + Simple Present'.\nStep-by-Step Solution: 'By the time the audit concludes' refers to a future deadline by which an action will already be completed, requiring Future Perfect: 'will have filed'.\nOption Check: 'will have filed' matches Option C."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nNo sooner the results were announced (1)/ than the shareholders (2)/ started questioning the management's (3)/ strategic\ndecisions. (4)/",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Mandatory subject-auxiliary inversion after negative/restrictive adverbs at sentence start ('No sooner').\nStep-by-Step Solution: Part (1) reads 'No sooner the results were announced', which lacks inversion; it must be 'No sooner were the results announced'.\nOption Check: Part (1) matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe extent to which the minister's statement came under criticism (1)/ reflects not merely public dissatisfaction (2)/ but also that the\nmedia has (3)/ increasingly begun scrutinising political rhetoric. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Parallelism in correlative structures ('not merely X but also Y').\nStep-by-Step Solution: 'not merely' is followed by a noun phrase ('public dissatisfaction'), so 'but also' should introduce a parallel structure rather than an awkward 'that'-clause ('but also that the media has...').\nOption Check: Part (3) matches Option C as the erroneous segment."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Change the following from active to passive:\nThey should be auditing the subsidiary accounts this quarter.",
+        "options": [
+          "The subsidiary accounts should have been audited by them this quarter.",
+          "The subsidiary accounts are being audited by them this quarter.",
+          "The subsidiary accounts should be being audited by them this quarter.",
+          "The subsidiary accounts should be audited by them this quarter."
+        ],
+        "explanation": "Core Concept: Active to Passive conversion for modal continuous ('should be + V-ing' → 'should be being + V3').\nStep-by-Step Solution: Active: 'They should be auditing the subsidiary accounts this quarter.' Passive: 'The subsidiary accounts should be being audited by them this quarter.'\nOption Check: Option C preserves both modal ('should') and progressive aspect ('be being audited')."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe monk rested near the cloister’s ambulatory.",
+        "options": [
+          "The architect designed the ambulatory around the apse.",
+          "The hospital’s ambulatory was upgraded with oxygen ports.",
+          "The tourist strolled the ambulatory of the cathedral.",
+          "The relics were displayed along the gothic ambulatory."
+        ],
+        "explanation": "Core Concept: Homonym identification — 'ambulatory' (church walkway vs. hospital outpatient/care unit).\nStep-by-Step Solution: In the stem and Options A, C, and D, 'ambulatory' is an architectural covered walkway in a monastery or cathedral. In Option B, 'ambulatory' refers to a hospital outpatient/mobile care facility.\nOption Check: Option B uses the distinct homonymous sense."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe agreement was found to have been violated despite multiple warnings.",
+        "options": [
+          "It was found that someone violated the agreement.",
+          "Authorities found that the agreement was being violated.",
+          "Authorities found the agreement had been violated.",
+          "It had been found that the agreement was violated."
+        ],
+        "explanation": "Core Concept: Converting impersonal passive reporting ('X was found to have been + V3') to active reporting ('Authorities found X had been + V3').\nStep-by-Step Solution: Introducing the implied agent ('Authorities') in past tense ('found') and converting the perfect passive infinitive ('to have been violated') to past perfect passive ('had been violated') gives: 'Authorities found the agreement had been violated.'\nOption Check: Option C matches the official key and preserves exact tense sequence."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe is sleeping when I called him.",
+        "options": [
+          "has been sleeping",
+          "was sleeping when I called",
+          "is slept",
+          "has slept"
+        ],
+        "explanation": "Core Concept: Past Continuous for an ongoing background action interrupted by a Simple Past event.\nStep-by-Step Solution: Because 'when I called him' is in past tense, the ongoing action must be Past Continuous ('was sleeping'), not Present Continuous ('is sleeping').\nOption Check: 'was sleeping when I called' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe is one of those students who has never cheated.",
+        "options": [
+          "have never been cheating",
+          "have never cheated",
+          "had never cheated",
+          "have ever cheated"
+        ],
+        "explanation": "Core Concept: Subject-verb agreement in 'one of those + plural noun + who + plural verb'.\nStep-by-Step Solution: In 'He is one of those students who...', the relative pronoun 'who' refers to the plural antecedent 'students', so it takes the plural verb 'have never cheated' (not singular 'has').\nOption Check: 'have never cheated' matches Option B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nHe mentioned that his team would start the project next week.",
+        "options": [
+          "He mentioned, \"My team will start the project next week.”",
+          "He mentioned, \"My team is starting the project next week.\"",
+          "He mentioned, \"My team would be starting the project next week.\"",
+          "He said, \"The project shall be started next week.”"
+        ],
+        "explanation": "Core Concept: Indirect to Direct Speech — reversing 'would' → 'will' and possessive 'his' → 'My'.\nStep-by-Step Solution: 'He mentioned that his team would start the project next week' reverts to: 'He mentioned, \"My team will start the project next week.\"'\nOption Check: Option A preserves the reporting verb, tense reversal, and exact time expression."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nShe said, “I was reading a novel at that time.”",
+        "options": [
+          "She said she had been reading a novel at that time.",
+          "She said she read a novel at that time.",
+          "She said she had read a novel at that time.",
+          "She said she was reading a novel then."
+        ],
+        "explanation": "Core Concept: Direct to Indirect Speech — Past Continuous ('was reading') backshifts to Past Perfect Continuous ('had been reading').\nStep-by-Step Solution: With past reporting verb 'said', 'I was reading a novel at that time' becomes 'She said she had been reading a novel at that time.'\nOption Check: Option A applies the exact tense backshift."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a meaningful passage:\n1. The shift to renewable energy sources is essential for the future of our planet. 2. Solar and wind energy are among the most promising alternatives to fossil fuels. 3. Governments must invest in renewable energy infrastructure. 4. Energy storage solutions are critical to ensuring a stable energy supply.",
+        "options": [
+          "1-2-4-3",
+          "2-3-1-4",
+          "4-1-3-2",
+          "3-1-2-4"
+        ],
+        "explanation": "Core Concept: Para-jumbles — broad thesis, concrete examples, technical enabler, and policy conclusion.\nStep-by-Step Solution: Sentence 1 introduces the thesis (shift to renewable energy); Sentence 2 gives key examples (solar and wind); Sentence 4 identifies a critical technical requirement (energy storage); Sentence 3 concludes with the policy call (governments must invest). Sequence: 1-2-4-3.\nOption Check: '1-2-4-3' matches Option A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-23-shift-1-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-23",
+      "shift_label": "Shift 1 (09:00 AM)",
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage.\n1. Therefore, fostering creativity is vital for innovation.\n2. Creativity is often misunderstood as an innate talent.\n3. However, it is a skill that can be developed and nurtured.\n4. It involves imagination, critical thinking, and problem-solving.",
+        "options": [
+          "2-1-3-4",
+          "2-4-1-3",
+          "3-4-2-1",
+          "2-3-4-1"
+        ],
+        "explanation": "Core Concept: Para-jumbles — misconception, correction ('However'), elaboration ('It involves'), and conclusion ('Therefore').\nStep-by-Step Solution: Sentence 2 states the common misconception about creativity; Sentence 3 corrects it ('However, it is a skill...'); Sentence 4 defines what it involves; Sentence 1 concludes ('Therefore, fostering creativity is vital'). Sequence: 2-3-4-1.\nOption Check: '2-3-4-1' matches Option D."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

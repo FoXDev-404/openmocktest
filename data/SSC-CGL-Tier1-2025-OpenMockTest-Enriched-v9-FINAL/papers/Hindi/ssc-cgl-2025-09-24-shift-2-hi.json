@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-24-shift-2-hi",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (24 Sep 2025, Shift 2) - English",
+  "title_hi": "SSC CGL Tier 1 (24 Sep 2025, Shift 2) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-24",
+  "exam_shift_label": "Shift 2 (12:30 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगर किसी कोड में A = 26, B = 25, ..., Z = 1 है, तो CAT का कोड क्या होगा?",
+        "options": [
+          "24, 26, 7",
+          "24, 26, 6",
+          "25, 26, 7",
+          "24, 27, 7"
+        ],
+        "explanation": "मुख्य अवधारणा: विपरीत वर्णमाला स्थान कोडिंग, जहाँ A = 26, B = 25, ..., Z = 1 (मान = 27 − सामान्य स्थान)।\nचरण-दर-चरण हल: C = 27 − 3 = 24, A = 27 − 1 = 26 और T = 27 − 20 = 7। इन्हें मिलाने पर 24, 26, 7 प्राप्त होता है।\nविकल्प जाँच: विकल्प A (24, 26, 7) सही है; विकल्प B, C और D में एक-एक स्थान मान गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "direction-sense",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "वह पता चुनें जो नीचे दिए गए पते के समान हो।\nD-14, New Friends Colony, South Delhi, Delhi - 110065",
+        "options": [
+          "D-14, New Friends Colony, South Delhi, Punjab - 110065",
+          "D-14, New Friends Colony, South Delhi, Uttar Pradesh - 110065",
+          "D-14, New Friends Colony, South Delhi, Delhi - 110065",
+          "D-14, New Friends Colony, South Delhi, Haryana - 110065"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षर-दर-अक्षर सटीक पता सत्यापन।\nचरण-दर-चरण हल: दिया गया पता 'D-14, New Friends Colony, South Delhi, Delhi - 110065' है। मकान संख्या, क्षेत्र, जिला, राज्य और पिन कोड मिलाने पर केवल विकल्प C पूरी तरह समान है।\nविकल्प जाँच: विकल्प C पूर्णतः मेल खाता है; विकल्प A (Punjab), B (Uttar Pradesh) और D (Haryana) में राज्य का नाम गलत है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement-puzzles",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "11 से 18 फरवरी तक प्रतिदिन आयोजित सेमिनारों की श्रृंखला में, कलीकट - 18 फरवरी 2022, पटना - 12 फरवरी 2022, तिरुचिरापल्ली - 17 फरवरी 2022, रायपुर - 11 फरवरी 2022, राउरकेला - 14 फरवरी 2022, जमशेदपुर - 13 फरवरी 2022, दुर्गापुर - 15 फरवरी 2022, वारंगल - 16 फरवरी 2022।\nपटना में सेमिनार के ठीक दो दिन बाद किस शहर का सेमिनार आयोजित किया गया?",
+        "options": [
+          "वारंगल",
+          "राउरकेला",
+          "जमशेदपुर",
+          "दुर्गापुर"
+        ],
+        "explanation": "मुख्य अवधारणा: तिथि-आधारित क्रम व्यवस्था (पहेली)।\nचरण-दर-चरण हल: पटना में सेमिनार 12 फरवरी 2022 को आयोजित हुआ। इसके ठीक दो दिन बाद की तिथि 14 फरवरी 2022 है। दी गई सूची के अनुसार 14 फरवरी 2022 को सेमिनार राउरकेला में आयोजित हुआ।\nविकल्प जाँच: विकल्प B (राउरकेला) 14 फरवरी से मेल खाता है; जमशेदपुर (13), दुर्गापुर (15) और वारंगल (16) अन्य तिथियों पर हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगर 11 − 3 = 5, 14 − 5 = 4, तो 18 − 6 = ?",
+        "options": [
+          "12",
+          "6",
+          "10",
+          "11"
+        ],
+        "explanation": "मुख्य अवधारणा: कूटबद्ध गणितीय संक्रिया पैटर्न।\nचरण-दर-चरण हल: यहाँ 'a − b' का नियम a − 2b है। जाँच: 11 − 2×3 = 5 तथा 14 − 2×5 = 4। इसी नियम से 18 − 6 = 18 − 2×6 = 18 − 12 = 6 होगा।\nविकल्प जाँच: विकल्प B (6) सही है; विकल्प A, C और D इस नियम का पालन नहीं करते।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगर 4 # 3 = 7, 6 # 2 = 8, तो 5 # 7 = ?",
+        "options": [
+          "12",
+          "9",
+          "2",
+          "10"
+        ],
+        "explanation": "मुख्य अवधारणा: गणितीय संक्रियाओं में प्रतीक प्रतिस्थापन।\nचरण-दर-चरण हल: 4 # 3 = 7 और 6 # 2 = 8 से स्पष्ट है कि '#' का अर्थ जोड़ (+) है। अतः 5 # 7 = 5 + 7 = 12।\nविकल्प जाँच: विकल्प A (12) सही है; विकल्प B (9), C (2) और D (10) गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अगर 4 # 2 = 10\n5 # 3 = 18\n6 # 4 = 28\nतो 7 # 5 = क्या है?",
+        "options": [
+          "50",
+          "60",
+          "40",
+          "70"
+        ],
+        "explanation": "मुख्य अवधारणा: द्विआधारी संक्रिया का छिपा हुआ बीजगणितीय नियम।\nचरण-दर-चरण हल: यहाँ नियम a # b = (a + 1) × b है। जाँच: 4 # 2 = 5×2 = 10, 5 # 3 = 6×3 = 18 और 6 # 4 = 7×4 = 28। इसी प्रकार 7 # 5 = 8 × 5 = 40।\nविकल्प जाँच: विकल्प C (40) सही है; विकल्प A (50), B (60) और D (70) गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "विषम चुनें।",
+        "options": [
+          "जर्मनी",
+          "केन्या",
+          "फ्रांस",
+          "इटली"
+        ],
+        "explanation": "मुख्य अवधारणा: महाद्वीपों के आधार पर विषम पद का चयन।\nचरण-दर-चरण हल: जर्मनी, फ्रांस और इटली यूरोपीय देश हैं, जबकि केन्या एक अफ्रीकी देश है।\nविकल्प जाँच: विकल्प B (केन्या) विषम है; विकल्प A, C और D सभी यूरोप महाद्वीप के देश हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "A, B की पुत्री है। B, C की पुत्री है। A, C से किस प्रकार संबंधित है?",
+        "options": [
+          "पोती",
+          "भतीजी",
+          "बहन",
+          "चचेरी"
+        ],
+        "explanation": "मुख्य अवधारणा: दो पीढ़ियों का रक्त संबंध विश्लेषण।\nचरण-दर-चरण हल: B, C की पुत्री है और A, B की पुत्री है। अतः A, C से दो पीढ़ी नीचे और महिला है, इसलिए A, C की पोती/नातिन (Granddaughter) है।\nविकल्प जाँच: विकल्प A (पोती) सही है; भतीजी, बहन और चचेरी बहन अन्य संबंध हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "लुप्त संख्या ज्ञात कीजिए: 11 : 1452 :: 12 : ?",
+        "options": [
+          "1872",
+          "1864",
+          "1850",
+          "1800"
+        ],
+        "explanation": "मुख्य अवधारणा: घन और वर्ग पर आधारित संख्या सादृश्य (n : n³ + n²)।\nचरण-दर-चरण हल: 11 के लिए 11³ + 11² = 1331 + 121 = 1452 (या 11² × 12 = 1452)। इसी नियम से 12 के लिए 12³ + 12² = 1728 + 144 = 1872 (या 12² × 13 = 1872)।\nविकल्प जाँच: विकल्प A (1872) सही है; अन्य विकल्प इस सूत्र से मेल नहीं खाते।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित कथन को ध्यानपूर्वक पढ़ें और निष्कर्ष निकालें।\nकथन:\nसभी वर्ग आयत हैं। सभी आयत चतुर्भुज हैं।\nनिष्कर्ष:\nI. सभी वर्ग चतुर्भुज हैं।\nII. कुछ चतुर्भुज आयत हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ],
+        "explanation": "मुख्य अवधारणा: न्याय निगमन (सभी A, B हैं और सभी B, C हैं)।\nचरण-दर-चरण हल: चूँकि सभी वर्ग आयत हैं और सभी आयत चतुर्भुज हैं, अतः सभी वर्ग चतुर्भुज हैं (निष्कर्ष I सही)। साथ ही 'सभी आयत चतुर्भुज हैं' से 'कुछ चतुर्भुज आयत हैं' निश्चित रूप से निकलता है (निष्कर्ष II सही)।\nविकल्प जाँच: विकल्प C (I और II दोनों अनुसरण करते हैं) सही है; अन्य विकल्प आंशिक या गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित कथन को ध्यानपूर्वक पढ़ें और निष्कर्ष निकालें।\nकथन:\nकोई भी महिला आलसी नहीं होती। कुछ पुरुष आलसी होते हैं।\nनिष्कर्ष:\nI. कोई भी पुरुष महिला नहीं है।\nII. कुछ आलसी लोग पुरुष होते हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ],
+        "explanation": "मुख्य अवधारणा: न्याय निगमन ('कोई नहीं' और 'कुछ' कथनों का निष्कर्ष)।\nचरण-दर-चरण हल: 'कुछ पुरुष आलसी होते हैं' का सीधा रूपांतरण 'कुछ आलसी लोग पुरुष होते हैं' है, अतः निष्कर्ष II सही है। परन्तु 'कोई महिला आलसी नहीं' और 'कुछ पुरुष आलसी हैं' से केवल 'कुछ पुरुष महिला नहीं हैं' निकलता है, न कि 'कोई भी पुरुष महिला नहीं है' (निष्कर्ष I गलत)।\nविकल्प जाँच: विकल्प B (केवल II अनुसरण करता है) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "logical-order-of-words",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "अँग्रेजी शब्दकोश के अनुसार निम्नलिखित में से कौन सा शब्द पहले आएगा?",
+        "options": [
+          "apron",
+          "apple",
+          "aptitude",
+          "apply"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी शब्दकोश के अनुसार वर्णानुक्रम व्यवस्था।\nचरण-दर-चरण हल: चारों शब्द 'ap' से शुरू होते हैं। तीसरे अक्षर की तुलना करने पर 'apple' और 'apply' में 'p' है, जबकि 'apron' में 'r' और 'aptitude' में 't' है (p < r < t)। 'apple' और 'apply' में पाँचवाँ अक्षर 'e', 'y' से पहले आता है, अतः 'apple' सबसे पहले आएगा।\nविकल्प जाँच: विकल्प B (apple) सही है; शेष शब्द इसके बाद आते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "वह आइटम चुनें जो नियम तोड़ता है।\nA5, C7, E9, G11, I10",
+        "options": [
+          "I10",
+          "E9",
+          "C7",
+          "A5"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरांकीय श्रृंखला में नियम तोड़ने वाला पद ज्ञात करना।\nचरण-दर-चरण हल: श्रृंखला A5, C7, E9, G11, I10 है। अक्षर +2 के क्रम में बढ़ते हैं (A → C → E → G → I) और संख्याएँ भी +2 से बढ़नी चाहिए (5 → 7 → 9 → 11 → 13)। अंतिम पद में 13 के स्थान पर 10 है, अतः I10 नियम तोड़ता है।\nविकल्प जाँच: विकल्प A (I10) सही है; अन्य तीनों पद श्रृंखला के नियम का पालन करते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित श्रृंखला को पूरा करें।\n2, 3, 5, 9, 17, __",
+        "options": [
+          "30",
+          "31",
+          "32",
+          "33"
+        ],
+        "explanation": "मुख्य अवधारणा: दोगुने होते अंतर पर आधारित संख्या श्रृंखला।\nचरण-दर-चरण हल: क्रमागत पदों का अंतर क्रमशः 1, 2, 4, 8 है (प्रत्येक अंतर पिछली संख्या का दोगुना है)। अगला अंतर 8 × 2 = 16 होगा। अतः अगला पद = 17 + 16 = 33।\nविकल्प जाँच: विकल्प D (33) सही है; विकल्प A (30), B (31) और C (32) गलत हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "श्रृंखला में गलत संख्या ज्ञात कीजिए।\n3, 6, 9, 13, 15, 18",
+        "options": [
+          "6",
+          "9",
+          "13",
+          "15"
+        ],
+        "explanation": "मुख्य अवधारणा: समांतर श्रेणी में गलत पद की पहचान।\nचरण-दर-चरण हल: यह श्रृंखला 3 के क्रमागत गुणजों (अंतर +3) पर आधारित है: 3, 6, 9, 12, 15, 18। यहाँ 12 के स्थान पर 13 दिया गया है, इसलिए 13 गलत संख्या है।\nविकल्प जाँच: विकल्प C (13) सही उत्तर है; 6, 9 और 15 सही पद हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित श्रृंखला में अगले स्थान पर कौन सा विकल्प आएगा?\nG7, T20, H8, S19, ?",
+        "options": [
+          "Q17",
+          "J10",
+          "R18",
+          "I9"
+        ],
+        "explanation": "मुख्य अवधारणा: एकांतर अक्षरांकीय श्रृंखला और वर्णमाला क्रमांक।\nचरण-दर-चरण हल: विषम स्थानों पर पद +1 से आगे बढ़ते हैं: G7, H8, I9 (I का स्थान 9 है)। सम स्थानों पर पद −1 से घटते हैं: T20, S19। S19 के बाद अगला पद I9 होना चाहिए।\nविकल्प जाँच: विकल्प D (I9) सही है; Q17, J10 और R18 इस क्रम में फिट नहीं बैठते।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "प्रश्नवाचक चिन्ह के स्थान पर क्या आना चाहिए? : 625, 125, 25, 5, ?, ?",
+        "options": [
+          "1, 1",
+          "2, 1",
+          "1, 0.2",
+          "0.5, 0.1"
+        ],
+        "explanation": "मुख्य अवधारणा: निश्चित अनुपात से विभाजन वाली गुणोत्तर श्रेणी।\nचरण-दर-चरण हल: प्रत्येक अगला पद पिछले पद को 5 से भाग देने पर प्राप्त होता है: 625 ÷ 5 = 125, 125 ÷ 5 = 25, 25 ÷ 5 = 5। इसी क्रम में 5 ÷ 5 = 1 और 1 ÷ 5 = 0.2 प्राप्त होगा।\nविकल्प जाँच: विकल्प C (1, 0.2) सही है; अन्य विकल्प ÷5 के नियम का पालन नहीं करते।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक शंकु और एक बेलन की आधार त्रिज्या और ऊँचाई समान है। शंकु के आयतन और बेलन के आयतन का अनुपात क्या है?",
+        "options": [
+          "1:2",
+          "1:3",
+          "1:4",
+          "1:6"
+        ],
+        "explanation": "मुख्य अवधारणा: समान त्रिज्या r और ऊँचाई h वाले शंकु तथा बेलन के आयतन का सूत्र।\nचरण-दर-चरण हल: शंकु का आयतन = (1/3)πr²h और बेलन का आयतन = πr²h। दोनों का अनुपात = [(1/3)πr²h] : [πr²h] = 1 : 3।\nविकल्प जाँच: विकल्प B (1:3) सही है; 1:2, 1:4 और 1:6 गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निर्देश: किसी भाषा में, यदि ‘red green blue’ को ‘ka ta na’, ‘blue white black’ को ‘na ja sa’ और ‘white red’ को ‘ja ka’ के रूप में कोडित किया जाता है, तो\nप्रश्न: ‘green’ के लिए कोड क्या है?",
+        "options": [
+          "ta",
+          "na",
+          "ka",
+          "ja"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रतिस्थापन कोडिंग में उभयनिष्ठ शब्दों का विलोपन।\nचरण-दर-चरण हल: पहले और दूसरे वाक्य में उभयनिष्ठ शब्द 'blue' का कोड 'na' है। पहले और तीसरे वाक्य में उभयनिष्ठ शब्द 'red' का कोड 'ka' है। अतः पहले वाक्य में शेष बचे शब्द 'green' का कोड 'ta' होगा।\nविकल्प जाँच: विकल्प A (ta) सही है; 'na' (blue), 'ka' (red) और 'ja' (white) के कोड हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि किसी निश्चित कोड में 'APPLE' को 'ELPPA' लिखा जाता है, तो 'PPLEA' को किस प्रकार लिखा जाएगा?",
+        "options": [
+          "AELPP",
+          "LHDHT",
+          "TUCES",
+          "CIXWV"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरों के क्रम को पूर्णतः उलटना।\nचरण-दर-चरण हल: 'APPLE' को उलटे क्रम में लिखने पर 'ELPPA' प्राप्त होता है। इसी प्रकार 'PPLEA' को दाएँ से बाएँ उलटकर लिखने पर 'AELPP' बनता है।\nविकल्प जाँच: विकल्प A (AELPP) सही उत्तर है; अन्य विकल्पों में भिन्न अक्षर हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि + = ×, − = ÷, × = −, ÷ = +; तो 6 + 2 − 4 × 2 ÷ 1 का मान क्या है?",
+        "options": [
+          "2",
+          "4",
+          "10",
+          "8"
+        ],
+        "explanation": "मुख्य अवधारणा: गणितीय चिन्ह प्रतिस्थापन और BODMAS नियम।\nचरण-दर-चरण हल: दिए गए नियम (+ → ×, − → ÷, × → −, ÷ → +) लागू करने पर व्यंजक 6 × 2 ÷ 4 − 2 + 1 बनता है। BODMAS से: (6 × 2) ÷ 4 − 2 + 1 = 12 ÷ 4 − 2 + 1 = 3 − 2 + 1 = 2।\nविकल्प जाँच: विकल्प A (2) सही है; विकल्प B (4), C (10) और D (8) गलत गणना के परिणाम हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दो संख्याओं का योग 40 है और उनका अंतर 4 है। संख्याओं का गुणनफल क्या है?",
+        "options": [
+          "390",
+          "396",
+          "400",
+          "404"
+        ],
+        "explanation": "मुख्य अवधारणा: दो संख्याओं के योग और अंतर से उनका गुणनफल ज्ञात करना।\nचरण-दर-चरण हल: x + y = 40 और x − y = 4। दोनों को जोड़ने पर 2x = 44 ⇒ x = 22 और y = 18। संख्याओं का गुणनफल = 22 × 18 = 396 (सूत्र: [(40)² − (4)²] ÷ 4 = 1584 ÷ 4 = 396)।\nविकल्प जाँच: विकल्प B (396) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक आदमी ₹2 में एक केला खरीदता है और उसे ₹3 में बेचता है। वह ऐसा 100 बार दोहराता है। लाभ = ?",
+        "options": [
+          "₹100",
+          "₹150",
+          "₹200",
+          "₹300"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रति इकाई लाभ × कुल लेन-देन की संख्या।\nचरण-दर-चरण हल: एक केले का क्रय मूल्य = ₹2 और विक्रय मूल्य = ₹3, अतः प्रति केला लाभ = ₹3 − ₹2 = ₹1। इसे 100 बार दोहराने पर कुल लाभ = 100 × ₹1 = ₹100 होगा।\nविकल्प जाँच: विकल्प A (₹100) सही है; अन्य विकल्प अधिक मान दर्शाते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि MISSION को NJTTJPO के रूप में कोडित किया जाता है, तो NJTTJPO को किस प्रकार कोडित किया जाएगा?",
+        "options": [
+          "OKUUKQP",
+          "NKTUKPP",
+          "OKTUKQP",
+          "OKUULQP"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रत्येक अक्षर में +1 की समान वृद्धि वाली कोडिंग।\nचरण-दर-चरण हल: MISSION के प्रत्येक अक्षर को +1 बढ़ाने पर NJTTJPO प्राप्त होता है। इसी प्रकार NJTTJPO के प्रत्येक अक्षर में +1 जोड़ने पर N→O, J→K, T→U, T→U, J→K, P→Q, O→P अर्थात् OKUUKQP बनता है।\nविकल्प जाँच: विकल्प A (OKUUKQP) पूर्णतः सही है; अन्य विकल्पों में अक्षर क्रम गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि किसी कोड में PEARL को SHDUO लिखा जाता है, तो STONE को किस प्रकार लिखा जाएगा?",
+        "options": [
+          "VWRSH",
+          "VWRHS",
+          "VWRQH",
+          "VWRSN"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रत्येक अक्षर में +3 की समान वृद्धि वाली कोडिंग।\nचरण-दर-चरण हल: PEARL → SHDUO में प्रत्येक अक्षर +3 आगे बढ़ता है (P→S, E→H, A→D, R→U, L→O)। इसी नियम से STONE में +3 करने पर S→V, T→W, O→R, N→Q, E→H अर्थात् VWRQH प्राप्त होता है।\nविकल्प जाँच: विकल्प C (VWRQH) सही है; अन्य विकल्पों में अंतिम अक्षर गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "भारतीय साक्ष्य अधिनियम (बीएसए) के तहत इलेक्ट्रॉनिक रिकॉर्ड की स्वीकार्यता के लिए निम्नलिखित में से कौन सी प्रमुख ज़रूरत है, भले ही वह द्वितीयक साक्ष्य\nहो?",
+        "options": [
+          "यह हस्तलिखित और नोटरीकृत होना चाहिए",
+          "यह न्यायालय में प्रस्तुत हार्ड ड्राइव का हिस्सा होना चाहिए",
+          "इसे राजपत्र में प्रकाशित किया जाना चाहिए",
+          "इसके साथ एक प्रमाण पत्र भी होना चाहिए"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय साक्ष्य अधिनियम (BSA), 2023 की धारा 63 के तहत इलेक्ट्रॉनिक रिकॉर्ड की स्वीकार्यता।\nचरण-दर-चरण हल: BSA, 2023 की धारा 63 (जिसने भारतीय साक्ष्य अधिनियम, 1872 की धारा 65B का स्थान लिया) के अनुसार, द्वितीयक साक्ष्य के रूप में प्रस्तुत इलेक्ट्रॉनिक रिकॉर्ड के साथ एक वैधानिक प्रमाण पत्र (सर्टिफिकेट) संलग्न होना अनिवार्य है।\nविकल्प जाँच: विकल्प D सही है; नोटरीकरण, हार्ड ड्राइव जमा करना या राजपत्र में प्रकाशन अनिवार्य शर्त नहीं है।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "कोणार्क का सूर्य मंदिर एक बड़े रथ जैसा दिखता है। इसमें कितने घोड़े हैं?",
+        "options": [
+          "5",
+          "6",
+          "8",
+          "7"
+        ],
+        "explanation": "मुख्य अवधारणा: कोणार्क सूर्य मंदिर (ओडिशा) की स्थापत्य विशेषता।\nचरण-दर-चरण हल: 13वीं शताब्दी में राजा नरसिंहदेव प्रथम द्वारा निर्मित कोणार्क का सूर्य मंदिर भगवान सूर्य के विशाल रथ के रूप में बनाया गया है, जिसे 7 घोड़े (सप्ताह के 7 दिनों के प्रतीक) खींचते हैं और इसमें 24 पहिए हैं।\nविकल्प जाँच: विकल्प D (7) सही है; 5, 6 और 8 गलत संख्याएँ हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा बौद्ध कला और वास्तुकला के मथुरा स्कूल की सर्वोत्तम विशेषता बताता है?",
+        "options": [
+          "बलुआ पत्थर और पुष्प मेहराब का उपयोग",
+          "हेलेनिस्टिक परिधान और यथार्थवाद",
+          "यक्ष प्रभाव वाली स्वदेशी विशेषताएं",
+          "मुख्यतः: लकड़ी से निर्मित मठ डिजाइन"
+        ],
+        "explanation": "मुख्य अवधारणा: कुषाण काल की मथुरा कला शैली की विशेषताएँ।\nचरण-दर-चरण हल: मथुरा शैली का विकास पूर्णतः स्वदेशी रूप से चित्तीदार लाल बलुआ पत्थर से हुआ और इस पर प्राचीन भारतीय यक्ष मूर्तियों का गहरा प्रभाव था। इसमें भारतीय आध्यात्मिक भाव और सुदृढ़ काया दिखती है, जबकि हेलेनिस्टिक प्रभाव गांधार शैली की विशेषता है।\nविकल्प जाँच: विकल्प C सही है; विकल्प B गांधार शैली से संबंधित है और विकल्प A व D इसकी मुख्य पहचान नहीं हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "मध्य प्रदेश के बालाघाट जिले में मनाया जाने वाला पोला त्यौहार निम्नलिखित में से किसे समर्पित है?",
+        "options": [
+          "गाय की पूजा",
+          "बारिश की प्रार्थना",
+          "बैल पूजा",
+          "फसल की बिक्री"
+        ],
+        "explanation": "मुख्य अवधारणा: मध्य प्रदेश और महाराष्ट्र का पारंपरिक कृषि पर्व पोला।\nचरण-दर-चरण हल: मध्य प्रदेश के बालाघाट और महाराष्ट्र में मनाया जाने वाला पोला (बैल पोला) पर्व कृषि कार्यों में सहयोग देने वाले बैलों के प्रति कृतज्ञता व्यक्त करने और उनकी पूजा के लिए समर्पित है।\nविकल्प जाँच: विकल्प C (बैल पूजा) सही है; गाय की पूजा, वर्षा प्रार्थना या फसल बिक्री इसका मुख्य उद्देश्य नहीं है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "सम्राट अशोक के शिलालेखों में मुख्य रूप से किस लिपि का प्रयोग किया गया है?",
+        "options": [
+          "खरोष्ठी",
+          "देवनागरी",
+          "तामिल",
+          "ब्राह्मी"
+        ],
+        "explanation": "मुख्य अवधारणा: मौर्य सम्राट अशोक के अभिलेखों की लिपि।\nचरण-दर-चरण हल: भारतीय उपमहाद्वीप के अधिकांश भागों में सम्राट अशोक के शिलालेख और स्तंभलेख प्राकृत भाषा तथा मुख्य रूप से ब्राह्मी लिपि में उत्कीर्ण हैं। खरोष्ठी, यूनानी और अरामाइक का प्रयोग केवल पश्चिमोत्तर क्षेत्र में हुआ था।\nविकल्प जाँच: विकल्प D (ब्राह्मी) सही है; खरोष्ठी केवल पश्चिमोत्तर तक सीमित थी और देवनागरी बहुत बाद में विकसित हुई।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "गुप्त वंश के प्रशासन के संदर्भ में, निम्नलिखित में से किस अधिकारी को उनकी संबंधित भूमिका के साथ सही ढंग से जोड़ा गया है?",
+        "options": [
+          "उत्खेतायिता-शाही रसोई का रक्षक",
+          "ध्रुवाधिकारणिका- मुख्य न्यायिक अधिकारी",
+          "पुस्तापला-नोटरी और अभिलेखों का रक्षक",
+          "भण्डागराधिकृता-ग्राम चौकीदारों का मुखिया"
+        ],
+        "explanation": "मुख्य अवधारणा: गुप्त साम्राज्य के प्रमुख प्रशासनिक अधिकारी।\nचरण-दर-चरण हल: गुप्त प्रशासन में 'पुस्तपाल' (Pustapala) अभिलेखों का रक्षक एवं नोटरी होता था, जो भूमि स्वामित्व और बिक्री के रिकॉर्ड सत्यापित करता था। उत्खेतायिता कर संग्राहक, ध्रुवाधिकारणिका भू-राजस्व अधिकारी और भंडागाराधिकृत राजकोष का प्रमुख होता था।\nविकल्प जाँच: विकल्प C सही सुमेलित है; विकल्प A, B और D में अधिकारियों की भूमिका गलत दी गई है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "बैडमिंटन स्ट्रोक के बारे में निम्नलिखित कथनों पर विचार करें:\n1) बैकहैंड नेट किल और फोरहैंड नेट किल नेट के पास खेले जाने वाले फोरकोर्ट स्ट्रोक के उदाहरण हैं।\n2) बैकहैंड ड्राइव और फोरहैंड ड्राइव कोर्ट के बीच से खेले जाने वाले मिडकोर्ट स्ट्रोक हैं।\n3) फोरहैंड क्लियर एक प्रकार का रियर कोर्ट स्ट्रोक है जो कोर्ट के पीछे से खेला जाता है।\nऊपर दिए गए कथनों में से कौन से सही हैं?",
+        "options": [
+          "केवल 1 और 2 सही हैं",
+          "केवल 2 और 3 सही हैं",
+          "केवल 1 और 3 सही हैं",
+          "1, 2 और 3 सही हैं"
+        ],
+        "explanation": "मुख्य अवधारणा: बैडमिंटन कोर्ट के क्षेत्रों के अनुसार स्ट्रोक का वर्गीकरण।\nचरण-दर-चरण हल: नेट किल (फोरहैंड/बैकहैंड) नेट के पास खेले जाने वाले फोरकोर्ट स्ट्रोक हैं (कथन 1 सही); ड्राइव कोर्ट के मध्य से खेले जाने वाले मिडकोर्ट स्ट्रोक हैं (कथन 2 सही); और फोरहैंड क्लियर कोर्ट के पीछे से खेला जाने वाला रियर कोर्ट स्ट्रोक है (कथन 3 सही)।\nविकल्प जाँच: विकल्प D (1, 2 और 3 सही हैं) पूर्णतः सही है; अन्य विकल्प एक या अधिक सही कथन छोड़ देते हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "पृथ्वीराज चौहान का शासनकाल किस वर्ष समाप्त हुआ?",
+        "options": [
+          "1175 ई.",
+          "1192 ई.",
+          "1206 ई.",
+          "1210 ई."
+        ],
+        "explanation": "मुख्य अवधारणा: मध्यकालीन भारतीय इतिहास — तराइन के युद्ध।\nचरण-दर-चरण हल: चाहमान वंश के शासक पृथ्वीराज चौहान (पृथ्वीराज तृतीय) ने 1191 ई. में तराइन के प्रथम युद्ध में मुहम्मद गोरी को हराया था, परन्तु 1192 ई. के तराइन के द्वितीय युद्ध में उनकी पराजय के साथ उनका शासनकाल समाप्त हो गया।\nविकल्प जाँच: विकल्प B (1192 ई.) सही है; 1206 ई. दिल्ली सल्तनत की स्थापना का वर्ष है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "भारत शासन अधिनियम, 1858 द्वारा स्थापित भारत परिषद की क्या भूमिका थी?",
+        "options": [
+          "भारत के साथ व्यापार को नियंत्रित करना",
+          "राज्य सचिव को सलाह देना",
+          "ब्रिटेन में भारतीय मत का प्रतिनिधित्व करना",
+          "न्यायालय के निर्णयों की समीक्षा करना"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत शासन अधिनियम, 1858 के प्रमुख प्रावधान।\nचरण-दर-चरण हल: 1857 के विद्रोह के बाद 1858 के अधिनियम ने शासन ईस्ट इंडिया कंपनी से ब्रिटिश क्राउन को सौंप दिया। इसमें भारत के राज्य सचिव (Secretary of State) का पद बनाया गया और उन्हें सलाह देने के लिए 15 सदस्यीय भारत परिषद (India Council) गठित की गई।\nविकल्प जाँच: विकल्प B सही है; यह परिषद व्यापार नियंत्रण, भारतीय जनमत या न्यायिक समीक्षा के लिए नहीं थी।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "38वें राष्ट्रीय खेल जूडो 2025 के अंतिम परिणामों के बारे में निम्नलिखित कथनों पर विचार करें:\n1) उत्तराखंड के सिद्धार्थ रावत ने पुरुषों के 60 किलोग्राम वर्ग में स्वर्ण पदक जीता, जबकि उत्तर प्रदेश की अस्मिता देव ने महिलाओं के 48 किलोग्राम वर्ग में स्वर्ण पदक जीता।\n2) गुजरात के रोहित मजगुल ने पुरुषों के -66 किलोग्राम में स्वर्ण पदक जीता, और महाराष्ट्र की श्रद्धा चोपड़े ने महिलाओं के 52 किलोग्राम में स्वर्ण पदक जीता।\nकौन सा कथन सही है/हैं?",
+        "options": [
+          "केवल 1 सही है",
+          "केवल 2 सही है",
+          "1 और 2 सही हैं",
+          "न तो 1 और न ही 2 सही है"
+        ],
+        "explanation": "मुख्य अवधारणा: 38वें राष्ट्रीय खेल 2025 (उत्तराखंड) के जूडो स्वर्ण पदक विजेता।\nचरण-दर-चरण हल: 38वें राष्ट्रीय खेल 2025 की जूडो स्पर्धा में उत्तराखंड के सिद्धार्थ रावत (पुरुष 60 किग्रा) और उत्तर प्रदेश की अस्मिता देव (महिला 48 किग्रा) ने स्वर्ण जीता (कथन 1 सही)। साथ ही गुजरात के रोहित मजगुल (पुरुष 66 किग्रा) और महाराष्ट्र की श्रद्धा चोपड़े (महिला 52 किग्रा) ने भी स्वर्ण पदक जीते (कथन 2 सही)।\nविकल्प जाँच: विकल्प C (1 और 2 सही हैं) सही उत्तर है; अन्य विकल्प अधूरे या गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "नीचे दिए गए कथनों को अभिकथन (A) और कारण (R) से चिह्नित करें। सही विकल्पों पर निशान लगाएँ:\nअभिकथन (A): स्क्वैश में, सर्व को सर्विस लाइन और आउट लाइन के बीच की सामने की दीवार से टकराना चाहिए और हाफ-कोर्ट लाइन के पार कोर्ट के विपरीत आधे हिस्से में गिरना चाहिए, तभी यह वैध होगा।\nकारण (R): मैच के दौरान निष्पक्षता और कोर्ट क्षेत्र कवरेज बनाए रखने के लिए खिलाड़ियों को प्रत्येक सफल सर्व के बाद सर्विस बॉक्स के बीच बारी-बारी से जाना चाहिए।",
+        "options": [
+          "A और R दोनों सत्य हैं, तथा R, A का सही स्पष्टीकरण है।",
+          "A और R दोनों सत्य हैं, लेकिन R, A का सही स्पष्टीकरण नहीं है।",
+          "A सत्य है, लेकिन R असत्य है।",
+          "A असत्य है, लेकिन R सत्य है।"
+        ],
+        "explanation": "मुख्य अवधारणा: स्क्वैश खेल के आधिकारिक सर्विस नियम।\nचरण-दर-चरण हल: वैध स्क्वैश सर्व के लिए गेंद को सामने की दीवार पर सर्विस लाइन और आउट लाइन के बीच टकराकर हाफ-कोर्ट लाइन के पार विपरीत हिस्से में गिरना चाहिए (अभिकथन A सत्य है)। परन्तु खिलाड़ी प्रत्येक सर्व के बाद नहीं बल्कि केवल रैली/अंक जीतने पर ही सर्विस बॉक्स बदलता है, और नई सर्विस मिलने पर कोई भी बॉक्स चुन सकता है (कारण R असत्य है)।\nविकल्प जाँच: विकल्प C (A सत्य है, लेकिन R असत्य है) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "'द ग्रेट इंडियन नॉवेल' पुस्तक के लेखक कौन हैं?",
+        "options": [
+          "देवदत्त पटनायक",
+          "शशि थरूर",
+          "संजीव सान्याल",
+          "गुरचरण दास"
+        ],
+        "explanation": "मुख्य अवधारणा: आधुनिक भारतीय अंग्रेजी साहित्य और प्रमुख लेखक।\nचरण-दर-चरण हल: 'द ग्रेट इंडियन नॉवेल' (1989) शशि थरूर द्वारा लिखित प्रसिद्ध व्यंग्यात्मक उपन्यास है, जो महाभारत की कथा को 20वीं सदी के भारतीय स्वतंत्रता संग्राम और राजनीति के संदर्भ में प्रस्तुत करता है।\nविकल्प जाँच: विकल्प B (शशि थरूर) सही है; देवदत्त पटनायक, संजीव सान्याल और गुरचरण दास इसके लेखक नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा कथन उपन्यास “ए फाइन बैलेंस” के लेखक और विषयगत फोकस की सही पहचान करता है?",
+        "options": [
+          "सलमान रुश्दी, उत्तरऔपनिवेशिक पहचान और जादुई यथार्थवाद पर केंद्रित",
+          "रोहिंटन मिस्त्री, भारत के आपातकालीन काल के दौरान सामाजिक अन्याय की पड़ताल करते हुए",
+          "झुम्पा लाहिड़ी, 1980 के दशक के न्यूयॉर्क में अप्रवासी अनुभव को दर्शाती हुई",
+          "अरुंधति रॉय, पर्यावरण सक्रियता और राजनीतिक भ्रष्टाचार की जांच करती हैं"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय अंग्रेजी उपन्यास — रोहिंटन मिस्त्री का 'ए फाइन बैलेंस'।\nचरण-दर-चरण हल: 1995 में प्रकाशित उपन्यास 'ए फाइन बैलेंस' रोहिंटन मिस्त्री द्वारा लिखा गया है। इसमें 1975–77 के भारतीय आपातकाल के दौरान चार पात्रों के माध्यम से सामाजिक अन्याय, गरीबी और जातिगत संघर्ष को दर्शाया गया है।\nविकल्प जाँच: विकल्प B सही है; सलमान रुश्दी, झुम्पा लाहिड़ी और अरुंधति रॉय इसके लेखक नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "महाराष्ट्र की काव्या भट्टा ने खेलो इंडिया यूथ गेम्स 2025 में लड़कियों के एकल टेबल टेनिस फाइनल में किसे हराकर स्वर्ण पदक जीता?",
+        "options": [
+          "पी.बी. अभिनंद",
+          "प्रियानुज भट्टाचार्य",
+          "सुहाना सैनी",
+          "एम. हंसिनी"
+        ],
+        "explanation": "मुख्य अवधारणा: खेलो इंडिया यूथ गेम्स 2025 — टेबल टेनिस परिणाम।\nचरण-दर-चरण हल: खेलो इंडिया यूथ गेम्स 2025 के लड़कियों के एकल टेबल टेनिस फाइनल में महाराष्ट्र की काव्या भट्टा ने तमिलनाडु की एम. हंसिनी को हराकर स्वर्ण पदक जीता।\nविकल्प जाँच: विकल्प D (एम. हंसिनी) सही है; पी.बी. अभिनंद और प्रियानुज भट्टाचार्य बालक वर्ग के खिलाड़ी हैं तथा सुहाना सैनी फाइनल प्रतिद्वंद्वी नहीं थीं।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "विशेष विधायी और आपातकालीन स्थितियों में राज्यसभा की भूमिका के संबंध में निम्नलिखित में से कौन सा/से कथन सही है/हैं?\n1) अनुच्छेद 249 के अंतर्गत, संसद को राज्य सूची के विषयों पर कानून बनाने की अनुमति देने वाला राज्यसभा का प्रस्ताव एक वर्ष तक वैध रहता है।\n2) संसद, राष्ट्रपति शासन की घोषणा को केवल राज्यसभा की सहमति से ही बढ़ा सकती है।",
+        "options": [
+          "केवल 1",
+          "केवल 2",
+          "1 और 2 दोनों",
+          "न तो 1 और न ही 2"
+        ],
+        "explanation": "मुख्य अवधारणा: अनुच्छेद 249 और 356 के अंतर्गत राज्यसभा की विशेष शक्तियाँ।\nचरण-दर-चरण हल: अनुच्छेद 249 के तहत राष्ट्रहित में राज्यसभा द्वारा पारित प्रस्ताव संसद को राज्य सूची के विषय पर कानून बनाने का अधिकार देता है, जो एक बार में एक वर्ष तक वैध रहता है (कथन 1 सही)। अनुच्छेद 356 के तहत राष्ट्रपति शासन बढ़ाने के लिए संसद के दोनों सदनों की स्वीकृति आवश्यक है, केवल राज्यसभा की नहीं (कथन 2 गलत)।\nविकल्प जाँच: विकल्प A (केवल 1) सही है; अन्य विकल्प कथन 2 को गलत रूप से सही मानते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक गोलाकार दर्पण द्वारा निर्मित प्रतिबिंब का पता लगाने के लिए आवश्यक किरणों की न्यूनतम संख्या _____ है।",
+        "options": [
+          "एक",
+          "दो",
+          "तीन",
+          "चार"
+        ],
+        "explanation": "मुख्य अवधारणा: किरण प्रकाशिकी — गोलीय दर्पण द्वारा प्रतिबिंब निर्माण।\nचरण-दर-चरण हल: किसी वस्तु का प्रतिबिंब उस बिंदु पर बनता है जहाँ परावर्तित किरणें वास्तव में मिलती हैं या मिलती हुई प्रतीत होती हैं। ज्यामितीय रूप से एक निश्चित प्रतिच्छेद बिंदु ज्ञात करने के लिए न्यूनतम दो परावर्तित किरणों की आवश्यकता होती है।\nविकल्प जाँच: विकल्प B (दो) सही है; एक किरण से प्रतिच्छेद बिंदु नहीं मिलता और तीन या चार किरणें अनिवार्य नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "कर्मा पर्व के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह अनुष्ठान छत्तीसगढ़ में भाद्रपद एकादशी पर करम वृक्ष की पूजा करता है।\n2. इस पर्व से संबंधित प्रमुख वाद्य यंत्र मादल है।\nकौन सा सही है/हैं?",
+        "options": [
+          "केवल 1 सही",
+          "केवल 2 सही",
+          "1 और 2 दोनों सही हैं",
+          "न तो 1 और न ही 2 सही है"
+        ],
+        "explanation": "मुख्य अवधारणा: छत्तीसगढ़ और मध्य भारत का जनजातीय पर्व कर्मा।\nचरण-दर-चरण हल: कर्मा पर्व छत्तीसगढ़, झारखंड और समीपवर्ती क्षेत्रों में भाद्रपद शुक्ल एकादशी को मनाया जाता है, जिसमें करम वृक्ष की पूजा की जाती है (कथन 1 सही)। छत्तीसगढ़ के कर्मा नृत्य का प्रमुख पारंपरिक वाद्य 'मांदर' है (जबकि 'मादल' मुख्यतः नेपाल व सिक्किम का लोकवाद्य है), अतः आधिकारिक उत्तर कुंजी में कथन 2 को असत्य माना गया है।\nविकल्प जाँच: विकल्प A (केवल 1 सही) सही उत्तर है; अन्य विकल्प कथन 2 को स्वीकार करते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "computer-static-gk",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन पूंजी प्राप्तियों को सर्वोत्तम रूप से परिभाषित करता है?",
+        "options": [
+          "ऐसी रसीदें जो सरकारी राजस्व को स्थायी रूप से बढ़ाती हैं",
+          "सरकार की वित्तीय देनदारियों को कम करने वाली प्राप्तियां",
+          "ऐसी प्राप्तियां जो देयता उत्पन्न करती हैं या सरकारी परिसंपत्तियों को कम करती हैं",
+          "ऐसी प्राप्तियां जो सरकारी परिसंपत्तियों या देनदारियों को प्रभावित नहीं करतीं"
+        ],
+        "explanation": "मुख्य अवधारणा: लोक वित्त — बजट में पूंजीगत प्राप्तियाँ (Capital Receipts)।\nचरण-दर-चरण हल: पूंजीगत प्राप्तियाँ वे सरकारी प्राप्तियाँ हैं जो या तो सरकार के लिए देयता (ऋण/उधारी) उत्पन्न करती हैं या सरकारी परिसंपत्तियों को कम करती हैं (जैसे विनिवेश या ऋण की वसूली)।\nविकल्प जाँच: विकल्प C पूंजीगत प्राप्तियों की सटीक परिभाषा है; विकल्प D राजस्व प्राप्तियों को दर्शाता है और A व B गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "मुद्रा गुणक (MM) को प्रभावित करने वाले कारकों के बारे में निम्नलिखित में से कौन सा/से कथन सही है/हैं?\n1. व्यक्तियों द्वारा रखी गई नकदी रिसाव का काम करती है और मुद्रा गुणक को कम करती है।\n2. बैंकों द्वारा RBI के पास रखे गए उच्च आरक्षित निधियों से मुद्रा गुणक में वृद्धि होती है।\n3. उच्च नकद आरक्षित अनुपात (CRR) बैंकिंग प्रणाली की मुद्रा सृजन क्षमता को कम करता है।",
+        "options": [
+          "केवल 1 और 3",
+          "केवल 2 और 3",
+          "केवल 1 और 2",
+          "सभी 1, 2 और 3 सही हैं"
+        ],
+        "explanation": "मुख्य अवधारणा: मौद्रिक अर्थशास्त्र — मुद्रा गुणक (Money Multiplier) को प्रभावित करने वाले कारक।\nचरण-दर-चरण हल: मुद्रा गुणक MM = (1 + c) ÷ (c + r) होता है। जनता के पास रखी नकदी (अधिक c) बैंकिंग प्रणाली से रिसाव पैदा कर मुद्रा गुणक को घटाती है (कथन 1 सही)। उच्च CRR या RBI के पास अधिक आरक्षित निधि (अधिक r) बैंकों की ऋण व मुद्रा सृजन क्षमता को कम करती है (कथन 3 सही, कथन 2 गलत)।\nविकल्प जाँच: विकल्प A (केवल 1 और 3) सही है; अन्य विकल्पों में गलत कथन 2 शामिल है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "पर्यावरण प्रदर्शन सूचकांक (ईपीआई) तैयार करने के लिए कौन से विश्वविद्यालय सहयोग करते हैं?",
+        "options": [
+          "हार्वर्ड और स्टैनफोर्ड",
+          "येल और कोलंबिया",
+          "ऑक्सफोर्ड और कैम्ब्रिज",
+          "एमआईटी और कैलटेक"
+        ],
+        "explanation": "मुख्य अवधारणा: अंतर्राष्ट्रीय पर्यावरण सूचकांक और प्रकाशक संस्थान।\nचरण-दर-चरण हल: द्विवार्षिक पर्यावरण प्रदर्शन सूचकांक (EPI) येल विश्वविद्यालय (Yale Center for Environmental Law & Policy) और कोलंबिया विश्वविद्यालय (CIESIN) द्वारा संयुक्त रूप से तैयार किया जाता है।\nविकल्प जाँच: विकल्प B (येल और कोलंबिया) सही है; अन्य विश्वविद्यालय युग्म EPI जारी नहीं करते।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "ठक्कर बापा एक समर्पित सामाजिक कार्यकर्ता और स्वतंत्रता सेनानी थे, जिन्हें मुख्य रूप से भारतीय समाज के किस वर्ग के उत्थान और कल्याण के लिए उनके आजीवन प्रयासों के लिए जाना जाता था?",
+        "options": [
+          "औरत",
+          "बच्चे",
+          "जनजातीय (आदिवासी) समुदाय",
+          "औद्योगिक श्रमिक"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय समाज सुधारक — अमृतलाल विट्ठलदास ठक्कर (ठक्कर बापा)।\nचरण-दर-चरण हल: महात्मा गांधी के सहयोगी ठक्कर बापा ने अपना संपूर्ण जीवन जनजातीय (आदिवासी) समुदायों के उत्थान और कल्याण को समर्पित किया। उन्होंने 1922 में भील सेवा मंडल की स्थापना की और 'आदिवासी' शब्द को लोकप्रिय बनाया।\nविकल्प जाँच: विकल्प C (जनजातीय/आदिवासी समुदाय) सही है; अन्य विकल्प उनका मुख्य कार्यक्षेत्र नहीं थे।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा कथन 1855 के संथाल विद्रोह के दौरान शहीद कान्हू और सिद्धू मुर्मू की भूमिका और व्यक्तित्व लक्षणों का सबसे अच्छा वर्णन करता है?",
+        "options": [
+          "दूरदर्शी आदिवासी नेता जिन्होंने साहस और रणनीतिक कौशल के साथ शोषण का विरोध करने के लिए संथाल समुदाय को एकजुट किया।",
+          "निष्क्रिय मध्यस्थ जिन्होंने संघर्ष का सहारा लिए बिना अंग्रेजों और संथालों के बीच शांति संधि पर बातचीत की।",
+          "धार्मिक उपदेशक जो युद्ध में सक्रिय भागीदारी के बिना केवल आध्यात्मिक शिक्षाओं के माध्यम से विद्रोह को प्रेरित करते थे।",
+          "स्थानीय ज़मींदार जिन्होंने व्यक्तिगत लाभ के लिए विद्रोह का नेतृत्व करने के लिए ब्रिटिश शासकों से निष्ठा बदल ली थी।"
+        ],
+        "explanation": "मुख्य अवधारणा: ब्रिटिश भारत में जनजातीय विद्रोह — 1855–56 का संथाल हूल (विद्रोह)।\nचरण-दर-चरण हल: सिद्धू और कान्हू मुर्मू ने जून 1855 में भोगनाडीह से ब्रिटिश अधिकारियों, जमींदारों और साहूकारों के शोषण के विरुद्ध हजारों संथालों को एकजुट कर साहस और रणनीतिक नेतृत्व के साथ विद्रोह किया।\nविकल्प जाँच: विकल्प A उनकी भूमिका का सटीक वर्णन करता है; विकल्प B, C और D ऐतिहासिक रूप से गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "लीड बैंक योजना किस वर्ष शुरू की गई थी?",
+        "options": [
+          "1969",
+          "1975",
+          "1980",
+          "1990"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय बैंकिंग सुधार — लीड बैंक योजना (Lead Bank Scheme)।\nचरण-दर-चरण हल: गाडगिल अध्ययन समूह और नरीमन समिति की सिफारिशों के आधार पर भारतीय रिज़र्व बैंक (RBI) ने जिला स्तर पर ऋण समन्वय और बैंकिंग विकास के लिए दिसंबर 1969 में लीड बैंक योजना शुरू की।\nविकल्प जाँच: विकल्प A (1969) सही है; 1975 में क्षेत्रीय ग्रामीण बैंकों (RRB) की स्थापना हुई थी।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "किस पंचवर्षीय योजना ने भारत में समाजवादी समाज की नींव रखी?",
+        "options": [
+          "पहली योजना",
+          "दूसरी योजना",
+          "तीसरी योजना",
+          "चौथी योजना"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत की पंचवर्षीय योजनाएँ — महालनोबिस मॉडल और औद्योगिक नीति 1956।\nचरण-दर-चरण हल: पी.सी. महालनोबिस द्वारा तैयार दूसरी पंचवर्षीय योजना (1956–61) ने 1955 के आवड़ी अधिवेशन और 1956 की औद्योगिक नीति के अनुरूप भारत में 'समाजवादी समाज के प्रतिरूप' (Socialist Pattern of Society) की नींव रखी।\nविकल्प जाँच: विकल्प B (दूसरी योजना) सही है; पहली योजना कृषि पर और तीसरी आत्मनिर्भरता पर केंद्रित थी।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "1991 के बाद किन क्षेत्रों को औद्योगिक लाइसेंसिंग से बड़े पैमाने पर बाहर रखा गया?",
+        "options": [
+          "रक्षा और दूरसंचार",
+          "शराब, सिगरेट, विस्फोटक",
+          "वस्त्र और उर्वरक",
+          "कृषि और शिक्षा"
+        ],
+        "explanation": "मुख्य अवधारणा: 1991 की नई औद्योगिक नीति — लाइसेंसिंग उन्मूलन और अनिवार्य लाइसेंस सूची।\nचरण-दर-चरण हल: 1991 के आर्थिक सुधारों के तहत अधिकांश उद्योगों को लाइसेंसिंग से मुक्त कर दिया गया, लेकिन शराब, सिगरेट, औद्योगिक विस्फोटक और खतरनाक रसायनों जैसे क्षेत्रों को अनिवार्य लाइसेंसिंग के अंतर्गत रखा गया। नोट: प्रश्न की शब्दावली में 'लाइसेंसिंग से बाहर' के स्थान पर 'डी-लाइसेंसिंग से बाहर' अभिप्रेत था; आधिकारिक उत्तर कुंजी विकल्प B मानती है।\nविकल्प जाँच: विकल्प B (शराब, सिगरेट, विस्फोटक) आधिकारिक उत्तर है; अन्य विकल्प इस अनिवार्य लाइसेंस श्रेणी में नहीं आते।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "विद्या ने काव्या को 4% वार्षिक चक्रवृद्धि ब्याज की दर से 3 वर्ष के लिए 6000 रुपये उधार दिए। 3 वर्ष बाद विद्या को मिलने वाली राशि की गणना कीजिए।",
+        "options": [
+          "6,849.18",
+          "6,750.18",
+          "6,749.18",
+          "6,649.18"
+        ],
+        "explanation": "मुख्य अवधारणा: चक्रवृद्धि ब्याज मिश्रधन सूत्र A = P(1 + r/100)ⁿ।\nचरण-दर-चरण हल: यहाँ P = ₹6000, r = 4% और n = 3 वर्ष। A = 6000 × (1.04)³ = 6000 × 1.124864 = ₹6,749.184 ≈ ₹6,749.18।\nविकल्प जाँच: विकल्प C (6,749.18) सटीक है; विकल्प A, B और D गलत मान देते हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "पूर्ण संख्याओं के लिए निम्नलिखित में से कौन सा कथन सत्य है?",
+        "options": [
+          "इनमें अपूर्णांक शामिल हैं।",
+          "इनमें ऋणात्मक संख्याएँ शामिल हैं।",
+          "इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।",
+          "वे 1 से शुरू होते हैं।"
+        ],
+        "explanation": "मुख्य अवधारणा: संख्या पद्धति में पूर्ण संख्याओं (Whole Numbers) की परिभाषा।\nचरण-दर-चरण हल: पूर्ण संख्याओं का समुच्चय {0, 1, 2, 3, ...} होता है, जिसमें शून्य और सभी धनात्मक पूर्णांक शामिल होते हैं। इनमें भिन्न और ऋणात्मक संख्याएँ नहीं होतीं।\nविकल्प जाँच: विकल्प C सत्य है; विकल्प A और B असत्य हैं तथा विकल्प D प्राकृत संख्याओं को दर्शाता है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "time-speed-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "धीरज अपने घर से स्कूल 3.8 किमी/घंटे की गति से जाता है और 2.6 किमी/घंटे की गति से लौटता है। अगर उसे आने-जाने में 5 घंटे लगते हैं, तो उसके घर और स्कूल के बीच की दूरी है:",
+        "options": [
+          "6.79 किमी",
+          "6.5 किमी",
+          "7 किमी",
+          "7.72 किमी"
+        ],
+        "explanation": "मुख्य अवधारणा: आने-जाने की दूरी का सूत्र d = T × (s₁ × s₂) ÷ (s₁ + s₂)।\nचरण-दर-चरण हल: s₁ = 3.8 किमी/घंटा, s₂ = 2.6 किमी/घंटा और कुल समय T = 5 घंटे। d = 5 × (3.8 × 2.6) ÷ (3.8 + 2.6) = 5 × 9.88 ÷ 6.4 = 49.4 ÷ 6.4 = 7.71875 ≈ 7.72 किमी।\nविकल्प जाँच: विकल्प D (7.72 किमी) सही है; अन्य विकल्प वास्तविक मान से कम हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक गोलाकार खोल का बाहरी व्यास 20 सेमी है और इसकी मोटाई 1 सेमी है। खोल में पदार्थ का आयतन क्या है? (π = 3.14 का प्रयोग करें)।",
+        "options": [
+          "1134.7 सेमी³",
+          "1256.6 सेमी³",
+          "1340.4 सेमी³",
+          "1046.7 सेमी³"
+        ],
+        "explanation": "मुख्य अवधारणा: खोखले गोलाकार खोल का आयतन V = (4/3)π(R³ − r³)।\nचरण-दर-चरण हल: बाहरी व्यास = 20 सेमी ⇒ बाहरी त्रिज्या R = 10 सेमी; मोटाई = 1 सेमी ⇒ भीतरी त्रिज्या r = 9 सेमी। V = (4/3) × 3.14 × (10³ − 9³) = (4/3) × 3.14 × 271 ≈ 1134.6 सेमी³ (लगभग 1134.7 सेमी³)।\nविकल्प जाँच: विकल्प A (1134.7 सेमी³) सही है; अन्य विकल्प काफी भिन्न हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक आयताकार एक्वेरियम (100 सेमी लंबाई × 50 सेमी चौड़ाई × 60 सेमी ऊँचाई) में 20 सेमी के प्रारंभिक स्तर वाला पानी है। 10 सेमी व्यास वाले 10 समान धातु के गोले धीरे से एक्वेरियम में उतारे जाते हैं। यह मानते हुए कि गोले पूरी तरह डूब गए हैं, जल स्तर में कितनी वृद्धि हुई है?",
+        "options": [
+          "π/6 सेमी",
+          "π/3 सेमी",
+          "2π/3 सेमी",
+          "π सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: जल विस्थापन सिद्धांत — डूबे गोलों का आयतन = जल स्तर में वृद्धि का आयतन (L × W × Δh)।\nचरण-दर-चरण हल: प्रत्येक गोले का व्यास 10 सेमी ⇒ त्रिज्या r = 5 सेमी। 10 गोलों का कुल आयतन = 10 × (4/3)π(5³) = (5000/3)π सेमी³। टैंक का आधार क्षेत्रफल = 100 × 50 = 5000 सेमी²। जल स्तर में वृद्धि Δh = [(5000/3)π] ÷ 5000 = π/3 सेमी।\nविकल्प जाँच: विकल्प B (π/3 सेमी) सही उत्तर है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "'A', 'B' और 'C' ने एक परामर्श फर्म बनाई। उनके पूंजी निवेश क्रमशः ₹6,00,000, ₹4,00,000 और ₹5,00,000 थे। 3 महीने बाद, 'A' ने ₹1,00,000 निकाले और 'B' ने ₹1,00,000 जोड़े। साझेदारी 9 महीने तक चली। उनके प्रभावी पूंजी योगदान का अनुपात क्या था?",
+        "options": [
+          "16:14:15",
+          "16:15:14",
+          "14:15:16",
+          "14:16:15"
+        ],
+        "explanation": "मुख्य अवधारणा: साझेदारी में प्रभावी पूंजी अनुपात = प्रत्येक साझेदार का (पूंजी × समय) योग।\nचरण-दर-चरण हल: ₹ लाख में 9 महीने के लिए: A = (6 × 3) + (5 × 6) = 18 + 30 = 48; B = (4 × 3) + (5 × 6) = 12 + 30 = 42; C = 5 × 9 = 45। 48 : 42 : 45 को 3 से भाग देने पर 16 : 14 : 15 प्राप्त होता है।\nविकल्प जाँच: विकल्प A (16:14:15) सही है; अन्य विकल्पों में अनुपात का क्रम गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "किसी वस्तु की कीमत में x% की कमी की जाती है और फिर x% की वृद्धि की जाती है। अंतिम कीमत मूल कीमत से 10% कम हो जाती है। x का मान (लगभग) क्या है?",
+        "options": [
+          "31.6",
+          "33.6",
+          "30.6",
+          "39.6"
+        ],
+        "explanation": "मुख्य अवधारणा: समान x% की कमी और x% की वृद्धि का शुद्ध परिणाम हमेशा (x²/100)% की कमी होता है।\nचरण-दर-चरण हल: प्रश्नानुसार x²/100 = 10 ⇒ x² = 1000 ⇒ x = √1000 ≈ 31.62 ≈ 31.6।\nविकल्प जाँच: विकल्प A (31.6) सही है; अन्य विकल्प √1000 के बराबर नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक फर्श 12 मीटर × 9 मीटर का है। यदि 1.5 मीटर × 1.5 मीटर की टाइलें इस्तेमाल की जाएँ, तो कितनी टाइलों की ज़रूरत होगी?",
+        "options": [
+          "48",
+          "68",
+          "72",
+          "80"
+        ],
+        "explanation": "मुख्य अवधारणा: आवश्यक टाइलों की संख्या = फर्श का कुल क्षेत्रफल ÷ एक टाइल का क्षेत्रफल।\nचरण-दर-चरण हल: फर्श का क्षेत्रफल = 12 × 9 = 108 वर्ग मीटर। एक टाइल का क्षेत्रफल = 1.5 × 1.5 = 2.25 वर्ग मीटर। टाइलों की संख्या = 108 ÷ 2.25 = 48 (या 8 × 6 = 48)।\nविकल्प जाँच: विकल्प A (48) सही है; विकल्प B, C और D गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक दुकान का साइनबोर्ड 5 मीटर × 4 मीटर के आयत पर 2 मीटर × 1 मीटर के आयत के आकार का कटा हुआ भाग है। पेंटिंग की लागत ₹180/वर्ग मीटर है। खुले क्षेत्र की पेंटिंग की लागत कितनी होगी?",
+        "options": [
+          "₹3,240",
+          "₹3,600",
+          "₹3,960",
+          "₹4,200"
+        ],
+        "explanation": "मुख्य अवधारणा: शेष क्षेत्रफल = बाहरी आयत का क्षेत्रफल − कटा हुआ क्षेत्रफल; लागत = क्षेत्रफल × दर।\nचरण-दर-चरण हल: खुला क्षेत्रफल = (5 × 4) − (2 × 1) = 20 − 2 = 18 वर्ग मीटर। पेंटिंग की लागत = 18 × ₹180 = ₹3,240।\nविकल्प जाँच: विकल्प A (₹3,240) सही है; अन्य विकल्प गलत गणना दर्शाते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक नियमित षट्कोणीय नट की बाहरी भुजा 6 सेमी और भीतरी खोखली भुजा 3 सेमी है। अनुप्रस्थ काट में पदार्थ का अनुमानित क्षेत्रफल क्या है?",
+        "options": [
+          "70 सेमी²",
+          "60 सेमी²",
+          "56 सेमी²",
+          "66 सेमी²"
+        ],
+        "explanation": "मुख्य अवधारणा: भुजा a वाले समषट्भुज का क्षेत्रफल = (3√3/2)a²।\nचरण-दर-चरण हल: अनुप्रस्थ काट में पदार्थ का क्षेत्रफल = (3√3/2)(6² − 3²) = (3√3/2)(36 − 9) = (81√3)/2 ≈ (81 × 1.732) ÷ 2 ≈ 70.15 सेमी² ≈ 70 सेमी²।\nविकल्प जाँच: विकल्प A (70 सेमी²) सबसे सटीक मान है; अन्य विकल्प कम हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक व्यक्ति को अपने निवेश का 10% लाभ हुआ। अगर उसने 5000 रुपये का निवेश किया और लाभ को पुनः निवेश किया, तो उसी लाभ दर पर दूसरे वर्ष के बाद कुल मूल्य क्या होगा?",
+        "options": [
+          "6000 रुपये",
+          "6050 रुपये",
+          "6100 रुपये",
+          "6150 रुपये"
+        ],
+        "explanation": "मुख्य अवधारणा: लाभ को पुनः निवेश करने पर चक्रवृद्धि सूत्र A = P(1 + r/100)² लागू होता है।\nचरण-दर-चरण हल: मूल निवेश P = ₹5000, दर r = 10%। पहले वर्ष बाद राशि = 5000 × 1.10 = ₹5500। दूसरे वर्ष बाद कुल मूल्य = 5500 × 1.10 = ₹6050।\nविकल्प जाँच: विकल्प B (6050 रुपये) सही है; 6000 रुपये साधारण ब्याज की गणना है।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक विक्रेता कुकीज़ के एक पैकेट को अंकित मूल्य पर 25% छूट देकर ₹120 में बेचता है। अगर अर्जित लाभ 20% है, तो क्रय मूल्य ज्ञात कीजिए।",
+        "options": [
+          "96 रुपये",
+          "90 रुपये",
+          "100 रुपये",
+          "80 रुपये"
+        ],
+        "explanation": "मुख्य अवधारणा: विक्रय मूल्य (SP), क्रय मूल्य (CP) और लाभ% का संबंध: SP = CP × (1 + लाभ%/100)।\nचरण-दर-चरण हल: यहाँ SP = ₹120 और लाभ = 20% है (अंकित मूल्य पर 25% छूट क्रय मूल्य निकालने के लिए अतिरिक्त जानकारी है)। अतः CP = 120 ÷ 1.20 = ₹100।\nविकल्प जाँच: विकल्प C (100 रुपये) सही है; अन्य विकल्प 20% लाभ पर ₹120 नहीं देते।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक कंपनी में, 5 इंजीनियरों का औसत वेतन 60,000 रुपये है। अगर एक इंजीनियर कंपनी छोड़ देता है और औसत वेतन 58,000 रुपये हो जाता है, तो कंपनी\nछोड़ने वाले इंजीनियर का वेतन क्या था?",
+        "options": [
+          "70,000 रुपये",
+          "68,000 रुपये",
+          "64,000 रुपये",
+          "62,000 रुपये"
+        ],
+        "explanation": "मुख्य अवधारणा: हटाए गए सदस्य का मान = प्रारंभिक कुल योग − नया कुल योग।\nचरण-दर-चरण हल: 5 इंजीनियरों का कुल वेतन = 5 × ₹60,000 = ₹3,00,000। शेष 4 इंजीनियरों का कुल वेतन = 4 × ₹58,000 = ₹2,32,000। जाने वाले इंजीनियर का वेतन = 3,00,000 − 2,32,000 = ₹68,000।\nविकल्प जाँच: विकल्प B (68,000 रुपये) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक त्रिभुजाकार संग्रहण प्रिज्म का आधार समकोण त्रिभुज के आकार का है और इसकी भुजाओं की लंबाई का अनुपात 5:12:13 है। यदि आधार का कुल परिमाप 60 सेमी है और प्रिज्म की ऊँचाई 8 सेमी है, तो प्रिज्म का पार्श्व पृष्ठीय क्षेत्रफल ज्ञात कीजिए।",
+        "options": [
+          "360 सेमी²",
+          "300 सेमी²",
+          "480 सेमी²",
+          "400 सेमी²"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रिज्म का पार्श्व पृष्ठीय क्षेत्रफल (LSA) = आधार का परिमाप × ऊँचाई।\nचरण-दर-चरण हल: आधार का परिमाप = 60 सेमी और प्रिज्म की ऊँचाई = 8 सेमी। अतः पार्श्व पृष्ठीय क्षेत्रफल = 60 × 8 = 480 सेमी²।\nविकल्प जाँच: विकल्प C (480 सेमी²) सही है; 360, 300 और 400 सेमी² गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "9 संख्याओं का औसत 63 है। जब एक संख्या हटा दी जाती है, तो औसत 60 हो जाता है। कौन सी संख्या हटाई गई?",
+        "options": [
+          "87",
+          "90",
+          "84",
+          "78"
+        ],
+        "explanation": "मुख्य अवधारणा: हटाई गई संख्या = पुराना योग − नया योग।\nचरण-दर-चरण हल: 9 संख्याओं का योग = 9 × 63 = 567। शेष 8 संख्याओं का योग = 8 × 60 = 480। हटाई गई संख्या = 567 − 480 = 87।\nविकल्प जाँच: विकल्प A (87) सही है; 90, 84 और 78 गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक थोक विक्रेता 100 समान घड़ियों के एक बैच पर लागत मूल्य से 80% अधिक मूल्य अंकित करता है और खुदरा विक्रेताओं को 25% की छूट देता है। एक खुदरा विक्रेता सभी घड़ियाँ खरीदता है और 48,000 रुपये खर्च करता है। थोक विक्रेता के लिए प्रति घड़ी क्रय मूल्य क्या है?",
+        "options": [
+          "355.56 रुपये",
+          "426.56 रुपये",
+          "385.56 रुपये",
+          "435.56 रुपये"
+        ],
+        "explanation": "मुख्य अवधारणा: अंकित मूल्य वृद्धि और छूट का संयुक्त सूत्र: SP = CP × (1 + वृद्धि%) × (1 − छूट%)।\nचरण-दर-चरण हल: 100 घड़ियों का कुल SP = ₹48,000 ⇒ प्रति घड़ी SP = ₹480। 80% वृद्धि और 25% छूट पर SP = CP × 1.80 × 0.75 = 1.35 × CP। अतः CP = 480 ÷ 1.35 = 3200/9 ≈ ₹355.56।\nविकल्प जाँच: विकल्प A (355.56 रुपये) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि tan A = 3/4, तो sin A का मान क्या है?",
+        "options": [
+          "3/5",
+          "4/5",
+          "5/3",
+          "1"
+        ],
+        "explanation": "मुख्य अवधारणा: समकोण त्रिभुज के त्रिकोणमितीय अनुपात और 3-4-5 पाइथागोरस त्रिक।\nचरण-दर-चरण हल: tan A = लंब/आधार = 3/4, अतः कर्ण = √(3² + 4²) = √25 = 5। इसलिए sin A = लंब/कर्ण = 3/5।\nविकल्प जाँच: विकल्प A (3/5) सही उत्तर है; 4/5 (cos A), 5/3 (cosec A) और 1 गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि 1 + cot²θ = cosec²θ, तो cosec²60° - cot²60° का मान क्या है?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "explanation": "मुख्य अवधारणा: मूल त्रिकोणमितीय सर्वसमिका cosec²θ − cot²θ = 1।\nचरण-दर-चरण हल: 1 + cot²θ = cosec²θ को व्यवस्थित करने पर cosec²θ − cot²θ = 1 प्राप्त होता है। θ = 60° रखने पर cosec²60° − cot²60° = 1 (जाँच: 4/3 − 1/3 = 1)।\nविकल्प जाँच: विकल्प A (1) सही है; 2, 3 और 4 असत्य हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वृत्त का एक त्रिज्यखंड जिसकी त्रिज्या 10 सेमी है और जिसका केंद्रीय कोण 3π/4 रेडियन है। सेक्टर का क्षेत्रफल क्या है?",
+        "options": [
+          "30π सेमी²",
+          "37.5π सेमी²",
+          "45π सेमी²",
+          "75π सेमी²"
+        ],
+        "explanation": "मुख्य अवधारणा: रेडियन में केंद्रीय कोण θ वाले त्रिज्यखंड का क्षेत्रफल = (1/2)r²θ।\nचरण-दर-चरण हल: r = 10 सेमी और θ = 3π/4 रेडियन। क्षेत्रफल = (1/2) × 10² × (3π/4) = 50 × (3π/4) = 37.5π सेमी²।\nविकल्प जाँच: विकल्प B (37.5π सेमी²) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "यदि cos(90° - θ) = x और θ न्यूनकोण है, तो x के संदर्भ में cos θ का मान क्या है?",
+        "options": [
+          "√(1 − x²)",
+          "x",
+          "1/x",
+          "अपरिभाषित"
+        ],
+        "explanation": "मुख्य अवधारणा: पूरक कोण सर्वसमिका cos(90° − θ) = sin θ तथा sin²θ + cos²θ = 1।\nचरण-दर-चरण हल: cos(90° − θ) = sin θ = x। चूँकि θ न्यूनकोण है (cos θ > 0), अतः cos θ = √(1 − sin²θ) = √(1 − x²)।\nविकल्प जाँच: विकल्प A (√(1 − x²)) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "दो वृत्तों की त्रिज्याएँ 6 सेमी और 2 सेमी हैं। दोनों वृत्तों के केंद्र 10 सेमी दूर हैं। अनुप्रस्थ उभयनिष्ठ स्पर्श रेखा की लंबाई क्या है?",
+        "options": [
+          "6 सेमी",
+          "8 सेमी",
+          "10 सेमी",
+          "12 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: अनुप्रस्थ उभयनिष्ठ स्पर्श रेखा की लंबाई = √[d² − (r₁ + r₂)²]।\nचरण-दर-चरण हल: r₁ = 6 सेमी, r₂ = 2 सेमी और केंद्रों के बीच की दूरी d = 10 सेमी। लंबाई = √[10² − (6 + 2)²] = √(100 − 64) = √36 = 6 सेमी।\nविकल्प जाँच: विकल्प A (6 सेमी) सही है; 8, 10 और 12 सेमी गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वृत्त में, एक जीवा PQ परिधि पर बिंदु R पर (50 डिग्री) का कोण बनाती है। परिधि पर बिंदु S पर, जो R की ही ओर है, यह कितना कोण बनाती है?",
+        "options": [
+          "25°",
+          "50°",
+          "100°",
+          "150°"
+        ],
+        "explanation": "मुख्य अवधारणा: वृत्त प्रमेय — एक ही वृत्तखंड में किसी जीवा द्वारा परिधि पर बने कोण बराबर होते हैं।\nचरण-दर-चरण हल: बिंदु R और S दोनों जीवा PQ के एक ही ओर परिधि पर स्थित हैं। चूँकि ∠PRQ = 50° है, अतः ∠PSQ भी 50° होगा।\nविकल्प जाँच: विकल्प B (50°) सही है; 25°, 100° और 150° गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "20 सेमी त्रिज्या वाले एक वृत्त पर 32 सेमी लंबाई की एक जीवा खींची गई है। वृत्त के केंद्र से जीवा की दूरी कितनी है?",
+        "options": [
+          "16 सेमी",
+          "12 सेमी",
+          "8 सेमी",
+          "4 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: वृत्त के केंद्र से जीवा पर डाला गया लंब जीवा को समद्विभाजित करता है।\nचरण-दर-चरण हल: त्रिज्या r = 20 सेमी और आधी जीवा = 32 ÷ 2 = 16 सेमी। पाइथागोरस प्रमेय से केंद्र से दूरी d = √(20² − 16²) = √(400 − 256) = √144 = 12 सेमी।\nविकल्प जाँच: विकल्प B (12 सेमी) सही है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "एक वृत्त में, जीवा AB केंद्र पर 60° का कोण बनाती है। दीर्घ चाप (केंद्र के विपरीत दिशा में) के किसी भी बिंदु C पर उसी जीवा AB द्वारा बनाया गया कोण कितना है?",
+        "options": [
+          "30°",
+          "60°",
+          "90°",
+          "120°"
+        ],
+        "explanation": "मुख्य अवधारणा: वृत्त प्रमेय — केंद्र पर बना कोण दीर्घ चाप के किसी बिंदु पर बने कोण का दोगुना होता है।\nचरण-दर-चरण हल: केंद्र पर कोण ∠AOB = 60°। अतः दीर्घ चाप के किसी बिंदु C पर कोण ∠ACB = 60° ÷ 2 = 30° होगा।\nविकल्प जाँच: विकल्प A (30°) सही है; 60°, 90° और 120° गलत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "5 सेमी त्रिज्या वाले एक वृत्त के केंद्र O से 13 सेमी दूर स्थित बिंदु P से एक रेखा खींची जाती है। यदि रेखा वृत्त पर स्पर्श रेखा है, तो बिंदु P से वृत्त के संपर्क बिंदु तक स्पर्श रेखा की लंबाई क्या है?",
+        "options": [
+          "8 सेमी",
+          "9 सेमी",
+          "12 सेमी",
+          "10 सेमी"
+        ],
+        "explanation": "मुख्य अवधारणा: वृत्त की स्पर्श रेखा स्पर्श बिंदु पर त्रिज्या के लंबवत होती है।\nचरण-दर-चरण हल: समकोण त्रिभुज OTP में OP = 13 सेमी (कर्ण) और त्रिज्या OT = 5 सेमी। स्पर्श रेखा की लंबाई PT = √(13² − 5²) = √(169 − 25) = √144 = 12 सेमी।\nविकल्प जाँच: विकल्प C (12 सेमी) सही है; 8, 9 और 10 सेमी गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Fill in the blank with the correctly spelt word.\nThe species showed remarkable _____ to extreme conditions.",
+        "options": [
+          "adaptibility",
+          "adaptability",
+          "adaptibilitye",
+          "adaptabilitty"
+        ],
+        "explanation": "मुख्य अवधारणा: '-ability' प्रत्यय वाले अंग्रेजी शब्दों की सही वर्तनी।\nचरण-दर-चरण हल: 'adaptable' से बनी संज्ञा की सही वर्तनी 'adaptability' (अनुकूलनशीलता) है।\nविकल्प जाँच: विकल्प B (adaptability) शुद्ध वर्तनी है; विकल्प A, C और D में वर्तनी अशुद्ध है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the most appropriate synonym of the given word: TRUNCATED",
+        "options": [
+          "Lengthened",
+          "Extended",
+          "Shortened",
+          "Complicated"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी शब्दावली — समानार्थी शब्द (Synonym)।\nचरण-दर-चरण हल: 'Truncated' का अर्थ काटा हुआ या छोटा किया हुआ होता है, जिसका सही समानार्थी 'Shortened' है।\nविकल्प जाँच: विकल्प C (Shortened) सही है; Lengthened और Extended विलोम शब्द हैं तथा Complicated असंबंधित है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the most appropriate antonym of the given word. Pulverize",
+        "options": [
+          "Crumble",
+          "Shatter",
+          "Restore",
+          "Crush"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी शब्दावली — विलोम शब्द (Antonym)।\nचरण-दर-चरण हल: 'Pulverize' का अर्थ चूर-चूर करना या पीसकर नष्ट करना है। इसका सटीक विलोम 'Restore' (पुनर्स्थापित करना) है।\nविकल्प जाँच: विकल्प C (Restore) सही है; Crumble, Shatter और Crush इसके समानार्थी हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct meaning of idiom:\nThe writing on the wall",
+        "options": [
+          "A public confession",
+          "A clear warning of inevitable doom",
+          "A declaration of love",
+          "A mark of brilliance"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी मुहावरे (Idioms) का लाक्षणिक अर्थ।\nचरण-दर-चरण हल: 'The writing on the wall' का अर्थ आने वाले संकट, पतन या अवश्यंभावी विनाश का स्पष्ट संकेत/चेतावनी होता है।\nविकल्प जाँच: विकल्प B (A clear warning of inevitable doom) सही है; अन्य विकल्प गलत अर्थ देते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct spelling of the word meaning ‘easily broken’.",
+        "options": [
+          "Brittel",
+          "Brittle",
+          "Brittlle",
+          "Britle"
+        ],
+        "explanation": "मुख्य अवधारणा: अंग्रेजी विशेषण शब्दों की शुद्ध वर्तनी।\nचरण-दर-चरण हल: 'आसानी से टूटने योग्य' (भंगुर) के लिए सही वर्तनी 'Brittle' है (दो 't' और अंत में '-le')।\nविकल्प जाँच: विकल्प B (Brittle) शुद्ध है; विकल्प A, C और D की वर्तनी गलत है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct one-word substitute for: 'A person who is unable to pay debts’.",
+        "options": [
+          "Pauper",
+          "Bankrupt",
+          "Spendthrift",
+          "Debtor"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्यांश के लिए एक शब्द (One-word substitution)।\nचरण-दर-चरण हल: वह व्यक्ति जो अपने ऋण चुकाने में असमर्थ हो (दिवालिया), 'Bankrupt' कहलाता है।\nविकल्प जाँच: विकल्प B (Bankrupt) सही है; Pauper (अत्यंत निर्धन), Spendthrift (फिजूलखर्च) और Debtor (कर्जदार) के अर्थ भिन्न हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct one-word substitute for: 'A person who is skilled in many areas’.",
+        "options": [
+          "Polymath",
+          "Prodigy",
+          "Savant",
+          "Virtuoso"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्यांश के लिए एक शब्द (बहुविज्ञ व्यक्ति)।\nचरण-दर-चरण हल: अनेक क्षेत्रों में निपुण या व्यापक ज्ञान रखने वाले व्यक्ति को 'Polymath' कहते हैं।\nविकल्प जाँच: विकल्प A (Polymath) सही है; Prodigy (विलक्षण बालक), Savant (विद्वान) और Virtuoso (किसी एक कला का उस्ताद) भिन्न अर्थ रखते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo conceive of gender as ontologically prior or naturally originary is to misrecognize its status as a [1] a semiotic and\nperformative topology whose coherence is secured only through its reiteration across spatial, legal, and psychic apparatuses. Within\nthis regime, embodiment is not merely lived but mediated—filtered through hermeneutic technologies that valorize some\ncorporealities while rendering others abject, deviant, or structurally unintelligible. The state, in tandem with biomedical epistemes\nand juridico-political grammars, exercises a necropolitical calibration of life itself—where recognition is not a right but a [2] .\nallocated via matrices of intelligibility that are historically contingent and politically fungible. This diposit if renders gender a function\nof discursive legibility rather than biological inevitability. Resistance, when funneled through these grammars, risks becoming\ncomplicit in the very structures it seeks to subvert. Hence, the radical task is not merely to “expand” recognition but to effect a [3]\nof recognition’s ontological architecture. This entails refusing the dialectics of inclusion and exclusion that liberal frameworks\noffer and instead exposing their constitutive foreclosure of alterity. Such a politics necessitates the [4] of normativity as a\nstructuring logic of embodiment. Only through its unmaking can a post-identitarian ethics of becoming be envisioned—one that\nprivileges contingency over coherence, opacity over transparency, and relational indeterminacy over categorical fixity. In this schema,\nfreedom is not recuperative but [5] —a rupture from taxonomic legibility, a departure from the logocentric compulsion to be\nknown.\nWhat should come in the place of blank number [1]?",
+        "options": [
+          "praxis-field",
+          "ontotheological mirror",
+          "diffident",
+          "nomos"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश (Cloze Test) में संदर्भानुसार उपयुक्त शब्द चयन।\nचरण-दर-चरण हल: रिक्त स्थान [1] में 'a' के बाद ऐसी संज्ञा चाहिए जो जेंडर को प्राकृतिक तत्व के बजाय एक व्यवहारिक एवं अभिव्यक्तिपरक क्षेत्र ('semiotic and performative topology') के रूप में दर्शाए—'praxis-field' इसके लिए सर्वाधिक उपयुक्त है।\nविकल्प जाँच: विकल्प A (praxis-field) व्याकरण और संदर्भ दोनों से सही है; अन्य विकल्प अनुपयुक्त हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo conceive of gender as ontologically prior or naturally originary is to misrecognize its status as a [1] a semiotic and\nperformative topology whose coherence is secured only through its reiteration across spatial, legal, and psychic apparatuses. Within\nthis regime, embodiment is not merely lived but mediated—filtered through hermeneutic technologies that valorize some\ncorporealities while rendering others abject, deviant, or structurally unintelligible. The state, in tandem with biomedical epistemes\nand juridico-political grammars, exercises a necropolitical calibration of life itself—where recognition is not a right but a [2] .\nallocated via matrices of intelligibility that are historically contingent and politically fungible. This diposit if renders gender a function\nof discursive legibility rather than biological inevitability. Resistance, when funneled through these grammars, risks becoming\ncomplicit in the very structures it seeks to subvert. Hence, the radical task is not merely to “expand” recognition but to effect a [3]\nof recognition’s ontological architecture. This entails refusing the dialectics of inclusion and exclusion that liberal frameworks\noffer and instead exposing their constitutive foreclosure of alterity. Such a politics necessitates the [4] of normativity as a\nstructuring logic of embodiment. Only through its unmaking can a post-identitarian ethics of becoming be envisioned—one that\nprivileges contingency over coherence, opacity over transparency, and relational indeterminacy over categorical fixity. In this schema,\nfreedom is not recuperative but [5] —a rupture from taxonomic legibility, a departure from the logocentric compulsion to be\nknown.\nWhat should come in the place of blank number [2]?",
+        "options": [
+          "conditionality",
+          "succor",
+          "presumption",
+          "irrevocability"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश में विरोधाभासी संरचना ('not a right but a ...') का अर्थ।\nचरण-दर-चरण हल: वाक्य में मान्यता (recognition) को अधिकार के विपरीत एक ऐसी व्यवस्था बताया गया है जो ऐतिहासिक और राजनीतिक शर्तों पर निर्भर है। इसके लिए 'conditionality' (सशर्तता) सटीक शब्द है।\nविकल्प जाँच: विकल्प A (conditionality) संदर्भ के अनुकूल है; 'irrevocability' विपरीत अर्थ देता है तथा अन्य विकल्प असंगत हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo conceive of gender as ontologically prior or naturally originary is to misrecognize its status as a [1] a semiotic and\nperformative topology whose coherence is secured only through its reiteration across spatial, legal, and psychic apparatuses. Within\nthis regime, embodiment is not merely lived but mediated—filtered through hermeneutic technologies that valorize some\ncorporealities while rendering others abject, deviant, or structurally unintelligible. The state, in tandem with biomedical epistemes\nand juridico-political grammars, exercises a necropolitical calibration of life itself—where recognition is not a right but a [2] .\nallocated via matrices of intelligibility that are historically contingent and politically fungible. This diposit if renders gender a function\nof discursive legibility rather than biological inevitability. Resistance, when funneled through these grammars, risks becoming\ncomplicit in the very structures it seeks to subvert. Hence, the radical task is not merely to “expand” recognition but to effect a [3]\nof recognition’s ontological architecture. This entails refusing the dialectics of inclusion and exclusion that liberal frameworks\noffer and instead exposing their constitutive foreclosure of alterity. Such a politics necessitates the [4] of normativity as a\nstructuring logic of embodiment. Only through its unmaking can a post-identitarian ethics of becoming be envisioned—one that\nprivileges contingency over coherence, opacity over transparency, and relational indeterminacy over categorical fixity. In this schema,\nfreedom is not recuperative but [5] —a rupture from taxonomic legibility, a departure from the logocentric compulsion to be\nknown.\nWhat should come in the place of blank number [3]?",
+        "options": [
+          "reiteration",
+          "destitution",
+          "emancipation",
+          "interpolation"
+        ],
+        "explanation": "मुख्य अवधारणा: आलोचनात्मक सिद्धांत के संदर्भ में सटीक शब्द चयन।\nचरण-दर-चरण हल: गद्यांश के अनुसार क्रांतिकारी कार्य मान्यता का केवल विस्तार करना नहीं बल्कि उसकी सत्तामीमांसीय संरचना को निष्क्रिय/भंग करना है। समकालीन राजनीतिक दर्शन में 'destitution' इस संरचना को समाप्त/निष्क्रिय करने के अर्थ में प्रयुक्त होता है।\nविकल्प जाँच: विकल्प B (destitution) सही है; 'reiteration' और 'interpolation' उसी ढांचे को बनाए रखने का भाव देते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo conceive of gender as ontologically prior or naturally originary is to misrecognize its status as a [1] a semiotic and\nperformative topology whose coherence is secured only through its reiteration across spatial, legal, and psychic apparatuses. Within\nthis regime, embodiment is not merely lived but mediated—filtered through hermeneutic technologies that valorize some\ncorporealities while rendering others abject, deviant, or structurally unintelligible. The state, in tandem with biomedical epistemes\nand juridico-political grammars, exercises a necropolitical calibration of life itself—where recognition is not a right but a [2] .\nallocated via matrices of intelligibility that are historically contingent and politically fungible. This diposit if renders gender a function\nof discursive legibility rather than biological inevitability. Resistance, when funneled through these grammars, risks becoming\ncomplicit in the very structures it seeks to subvert. Hence, the radical task is not merely to “expand” recognition but to effect a [3]\nof recognition’s ontological architecture. This entails refusing the dialectics of inclusion and exclusion that liberal frameworks\noffer and instead exposing their constitutive foreclosure of alterity. Such a politics necessitates the [4] of normativity as a\nstructuring logic of embodiment. Only through its unmaking can a post-identitarian ethics of becoming be envisioned—one that\nprivileges contingency over coherence, opacity over transparency, and relational indeterminacy over categorical fixity. In this schema,\nfreedom is not recuperative but [5] —a rupture from taxonomic legibility, a departure from the logocentric compulsion to be\nknown.\nWhat should come in the place of blank number [4]?",
+        "options": [
+          "ablation",
+          "concretization",
+          "immanence",
+          "retrieval"
+        ],
+        "explanation": "मुख्य अवधारणा: अगले वाक्य के संकेत ('Only through its unmaking...') से रिक्त स्थान भरना।\nचरण-दर-चरण हल: अगला वाक्य 'unmaking' (समाप्ति/उन्मूलन) की बात करता है। अतः रिक्त स्थान [4] में मानकता (normativity) को हटाने के अर्थ में 'ablation' (विलोपन/हटाना) सटीक बैठता है।\nविकल्प जाँच: विकल्प A (ablation) सही है; 'concretization', 'immanence' और 'retrieval' इसे सुदृढ़ करने का भाव देते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "In the following passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in\neach blank:\nTo conceive of gender as ontologically prior or naturally originary is to misrecognize its status as a [1] a semiotic and\nperformative topology whose coherence is secured only through its reiteration across spatial, legal, and psychic apparatuses. Within\nthis regime, embodiment is not merely lived but mediated—filtered through hermeneutic technologies that valorize some\ncorporealities while rendering others abject, deviant, or structurally unintelligible. The state, in tandem with biomedical epistemes\nand juridico-political grammars, exercises a necropolitical calibration of life itself—where recognition is not a right but a [2] .\nallocated via matrices of intelligibility that are historically contingent and politically fungible. This diposit if renders gender a function\nof discursive legibility rather than biological inevitability. Resistance, when funneled through these grammars, risks becoming\ncomplicit in the very structures it seeks to subvert. Hence, the radical task is not merely to “expand” recognition but to effect a [3]\nof recognition’s ontological architecture. This entails refusing the dialectics of inclusion and exclusion that liberal frameworks\noffer and instead exposing their constitutive foreclosure of alterity. Such a politics necessitates the [4] of normativity as a\nstructuring logic of embodiment. Only through its unmaking can a post-identitarian ethics of becoming be envisioned—one that\nprivileges contingency over coherence, opacity over transparency, and relational indeterminacy over categorical fixity. In this schema,\nfreedom is not recuperative but [5] —a rupture from taxonomic legibility, a departure from the logocentric compulsion to be\nknown.\nWhat should come in the place of blank number [5]?",
+        "options": [
+          "recuperative",
+          "apophatic",
+          "regulatory",
+          "valorized"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्य की व्याख्यात्मक परिभाषा के आधार पर शब्द चयन।\nचरण-दर-चरण हल: रिक्त स्थान [5] को वर्गीकरण और ज्ञात होने की बाध्यता से विच्छेद ('rupture from taxonomic legibility') के रूप में परिभाषित किया गया है। 'Apophatic' का अर्थ निषेध द्वारा परिभाषित या श्रेणीबद्ध पहचान से परे होना है।\nविकल्प जाँच: विकल्प B (apophatic) संदर्भ के पूर्णतः अनुरूप है; अन्य विकल्प विरोधाभासी हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the correct article:\nShe aspires to become _____ UN envoy for climate affairs.",
+        "options": [
+          "an",
+          "a",
+          "the",
+          "no article"
+        ],
+        "explanation": "मुख्य अवधारणा: किसी विशिष्ट आधिकारिक पद के पहले निश्चित उपपद (Definite Article) 'the' का प्रयोग।\nचरण-दर-चरण हल: 'UN envoy for climate affairs' एक विशिष्ट और निर्धारित पद को दर्शाता है, इसलिए इसके पहले निश्चित आर्टिकल 'the' का प्रयोग होगा।\nविकल्प जाँच: विकल्प C (the) सही है; 'UN' का उच्चारण व्यंजन ध्वनि (/juː/) से शुरू होता है इसलिए 'an' गलत है, और 'a' या 'no article' यहाँ उपयुक्त नहीं हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the correct option:\nThe chief engineer recommended replacing the obsolete part __ than repairing it.",
+        "options": [
+          "rather",
+          "as",
+          "other",
+          "more"
+        ],
+        "explanation": "मुख्य अवधारणा: प्राथमिकता दर्शाने वाला संयोजक 'rather than'।\nचरण-दर-चरण हल: एक कार्य (replacing) के बजाय दूसरे कार्य (repairing) की तुलना में प्राथमिकता व्यक्त करने के लिए 'rather than' का प्रयोग किया जाता है।\nविकल्प जाँच: विकल्प A (rather) सही है; 'as', 'other' और 'more' यहाँ व्याकरणिक रूप से उपयुक्त नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Find the part of the sentence that contains an error:\nIt's central location (1)/ makes the conference venue (2)/ convenient for delegates (3)/ travelling from different cities. (4)/",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "मुख्य अवधारणा: संबंधवाचक 'Its' और संक्षिप्त रूप 'It's' (It is) का अंतर।\nचरण-दर-चरण हल: भाग (1) में 'It's central location' लिखा है, जहाँ 'It's' का अर्थ 'It is' होता है। संज्ञा 'central location' के पहले संबंधवाचक 'Its' का प्रयोग होना चाहिए।\nविकल्प जाँच: विकल्प A ((1)) में त्रुटि है; भाग (2), (3) और (4) व्याकरणिक रूप से शुद्ध हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Find the part of the sentence that contains an error:\nThe suddenness with which the issue escalated (1)/ took not only the negotiators but also the observers (2)/ by surprise who were\nexpecting (3)/ a gradual resolution process. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "मुख्य अवधारणा: संबंधवाचक उपवाक्य (Relative Clause) को उसके पूर्ववर्ती संज्ञा पद के ठीक बाद रखना।\nचरण-दर-चरण हल: भाग (3) में 'by surprise who were expecting' के कारण 'who' अपने पूर्ववर्ती 'observers' से अलग होकर 'surprise' के बाद आ गया है, जो गलत पदक्रम है।\nविकल्प जाँच: विकल्प C ((3)) में त्रुटि है; भाग (1), (2) और (4) सही हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Change the following from active to passive:\nDoes the statute bind municipal councils to such obligations?",
+        "options": [
+          "Have municipal councils been bound by the statute to such obligations?",
+          "Were municipal councils being bound by the statute to such obligations?",
+          "Are municipal councils bound by the statute to such obligations?",
+          "Do municipal councils are bound by the statute to such obligations?"
+        ],
+        "explanation": "मुख्य अवधारणा: Simple Present प्रश्नवाचक वाक्य का Active से Passive रूपांतरण।\nचरण-दर-चरण हल: Active 'Does + S + V1 + O?' का Passive रूप 'Is/Are + O + V3 + by + S?' होता है। बहुवचन कर्म 'municipal councils' के साथ 'Are municipal councils bound by the statute to such obligations?' सही रूप है।\nविकल्प जाँच: विकल्प C सही है; विकल्प A और B काल बदल देते हैं तथा विकल्प D व्याकरणिक रूप से अशुद्ध है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe philosopher cited a rare aporia in the text.",
+        "options": [
+          "The reader encountered aporia in the Platonic dialogue.",
+          "The critic interpreted aporia as a poetic device.",
+          "The engineer measured the bridge's aporia in millimeters.",
+          "The aporia indicated a contradiction in logic."
+        ],
+        "explanation": "मुख्य अवधारणा: समनाम शब्द (Homonym) — समान वर्तनी वाले शब्द का भिन्न अर्थ में प्रयोग।\nचरण-दर-चरण हल: प्रश्न में 'aporia' दार्शनिक या तार्किक दुविधा के अर्थ में प्रयुक्त है। विकल्प A, B और D इसी दार्शनिक/साहित्यिक अर्थ को दोहराते हैं, जबकि विकल्प C ('bridge's aporia in millimeters') इसका प्रयोग भौतिक/अभियांत्रिकी संदर्भ (मापने योग्य अंतराल) में करता है।\nविकल्प जाँच: विकल्प C सही है; अन्य तीनों विकल्प मूल अर्थ में ही हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe guests were being served refreshments by the host.",
+        "options": [
+          "The host has served refreshments to the guests.",
+          "The host serves refreshments to the guests.",
+          "The host had been serving refreshments to the guests.",
+          "The host was serving refreshments to the guests."
+        ],
+        "explanation": "मुख्य अवधारणा: Past Continuous काल का Passive से Active रूपांतरण।\nचरण-दर-चरण हल: Passive 'were being served' (was/were + being + V3) का Active रूप 'was/were + V-ing' होता है। कर्ता 'The host' को आगे रखने पर 'The host was serving refreshments to the guests.' बनता है।\nविकल्प जाँच: विकल्प D सही है; विकल्प A, B और C में काल (Tense) बदल गया है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nI met him yesterday night at the party.",
+        "options": [
+          "had met him last night",
+          "meet him yesterday night",
+          "met him last night",
+          "was meeting him last night"
+        ],
+        "explanation": "मुख्य अवधारणा: Simple Past काल के साथ शुद्ध अंग्रेजी समय वाक्यांश।\nचरण-दर-चरण हल: मानक अंग्रेजी में 'yesterday night' के स्थान पर 'last night' का प्रयोग होता है और भूतकाल के निश्चित समय के साथ Simple Past ('met') प्रयुक्त होता है। अतः 'met him last night' सही है।\nविकल्प जाँच: विकल्प C सही है; विकल्प A और D में काल अशुद्ध है तथा विकल्प B में 'yesterday night' और 'meet' गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nShe has a car, isn’t it?",
+        "options": [
+          "doesn't she?",
+          "hasn't she?",
+          "isn't she?",
+          "has she not?"
+        ],
+        "explanation": "मुख्य अवधारणा: Simple Present में मुख्य क्रिया 'has' के साथ Question Tag का नियम।\nचरण-दर-चरण हल: वाक्य 'She has a car' में 'has' मुख्य क्रिया (अधिकार दर्शाने वाली) है, सहायक क्रिया नहीं। इसलिए इसका नकारात्मक Question Tag सहायक क्रिया 'does' से बनेगा — 'doesn't she?'।\nविकल्प जाँच: विकल्प A (doesn't she?) सही है; अन्य विकल्प इस नियम के अनुरूप नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding direct speech.\nThe historian observed that the records had been tampered with.",
+        "options": [
+          "The historian said, \"Someone tampered with the records.\"",
+          "The historian said, \"The records had been tampered with.\"",
+          "He said, \"The records are tampered with.”",
+          "He observed, \"The records are fake.\""
+        ],
+        "explanation": "मुख्य अवधारणा: Past Perfect Passive का Indirect से Direct Speech में रूपांतरण।\nचरण-दर-चरण हल: Indirect speech में Past Perfect ('had been tampered with') का काल और कर्मवाच्य संरचना Direct speech में भी वही रह सकती है: 'The historian said, \"The records had been tampered with.\"'।\nविकल्प जाँच: विकल्प B मूल अर्थ और संरचना को सुरक्षित रखता है; विकल्प A वाच्य बदल देता है तथा C व D काल/अर्थ बदल देते हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.\nI said, “Let us start early.”",
+        "options": [
+          "I said let us start early.",
+          "I told that we must start early.",
+          "I suggested that we should start early.",
+          "I suggested us to start early."
+        ],
+        "explanation": "मुख्य अवधारणा: 'Let us...' वाले प्रस्ताव सूचक वाक्यों का Indirect Speech रूपांतरण।\nचरण-दर-चरण हल: 'Let us...' से शुरू होने वाले प्रस्ताव को Indirect में बदलते समय 'suggested that we should + V1' संरचना का उपयोग होता है: 'I suggested that we should start early.'।\nविकल्प जाँच: विकल्प C व्याकरणिक रूप से पूर्णतः सही है; विकल्प A, B और D अशुद्ध संरचनाएँ हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Rearrange the following sentences to form a meaningful passage:\n1. International space law governs satellite placement and liability. 2. Treaties emerged during the Cold War to prevent militarization.\n3. New challenges include space debris and commercial mining. 4. Regulation needs adaptation to current realities.",
+        "options": [
+          "2-1-3-4",
+          "1-3-4-2",
+          "1-2-3-4",
+          "3-2-1-4"
+        ],
+        "explanation": "मुख्य अवधारणा: अनुच्छेद पुनर्व्यवस्था (Para-jumble) में कालानुक्रमिक और विषयगत प्रवाह।\nचरण-दर-चरण हल: वाक्य 2 शीत युद्ध के दौरान संधियों की ऐतिहासिक शुरुआत बताता है, वाक्य 1 अंतर्राष्ट्रीय अंतरिक्ष कानून का दायरा स्पष्ट करता है, वाक्य 3 नई चुनौतियाँ (मलबा, खनन) रखता है और वाक्य 4 नियमन में बदलाव का निष्कर्ष देता है। सही क्रम: 2-1-3-4।\nविकल्प जाँच: विकल्प A (2-1-3-4) तार्किक रूप से सही है; अन्य विकल्प क्रम भंग करते हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-24-shift-2-hi-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-24",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": null,
+      "hi": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage.\n1. This ensures fairness and minimizes potential conflicts.\n2. Conflict resolution is an essential skill in any workplace.\n3. It involves active listening and seeking common ground.\n4. Training in this area improves team dynamics.",
+        "options": [
+          "2-1-3-4",
+          "2-3-1-4",
+          "2-4-1-3",
+          "3-4-2-1"
+        ],
+        "explanation": "मुख्य अवधारणा: अनुच्छेद पुनर्व्यवस्था में सर्वनाम-संज्ञा संबंध (Pronoun-Antecedent)।\nचरण-दर-चरण हल: वाक्य 2 विषय ('Conflict resolution') का परिचय देता है, वाक्य 3 ('It...') इसकी प्रक्रिया बताता है, वाक्य 1 ('This...') इसके लाभ स्पष्ट करता है और वाक्य 4 प्रशिक्षण के महत्व से समापन करता है। सही क्रम: 2-3-1-4।\nविकल्प जाँच: विकल्प B (2-3-1-4) सही है; अन्य विकल्पों में सर्वनाम संबंध टूटता है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

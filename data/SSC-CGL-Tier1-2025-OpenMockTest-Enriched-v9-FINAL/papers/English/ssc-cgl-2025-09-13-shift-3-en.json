@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-13-shift-3-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (13 Sep 2025, Shift 3) - English",
+  "title_hi": "SSC CGL Tier 1 (13 Sep 2025, Shift 3) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-13",
+  "exam_shift_label": "Shift 3 (04:00 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nXYZ, ABC, DEF, ?",
+        "options": [
+          "GFS",
+          "GCA",
+          "KOH",
+          "GHI"
+        ],
+        "explanation": "Core Concept: In consecutive alphabetical cluster series, each 3-letter group advances sequentially by +3 positions (wrapping around after Z).\nStep-by-Step Solution: XYZ → ABC (+3 each: X→A, Y→B, Z→C) → DEF (+3 each) → GHI (+3 each: D→G, E→H, F→I).\nOption Check: Option (4) GHI is exact; GFS, GCA, and KOH do not follow consecutive alphabetical order."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nZEG XIN VMU TQB ?",
+        "options": [
+          "RFD",
+          "RFC",
+          "RUI",
+          "RYD"
+        ],
+        "explanation": "Core Concept: Solve multi-letter series by tracking the independent positional shift of each letter column (A=1 to Z=26).\nStep-by-Step Solution: 1st letter (−2): Z(26), X(24), V(22), T(20) → R(18). 2nd letter (+4): E(5), I(9), M(13), Q(17) → U(21). 3rd letter (+7 mod 26): G(7), N(14), U(21), B(2) → I(9). Combining gives RUI.\nOption Check: Option (3) RUI matches all three positions; RFD, RFC, and RYD fail the 2nd and 3rd letter shifts."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Complete the pattern: 1, 2, 5, 26, ?",
+        "options": [
+          "677",
+          "37",
+          "781",
+          "371"
+        ],
+        "explanation": "Core Concept: In rapid-growth number series, test the recursive square rule where each term equals (previous term)² + 1.\nStep-by-Step Solution: 1² + 1 = 2; 2² + 1 = 5; 5² + 1 = 26; next term = 26² + 1 = 676 + 1 = 677.\nOption Check: Option (1) 677 is exact; 37, 781, and 371 do not fit n² + 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the option that is similar to the following numbers: 29, 31, 47, 101",
+        "options": [
+          "11",
+          "103",
+          "147",
+          "196"
+        ],
+        "explanation": "Core Concept: Number-set similarity questions group numbers sharing a common mathematical property—here, prime numbers in ascending order.\nStep-by-Step Solution: 29, 31, 47, and 101 are all prime numbers. Notice 29 and 31 form a twin-prime pair; the next prime immediately following 101 is 103 (also forming a twin-prime pair).\nOption Check: Option (2) 103 is prime and continues the ascending set; 147 (= 3 × 49) and 196 (= 14²) are composite, while 11 breaks the ascending range."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement:\nThe government has decided to implement stricter regulations on industrial pollution to curb the growing environmental concerns.\nAssumptions:\nI. Industrial pollution is a significant cause of environmental degradation.\nII. Stricter regulations will reduce industrial pollution.\nIII. Environmental concerns are primarily related to industrial activities.",
+        "options": [
+          "Only I and II are implicit",
+          "Only I and III are implicit",
+          "All I, II, and III are implicit",
+          "Only I is implicit"
+        ],
+        "explanation": "Core Concept: An implicit assumption is an unstated premise that the author takes for granted when making a decision; avoid extreme words like 'primarily' unless stated.\nStep-by-Step Solution: Implementing stricter industrial pollution rules to curb environmental concerns assumes that (I) industrial pollution significantly causes degradation and (II) stricter rules will reduce it. Assumption (III) overreaches by claiming concerns are 'primarily' industrial.\nOption Check: Option (1) 'Only I and II are implicit' is logically sound; options including III fail because the statement does not exclude other pollution sources."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The position of how many letters will remain unchanged if each of the letters in the word COMFORT is arranged in alphabetical order?",
+        "options": [
+          "Two",
+          "Four",
+          "Three",
+          "Five"
+        ],
+        "explanation": "Core Concept: Compare each letter's original position in the word with its position after sorting all letters alphabetically.\nStep-by-Step Solution: Original word: C O M F O R T. Alphabetical order: C F M O O R T. Matching positions: 1st (C), 3rd (M), 5th (O), 6th (R), and 7th (T) — a total of 5 letters stay unchanged.\nOption Check: Option (4) Five matches the count of 5; Two, Three, and Four undercount the fixed positions."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Identify the similar address: Flat No. 12B, Building 7, Sector 15, Sohna Road, Gurgaon, Haryana - 122001",
+        "options": [
+          "Flat 12B, Bldg. 7, Sec-15, Sohna Rd., Gurugram, Haryana 122001",
+          "Flat No. 12B, Building 7, Sector 15, Sohna Road, Gurugram, Haryana — 122001",
+          "Flat No. 12B, Building 7, Sector 15, Sohna Road, Gurgaon, Haryana - 122021",
+          "Flat No. 12B, Building 7, Sector 15, Sohna Road, Gurgaon, Haryana - 122001"
+        ],
+        "explanation": "Core Concept: Address verification requires an exact character-by-character match of house/flat number, street, city spelling, and PIN code.\nStep-by-Step Solution: Target is 'Flat No. 12B, Building 7, Sector 15, Sohna Road, Gurgaon, Haryana - 122001'. Check city spelling ('Gurgaon') and PIN ('122001').\nOption Check: Option (4) is an exact match; (1) abbreviates terms and uses 'Gurugram', (2) uses 'Gurugram', and (3) alters the PIN to 122021."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "How many meaningful four-letter English words can be formed using the first, second, third, and fifth letters of the word \"SCHOOL\" (when counted from left to right), using each letter only once in each word?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "explanation": "Core Concept: Extract the specified positional letters from left to right and check how many valid English anagrams can be formed using each once.\nStep-by-Step Solution: In S(1)-C(2)-H(3)-O(4)-O(5)-L(6), the 1st, 2nd, 3rd, and 5th letters are S, C, H, O. Using each letter once forms exactly 1 standard English word: COSH (a heavy stick/bludgeon).\nOption Check: Option (1) '1' is correct; no other valid 4-letter English word can be formed from S, C, H, O."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In a row, Amit is 12th from the left and Sunil is 15th from the right. After they interchange their positions, Amit becomes 17th from\nthe left. What is the total number of persons in the row?",
+        "options": [
+          "30",
+          "29",
+          "31",
+          "32"
+        ],
+        "explanation": "Core Concept: When two people swap positions, Total = (New rank of Person 1 from one end) + (Original rank of Person 2 from the opposite end) − 1.\nStep-by-Step Solution: After interchanging, Amit takes Sunil's seat, which is 15th from the right and now 17th from the left. Total persons = 17 + 15 − 1 = 31.\nOption Check: Option (3) 31 is exact; 32 forgets to subtract 1 for double-counting the same seat."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, the second word is formed by applying a specific alphabetic coding pattern to the first word. Apply\nthe same pattern to the third word to determine the correct option from the given alternatives. CUT: BDTVSU :: TIP: ?",
+        "options": [
+          "UVHJOQ",
+          "SUHJOQ",
+          "USJHQO",
+          "SUJHOQ"
+        ],
+        "explanation": "Core Concept: In 1-to-2 letter expansion coding, each letter is commonly replaced by its immediate alphabetical neighbors (−1 and +1).\nStep-by-Step Solution: For CUT → BDTVSU: C→(B, D), U→(T, V), T→(S, U). Applying the same rule to TIP: T→(S, U), I→(H, J), P→(O, Q) gives SUHJOQ.\nOption Check: Option (2) SUHJOQ matches exactly; SUJHOQ swaps H and J, while the other options start with J."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, the second word is coded from the first using a consistent letter substitution pattern (e.g., reverse\nalphabet cipher, positional shift, etc.). Identify the logic in the first pair and apply the same to find the correct code for the third\nword.\nWRITE : JEVGR :: WRONG: ?",
+        "options": [
+          "JEBAT",
+          "JECAT",
+          "JEDAT",
+          "JEDAD"
+        ],
+        "explanation": "Core Concept: Check constant positional shifts across the alphabet; a +13 shift (ROT13) maps each half of the 26-letter alphabet onto the other.\nStep-by-Step Solution: WRITE (+13 mod 26): W(23)→J(10), R(18)→E(5), I(9)→V(22), T(20)→G(7), E(5)→R(18) = JEVGR. Applying +13 to WRONG: W→J, R→E, O(15)→B(2), N(14)→A(1), G(7)→T(20) = JEBAT.\nOption Check: Option (1) JEBAT is exact; JECAT, JEDAT, and JEDAD mis-shift the 3rd letter O."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Complete the series.\n1, 4, __, 16, 25",
+        "options": [
+          "8",
+          "6",
+          "9",
+          "12"
+        ],
+        "explanation": "Core Concept: Recognize perfect-square sequences of consecutive natural numbers: n² for n = 1, 2, 3, 4, 5.\nStep-by-Step Solution: 1 = 1², 4 = 2², missing term = 3² = 9, 16 = 4², 25 = 5².\nOption Check: Option (3) 9 completes the square series; 5, 8, and 12 are not perfect squares."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, a group of three numbers/symbols is given in each option. Identify the group that does NOT follow\nthe same pattern as the others.",
+        "options": [
+          "M1$ : N2# : O3@",
+          "P4% : Q5^ : R6&",
+          "S7* : T8( : U9)",
+          "V10_ : X11@ : Y13#"
+        ],
+        "explanation": "Core Concept: In alphanumeric odd-one-out sets, verify whether letters and numbers progress consecutively without gaps.\nStep-by-Step Solution: Groups (1) M1–N2–O3, (2) P4–Q5–R6, and (3) S7–T8–U9 each have consecutive letters (+1) and consecutive numbers (+1). In (4) V10–X11–Y13, letter W is skipped (V→X) and number 12 is skipped (11→13).\nOption Check: Option (4) breaks both the alphabetical and numerical continuity, making it the odd one out."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "How many diagonals does a hexagon have?",
+        "options": [
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "explanation": "Core Concept: The number of diagonals in an n-sided polygon is given by n(n − 3) ÷ 2.\nStep-by-Step Solution: A hexagon has n = 6 sides. Diagonals = 6 × (6 − 3) ÷ 2 = 6 × 3 ÷ 2 = 9.\nOption Check: Option (1) 9 is exact; 12, 15, and 18 overcount (18 is 6 × 3 without dividing by 2)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 5 @ 1 = 26, 3 @ 4 = 13, then 6 @ 2 = ?",
+        "options": [
+          "36",
+          "38",
+          "40",
+          "42"
+        ],
+        "explanation": "Core Concept: Decode custom symbol operators by testing simple polynomial relations between the two operands.\nStep-by-Step Solution: Test a @ b = a² + b: 5² + 1 = 26 and 3² + 4 = 13 (both match). Therefore, 6 @ 2 = 6² + 2 = 36 + 2 = 38.\nOption Check: Option (2) 38 matches the rule; 36 omits adding b, while 40 and 42 do not fit."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 'PHANTOM' is coded as 'KLSQZLN', then how is 'SPECTOR' coded?",
+        "options": [
+          "HFKXGLI",
+          "HGKXGQI",
+          "HTWFZLI",
+          "HGLXGQJ"
+        ],
+        "explanation": "Core Concept: Compare position-by-position letter shifts and opposite-letter pairs (sum = 27) between the given word and its code.\nStep-by-Step Solution: Comparing PHANTOM → KLSQZLN gives: Pos 1 (opposite: P↔K), Pos 2 (+4: H→L), Pos 3 (−8: A→S), Pos 4 (+3: N→Q), Pos 5 (+6: T→Z), Pos 6 (−3: O→L), Pos 7 (opposite: M↔N). Applying these to SPECTOR gives S↔H, P+4=T, E−8=W, C+3=F, T+6=Z, O−3=L, R↔I = HTWFZLI.\nOption Check: Option (3) HTWFZLI is exact; all other options fail positions 2–5."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If PEARL is coded as QFBQM, how is STONE coded?",
+        "options": [
+          "TUPOF",
+          "TUPMF",
+          "TUPND",
+          "TUPQD"
+        ],
+        "explanation": "Core Concept: Identify the positional shift for each letter in the sample pair before applying it to the target word.\nStep-by-Step Solution: PEARL → QFBQM uses (+1, +1, +1, −1, +1): P→Q, E→F, A→B, R→Q, L→M. Applying (+1, +1, +1, −1, +1) to STONE gives S→T, T→U, O→P, N→M, E→F = TUPMF.\nOption Check: Option (2) TUPMF is exact; TUPOF applies +1 to the 4th letter instead of −1."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A 40 L solution has salt and water in 3:5 ratio. How much water should be added to make ratio 3:7?",
+        "options": [
+          "10 L",
+          "12 L",
+          "14 L",
+          "16 L"
+        ],
+        "explanation": "Core Concept: When only water is added to a salt-water mixture, the quantity of salt remains constant.\nStep-by-Step Solution: In 40 L with salt:water = 3:5, total parts = 8 (1 part = 5 L), so salt = 15 L and water = 25 L. For the new ratio 3:7 with salt still 3 parts (15 L), water must be 7 × 5 = 35 L. Water to add = 35 − 25 = 10 L.\nOption Check: Option (1) 10 L matches; 12 L, 14 L, and 16 L exceed the required 2 extra parts."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 3 & 4 = 25 and 5 & 2 = 29, then find the value of 6 & 3 = ?",
+        "options": [
+          "35",
+          "55",
+          "45",
+          "65"
+        ],
+        "explanation": "Core Concept: Test the sum-of-squares operator a & b = a² + b² against the given equations.\nStep-by-Step Solution: 3² + 4² = 9 + 16 = 25; 5² + 2² = 25 + 4 = 29. Hence, 6 & 3 = 6² + 3² = 36 + 9 = 45.\nOption Check: Option (3) 45 is exact; 35, 55, and 65 do not equal 36 + 9."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Sohan introduces a man: “He is the only son of my mother’s only son.” How is the man related to Sohan?",
+        "options": [
+          "Brother",
+          "Son",
+          "Cousin",
+          "Uncle"
+        ],
+        "explanation": "Core Concept: Resolve pointing blood-relation clues backwards from the speaker ('my').\nStep-by-Step Solution: 'My mother's only son' refers to Sohan himself (treating Sohan as male). Therefore, 'the only son of Sohan' is Sohan's son.\nOption Check: Option (2) Son is directly correct; Brother, Cousin, and Uncle do not match the downward generational link."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "P's brother is Q. Q is the father of R. R is the sister of S. How is S related to P?",
+        "options": [
+          "Son",
+          "Nephew",
+          "Niece",
+          "Cannot be determined"
+        ],
+        "explanation": "Core Concept: A relationship like nephew vs. niece requires knowing the target person's gender.\nStep-by-Step Solution: Q is P's brother, and Q is the father of R. Since R is S's sister, S is also Q's child (hence P's brother's child). However, S's gender is never specified, so S could be either nephew or niece.\nOption Check: Option (4) 'Cannot be determined' is right; selecting Nephew or Niece assumes an unstated gender."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "After interchanging + & × and 6 & 10, which of the following equations will hold true?",
+        "options": [
+          "(6 + 3) × 10 = 36",
+          "(10 + 2) × 6 = 20",
+          "(6 + 5) × 10 = 50",
+          "(10 + 4) × 6 = 30"
+        ],
+        "explanation": "Core Concept: Swap both the specified signs (+ ↔ ×) and numbers (6 ↔ 10) simultaneously, then evaluate using BODMAS.\nStep-by-Step Solution: Testing Option (1): (6 + 3) × 10 becomes (10 × 3) + 6 = 30 + 6 = 36, which matches the RHS.\nOption Check: Option (1) holds true; after swapping, (2) gives (6×2)+10 = 22 ≠ 20, (3) gives (10×5)+6 = 56 ≠ 50, and (4) gives (6×4)+10 = 34 ≠ 30."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 'J' means '+', 'K' means '−', 'L' means '×', and 'M' means '÷', what is the value of the following expression?\n20 M 4 L 3 J 5 = ?",
+        "options": [
+          "20",
+          "40",
+          "35",
+          "25"
+        ],
+        "explanation": "Core Concept: Substitute each letter with its operator and evaluate strictly using BODMAS.\nStep-by-Step Solution: 20 M 4 L 3 J 5 = 20 ÷ 4 × 3 + 5 = 5 × 3 + 5 = 15 + 5 = 20.\nOption Check: Option (1) '20' is exact by BODMAS; 40, 35, and 25 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If + = ÷, − = ×, × = +, then 12 + 4 × 2 − 3 = ?",
+        "options": [
+          "8",
+          "9",
+          "4",
+          "10"
+        ],
+        "explanation": "Core Concept: Replace each operator according to the given code (+ → ÷, − → ×, × → +) and evaluate with BODMAS.\nStep-by-Step Solution: Expression 12 + 4 × 2 − 3 transforms into 12 ÷ 4 + 2 × 3. Applying BODMAS: (12 ÷ 4) + (2 × 3) = 3 + 6 = 9.\nOption Check: Option (2) 9 is exact; 8, 4, and 10 result from wrong operator substitution or order."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If the sum of 41 and 36 is multiplied by 9, what is the result?",
+        "options": [
+          "575",
+          "693",
+          "598",
+          "720"
+        ],
+        "explanation": "Core Concept: Translate the verbal arithmetic operation directly into an expression: (a + b) × c.\nStep-by-Step Solution: Sum of 41 and 36 = 41 + 36 = 77. Multiplying by 9: 77 × 9 = 693.\nOption Check: Option (2) 693 is exact; 575, 598, and 720 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following pairs is correctly matched with Ashokan pillar sites?",
+        "options": [
+          "Lauriya Nandangarh - Bihar",
+          "Sarnath - Gujarat",
+          "Sanchi - Odisha",
+          "Amaravati - Madhya Pradesh"
+        ],
+        "explanation": "Core Concept: Ashokan pillars are Mauryan monolithic stone monuments located across major ancient Indian centres.\nStep-by-Step Solution: Lauriya Nandangarh (with a lion capital and six pillar edicts) is located in West Champaran district, Bihar. By contrast, Sarnath is in Uttar Pradesh, Sanchi is in Madhya Pradesh, and Amaravati is in Andhra Pradesh.\nOption Check: Option (1) Lauriya Nandangarh – Bihar is the only correctly matched pair."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The word Kum in Nyokum festival symbolizes:",
+        "options": [
+          "Silence",
+          "Purity",
+          "Collectiveness",
+          "Sacrifice"
+        ],
+        "explanation": "Core Concept: Nyokum (Nyokum Yullo) is the premier agricultural harvest festival of the Nyishi tribe of Arunachal Pradesh.\nStep-by-Step Solution: The name combines two Nyishi words: 'Nyok' meaning land/earth and 'Kum' meaning collectiveness or togetherness—symbolizing unity of the community in praying for prosperity.\nOption Check: Option (3) Collectiveness is exact; Silence, Purity, and Sacrifice do not match the etymology of 'Kum'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Fill in the blanks:\nA raga that contains six notes is classified under the ___ jaati.",
+        "options": [
+          "Audav",
+          "Sampoorna",
+          "Shadav",
+          "Tishra"
+        ],
+        "explanation": "Core Concept: In Indian classical music, ragas are classified into three main jaatis based on the number of notes (swaras) used.\nStep-by-Step Solution: Audav jaati has 5 notes, Shadav jaati has 6 notes, and Sampoorna jaati has all 7 notes. Hence, a six-note raga belongs to the Shadav jaati.\nOption Check: Option (3) Shadav is correct; Audav (5 notes) and Sampoorna (7 notes) represent different note counts, while Tishra refers to a rhythmic subdivision (tala jati of 3)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements about cricket dismissals is correct?",
+        "options": [
+          "Hitting the ball twice deliberately results in dismissal.",
+          "‘Retired Out’ requires only umpire approval.",
+          "‘Obstructing the Field’ can occur accidentally.",
+          "‘Retired Out’ happens automatically without any approval."
+        ],
+        "explanation": "Core Concept: Under MCC Laws of Cricket (Law 34), a batter is out 'Hit the ball twice' if they wilfully strike the ball a second time, except solely to guard their wicket.\nStep-by-Step Solution: Deliberately hitting the ball twice results in dismissal. By contrast, 'Obstructing the Field' must be wilful (not accidental), and 'Retired Out' occurs when a batter leaves without the opposing captain's consent for reasons other than injury/illness.\nOption Check: Option (1) accurately states Law 34; options (2), (3), and (4) misstate cricket dismissal rules."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Who scored 10 goals for India in their 24-1 victory over the USA to secure a second consecutive Olympic gold medal in hockey?",
+        "options": [
+          "Dhyan Chand",
+          "Roop Singh",
+          "Balbir Singh Sr.",
+          "Leslie Claudius"
+        ],
+        "explanation": "Core Concept: At the 1932 Los Angeles Olympics, India defeated the USA 24–1 to clinch their second consecutive Olympic field hockey gold medal.\nStep-by-Step Solution: Roop Singh (younger brother of Dhyan Chand) scored 10 goals in that historic match, while Major Dhyan Chand scored 8 goals.\nOption Check: Option (2) Roop Singh is correct; Dhyan Chand scored 8, and Balbir Singh Sr. and Leslie Claudius played in post-1948 Olympics."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What initiative was launched in 2021 under India’s BRICS Presidency to boost cross-border startup collaboration and innovation?",
+        "options": [
+          "BRICS Innovation Pact",
+          "BRICS Startup Forum",
+          "BRICS SME Exchange",
+          "BRICS Economic Dialogue"
+        ],
+        "explanation": "Core Concept: During India's 2021 BRICS Presidency, India championed digital innovation and startup ecosystem cooperation among member nations.\nStep-by-Step Solution: India proposed and launched the 'BRICS Startup Forum' to share best practices and foster collaboration among investors, incubators, and entrepreneurs across BRICS nations.\nOption Check: Option (2) BRICS Startup Forum is the exact official initiative; the other three names are distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "computer-static-gk",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which statements about The Neeraj Chopra Story: The Man Who Made History are correct?\n1) It details Neeraj’s training, mindset, and challenges.\n2) It was written by his former Olympian coach.",
+        "options": [
+          "Only 1 is correct",
+          "Only 2 is correct",
+          "Both 1 and 2 are correct",
+          "Neither 1 nor 2 is correct"
+        ],
+        "explanation": "Core Concept: Verify both content and authorship of sports biographies in static GK questions.\nStep-by-Step Solution: 'The Neeraj Chopra Story: The Man Who Made History' chronicles Neeraj Chopra's training, mindset, and journey to Olympic gold (Statement 1 is true). However, it was written by sports journalist Norris Pritam, not by his former Olympian coach (Statement 2 is false).\nOption Check: Option (1) 'Only 1 is correct' accurately reflects the facts."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Natural levees are most commonly associated with which of the following environments?",
+        "options": [
+          "Arid deserts",
+          "Floodplains of large rivers",
+          "Glacial valleys",
+          "Coastal lagoons"
+        ],
+        "explanation": "Core Concept: Natural levees are fluvial depositional landforms built along riverbanks during repeated flooding.\nStep-by-Step Solution: When a large river overflows its banks onto a floodplain, water velocity drops immediately at the channel edge, depositing coarser silt and sand to form raised embankments called natural levees.\nOption Check: Option (2) 'Floodplains of large rivers' is exact; deserts, glacial valleys, and coastal lagoons form other landforms (dunes, moraines, spits)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements about the 2023 Intercontinental Cup final is correct?",
+        "options": [
+          "The final was held in Guwahati where India defeated Lebanon.",
+          "The final was held in Bhubaneswar where India defeated Lebanon.",
+          "The final was held in Imphal where India defeated Lebanon.",
+          "The final was held in Ahmedabad where India defeated Lebanon."
+        ],
+        "explanation": "Core Concept: The 2023 Intercontinental Cup was the third edition of the four-nation football tournament organized by the AIFF.\nStep-by-Step Solution: All matches, including the final on 18 June 2023, were played at Kalinga Stadium in Bhubaneswar, Odisha, where India beat Lebanon 2–0 to win the title.\nOption Check: Option (2) Bhubaneswar is correct; Guwahati, Imphal, and Ahmedabad did not host the 2023 final."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which recipient of the Padma Shri in 2025 is the first recognized artist in the traditional Tanglia weaving form of Gujarat?",
+        "options": [
+          "Lavjibhai Parmar",
+          "Shyam Bihari Agrawal",
+          "Gokul Chandra Das",
+          "Farooq Ahmad Mir"
+        ],
+        "explanation": "Core Concept: Padma Shri 2025 honoured traditional Indian craftspersons preserving endangered regional textile arts.\nStep-by-Step Solution: Lavjibhai Nagjibhai Parmar from Surendranagar, Gujarat received the Padma Shri 2025 for his pioneering role in preserving and popularizing the traditional 700-year-old Tangaliya (daana) dotted weaving craft.\nOption Check: Option (1) Lavjibhai Parmar is exact; Gokul Chandra Das (Dhak percussionist), Shyam Bihari Agrawal (painting), and Farooq Ahmad Mir (Kani shawl) belong to other art forms."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following is/are characteristic features of wind-eroded landforms in desert regions?\n1. Formation of mushroom-shaped rocks with a slender base and broad upper cap\n2. Development of flat-topped residual hills resembling table surfaces\n3. Emergence of rock remnants standing as isolated pedestals",
+        "options": [
+          "1 only",
+          "Both 1 and 2",
+          "Both 2 and 3",
+          "1, 2 and 3 all are correct"
+        ],
+        "explanation": "Core Concept: Aeolian (wind) erosion in arid deserts operates via abrasion and deflation, sculpting distinctive rock landforms.\nStep-by-Step Solution: Sand-laden wind erodes most intensely near the ground, creating (1) mushroom rocks (gara) with narrow bases and broad tops, (2) flat-topped residual hills (mesas/buttes), and (3) isolated rock pedestals.\nOption Check: Option (4) '1, 2 and 3 all are correct' covers every valid desert wind-erosion feature."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "When did India successfully complete the SpaDex docking operation?",
+        "options": [
+          "30th December 2024",
+          "1st January 2025",
+          "16th January 2025",
+          "26th January 2025"
+        ],
+        "explanation": "Core Concept: ISRO's SpaDeX (Space Docking Experiment) demonstrated India's indigenous autonomous spacecraft rendezvous and docking capability.\nStep-by-Step Solution: Launched on 30 December 2024 aboard PSLV-C60, the SDX01 (Chaser) and SDX02 (Target) satellites successfully completed docking on 16 January 2025, making India the fourth nation globally to achieve space docking.\nOption Check: Option (3) 16th January 2025 is the exact docking date; 30th December 2024 was the launch date."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which river valley is associated with coal deposits in the North-Eastern Plateau?",
+        "options": [
+          "Tapti Valley",
+          "Ganga Valley",
+          "Brahmaputra Valley",
+          "Damodar Valley"
+        ],
+        "explanation": "Core Concept: India's richest Gondwana bituminous coal reserves lie in the river valleys of the Chota Nagpur / North-Eastern Plateau.\nStep-by-Step Solution: The Damodar Valley (spanning Jharkhand and West Bengal) houses major coalfields such as Jharia, Raniganj, Bokaro, and Karanpura, earning it the title 'Ruhr of India'.\nOption Check: Option (4) Damodar Valley is correct; Tapti, Ganga, and Brahmaputra valleys are primarily alluvial/non-Gondwana basins."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Fill in the blanks:\nThe Parliament can create a new All-India Service by a resolution in the",
+        "options": [
+          "Rajya Sabha",
+          "Lok Sabha",
+          "State Assemblies",
+          "GST Council"
+        ],
+        "explanation": "Core Concept: Article 312 of the Indian Constitution grants a special federal power to the Rajya Sabha regarding All-India Services.\nStep-by-Step Solution: Parliament can create a new All-India Service (common to the Union and States) only if the Rajya Sabha first passes a resolution in the national interest by at least a two-thirds majority of members present and voting.\nOption Check: Option (1) Rajya Sabha is exact; Lok Sabha, State Assemblies, and GST Council cannot initiate this resolution."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following statements marked as Assertion (A) and Reason (R). Choose the correct option.\nAssertion (A): India is actively developing a Third Launch Pad (TLP) at the Satish Dhawan Space Centre (SDSC-SHAR).\nReason (R): The Third Launch Pad is specifically designed to significantly boost India's space launch frequency and accommodate\nlarger, next-generation launch vehicles like NGLV.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, and R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: Evaluate both the factual accuracy of Assertion (A) and Reason (R), and whether R directly explains why A is undertaken.\nStep-by-Step Solution: The Union Cabinet approved the Third Launch Pad (TLP) at SDSC-SHAR, Sriharikota (A is true). Its specific purpose is to increase launch cadence and support heavier next-generation rockets like NGLV and Gaganyaan missions (R is true and directly explains A).\nOption Check: Option (1) 'Both A and R are true, and R is the correct explanation of A' is accurate."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Arrange the following steps in the correct legislative process for the passage of a Money Bill in India:\nA) Introduction of Money Bill in Lok Sabha\nB) Passage in Lok Sabha\nC) Transmission to Rajya Sabha\nD) Presentation for President's assent",
+        "options": [
+          "A-B-C-D",
+          "A-C-B-D",
+          "B-C-A-D",
+          "C-B-A-D"
+        ],
+        "explanation": "Core Concept: Articles 109 and 110 lay down the mandatory legislative sequence for a Money Bill in Parliament.\nStep-by-Step Solution: A Money Bill must first be introduced only in the Lok Sabha (A), passed by the Lok Sabha (B), transmitted to the Rajya Sabha for recommendations within 14 days (C), and finally presented to the President for assent (D). Sequence: A-B-C-D.\nOption Check: Option (1) A-B-C-D follows the exact constitutional order; other sequences misplace introduction or passage."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which section of Bharatiya Nagarik Suraksha Samhita (BNSS) mandates video-recording of search and seizure operations?",
+        "options": [
+          "Section 50",
+          "Section 62",
+          "Section 105",
+          "Section 176"
+        ],
+        "explanation": "Core Concept: The Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 replaced the CrPC and introduced mandatory digital transparency in investigations.\nStep-by-Step Solution: Section 105 of the BNSS mandates audio-video recording (preferably via mobile phone or electronic device) of search and seizure operations, including preparation of the seizure list.\nOption Check: Option (3) Section 105 is exact; Section 50 deals with arrest intimation, Section 62 with arrest procedure, and Section 176 with investigation procedure."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which department launched ‘Dak Karmayogi’?",
+        "options": [
+          "MoCA",
+          "DoF",
+          "DoP",
+          "MoHUA"
+        ],
+        "explanation": "Core Concept: 'Dak Karmayogi' is an e-learning capacity-building portal built under the Mission Karmayogi vision.\nStep-by-Step Solution: It was launched by the Department of Posts (DoP), Ministry of Communications, to train nearly 4 lakh Gramin Dak Sevaks and postal department employees.\nOption Check: Option (3) DoP (Department of Posts) is exact; MoCA (Civil Aviation), DoF (Fisheries/Fertilizers), and MoHUA (Housing & Urban Affairs) are unrelated."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "According to the 2025 Energy Transition index, which of the following is a key priority for enhancing energy system flexibility and\nintegrating renewables?",
+        "options": [
+          "Expanding fossil fuel subsidies",
+          "Building more centralized coal-fired plants",
+          "Modernizing and digitalizing power grids and storage systems",
+          "Increasing oil imports for energy security"
+        ],
+        "explanation": "Core Concept: The World Economic Forum's Energy Transition Index (ETI) 2025 evaluates countries on system performance and readiness for clean energy.\nStep-by-Step Solution: Integrating intermittent renewable sources (solar and wind) reliably requires modernizing and digitalizing power grids alongside battery/energy storage systems to ensure flexibility.\nOption Check: Option (3) matches the ETI 2025 priority; fossil subsidies, coal plants, and higher oil imports run counter to energy transition goals."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The folk dance Dollu Kunitha, performed with large drums, belongs to which region?",
+        "options": [
+          "Andhra Pradesh",
+          "Telangana",
+          "Karnataka",
+          "Kerala"
+        ],
+        "explanation": "Core Concept: Dollu Kunitha is a vigorous traditional folk drum dance of southern India associated with the Kuruba community.\nStep-by-Step Solution: Performed to the beats of large hollow drums (dollu) tied around the waist in honour of Sri Beereshwara (Shiva), Dollu Kunitha is an iconic folk art of Karnataka.\nOption Check: Option (3) Karnataka is exact; Andhra Pradesh, Telangana, and Kerala have distinct folk dances (e.g., Kolattam, Perini, Theyyam)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What is the main goal of the 'Green Credit Programme’ launched in 2024?",
+        "options": [
+          "Promote fossil fuel use",
+          "Support monoculture farming",
+          "Encourage eco-restoration through credit incentives",
+          "Increase mining leases"
+        ],
+        "explanation": "Core Concept: The Green Credit Programme (GCP), notified by MoEFCC under the LiFE mission, creates a market-based mechanism for voluntary green actions.\nStep-by-Step Solution: Individuals, communities, and organizations earn tradable 'Green Credits' for positive environmental actions such as tree plantation on degraded land, water conservation, and eco-restoration.\nOption Check: Option (3) 'Encourage eco-restoration through credit incentives' accurately states its goal; fossil fuels, monoculture, and mining contradict it."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements about the fertilizer industry in India is/are correct?\n1. India is self-sufficient in potash-based fertilizers.\n2. Urea is the most commonly produced nitrogenous fertilizer.\n3. Fertilizer production increased after the Green Revolution.\n4. Gujarat and Kerala are minor contributors to fertilizer production.",
+        "options": [
+          "Only 1 and 3",
+          "Only 2 and 3",
+          "Only 2 and 4",
+          "Only 1,2 and 3"
+        ],
+        "explanation": "Core Concept: India's fertilizer sector is dominated by nitrogenous fertilizers (especially urea), while potash (K) is almost entirely imported.\nStep-by-Step Solution: Statement 1 is false (India lacks commercial potash reserves and imports ~100%). Statement 2 is true (urea is the most produced nitrogenous fertilizer). Statement 3 is true (Green Revolution HYV seeds sharply boosted fertilizer demand/output). Statement 4 is false (Gujarat is among India's largest fertilizer-producing states).\nOption Check: Option (2) 'Only 2 and 3' is correct; options containing 1 or 4 are eliminated."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Consider the following statements regarding carbon markets in India:\n1. Carbon credits can be generated by afforestation and renewable energy projects.\n2. India has launched a domestic voluntary carbon market.\n3. Carbon markets are monitored under the Income Tax Act, 1961.",
+        "options": [
+          "Only 1 and 2 are correct",
+          "Only 2 and 3 are correct",
+          "Only 1 and 3 are correct",
+          "All 1, 2 and 3 are correct"
+        ],
+        "explanation": "Core Concept: India's Carbon Credit Trading Scheme (CCTS) establishes a domestic carbon market framework under energy-conservation law.\nStep-by-Step Solution: Statement 1 is true (afforestation and renewable energy generate carbon credits). Statement 2 is true (India has notified a domestic carbon market including voluntary offset mechanisms). Statement 3 is false—carbon markets are regulated under the Energy Conservation Act, 2001 (amended 2022) via BEE, not the Income Tax Act, 1961.\nOption Check: Option (1) 'Only 1 and 2 are correct' is exact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What does the offering of green melons by girls during the Jawa festival symbolise in Jharkhand's tribal tradition?",
+        "options": [
+          "Wealth and long life",
+          "Rain and crop yield",
+          "Son and fertility",
+          "Marriage and devotion"
+        ],
+        "explanation": "Core Concept: The Jawa festival (celebrated alongside Karma in Jharkhand) is observed by unmarried tribal girls for fertility and household prosperity.\nStep-by-Step Solution: During the ritual, girls carry baskets of germinated grains (jawa) and offer green melons, which traditionally symbolize the wish for a son and fertility.\nOption Check: Option (3) 'Son and fertility' matches the traditional Jharkhand tribal symbolism."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Consider the following statements:\n1. Inter-State Council is a constitutional body under Article 263.\n2. Its recommendations are binding on the Union and States.\nWhich of the above statements is/are correct?",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: Article 263 of the Indian Constitution empowers the President to establish an Inter-State Council for Union–State coordination.\nStep-by-Step Solution: Statement 1 is true—the Inter-State Council is a constitutional body under Article 263 (established in 1990 on Sarkaria Commission's recommendation). Statement 2 is false—its role is purely advisory, and its recommendations are not legally binding.\nOption Check: Option (1) 'Only 1' is correct; Statement 2 incorrectly claims binding authority."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If B is 25% more than A, and C is 20% more than B, then what is A : C?",
+        "options": [
+          "3 : 2",
+          "2 : 3",
+          "5 : 4",
+          "4 : 5"
+        ],
+        "explanation": "Core Concept: Chain successive percentage increases by assigning a convenient base value (A = 100).\nStep-by-Step Solution: Let A = 100. Then B = 100 × 1.25 = 125, and C = 125 × 1.20 = 150. Therefore, A : C = 100 : 150 = 2 : 3.\nOption Check: Option (2) 2 : 3 is exact; 3 : 2 is the inverse ratio C : A."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A machine fills 0.375 liters of water every second. How much does it fill in 8 seconds?",
+        "options": [
+          "3.0 L",
+          "2.75 L",
+          "3.25 L",
+          "3.5 L"
+        ],
+        "explanation": "Core Concept: Total volume filled = Filling rate per second × Total time in seconds.\nStep-by-Step Solution: Note that 0.375 = 3/8. Water filled in 8 seconds = 0.375 × 8 = (3/8) × 8 = 3.0 L.\nOption Check: Option (1) 3.0 L is exact; 2.75 L, 3.25 L, and 3.5 L are off by ±0.25 to 0.5 L."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A rod is divided in the ratio 2/5 : 3/10 : 1/2. Total length = 6 m. Find the smallest piece.",
+        "options": [
+          "1.5 m",
+          "2.5 m",
+          "3.5 m",
+          "4.5 m"
+        ],
+        "explanation": "Core Concept: Convert fractional ratios to whole-number ratios by multiplying by the LCM of denominators, then find the smallest share.\nStep-by-Step Solution: Ratio = 2/5 : 3/10 : 1/2. Multiplying by LCM(5, 10, 2) = 10 gives 4 : 3 : 5. Total parts = 4 + 3 + 5 = 12. Smallest piece = (3/12) × 6 m = (1/4) × 6 m = 1.5 m.\nOption Check: Option (1) 1.5 m is exact; 2.5 m, 3.5 m, and 4.5 m exceed the smallest share."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A vendor mixes two types of coffee beans – one costing ₹120 per kg and the other costing ₹180 per kg, in the ratio 1 : 2. If he sells the mixed variety at ₹152 per kg, find his gain or loss percent.",
+        "options": [
+          "5% Gain",
+          "8% Loss",
+          "5% Loss",
+          "8% Gain"
+        ],
+        "explanation": "Core Concept: Compute the weighted average cost price (CP) of the mixture first, then compare with the selling price (SP).\nStep-by-Step Solution: Mixing ₹120/kg and ₹180/kg in 1 : 2 ratio gives CP = (1×120 + 2×180) ÷ 3 = 480 ÷ 3 = ₹160/kg. SP = ₹152/kg, so Loss = 160 − 152 = ₹8/kg. Loss % = (8 ÷ 160) × 100 = 5%.\nOption Check: Option (3) 5% Loss is exact; 5% Gain reverses profit and loss, and 8% options miscalculate the percentage."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A, B, and C invested ₹40,000, ₹60,000, and ₹1,00,000 respectively in a business. If the total profit at the end of the year is ₹40,000, what is A's share of the profit?",
+        "options": [
+          "₹12,200",
+          "₹8,000",
+          "₹12,000",
+          "₹9,000"
+        ],
+        "explanation": "Core Concept: For equal investment periods, profit is divided strictly in the ratio of capital invested.\nStep-by-Step Solution: Investment ratio A : B : C = 40,000 : 60,000 : 1,00,000 = 2 : 3 : 5 (total = 10 parts). A's share = (2/10) × ₹40,000 = ₹8,000.\nOption Check: Option (2) ₹8,000 is exact; ₹12,000 is B's share (3/10), while ₹9,000 and ₹12,200 do not match."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A and B share a rented field. A utilizes 20 horses for 5 months, while B uses 30 cows for 4 months and 45 sheep for 5 months. If 2 horses are equivalent to 5 cows, and 3 cows are equal to 9 sheep. What portion of the rent is A pay ?",
+        "options": [
+          "20/89",
+          "30/89",
+          "40/89",
+          "50/89"
+        ],
+        "explanation": "Core Concept: Convert all livestock into a single common unit (e.g., cows) and multiply by months grazed to find the rent-sharing ratio.\nStep-by-Step Solution: 2 horses = 5 cows ⇒ 1 horse = 2.5 cows; 3 cows = 9 sheep ⇒ 1 cow = 3 sheep. A's usage = (20 × 2.5 cows) × 5 months = 250 cow-months. B's usage = (30 × 4) + (45 ÷ 3 × 5) = 120 + 75 = 195 cow-months. A's share = 250 ÷ (250 + 195) = 250/445 = 50/89.\nOption Check: Option (4) 50/89 is exact; 20/89, 30/89, and 40/89 understate A's horse-to-cow equivalence."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A and B start a business. A invests 2 times more than B. After 8 months, A withdraws half of his capital, and B triples his capital. If the total profit after one year is ₹75,000, find the share of A.",
+        "options": [
+          "40,000",
+          "50,000",
+          "60,000",
+          "45,000"
+        ],
+        "explanation": "Core Concept: In time-varying partnerships, profit share is proportional to the sum of (Capital × Months) for each partner. '2 times more than B' means B + 2B = 3B.\nStep-by-Step Solution: Let B's initial capital = 1 unit, so A's = 3 units. Over 12 months: A's investment-months = 3×8 + 1.5×4 = 24 + 6 = 30. B's investment-months = 1×8 + 3×4 = 8 + 12 = 20. Ratio A : B = 30 : 20 = 3 : 2. A's share = (3/5) × ₹75,000 = ₹45,000.\nOption Check: Option (4) ₹45,000 is exact; ₹40,000, ₹50,000, and ₹60,000 do not match the 3 : 2 ratio."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The average salary of 24 employees is ₹40,000. The average salary of 8 senior staff is ₹60,000. What is the average salary for the other employees?",
+        "options": [
+          "30,000",
+          "40,000",
+          "50,000",
+          "60,000"
+        ],
+        "explanation": "Core Concept: Subtract the subgroup's total sum from the overall sum, then divide by the remaining count.\nStep-by-Step Solution: Total salary of 24 employees = 24 × ₹40,000 = ₹9,60,000. Total for 8 senior staff = 8 × ₹60,000 = ₹4,80,000. Remaining 16 employees' total = ₹9,60,000 − ₹4,80,000 = ₹4,80,000. Average = ₹4,80,000 ÷ 16 = ₹30,000.\nOption Check: Option (1) ₹30,000 is exact; the other values are too high to balance the ₹60,000 senior average down to ₹40,000."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A cricketer's average in 10 innings is 58. If his highest score is excluded, the average drops to 54. What is his highest score?",
+        "options": [
+          "93",
+          "92",
+          "94",
+          "95"
+        ],
+        "explanation": "Core Concept: An excluded observation equals (Original total − New total).\nStep-by-Step Solution: Total runs in 10 innings = 10 × 58 = 580. Total runs in the remaining 9 innings = 9 × 54 = 486. Highest score = 580 − 486 = 94.\nOption Check: Option (3) 94 is exact (also by shortcut: 58 + 9 × 4 = 94); 92, 93, and 95 are off by 1–2 runs."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "average",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Table - Scores in a Quiz Contest (out of 50)\nTeam Round1 Round2 Round 3\nA 42 38 40\nB 45 46 44\nWhich team had a higher average score?",
+        "options": [
+          "Team A",
+          "Team B",
+          "Team A and Team B are equal",
+          "It cannot be Determined"
+        ],
+        "explanation": "Core Concept: Compare the arithmetic mean (Sum of round scores ÷ 3) of both teams from the table.\nStep-by-Step Solution: Team A average = (42 + 38 + 40) ÷ 3 = 120 ÷ 3 = 40. Team B average = (45 + 46 + 44) ÷ 3 = 135 ÷ 3 = 45. Since 45 > 40, Team B had the higher average.\nOption Check: Option (2) Team B is clearly higher in every single round and overall."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": "images/ssc-cgl-2025-09-13-shift-3/q060.png",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A tank contains 3,500 milliliters of water. If its full capacity is 0.005 kiloliters, what percentage of the tank is empty?",
+        "options": [
+          "25%",
+          "30%",
+          "35%",
+          "40%"
+        ],
+        "explanation": "Core Concept: Convert both volumes to the same unit using 1 kiloliter = 1,000 liters = 1,000,000 milliliters.\nStep-by-Step Solution: Full capacity = 0.005 × 1,000,000 = 5,000 mL. Empty volume = 5,000 − 3,500 = 1,500 mL. Percentage empty = (1,500 ÷ 5,000) × 100 = 30%.\nOption Check: Option (2) 30% is exact; 70% is filled, so 25%, 35%, and 40% are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A stationery supplier ordered 8 boxes of premium pens and some boxes of standard pens. The price of premium pens per box was twice that of standard pens. When the order was delivered, the number of boxes of premium and standard pens had been accidentally interchanged. This increased the total bill by 25%. What was the ratio of the original number of boxes of premium pens to the original number of boxes of standard pens?",
+        "options": [
+          "2 : 1",
+          "1 : 3",
+          "1 : 2",
+          "3 : 1"
+        ],
+        "explanation": "Core Concept: Form an equation relating the original bill and the interchanged bill using the 25% increase factor (5/4).\nStep-by-Step Solution: Let standard box price = p, premium = 2p, and original standard boxes = x. Original bill = 8(2p) + xp = (16 + x)p. Interchanged bill = x(2p) + 8p = (2x + 8)p. Given 2x + 8 = 1.25(16 + x) ⇒ 2x + 8 = 20 + 1.25x ⇒ 0.75x = 12 ⇒ x = 16. Ratio (premium : standard) = 8 : 16 = 1 : 2.\nOption Check: Option (3) 1 : 2 is exact; 2 : 1, 1 : 3, and 3 : 1 do not yield a 25% bill increase."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A principal of ₹1,00,000 is invested at 10% per annum compound interest, compounded annually. After how many years will the amount grow to ₹1,33,100?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "explanation": "Core Concept: Under annual compounding, A = P(1 + r/100)ⁿ.\nStep-by-Step Solution: 1,33,100 = 1,00,000 × (1.1)ⁿ ⇒ (1.1)ⁿ = 1.331. Since 11³ = 1,331, (1.1)³ = 1.331, giving n = 3 years.\nOption Check: Option (1) 3 years is exact; 4 or 5 years would exceed ₹1,46,410."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A shopkeeper made a loss of ₹125 on an article. If the loss percentage was 5%, what was the cost price of the article (in ₹)?",
+        "options": [
+          "₹2100",
+          "₹2000",
+          "₹2500",
+          "₹1500"
+        ],
+        "explanation": "Core Concept: Loss % = (Loss ÷ Cost Price) × 100, so CP = (Loss × 100) ÷ Loss %.\nStep-by-Step Solution: 5% of CP = ₹125 ⇒ CP = (125 × 100) ÷ 5 = 125 × 20 = ₹2,500.\nOption Check: Option (3) ₹2,500 is exact; 5% of ₹2,100, ₹2,000, or ₹1,500 equals ₹105, ₹100, or ₹75 respectively."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A bookseller sells a novel for ₹Y and makes a loss of 10%. To clear old stock, he decides to mark the novel at ₹0.8Y. He then allows a further discount of 5% on this marked price. What will be the percentage loss that he will incur on this clearance sale?",
+        "options": [
+          "2.5%",
+          "57.5%",
+          "66.67%",
+          "31.59%"
+        ],
+        "explanation": "Core Concept: Express both Cost Price (CP) and clearance Selling Price (SP) in terms of Y to compute percentage loss.\nStep-by-Step Solution: Selling at ₹Y gives 10% loss, so 0.9 × CP = Y ⇒ CP = Y ÷ 0.9 ≈ 1.111Y. Clearance SP = 0.8Y × (1 − 0.05) = 0.76Y. Loss % = [(1.111Y − 0.76Y) ÷ 1.111Y] × 100 ≈ 31.59% (exact: 31.6%).\nOption Check: Option (4) 31.59% matches directly; 2.5%, 56.67%, and 57.5% are far off."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "An article is marked at ₹800. A shop owner allows a discount of 12% and still gains 8%. What is the approximate cost price of the article?",
+        "options": [
+          "₹640",
+          "₹652",
+          "₹660",
+          "₹680"
+        ],
+        "explanation": "Core Concept: Selling Price = MP × (1 − d/100) = CP × (1 + p/100), so CP = MP × (100 − d) ÷ (100 + p).\nStep-by-Step Solution: SP = ₹800 × 0.88 = ₹704. Since gain is 8%, CP = 704 ÷ 1.08 = ₹651.85 ≈ ₹652.\nOption Check: Option (2) ₹652 is the closest integer; ₹640, ₹660, and ₹680 do not satisfy 1.08 × CP = 704."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A furniture manufacturer sells a dining table set to a showroom at a 25% discount on the marked price, but adds a 10% handling fee on the discounted price. The showroom then sells the set for ₹4500 more than what they paid, thereby earning a profit of 30%. At what price had the manufacturer marked the dining table set?",
+        "options": [
+          "₹19,254.62",
+          "₹18,181.82",
+          "₹20,654.67",
+          "₹22,546.68"
+        ],
+        "explanation": "Core Concept: Work backward from the showroom's profit (30% = ₹4,500) to find the showroom's purchase price, then undo the 10% fee and 25% discount.\nStep-by-Step Solution: Showroom's CP = ₹4,500 ÷ 0.30 = ₹15,000. Also, Showroom's CP = MP × 0.75 × 1.10 = 0.825 × MP. Therefore, MP = 15,000 ÷ 0.825 = ₹18,181.82.\nOption Check: Option (2) ₹18,181.82 is exact; the other options yield showroom costs above ₹15,800."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Two types of sugar, one costing ₹45/kg and another costing ₹60/kg, are mixed with a third variety in the ratio 1:2:3. If the mixture is worth ₹55/kg, what is the price of the third variety of sugar per kg?",
+        "options": [
+          "₹55.00",
+          "₹57.50",
+          "₹60.00",
+          "₹62.50"
+        ],
+        "explanation": "Core Concept: Weighted average price = (w₁p₁ + w₂p₂ + w₃p₃) ÷ (w₁ + w₂ + w₃).\nStep-by-Step Solution: Let the third variety cost ₹x/kg. (1×45 + 2×60 + 3x) ÷ (1 + 2 + 3) = 55 ⇒ 45 + 120 + 3x = 330 ⇒ 3x = 165 ⇒ x = ₹55.00.\nOption Check: Option (1) ₹55.00 is exact; notice the first two parts already average (45 + 120)/3 = ₹55, so the third must also be ₹55."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A person invested ₹18,000 in two schemes — Scheme X at 15% p.a. and Scheme Y at 10% p.a., both under simple interest. After 1 year, the total interest from both schemes was ₹2,160. How much was invested in Scheme X?",
+        "options": [
+          "₹6,000",
+          "₹7,000",
+          "₹7,200",
+          "₹6,200"
+        ],
+        "explanation": "Core Concept: Split the principal P into x and (P − x) and equate the sum of 1-year simple interests to the total interest.\nStep-by-Step Solution: Let ₹x be invested in Scheme X (15%) and ₹(18,000 − x) in Scheme Y (10%). Then 0.15x + 0.10(18,000 − x) = 2,160 ⇒ 0.05x + 1,800 = 2,160 ⇒ 0.05x = 360 ⇒ x = ₹7,200.\nOption Check: Option (3) ₹7,200 is exact (15% of 7,200 = 1,080; 10% of 10,800 = 1,080; sum = ₹2,160)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A cone and a hemisphere have the same volume and base radius. Find the ratio of the height of the cone to its radius.",
+        "options": [
+          "2 : 1",
+          "3 : 1",
+          "5 : 1",
+          "6 : 1"
+        ],
+        "explanation": "Core Concept: Equate the volume of a cone, (1/3)πr²h, to the volume of a hemisphere, (2/3)πr³.\nStep-by-Step Solution: (1/3)πr²h = (2/3)πr³. Dividing both sides by (1/3)πr² gives h = 2r, so h : r = 2 : 1.\nOption Check: Option (1) 2 : 1 is exact; 3 : 1, 5 : 1, and 6 : 1 do not satisfy equal volumes."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Two circular ponds have circumferences in the ratio 3:5. If the smaller pond has an area of 150 m², what is the approximate area of the larger pond?",
+        "options": [
+          "417 m²",
+          "528 m²",
+          "450 m²",
+          "438 m²"
+        ],
+        "explanation": "Core Concept: For similar circles, circumference ratio equals radius ratio (r₁ : r₂), and area ratio equals the square of the radius ratio (r₁² : r₂²).\nStep-by-Step Solution: Circumference ratio = 3 : 5 ⇒ Area ratio = 3² : 5² = 9 : 25. Larger pond area = 150 × (25 ÷ 9) = 3,750 ÷ 9 = 416.67 ≈ 417 m².\nOption Check: Option (1) 417 m² is the closest integer; 438, 450, and 528 m² are inaccurate."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If the base of a prism is a regular hexagon of side 6 cm and the height is 10 cm, what is its volume?",
+        "options": [
+          "550√2 cm³",
+          "500√6 cm³",
+          "480√3 cm³",
+          "540√3 cm³"
+        ],
+        "explanation": "Core Concept: Volume of a prism = Base Area × Height. Area of a regular hexagon of side a = (3√3 ÷ 2) × a².\nStep-by-Step Solution: Base area = (3√3 ÷ 2) × 6² = (3√3 ÷ 2) × 36 = 54√3 cm². Volume = 54√3 × 10 = 540√3 cm³.\nOption Check: Option (4) 540√3 cm³ is exact; 480√3, 500√6, and 550√2 do not match 54√3 × 10."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Three concentric circles are designed as part of a target practice board. Their diameters form an arithmetic progression. If the smallest circle has a circumference of 6π cm and the largest circle has a circumference of 14π cm, what is the circumference of the middle circle?",
+        "options": [
+          "8π cm",
+          "10π cm",
+          "12π cm",
+          "11π cm"
+        ],
+        "explanation": "Core Concept: Since circumference C = πd is directly proportional to diameter d, diameters in Arithmetic Progression (AP) imply circumferences are also in AP.\nStep-by-Step Solution: For three terms in AP, the middle term is the average of the first and last terms: C₂ = (6π + 14π) ÷ 2 = 20π ÷ 2 = 10π cm.\nOption Check: Option (2) 10π cm is exact; 8π, 11π, and 12π are not the midpoint of 6π and 14π."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A solid cylinder radius 5 cm is drilled by four cylindrical holes each radius 1 cm length equal to the full height. Volume removed is approximately what percent?",
+        "options": [
+          "16%",
+          "20%",
+          "32%",
+          "48%"
+        ],
+        "explanation": "Core Concept: Since the holes run the full height h of the cylinder, the volume percentage removed equals the cross-sectional area percentage removed.\nStep-by-Step Solution: Cylinder volume = π(5²)h = 25πh. Volume of 4 holes (r = 1 cm each) = 4 × π(1²)h = 4πh. Percentage removed = (4πh ÷ 25πh) × 100 = 16%.\nOption Check: Option (1) 16% is exact; 20%, 32%, and 48% miscalculate 4/25."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sector has a central angle of 135° and a radius of 8 cm. Another sector of the same circle has a central angle of 3π/4 radians. What is the ratio of the area of the first sector to the area of the second sector?",
+        "options": [
+          "1 : 1",
+          "3 : 4",
+          "2 : 3",
+          "5 : 6"
+        ],
+        "explanation": "Core Concept: For sectors of the same circle, the ratio of their areas equals the ratio of their central angles (converted to the same unit: π radians = 180°).\nStep-by-Step Solution: Convert 3π/4 radians to degrees: (3/4) × 180° = 135°. Both sectors have identical radius (8 cm) and central angle (135°), so Area₁ : Area₂ = 135° : 135° = 1 : 1.\nOption Check: Option (1) 1 : 1 is exact; 3 : 4, 2 : 3, and 5 : 6 represent unequal angles."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: DELETERIOUS",
+        "options": [
+          "Harmful",
+          "Useful",
+          "Comforting",
+          "Helpful"
+        ],
+        "explanation": "Core Concept: Identify the closest meaning (synonym) of the adjective 'deleterious'.\nStep-by-Step Solution: 'Deleterious' means causing physical, mental, or environmental harm or damage (e.g., deleterious effects of smoking).\nOption Check: Option (1) Harmful is the exact synonym; Useful, Comforting, and Helpful are antonyms."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Cacophony",
+        "options": [
+          "Noise",
+          "Harmony",
+          "Dissonance",
+          "Clamor"
+        ],
+        "explanation": "Core Concept: Identify the opposite meaning (antonym) of 'cacophony' (from Greek kakos = bad + phone = sound).\nStep-by-Step Solution: 'Cacophony' means a harsh, discordant mixture of loud sounds. Its direct opposite is 'harmony' (a pleasing, balanced combination of sounds).\nOption Check: Option (2) Harmony is the exact antonym; Noise, Dissonance, and Clamor are synonyms of cacophony."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nShow the white feather",
+        "options": [
+          "To act cowardly",
+          "To signal for help",
+          "To display courage",
+          "To admit defeat gracefully"
+        ],
+        "explanation": "Core Concept: 'Show the white feather' is a classic English idiom historically linked to cockfighting (white tail feathers signified inferior/timid breeding).\nStep-by-Step Solution: Idiomatically, to 'show the white feather' means to display fear or behave in a cowardly manner.\nOption Check: Option (1) 'To act cowardly' is exact; displaying courage is the opposite, and signalling for help or admitting defeat gracefully miss the core sense of cowardice."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Subterfuge",
+        "options": [
+          "Chicanery",
+          "Candor",
+          "Trickery",
+          "Deception"
+        ],
+        "explanation": "Core Concept: Identify the antonym of 'subterfuge', which denotes deceit or a cunning scheme used to achieve a goal.\nStep-by-Step Solution: The opposite of deceit and concealment is 'candor' (openness, frankness, and honesty).\nOption Check: Option (2) Candor is the correct antonym; Chicanery, Trickery, and Deception are all direct synonyms of subterfuge."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Spot the correct spelling of plant-based pollution cleanup.",
+        "options": [
+          "Phytoremediation",
+          "Phytoremydiation",
+          "Phytoremidiation",
+          "Phytremediation"
+        ],
+        "explanation": "Core Concept: Break scientific compound words into their Greek/Latin roots to verify exact spelling.\nStep-by-Step Solution: 'Phyto-' (plant) + 'remediation' (remedy/cleanup) = 'Phytoremediation'—the use of plants to remove or neutralize environmental pollutants.\nOption Check: Option (1) Phytoremediation is correctly spelled; (2) uses 'my', (3) uses 'mi', and (4) drops the 'o' in 'phyto'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A professional who prepares maps’.",
+        "options": [
+          "Topographer",
+          "Cartographer",
+          "Geodesist",
+          "Archivist"
+        ],
+        "explanation": "Core Concept: Match the profession to its precise root-based one-word term ('carto-' = map + '-grapher' = writer/drawer).\nStep-by-Step Solution: A professional who designs and prepares maps is called a 'Cartographer'.\nOption Check: Option (2) Cartographer is exact; Topographer studies surface relief/features, Geodesist measures Earth's shape/gravity, and Archivist manages historical records."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nEach of the datasets __ been anonymized before release.",
+        "options": [
+          "have",
+          "has",
+          "are",
+          "were"
+        ],
+        "explanation": "Core Concept: The distributive structure 'Each of + plural noun' always takes a singular verb.\nStep-by-Step Solution: Here, the subject is 'Each' (singular), followed by 'been anonymized' (present perfect passive), which requires the singular auxiliary 'has'.\nOption Check: Option (2) 'has' is grammatically correct; 'have' is plural, and 'are'/'were' cannot precede 'been' in this passive perfect form."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe curator opted ___ displaying the artifact due to preservation concerns.",
+        "options": [
+          "against",
+          "for",
+          "on",
+          "with"
+        ],
+        "explanation": "Core Concept: Choose the correct phrasal preposition with 'opt' based on sentence context: 'opt for' (choose) vs. 'opt against' (decide not to do).\nStep-by-Step Solution: Because of 'preservation concerns', the curator decided NOT to display the artifact, requiring 'opted against displaying'.\nOption Check: Option (1) 'against' fits both grammar and meaning; 'for' reverses the logic, and 'on'/'with' do not collocate with 'opt'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nNeither the editor nor the contributors ___ willing to accept the changes unconditionally.",
+        "options": [
+          "was",
+          "were",
+          "has been",
+          "is"
+        ],
+        "explanation": "Core Concept: Under the Rule of Proximity for 'Neither...nor', the verb agrees in number with the subject closer to it.\nStep-by-Step Solution: In 'Neither the editor nor the contributors ___ willing...', the nearer subject 'contributors' is plural, so a plural verb ('were') is required.\nOption Check: Option (2) 'were' is the only plural verb; 'was', 'has been', and 'is' are all singular."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThat none of the representatives found the proposal viable (1)/ is less surprising than the fact (2)/ that neither the chairperson nor\nthe legal counsel (3)/ were briefed beforehand. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: When two singular subjects are joined by 'neither...nor', they take a singular verb.\nStep-by-Step Solution: In part (3)–(4), both 'the chairperson' and 'the legal counsel' are singular. Therefore, part (4) should read 'was briefed beforehand' instead of 'were briefed beforehand'.\nOption Check: Option (4) correctly identifies the verb agreement error in segment (4); segments (1)–(3) are error-free."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nNeither the projection of growth nor the estimation of deficit trends (1)/ appear to have accounted for the liquidity constraints (2)/\nthat small-scale enterprises face (3)/ during cyclical downturns in demand. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: With 'Neither...nor', match the verb to the head noun of the nearer subject—not the plural object of a prepositional phrase.\nStep-by-Step Solution: The nearer subject is 'the estimation of deficit trends', whose head noun is singular ('estimation'). Thus, 'appear' in part (2) must be singular 'appears'.\nOption Check: Option (2) pinpoints the subject-verb error ('appear' → 'appears'); parts (1), (3), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nWill the authorities enforce the revised ordinance promptly?",
+        "options": [
+          "Will the revised ordinance be enforced promptly by the authorities?",
+          "Will the revised ordinance being enforced promptly by the authorities?",
+          "Will the revised ordinance have been enforced promptly by the authorities?",
+          "Will the revised ordinance enforced promptly by the authorities?"
+        ],
+        "explanation": "Core Concept: Interrogative Simple Future Active ('Will + S + V1 + O?') converts to Passive as 'Will + O + be + V3 + by + S?'.\nStep-by-Step Solution: Object = 'the revised ordinance', V3 = 'enforced', Subject = 'the authorities'. Result: 'Will the revised ordinance be enforced promptly by the authorities?'\nOption Check: Option (1) follows the exact structure; (2) misuses 'being', (3) shifts tense to future perfect ('have been'), and (4) omits 'be'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe guards stood in pike formation along the causeway.",
+        "options": [
+          "The angler pulled a large pike from the icy lake.",
+          "The rebel was punished by being placed on the pike.",
+          "The infantry pike split the enemy’s front line.",
+          "The pike gleamed beside the veteran's armor."
+        ],
+        "explanation": "Core Concept: A homonym shares the exact same spelling and pronunciation as another word but has an unrelated meaning.\nStep-by-Step Solution: In the given sentence ('pike formation'), 'pike' means a long-shafted infantry spear. In Option (1) ('pulled a large pike from the icy lake'), 'pike' refers to a large freshwater fish—a true homonym.\nOption Check: Option (1) uses the unrelated 'fish' meaning; options (2), (3), and (4) all reuse the 'spear/weapon' meaning."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe package will have been delivered by the courier before 5 PM.",
+        "options": [
+          "The courier will deliver the package before 5 PM.",
+          "The courier had delivered the package before 5 PM.",
+          "The courier has delivered the package before 5 PM.",
+          "The courier will have delivered the package before 5 PM."
+        ],
+        "explanation": "Core Concept: Future Perfect Passive ('O + will have been + V3 + by + S') converts to Active as 'S + will have + V3 + O'.\nStep-by-Step Solution: Move 'the courier' to subject position and change 'will have been delivered' to 'will have delivered': 'The courier will have delivered the package before 5 PM.'\nOption Check: Option (4) preserves Future Perfect tense; (1) Simple Future, (2) Past Perfect, and (3) Present Perfect alter the tense."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s COVID-19 vaccination campaign, while monumental in scale and intent, was fraught with complex logistical, social, and\npolitical challenges. As the world’s second-most populous country, India faced the daunting task of inoculating over a billion people\namid fluctuating supply chains, vaccine hesitancy, and infrastructural disparities. The initial rollout was hampered by inequitable\ndistribution, with urban centers receiving a disproportionately higher number of doses compared to rural hinterlands. This imbalance\nstemmed not only from administrative centralization but also from the lack of cold-chain infrastructure in remote regions, where\npower outages and storage limitations rendered vaccine transport perilous. Simultaneously, vaccine skepticism—fueled by\nmisinformation on social media and cultural misconceptions—undermined public trust. Rumors suggesting adverse effects or\npopulation control agendas percolated across digital platforms, particularly in vernacular languages, exacerbating resistance among\nvulnerable populations. While the introduction of CoWIN, a digital registration platform, was a significant innovation, it inadvertently\nmarginalized large segments of the population unfamiliar with smartphones or digital literacy. The digital divide thus intersected with\npublic health, reinforcing pre-existing socioeconomic inequalities. Despite these obstacles, India managed to recalibrate its strategy.\nThe decentralization of vaccine procurement to states, the engagement of local influencers and religious leaders, and the use of\nmobile vaccination units gradually improved outreach. Furthermore, indigenous vaccine production—particularly Covishield and\nCovaxin—allowed India to reduce dependence on global supply chains and even undertake vaccine diplomacy under the “Vaccine\nMaitri” initiative. The COVID vaccination drive in India stands as a testament to the nation’s capacity for mass mobilization under\ncrisis. Yet, it also reveals the critical interplay between public trust, infrastructural resilience, and inclusive policy design—elements\nessential for future public health interventions in a digitally stratified society.\nWhat was a significant unintended consequence of the CoWIN platform?",
+        "options": [
+          "It slowed down rural internet speed",
+          "It led to underreporting of vaccine data",
+          "It excluded digitally illiterate citizens",
+          "It exposed user data to hackers"
+        ],
+        "explanation": "Core Concept: Locate the exact passage sentence discussing the CoWIN platform to identify its stated unintended consequence.\nStep-by-Step Solution: The passage states that CoWIN 'inadvertently marginalized large segments of the population unfamiliar with smartphones or digital literacy.'\nOption Check: Option (3) 'It excluded digitally illiterate citizens' directly paraphrases this line; internet speed, underreporting, and hacking are never mentioned."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s COVID-19 vaccination campaign, while monumental in scale and intent, was fraught with complex logistical, social, and\npolitical challenges. As the world’s second-most populous country, India faced the daunting task of inoculating over a billion people\namid fluctuating supply chains, vaccine hesitancy, and infrastructural disparities. The initial rollout was hampered by inequitable\ndistribution, with urban centers receiving a disproportionately higher number of doses compared to rural hinterlands. This imbalance\nstemmed not only from administrative centralization but also from the lack of cold-chain infrastructure in remote regions, where\npower outages and storage limitations rendered vaccine transport perilous. Simultaneously, vaccine skepticism—fueled by\nmisinformation on social media and cultural misconceptions—undermined public trust. Rumors suggesting adverse effects or\npopulation control agendas percolated across digital platforms, particularly in vernacular languages, exacerbating resistance among\nvulnerable populations. While the introduction of CoWIN, a digital registration platform, was a significant innovation, it inadvertently\nmarginalized large segments of the population unfamiliar with smartphones or digital literacy. The digital divide thus intersected with\npublic health, reinforcing pre-existing socioeconomic inequalities. Despite these obstacles, India managed to recalibrate its strategy.\nThe decentralization of vaccine procurement to states, the engagement of local influencers and religious leaders, and the use of\nmobile vaccination units gradually improved outreach. Furthermore, indigenous vaccine production—particularly Covishield and\nCovaxin—allowed India to reduce dependence on global supply chains and even undertake vaccine diplomacy under the “Vaccine\nMaitri” initiative. The COVID vaccination drive in India stands as a testament to the nation’s capacity for mass mobilization under\ncrisis. Yet, it also reveals the critical interplay between public trust, infrastructural resilience, and inclusive policy design—elements\nessential for future public health interventions in a digitally stratified society.\nWhy was vaccine distribution initially skewed in India?",
+        "options": [
+          "Excess production of urban vaccines",
+          "International supply was unreliable",
+          "Rural people refused vaccines",
+          "Urban areas received more due to centralization and logistics"
+        ],
+        "explanation": "Core Concept: Identify the direct cause-and-effect statement in the passage explaining initial urban–rural distribution imbalance.\nStep-by-Step Solution: The passage explains that urban centers got disproportionately more doses because of 'administrative centralization' and 'the lack of cold-chain infrastructure in remote regions' (logistics).\nOption Check: Option (4) captures both centralization and logistics; options (1)–(3) distort or contradict the passage."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s COVID-19 vaccination campaign, while monumental in scale and intent, was fraught with complex logistical, social, and\npolitical challenges. As the world’s second-most populous country, India faced the daunting task of inoculating over a billion people\namid fluctuating supply chains, vaccine hesitancy, and infrastructural disparities. The initial rollout was hampered by inequitable\ndistribution, with urban centers receiving a disproportionately higher number of doses compared to rural hinterlands. This imbalance\nstemmed not only from administrative centralization but also from the lack of cold-chain infrastructure in remote regions, where\npower outages and storage limitations rendered vaccine transport perilous. Simultaneously, vaccine skepticism—fueled by\nmisinformation on social media and cultural misconceptions—undermined public trust. Rumors suggesting adverse effects or\npopulation control agendas percolated across digital platforms, particularly in vernacular languages, exacerbating resistance among\nvulnerable populations. While the introduction of CoWIN, a digital registration platform, was a significant innovation, it inadvertently\nmarginalized large segments of the population unfamiliar with smartphones or digital literacy. The digital divide thus intersected with\npublic health, reinforcing pre-existing socioeconomic inequalities. Despite these obstacles, India managed to recalibrate its strategy.\nThe decentralization of vaccine procurement to states, the engagement of local influencers and religious leaders, and the use of\nmobile vaccination units gradually improved outreach. Furthermore, indigenous vaccine production—particularly Covishield and\nCovaxin—allowed India to reduce dependence on global supply chains and even undertake vaccine diplomacy under the “Vaccine\nMaitri” initiative. The COVID vaccination drive in India stands as a testament to the nation’s capacity for mass mobilization under\ncrisis. Yet, it also reveals the critical interplay between public trust, infrastructural resilience, and inclusive policy design—elements\nessential for future public health interventions in a digitally stratified society.\nWhat strategy was used to counter misinformation and hesitancy?",
+        "options": [
+          "National censorship of social media",
+          "Use of local influencers and mobile units",
+          "Importing foreign vaccines only",
+          "Restricting rural media access"
+        ],
+        "explanation": "Core Concept: Scan the recalibration section of the passage for specific outreach measures used to overcome hesitancy.\nStep-by-Step Solution: The passage explicitly lists 'the engagement of local influencers and religious leaders, and the use of mobile vaccination units' as measures that improved outreach.\nOption Check: Option (2) 'Use of local influencers and mobile units' matches verbatim; censorship, foreign-only imports, and media restrictions are not mentioned."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s COVID-19 vaccination campaign, while monumental in scale and intent, was fraught with complex logistical, social, and\npolitical challenges. As the world’s second-most populous country, India faced the daunting task of inoculating over a billion people\namid fluctuating supply chains, vaccine hesitancy, and infrastructural disparities. The initial rollout was hampered by inequitable\ndistribution, with urban centers receiving a disproportionately higher number of doses compared to rural hinterlands. This imbalance\nstemmed not only from administrative centralization but also from the lack of cold-chain infrastructure in remote regions, where\npower outages and storage limitations rendered vaccine transport perilous. Simultaneously, vaccine skepticism—fueled by\nmisinformation on social media and cultural misconceptions—undermined public trust. Rumors suggesting adverse effects or\npopulation control agendas percolated across digital platforms, particularly in vernacular languages, exacerbating resistance among\nvulnerable populations. While the introduction of CoWIN, a digital registration platform, was a significant innovation, it inadvertently\nmarginalized large segments of the population unfamiliar with smartphones or digital literacy. The digital divide thus intersected with\npublic health, reinforcing pre-existing socioeconomic inequalities. Despite these obstacles, India managed to recalibrate its strategy.\nThe decentralization of vaccine procurement to states, the engagement of local influencers and religious leaders, and the use of\nmobile vaccination units gradually improved outreach. Furthermore, indigenous vaccine production—particularly Covishield and\nCovaxin—allowed India to reduce dependence on global supply chains and even undertake vaccine diplomacy under the “Vaccine\nMaitri” initiative. The COVID vaccination drive in India stands as a testament to the nation’s capacity for mass mobilization under\ncrisis. Yet, it also reveals the critical interplay between public trust, infrastructural resilience, and inclusive policy design—elements\nessential for future public health interventions in a digitally stratified society.\nWhich phrase best summarizes the core theme of the passage?",
+        "options": [
+          "The success of India’s pharma exports",
+          "The risks of vaccine side effects",
+          "India’s vaccination strategy under crisis",
+          "Public health and digital inequality interplay"
+        ],
+        "explanation": "Core Concept: Determine the overarching central theme by examining both the body focus and the concluding thesis sentence.\nStep-by-Step Solution: The passage traces how the digital divide intersected with public health and concludes on the critical interplay of public trust, infrastructure, and inclusive policy 'in a digitally stratified society.'\nOption Check: Option (4) 'Public health and digital inequality interplay' captures this core analytical thesis; (1) and (2) are narrow details, and (3) misses the digital-equity dimension emphasized by the conclusion."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s COVID-19 vaccination campaign, while monumental in scale and intent, was fraught with complex logistical, social, and\npolitical challenges. As the world’s second-most populous country, India faced the daunting task of inoculating over a billion people\namid fluctuating supply chains, vaccine hesitancy, and infrastructural disparities. The initial rollout was hampered by inequitable\ndistribution, with urban centers receiving a disproportionately higher number of doses compared to rural hinterlands. This imbalance\nstemmed not only from administrative centralization but also from the lack of cold-chain infrastructure in remote regions, where\npower outages and storage limitations rendered vaccine transport perilous. Simultaneously, vaccine skepticism—fueled by\nmisinformation on social media and cultural misconceptions—undermined public trust. Rumors suggesting adverse effects or\npopulation control agendas percolated across digital platforms, particularly in vernacular languages, exacerbating resistance among\nvulnerable populations. While the introduction of CoWIN, a digital registration platform, was a significant innovation, it inadvertently\nmarginalized large segments of the population unfamiliar with smartphones or digital literacy. The digital divide thus intersected with\npublic health, reinforcing pre-existing socioeconomic inequalities. Despite these obstacles, India managed to recalibrate its strategy.\nThe decentralization of vaccine procurement to states, the engagement of local influencers and religious leaders, and the use of\nmobile vaccination units gradually improved outreach. Furthermore, indigenous vaccine production—particularly Covishield and\nCovaxin—allowed India to reduce dependence on global supply chains and even undertake vaccine diplomacy under the “Vaccine\nMaitri” initiative. The COVID vaccination drive in India stands as a testament to the nation’s capacity for mass mobilization under\ncrisis. Yet, it also reveals the critical interplay between public trust, infrastructural resilience, and inclusive policy design—elements\nessential for future public health interventions in a digitally stratified society.\nWhat is the author's tone toward India’s vaccine campaign?",
+        "options": [
+          "Sarcastic and dismissive",
+          "Analytical yet cautiously optimistic",
+          "Jubilant and uncritical",
+          "Critical and alarmist"
+        ],
+        "explanation": "Core Concept: Assess authorial tone by balancing the criticism of systemic gaps against the recognition of recovery and achievements.\nStep-by-Step Solution: The author objectively examines challenges (centralization, digital divide, misinformation) while praising India's mass mobilization, indigenous vaccines, and adaptive strategy—an analytical yet cautiously optimistic tone.\nOption Check: Option (2) reflects this balanced perspective; Sarcastic, Jubilant/uncritical, and Alarmist are extreme and unsupported."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nThey returned back to home after the event.",
+        "options": [
+          "back to their house",
+          "returned to house",
+          "returned home",
+          "went back to house"
+        ],
+        "explanation": "Core Concept: Avoid tautology ('return' already means 'come/go back', so 'return back' is redundant) and omit 'to' before the adverb of place 'home'.\nStep-by-Step Solution: Replacing 'returned back to home' with 'returned home' fixes both the redundancy and the unnecessary preposition 'to'.\nOption Check: Option (3) 'returned home' is concise and idiomatic; (1) lacks a main verb, and (2)/(4) omit the article/determiner before 'house'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nHe was accused for theft.",
+        "options": [
+          "with theft",
+          "by theft",
+          "of theft",
+          "on theft"
+        ],
+        "explanation": "Core Concept: Fixed prepositional collocation—the verb/adjective 'accused' always takes the preposition 'of' before a crime or charge.\nStep-by-Step Solution: Replace 'accused for theft' with 'accused of theft'.\nOption Check: Option (3) 'of theft' is the only standard English collocation; 'with', 'by', and 'on' are incorrect with 'accused'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nHe said, “How long have you been waiting?”",
+        "options": [
+          "He asked how long had I been waiting.",
+          "He said how long I was waiting.",
+          "He asked how long I have been waiting.",
+          "He asked how long I had been waiting."
+        ],
+        "explanation": "Core Concept: In indirect Wh-questions, change 'said' to 'asked', use assertive word order (subject before verb), and backshift Present Perfect Continuous ('have been waiting') to Past Perfect Continuous ('had been waiting').\nStep-by-Step Solution: 'He said, \"How long have you been waiting?\"' → 'He asked how long I had been waiting.'\nOption Check: Option (4) applies both assertive order and tense backshift; (1) keeps inverted question order ('had I'), (2) misuses 'said' and wrong tense, and (3) fails to backshift 'have'."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nThe coach said that the players were improving with each match.",
+        "options": [
+          "“The players are improving with each match,” said the coach.",
+          "“The players were improving with each match,” the coach said.",
+          "“Our players improve with each match,” said the coach.",
+          "“The players had improved with each match,” the coach said."
+        ],
+        "explanation": "Core Concept: Converting indirect speech with a past reporting verb ('said') back to direct speech requires reverting the tense backshift: Past Continuous ('were improving') → Present Continuous ('are improving').\nStep-by-Step Solution: 'The coach said that the players were improving with each match' converts directly to '\"The players are improving with each match,\" said the coach.'\nOption Check: Option (1) correctly reverts the tense to 'are improving'; Option (2) fails to undo backshift, while Options (3) and (4) alter pronoun/tense."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. It is a process that involves the systematic and objective investigation of a subject to discover new facts or to confirm existing ones.\n2. Research is a foundational pillar of academic and scientific progress.\n3. This can be either theoretical, aiming to expand knowledge, or applied, seeking to solve a practical problem.\n4. The findings of this investigation are then documented and peer-reviewed to ensure validity and credibility.",
+        "options": [
+          "2, 1, 3, 4",
+          "1, 2, 4, 3",
+          "4, 3, 2, 1",
+          "3, 4, 1, 2"
+        ],
+        "explanation": "Core Concept: Build para-jumbles by finding the standalone topic sentence first, then linking pronouns ('It', 'This') and process chronology.\nStep-by-Step Solution: Sentence 2 introduces 'Research' as a foundational pillar; Sentence 1 defines it ('It is a process... investigation'); Sentence 3 classifies its two types ('This can be either theoretical... or applied'); Sentence 4 concludes with the output ('The findings of this investigation are then documented...'). Order: 2, 1, 3, 4.\nOption Check: Option (1) 2, 1, 3, 4 establishes clear topic → definition → types → conclusion flow."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-13-shift-3-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-13",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. The most prevalent of these is the peer-to-peer (P2P) network, where no single entity controls the entire system. 2. Blockchain\ntechnology, at its core, is a distributed ledger that maintains a decentralized record of transactions. 3. This decentralized structure\nensures security and transparency by requiring network consensus for any new record to be added. 4. It functions by distributing\ncopies of the ledger across a vast network of computers.",
+        "options": [
+          "2, 4, 1, 3",
+          "4, 1, 3, 2",
+          "1, 4, 2, 3",
+          "2, 1, 4, 3"
+        ],
+        "explanation": "Core Concept: Sequence technical paragraphs from core definition → mechanism → specific example → resulting benefit.\nStep-by-Step Solution: Sentence 2 defines 'Blockchain technology' as a distributed ledger; Sentence 4 explains how 'It' works ('distributing copies... across a vast network'); Sentence 1 specifies 'the most prevalent of these' (P2P network); Sentence 3 concludes with the benefit of 'This decentralized structure'. Order: 2, 4, 1, 3.\nOption Check: Option (1) 2, 4, 1, 3 resolves every pronoun reference cleanly; 2, 1, 4, 3 misplaces 'of these' before mentioning networks."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import 'server-only';
+import { catalogKvKeysToInvalidate } from '@/lib/cache-keys';
 import { getPublicKvNamespace, readPublicKvJson, writePublicKvJson } from '@/server/kv';
 import { loadPublishedPaperFromDb } from '@/server/papers';
 import type { PaperPayload } from '@/types/domain';
@@ -25,18 +26,7 @@ function paperKey(slug: string) {
 export async function invalidateCatalogKvCaches(hubSlugs: readonly string[]): Promise<void> {
   const store = getPublicKvNamespace();
   if (!store) return;
-  const keys = [
-    'practice:v1',
-    'practice:v2',
-    'exam-counts:v1',
-    'exam-counts:v2',
-    ...hubSlugs.flatMap((slug) => [
-      `catalog:v1:${slug}`,
-      `catalog:v2:${slug}`,
-      `chapters:v1:${slug}`,
-      `chapters:v2:${slug}`,
-    ]),
-  ];
+  const keys = catalogKvKeysToInvalidate(hubSlugs);
   await Promise.allSettled(keys.map((key) => store.delete(key)));
 }
 

@@ -137,7 +137,7 @@ order by table_name, grantee, privilege_type;
 ### Current Temporary Setup (In-Repo `public/images/` Until R2 Billing Is Enabled)
 
 Cloudflare R2 currently returns API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account. Until R2 billing is enabled:
-- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers are mirrored from the enriched dataset into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
+- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers and the **12 diagrams** across the SSC CGL Tier 1 2025 shifts are mirrored from the enriched datasets into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
 - Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin.
 
 ### Target Production Cloudflare R2 Setup (Once Billing Is Enabled)
@@ -207,6 +207,25 @@ npm run import -- data/RRB-NTPC-UG-CBT1-CEN-06-2024-Clean --publish
 ```
 
 The extra Undergraduate PYQs filter appears on the RRB NTPC hub when the catalog includes published UG papers. The normal import updates UG paper keys. `--replace-ntpc` remains reserved for the Graduate 2026 collection.
+
+### SSC CGL Tier 1 2025 import (`npm run import:ssc-cgl`)
+
+The SSC CGL dataset lives at `data/SSC-CGL-Tier1-2025-OpenMockTest-Enriched-v9-FINAL/` (92 JSON papers = 46 English/Hindi shift pairs, 9,092 single-language question rows, 12 diagram PNGs). It is additive and idempotent:
+
+```bash
+# Preflight only (no DB writes)
+npm run import:ssc-cgl -- --dry-run
+
+# Apply to the database, refresh 92 paper KV entries and invalidate catalog caches
+npm run import:ssc-cgl -- --apply
+
+# Local/disposable databases: skip the live Worker revalidation loop
+npm run import:ssc-cgl -- --apply --skip-revalidate
+```
+
+The importer upserts the `ssc-cgl` exam row (sort order after the current maximum), its four `exam_sections` (A reasoning, B gk, C maths, D english, 25 questions each), inserts only missing chapters from the 63-slug metadata list (existing chapter rows are never overwritten), upserts `mock_tests` by source slug (`ssc-cgl-YYYY-MM-DD-shift-N-(en|hi)`), upserts `questions` by `external_id`, and replaces `mock_test_questions` with sequential positions. Seven source shifts are incomplete (96, 88, 75, 99, 96, 98, 94 questions) and keep their actual counts; non-contiguous source question numbers are renumbered for display. The 12 diagrams are copied to `public/images/ssc-cgl-*/` and served by Worker `ASSETS` until R2 is enabled.
+
+Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`), covering `practice:v1-v3`, `exam-counts:v1-v3`, `catalog:v1-v3:<slug>`, `chapters:v1-v2:<slug>`, and the shared `rrb-ntpc` base slug. After deploying a Worker with this invalidation to an existing deployment whose previous Worker only cleared v1/v2 keys, run one authenticated `POST /api/admin/revalidate/` with `{"tags":["catalog","mock:ssc-cgl-2025-09-12-shift-1-en"]}` (or any valid published SSC CGL slug) to clear stale v3 catalog entries.
 
 ---
 

@@ -1,0 +1,2719 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-20-shift-2-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (20 Sep 2025, Shift 2) - English",
+  "title_hi": "SSC CGL Tier 1 (20 Sep 2025, Shift 2) - Hindi",
+  "total_questions": 100,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-20",
+  "exam_shift_label": "Shift 2 (12:30 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the 5th vowel from the right in the alphabet?",
+        "options": [
+          "A",
+          "E",
+          "I",
+          "U"
+        ],
+        "explanation": "Core Concept: The five English vowels in alphabetical order are A, E, I, O, U.\nStep-by-Step Solution: Counting from the right (reverse order): 1st = U, 2nd = O, 3rd = I, 4th = E, 5th = A.\nOption Check: Option 1 (A) is the 5th vowel from the right; E, I, and U are 4th, 3rd, and 1st respectively."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the address that is the same as the one given below.\nSample Address:Plot No. 7, Green Park Extension,South Delhi, Delhi - 110016",
+        "options": [
+          "Plot No. 7, Greenpark Extension, South Delhi, Delhi - 110016",
+          "Plot 7, Green Park Extension, South Delhi, Delhi - 110016",
+          "Plot No. 7, Green Park Extension, South Delhi, Delhi - 110016",
+          "Plot No. 7, Green Park Extn., South Delhi, Delhi - 110016"
+        ],
+        "explanation": "Core Concept: Address verification requires an exact character-by-character match of spacing, abbreviations, punctuation, and PIN code.\nStep-by-Step Solution: Comparing with 'Plot No. 7, Green Park Extension, South Delhi, Delhi - 110016', Option 3 reproduces every word, space, and digit identically.\nOption Check: Option 3 is exact; Option 1 merges 'Greenpark', Option 2 omits 'No.', and Option 4 abbreviates 'Extension' to 'Extn.'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "statement-assumptions-conclusions",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statement and choose the option that follows.\nStatements:\nI. People are preferring UPI payments over cash.\nII. UPI is more convenient and widely accepted.",
+        "options": [
+          "I is the cause and II is the effect",
+          "II is the cause and I is the effect",
+          "Both are independent",
+          "No relation"
+        ],
+        "explanation": "Core Concept: In cause-and-effect questions, the factor that drives a behavioral change is the cause, and the resulting shift in behavior is the effect.\nStep-by-Step Solution: Because UPI is more convenient and widely accepted (Statement II), people prefer UPI payments over cash (Statement I).\nOption Check: Option 2 (II is the cause and I is the effect) is logically sound; reversing them or calling them independent ignores the direct causal link."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following alternative will fill the blanks?\nf_hk_gh_fg_k",
+        "options": [
+          "g,f,k,h",
+          "g,k,h,f",
+          "k,g,f,h",
+          "k,g,h,f"
+        ],
+        "explanation": "Core Concept: Repeated letter-series blanks are solved by splitting the string into identical cyclic blocks.\nStep-by-Step Solution: Dividing into 4-letter blocks of 'f g h k' gives f [g] h k | [f] g h [k] | f g [h] k, so the missing letters in sequence are g, f, k, h.\nOption Check: Option 1 (g,f,k,h) completes the repeating fghk cycle; Options 2, 3, and 4 break the repeating pattern."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In the following number series, a wrong number is given. Find out the WRONG number.\n1, 4, 16, 64, 324",
+        "options": [
+          "1",
+          "16",
+          "4",
+          "324"
+        ],
+        "explanation": "Core Concept: Identify the multiplicative pattern linking consecutive terms in the geometric progression.\nStep-by-Step Solution: Each term is multiplied by 4: 1 × 4 = 4, 4 × 4 = 16, 16 × 4 = 64, and 64 × 4 = 256. The last term is given as 324 instead of 256.\nOption Check: Option 4 (324) is the wrong number; 1, 4, and 16 all obey the ×4 rule (4⁰, 4¹, 4²)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If × stands for addition, ÷ stands for subtraction, + stands for multiplication, and − stands for division, then 12 × 6 ÷ 3 − 2 + 5 = ?",
+        "options": [
+          "36",
+          "10.5",
+          "18",
+          "12"
+        ],
+        "explanation": "Core Concept: Replace each coded symbol with its assigned arithmetic operator and evaluate using BODMAS.\nStep-by-Step Solution: Decoding (× → +, ÷ → -, + → ×, - → ÷) transforms 12 × 6 ÷ 3 - 2 + 5 into 12 + 6 - 3 ÷ 2 × 5 = 18 - 1.5 × 5 = 18 - 7.5 = 10.5.\nOption Check: Option 2 (10.5) matches the exact BODMAS evaluation; 36, 18, and 12 result from incorrect operator order."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which two signs need to be interchanged?\n22 − 4 × 2 ÷ 2 + 6 = 20",
+        "options": [
+          "× and +",
+          "− and ÷",
+          "÷ and −",
+          "+ and −"
+        ],
+        "explanation": "Core Concept: Test sign interchanges using BODMAS to balance the left-hand side with 20.\nStep-by-Step Solution: In the original expression 22 - 4 × 2 ÷ 2 + 6, swapping + and - gives 22 + 4 × 2 ÷ 2 - 6 = 22 + 4 - 6 = 20.\nOption Check: Option 4 (+ and -) balances the equation to 20; the other interchanges yield values different from 20."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If in an examination the centre codes and roll numbers are decided by the initial of States/UT followed by digits in a particular pattern\nlike MH10967 for Maharashtra, then Which of the following roll numbers is likely to be from Uttar Pradesh?",
+        "options": [
+          "MH20987",
+          "UP19021",
+          "GJ10243",
+          "RJ30391"
+        ],
+        "explanation": "Core Concept: Roll numbers begin with the standard two-letter abbreviation of the State/UT followed by digits.\nStep-by-Step Solution: Maharashtra is coded as MH, Gujarat as GJ, Rajasthan as RJ, and Uttar Pradesh as UP.\nOption Check: Option 2 (up19021) starts with the UP prefix for Uttar Pradesh; MH, GJ, and RJ belong to Maharashtra, Gujarat, and Rajasthan."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the word that does not fit in the group.",
+        "options": [
+          "Apple",
+          "Orange",
+          "Litchi",
+          "Marigold"
+        ],
+        "explanation": "Core Concept: Classify the given words by biological/everyday category to spot the outlier.\nStep-by-Step Solution: Apple, Orange, and Litchi are all edible fruits, whereas Marigold is a flower.\nOption Check: Option 4 (Marigold) does not belong to the fruit group formed by Options 1, 2, and 3."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Pointing to a woman, John said, “She is my mother’s only daughter.” How is the woman related to John?",
+        "options": [
+          "Mother",
+          "Sister",
+          "Wife",
+          "Aunt"
+        ],
+        "explanation": "Core Concept: Break down a blood-relation statement starting from the speaker ('my').\nStep-by-Step Solution: 'My mother's only daughter' refers to the only female child of John's mother. Since John is male, that woman is John's sister.\nOption Check: Option 2 (Sister) is correct; Mother, Wife, and Aunt do not match 'mother's daughter'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In a family of six members A, B, C, D, E, and F:\n• A and B are a married couple.\n• C is the only son of A.\n• D is the daughter of B.\n• F is the mother of B.\nWho is the grandmother of C?",
+        "options": [
+          "D",
+          "B",
+          "E",
+          "F"
+        ],
+        "explanation": "Core Concept: Map generations vertically in a family tree (grandparents → parents → children).\nStep-by-Step Solution: A and B are married, and C is the son of A, making A and B the parents of C. Since F is the mother of B, F is C's grandmother.\nOption Check: Option 4 (F) is the grandmother of C; B is a parent, D is C's sister, and E's relation is unspecified."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What comes next: 0, 1, 1, 2, 3, 5, 8, 13, ?, ?",
+        "options": [
+          "21, 34",
+          "20, 33",
+          "22, 35",
+          "23, 36"
+        ],
+        "explanation": "Core Concept: In a Fibonacci sequence, every term from the third onward equals the sum of the two preceding terms.\nStep-by-Step Solution: 8 + 13 = 21, and 13 + 21 = 34. Thus the next two terms are 21 and 34.\nOption Check: Option 1 (21, 34) matches both sums exactly; Options 2, 3, and 4 give incorrect sums."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Identify the odd one out:",
+        "options": [
+          "289",
+          "347",
+          "361",
+          "441"
+        ],
+        "explanation": "Core Concept: Check whether the given numbers share a common arithmetic property such as being perfect squares.\nStep-by-Step Solution: 289 = 17², 361 = 19², and 441 = 21² are all perfect squares of odd integers, whereas 347 is a prime number and not a perfect square.\nOption Check: Option 2 (347) is the odd one out; Options 1, 3, and 4 are exact squares."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement-puzzles",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Directions: Study the following information to answer the given Questions:\nEight persons Dhruv, Dipak, Khush, Sapna, Sudhir, Vaibhav, Vimal and Vivek lives on eight different floors of 8-storey building from\nbottom to top such as ground floor is numbered as 1st and top floor is numbered as 8th. Vaibhav lives on even numbered floor but not\non 6th floor. Vivek lives below Khush’s floor. Sudhir lives two floors above Dipak’s floor. Dhruv lives on an even numbered floor but\nnot adjacent to Sudhir’s floor. Vaibhav lives just above Vimal's floor. Khush lives on 3rd floor. Sudhir does not live on topmost floor.\nSapna’s floor is not adjacent to Dipak’s floor.\nWho lives two floors below Sapna’s floor?",
+        "options": [
+          "Vivek",
+          "Dipak",
+          "Khush",
+          "Sudhir"
+        ],
+        "explanation": "Core Concept: Fix definite floor clues first and eliminate invalid cases using adjacency and parity constraints.\nStep-by-Step Solution: Khush = 3 and Vivek < 3. Vaibhav (even floor ≠ 6) sits just above Vimal; placing Vaibhav = 2 leaves no floor below 3 for Vivek, so Vaibhav = 8 and Vimal = 7. Sudhir = Dipak + 2 (Sudhir ≠ 8). Testing (Dipak = 4, Sudhir = 6) forces Sapna = 5, adjacent to Dipak (invalid). Thus Dipak = 2, Sudhir = 4, Vivek = 1, Dhruv = 6 (even, not adjacent to 4), and Sapna = 5. Two floors below Sapna (5 - 2 = 3) is Khush.\nOption Check: Option 3 (Khush) lives on floor 3, two floors below Sapna on floor 5; Vivek (1), Dipak (2), and Sudhir (4) are on other floors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Directions: These questions are based on the following information:\n'P @ Q' means 'Q is the mother of P'.\n'P $ Q' means 'Q is the husband of P'.\n'P # Q' means 'Q is the sister of P'.\n'P & Q' means 'Q is the son of P'.\nIf 'Z # M $ C & D & E', then how is E related with M?",
+        "options": [
+          "Grandson",
+          "Granddaughter",
+          "Daughter",
+          "Son"
+        ],
+        "explanation": "Core Concept: Decode coded blood-relation symbols left to right, paying careful attention to the reversed direction ('Q is ... of P').\nStep-by-Step Solution: Z # M → M is sister of Z; M $ C → C is husband of M (so M and C are married); C & D → D is son of C (and M); D & E → E is son of D. Therefore, E is the son of M's son, i.e., M's grandson.\nOption Check: Option 1 (Grandson) is exact; E is male (son of D) and two generations below M, ruling out Granddaughter, Daughter, and Son."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following statement carefully and identify the conclusion that follows.\nStatement:\nAll oranges are fruits. No fruit is a vegetable. All vegetables are green.\nConclusions:\nI. No orange is green.\nII. No orange is a vegetable.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: In syllogisms, 'All A are B' combined with 'No B is C' strictly implies 'No A is C', but gives no definite negative relation with a superset of C.\nStep-by-Step Solution: All oranges are inside fruits, and fruits have zero overlap with vegetables, so no orange can be a vegetable (Conclusion II follows). However, oranges may still overlap with the non-vegetable part of green, so 'No orange is green' (Conclusion I) does not necessarily follow.\nOption Check: Option 2 (Only II follows) is valid; Options 1, 3, and 4 wrongly accept I or reject II."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In the following question, from the given alternative words, select the word which can be formed using the letters of the given word.\nHollowness",
+        "options": [
+          "Hole",
+          "whale",
+          "Hang",
+          "Hung"
+        ],
+        "explanation": "Core Concept: A valid formed word can use only letters present in the base word, without exceeding their frequency.\nStep-by-Step Solution: The letters in HOLLOWNESS are H, O, L, L, O, W, N, E, S, S. 'Hole' uses H, O, L, E — all available.\nOption Check: Option 1 (Hole) can be formed; 'whale' needs A, 'Hang' needs A and G, and 'Hung' needs U and G, none of which appear in HOLLOWNESS."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What comes next?\nAB, BC, CD, DE, ?",
+        "options": [
+          "GH",
+          "FG",
+          "HI",
+          "EF"
+        ],
+        "explanation": "Core Concept: Track the alphabetical progression of each letter pair.\nStep-by-Step Solution: Each pair shifts forward by +1 on both letters: AB → BC → CD → DE → EF.\nOption Check: Option 4 (EF) continues the consecutive-pair pattern; FG, GH, and HI skip ahead."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In a certain code, WATER becomes VZSDQ, how is SUGAR written?",
+        "options": [
+          "RTFZQ",
+          "RTDYQ",
+          "RTDYZ",
+          "RTDZQ"
+        ],
+        "explanation": "Core Concept: Find the letter-by-letter shift between the given word and its code.\nStep-by-Step Solution: In WATER → VZSDQ, each letter moves -1 in the alphabet (W→V, A→Z, T→S, E→D, R→Q). Applying -1 to SUGAR gives S→R, U→T, G→F, A→Z, R→Q = RTFZQ.\nOption Check: Option 1 (RTFZQ) matches the -1 rule exactly; Options 2, 3, and 4 have wrong 3rd or 4th letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the odd one out from the given alternatives.",
+        "options": [
+          "Balance of Trade",
+          "Balance of Payments",
+          "Current Account Deficit",
+          "Food Security Act"
+        ],
+        "explanation": "Core Concept: Group options by domain/concept to identify the unrelated item.\nStep-by-Step Solution: Balance of Trade, Balance of Payments, and Current Account Deficit are all international trade/external-sector macroeconomic indicators, whereas the Food Security Act is domestic welfare legislation.\nOption Check: Option 4 (Food Security Act) is the odd one out; Options 1, 2, and 3 belong to external macroeconomic accounting."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "decision-making",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "As a judge, you notice a lawyer influencing a witness. What should you do?",
+        "options": [
+          "Ignore unless it repeats",
+          "Hold the lawyer in contempt",
+          "Adjourn the case permanently",
+          "Request the witness to stay silent"
+        ],
+        "explanation": "Core Concept: Judicial ethics require immediate, lawful action to protect the integrity of court proceedings and prevent witness tampering.\nStep-by-Step Solution: Influencing a witness directly interferes with the administration of justice, so a judge should initiate contempt proceedings against the lawyer.\nOption Check: Option 2 (Hold the lawyer in contempt) is the appropriate judicial remedy; ignoring misconduct, permanently adjourning the case, or silencing the witness undermines justice."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which interchanges of numbers and signs will make the equation correct? 8 × 3 + 4 = 28",
+        "options": [
+          "+ and ×, 3 and 4",
+          "+ and ×, 8 and 3",
+          "+ and ×, 8 and 4",
+          "+ and ×, 4 and 3"
+        ],
+        "explanation": "Core Concept: Apply both the sign swap and number swap simultaneously, then evaluate using BODMAS.\nStep-by-Step Solution: In 8 × 3 + 4 = 28, interchanging (+ and ×) and (8 and 4) yields 4 + 3 × 8 = 4 + 24 = 28.\nOption Check: Option 3 (+ and ×, 8 and 4) satisfies the equation exactly; Option 1 gives 8 + 4 × 3 = 20, Option 2 gives 3 + 8 × 4 = 35, and Option 4 gives 8 + 4 × 3 = 20."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What should come at the place of question mark?\n100, 81, 64, 49, ?, 25",
+        "options": [
+          "40",
+          "36",
+          "38",
+          "34"
+        ],
+        "explanation": "Core Concept: Recognize a descending sequence of consecutive perfect squares.\nStep-by-Step Solution: 100 = 10², 81 = 9², 64 = 8², 49 = 7², next is 6² = 36, followed by 25 = 5².\nOption Check: Option 2 (36) fits 6² cleanly; 40, 38, and 4 are not the required square."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In a club of 9 members, a sub-committee of 4 members is to be formed. How many different sub-committees will be there in the club?",
+        "options": [
+          "124",
+          "167",
+          "126",
+          "169"
+        ],
+        "explanation": "Core Concept: The number of ways to choose r members from n members without regard to order is given by the combination formula C(n, r) = n! / (r! × (n - r)!).\nStep-by-Step Solution: C(9, 4) = (9 × 8 × 7 × 6) / (4 × 3 × 2 × 1) = 3024 / 24 = 126.\nOption Check: Option 3 (126) is the exact combination count; 124, 167, and 169 are arithmetic distractors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If FAMILY is coded as GBNJMZ, how is GBNJMZ coded?",
+        "options": [
+          "HCOKNA",
+          "HCONLA",
+          "HCOKMZ",
+          "HCONMZ"
+        ],
+        "explanation": "Core Concept: Identify the uniform alphabetical shift used in the example and apply the same rule to the target word.\nStep-by-Step Solution: In FAMILY → GBNJMZ, each letter shifts +1 (F→G, A→B, M→N, I→J, L→M, Y→Z). Shifting GBNJMZ by +1 gives G→H, B→C, N→O, J→K, M→N, Z→A = HCOKNA.\nOption Check: Option 1 (HCOKNA) matches every letter; Options 2, 3, and 4 err in the 4th–6th letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which government initiative primarily focuses on improving learning outcomes and digital literacy in schools across India?",
+        "options": [
+          "Swachh Bharat Abhiyan",
+          "Digital India Mission",
+          "PM Gati Shakti National Master Plan",
+          "PM eVIDYA"
+        ],
+        "explanation": "Core Concept: PM eVIDYA (launched in 2020 under Atmanirbhar Bharat) unifies all digital, online, and on-air school education initiatives.\nStep-by-Step Solution: It integrates DIKSHA, SWAYAM PRABHA TV channels, radio/podcasts, and special e-content to improve school learning outcomes and digital literacy across India.\nOption Check: Option 4 (PM eVIDYA) is specific to school digital education; Swachh Bharat targets sanitation, Digital India covers broad e-governance, and PM Gati Shakti targets multimodal infrastructure."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following witness types is formally recognized in the BSA, 2023?",
+        "options": [
+          "Political representatives",
+          "Character witnesses only",
+          "Mythological witnesses",
+          "Expert witnesses such as forensic analysts"
+        ],
+        "explanation": "Core Concept: The Bharatiya Sakshya Adhiniyam (BSA), 2023 replaced the Indian Evidence Act, 1872 and modernized evidentiary rules, including electronic and forensic evidence.\nStep-by-Step Solution: Section 39 of BSA, 2023 formally recognizes opinions of experts—such as forensic analysts, handwriting/fingerprint specialists, and medical or digital-evidence examiners—as relevant facts.\nOption Check: Option 4 (Expert witnesses such as forensic analysts) is explicitly recognized; the other three options are not formal evidentiary witness categories under BSA, 2023."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The Vindhyan system of rocks is known for the production of which of the following?",
+        "options": [
+          "Manganese",
+          "Iron ore and coal",
+          "Limestones",
+          "Bauxite"
+        ],
+        "explanation": "Core Concept: The Vindhyan rock system (Proterozoic sedimentary rocks across MP, UP, Bihar, Rajasthan) is rich in non-metallic building minerals.\nStep-by-Step Solution: It is renowned for vast deposits of limestone (key to India's cement industry), sandstone, and shale, while being largely devoid of metalliferous minerals like iron ore or coal.\nOption Check: Option 3 (Limestones) is correct; iron ore/manganese belong primarily to the Dharwar system, coal to Gondwana rocks, and bauxite to laterite deposits."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which Kodava harvest festival, celebrated with chants of “Poli, Poli, Deva” and a ceremonial paddy harvest, invokes Lord Igguthappa?",
+        "options": [
+          "Kambala",
+          "Kailpodh",
+          "Puthari",
+          "Onam"
+        ],
+        "explanation": "Core Concept: Kodava (Coorg, Karnataka) culture features three major festivals: Kailpodh (weapons), Kaveri Sankramana, and Puthari (harvest).\nStep-by-Step Solution: Puthari (also called Huttari, meaning 'new rice') is the annual paddy harvest festival where families invoke Lord Igguthappa with chants of 'Poli, Poli, Deva' while cutting the first sheaves of paddy.\nOption Check: Option 3 (Puthari) is the Kodava harvest festival; Kambala is a buffalo race, Kailpodh is the festival of arms, and Onam is Kerala's harvest festival."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): The sculptures of the Nalanda School are three-dimensional and delicately ornamented.\nReason (R): The Nalanda sculptural tradition was influenced by Sarnath, local Bihar styles, and central Indian art.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: The Nalanda School of Sculpture (8th–12th century CE, Pala period) is famous for finely detailed stone and bronze Buddhist/Brahmanical images.\nStep-by-Step Solution: Nalanda sculptures are indeed three-dimensional and delicately ornamented (A is true), and this artistic synthesis evolved from Gupta-era Sarnath aesthetics blended with local Bihar and central Indian sculptural traditions (R is true and directly explains A).\nOption Check: Option 1 is correct because both statements are historically accurate and R explains the stylistic features in A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "In Buddhist teachings, what does the term metta primarily refer to?",
+        "options": [
+          "Mindful meditation",
+          "Ritual purity",
+          "Fellow feeling",
+          "Celibacy and renunciation"
+        ],
+        "explanation": "Core Concept: In Buddhism, Metta (Pali; Sanskrit: Maitri) is the first of the four Brahmaviharas (sublime states of mind).\nStep-by-Step Solution: Metta literally means loving-kindness, goodwill, benevolence, and unconditional fellow feeling toward all sentient beings.\nOption Check: Option 3 (Fellow feeling) captures the meaning of metta; mindfulness is sati, ritual purity is not a Buddhist core virtue, and celibacy is brahmacharya."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the standard height of a football goal post?",
+        "options": [
+          "2.44 m",
+          "3.66 m",
+          "1.99 m",
+          "3.54 m"
+        ],
+        "explanation": "Core Concept: Under FIFA Laws of the Game (Law 1), a standard football goal measures 8 yards wide by 8 feet high.\nStep-by-Step Solution: Converting 8 feet to meters gives 8 × 0.3048 m = 2.4384 m ≈ 2.44 m (while the width is 7.32 m).\nOption Check: Option 1 (2.44 m) is the exact FIFA standard height; 3.66 m, 1.99 m, and 3.54 m are incorrect dimensions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the blank:\nThe Federal Court of India, as provided under the Government of India Act 1935, was established in the year__.",
+        "options": [
+          "1936",
+          "1937",
+          "1939",
+          "1942"
+        ],
+        "explanation": "Core Concept: The Government of India Act, 1935 provided for a Federal Court to adjudicate disputes between provinces and the Centre.\nStep-by-Step Solution: The Federal Court of India was formally inaugurated on 1 October 1937 in Delhi, with Sir Maurice Gwyer as its first Chief Justice.\nOption Check: Option 2 (1937) is the exact establishment year; 1936, 1939, and 1942 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which one of the following statements accurately describes a feature of the Vijayanagara Empire?",
+        "options": [
+          "The Hazara Rama temple was a public temple for commoners.",
+          "The Lotus Mahal shows clear Persian(indo-islamic) architectural influence.",
+          "The Mahanavami Dibba is topped by a stone super-structure.",
+          "The city’s sacred centre lay north of the Tungabhadra."
+        ],
+        "explanation": "Core Concept: Vijayanagara architecture at Hampi combined Dravidian temple styles with Indo-Islamic (Persian/Deccan) secular designs.\nStep-by-Step Solution: The Lotus Mahal in the Royal Centre displays lobed arches, domes, and stucco ornamentation reflecting clear Persian/Indo-Islamic influence.\nOption Check: Option 2 is accurate; Hazara Rama was a private royal temple (not for commoners), Mahanavami Dibba had a wooden superstructure, and the sacred centre lay south of the Tungabhadra."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following is true about relay races?",
+        "options": [
+          "A relay team has 6 members, with 4 running members.",
+          "The baton exchange zone is 50 meters long.",
+          "The baton must weigh exactly 100 grams.",
+          "The length of the baton is 10-12 cm."
+        ],
+        "explanation": "Core Concept: World Athletics relay rules govern squad size, baton dimensions, and exchange zones.\nStep-by-Step Solution: A standard relay squad comprises up to 6 registered members, of whom 4 run in a given race (with 2 substitutes).\nOption Check: Option 1 is correct; the exchange zone is 30 m (not 50 m), baton weight must be at least 50 g (not exactly 100 g), and baton length is 28–30 cm (not 10–12 cm)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following best reflects the evolved focus of the India-US Exercise Tiger Triumph 2025 compared to its 2019 debut?",
+        "options": [
+          "From HADR to space combat",
+          "Cyber ops over amphibious drills",
+          "HADR + logistics via LEMOA",
+          "Dropped tri-service format"
+        ],
+        "explanation": "Core Concept: Exercise Tiger Triumph is the bilateral India–US tri-service amphibious Humanitarian Assistance and Disaster Relief (HADR) exercise.\nStep-by-Step Solution: Compared to its 2019 debut, the 2025 edition expanded operational interoperability by integrating logistics support under LEMOA (Logistics Exchange Memorandum of Agreement) alongside HADR drills.\nOption Check: Option 3 (HADR + logistics via LEMOA) accurately reflects the 2025 evolution; it remained a tri-service HADR exercise rather than shifting to space or cyber combat."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the primary literary significance of the book ‘Bonkers!’ by Natasha Sharma?",
+        "options": [
+          "Known as a memoir of rural life",
+          "Known as a historical epic on colonial India",
+          "Known for experimental style and social themes",
+          "Known as a science fiction on future societies"
+        ],
+        "explanation": "Core Concept: Natasha Sharma is an Indian author known for engaging contemporary fiction and children's literature.\nStep-by-Step Solution: Her book 'Bonkers!' is recognized for its playful, experimental narrative style that weaves in relatable social themes.\nOption Check: Option 3 (Known for experimental style and social themes) matches the official key; it is not a rural memoir, colonial epic, or sci-fi novel."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which Union Minister officially announced that the Khelo India University Games 2025 will be held in Rajasthan this November?",
+        "options": [
+          "Mansukh Mandaviya",
+          "Kiren Rijiju",
+          "Anurag Thakur",
+          "Nitin Gadkari"
+        ],
+        "explanation": "Core Concept: The Khelo India University Games (KIUG) are organized under the Ministry of Youth Affairs and Sports, Government of India.\nStep-by-Step Solution: Union Sports Minister Mansukh Mandaviya officially announced that Rajasthan would host the 2025 edition of the Khelo India University Games.\nOption Check: Option 1 (Mansukh Mandaviya) held the Sports portfolio in 2025; Kiren Rijiju and Anurag Thakur were former Sports Ministers, and Nitin Gadkari is Minister of Road Transport and Highways."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which is/ are correct about the first Asian Games held in 1951?\nA) Held at Jawaharlal Nehru Stadium with 12 nations.\nB) Japan topped the medals, India was second; venue was National Stadium, Delhi.",
+        "options": [
+          "Only A is correct",
+          "Only B is correct",
+          "Both A and B are correct",
+          "Neither A nor B are Correct"
+        ],
+        "explanation": "Core Concept: The 1st Asian Games were held in New Delhi from 4 to 11 March 1951.\nStep-by-Step Solution: Statement A is incorrect because the Games were held at the National Stadium (not Jawaharlal Nehru Stadium) with 11 participating nations (not 12). Statement B is correct: Japan topped the medal table, India placed 2nd, and the venue was National Stadium, Delhi.\nOption Check: Option 2 (Only B is correct) is accurate; Options 1, 3, and 4 wrongly include A or exclude B."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the blanks:\nThe ___ List in Schedule VII deals solely with matters of national importance like defence and foreign affairs.",
+        "options": [
+          "Union",
+          "State",
+          "Concurrent",
+          "Residuary"
+        ],
+        "explanation": "Core Concept: Schedule VII of the Indian Constitution divides legislative powers into three lists: Union List (List I), State List (List II), and Concurrent List (List III).\nStep-by-Step Solution: Matters of national importance such as defence, foreign affairs, atomic energy, and currency are exclusively in the Union List, over which Parliament has sole legislative authority.\nOption Check: Option 1 (Union) is correct; State List covers local/state subjects, Concurrent List is shared, and Residuary powers cover unlisted matters under Article 248."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Why is generative-design software used in launch vehicle (LV) structural engineering?",
+        "options": [
+          "To increase the mass of structural components",
+          "To reduce structural weight while maintaining performance",
+          "To simplify 2D CAD drafting in mission drawings",
+          "To boost overall mission cost through advanced algorithms"
+        ],
+        "explanation": "Core Concept: Generative design uses AI/computational algorithms to explore topology-optimized geometries under specified load and stress constraints.\nStep-by-Step Solution: In launch vehicle structural engineering, minimizing dry mass directly increases payload capacity and fuel efficiency while preserving structural integrity.\nOption Check: Option 2 (reduce structural weight while maintaining performance) is the core advantage; Options 1, 3, and 4 contradict aerospace optimization goals."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following statements regarding State Funds under the Indian Constitution is/are correct?\n1) The Consolidated Fund of the State is defined under Article 266.\n2) The Contingency Fund of the State is operated by the Governor in accordance with rules made by the State Legislature.",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2",
+          "Neither 1 nor 2"
+        ],
+        "explanation": "Core Concept: Articles 266 and 267 of the Indian Constitution govern public funds at both the Union and State levels.\nStep-by-Step Solution: Article 266(1) defines the Consolidated Fund of India and the Consolidated Fund of each State (Statement 1 is true). Article 267(2) establishes the Contingency Fund of the State, placed at the disposal of the Governor to meet unforeseen expenditure per law/rules made by the State Legislature (Statement 2 is true).\nOption Check: Option 3 (Both 1 and 2) is correct; Options 1, 2, and 4 omit a valid constitutional provision."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Why is it more difficult to walk on sand than on a concrete pavement?",
+        "options": [
+          "Sand has a higher coefficient of static friction than concrete.",
+          "Sand is less dense than concrete, causing less gravitational pull.",
+          "Sand displaces, reducing pushback",
+          "Sand particles are magnetic, creating an opposing force."
+        ],
+        "explanation": "Core Concept: Walking relies on Newton's Third Law: the foot pushes backward on the ground and the ground provides an equal forward reaction force.\nStep-by-Step Solution: Loose sand yields and shifts backward under the foot, absorbing energy and reducing the effective forward pushback compared to rigid concrete.\nOption Check: Option 3 (Sand displaces, reducing pushback) explains the physical mechanism; sand does not have higher static friction, lower gravity, or magnetic resistance."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Dance form Ka Shad Suk Mynsiem is a thanksgiving dance of which community?",
+        "options": [
+          "Khasi",
+          "Ao",
+          "Apatani",
+          "Adi"
+        ],
+        "explanation": "Core Concept: Ka Shad Suk Mynsiem ('Dance of the Joyful Heart') is an iconic traditional festival of Meghalaya.\nStep-by-Step Solution: Celebrated every April in Shillong by the Khasi community, it is a three-day thanksgiving dance honoring the Almighty for a bountiful harvest and community well-being.\nOption Check: Option 1 (Khasi) is correct; Ao is a Naga tribe, while Apatani and Adi are tribes of Arunachal Pradesh."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): The Human Development Index can increase even if income drops.\nReason (R): Improvements in life expectancy and education can offset income decline.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: The Human Development Index (HDI) is the geometric mean of three normalized indices: health (life expectancy), education, and standard of living (GNI per capita).\nStep-by-Step Solution: Because HDI aggregates all three dimensions, strong improvements in life expectancy and education can outweigh a decline in per-capita income, causing overall HDI to rise (both A and R are true, and R directly explains A).\nOption Check: Option 1 is correct; Options 2, 3, and 4 miss the causal link or falsely reject A or R."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option:\nAssertion (A): In macroeconomics, treating a single commodity as representative of all goods allows simplification of aggregate analysis.\nReason (R): This is because all individual goods always behave identically under inflationary trends.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: Macroeconomic models use a composite/representative commodity to analyze aggregate output and general price levels.\nStep-by-Step Solution: Treating one representative good as standing for all goods simplifies aggregate analysis (Assertion A is true). However, individual goods do not behave identically during inflation—relative prices vary widely across sectors (Reason R is false).\nOption Check: Option 3 (A is true, but R is false) is exact; Options 1, 2, and 4 misjudge the truth of A or R."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What was the primary aim of import substitution policy in India’s early planning era?",
+        "options": [
+          "Promote export-led industrialisation",
+          "Encourage foreign capital inflow",
+          "Replace foreign imports with domestic production",
+          "Liberalise trade barriers"
+        ],
+        "explanation": "Core Concept: Import Substitution Industrialization (ISI) was a cornerstone of India's Five-Year Plans from the 1950s through the 1980s.\nStep-by-Step Solution: Its primary aim was to protect infant domestic industries via tariffs and quotas so that locally manufactured goods could replace foreign imports and promote self-reliance.\nOption Check: Option 3 (Replace foreign imports with domestic production) defines import substitution; export-led growth, foreign capital inflow, and trade liberalization were post-1991 reforms."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of the following correctly describes a heavy industry?",
+        "options": [
+          "It uses light raw materials like cotton.",
+          "It produces light consumer goods.",
+          "Uses bulky inputs to produce heavy goods.",
+          "It manufactures cosmetics and toiletries."
+        ],
+        "explanation": "Core Concept: Industries are classified by raw material and output weight into heavy industries and light industries.\nStep-by-Step Solution: Heavy industries (such as iron & steel, shipbuilding, and heavy machinery) process bulky raw materials to produce heavy capital or industrial goods.\nOption Check: Option 3 is accurate; cotton textiles, light consumer goods, and cosmetics are examples of light industries."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Consider the following statements on the PRITHvi Vigyan Mission:\n1. It aims to unify ocean, weather, and geoscience observations.\n2. It supports India's early warning systems for tsunamis and cyclones.\n3. It was launched by the Ministry of Health and Family Welfare.",
+        "options": [
+          "Only 1 and 2 are correct",
+          "Only 2 and 3 are correct",
+          "Only 1 and 3 are correct",
+          "All 1, 2 and 3 are correct"
+        ],
+        "explanation": "Core Concept: PRITHvi Vigyan (PRITHVI) is an overarching umbrella scheme launched in January 2024 by the Ministry of Earth Sciences (MoES).\nStep-by-Step Solution: Statements 1 and 2 are correct: it integrates five sub-schemes across atmosphere, ocean, cryosphere, and geosciences, strengthening cyclone and tsunami early warning systems. Statement 3 is false because it is under the Ministry of Earth Sciences, not Health and Family Welfare.\nOption Check: Option 1 (Only 1 and 2 are correct) is accurate; any option including Statement 3 is incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which international organizations played a crucial role in triggering the 1991 economic reforms in India?",
+        "options": [
+          "UN and WHO",
+          "World Bank and IMF",
+          "WTO and UNESCO",
+          "ADB and WTO"
+        ],
+        "explanation": "Core Concept: India faced a severe Balance of Payments (BoP) crisis in 1991 with foreign exchange reserves barely enough for two weeks of imports.\nStep-by-Step Solution: To secure emergency financing of about $7 billion, India approached the International Monetary Fund (IMF) and the World Bank (IBRD), whose structural adjustment conditions catalyzed the 1991 LPG (Liberalisation, Privatisation, Globalisation) reforms.\nOption Check: Option 2 (World Bank and IMF) is correct; UN, WHO, UNESCO, and WTO (founded in 1995) were not the crisis lenders."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the value of √9801 − √1681",
+        "options": [
+          "58",
+          "68",
+          "78",
+          "88"
+        ],
+        "explanation": "Core Concept: Evaluate each perfect square root separately before subtracting.\nStep-by-Step Solution: √9801 = 99 (since 99² = 9801) and √1681 = 41 (since 41² = 1681). Therefore, √9801 - √1681 = 99 - 41 = 58.\nOption Check: Option 1 (58) is exact; 68, 78, and 88 differ by multiples of 10."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The investments of three partners, P, Q, and R, are initially in the ratio 6 : 7 : 9. After a year, P adds ₹30,000, Q adds ₹25,000, and R adds some amount to their respective investments. The new ratio of their investments becomes 8 : 9 : 11. Find the amount (in ₹) added by partner R.",
+        "options": [
+          "₹10,000",
+          "₹12,500",
+          "₹15,000",
+          "₹18,000"
+        ],
+        "explanation": "Core Concept: Set initial investments as 6x, 7x, and 9x, then equate the updated ratio of P and Q to solve for x.\nStep-by-Step Solution: (6x + 30,000) / (7x + 25,000) = 8/9 → 54x + 270,000 = 56x + 200,000 → 2x = 70,000 → x = 35,000. New P = 6(35,000) + 30,000 = ₹240,000 (= 8 × 30,000), so new R = 11 × 30,000 = ₹330,000. Initial R = 9 × 35,000 = ₹315,000. Amount added by R = 330,000 - 315,000 = ₹15,000.\nOption Check: Option 3 (₹15,000) matches the exact calculation; ₹10,000, ₹12,500, and ₹18,000 fail to produce the 8 : 9 : 11 ratio."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "An employee contributes 20% of their salary to charity. From the remaining amount, 40% is allocated to investments. The rest is divided for education and travel in the ratio 7: 5. If the expense on travel is ₹6000, what is the employee's total salary?",
+        "options": [
+          "₹28,000",
+          "₹30,000",
+          "₹32,000",
+          "₹35,000"
+        ],
+        "explanation": "Core Concept: Track sequential percentage deductions from the remaining salary before applying the final ratio.\nStep-by-Step Solution: After 20% charity, 80% remains. After 40% of that goes to investments, 60% of 80% = 48% remains. Travel gets 5/(7 + 5) = 5/12 of 48% = 20% of total salary. Since 20% = ₹6,000, total salary = 6,000 × 5 = ₹30,000.\nOption Check: Option 2 (₹30,000) yields ₹6,000 for travel; ₹28,000, ₹32,000, and ₹35,000 give ₹5,600, ₹6,400, and ₹7,000."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A certain amount increases to five times its initial value after 10 years of compounding interest. How many years will it take for it to grow to twenty-five times its original amount?",
+        "options": [
+          "22",
+          "20",
+          "19",
+          "18"
+        ],
+        "explanation": "Core Concept: Under compound interest, if a sum multiplies by k in t years, it multiplies by kⁿ in n × t years.\nStep-by-Step Solution: The amount becomes 5 times in 10 years. Since 25 = 5², it will take 2 × 10 = 20 years to become 25 times.\nOption Check: Option 2 (20) is exact; 18, 19, and 22 do not match the exponential doubling of the 10-year period."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A software company developed 800 licenses for a new application at a total cost of ₹4,000,000. They provided 50 licenses free to their top beta testers. For the remaining licenses, they offered a 15% discount on the market price of ₹6000 per license. Additionally, they gave 1 license free for every 9 licenses bought. If all 800 licenses were distributed, what is the company's overall gain or loss percentage?",
+        "options": [
+          "15.64% profit",
+          "13.94% profit",
+          "13.94% loss",
+          "15.64% profit"
+        ],
+        "explanation": "Core Concept: Compute total revenue from paid licenses only, then compare with total development cost to find gain/loss percentage.\nStep-by-Step Solution: Total CP = ₹4,000,000. After 50 free beta licenses, 750 remain. With 'buy 9 get 1 free', 9 of every 10 distributed licenses are paid, so paid licenses = 750 × (9/10) = 675. Discounted SP per license = ₹6,000 × 0.85 = ₹5,100. Total SP = 675 × 5,100 = ₹3,442,500. Loss = 4,000,000 - 3,442,500 = ₹557,500. Loss % = (557,500 / 4,000,000) × 100 = 13.9375% ≈ 13.94% loss.\nOption Check: Option 3 (13.94% loss) is exact; Options 1, 2, and 4 wrongly state profit."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The speeds of two motorcyclists are in the ratio 5 : 3. If the slower motorcyclist has a 24 km head start, and his speed is 12 km/h,\nhow far (in km) will the faster motorcyclist travel to overtake him?",
+        "options": [
+          "40 km",
+          "48 km",
+          "60 km",
+          "72 km"
+        ],
+        "explanation": "Core Concept: Use relative speed (faster - slower) to find overtaking time, then multiply by the faster rider's speed.\nStep-by-Step Solution: Speeds are in ratio 5 : 3. Since 3 parts = 12 km/h, 1 part = 4 km/h, so faster speed = 5 × 4 = 20 km/h. Relative speed = 20 - 12 = 8 km/h. Time to close the 24 km gap = 24 / 8 = 3 hours. Distance covered by faster rider = 20 × 3 = 60 km.\nOption Check: Option 3 (60 km) is exact; 40, 48, and 72 km do not match 3 hours at 20 km/h."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A shopkeeper took a loan of ₹7500 from a bank on 1 April 2025 with simple interest at 9% per annum. He decided to clear the loan on 1 September 2025. How much amount did he pay back to the bank?",
+        "options": [
+          "₹7775.00",
+          "₹7781.25",
+          "₹7784.79",
+          "₹7790.00"
+        ],
+        "explanation": "Core Concept: Simple Interest SI = (P × R × T) / 100 and Amount = P + SI.\nStep-by-Step Solution: From 1 April 2025 to 1 September 2025 is 5 months = 5/12 year. SI = (7,500 × 9 × 5) / (100 × 12) = 3,375 / 12 = ₹281.25. Total amount repaid = 7,500 + 281.25 = ₹7,781.25.\nOption Check: Option 2 (₹7781.25) matches the exact repayment amount; Options 1, 3, and 4 give different totals."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Which of these is both an Integer and a Whole number?",
+        "options": [
+          "−4",
+          "0",
+          "3.5",
+          "1/2"
+        ],
+        "explanation": "Core Concept: Whole numbers are {0, 1, 2, 3, ...} and integers are {..., −2, −1, 0, 1, 2, ...}; every whole number is an integer, whereas negative integers and fractions/decimals are not whole numbers.\nStep-by-Step Solution: 0 belongs to both the set of whole numbers and the set of integers. −4 is an integer but not a whole number, while 3.5 and 1/2 are neither.\nOption Check: Option 2 (0) is unambiguously both an integer and a whole number; −4, 3.5, and 1/2 are not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A, B, and C invested in a business in the ratio 2:3:5. After a year, the total profit is Rs. 1,00,000. What is B's share?",
+        "options": [
+          "Rs. 30,000",
+          "Rs. 25,000",
+          "Rs. 20,000",
+          "Rs. 40,000"
+        ],
+        "explanation": "Core Concept: When investment durations are equal, profit is shared in the exact ratio of investments.\nStep-by-Step Solution: Total ratio parts = 2 + 3 + 5 = 10. B's share = (3 / 10) × ₹1,00,000 = ₹30,000.\nOption Check: Option 1 (Rs. 30,000) matches B's 3/10 share; Rs. 20,000 is A's share, while Rs. 25,000 and Rs. 40,000 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A solid pyramid is to be painted. If paint covers 2 m²/litre and total surface is 48 m², how much paint is needed, including 5% extra for retouch?",
+        "options": [
+          "25.2 litres",
+          "35.8 litres",
+          "20.4 litres",
+          "15.5 litres"
+        ],
+        "explanation": "Core Concept: Divide total surface area by coverage per litre, then add the 5% extra allowance.\nStep-by-Step Solution: Base paint required = 48 m² ÷ 2 m²/litre = 24 litres. Adding 5% extra: 24 × 1.05 = 24 + 1.2 = 25.2 litres.\nOption Check: Option 1 (25.2 litres) is exact; 35.8, 20.4, and 15.5 litres do not match 24 × 1.05."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "An L-shaped floor is made of two rectangles (6 m × 4 m and 8 m × 6 m). Tiles cost ₹450/m², but a 10% discount is given if more than 70 m² is tiled. What is the total cost after discount?",
+        "options": [
+          "₹30,600",
+          "₹29,160",
+          "₹29,240",
+          "₹29,540"
+        ],
+        "explanation": "Core Concept: Sum the areas of the two non-overlapping rectangles, check the discount threshold, and compute the discounted cost.\nStep-by-Step Solution: Total area = (6 × 4) + (8 × 6) = 24 + 48 = 72 m². Since 72 m² > 70 m², a 10% discount applies. Gross cost = 72 × ₹450 = ₹32,400. Net cost after 10% discount = 32,400 × 0.90 = ₹29,160.\nOption Check: Option 2 (₹29,160) is exact; ₹30,600, ₹29,240, and ₹29,540 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A large regular polygon is made by combining 6 regular hexagons around a common center. What is the ratio of area of the combined\nshape to one hexagon?",
+        "options": [
+          "5:1",
+          "6:1",
+          "7:1",
+          "8:1"
+        ],
+        "explanation": "Core Concept: When n identical non-overlapping shapes are combined, the total area is n times the area of a single shape.\nStep-by-Step Solution: Combining 6 congruent regular hexagons gives total area = 6 × A, where A is the area of one hexagon. Ratio = 6A : A = 6 : 1.\nOption Check: Option 2 (6 : 1) is exact; 5 : 1, 7 : 1, and 8 : 1 correspond to wrong counts."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A triangular traffic sign has sides measuring 13 m, 14 m, and 15 m. If the cost to paint the sign is ₹5 per square meter, what will be the total expense to paint the entire sign?",
+        "options": [
+          "₹420",
+          "₹380",
+          "₹360",
+          "₹480"
+        ],
+        "explanation": "Core Concept: Use Heron's formula, Area = √[s(s - a)(s - b)(s - c)] where s = (a + b + c)/2, then multiply by the rate per m².\nStep-by-Step Solution: s = (13 + 14 + 15)/2 = 21 m. Area = √(21 × 8 × 7 × 6) = √(7056) = 84 m². Total painting cost = 84 × ₹5 = ₹420.\nOption Check: Option 1 (₹420) is exact; ₹380, ₹360, and ₹480 do not equal 84 × 5."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If sin θ = cos θ, what is the value of θ (in degrees)?",
+        "options": [
+          "45°",
+          "35°",
+          "30°",
+          "40°"
+        ],
+        "explanation": "Core Concept: For acute angles, sin θ = cos θ holds when tan θ = 1.\nStep-by-Step Solution: Dividing both sides by cos θ gives sin θ / cos θ = 1 → tan θ = 1 → θ = 45°.\nOption Check: Option 1 (45°) satisfies sin 45° = cos 45° = 1/√2; 35°, 30°, and 40° do not."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The base area of a prism is increased by 25%, while the height remains the same. By what percentage does the volume increase?",
+        "options": [
+          "10%",
+          "20%",
+          "25%",
+          "30%"
+        ],
+        "explanation": "Core Concept: Volume of a prism is V = Base Area × Height, so V is directly proportional to the base area when height is fixed.\nStep-by-Step Solution: If base area increases by 25% (becomes 1.25B) and height h stays constant, new volume = 1.25Bh = 1.25V, a 25% increase.\nOption Check: Option 3 (25%) is exact; 10%, 20%, and 30% do not match the direct proportionality."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A man and a woman are together filling a tank with water. The man pours 4 liters of water every 3 minutes, while the woman pours 3 liters every 4 minutes. How much time will it take to fill 100 liters of water in the tank?",
+        "options": [
+          "38 min",
+          "40 min",
+          "44 min",
+          "48 min"
+        ],
+        "explanation": "Core Concept: Add the individual per-minute filling rates to get the combined rate, then divide total volume by the combined rate.\nStep-by-Step Solution: Man's rate = 4/3 L/min; woman's rate = 3/4 L/min. Combined rate = 4/3 + 3/4 = (16 + 9)/12 = 25/12 L/min. Time for 100 L = 100 ÷ (25/12) = 100 × 12 / 25 = 48 minutes.\nOption Check: Option 4 (48 min) is exact; 38, 40, and 44 min yield less than 100 litres."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Three numbers are in the ratio 2:3:5. If their average is 100, what is the difference between the largest and the smallest number?",
+        "options": [
+          "100",
+          "90",
+          "80",
+          "70"
+        ],
+        "explanation": "Core Concept: Total sum = Average × Number of items; equate this to the sum of ratio parts.\nStep-by-Step Solution: Sum of the three numbers = 100 × 3 = 300. Total ratio parts = 2 + 3 + 5 = 10, so 1 part = 300 / 10 = 30. Difference between largest and smallest = (5 - 2) × 30 = 3 × 30 = 90.\nOption Check: Option 2 (90) is exact (150 - 60 = 90); 100, 80, and 70 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "profit-loss-discount",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A can contains 40 litres of oil at Rs. 50/litre. Another can contains 60 litres of oil at Rs. 60/litre. They are mixed, and 20 litres are sold at Rs. 70/litre. How much profit or loss does the seller make on this sale?",
+        "options": [
+          "Rs. 160 profit",
+          "Rs. 160 loss",
+          "Rs. 280 loss",
+          "Rs. 280 profit"
+        ],
+        "explanation": "Core Concept: Find the weighted-average cost price per litre of the mixture, then compute profit on the 20 litres sold.\nStep-by-Step Solution: Total cost = (40 × ₹50) + (60 × ₹60) = ₹2,000 + ₹3,600 = ₹5,600 for 100 litres → CP = ₹56/litre. Selling price = ₹70/litre, so profit per litre = 70 - 56 = ₹14. On 20 litres, total profit = 20 × ₹14 = ₹280.\nOption Check: Option 4 (Rs. 280 profit) is exact; Options 1, 2, and 3 have the wrong amount or direction."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If cosA = 1 - 2sin²A, then what is the value of cos2A?",
+        "options": [
+          "sinA",
+          "1 − 2sin²A",
+          "secA",
+          "Cannot be determined"
+        ],
+        "explanation": "Core Concept: Recall the standard double-angle trigonometric identity for cosine: cos 2A = cos²A - sin²A = 1 - 2sin²A = 2cos²A - 1.\nStep-by-Step Solution: Directly from the double-angle identity, cos 2A = 1 - 2sin²A. (The stem contains a minor print omission of '2' in 'cosA'.)\nOption Check: Option 2 (1 - 2sin²A) matches the standard identity; sin A and sec A are unequal to cos 2A."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "coordinate-geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "What is the equation of line through (1,2) and (3,8)",
+        "options": [
+          "y = 3x − 1",
+          "y = 2x + 1",
+          "y = 4x − 2",
+          "y = 4x + 2"
+        ],
+        "explanation": "Core Concept: Find the slope m = (y₂ - y₁) / (x₂ - x₁) and apply point-slope form y - y₁ = m(x - x₁).\nStep-by-Step Solution: Slope m = (8 - 2) / (3 - 1) = 6 / 2 = 3. Using point (1, 2): y - 2 = 3(x - 1) → y = 3x - 1.\nOption Check: Option 1 (y = 3x - 1) satisfies both (1, 2) and (3, 8); Options 2, 3, and 4 fail at (3, 8)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "If sin(3x + 10°) = cos(2x - 5°), find x.",
+        "options": [
+          "27°",
+          "30°",
+          "25°",
+          "17°"
+        ],
+        "explanation": "Core Concept: If sin A = cos B for acute angles, then A + B = 90° (complementary angles).\nStep-by-Step Solution: (3x + 10°) + (2x - 5°) = 90° → 5x + 5° = 90° → 5x = 85° → x = 17°.\nOption Check: Option 4 (17°) gives sin 61° = cos 29°, which is true; 27°, 30°, and 25° do not sum to 90°."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "The number of triangles formed by diagonals from one vertex of an octagon is:",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "explanation": "Core Concept: Diagonals drawn from a single vertex of an n-sided convex polygon divide it into exactly (n - 2) triangles.\nStep-by-Step Solution: An octagon has n = 8 sides, so diagonals from one vertex form 8 - 2 = 6 triangles.\nOption Check: Option 2 (6) is exact; 5 corresponds to a heptagon, 7 to a nonagon, and 8 to a decagon."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "coordinate-geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A right triangle has vertices at P(0, 0), Q(8, 0), and R(0, 6). What are the coordinates of its Circumcenter?",
+        "options": [
+          "(4,3)",
+          "(3, 4)",
+          "(4,4)",
+          "(2, 2)"
+        ],
+        "explanation": "Core Concept: The circumcenter of a right-angled triangle lies at the exact midpoint of its hypotenuse.\nStep-by-Step Solution: P(0, 0), Q(8, 0), and R(0, 6) form a right angle at P(0, 0), so QR is the hypotenuse. Midpoint of QR = ((8 + 0)/2, (0 + 6)/2) = (4, 3).\nOption Check: Option 1 ((4, 3)) is equidistant (5 units) from P, Q, and R; Options 2, 3, and 4 are not."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Simplify: √12 + √75",
+        "options": [
+          "6√3",
+          "7√3",
+          "8√3",
+          "9√3"
+        ],
+        "explanation": "Core Concept: Factor out the largest perfect square inside each radical to combine like surds.\nStep-by-Step Solution: √12 = √(4 × 3) = 2√3 and √75 = √(25 × 3) = 5√3. Adding like surds: 2√3 + 5√3 = 7√3.\nOption Check: Option 2 (7√3) is exact; 6√3, 8√3, and 9√3 result from incorrect coefficients."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A 5-foot person casts a 4-foot shadow. At the same time, a tree casts a 20-foot shadow. How tall is the tree?",
+        "options": [
+          "20 feet",
+          "25 feet",
+          "30 feet",
+          "40 feet"
+        ],
+        "explanation": "Core Concept: At the same time of day, vertical objects and their shadows form similar right triangles, so height / shadow is constant.\nStep-by-Step Solution: 5 / 4 = h / 20 → h = (5 × 20) / 4 = 25 feet.\nOption Check: Option 2 (25 feet) maintains the 5 : 4 ratio; 20, 30, and 40 feet violate the proportion."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Fill in the blank with the correctly spelt word.\nThe ___ of the ancient manuscript was a painstaking process.",
+        "options": [
+          "resurection",
+          "ressurection",
+          "resurrection",
+          "resurraction"
+        ],
+        "explanation": "Core Concept: 'Resurrection' (revival or restoration) is spelled with one 's' and double 'r': r-e-s-u-r-r-e-c-t-i-o-n.\nStep-by-Step Solution: Check the doubled consonant: 're-' + 'surrect' + '-ion' = resurrection.\nOption Check: Option 3 (resurrection) is correctly spelled; Options 1, 2, and 4 have single 'r', double 's', or wrong vowel 'a'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitution for the words in italics.\nThe professor specialized in the study of ancient societies.",
+        "options": [
+          "Anthropology",
+          "Sociology",
+          "Archaeology",
+          "Paleontology"
+        ],
+        "explanation": "Core Concept: Match the academic discipline suffix '-logy' (study of) with its Greek root.\nStep-by-Step Solution: 'Archaeology' (Greek archaios = ancient) is specifically the study of ancient human societies through excavation and analysis of material remains.\nOption Check: Option 3 (Archaeology) is exact; Anthropology studies humankind broadly, Sociology studies contemporary society, and Paleontology studies fossils."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: CHICANERY",
+        "options": [
+          "Truth",
+          "Deception",
+          "Honesty",
+          "Loyalty"
+        ],
+        "explanation": "Core Concept: 'Chicanery' means the use of trickery, subterfuge, or clever deceit to achieve an end.\nStep-by-Step Solution: Among the choices, 'Deception' directly conveys trickery or dishonesty.\nOption Check: Option 2 (Deception) is the synonym; Truth, Honesty, and Loyalty are antonyms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Furtive",
+        "options": [
+          "Covert",
+          "Sneaky",
+          "Open",
+          "Stealthy"
+        ],
+        "explanation": "Core Concept: 'Furtive' means secretive, sly, or attempting to avoid notice.\nStep-by-Step Solution: The direct opposite of secretive/concealed behavior is 'Open' (frank, visible, unhidden).\nOption Check: Option 3 (Open) is the antonym; Covert, Sneaky, and Stealthy are all synonyms of furtive."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nWhistle in the dark",
+        "options": [
+          "Speak without clarity",
+          "Put on a brave front despite fear",
+          "Refuse to take sides",
+          "Enjoy loneliness"
+        ],
+        "explanation": "Core Concept: Idioms carry figurative meanings beyond their literal words.\nStep-by-Step Solution: 'Whistle in the dark' figuratively means trying to appear brave, confident, or cheerful while actually feeling afraid or uncertain.\nOption Check: Option 2 (Put on a brave front despite fear) captures the exact idiom; Options 1, 3, and 4 are unrelated."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nSound and fury",
+        "options": [
+          "Echoes of truth from the past",
+          "Great uproar that signifies nothing",
+          "Confession followed by silence",
+          "Loud actions with enduring impact"
+        ],
+        "explanation": "Core Concept: 'Sound and fury' comes from Shakespeare's Macbeth ('full of sound and fury, signifying nothing').\nStep-by-Step Solution: It refers to loud commotion, passionate anger, or noisy excitement that produces no meaningful result.\nOption Check: Option 2 (Great uproar that signifies nothing) is exact; Options 1, 3, and 4 distort the literary meaning."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct spelling for a word meaning ‘capable of being done’.",
+        "options": [
+          "Feaseable",
+          "Feasible",
+          "Fiesible",
+          "Fiesable"
+        ],
+        "explanation": "Core Concept: Check standard English spelling of '-ible' adjectives.\nStep-by-Step Solution: 'Feasible' (capable of being done or achieved) is spelled f-e-a-s-i-b-l-e.\nOption Check: Option 2 (Feasible) is correct; Feaseable, Fiesible, and Fiesable misspell either the vowel pair 'ea' or the suffix '-ible'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the correct spelling for a term meaning to speak ambiguously or avoid the truth.",
+        "options": [
+          "Prevericate",
+          "Prevaricate",
+          "Prevarricate",
+          "Privaricate"
+        ],
+        "explanation": "Core Concept: 'Prevaricate' (speak evasively or avoid the truth) derives from Latin praevaricari.\nStep-by-Step Solution: It is spelled p-r-e-v-a-r-i-c-a-t-e with 'e', 'a', single 'r', and 'i'.\nOption Check: Option 2 (Prevaricate) is exact; Options 1, 3, and 4 contain vowel or double-r spelling errors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A person who loves and collects books’.",
+        "options": [
+          "Philatelist",
+          "Bibliophile",
+          "Calligrapher",
+          "Archivist"
+        ],
+        "explanation": "Core Concept: Greek roots 'biblio-' (book) + '-phile' (lover) form the word for a book lover.\nStep-by-Step Solution: A person who loves and collects books is called a 'Bibliophile'.\nOption Check: Option 2 (Bibliophile) is exact; Philatelist collects stamps, Calligrapher practices decorative handwriting, and Archivist manages historical records."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe director demanded the screenplay be revised to eliminate __ dialogue.",
+        "options": [
+          "superfluous",
+          "superfluity",
+          "superfluously",
+          "superfluousness"
+        ],
+        "explanation": "Core Concept: Identify the part of speech required to modify the noun 'dialogue'.\nStep-by-Step Solution: An adjective is needed before the noun 'dialogue'. 'Superfluous' (adjective, meaning unnecessary/excessive) fits grammatically and contextually.\nOption Check: Option 1 (superfluous) is an adjective; superfluity and superfluousness are nouns, and superfluously is an adverb."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nTo ensure every participant be heard (1)/ the chairperson requested that questions (2)/ be submitted in advance and that (3)/\nmoderators be assigned to each group. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: The verb 'ensure' takes an indicative clause ('ensure that every participant is heard'), whereas mandative subjunctive ('be') follows verbs of demand/request like 'requested that'.\nStep-by-Step Solution: Part (1) erroneously uses the bare subjunctive 'be heard' after 'To ensure'; it should be 'To ensure that every participant is heard'. Parts (2)–(4) correctly use the mandative subjunctive after 'requested that'.\nOption Check: Option 1 (part 1) contains the grammatical error; parts (2), (3), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nThe audience applauded the singer enthusiastically.",
+        "options": [
+          "The singer was applauded enthusiastically by the audience.",
+          "The singer is applauded enthusiastically by the audience.",
+          "The singer has been applauded enthusiastically by the audience.",
+          "The singer was being applauded enthusiastically by the audience."
+        ],
+        "explanation": "Core Concept: Simple Past active (Subject + V₂ + Object) converts to passive as (Object + was/were + V₃ + by + Subject).\nStep-by-Step Solution: 'The audience applauded the singer enthusiastically' → 'The singer was applauded enthusiastically by the audience.'\nOption Check: Option 1 preserves Simple Past tense accurately; Option 2 shifts to present simple, Option 3 to present perfect, and Option 4 to past continuous."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe official, addressing the press yesterday, (1)/ claimed that the matter had been resolved (2)/ though no evidence supporting the\nstatement (3)/ was ever made available. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Check clause punctuation and subordinating structure in formal error-spotting sentences.\nStep-by-Step Solution: Part (3) introduces the concessive clause 'though no evidence supporting the statement' without a preceding comma or clearer relative clause ('although no evidence to support the statement'), which is keyed as the error segment.\nOption Check: Option 3 (part 3) matches the official key; parts (1), (2), and (4) maintain proper past-perfect sequence and passive agreement."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nHe could not lead the team under pressure.",
+        "options": [
+          "They used lead pipes in old construction.",
+          "He tried to lead the meeting professionally.",
+          "She leads the choir every Sunday.",
+          "He wrote a report on leadership styles."
+        ],
+        "explanation": "Core Concept: A homonym/homograph shares the exact same spelling as the target word but has a completely different meaning (and sometimes different pronunciation).\nStep-by-Step Solution: In the stem, 'lead' (/liːd/) is a verb meaning to guide or direct. In Option 1, 'lead' (/lɛd/) is a noun referring to the heavy metal used in pipes.\nOption Check: Option 1 uses the metal homonym; Options 2, 3, and 4 all use 'lead/leadership' in the same 'guide/direct' sense."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nWas the conclusion reached by the jury after reviewing all the evidence?",
+        "options": [
+          "Did the jury reach the conclusion after reviewing all the evidence?",
+          "Was all the evidence reviewed after reaching a conclusion by the jury?",
+          "Had the jury reached a conclusion by the time the evidence was reviewed?",
+          "Did the evidence conclude the jury's review?"
+        ],
+        "explanation": "Core Concept: Interrogative Simple Past passive ('Was/Were + Object + V₃ + by + Subject?') converts to active as ('Did + Subject + V₁ + Object?').\nStep-by-Step Solution: 'Was the conclusion reached by the jury after reviewing all the evidence?' → 'Did the jury reach the conclusion after reviewing all the evidence?'\nOption Check: Option 1 keeps the exact tense, subject, and object; Option 2 stays passive, Option 3 shifts to past perfect, and Option 4 alters the meaning."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nThe proliferation of social media has fundamentally transformed the democratic landscape, acting both as a catalyst for civic\nengagement and a conduit for manipulation. Platforms like Twitter, Facebook, and Instagram, once relegated to the domain of\npersonal expression, now serve as powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for\ncauses, and scrutinize authority in real-time. At its core, democracy thrives on the free flow of information, and social media\nostensibly democratizes this process by dismantling traditional gatekeeping. Political leaders communicate directly with constituents,\nbypassing editorial filters, while grassroots movements harness virality to amplify marginalized voices. During critical events—be it\nelections, protests, or legislative debates—social media acts as a digital agora, fostering participatory dialogue that was once\nconfined to town halls or print columns. However, this unprecedented openness is double-edged. The same platforms that\ndisseminate truth can also propagate misinformation, polarize public opinion, and algorithmically reinforce ideological silos. Electoral\ninterference through fake accounts, coordinated trolling, and the spread of disinformation campaigns have threatened electoral\nintegrity in several democracies. Moreover, emotionally charged content, optimized for engagement rather than accuracy, often\neclipses nuanced debate, reducing political discourse to a cacophony of outrage. The role of social media in democracy, therefore, is\ncontingent not just on its technological architecture, but on the ethical frameworks governing its use. Regulatory oversight, media\nliteracy, and algorithmic transparency are essential to harness its democratic potential while mitigating its subversive tendencies. In\nessence, social media is neither inherently virtuous nor inherently corrosive—it is a mirror of societal intent. Whether it becomes a\npillar of democratic resilience or a tool of populist distortion depends largely on how it is wielded by citizens, institutions, and\nplatforms alike.\nWhat primary democratic function does social media serve, as per the passage?",
+        "options": [
+          "Monitoring elections",
+          "Encouraging economic debates",
+          "Enabling real-time civic participation",
+          "Promoting cultural diversity"
+        ],
+        "explanation": "Core Concept: Locate the explicit supporting sentence in the reading comprehension passage.\nStep-by-Step Solution: The passage states that social media serves as 'powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for causes, and scrutinize authority in real-time' and fosters 'participatory dialogue'.\nOption Check: Option 3 (Enabling real-time civic participation) directly paraphrases the passage; Options 1, 2, and 4 are not stated as the primary function."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nThe proliferation of social media has fundamentally transformed the democratic landscape, acting both as a catalyst for civic\nengagement and a conduit for manipulation. Platforms like Twitter, Facebook, and Instagram, once relegated to the domain of\npersonal expression, now serve as powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for\ncauses, and scrutinize authority in real-time. At its core, democracy thrives on the free flow of information, and social media\nostensibly democratizes this process by dismantling traditional gatekeeping. Political leaders communicate directly with constituents,\nbypassing editorial filters, while grassroots movements harness virality to amplify marginalized voices. During critical events—be it\nelections, protests, or legislative debates—social media acts as a digital agora, fostering participatory dialogue that was once\nconfined to town halls or print columns. However, this unprecedented openness is double-edged. The same platforms that\ndisseminate truth can also propagate misinformation, polarize public opinion, and algorithmically reinforce ideological silos. Electoral\ninterference through fake accounts, coordinated trolling, and the spread of disinformation campaigns have threatened electoral\nintegrity in several democracies. Moreover, emotionally charged content, optimized for engagement rather than accuracy, often\neclipses nuanced debate, reducing political discourse to a cacophony of outrage. The role of social media in democracy, therefore, is\ncontingent not just on its technological architecture, but on the ethical frameworks governing its use. Regulatory oversight, media\nliteracy, and algorithmic transparency are essential to harness its democratic potential while mitigating its subversive tendencies. In\nessence, social media is neither inherently virtuous nor inherently corrosive—it is a mirror of societal intent. Whether it becomes a\npillar of democratic resilience or a tool of populist distortion depends largely on how it is wielded by citizens, institutions, and\nplatforms alike.\nWhat sociocultural factor impedes the growth of vocational education in India?",
+        "options": [
+          "Skill India Mission",
+          "National Education Policy 2020",
+          "Sarva Shiksha Abhiyan",
+          "Digital India Policy"
+        ],
+        "explanation": "Core Concept: Note on source discrepancy: Q92–Q95 were extracted with the social media passage from Q91 instead of the original vocational education passage, and Q92's question stem duplicates Q93 while its options list Indian education policies.\nStep-by-Step Solution: Judging from the four policy options, the original question asked which policy promotes vocational education integration in India—namely the National Education Policy (NEP) 2020, which embeds vocational exposure from Grade 6 onward. Official key Option 2 is preserved unchanged and logged in manual-review.\nOption Check: Option 2 (National Education Policy 2020) is the official key; Skill India Mission, Sarva Shiksha Abhiyan, and Digital India Policy are other initiatives."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nThe proliferation of social media has fundamentally transformed the democratic landscape, acting both as a catalyst for civic\nengagement and a conduit for manipulation. Platforms like Twitter, Facebook, and Instagram, once relegated to the domain of\npersonal expression, now serve as powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for\ncauses, and scrutinize authority in real-time. At its core, democracy thrives on the free flow of information, and social media\nostensibly democratizes this process by dismantling traditional gatekeeping. Political leaders communicate directly with constituents,\nbypassing editorial filters, while grassroots movements harness virality to amplify marginalized voices. During critical events—be it\nelections, protests, or legislative debates—social media acts as a digital agora, fostering participatory dialogue that was once\nconfined to town halls or print columns. However, this unprecedented openness is double-edged. The same platforms that\ndisseminate truth can also propagate misinformation, polarize public opinion, and algorithmically reinforce ideological silos. Electoral\ninterference through fake accounts, coordinated trolling, and the spread of disinformation campaigns have threatened electoral\nintegrity in several democracies. Moreover, emotionally charged content, optimized for engagement rather than accuracy, often\neclipses nuanced debate, reducing political discourse to a cacophony of outrage. The role of social media in democracy, therefore, is\ncontingent not just on its technological architecture, but on the ethical frameworks governing its use. Regulatory oversight, media\nliteracy, and algorithmic transparency are essential to harness its democratic potential while mitigating its subversive tendencies. In\nessence, social media is neither inherently virtuous nor inherently corrosive—it is a mirror of societal intent. Whether it becomes a\npillar of democratic resilience or a tool of populist distortion depends largely on how it is wielded by citizens, institutions, and\nplatforms alike.\nWhat sociocultural factor impedes the growth of vocational education in India?",
+        "options": [
+          "High tuition costs",
+          "Illiteracy",
+          "Stigma against manual labor",
+          "Shortage of teachers"
+        ],
+        "explanation": "Core Concept: Identify the sociocultural barrier to vocational education in India (note: source PDF attached Q91's passage to Q92–Q95 instead of the vocational-education passage).\nStep-by-Step Solution: In Indian society, white-collar academic degrees are traditionally favored over hands-on trades due to deep-rooted social stigma against manual labor, which impedes vocational education uptake.\nOption Check: Option 3 (Stigma against manual labor) is specifically a sociocultural factor; tuition costs, illiteracy, and teacher shortages are economic or structural factors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nThe proliferation of social media has fundamentally transformed the democratic landscape, acting both as a catalyst for civic\nengagement and a conduit for manipulation. Platforms like Twitter, Facebook, and Instagram, once relegated to the domain of\npersonal expression, now serve as powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for\ncauses, and scrutinize authority in real-time. At its core, democracy thrives on the free flow of information, and social media\nostensibly democratizes this process by dismantling traditional gatekeeping. Political leaders communicate directly with constituents,\nbypassing editorial filters, while grassroots movements harness virality to amplify marginalized voices. During critical events—be it\nelections, protests, or legislative debates—social media acts as a digital agora, fostering participatory dialogue that was once\nconfined to town halls or print columns. However, this unprecedented openness is double-edged. The same platforms that\ndisseminate truth can also propagate misinformation, polarize public opinion, and algorithmically reinforce ideological silos. Electoral\ninterference through fake accounts, coordinated trolling, and the spread of disinformation campaigns have threatened electoral\nintegrity in several democracies. Moreover, emotionally charged content, optimized for engagement rather than accuracy, often\neclipses nuanced debate, reducing political discourse to a cacophony of outrage. The role of social media in democracy, therefore, is\ncontingent not just on its technological architecture, but on the ethical frameworks governing its use. Regulatory oversight, media\nliteracy, and algorithmic transparency are essential to harness its democratic potential while mitigating its subversive tendencies. In\nessence, social media is neither inherently virtuous nor inherently corrosive—it is a mirror of societal intent. Whether it becomes a\npillar of democratic resilience or a tool of populist distortion depends largely on how it is wielded by citizens, institutions, and\nplatforms alike.\nWhat distinguishes vocational education from traditional academic education according to the author?",
+        "options": [
+          "It is cheaper",
+          "It promotes memorization",
+          "It focuses on practical competencies",
+          "It has more exams"
+        ],
+        "explanation": "Core Concept: Distinguish vocational education from conventional academic education (note: source PDF attached Q91's passage to Q92–Q95).\nStep-by-Step Solution: Unlike traditional academic curricula centered on theory, vocational education emphasizes job-ready, hands-on practical competencies and applied skills.\nOption Check: Option 3 (It focuses on practical competencies) is the defining distinction; being cheaper, promoting memorization, or having more exams do not define vocational education."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage :\nThe proliferation of social media has fundamentally transformed the democratic landscape, acting both as a catalyst for civic\nengagement and a conduit for manipulation. Platforms like Twitter, Facebook, and Instagram, once relegated to the domain of\npersonal expression, now serve as powerful instruments of political discourse, enabling citizens to articulate opinions, mobilize for\ncauses, and scrutinize authority in real-time. At its core, democracy thrives on the free flow of information, and social media\nostensibly democratizes this process by dismantling traditional gatekeeping. Political leaders communicate directly with constituents,\nbypassing editorial filters, while grassroots movements harness virality to amplify marginalized voices. During critical events—be it\nelections, protests, or legislative debates—social media acts as a digital agora, fostering participatory dialogue that was once\nconfined to town halls or print columns. However, this unprecedented openness is double-edged. The same platforms that\ndisseminate truth can also propagate misinformation, polarize public opinion, and algorithmically reinforce ideological silos. Electoral\ninterference through fake accounts, coordinated trolling, and the spread of disinformation campaigns have threatened electoral\nintegrity in several democracies. Moreover, emotionally charged content, optimized for engagement rather than accuracy, often\neclipses nuanced debate, reducing political discourse to a cacophony of outrage. The role of social media in democracy, therefore, is\ncontingent not just on its technological architecture, but on the ethical frameworks governing its use. Regulatory oversight, media\nliteracy, and algorithmic transparency are essential to harness its democratic potential while mitigating its subversive tendencies. In\nessence, social media is neither inherently virtuous nor inherently corrosive—it is a mirror of societal intent. Whether it becomes a\npillar of democratic resilience or a tool of populist distortion depends largely on how it is wielded by citizens, institutions, and\nplatforms alike.\nAccording to the author, what broader role does vocational education serve beyond economic purposes?",
+        "options": [
+          "Reducing corruption",
+          "Encouraging foreign investment",
+          "Democratizing opportunity",
+          "Promoting private universities"
+        ],
+        "explanation": "Core Concept: Identify the broader social purpose of vocational education beyond economic productivity (note: source PDF attached Q91's passage to Q92–Q95).\nStep-by-Step Solution: By creating accessible skill pathways for learners from diverse socioeconomic backgrounds without requiring expensive degree tracks, vocational education democratizes opportunity and fosters social mobility.\nOption Check: Option 3 (Democratizing opportunity) reflects the broader social role; reducing corruption, foreign investment, and private universities are unrelated."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nI object for your behaviour.",
+        "options": [
+          "to your behaviour",
+          "with your behaviour",
+          "on your behaviour",
+          "against your behaviour"
+        ],
+        "explanation": "Core Concept: The verb 'object' is strictly paired with the fixed preposition 'to' ('object to something').\nStep-by-Step Solution: Replacing the incorrect 'for' with 'to' gives the grammatically correct sentence: 'I object to your behaviour.'\nOption Check: Option 1 (to your behaviour) uses the standard collocation; 'object with/on/against' are unidiomatic."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Select the correct option for the Direct Speech conversion of the sentence below.\nShe indicated that, unless the quorum were met promptly, the charter amendments would lapse.",
+        "options": [
+          "She said, \"Unless the quorum had been met promptly, the charter amendments would have lapsed.\"",
+          "She said, \"Unless the quorum is met promptly, the charter amendments will lapse.”",
+          "She said, \"If the quorum was not met promptly, the charter amendments might have lapsed.\"",
+          "She said, \"If the quorum is promptly met, the charter amendments must not lapse.\""
+        ],
+        "explanation": "Core Concept: Converting Indirect Speech back to Direct Speech reverses tense backshifting ('were met' → 'is met', 'would lapse' → 'will lapse').\nStep-by-Step Solution: 'She indicated that, unless the quorum were met promptly, the charter amendments would lapse' reverts to: She said, \"Unless the quorum is met promptly, the charter amendments will lapse.\"\nOption Check: Option 2 reverses both verb tenses accurately while keeping 'unless'; Option 1 over-shifts to Type-3 conditional, Option 3 changes meaning/modal, and Option 4 reverses the condition."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its corresponding indirect speech.\nThe teacher said, “Be quiet in the class.”",
+        "options": [
+          "The teacher told be quiet in the class.",
+          "The teacher told them to quiet in the class.",
+          "The teacher said them to be quiet in the class.",
+          "The teacher told them to be quiet in the class."
+        ],
+        "explanation": "Core Concept: Imperative sentences in Direct Speech convert to Indirect Speech using 'told/ordered + object + to + base verb (V₁)'.\nStep-by-Step Solution: 'The teacher said, \"Be quiet in the class.\"' converts to 'The teacher told them to be quiet in the class.'\nOption Check: Option 4 follows 'told + object + to + be'; Option 1 misses object and 'to', Option 2 omits 'be', and Option 3 wrongly uses 'said them'."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences in correct order to make a logical passage.\n1. The team submitted the compiled data to the analytics division.\n2. Raw survey responses were extracted from multiple sources.\n3. Each dataset underwent preprocessing and standardization.\n4. Redundant entries were eliminated using automated filters.",
+        "options": [
+          "2-3-4-1",
+          "2-4-3-1",
+          "3-2-4-1",
+          "1-3-2-4"
+        ],
+        "explanation": "Core Concept: Arrange procedural sentences in chronological data-pipeline order: collection → preprocessing → filtering → submission.\nStep-by-Step Solution: Sentence 2 introduces raw extraction; Sentence 3 describes preprocessing/standardization; Sentence 4 removes redundant entries via filters; Sentence 1 concludes with submitting the compiled data (2-3-4-1).\nOption Check: Option 1 (2-3-4-1) follows logical workflow order; Options 2, 3, and 4 break the chronological sequence."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-20-shift-2-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-20",
+      "shift_label": "Shift 2 (12:30 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. A key strategy is to diversify energy sources, transitioning from fossil fuels to renewable alternatives like solar, wind, and\ngeothermal power.\n2. To mitigate the worst effects of climate change, the global community must drastically reduce its reliance on carbon-intensive\nenergy production.\n3. This shift not only decreases greenhouse gas emissions but also improves air quality and creates new economic opportunities.\n4. Additionally, policies that promote energy efficiency in buildings and transportation can further lower overall energy consumption.",
+        "options": [
+          "2,1,3,4",
+          "1,2,3,4",
+          "4,1,2,3",
+          "2,3,1,4"
+        ],
+        "explanation": "Core Concept: In para-jumbles, place the broad topic sentence first, followed by specific strategies, pronoun links ('This shift'), and additive connectors ('Additionally').\nStep-by-Step Solution: Sentence 2 states the overarching goal (mitigating climate change by cutting carbon-intensive energy); Sentence 1 introduces the primary strategy (shifting to renewables); Sentence 3 ('This shift') explains the benefits of Sentence 1; Sentence 4 ('Additionally') adds energy-efficiency policies (2, 1, 3, 4).\nOption Check: Option 1 (2, 1, 3, 4) maintains clear thematic and pronoun continuity; Options 2, 3, and 4 misplace the opener or 'This shift'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

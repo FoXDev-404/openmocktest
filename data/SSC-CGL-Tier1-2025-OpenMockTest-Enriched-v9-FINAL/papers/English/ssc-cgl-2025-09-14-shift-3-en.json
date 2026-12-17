@@ -1,0 +1,2395 @@
+{
+  "exam_slug": "ssc-cgl-tier-1-2025",
+  "test_slug": "ssc-cgl-2025-09-14-shift-3-en",
+  "test_type": "full_pyq",
+  "title_en": "SSC CGL Tier 1 (14 Sep 2025, Shift 3) - English",
+  "title_hi": "SSC CGL Tier 1 (14 Sep 2025, Shift 3) - Hindi",
+  "total_questions": 88,
+  "duration_minutes": 60,
+  "marks_correct": 2.0,
+  "marks_wrong": 0.5,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2025-09-14",
+  "exam_shift_label": "Shift 3 (04:00 PM)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "questions": [
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which letter in the word \"TREATMENT\" is equidistant from both ends?",
+        "options": [
+          "A",
+          "T",
+          "E",
+          "M"
+        ],
+        "explanation": "Core Concept: In a word with an odd number of letters (n), the letter equidistant from both ends is the exact middle letter at position (n + 1)/2.\nStep-by-Step Solution: The word TREATMENT has 9 letters: T(1)-R(2)-E(3)-A(4)-T(5)-M(6)-E(7)-N(8)-T(9). The middle position is (9 + 1)/2 = 5, which is 'T'.\nOption Check: Option (2) 'T' matches the 5th letter; A (4th), E (3rd/7th), and M (6th) are not equidistant from both ends."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nPRT, OQS, NPR, ?",
+        "options": [
+          "GAS",
+          "MJS",
+          "GHA",
+          "MOQ"
+        ],
+        "explanation": "Core Concept: Letter-cluster series follow consistent positional shifts across corresponding letters of each term.\nStep-by-Step Solution: Compare positions in PRT → OQS → NPR: 1st letter P(16) → O(15) → N(14) → M(13) (−1); 2nd letter R(18) → Q(17) → P(16) → O(15) (−1); 3rd letter T(20) → S(19) → R(18) → Q(17) (−1). Thus, the next cluster is MOQ.\nOption Check: Option (4) MOQ matches the (−1, −1, −1) pattern; SAS, MJS, and SHA do not follow this shift."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series.\nXJL, YMK, ZPJ, ?",
+        "options": [
+          "Only Conclusion I follows",
+          "Only Conclusion II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ],
+        "explanation": "Core Concept: Positional letter-series analysis tracks independent shifts for each letter position; note that this source item suffers from OCR merging.\nStep-by-Step Solution: For the visible series XJL, YMK, ZPJ, ?: 1st letter (+1) gives X→Y→Z→A; 2nd letter (+3) gives J→M→P→S; 3rd letter (−1) gives L→K→J→I, yielding ASI. However, the source PDF merged a garbled statement-conclusion question and attached conclusion options.\nOption Check: Official key marks Option (4) 'Neither I nor II follows' (preserved untouched; discrepancy logged for manual review because ASI is absent from the options)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Instruction: Identify the assumptions that must hold for the statement to be valid, then choose the correct option.\nStatement: The Himalayas act as a natural barrier that prevents the monsoon winds from reaching the northern plains, thereby\ncreating a dry region in the rain shadow area.\nAssumptions:\nI. The Himalayas prevent monsoon winds from reaching certain areas.\nII. The rain shadow effect leads to dry conditions in specific regions.\nIII. Monsoon winds are the sole cause of rainfall in the northern plains.",
+        "options": [
+          "Only I and II are implicit",
+          "Only I and III are implicit",
+          "Only I is implicit",
+          "All assumptions are implicit"
+        ],
+        "explanation": "Core Concept: An implicit assumption is an unstated premise that must be true for the given statement to hold logically, without introducing unsupported absolutes.\nStep-by-Step Solution: The statement says the Himalayas block monsoon winds and create a dry rain-shadow region, so both Assumption I (Himalayas block winds from reaching certain areas) and Assumption II (rain-shadow effect causes dry conditions) directly follow. Assumption III uses the extreme word 'sole', which is not implied.\nOption Check: Option (1) 'Only I and II are implicit' is correct; options including III fail due to the unwarranted extreme claim."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Each of the letters in the word LAPTOP is arranged in alphabetical order. How many letters are there in the English alphabetical series\nbetween the letter that is fourth from the left and the one that is first from the right in the new letter-cluster formed?",
+        "options": [
+          "Two",
+          "Four",
+          "Three",
+          "One"
+        ],
+        "explanation": "Core Concept: To find letters between two positions in the English alphabet, subtract their alphabetical ranks and subtract 1.\nStep-by-Step Solution: Arranging LAPTOP alphabetically gives A, L, O, P, P, T. The 4th letter from the left is P (rank 16) and the 1st letter from the right is T (rank 20). Letters between P and T are Q, R, S → 20 − 16 − 1 = 3.\nOption Check: Option (3) 'Three' matches exactly; Two, Four, and One are incorrect counts."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "inequalities-order-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Each of the letters in the word HARMONIOUS is arranged in alphabetical order. How many letters are there in the English alphabetical\nseries between the letter that is first from the left and the one that is fourth from the right in the new letter-cluster formed?",
+        "options": [
+          "12",
+          "13",
+          "15",
+          "11"
+        ],
+        "explanation": "Core Concept: Sort all letters of the word alphabetically, locate the required positions from each end, and compute the alphabet gap (|pos₂ − pos₁| − 1).\nStep-by-Step Solution: Sorting HARMONIOUS (10 letters) alphabetically gives A, H, I, M, N, O, O, R, S, U. The 1st letter from the left is A (1) and the 4th from the right is O (15). Letters between A and O = 15 − 1 − 1 = 13.\nOption Check: Option (2) '13' is correct; 12, 15, and 11 miscount either the sorted position or the exclusive gap."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "address-verification",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following is/are identical to the address given: Priya Yadav B-22, Rosewood Heights, Sector 15, Gurgaon, 122002\n1. Priya Yadav B-22, Rosewood Heights, Sector 15, Gurgaon, 122002\n2. Priya Yadav B-22, Rosewood Heights, Sector 15, Gurugram, 122002\n3. Priya Yadav B-22, Rosewood Heights, Sector 15, Gurgaon, 122003\n4. Priya Yadav B-22, Rosewood Heights, Sector 15, Gurgaon, 122001",
+        "options": [
+          "2 Only",
+          "1 Only",
+          "4 Only",
+          "3 Only"
+        ],
+        "explanation": "Core Concept: Address verification requires an exact character-by-character match of name, building, sector, city spelling, and PIN code.\nStep-by-Step Solution: Reference: 'Priya Yadav B-22, Rosewood Heights, Sector 15, Gurgaon, 122002'. Entry 1 matches identically. Entry 2 changes 'Gurgaon' to 'Gurugram', Entry 3 changes PIN to '122003', and Entry 4 changes PIN to '122001'.\nOption Check: Option (2) '1 Only' is correct; options 2, 3, and 4 each contain a mismatch."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the group of letters that best completes the analogy. Use alphabetical positions and reverse position logic where necessary.\nBEKQ: YVPJ :: CFGL: ?",
+        "options": [
+          "XUOM",
+          "XUTO",
+          "XUPM",
+          "XVPL"
+        ],
+        "explanation": "Core Concept: Opposite-letter analogy pairs each letter with its reverse alphabetical counterpart whose positions sum to 27 (A↔Z, B↔Y, etc.).\nStep-by-Step Solution: In BEKQ → YVPJ: B(2)+Y(25)=27, E(5)+V(22)=27, K(11)+P(16)=27, Q(17)+J(10)=27. Applying the same rule to CFGL: C(3)→X(24), F(6)→U(21), G(7)→T(20), L(12)→O(15), giving XUTO.\nOption Check: Option (2) XUTO matches all four opposite pairs; XUOM, XUPM, and XVPL fail on the last two letters."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct option to complete the series.\nGrowth : Stagnation :: Success : ?",
+        "options": [
+          "Achievement",
+          "Failure",
+          "Progress",
+          "Gain"
+        ],
+        "explanation": "Core Concept: Semantic word analogies link pairs through relationships such as synonyms, antonyms, or cause-effect.\nStep-by-Step Solution: 'Growth' and 'Stagnation' are direct antonyms (progress vs. lack of movement). Therefore, the antonym of 'Success' is 'Failure'.\nOption Check: Option (2) 'Failure' completes the antonym pair; Achievement, Progress, and Gain are synonyms or positive outcomes."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the word that does not fit in the series:\nSilent, Muted, Tranquil, Clamorous, Calm",
+        "options": [
+          "Silent",
+          "Muted",
+          "Tranquil",
+          "Clamorous"
+        ],
+        "explanation": "Core Concept: Odd-one-out classification identifies the word whose meaning contrasts with the shared semantic group of the other words.\nStep-by-Step Solution: Silent, Muted, Tranquil, and Calm all denote quietness or absence of noise. 'Clamorous' means loud, noisy, and uproarious.\nOption Check: Option (4) 'Clamorous' is the odd one out; Silent, Muted, and Tranquil belong to the quietness group."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In each of the following questions, a word is transformed by rearranging its letters according to a specific pattern. Apply the same\npattern to the third word and choose the correct answer from the given alternatives. EXCUSE : CXEESU :: ERODES: ?",
+        "options": [
+          "OREESD",
+          "ORESED",
+          "REOSDE",
+          "ERODSE"
+        ],
+        "explanation": "Core Concept: Word-rearrangement analogies split a word into equal halves and apply a fixed reversal or permutation pattern.\nStep-by-Step Solution: Split EXCUSE into two 3-letter halves: EXC | USE. Reversing each half gives CXE | ESU → CXEESU. Applying the same rule to ERODES (ERO | DES) yields ORE | SED → ORESED.\nOption Check: Option (2) 'ORESED' matches both reversed halves; OREESD, REOSDE, and ERODSE do not follow the half-reversal pattern."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A’s father’s wife’s only daughter is B. How is A related to B? (Assuming A is a male member)",
+        "options": [
+          "Sister",
+          "Cousin",
+          "Brother",
+          "Uncle"
+        ],
+        "explanation": "Core Concept: Simplify chained blood-relation phrases step by step from the base person outward.\nStep-by-Step Solution: A's father's wife = A's mother. A's mother's only daughter = B, so B is A's sister. Since A is given to be male, A is B's brother.\nOption Check: Option (3) 'Brother' is correct; Sister fails because A is male, and Cousin/Uncle are incorrect generations or branches."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Identify the odd number: 1, 8, 27, 64, 121, 216",
+        "options": [
+          "64",
+          "121",
+          "216",
+          "27"
+        ],
+        "explanation": "Core Concept: Number classification tests whether all terms except one share a common property such as perfect cubes or squares.\nStep-by-Step Solution: Check each number: 1 = 1³, 8 = 2³, 27 = 3³, 64 = 4³, 216 = 6³. However, 121 = 11² is a perfect square, not a perfect cube (5³ would be 125).\nOption Check: Option (2) '121' is the odd number; 27, 64, and 216 are perfect cubes."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "P + Q means P is the husband of Q, P − Q means P is the sister of Q, P × Q means P is the mother of Q. Then what does A × B + C mean?",
+        "options": [
+          "A is mother-in-law of C",
+          "A is mother of C",
+          "A is sister-in-law of C",
+          "A is grandmother of C"
+        ],
+        "explanation": "Core Concept: Decode symbolic blood-relation expressions by replacing each operator with its exact family relationship.\nStep-by-Step Solution: In A × B + C: 'A × B' means A is the mother of B, and 'B + C' means B is the husband of C. Since A is the mother of C's husband B, A is the mother-in-law of C.\nOption Check: Option (1) 'A is mother-in-law of C' is correct; mother, sister-in-law, and grandmother contradict the generation/marriage link."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "classification-odd-one-out",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the odd one out: (17, P, #), (13, J, !), (19, R, %), (23, V, @)",
+        "options": [
+          "(17, P, #)",
+          "(13, J, !)",
+          "(19, R, %)",
+          "(23, V, @)"
+        ],
+        "explanation": "Core Concept: In alphanumeric triplet classification, check the numerical relationship between the number and the letter's alphabetical rank.\nStep-by-Step Solution: Compare (Number − Letter rank): (17, P=16) → 17 − 16 = 1; (19, R=18) → 19 − 18 = 1; (23, V=22) → 23 − 22 = 1. For (13, J=10), 13 − 10 = 3 ≠ 1.\nOption Check: Option (2) '(13, J, !)' breaks the 'Number − Rank = 1' rule; all other three triplets satisfy it."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 2 @ 3 = 25 and 3 @ 4 = 49, what is 4 @ 5?",
+        "options": [
+          "81",
+          "100",
+          "121",
+          "91"
+        ],
+        "explanation": "Core Concept: Custom operator puzzles hide a standard arithmetic formula that must hold consistently for all given examples.\nStep-by-Step Solution: Observe 2 @ 3 = (2 + 3)² = 5² = 25 and 3 @ 4 = (3 + 4)² = 7² = 49. Thus, a @ b = (a + b)². Applying this to 4 @ 5 gives (4 + 5)² = 9² = 81.\nOption Check: Option (1) '81' matches the rule; 100 (= 10²), 121 (= 11²), and 31 do not fit."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If 'READ' is coded as 'SFBE', how is 'BOOK' coded?",
+        "options": [
+          "CPPL",
+          "DQQM",
+          "APPL",
+          "AQQM"
+        ],
+        "explanation": "Core Concept: Letter-shift coding applies a uniform forward or backward step to every letter in the word.\nStep-by-Step Solution: In READ → SFBE: R(+1)→S, E(+1)→F, A(+1)→B, D(+1)→E. Applying +1 to each letter of BOOK gives B→C, O→P, O→P, K→L → CPPL.\nOption Check: Option (1) 'CPPL' is correct; DQQM uses +2, while APPL and AQQM shift the first letter backward."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "A",
+      "chapter_slug": "simple-compound-interest",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sum becomes 2.5 times in 10 years under simple interest. Find the rate.",
+        "options": [
+          "10%",
+          "12.5%",
+          "15%",
+          "20%"
+        ],
+        "explanation": "Core Concept: Under Simple Interest, if a principal P grows to nP in T years, then SI = (n − 1)P and Rate R = [(n − 1) × 100] / T.\nStep-by-Step Solution: Here n = 2.5 and T = 10 years, so SI = (2.5 − 1)P = 1.5P. Therefore, R = (1.5 × 100) / 10 = 150 / 10 = 15% per annum.\nOption Check: Option (3) '15%' is exact; 10%, 12.5%, and 20% would yield 2×, 2.25×, and 3× in 10 years respectively."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "X and Y are brothers. Z is the wife of Y. A is the father of X. B is the daughter of Z. How is B related to A?",
+        "options": [
+          "Daughter",
+          "Granddaughter",
+          "Niece",
+          "Sister"
+        ],
+        "explanation": "Core Concept: Map family generations vertically (parent → child) and horizontally (siblings/spouses) to determine exact relationships.\nStep-by-Step Solution: X and Y are brothers, and A is X's father, so A is also Y's father. Z is Y's wife, and B is Z's daughter, which makes B the daughter of Y (A's son). Thus, B is A's granddaughter.\nOption Check: Option (2) 'Granddaughter' is correct; Daughter, Niece, and Sister misplace B's generation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If a $ b = 2, where a $ b = a² − b, what is the value of a and b?",
+        "options": [
+          "2, 2",
+          "8, 1",
+          "4, 5",
+          "9, 6"
+        ],
+        "explanation": "Core Concept: Substitute each candidate pair (a, b) into the defined algebraic operation a $ b = a² − b to see which yields 2.\nStep-by-Step Solution: Testing (a, b) = (2, 2): a² − b = 2² − 2 = 4 − 2 = 2, which satisfies a $ b = 2.\nOption Check: Option (1) '2, 2' satisfies the equation; (3, 1) gives 8, (4, 5) gives 11, and (3, 6) or (9, 6) gives 3 or 75."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "A",
+      "chapter_slug": "arithmetical-reasoning",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If the sum of 42 and 42 is multiplied by 4, what is the result?",
+        "options": [
+          "332",
+          "336",
+          "340",
+          "348"
+        ],
+        "explanation": "Core Concept: Follow the stated order of operations—first compute the sum inside parentheses, then multiply by the given factor.\nStep-by-Step Solution: Sum of 42 and 42 = 42 + 42 = 84. Multiplying by 4 gives 84 × 4 = 336.\nOption Check: Option (2) '336' is exact; 332, 340, and 348 are arithmetic distractors off by 4 or 12."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Given below are two statements:\nStatement I: The harmika of a stupa is the symbolic abode of the gods, located at the top.\nStatement II: The harmika is where relics of the Buddha were usually kept.\nWhich of the following statements is/are correct?",
+        "options": [
+          "Both statements are true and Statement II is the correct explanation of Statement I",
+          "Both statements are true but Statement II is not the correct explanation of Statement I",
+          "Statement I is true but Statement II is false",
+          "Statement II is true but Statement I is false"
+        ],
+        "explanation": "Core Concept: In Buddhist stupa architecture (as described in NCERT history texts), the harmika is the square balcony-like structure atop the hemispherical dome (anda) symbolizing the abode of the gods.\nStep-by-Step Solution: Statement I is true because the harmika crowns the anda as the sacred abode of the gods. Statement II is treated as false in standard SSC/NCERT framing because the relics were enshrined inside the relic chamber within the stupa's core (anda), not stored openly in the harmika.\nOption Check: Option (3) 'Statement I is true but Statement II is false' is correct; options marking Statement II true are eliminated."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which Veda primarily contains ritual formulas and detailed procedures for performing sacrifices?",
+        "options": [
+          "Samaveda",
+          "Yajurveda",
+          "Atharvaveda",
+          "Rigveda"
+        ],
+        "explanation": "Core Concept: Each of the four Vedas has a distinct focus—Rigveda (hymns), Samaveda (chants/melodies), Yajurveda (sacrificial rituals), and Atharvaveda (spells/everyday life).\nStep-by-Step Solution: The Yajurveda (from 'yajus', meaning sacrificial formula) specifically compiles prose mantras and procedural instructions for performing Vedic yajnas (sacrifices).\nOption Check: Option (2) 'Yajurveda' is correct; Samaveda deals with musical chants, Rigveda with praise hymns, and Atharvaveda with charms and folk medicine."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements best defines Ghana Vadya in the context of Indian traditional music?",
+        "options": [
+          "Tuned melodic instruments played with strings and bow",
+          "Percussion instruments requiring precise tuning before use",
+          "Solid, non-tunable instruments primarily used for rhythm in folk music",
+          "Wind instruments made of bamboo or reed used in classical traditions"
+        ],
+        "explanation": "Core Concept: Bharata's Natyashastra classifies Indian musical instruments into four groups: Tata (strings), Sushira (wind), Avanaddha (membranophones), and Ghana (idiophones/solid percussion).\nStep-by-Step Solution: Ghana Vadya refers to solid, non-tunable instruments struck together or with a mallet to keep rhythm—such as manjira, kartal, ghatam, and jal tarang—widely used in folk and devotional music.\nOption Check: Option (3) accurately defines Ghana Vadya; Options (1), (2), and (4) describe Tata, Avanaddha, and Sushira Vadya respectively."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements about sculling in swimming is correct?",
+        "options": [
+          "Sculling is used only by beginners to prevent sinking.",
+          "During sculling, the hands remain above the water surface.",
+          "In forward sculling, the arms stay straight and positioned in front.",
+          "Sculling maintains balance by moving hands under water."
+        ],
+        "explanation": "Core Concept: Sculling is a fundamental swimming technique where swimmers sweep their hands and forearms back and forth underwater in figure-eight motions to generate lift, balance, and feel for the water.\nStep-by-Step Solution: Both beginners and elite competitive swimmers use sculling underwater to maintain body position, balance, and propulsion.\nOption Check: Option (4) is correct; Option (1) is false because advanced swimmers also scull, Option (2) fails since hands stay underwater, and Option (3) is wrong because elbows bend slightly during sculling."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Who became India’s first Asian Games gold medallist by winning the 100m freestyle swimming event at New Delhi in 1951?",
+        "options": [
+          "Johnny Weissmuller",
+          "Arjun Singh",
+          "Mihir Sen",
+          "Sachin Nag"
+        ],
+        "explanation": "Core Concept: The inaugural Asian Games were held in New Delhi in March 1951, where India won its very first Asian Games gold medal in swimming.\nStep-by-Step Solution: Sachin Nag won the men's 100m freestyle swimming final at the 1951 New Delhi Asian Games, becoming independent India's first-ever Asian Games gold medallist.\nOption Check: Option (4) 'Sachin Nag' is correct; Mihir Sen is famous for swimming the English Channel (1958), and Johnny Weissmuller was an American Olympian."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "How did Raja Rammohan Roy contribute to the movement against the practice of Sati in early 19th-century Bengal?",
+        "options": [
+          "He organized armed protests in Bengal villages",
+          "He issued government ordinances against orthodox leaders",
+          "He campaigned using newspapers and engaged in debates",
+          "He formed alliances with British Christian missionaries"
+        ],
+        "explanation": "Core Concept: Raja Rammohan Roy led the early 19th-century social reform movement in Bengal through rational debate, scriptural interpretation, and journalism, paving the way for the Sati Regulation XVII of 1829.\nStep-by-Step Solution: He published reformist tracts and articles in newspapers like 'Sambad Kaumudi' and engaged orthodox scholars in public debates to prove Sati had no mandatory scriptural sanction.\nOption Check: Option (3) is correct; he never led armed protests, had no authority to issue government ordinances, and did not ally with Christian missionaries for this campaign."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Where was the 11th edition of the India—Bangladesh joint military exercise SAMPRITI-XI conducted in 2023?",
+        "options": [
+          "Jaisalmer, Rajasthan",
+          "Siliguri, West Bengal",
+          "Umroi, Meghalaya",
+          "Guwahati, Assam"
+        ],
+        "explanation": "Core Concept: Exercise SAMPRITI is an annual bilateral joint military exercise conducted alternately by India and Bangladesh to strengthen defense cooperation and interoperability.\nStep-by-Step Solution: The 11th edition, SAMPRITI-XI, was hosted by India in October 2023 at the Joint Training Node in Umroi, Meghalaya.\nOption Check: Option (3) 'Umroi, Meghalaya' is correct; Jaisalmer, Siliguri, and Guwahati were not the venues for the 2023 edition."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which historical figure is the Santosh Trophy, launched in 1941, named after?",
+        "options": [
+          "Sir Manmatha Nath Roy Chowdhury",
+          "Sir Henry Mortimer Durand",
+          "Syed Abdul Rahim",
+          "Sailen Manna"
+        ],
+        "explanation": "Core Concept: The Santosh Trophy is India's premier inter-state football tournament, instituted by the All India Football Federation (AIFF) in 1941.\nStep-by-Step Solution: It is named after Sir Manmatha Nath Roy Chowdhury, the Maharaja of Santosh (now in Bangladesh), who served as President of the Indian Football Association (IFA) and donated the trophy.\nOption Check: Option (1) 'Sir Manmatha Nath Roy Chowdhury' is correct; Sir Henry Mortimer Durand is associated with the Durand Cup, while Syed Abdul Rahim and Sailen Manna were legendary Indian football figures."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "art-and-culture",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): The Moor's Last Sigh is acclaimed for its intricate narrative that blends historical events with magical realism to explore\nIndian identity and politics.\nReason (R): The novel won the Booker Prize for its innovative storytelling and profound cultural insights.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        "explanation": "Core Concept: Assertion-Reason questions require verifying each statement independently before testing causality.\nStep-by-Step Solution: Assertion (A) is true: Salman Rushdie's 'The Moor's Last Sigh' (1995) is widely praised for blending Indian history, politics, and magical realism. Reason (R) is false: the novel was shortlisted for the 1995 Booker Prize (winning the Whitbread Prize), whereas Rushdie won the Booker Prize for 'Midnight's Children' (1981).\nOption Check: Option (3) 'A is true, but R is false' is correct; options stating R is true are factually incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Who launched the Bharatpol portal?",
+        "options": [
+          "Amit Shah",
+          "Narendra Modi",
+          "Droupadi Murmu",
+          "Ashwini Vaishnaw"
+        ],
+        "explanation": "Core Concept: BHARATPOL is a digital portal developed by the Central Bureau of Investigation (CBI) to streamline international police cooperation and Interpol notices for Indian law enforcement agencies.\nStep-by-Step Solution: Union Home Minister Amit Shah officially launched the BHARATPOL portal in New Delhi in January 2025.\nOption Check: Option (1) 'Amit Shah' is correct; Narendra Modi, Droupadi Murmu, and Ashwini Vaishnaw did not launch this portal."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What is the primary cause of convectional rainfall?",
+        "options": [
+          "Cold fronts meeting warm air",
+          "Mountains forcing air to rise",
+          "Heating of air that rises and cools",
+          "Moist air from polar regions"
+        ],
+        "explanation": "Core Concept: Rainfall is classified into three main types by lifting mechanism: convectional (surface heating), orographic (mountain barrier), and cyclonic/frontal (air mass collision).\nStep-by-Step Solution: Intense solar heating warms the Earth's surface, causing warm, moist air to expand, rise in convection currents, cool adiabatically, condense into cumulonimbus clouds, and produce convectional rainfall.\nOption Check: Option (3) 'Heating of air that rises and cools' is correct; Option (1) describes frontal rainfall and Option (2) describes orographic rainfall."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following best explains how mineral deposits influence population distribution?",
+        "options": [
+          "They improve soil fertility",
+          "They reduce need for employment",
+          "They attract industries and create jobs",
+          "They lead to deforestation only"
+        ],
+        "explanation": "Core Concept: Economic factors like mineral availability strongly shape human population distribution by driving industrialization and urbanization.\nStep-by-Step Solution: Mineral-rich regions (e.g., Chota Nagpur Plateau, Katanga Copper Belt) attract mining and manufacturing industries, which generate employment, infrastructure, and dense settlements.\nOption Check: Option (3) 'They attract industries and create jobs' is correct; minerals do not directly improve soil fertility, reduce employment needs, or cause deforestation only."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statement accurately reflects the relationship between demographic transition and replacement level?",
+        "options": [
+          "In the third stage, fertility begins to approach replacement level",
+          "Population stabilization occurs when fertility rate drops below replacement level",
+          "The transition from high growth to low growth aligns with reaching replacement level",
+          "Replacement level is unrelated to demographic transition"
+        ],
+        "explanation": "Core Concept: The Demographic Transition Model (DTM) describes how societies move from high birth/death rates to low birth/death rates, while replacement-level fertility (~2.1 children per woman) is the rate needed for a population to replace itself.\nStep-by-Step Solution: As countries transition from high population growth (Stage 2/early Stage 3) to low/stable growth (Stage 4), fertility declines toward and reaches the replacement level.\nOption Check: Option (3) accurately captures this alignment; Option (4) is false, Option (2) confuses stabilization (at replacement) with decline (below replacement), and Option (1) is less complete than Option (3)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Why is the NISAR (NASA-ISRO Synthetic Aperture Radar) mission designed to revisit the same location every 12 days?",
+        "options": [
+          "To support low-earth orbit operations at reduced altitude",
+          "To enable cost-efficient satellite passes through optimized fuel consumption",
+          "To ensure consistent caching of data before transmission to ground stations",
+          "To achieve temporal resolution for global coverage and land deformation monitoring"
+        ],
+        "explanation": "Core Concept: NISAR (NASA-ISRO Synthetic Aperture Radar) is a dual-frequency (L-band and S-band) Earth-observation satellite designed to map surface changes with centimeter-level precision.\nStep-by-Step Solution: Its 12-day exact repeat orbit provides high temporal resolution, enabling global coverage every 12 days to track land deformation, earthquakes, ice-sheet motion, and ecosystem changes.\nOption Check: Option (4) directly states this scientific objective; Options (1), (2), and (3) are operational distractions not explaining the 12-day repeat cycle."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which biomolecule acts as the primary energy storage in animals?",
+        "options": [
+          "Glycogen",
+          "Starch",
+          "Cellulose",
+          "Sucrose"
+        ],
+        "explanation": "Core Concept: Carbohydrates serve distinct biological roles across kingdoms—glycogen stores energy in animals and fungi, starch stores energy in plants, and cellulose provides structural support in plant cell walls.\nStep-by-Step Solution: Animals store excess glucose primarily as glycogen, a branched polysaccharide kept in the liver and skeletal muscles for rapid energy release.\nOption Check: Option (1) 'Glycogen' is correct; Starch is plant energy storage, Cellulose is structural, and Sucrose is a transport disaccharide."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Under Article 262 of the Indian Constitution, which of the following interpretations most accurately reflects Parliament's authority\nregarding inter-State water disputes?",
+        "options": [
+          "Legislate on river navigation but not bar SC jurisdiction",
+          "Set up tribunals for water disputes and bar SC review",
+          "Abolish State-level water bodies permanently",
+          "Mandate ISC mediation before court action"
+        ],
+        "explanation": "Core Concept: Article 262 of the Indian Constitution empowers Parliament to adjudicate disputes relating to waters of inter-State rivers or river valleys.\nStep-by-Step Solution: Under Article 262(1), Parliament may by law provide for adjudication (e.g., Inter-State River Water Disputes Act, 1956 setting up tribunals), and under Article 262(2), Parliament may bar the Supreme Court or any other court from exercising jurisdiction over such disputes.\nOption Check: Option (2) accurately reflects both clauses of Article 262; Option (1) contradicts Clause (2), while Options (3) and (4) are not provided under Article 262."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A person standing on a railway platform notices that the sound of an approaching train's whistle changes in pitch (frequency) as the\ntrain passes by. This phenomenon is best explained by:",
+        "options": [
+          "Refraction of sound",
+          "Diffraction of sound",
+          "Doppler effect",
+          "Resonance"
+        ],
+        "explanation": "Core Concept: The Doppler effect is the apparent shift in frequency (pitch) of a wave when there is relative motion between the source and the observer.\nStep-by-Step Solution: As the train approaches, sound wavefronts compress (higher perceived frequency/pitch); as it recedes, wavefronts stretch (lower perceived pitch).\nOption Check: Option (3) 'Doppler effect' is correct; Refraction is wave bending across media, Diffraction is bending around obstacles, and Resonance is forced vibration at natural frequency."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The Bharatiya Nyaya Samhita (BNS) now explicitly defines and criminalizes ‘organized crime' and ‘petty organized crime’. Which of\nthe following is an example of an offense that might fall under ‘petty organized crime’ under Bharatiya Nyaya Samhita (BNS)?",
+        "options": [
+          "Terrorist Act",
+          "Large-scale Drug Trafficking",
+          "Theft committed by a gang",
+          "Murder for hire"
+        ],
+        "explanation": "Core Concept: The Bharatiya Nyaya Samhita (BNS), 2023 distinguishes major 'organized crime' (Section 111) from 'petty organized crime' (Section 112).\nStep-by-Step Solution: Under Section 112 of BNS, petty organized crime covers offenses committed by a member of a group or gang that cause general feelings of insecurity—such as theft, snatching, cheating, pickpocketing, shoplifting, and unauthorized ticket selling.\nOption Check: Option (3) 'Theft committed by a gang' directly falls under Section 112; Terrorist Act (Section 113), large-scale drug trafficking, and contract murder are grave/major offenses."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of these schemes is implemented to promote organic farming?",
+        "options": [
+          "PM-KMY (Pradhan Mantri Kisan Maandhan Yojana)",
+          "PKVY (Paramparagat Krishi Vikas Yojana)",
+          "SHC (Soil Health Card Scheme)",
+          "ATMA (Agricultural Technology Management Agency)"
+        ],
+        "explanation": "Core Concept: Paramparagat Krishi Vikas Yojana (PKVY), launched in 2015 under the National Mission for Sustainable Agriculture (NMSA), is India's flagship scheme for promoting organic farming.\nStep-by-Step Solution: PKVY supports cluster-based organic farming with Participatory Guarantee System (PGS) certification and financial assistance to farmers for chemical-free inputs and marketing.\nOption Check: Option (2) 'PKVY' is correct; PM-KMY is a farmer pension scheme, SHC provides soil nutrient diagnostics, and ATMA supports agricultural extension services."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the below statements marked as Assertion (A) and Reason (R). Mark the correct options:\nAssertion (A): The National Single Window System (NSWS) supports investor clearances.\nReason (R) : It works as a separate ministry.",
+        "options": [
+          "Both A and R are true, and R is the correct explanation of A",
+          "Both A and R are true, but R is not the correct explanation of A",
+          "A is true, but R is false",
+          "A is false, but R is true"
+        ],
+        "explanation": "Core Concept: The National Single Window System (NSWS) is a digital platform launched in 2021 to serve as a one-stop shop for investor approvals and clearances across central ministries and states.\nStep-by-Step Solution: Assertion (A) is true because NSWS streamlines business registrations and investor clearances. Reason (R) is false because NSWS is an online portal operated under DPIIT (Ministry of Commerce and Industry), not a separate ministry.\nOption Check: Option (3) 'A is true, but R is false' is correct; options treating R as true are factually incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-schemes",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Based on the 2024 Travel and Tourism Development Index (TTDI), which of the following best describes global trends in tourism\ndevelopment conditions?",
+        "options": [
+          "Low-income countries dominate the top 30 scorers",
+          "Most of the top 30 TTDI scorers are high-income economies from Europe and Asia-Pacific",
+          "The Americas and MENA account for more than half of the top 30 rankings",
+          "Developing economies have surpassed high-income countries in tourism infrastructure"
+        ],
+        "explanation": "Core Concept: The Travel & Tourism Development Index (TTDI) 2024, published by the World Economic Forum (WEF), benchmarks 119 economies on enabling conditions for travel and tourism.\nStep-by-Step Solution: In TTDI 2024, high-income economies—predominantly in Europe and the Asia-Pacific region—account for the vast majority (26 of the top 30) of top-scoring countries due to superior infrastructure, safety, and business environments.\nOption Check: Option (2) accurately reflects the 2024 WEF report; Options (1), (3), and (4) contradict the dominance of high-income European and Asia-Pacific economies."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "B",
+      "chapter_slug": "geography",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The Aravalli Green Wall Project launched in 2023 aims to achieve which of the following?",
+        "options": [
+          "Afforestation in Himalayan states",
+          "Building forest corridors across Indo-Gangetic plains",
+          "Restoration of degraded forest patches in Aravalli range",
+          "Soil carbon sequestration in desert zones"
+        ],
+        "explanation": "Core Concept: The Aravalli Green Wall Project, launched in March 2023, is an ecological restoration initiative to create a 5 km-wide green buffer across the Aravalli hill range (Gujarat, Rajasthan, Haryana, and Delhi).\nStep-by-Step Solution: Its primary goals are restoring degraded forest patches, curbing desertification and eastward expansion of the Thar Desert, and improving groundwater recharge and biodiversity.\nOption Check: Option (3) 'Restoration of degraded forest patches in Aravalli range' is exact; Himalayan states and Indo-Gangetic plains are different geographical regions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which of the following statements best defines joint sector industries?",
+        "options": [
+          "They are jointly owned by the public and private sectors.",
+          "They are run by village panchayats and municipalities.",
+          "They are fully financed by foreign companies.",
+          "They are operated only by self-help groups."
+        ],
+        "explanation": "Core Concept: Industries are classified by ownership into public sector (government-owned), private sector (individual/corporate-owned), joint sector (shared), and cooperative sector (member-owned).\nStep-by-Step Solution: Joint sector industries are jointly owned and operated by the state (public sector) and private individuals or firms—for example, Maruti Udyog Limited (historically) or Oil India Limited.\nOption Check: Option (1) accurately defines joint sector industries; Options (2), (3), and (4) confuse them with local bodies, FDI-only firms, or self-help groups."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "B",
+      "chapter_slug": "indian-polity",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Which authority decides whether a Bill is a Money Bill?",
+        "options": [
+          "Finance Minister",
+          "President",
+          "Speaker of Lok Sabha",
+          "Comptroller & Auditor General"
+        ],
+        "explanation": "Core Concept: Article 110(3) of the Indian Constitution designates the final constitutional authority to certify a Bill as a Money Bill.\nStep-by-Step Solution: If any question arises whether a Bill is a Money Bill or not, the decision of the Speaker of the Lok Sabha is final, and the Speaker endorses the certificate before transmitting it to the Rajya Sabha and the President.\nOption Check: Option (3) 'Speaker of Lok Sabha' is correct; the Finance Minister introduces it and the President gives prior recommendation/assent, but only the Speaker certifies it."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "What astronomical observation is most severely hampered by increasing levels of urban light pollution?",
+        "options": [
+          "Sunspots",
+          "Planetary transit",
+          "Deep-sky objects",
+          "Lunar phases"
+        ],
+        "explanation": "Core Concept: Urban light pollution (skyglow) brightens the night sky background, drastically reducing the contrast needed to observe very faint celestial objects.\nStep-by-Step Solution: Deep-sky objects—such as distant galaxies, nebulae, and faint star clusters—have very low surface brightness and are easily washed out by artificial skyglow, unlike bright solar system targets.\nOption Check: Option (3) 'Deep-sky objects' is correct; Sunspots are observed in daylight, and lunar phases and bright planetary transits remain easily visible even from bright cities."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If a = √7 - √3, and b = √5 - √2, then which of the following is true?",
+        "options": [
+          "a=b",
+          "a<b",
+          "a>b",
+          "Cannot be determined"
+        ],
+        "explanation": "Core Concept: To compare differences of surds like √p − √q, rationalize each expression or use accurate decimal approximations.\nStep-by-Step Solution: Rationalizing: a = (√7 − √3) = (7 − 3)/(√7 + √3) = 4/(√7 + √3) ≈ 4/(2.646 + 1.732) = 4/4.378 ≈ 0.914. Similarly, b = (√5 − √2) = (5 − 2)/(√5 + √2) = 3/(√5 + √2) ≈ 3/(2.236 + 1.414) = 3/3.650 ≈ 0.822. Clearly, 0.914 > 0.822, so a > b.\nOption Check: Option (3) 'a > b' is correct; a = b and a < b contradict the computed values."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Evaluate the expression: (1/4 ÷ 1/2) ÷ (1/15 + 1 - 9/10)",
+        "options": [
+          "5",
+          "6",
+          "3",
+          "3/2"
+        ],
+        "explanation": "Core Concept: Apply BODMAS—evaluate each bracketed expression separately using fraction division (multiply by reciprocal) and common denominators.\nStep-by-Step Solution: First bracket: (1/4 ÷ 1/2) = (1/4) × 2 = 1/2. Second bracket: 1/15 + 1 − 9/10 = (2 + 30 − 27)/30 = 5/30 = 1/6. Dividing the two: (1/2) ÷ (1/6) = (1/2) × 6 = 3.\nOption Check: Option (3) '3' is exact; 5, 6, and 3/2 result from fraction-addition or inversion errors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A solution consists acid and water in the ratio 5:3. If 4 litres of water is added, the new ratio becomes 5:4. What is the original\nquantity of acid in the solution?",
+        "options": [
+          "20 litres",
+          "25 litres",
+          "30 litres",
+          "35 litres"
+        ],
+        "explanation": "Core Concept: When only water is added to an acid-water mixture, the quantity of acid remains unchanged, so compare the ratio units directly when the acid term is already equal.\nStep-by-Step Solution: Original ratio (Acid : Water) = 5 : 3; New ratio = 5 : 4. Acid stays at 5 units while water increases by 4 − 3 = 1 unit, which equals 4 litres. Hence, original acid = 5 × 4 = 20 litres.\nOption Check: Option (1) '20 litres' is exact; 25, 30, and 35 litres correspond to wrong unit multipliers."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A alone can complete a job in 12 days and B alone in 18 days. A and B agree to do the work for ₹7,200. With C's help they finish it in 5 days. How much should C be paid?",
+        "options": [
+          "₹2,200",
+          "₹2,400",
+          "₹2,600",
+          "₹2,800"
+        ],
+        "explanation": "Core Concept: Wages are distributed in direct proportion to the fraction of total work completed by each worker.\nStep-by-Step Solution: Total work = LCM(12, 18, 5) = 180 units (or use fractions directly). In 5 days: A does 5/12 of the work, B does 5/18 of the work. Together A + B do 5/12 + 5/18 = (15 + 10)/36 = 25/36. Remaining work done by C = 1 − 25/36 = 11/36. C's pay = (11/36) × ₹7,200 = 11 × ₹200 = ₹2,200.\nOption Check: Option (1) '₹2,200' is exact; ₹2,400, ₹2,600, and ₹2,800 do not match 11/36 of ₹7,200."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "C",
+      "chapter_slug": "mixture-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A tank has a mixture of solutions A, B, and C in the respective ratio of 7:8:5. 40 litres of this mixture is drained out, and subsequently, 15 litres of solution A and 5 litres of solution C are added to the tank. If the resultant quantity of solution A is 25 litres less than the resultant quantity of solution B, what was the initial quantity of mixture in the tank (in litres)?",
+        "options": [
+          "840",
+          "240",
+          "890",
+          "320"
+        ],
+        "explanation": "Core Concept: Draining a uniform mixture removes its components in the exact same ratio as the original mixture.\nStep-by-Step Solution: Let initial quantities of A, B, C be 7x, 8x, 5x (total = 20x). Draining 40 L removes 14 L of A, 16 L of B, and 10 L of C (in 7:8:5 ratio). After adding 15 L of A and 5 L of C: A_new = 7x − 14 + 15 = 7x + 1, and B_new = 8x − 16. Given B_new − A_new = 25 → (8x − 16) − (7x + 1) = 25 → x − 17 = 25 → x = 42. Initial mixture = 20 × 42 = 840 L.\nOption Check: Option (1) '840' is exact; 240, 890, and 320 fail the final difference check of 25 L."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "C",
+      "chapter_slug": "ratio-proportion-partnership",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The ratio of the time taken by A and B to complete a task is 3 : 2. If B can complete the task alone in 18 hours, how many hours will they take to complete the task if they work together?",
+        "options": [
+          "12 hours",
+          "10.8 hours",
+          "9.8 hours",
+          "10 hours"
+        ],
+        "explanation": "Core Concept: If two workers take time t₁ and t₂ alone, their combined time working together is (t₁ × t₂) / (t₁ + t₂).\nStep-by-Step Solution: Time ratio A : B = 3 : 2. Since B takes 18 hours (2 units = 18 → 1 unit = 9), A takes 3 × 9 = 27 hours. Working together: Time = (27 × 18) / (27 + 18) = 486 / 45 = 10.8 hours.\nOption Check: Option (2) '10.8 hours' is exact; 12, 9.8, and 10 hours do not match 54/5."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Three friends, X, Y, and Z, are cycling on a circular track with a circumference of 2 km. They all start from the same point at 9:00 a.m.\nand travel in the same direction with speeds of 10 km/h, 12 km/h, and 15 km/h respectively. How many times will all three of them\nmeet at the starting point if they continue cycling until 1:00 p.m.?",
+        "options": [
+          "1 time",
+          "2 times",
+          "3 times",
+          "4 times"
+        ],
+        "explanation": "Core Concept: Runners starting together on a circular track meet again at the starting point at intervals equal to the LCM of their individual lap times.\nStep-by-Step Solution: Track = 2 km. Lap times: X = 2/10 h = 12 min, Y = 2/12 h = 10 min, Z = 2/15 h = 8 min. LCM(12, 10, 8) = 120 min = 2 hours. From 9:00 a.m. to 1:00 p.m. (4 hours), they are together at the starting point at 9:00 a.m., 11:00 a.m., and 1:00 p.m. → (4/2) + 1 = 3 times (including the start).\nOption Check: Option (3) '3 times' is correct under standard SSC convention counting the initial start; 1, 2, and 4 are eliminated."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A circular path of 3 m width runs around a circular park with radius 8 m. What is the area of the path?",
+        "options": [
+          "179.07 m²",
+          "131.09 m²",
+          "138.02 m²",
+          "144.05 m²"
+        ],
+        "explanation": "Core Concept: The area of a circular ring (path) around a circle of radius r with outer radius R = r + width is π(R² − r²).\nStep-by-Step Solution: Inner radius r = 8 m, outer radius R = 8 + 3 = 11 m. Area = π(11² − 8²) = π(121 − 64) = 57π ≈ 57 × 3.14159 ≈ 179.07 m².\nOption Check: Option (1) '179.07 m²' matches 57π precisely; 131.09, 138.02, and 144.05 m² are far below 57π."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "C",
+      "chapter_slug": "coordinate-geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the slope of the line perpendicular to y = (1/4)x + 7",
+        "options": [
+          "-4",
+          "4",
+          "-1/4",
+          "1/4"
+        ],
+        "explanation": "Core Concept: For two perpendicular lines with slopes m₁ and m₂, the product of their slopes is −1 (so m₂ = −1/m₁).\nStep-by-Step Solution: In slope-intercept form y = mx + c, the line y = (1/4)x + 7 has slope m₁ = 1/4. Therefore, the perpendicular slope is m₂ = −1 / (1/4) = −4.\nOption Check: Option (1) '−4' is exact; 4 misses the negative sign, −1/4 is the negative same slope, and 1/4 is the parallel slope."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Convert 2.5 radians to degrees.",
+        "options": [
+          "130°",
+          "143.24°",
+          "180°",
+          "200.56°"
+        ],
+        "explanation": "Core Concept: To convert an angle from radians to degrees, multiply by 180°/π.\nStep-by-Step Solution: Degrees = 2.5 × (180° / π) = 450° / 3.14159 ≈ 143.24°.\nOption Check: Option (2) '143.24°' matches accurately; 130°, 180°, and 200.56° are off by large margins."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sector of a circle having a radius of 10 cm and has a central angle of π/6 radians. What is the area of the sector?",
+        "options": [
+          "26.18 cm²",
+          "8.33 cm²",
+          "10.47 cm²",
+          "12.5 cm²"
+        ],
+        "explanation": "Core Concept: The area of a circular sector of radius r and central angle θ (in radians) is (1/2) × r² × θ.\nStep-by-Step Solution: Given r = 10 cm and θ = π/6 radians: Area = (1/2) × 10² × (π/6) = 50 × (π/6) = 25π/3 ≈ (25 × 3.14159) / 3 ≈ 26.18 cm².\nOption Check: Option (1) '26.18 cm²' is exact; 8.33, 10.47, and 12.5 cm² misapply the radius square or factor of 1/2."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If tan A = cot(2A - 30°), then what is the value of A?",
+        "options": [
+          "30°",
+          "25°",
+          "18°",
+          "40°"
+        ],
+        "explanation": "Core Concept: For acute complementary angles, tan X = cot Y implies X + Y = 90°.\nStep-by-Step Solution: Given tan A = cot(2A − 30°), we have A + (2A − 30°) = 90° → 3A − 30° = 90° → 3A = 120° → A = 40°.\nOption Check: Option (4) '40°' is exact (tan 40° = cot 50°); 30°, 25°, and 18° do not make the angles complementary."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "In similar triangles, the ratio of corresponding altitudes is 2:5. What is the ratio of their areas?",
+        "options": [
+          "2:5",
+          "4:25",
+          "2:25",
+          "5:2"
+        ],
+        "explanation": "Core Concept: The ratio of the areas of two similar triangles equals the square of the ratio of their corresponding sides, altitudes, or medians.\nStep-by-Step Solution: Ratio of corresponding altitudes = 2 : 5. Therefore, Ratio of areas = 2² : 5² = 4 : 25.\nOption Check: Option (2) '4 : 25' is exact; 2 : 5 forgets to square, 2 : 25 squares only the second term, and 5 : 2 reverses the linear ratio."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Given, a = √5, what is (a + 1)² + (a − 1)²?",
+        "options": [
+          "13",
+          "12",
+          "14",
+          "15"
+        ],
+        "explanation": "Core Concept: Use the algebraic identity (a + 1)² + (a − 1)² = 2(a² + 1) to simplify before substituting.\nStep-by-Step Solution: Given a = √5, we have a² = 5. Substituting into 2(a² + 1) gives 2(5 + 1) = 2 × 6 = 12.\nOption Check: Option (2) '12' is exact; 13, 14, and 15 do not satisfy 2(a² + 1)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "C",
+      "chapter_slug": "simplification-surds",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Simplify: √50 + √18 - √8",
+        "options": [
+          "7√2",
+          "6√2",
+          "5√2",
+          "8√2"
+        ],
+        "explanation": "Core Concept: Simplify each radical by factoring out the largest perfect square, then combine like surds.\nStep-by-Step Solution: √50 = √(25 × 2) = 5√2; √18 = √(9 × 2) = 3√2; √8 = √(4 × 2) = 2√2. Therefore, √50 + √18 − √8 = 5√2 + 3√2 − 2√2 = 6√2.\nOption Check: Option (2) '6√2' is exact; 7√2, 5√2, and 8√2 miscombine the coefficients."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "C",
+      "chapter_slug": "geometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "The diameter of a circle measures 25 cm. What is the maximum length of a chord in this circle?",
+        "options": [
+          "12 cm",
+          "25 cm",
+          "50 cm",
+          "100 cm"
+        ],
+        "explanation": "Core Concept: In any circle, the longest possible chord is the diameter passing through the center.\nStep-by-Step Solution: Since the diameter of the circle is given as 25 cm, the maximum possible length of any chord in this circle is 25 cm.\nOption Check: Option (2) '25 cm' is exact; 12 cm is shorter than the radius, while 50 cm and 100 cm exceed the circle's diameter."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "C",
+      "chapter_slug": "trigonometry",
+      "part_d_variant": null,
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "If sin A + cos A = √2 sin A, then what is the value of tan A?",
+        "options": [
+          "1",
+          "√2",
+          "√2 + 1",
+          "√2 - 1"
+        ],
+        "explanation": "Core Concept: Isolate sin A and cos A on opposite sides, form tan A = sin A / cos A, and rationalize the denominator.\nStep-by-Step Solution: Given sin A + cos A = √2 sin A → cos A = (√2 − 1) sin A → sin A / cos A = 1 / (√2 − 1). Rationalizing by multiplying numerator and denominator by (√2 + 1): tan A = (√2 + 1) / (2 − 1) = √2 + 1.\nOption Check: Option (3) '√2 + 1' is exact; √2 − 1 is cot A (the reciprocal), while 1 and √2 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate synonym of the given word: APOGEE",
+        "options": [
+          "Start",
+          "Peak",
+          "Nadir",
+          "Base"
+        ],
+        "explanation": "Core Concept: 'Apogee' denotes the highest point, climax, or summit of development (and in astronomy, the farthest point in an orbit).\nStep-by-Step Solution: Match the core meaning 'highest point' with the options: 'Peak' is a direct synonym of 'Apogee'.\nOption Check: Option (2) 'Peak' is correct; Nadir and Base are antonyms (lowest point/bottom), and Start refers to the beginning."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "idioms-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct meaning of idiom:\nThrow cold water on",
+        "options": [
+          "To make something popular",
+          "To oppose or discourage",
+          "To wash away concerns",
+          "To encourage enthusiastically"
+        ],
+        "explanation": "Core Concept: The idiom 'throw cold water on' means to discourage, dampen enthusiasm for, or criticize a plan or idea.\nStep-by-Step Solution: Metaphorically pouring cold water extinguishes fire/enthusiasm, so it means to oppose or discourage something.\nOption Check: Option (2) 'To oppose or discourage' is exact; Options (1) and (4) state the opposite, and Option (3) misreads the literal imagery."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the most appropriate antonym of the given word. Mendacious",
+        "options": [
+          "Dishonest",
+          "Fraudulent",
+          "Truthful",
+          "Deceitful"
+        ],
+        "explanation": "Core Concept: 'Mendacious' means dishonest, lying, or untruthful; an antonym must convey honesty or truthfulness.\nStep-by-Step Solution: The direct opposite of 'Mendacious' (untruthful) is 'Truthful'.\nOption Check: Option (3) 'Truthful' is correct; Dishonest, Fraudulent, and Deceitful are all synonyms of 'Mendacious'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Identify the misspelt word",
+        "options": [
+          "Antediluvian",
+          "Infinitesimal",
+          "Persiflage",
+          "Obfescate"
+        ],
+        "explanation": "Core Concept: Spelling-error questions test standard English orthography, especially vowel sequences in advanced vocabulary.\nStep-by-Step Solution: Check each spelling: Antediluvian (correct), Infinitesimal (correct), Persiflage (correct). 'Obfescate' is misspelt—the correct spelling is 'Obfuscate' (with 'u', not 'e').\nOption Check: Option (4) 'Obfescate' is the misspelt word; the other three words are correctly spelled."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "spelling-correction",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Spot the correct spelling of a microchip printing method.",
+        "options": [
+          "Photolithography",
+          "Photolithographe",
+          "Photolitography",
+          "Potolithography"
+        ],
+        "explanation": "Core Concept: 'Photolithography' combines photo- (light) + litho- (stone/surface) + -graphy (writing/printing) and is the standard process used in microchip fabrication.\nStep-by-Step Solution: Verify every syllable: Photo + litho + graphy → Photolithography.\nOption Check: Option (1) 'Photolithography' is correct; Option (2) ends in '-graphe', Option (3) drops 'h' in 'litho', and Option (4) drops 'h' in 'Photo'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q081",
+      "question_no": 81,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the correct one-word substitute for: 'A speech or piece of writing that praises someone highly’.",
+        "options": [
+          "Elegy",
+          "Encomium",
+          "Sermon",
+          "Soliloquy"
+        ],
+        "explanation": "Core Concept: One-word substitution tests precise literary and rhetorical terms for specific kinds of speeches or writings.\nStep-by-Step Solution: An 'encomium' is a formal speech or piece of writing that praises someone or something highly (similar to a eulogy or panegyric).\nOption Check: Option (2) 'Encomium' is exact; Elegy is a poem of mourning, Sermon is a religious talk, and Soliloquy is speaking one's thoughts aloud alone."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q082",
+      "question_no": 82,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe journalist refused to__ her sources despite repeated legal threats.",
+        "options": [
+          "give out",
+          "give over",
+          "give away",
+          "give up"
+        ],
+        "explanation": "Core Concept: Phrasal verbs with 'give' carry distinct meanings: 'give up' (surrender/hand over/reveal under pressure), 'give out' (distribute/fail), 'give over' (stop/hand over), 'give away' (donate/betray unintentionally).\nStep-by-Step Solution: In journalism and legal contexts, 'refused to give up her sources' is the standard idiomatic expression meaning refused to surrender or hand over the identities of confidential sources.\nOption Check: Option (4) 'give up' is correct; give out, give over, and give away do not fit the sense of surrendering sources under legal threat as precisely."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q083",
+      "question_no": 83,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe memorandum clarified that employees must comply __ the revised code of ethics.",
+        "options": [
+          "to",
+          "with",
+          "by",
+          "In"
+        ],
+        "explanation": "Core Concept: Fixed prepositional collocations pair specific verbs with mandatory prepositions—the verb 'comply' always takes 'with'.\nStep-by-Step Solution: 'Comply with' means to act in accordance with a rule, policy, or code of ethics: 'employees must comply with the revised code of ethics'.\nOption Check: Option (2) 'with' is grammatically mandatory; 'comply to', 'comply by', and 'comply in' are incorrect collocations."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q084",
+      "question_no": 84,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the correct option:\nThe scientist's hypothesis was not only radical but also diametrically ___ to the foundational assumptions of her discipline.",
+        "options": [
+          "opposed",
+          "opposing",
+          "opposite",
+          "averse"
+        ],
+        "explanation": "Core Concept: The fixed idiomatic collocation 'diametrically opposed to' means completely contrary or directly opposite to something.\nStep-by-Step Solution: After 'was ... diametrically ___ to', the past-participle adjective 'opposed' completes the standard expression 'diametrically opposed to the foundational assumptions'.\nOption Check: Option (1) 'opposed' is exact; 'opposing' does not take 'to' here, 'opposite' is not paired with 'diametrically' in standard usage, and 'averse' means reluctant/disliking."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q085",
+      "question_no": 85,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThe investigation’s findings, alarming in both scope and content, (1)/ prompted responses not just from the agencies concerned (2)/\nbut also from the auditors who report they (3)/ were never granted access to critical records. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Maintain tense consistency across main and subordinate clauses describing past events.\nStep-by-Step Solution: The main verb 'prompted' and the embedded verb 'were never granted' are both in the simple past tense, so the verb 'report' in Part (3) must also be in the past tense: 'who reported they'.\nOption Check: Option (3) '(3)' contains the tense error ('report' → 'reported'); Parts (1), (2), and (4) are grammatically sound."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q086",
+      "question_no": 86,
+      "section_code": "D",
+      "chapter_slug": "error-spotting",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Find the part of the sentence that contains an error:\nThat certain state governments have invoked archaic laws (1)/ to suppress dissent does not only reflect legal opportunism (2)/ but\nalso undermines the constitutional ethos (3)/ that such provisions were meant to uphold. (4)",
+        "options": [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        "explanation": "Core Concept: Correlative conjunctions ('not only ... but also') require parallel grammatical structures on both sides.\nStep-by-Step Solution: Part (3) uses the finite verb 'but also undermines', so Part (2) should parallel it directly as 'not only reflects legal opportunism' rather than 'does not only reflect legal opportunism' (which breaks parallelism between 'does ... reflect' and 'undermines').\nOption Check: Option (2) '(2)' contains the parallelism error; Parts (1), (3), and (4) are grammatically correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q087",
+      "question_no": 87,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Change the following from active to passive:\nThe jury has delivered a unanimous verdict.",
+        "options": [
+          "A unanimous verdict has been delivered by the jury.",
+          "A unanimous verdict was being delivered by the jury.",
+          "A unanimous verdict had been delivered by the jury.",
+          "A unanimous verdict is delivered by the jury."
+        ],
+        "explanation": "Core Concept: Present Perfect Active (Subject + has/have + V3 + Object) converts to Passive as (Object + has/have + been + V3 + by + Subject).\nStep-by-Step Solution: Subject = 'The jury', Verb = 'has delivered', Object = 'a unanimous verdict'. Passive form: 'A unanimous verdict has been delivered by the jury.'\nOption Check: Option (1) is exact; Option (2) changes tense to past continuous, Option (3) to past perfect, and Option (4) to simple present."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q088",
+      "question_no": 88,
+      "section_code": "D",
+      "chapter_slug": "homonyms-vocabulary",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Select the sentence containing the homonym of the highlighted word:\nThe treatise critiqued the rheme in the syntactical arrangement of propositions.",
+        "options": [
+          "The linguist isolated the rheme in the sentence structure.",
+          "The rheme was pronounced with unique intonation in Tagalog.",
+          "The rheme swam rapidly into the estuarine current.",
+          "The poet emphasized the rheme for metrical impact."
+        ],
+        "explanation": "Core Concept: A homonym is a word sharing the same spelling/pronunciation as another word but carrying a completely different meaning.\nStep-by-Step Solution: In the stem, 'rheme' is used in its linguistic sense (the part of a clause conveying new information). Options (1), (2), and (4) also use 'rheme' in linguistic/speech/poetic contexts, whereas Option (3) ('The rheme swam rapidly into the estuarine current') uses it in a totally different (aquatic/non-linguistic) sense.\nOption Check: Option (3) is the only sentence displaying a distinct homonymous meaning; Options (1), (2), and (4) retain the linguistic sense."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q089",
+      "question_no": 89,
+      "section_code": "D",
+      "chapter_slug": "active-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Convert the sentence provided below from its passive voice structure to an active voice structure:\nThe construction is alleged to have been halted due to environmental violations.",
+        "options": [
+          "\\tis alleged that the authorities halted the construction.",
+          "Authorities allegedly halted the construction.",
+          "The authorities are alleged to have halted the construction.",
+          "The violation allegedly halted the construction."
+        ],
+        "explanation": "Core Concept: Converting a passive perfect infinitive ('is alleged to have been halted') to active voice replaces 'to have been + V3' with 'to have + V3' while making the implied agent ('the authorities') the subject.\nStep-by-Step Solution: Keep the reporting structure 'are alleged' and convert the passive infinitive 'to have been halted' to active 'to have halted': 'The authorities are alleged to have halted the construction.'\nOption Check: Option (3) preserves the exact modal/reporting meaning while shifting the action to active; Option (1) retains passive 'It is alleged', and Options (2) and (4) alter the sentence structure/agent."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q090",
+      "question_no": 90,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s digital transformation over the last decade has been nothing short of revolutionary. What began as a modest attempt to\nexpand internet access has now evolved into one of the largest digital ecosystems in the world. Spearheaded by government\ninitiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and\nonline governance. A pivotal moment in this journey was the launch of Aadhaar, a biometric-based identification system that enabled\nsecure and streamlined access to various public services. Coupled with the rise of Unified Payments Interface (UPI), India has\nleapfrogged traditional banking hurdles and facilitated real-time, low-cost transactions across urban and rural regions alike.\nSignificantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital\nalternatives—telemedicine, online education, and remote work became not just accessible but essential. This sudden shift forced both\npublic and private sectors to rethink infrastructure and embrace scalable tech solutions. However, the digital journey hasn't been\nwithout obstacles. A persistent digital divide remains, particularly between urban and rural populations. While metros enjoy high-\nspeed broadband, many villages struggle with basic connectivity. Moreover, concerns around data privacy, cybersecurity, and\nmisinformation have emerged as pressing issues in this digital age. Nonetheless, India’s digital growth story remains a testament to\nits adaptability and ambition. With over 850 million internet users and counting, the nation stands at a crucial intersection—where\nrobust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.\nWhat major government initiative catalyzed India’s digital ecosystem?",
+        "options": [
+          "BharatNet",
+          "Digital Bharat",
+          "Digital India",
+          "India Connect"
+        ],
+        "explanation": "Core Concept: Direct factual reading comprehension questions are answered directly from explicit statements in the passage.\nStep-by-Step Solution: Paragraph 1 explicitly states: 'Spearheaded by government initiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and online governance.'\nOption Check: Option (3) 'Digital India' is stated verbatim in the passage; BharatNet, Digital Bharat, and India Connect are not mentioned."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q091",
+      "question_no": 91,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s digital transformation over the last decade has been nothing short of revolutionary. What began as a modest attempt to\nexpand internet access has now evolved into one of the largest digital ecosystems in the world. Spearheaded by government\ninitiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and\nonline governance. A pivotal moment in this journey was the launch of Aadhaar, a biometric-based identification system that enabled\nsecure and streamlined access to various public services. Coupled with the rise of Unified Payments Interface (UPI), India has\nleapfrogged traditional banking hurdles and facilitated real-time, low-cost transactions across urban and rural regions alike.\nSignificantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital\nalternatives—telemedicine, online education, and remote work became not just accessible but essential. This sudden shift forced both\npublic and private sectors to rethink infrastructure and embrace scalable tech solutions. However, the digital journey hasn't been\nwithout obstacles. A persistent digital divide remains, particularly between urban and rural populations. While metros enjoy high-\nspeed broadband, many villages struggle with basic connectivity. Moreover, concerns around data privacy, cybersecurity, and\nmisinformation have emerged as pressing issues in this digital age. Nonetheless, India’s digital growth story remains a testament to\nits adaptability and ambition. With over 850 million internet users and counting, the nation stands at a crucial intersection—where\nrobust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.\nWhat role did Aadhaar play in digital growth?",
+        "options": [
+          "Promoted telecom infrastructure",
+          "Enabled biometric voting",
+          "Offered unified payments",
+          "Enabled access to public services"
+        ],
+        "explanation": "Core Concept: Locate the exact sentence mentioning the keyword ('Aadhaar') in the passage to identify its stated role.\nStep-by-Step Solution: The passage states: 'the launch of Aadhaar, a biometric-based identification system that enabled secure and streamlined access to various public services.'\nOption Check: Option (4) 'Enabled access to public services' matches the text directly; UPI (not Aadhaar) offered unified payments, and voting/telecom infrastructure are not attributed to Aadhaar."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q092",
+      "question_no": 92,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s digital transformation over the last decade has been nothing short of revolutionary. What began as a modest attempt to\nexpand internet access has now evolved into one of the largest digital ecosystems in the world. Spearheaded by government\ninitiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and\nonline governance. A pivotal moment in this journey was the launch of Aadhaar, a biometric-based identification system that enabled\nsecure and streamlined access to various public services. Coupled with the rise of Unified Payments Interface (UPI), India has\nleapfrogged traditional banking hurdles and facilitated real-time, low-cost transactions across urban and rural regions alike.\nSignificantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital\nalternatives—telemedicine, online education, and remote work became not just accessible but essential. This sudden shift forced both\npublic and private sectors to rethink infrastructure and embrace scalable tech solutions. However, the digital journey hasn't been\nwithout obstacles. A persistent digital divide remains, particularly between urban and rural populations. While metros enjoy high-\nspeed broadband, many villages struggle with basic connectivity. Moreover, concerns around data privacy, cybersecurity, and\nmisinformation have emerged as pressing issues in this digital age. Nonetheless, India’s digital growth story remains a testament to\nits adaptability and ambition. With over 850 million internet users and counting, the nation stands at a crucial intersection—where\nrobust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.\nWhich factor unexpectedly accelerated India’s digital adoption?",
+        "options": [
+          "Demonetisation",
+          "GST Implementation",
+          "COVID-19 pandemic",
+          "global recession"
+        ],
+        "explanation": "Core Concept: Identify the cause explicitly labeled as an 'unexpected catalyst' in the passage.\nStep-by-Step Solution: Paragraph 2 states: 'Significantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital alternatives...'\nOption Check: Option (3) 'COVID-19 pandemic' matches directly; Demonetisation, GST, and global recession are not mentioned in the passage."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q093",
+      "question_no": 93,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s digital transformation over the last decade has been nothing short of revolutionary. What began as a modest attempt to\nexpand internet access has now evolved into one of the largest digital ecosystems in the world. Spearheaded by government\ninitiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and\nonline governance. A pivotal moment in this journey was the launch of Aadhaar, a biometric-based identification system that enabled\nsecure and streamlined access to various public services. Coupled with the rise of Unified Payments Interface (UPI), India has\nleapfrogged traditional banking hurdles and facilitated real-time, low-cost transactions across urban and rural regions alike.\nSignificantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital\nalternatives—telemedicine, online education, and remote work became not just accessible but essential. This sudden shift forced both\npublic and private sectors to rethink infrastructure and embrace scalable tech solutions. However, the digital journey hasn't been\nwithout obstacles. A persistent digital divide remains, particularly between urban and rural populations. While metros enjoy high-\nspeed broadband, many villages struggle with basic connectivity. Moreover, concerns around data privacy, cybersecurity, and\nmisinformation have emerged as pressing issues in this digital age. Nonetheless, India’s digital growth story remains a testament to\nits adaptability and ambition. With over 850 million internet users and counting, the nation stands at a crucial intersection—where\nrobust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.\nWhat is a current challenge in India’s digital development?",
+        "options": [
+          "Internet monopoly by private ISPs",
+          "Lack of mobile phone production",
+          "Digital divide and data privacy",
+          "Excess of international investors"
+        ],
+        "explanation": "Core Concept: Look for contrast markers like 'However' and 'Moreover' in the passage to locate current obstacles or challenges.\nStep-by-Step Solution: The passage notes: 'A persistent digital divide remains, particularly between urban and rural populations... Moreover, concerns around data privacy, cybersecurity, and misinformation have emerged as pressing issues.'\nOption Check: Option (3) 'Digital divide and data privacy' directly summarizes both obstacles; Options (1), (2), and (4) are never mentioned."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q094",
+      "question_no": 94,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Read the following passage and answer the questions based on the passage:\nIndia’s digital transformation over the last decade has been nothing short of revolutionary. What began as a modest attempt to\nexpand internet access has now evolved into one of the largest digital ecosystems in the world. Spearheaded by government\ninitiatives such as Digital India, the country has witnessed an unprecedented surge in internet penetration, digital payments, and\nonline governance. A pivotal moment in this journey was the launch of Aadhaar, a biometric-based identification system that enabled\nsecure and streamlined access to various public services. Coupled with the rise of Unified Payments Interface (UPI), India has\nleapfrogged traditional banking hurdles and facilitated real-time, low-cost transactions across urban and rural regions alike.\nSignificantly, the pandemic acted as an unexpected catalyst. As lockdowns forced physical distancing, citizens turned to digital\nalternatives—telemedicine, online education, and remote work became not just accessible but essential. This sudden shift forced both\npublic and private sectors to rethink infrastructure and embrace scalable tech solutions. However, the digital journey hasn't been\nwithout obstacles. A persistent digital divide remains, particularly between urban and rural populations. While metros enjoy high-\nspeed broadband, many villages struggle with basic connectivity. Moreover, concerns around data privacy, cybersecurity, and\nmisinformation have emerged as pressing issues in this digital age. Nonetheless, India’s digital growth story remains a testament to\nits adaptability and ambition. With over 850 million internet users and counting, the nation stands at a crucial intersection—where\nrobust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.\nWhat does the passage suggest is key to India’s digital future?",
+        "options": [
+          "More mobile apps",
+          "Higher tax rates on digital goods",
+          "Stricter censorship laws",
+          "Inclusive access and responsible tech"
+        ],
+        "explanation": "Core Concept: Concluding-sentence comprehension questions test what the author identifies as the key determinant of future outcomes.\nStep-by-Step Solution: The final sentence states: 'robust digital policy, inclusive access, and responsible innovation will determine the trajectory of its digital future.'\nOption Check: Option (4) 'Inclusive access and responsible tech' directly paraphrases the concluding sentence; more apps, higher taxes, and censorship are not mentioned."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q095",
+      "question_no": 95,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\n|am confident to pass the examination.",
+        "options": [
+          "in passing the exam",
+          "to passing the exam",
+          "of passing the examination",
+          "for passing examination"
+        ],
+        "explanation": "Core Concept: The adjective 'confident' takes the preposition 'of' followed by a gerund (V-ing) or noun phrase, not a to-infinitive.\nStep-by-Step Solution: Replace 'to pass the examination' with 'of passing the examination' → 'I am confident of passing the examination.'\nOption Check: Option (3) 'of passing the examination' is grammatically accurate; 'confident in/to/for passing' are incorrect prepositional usages."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q096",
+      "question_no": 96,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Choose the most suitable option to replace the highlighted part of the sentence:\nYou must adapt with the situation.",
+        "options": [
+          "to the situation",
+          "the situation",
+          "adapt to the situation",
+          "by the situation"
+        ],
+        "explanation": "Core Concept: The verb 'adapt' (meaning adjust to new conditions) takes the fixed preposition 'to', not 'with' or 'by'.\nStep-by-Step Solution: Replace the highlighted phrase 'adapt with the situation' with 'adapt to the situation' → 'You must adapt to the situation.'\nOption Check: Option (3) 'adapt to the situation' is complete and accurate; Option (1) omits the verb 'adapt' from the replaced segment, while Options (2) and (4) omit or misuse the preposition."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q097",
+      "question_no": 97,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in direct speech. From the four given options, choose the one that most accurately conveys the sentence in its\ncorresponding indirect speech.\nShe said, “| had completed the report.”",
+        "options": [
+          "She said that she completed the report.",
+          "She said that she has completed the report.",
+          "She said that she had completed the report.",
+          "She said she had been completing the report."
+        ],
+        "explanation": "Core Concept: In direct-to-indirect speech conversion, Past Perfect Tense (had + V3) remains unchanged even when the reporting verb is in the past tense; only the pronoun shifts.\nStep-by-Step Solution: Reporting verb 'said' stays 'said that'; pronoun 'I' changes to 'she'; tense 'had completed' stays 'had completed' → 'She said that she had completed the report.'\nOption Check: Option (3) is exact; Option (1) wrongly changes to simple past, Option (2) to present perfect, and Option (4) to past perfect continuous."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q098",
+      "question_no": 98,
+      "section_code": "D",
+      "chapter_slug": "direct-indirect-speech",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "A sentence is provided in indirect speech. From the four given options, choose the one that most accurately conveys the sentence in\nits corresponding direct speech.\nThe scientist stated that water boiled at 100 degrees Celsius.",
+        "options": [
+          "“Water will boil at 100 degrees Celsius,” said the scientist.",
+          "“Water boils at 100 degrees Celsius,” the scientist stated.",
+          "“Water had boiled at 100 degrees Celsius,” said the scientist.",
+          "“Water is boiling at 100 degrees Celsius,” said the scientist."
+        ],
+        "explanation": "Core Concept: Universal scientific facts are expressed in the Simple Present Tense in direct speech (even if backshifted to simple past in indirect speech).\nStep-by-Step Solution: Convert 'The scientist stated that water boiled at 100 degrees Celsius' back to direct speech using simple present 'boils' and the reporting verb 'stated': '\"Water boils at 100 degrees Celsius,\" the scientist stated.'\nOption Check: Option (2) is exact; Options (1), (3), and (4) use future, past perfect, and present continuous tenses, which are wrong for a scientific fact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q099",
+      "question_no": 99,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This allows a programmer to specify the structure and behavior of an object-oriented program.\n2. Object-Oriented Programming (OOP) is a programming paradigm based on the concept of \"objects,\" which can contain data and\ncode.\n3. A central tenet of OOP is the concept of a \"class,\" which acts as a blueprint for creating objects.\n4. The key advantage of this approach is that it models real-world entities, making complex systems easier to manage and debug.",
+        "options": [
+          "2,3, 1,4",
+          "4,3, 2,1",
+          "3, 1,4, 2",
+          "1.23.4"
+        ],
+        "explanation": "Core Concept: Solve para-jumbles by identifying the independent topic sentence first, then linking pronoun/concept chains ('This allows', 'this approach').\nStep-by-Step Solution: Sentence 2 introduces Object-Oriented Programming (OOP). Sentence 3 builds on it with 'A central tenet of OOP is... a class'. Sentence 1 ('This allows a programmer...') refers to the class blueprint in 3. Sentence 4 ('The key advantage of this approach...') concludes the paragraph → 2, 3, 1, 4.\nOption Check: Option (1) '2, 3, 1, 4' forms the only coherent logical flow; all other orders start with dependent sentences (4, 3, or 1)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-cgl-2025-09-14-shift-3-en-q100",
+      "question_no": 100,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC CGL Tier 1 2025",
+      "exam_date": "2025-09-14",
+      "shift_label": "Shift 3 (04:00 PM)",
+      "en": {
+        "question": "Rearrange the following sentences to form a coherent paragraph:\n1. This process, a cornerstone of evolution, ensures that only individuals best suited to their environment survive to reproduce. 2. The\ndiversity of life on Earth is the result of a gradual process of change over vast spans of time. 3. This leads to the gradual accumulation\nof favorable traits within a population. 4. It begins with inherited variation among individuals, where some possess characteristics\nthat give them an advantage over others.",
+        "options": [
+          "2, 1, 4,3",
+          "4,3,1,2",
+          "2, 4, 3, 1",
+          "1,2,4,3"
+        ],
+        "explanation": "Core Concept: Trace pronoun antecedents ('It begins', 'This leads', 'This process') to establish cause-and-effect order in a paragraph.\nStep-by-Step Solution: Sentence 2 introduces the topic ('a gradual process of change over vast spans of time'). Sentence 4 ('It begins with inherited variation...') explains how this process starts. Sentence 3 ('This leads to the gradual accumulation of favorable traits...') states the result of advantageous variation. Sentence 1 ('This process, a cornerstone of evolution...') wraps up the mechanism → 2, 4, 3, 1.\nOption Check: Option (3) '2, 4, 3, 1' maintains strict chronological and logical flow; Options (2) and (4) open with pronouns, and Option (1) places the summary sentence 1 before the mechanism in 4 and 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

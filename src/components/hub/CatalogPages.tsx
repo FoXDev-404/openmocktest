@@ -74,17 +74,26 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
   const first = tests.find(
     (t) => t.isFree && (view === 'hub' || (view === 'mock') === !t.kind.startsWith('pyq')),
   );
-  const hasContent =
-    Boolean(first) || (view === 'pyq' && chapters.length > 0);
-  const start = first ? testPath(first) : hasContent ? '#chapter-drills' : ROUTES.rrbNtpcGraduate;
+  const hasChapterDrills = view === 'pyq' && chapters.length > 0;
+  const hasPyqRows = tests.some((test) => test.kind.startsWith('pyq'));
+  const hasShiftRows = tests.some((test) => test.kind === 'pyq_shift');
+  const start = first
+    ? testPath(first)
+    : hasChapterDrills
+      ? '#chapter-drills'
+      : hasPyqRows
+        ? examPyqsPath(slug)
+        : ROUTES.rrbNtpcGraduate;
   const groups = ['full', 'pyq_shift', 'subject', 'pyq_subject'] as const;
   const ctaLabel = first
     ? view === 'mock'
       ? hubCopy.startFreeCbt
       : 'Practice Live PYQ'
-    : hasContent
+    : hasChapterDrills
       ? 'Browse Chapter Drills'
-      : 'Live RRB NTPC';
+      : hasPyqRows
+        ? 'Practice Live PYQ'
+        : 'Live RRB NTPC';
   return (
     <>
       {schema}
@@ -105,6 +114,16 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
               >
                 {c.quick} →
               </a>
+            ) : hasPyqRows ? (
+              <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-100">
+                <span>Full mocks for this exam are being prepared.</span>
+                <a
+                  href={examPyqsPath(slug)}
+                  className="font-bold text-white underline underline-offset-2 hover:text-amber-200"
+                >
+                  Practice Live {name} PYQs →
+                </a>
+              </div>
             ) : (
               <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-100">
                 <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 font-bold uppercase tracking-wider text-amber-300">
@@ -142,6 +161,14 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                     : 0;
               const isEmptySection =
                 rows.length === 0 && !(kind === 'pyq_subject' && chapters.length > 0);
+              if (
+                isEmptySection &&
+                ((view === 'hub' && tests.length > 0) ||
+                  (view === 'pyq' && kind === 'pyq_subject' && hasShiftRows) ||
+                  (view === 'mock' && hasPyqRows))
+              ) {
+                return null;
+              }
               return (
                 <section
                   className={card + ' scroll-mt-24'}
@@ -179,7 +206,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                       </div>
                     </div>
                   ) : kind === 'pyq_shift' && view === 'pyq' && rows.length > 24 ? (
-                    <Explorer tests={rows} />
+                    <Explorer tests={rows} examName={name} />
                   ) : (
                     <>
                       {rows.length === 0 && <p>{c.empty}</p>}

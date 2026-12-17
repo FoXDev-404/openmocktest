@@ -21,7 +21,7 @@ function searchTerms(value: string) {
 
 type ShiftGroup = {
   baseSlug: string;
-  level: 'graduate' | 'undergraduate';
+  level: 'graduate' | 'undergraduate' | 'none';
   dateIso: string;
   dateLabel: string;
   shiftNum: number;
@@ -30,6 +30,40 @@ type ShiftGroup = {
   en?: CatalogTest;
   hi?: CatalogTest;
 };
+
+type ShiftIdentity = {
+  baseSlug: string;
+  level: 'graduate' | 'undergraduate' | 'none';
+  dateIso: string;
+  shiftNum: number;
+  lang: 'en' | 'hi';
+};
+
+function parseShiftIdentity(test: CatalogTest): ShiftIdentity | null {
+  if (test.kind !== 'pyq_shift') return null;
+  const baseSlug = test.slug.replace(/-(en|hi)$/i, '');
+  const ntpc = /^rrb-ntpc-(graduate|undergraduate)-(\d{4}-\d{2}-\d{2})-shift-(\d+)-(en|hi)$/.exec(test.slug);
+  if (ntpc) {
+    return {
+      baseSlug,
+      level: ntpc[1] === 'undergraduate' ? 'undergraduate' : 'graduate',
+      dateIso: ntpc[2] ?? '',
+      shiftNum: Number(ntpc[3]),
+      lang: ntpc[4] === 'hi' ? 'hi' : 'en',
+    };
+  }
+  const sscCgl = /^(ssc-cgl)-(\d{4}-\d{2}-\d{2})-shift-(\d+)-(en|hi)$/.exec(test.slug);
+  if (sscCgl) {
+    return {
+      baseSlug,
+      level: 'none',
+      dateIso: sscCgl[2] ?? '',
+      shiftNum: Number(sscCgl[3]),
+      lang: sscCgl[4] === 'hi' ? 'hi' : 'en',
+    };
+  }
+  return null;
+}
 
 function isUndergraduatePyq(test: CatalogTest) {
   return test.kind === 'pyq_shift' && test.slug.startsWith('rrb-ntpc-undergraduate-');
@@ -58,22 +92,17 @@ function parseShiftGroups(tests: CatalogTest[]): ShiftGroup[] {
   const map = new Map<string, ShiftGroup>();
   for (const test of tests) {
     if (test.kind !== 'pyq_shift') continue;
-    const baseSlug = test.slug.replace(/-(en|hi)$/i, '');
-    const isHi = /-hi$/i.test(test.slug);
-    const isEn = /-en$/i.test(test.slug);
-    const level: 'graduate' | 'undergraduate' = baseSlug.includes('undergraduate-')
-      ? 'undergraduate'
-      : 'graduate';
-    const dateIso = /(\d{4}-\d{2}-\d{2})/.exec(baseSlug)?.[1] ?? '';
-    const dateLabel = dateIso ? formatShiftDate(dateIso) : '';
-    const shiftStr = /shift-(\d+)/i.exec(baseSlug)?.[1];
-    const shiftNum = shiftStr ? Number(shiftStr) : 99;
+    const identity = parseShiftIdentity(test);
+    if (!identity) continue;
+    const { baseSlug, level, dateIso, shiftNum, lang } = identity;
+    const dateLabel = formatShiftDate(dateIso);
+    const shiftStr = String(shiftNum);
     const fallbackTitle = cleanShiftTitle(test);
     const title = dateLabel && shiftStr ? `${dateLabel} • Shift ${shiftStr}` : fallbackTitle;
 
     const stage = /\bCBT[ -]?(\d+)\b/i.exec(test.titleEn)?.[1] ?? '';
-    const identity = [baseSlug, stage, test.totalQuestions, test.durationSec, test.totalMarks].join('|');
-    let entry = map.get(identity);
+    const identityKey = [baseSlug, stage, test.totalQuestions, test.durationSec, test.totalMarks].join('|');
+    let entry = map.get(identityKey);
     if (!entry) {
       entry = {
         baseSlug, stage,
@@ -83,11 +112,10 @@ function parseShiftGroups(tests: CatalogTest[]): ShiftGroup[] {
         shiftNum,
         title,
       };
-      map.set(identity, entry);
+      map.set(identityKey, entry);
     }
-    if (isHi) entry.hi = test;
-    else if (isEn) entry.en = test;
-    else if (!entry.en) entry.en = test;
+    if (lang === 'hi') entry.hi = test;
+    else entry.en = test;
   }
 
   return Array.from(map.values()).sort((a, b) => {
@@ -99,7 +127,7 @@ function parseShiftGroups(tests: CatalogTest[]): ShiftGroup[] {
   });
 }
 
-export function Explorer({ tests }: { tests: CatalogTest[] }) {
+export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?: string }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [level, setLevel] = useState<LevelFilter>('all');
@@ -115,11 +143,14 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
   const levelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
+  const isNtpc = useMemo(
+    () => tests.some((test) => /^rrb-ntpc-/.test(test.slug)),
+    [tests],
+  );
   const isGroupedShiftMode = useMemo(
     () =>
       tests.some((test) => test.kind === 'pyq_shift') &&
-      tests.every((test) => test.kind !== 'pyq_shift' ||
-        /^rrb-ntpc-(undergraduate|graduate)-\d{4}-\d{2}-\d{2}-shift-\d+-(en|hi)$/.test(test.slug)),
+      tests.every((test) => test.kind !== 'pyq_shift' || parseShiftIdentity(test) !== null),
     [tests],
   );
 
@@ -184,7 +215,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     const paramLang = params.get('lang');
     const paramDate = params.get('date');
     const paramQ = params.get('q');
-    if (paramLevel === 'graduate' || paramLevel === 'undergraduate') setLevel(paramLevel);
+    if (isNtpc && (paramLevel === 'graduate' || paramLevel === 'undergraduate')) setLevel(paramLevel);
     if (paramLang === 'en' || paramLang === 'hi') setLangFilter(paramLang);
     const requestedYear = params.get('year') ?? '';
     const requestedShift = params.get('shift') ?? '';
@@ -196,10 +227,10 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     if (Object.hasOwn(labels.statuses, requestedStatus)) setStatus(requestedStatus);
     if (paramDate && shiftGroups.some(item => item.dateIso === paramDate &&
       (!years.includes(requestedYear) || item.dateIso.startsWith(requestedYear)) &&
-      (paramLevel !== 'graduate' && paramLevel !== 'undergraduate' || item.level === paramLevel))) setDateFilter(paramDate);
+      (!isNtpc || paramLevel !== 'graduate' && paramLevel !== 'undergraduate' || item.level === paramLevel))) setDateFilter(paramDate);
     if (paramQ) setQuery(paramQ);
     setHydrated(true);
-  }, [isGroupedShiftMode, years, shifts, shiftGroups]);
+  }, [isGroupedShiftMode, isNtpc, years, shifts, shiftGroups]);
 
   useEffect(() => {
     if (!isGroupedShiftMode || !hydrated) return;
@@ -208,7 +239,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
       if (value === 'all' || value === 'newest') url.searchParams.delete(key);
       else url.searchParams.set(key, value);
     }
-    if (level === 'all') url.searchParams.delete('level');
+    if (level === 'all' || !isNtpc) url.searchParams.delete('level');
     else url.searchParams.set('level', level);
     if (langFilter === 'all') url.searchParams.delete('lang');
     else url.searchParams.set('lang', langFilter);
@@ -218,7 +249,7 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     if (!trimmed) url.searchParams.delete('q');
     else url.searchParams.set('q', trimmed);
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-  }, [isGroupedShiftMode, level, langFilter, dateFilter, query, year, shift, order, status, hydrated]);
+  }, [isGroupedShiftMode, isNtpc, level, langFilter, dateFilter, query, year, shift, order, status, hydrated]);
 
   const legacyFilterTabs = useMemo(() => {
     const countBy = (key: string) => tests.filter((test) => matchesFilter(test, key)).length;
@@ -353,13 +384,15 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
     refs.current[nextIndex]?.focus();
   }
 
-  const sectionHeading = !hasMocks
-    ? undergraduateCount > 0
-      ? 'RRB NTPC Shift-Wise Previous Year Papers'
-      : 'RRB NTPC Graduate 2026 Shift-Wise PYQs'
-    : undergraduateCount
-      ? c.freeRrbNtpcMocksShift
-      : c.freeRrbNtpcGraduateMocksShift;
+  const sectionHeading = !isNtpc
+    ? `${examName ?? 'Exam'} Shift-Wise Previous Year Papers`
+    : !hasMocks
+      ? undergraduateCount > 0
+        ? 'RRB NTPC Shift-Wise Previous Year Papers'
+        : 'RRB NTPC Graduate 2026 Shift-Wise PYQs'
+      : undergraduateCount
+        ? c.freeRrbNtpcMocksShift
+        : c.freeRrbNtpcGraduateMocksShift;
 
   return (
     <section id="mock-explorer" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 scroll-mt-20">
@@ -383,8 +416,10 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                 setVisibleCount(PAGE_SIZE);
               }}
               type="text"
-              aria-label="Search shift, date, or level"
-              placeholder={isGroupedShiftMode ? 'Search date, shift, or level...' : 'Search mock, shift, or subject...'}
+              aria-label={isNtpc ? 'Search shift, date, or level' : 'Search shift, date, or paper'}
+              placeholder={isGroupedShiftMode
+                ? (isNtpc ? 'Search date, shift, or level...' : 'Search date, shift, or paper...')
+                : 'Search mock, shift, or subject...'}
               className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 text-xs text-slate-800 outline-none focus:border-blue-500"
             />
           </div>
@@ -434,45 +469,47 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
 
       {showShiftCards && (
         <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="RRB NTPC exam level">
-            {levelTabs.map((item, idx) => (
-              <button
-                key={item.key}
-                ref={(el) => {
-                  levelRefs.current[idx] = el;
-                }}
-                type="button"
-                role="tab"
-                data-level-filter={item.key}
-                onClick={() => {
-                  setLevel(item.key);
-                  setYear('all');
-                  setDateFilter('all');
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                onKeyDown={(event) =>
-                  handleTabKeyDown(event, idx, levelTabs.length, levelRefs, (nextIdx) => {
-                    const target = levelTabs[nextIdx];
-                    if (target) {
-                      setLevel(target.key);
-                      setYear('all');
-                      setDateFilter('all');
-                      setVisibleCount(PAGE_SIZE);
-                    }
-                  })
-                }
-                aria-selected={level === item.key}
-                tabIndex={level === item.key ? 0 : -1}
-                className={
-                  level === item.key
-                    ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
-                    : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
-                }
-              >
-                {item.label} ({item.count})
-              </button>
-            ))}
-          </div>
+          {levelTabs.length > 1 && (
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label={isNtpc ? 'RRB NTPC exam level' : `${examName ?? 'Exam'} paper level`}>
+              {levelTabs.map((item, idx) => (
+                <button
+                  key={item.key}
+                  ref={(el) => {
+                    levelRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  data-level-filter={item.key}
+                  onClick={() => {
+                    setLevel(item.key);
+                    setYear('all');
+                    setDateFilter('all');
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  onKeyDown={(event) =>
+                    handleTabKeyDown(event, idx, levelTabs.length, levelRefs, (nextIdx) => {
+                      const target = levelTabs[nextIdx];
+                      if (target) {
+                        setLevel(target.key);
+                        setYear('all');
+                        setDateFilter('all');
+                        setVisibleCount(PAGE_SIZE);
+                      }
+                    })
+                  }
+                  aria-selected={level === item.key}
+                  tabIndex={level === item.key ? 0 : -1}
+                  className={
+                    level === item.key
+                      ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
+                      : 'tfilter-btn rounded-xl border border-slate-200 bg-white px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-slate-600'
+                  }
+                >
+                  {item.label} ({item.count})
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1" role="group" aria-label="Filter by paper language">
@@ -573,7 +610,9 @@ export function Explorer({ tests }: { tests: CatalogTest[] }) {
                           : 'rounded-lg bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-800'
                       }
                     >
-                      {labels[item.level]} {item.dateIso.slice(0, 4)}{item.stage && ' · ' + labels.stage + ' ' + item.stage}
+                      {item.level === 'none'
+                        ? `${examName ?? 'Exam'} ${item.dateIso.slice(0, 4)}`
+                        : `${labels[item.level]} ${item.dateIso.slice(0, 4)}${item.stage && ' · ' + labels.stage + ' ' + item.stage}`}
                     </span>
                     <span className="text-[10px] font-semibold text-slate-600">{c.free}</span>
                   </div>
