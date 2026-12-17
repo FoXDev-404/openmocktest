@@ -15,6 +15,9 @@ export const ROUTES = {
   rrbNtpcUndergraduate: '/rrb-ntpc-undergraduate/',
   rrbNtpcUndergraduatePyq: '/rrb-ntpc-undergraduate/pyq/',
   rrbNtpcUndergraduateMockTest: '/rrb-ntpc-undergraduate/mock-test/',
+  sscCgl: '/ssc-cgl/',
+  sscCglPyq: '/ssc-cgl/pyq/',
+  sscCglMockTest: '/ssc-cgl/mock-test/',
   dailyQuiz: '/daily-quiz/',
   revision: '/revision/',
   typingTool: '/typing-tool/',
@@ -137,6 +140,10 @@ export function ntpcTrackMockAttemptPath(
 
 export function ntpcTrackChapterPath(track: NtpcTrack, chapterSlug: string): string {
   return `${ntpcTrackHubPath(track)}chapter/${segment(chapterSlug)}/`;
+}
+
+export function sscCglPyqDetailPath(setSlug: string): string {
+  return `${ROUTES.sscCglPyq}${segment(setSlug)}/`;
 }
 
 export function examHubPath(examSlug: string, testOrSetSlug?: string): string {

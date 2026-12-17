@@ -12,6 +12,8 @@ type Props = {
   lang: Lang;
   onLanguageChange: (lang: Lang) => void;
   track?: NtpcTrack;
+  /** Public hub path used for the sign-in `next` parameter. Defaults to the NTPC track hub. */
+  hubHref?: string;
   activeNavHref?: string;
   children: ReactNode;
 };
@@ -20,6 +22,7 @@ export function GraduatePageChrome({
   lang,
   onLanguageChange,
   track = 'graduate',
+  hubHref,
   activeNavHref,
   children,
 }: Props) {
@@ -30,7 +33,7 @@ export function GraduatePageChrome({
     };
   }, [lang]);
 
-  const signInHref = `${ROUTES.login}?next=${encodeURIComponent(ntpcTrackHubPath(track))}`;
+  const signInHref = `${ROUTES.login}?next=${encodeURIComponent(hubHref ?? ntpcTrackHubPath(track))}`;
 
   return (
     <div className="grad-page" lang={lang}>

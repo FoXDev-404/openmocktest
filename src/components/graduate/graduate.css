@@ -193,6 +193,12 @@ html[data-theme="dark"] .grad-page {
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
+@media (max-width: 639px) {
+  .grad-anchor-link {
+    min-height: 2.75rem;
+  }
+}
+
 .grad-anchor-link:hover {
   color: var(--study-ink);
   background-color: var(--grad-tint);
