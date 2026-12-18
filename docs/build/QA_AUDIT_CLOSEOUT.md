@@ -7,6 +7,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | Finding | Current disposition |
 | --- | --- |
 | OMT-001 · Worker availability | Static cache interception, prerendered paper and chapter routes, and the raw paper KV response were shipped on 16 December. Later recorded sweeps reported zero 5xx responses. Dynamic-route capacity still depends on the Worker CPU budget. |
+| OMT-003, OMT-004 · Question corrections | Fixed the ambiguous distractor in Shift 2 English Q17 and Hindi Q16, and translated Shift 3 Hindi Q76 against its English counterpart. The three answer indices and question IDs are preserved. The audit finds one possible keyed choice in each divisibility item and zero tracked question findings across 16,200 NTPC records. |
 | OMT-008 · Search labels | Header search buttons derive their names from their visible labels. The keyboard shortcut is exposed separately. |
 | OMT-010 · Skip navigation | The first Tab reveals a link that focuses the current main landmark. The link follows the page language and respects existing target IDs. |
 | OMT-011 · Chapter search label | The result search has a persistent English or Hindi accessible name. |
@@ -26,8 +27,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | Finding | Remaining work |
 | --- | --- |
 | OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
-| OMT-003, OMT-004 · Question corrections | The NTPC checker reproduced the ambiguous divisibility key in English and Hindi and the English-only question in the Hindi paper. An editorial decision is needed on replacement or corrected wording before changing grading or published data. |
-| OMT-005, OMT-006, OMT-027, OMT-028 · Provenance and dataset review | Per-question disclosure, duplicate adjudication, text normalization, and EN/HI pairing remain dataset and product decisions. The audit gate now scans the intended NTPC corpus separately from SSC CGL and reproduces the three reviewed findings. |
+| OMT-005, OMT-006, OMT-027, OMT-028 · Provenance and dataset review | Per-question disclosure, duplicate adjudication, text normalization, and EN/HI pairing remain dataset and product decisions. The audit gate scans the intended NTPC corpus separately from SSC CGL. |
 | OMT-007, OMT-017, OMT-018 · SEO and content | The audit's suggested metadata lengths, extra guidance, and structured data coverage apply to a broader content pass. Current canonical and noindex policies remain documented in the build specs. |
 | OMT-009, OMT-019, OMT-020 · Accessibility | The scoped fixes do not establish site-wide accessibility conformance. Contrast, touch targets, and heading hierarchy still require template-by-template review. |
 | OMT-013, OMT-026 · Platform errors and CSP | The app has a branded error surface and response headers. Worker-generated resource errors and changes to the script policy remain deployment work. |

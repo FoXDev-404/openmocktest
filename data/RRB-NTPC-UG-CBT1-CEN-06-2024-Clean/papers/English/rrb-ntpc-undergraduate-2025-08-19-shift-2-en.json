@@ -453,18 +453,18 @@
       "section_code": "B",
       "chapter_slug": "number-system",
       "part_d_variant": null,
-      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024)",
+      "source_exam": "RRB NTPC Undergraduate CBT-1 (CEN 06/2024); adapted for practice",
       "exam_date": "2025-08-19",
       "shift_label": "12:45 PM (Shift-2)",
       "en": {
         "question": "If the 6-digit number N65M04 is divisible by 11, then which<br>of the options below can give a possible correct relation<br>between M and N?",
         "options": [
           "M = N",
-          "M + N = 5",
+          "M + N = 4",
           "M - N = 1",
           "M - N = -5"
         ],
-        "explanation": "Concept: A number is divisible by 11 when its alternating digit-sum difference is a multiple of 11.<br>Step-by-step solution: For N65M04 the difference is (N+5+0)−(6+M+4)=N−M−5. The keyed M−N=−5 makes it 0. The wording “possible” is ambiguous: M=0,N=5 also satisfies M+N=5 and gives the divisible number 565004.<br>Why the other options are wrong: M=N gives difference −5 and M−N=1 gives −6. M+N=5 is not a general test, but the valid example above makes it a possible option too."
+        "explanation": "Concept: A number is divisible by 11 if the difference between its alternating digit sums is a multiple of 11.<br>Step-by-step solution: For N65M04 the difference is (N+5+0)−(6+M+4)=N−M−5. With N from 1 to 9 and M from 0 to 9, this difference lies between −13 and 4. Its only possible multiples of 11 are 0 and −11, giving M−N=−5 or M−N=6. The first relation is possible: N=5 and M=0 give 565004, which is divisible by 11.<br>Why the other options are wrong: M=N gives a difference of −5, and M−N=1 gives −6. If M+N=4, then N−M is between −2 and 4, so N−M−5 is between −7 and −1 and cannot be a multiple of 11."
       },
       "hi": null,
       "correct_index": 3,

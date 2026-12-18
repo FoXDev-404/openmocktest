@@ -12,6 +12,31 @@ const clean = value => String(value ?? '').replace(/<br\s*\/?>/gi, ' ').replace(
 const files = globSync('data/RRB-NTPC-*/papers/*/*.json').sort();
 if (!files.length) throw Error('Run at repository root with NTPC papers installed');
 
+function possibleDivisibilityChoices(choices) {
+  const relations = new Map([
+    ['M = N', (m, n) => m === n],
+    ['M + N', (m, n, value) => m + n === value],
+    ['M - N', (m, n, value) => m - n === value],
+  ]);
+  const candidates = choices.map((choice) => {
+    if (choice === 'M = N') return relations.get(choice);
+    const match = /^(M [+-] N) = (-?\d+)$/.exec(choice);
+    const compare = match && relations.get(match[1]);
+    return compare ? (m, n) => compare(m, n, Number(match[2])) : null;
+  });
+  if (candidates.some((match) => !match)) return null;
+  const possible = new Set();
+  for (let n = 1; n <= 9; n++) {
+    for (let m = 0; m <= 9; m++) {
+      if (Number(`${n}65${m}04`) % 11 !== 0) continue;
+      for (const [index, match] of candidates.entries()) {
+        if (match(m, n)) possible.add(index);
+      }
+    }
+  }
+  return [...possible];
+}
+
 for (const path of files) {
   const file = path.replaceAll('\\', '/');
   const paper = JSON.parse(readFileSync(file, 'utf8'));
@@ -67,8 +92,13 @@ for (const path of files) {
     if (/�|\[image\]|\$\$|\\frac\{/.test(JSON.stringify(body))) flag(q, 'Formatting issue', 'Check replacement characters, image markers or unrendered math.');
     if (lang === 'hi' && /[a-z]{5}/i.test(stem) && !/[अ-ह]/.test(stem))
       flag(q, 'Translation issue', 'Expected Hindi. The Hindi stem contains English words without Devanagari.', 'Verify and translate stem and options.');
-    if (stem.includes('N65M04') && choices.includes('M + N = 5') && choices.includes('M - N = -5'))
-      flag(q, 'Ambiguous', 'Expected one possible option. 565004 = 11 × 51364 with M=0 and N=5 satisfies both M+N=5 and M−N=−5.', 'Check original wording and adjudication before retaining single-answer grading.');
+    if (stem.includes('N65M04')) {
+      solved++;
+      const possible = possibleDivisibilityChoices(choices);
+      if (!possible) flag(q, 'Unverified key', 'An option could not be evaluated as a relation between digit variables.');
+      else if (possible.length !== 1 || possible[0] !== q.correct_index)
+        flag(q, 'Ambiguous', `Expected the key alone to hold for at least one multiple of 11. Matching options: ${JSON.stringify(possible.map((index) => choices[index]))}`);
+    }
 
     // Compare only unique numeric sets within a shift. The source randomizes question and option order.
     if (choices.length === 4 && choices.every(c => /^-?[\d.,]+$/.test(c))) {
