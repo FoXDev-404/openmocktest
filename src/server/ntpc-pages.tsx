@@ -33,16 +33,16 @@ function normalizeSlugParam(raw: string): string {
 export function buildNtpcHubMetadata(track: NtpcTrack): Metadata {
   if (track === 'undergraduate') {
     return buildPageMetadata({
-      title: 'RRB NTPC Undergraduate (CEN 06/2024) — Free 10+2 PYQs, Pattern & Syllabus',
+      title: 'RRB NTPC Undergraduate PYQs and Syllabus',
       description:
-        'Practice RRB NTPC Undergraduate (CEN 06/2024) CBT 1 & CBT 2 with 57 August–September 2025 shift papers in English and Hindi, exam pattern, syllabus, selection stages, and free CBT mode.',
+        'Practise 57 RRB NTPC Undergraduate CBT 1 shifts in English or Hindi. Review the CEN 06/2024 syllabus, exam pattern, and selection stages.',
       path: ntpcTrackHubPath(track),
     });
   }
   return buildPageMetadata({
-    title: 'RRB NTPC Graduate 2026 (CEN 06/2025) — Free PYQs, Mocks, Pattern & Syllabus',
+    title: 'RRB NTPC Graduate PYQs and Syllabus',
     description:
-      'Practice RRB NTPC Graduate (CEN 06/2025) CBT 1 & CBT 2 with shift-wise previous year papers in English and Hindi, exam pattern, syllabus, selection stages, and free CBT mock interface.',
+      'Practise RRB NTPC Graduate CBT 1 shift papers in English or Hindi. See the CEN 06/2025 syllabus, exam pattern, and chapter drills.',
     path: ntpcTrackHubPath(track),
   });
 }
@@ -175,13 +175,13 @@ export async function buildNtpcDetailMetadata(
     kind === 'pyq'
       ? ntpcTrackPyqDetailPath(track, item.baseSlug)
       : ntpcTrackMockDetailPath(track, item.baseSlug);
-  const label = kind === 'pyq' && 'fullTitleEn' in item ? item.fullTitleEn : `${c.heroTitle} — ${item.titleEn}`;
+  const trackLabel = track === 'undergraduate' ? 'NTPC UG' : 'NTPC Graduate';
+  const paperLabel = 'dateLabelEn' in item
+    ? `${trackLabel}, ${item.dateLabelEn} Shift ${item.shiftNumber}`
+    : item.titleEn;
   return buildPageMetadata({
-    title:
-      kind === 'pyq'
-        ? `${label} — Question Paper, Pattern & Direct CBT`
-        : `${item.titleEn} — ${c.heroTitle} Mock Test & Pattern`,
-    description: `${label} (${item.totalQuestions} questions, ${item.durationMin} minutes, ${item.totalMarks} marks). Review subject distribution and launch directly in English or Hindi CBT mode.`,
+    title: paperLabel,
+    description: `Preview ${paperLabel}. Practise ${item.totalQuestions} questions in ${item.durationMin} minutes with a free timed CBT.`,
     path: canonical,
   });
 }

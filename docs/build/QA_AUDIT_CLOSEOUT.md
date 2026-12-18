@@ -10,6 +10,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | OMT-003, OMT-004 · Question corrections | Fixed the ambiguous distractor in Shift 2 English Q17 and Hindi Q16, and translated Shift 3 Hindi Q76 against its English counterpart. The three answer indices and question IDs are preserved. The audit finds one possible keyed choice in each divisibility item and zero tracked question findings across 16,200 NTPC records. |
 | OMT-005 · Provenance | NTPC shift pages disclose the practice edition. Paper previews, CBT questions, and result review display the recorded adapted, reconstructed, or original practice label. Older cached payloads remain readable and gain per-question labels after a paper refresh. |
 | OMT-006 · Cross-shift repeats | The current corpus contains 19 exact same-language groups without diagrams. All groups agree on the keyed answer. `npm run audit:ntpc -- --repeats` prints the cross-references. The records belong to distinct source shifts and remain in their original positions. |
+| OMT-007, OMT-017, OMT-018 · SEO and content | The local production sitemap contains 142 pages with titles at most 60 characters and descriptions at most 160. The eight audited routes include page and breadcrumb JSON-LD. Daily Quiz, Typing Tool, and About now include practical guidance. |
 | OMT-027 · Text hygiene | The NTPC importer removes zero-width spaces, stray BOMs and joiners inside ASCII identifiers. It preserves Devanagari joiners and non-joiners for conjunct rendering. Escaped comparison signs and ampersands render as their visible characters while native markup remains constrained to the import allow-list. |
 | OMT-008 · Search labels | Header search buttons derive their names from their visible labels. The keyboard shortcut is exposed separately. |
 | OMT-010 · Skip navigation | The first Tab reveals a link that focuses the current main landmark. The link follows the page language and respects existing target IDs. |
@@ -22,6 +23,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | OMT-022 · Submit dialog navigation | Tab and Shift+Tab wrap between enabled actions. Escape closes the dialog and restores focus to the opener. |
 | OMT-023 · Paper pattern scrolling | Both NTPC tracks and SSC CGL expose a named, keyboard-focusable pattern table region. |
 | OMT-025 · Quiz delivery | The public quiz GET uses date-keyed KV caching. The original warm-latency target still needs a comparable measurement. |
+| OMT-029 · Social image size | The same 1200 × 630 PNG is now 76,595 bytes. Its URL is unchanged. |
 | OMT-030 · Narrow result labels | Chapter names in the result ranking cards wrap on 320–375 px screens. |
 | V-01 through V-07 · Visual verification | The 16 December follow-up and production recheck documented closure of all seven findings. The approved visual references added in Step 14 cover the separate homepage and runner changes. |
 
@@ -31,10 +33,8 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | --- | --- |
 | OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
 | OMT-028 · EN/HI pairing | The editions are independent papers with stable language-specific question IDs and source order. Cross-language tooling needs a reviewed mapping between the two IDs before treating records as translations. The audit's numeric-option matching is a diagnostic heuristic. The quiz scheduler's positional candidate matching still needs a review gate. |
-| OMT-007, OMT-017, OMT-018 · SEO and content | The audit's suggested metadata lengths, extra guidance, and structured data coverage apply to a broader content pass. Current canonical and noindex policies remain documented in the build specs. |
 | OMT-009, OMT-019, OMT-020 · Accessibility | The scoped fixes do not establish site-wide accessibility conformance. Contrast, touch targets, and heading hierarchy still require template-by-template review. |
 | OMT-013, OMT-026 · Platform errors and CSP | The app has a branded error surface and response headers. Worker-generated resource errors and changes to the script policy remain deployment work. |
 | OMT-024 · Contact CLS | The old lab result needs a repeatable measurement before attributing the shift to current markup. |
-| OMT-029 · Social image size | The current PNG is 274 KB, below the audit's original 495 KB measurement and above its proposed 200 KB target. |
 
 The temporary OpenCode permission for the earlier push has been restored to the committed `deny` value. The follow-up leaves production data, deployment, and DNS untouched.

@@ -375,3 +375,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - NTPC shift detail and blueprint pages identify the mixed practice edition. For records with an adapted, reconstructed, or original practice source, the preview, timed question and result review show a localized label beside the item. The chapter drill card uses the same practice edition terminology.
 - The public object includes a bounded label category and excludes the underlying source string, answer key and explanation. Older paper payloads can omit the category. The paper cache must be refreshed with the updated data during a later rollout.
+
+## Local SEO and practice guidance
+
+- Shortened metadata on the homepage, NTPC and SSC CGL paper pages, and the legal pages. Added page and breadcrumb structured data to the eight audited routes. The standalone quiz, typing, and About pages have no original mockup and use existing page styles for their new guidance.
+- The social-preview PNG retains the same URL and 1200 × 630 dimensions, at 76,595 bytes.

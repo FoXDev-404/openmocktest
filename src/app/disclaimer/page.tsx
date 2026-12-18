@@ -1,11 +1,11 @@
 import { LegalPage } from '@/components/hub/CatalogPages';
 import { ROUTES } from '@/config/routes';
-import { buildPageMetadata } from '@/config/site';
+import { buildPageMetadata, legalPageDescriptions } from '@/config/site';
 import { legalPages } from '@/lib/i18n';
 
 export const metadata = buildPageMetadata({
   title: legalPages.disclaimer[0],
-  description: legalPages.disclaimer[1],
+  description: legalPageDescriptions.disclaimer,
   path: ROUTES.disclaimer,
 });
 

@@ -367,3 +367,8 @@ Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/supe
 
 - NTPC paper previews and blueprints identify the practice edition. A bounded public category drives English and Hindi labels for adapted, reconstructed, and original practice questions in the preview, runner, and result review. The paper projection excludes the underlying source string, answer key, explanation, and internal chapter IDs.
 - Typecheck, lint, 12 focused payload and grading tests, parity, and visual checks exited 0. Parity and visual each had three passes and the existing exam-hub skip. The largest visual difference was 1.94%. Refreshing hosted paper caches remains part of a later rollout.
+
+### Step 11 follow-up · local SEO and practice guidance
+
+- Shortened titles and descriptions, added page and breadcrumb JSON-LD to the eight audited routes, expanded the Daily Quiz, Typing Tool, and About guidance, and reduced the preview image to 76,595 bytes at 1200 × 630.
+- Everything in the 142-page production sitemap has a title of 60 characters or fewer and a description of 160 characters or fewer in the local build. JSON-LD parsed and matched the canonical URL on the eight audited pages. Typecheck, lint, build, parity, and visual checks exited 0. The existing exam-hub mockup skip remains.

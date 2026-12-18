@@ -703,10 +703,10 @@ export const graduateHubCopy = {
       ['Does clicking a paper detail page show answer keys before I attempt the test?', 'No. To protect exam integrity, public preview pages display the full question paper, pattern, and chapter tags without spoiling answer keys. Instant scoring and full explanations appear right after submitting your attempt.'],
     ],
     listing: {
-      pyqPageTitle: 'RRB NTPC Graduate Previous Year Question Papers (All Years & Shifts)',
+      pyqPageTitle: 'RRB NTPC Graduate Previous Year Papers',
       pyqPageDesc:
         'Browse every reviewed CEN 06/2025 Graduate CBT 1 shift paper by date, shift number, and device status. Pick English or Hindi to start CBT directly.',
-      mockPageTitle: 'RRB NTPC Graduate Mock Test Series & Subject Practice',
+      mockPageTitle: 'RRB NTPC Graduate Mock Tests',
       mockPageDesc:
         'Browse published Graduate CBT 1 & CBT 2 full mocks and subject-wise chapter drills extracted from reviewed CEN 06/2025 papers.',
       pyqListHeading: 'Previous Year Questions (PYQs)',
@@ -1097,10 +1097,10 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
     ],
     listing: {
       ...graduateHubCopy.en.listing,
-      pyqPageTitle: 'RRB NTPC Undergraduate Previous Year Question Papers (CEN 06/2024)',
+      pyqPageTitle: 'RRB NTPC UG Previous Year Papers',
       pyqPageDesc:
         'Browse all 57 reviewed CEN 06/2024 Undergraduate CBT 1 shift papers from August–September 2025 by date, shift, and status.',
-      mockPageTitle: 'RRB NTPC Undergraduate Mock Test Series & Subject Practice',
+      mockPageTitle: 'RRB NTPC UG Mock Tests',
       mockPageDesc:
         'Browse published Undergraduate CBT 1 & CBT 2 full mocks and subject-wise chapter drills.',
       searchPlaceholder: 'Search by date, month (e.g. 7 August), or shift...',

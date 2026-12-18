@@ -1131,6 +1131,43 @@ export const catalogCopy = {
   questions: 'Questions',
 };
 
+export const toolGuides = {
+  dailyQuiz: {
+    title: 'How to use the daily quiz',
+    sections: [
+      {
+        heading: 'Try all three questions',
+        text: 'Use the daily quiz as a short warm-up. Read the full question before choosing an answer, especially when the options are close or the wording asks for an exception. The quiz offers three questions worth two marks each. It shows the answer and explanation after you respond, so you can review your reasoning before moving to the next question.',
+      },
+      {
+        heading: 'Turn an incorrect answer into a revision task',
+        text: 'When an answer surprises you, identify the missing fact or the step where you went wrong. Try to explain the correct method in a sentence before reading the explanation again. If you guessed correctly, do the same check. A correct guess is still a good reason to revisit the chapter, especially before a full timed paper.',
+      },
+      {
+        heading: 'Return to a longer practice session',
+        text: 'A six-mark quiz samples only a small part of the syllabus. Use it to spot a topic for the day, then choose a chapter drill or a shift paper to practise that topic again. Note which mistakes came from rushing, misreading, or a gap in knowledge. Comparing the reason for each mistake across several sessions is more informative than a single daily score.',
+      },
+    ],
+  },
+  typing: {
+    title: 'How to check your exam typing speed',
+    sections: [
+      {
+        heading: 'Establish a repeatable baseline',
+        text: 'Begin with the short practice mode and type the passage exactly as shown. Keep your normal keyboard and keyboard layout so the result reflects how you usually type. Use the highlighting to spot missed spaces and character errors. Repeat the exercise with a different passage before judging whether one unusually high or low speed reflects a lasting change.',
+      },
+      {
+        heading: 'Read speed together with accuracy',
+        text: 'Words per minute tells you about pace. Accuracy and the keystroke counters help you distinguish a steady run from a fast run filled with corrections. If you repeatedly miss punctuation or press backspace after the same sequences, practise those sequences at a comfortable speed. Increase your pace once you can complete several passages with similar accuracy.',
+      },
+      {
+        heading: 'Practise the duration and rules you need',
+        text: 'Use the longer modes to see whether your typing stays consistent as the session progresses. A brief sprint can build familiarity, while a longer passage makes it easier to notice fatigue, loss of place, or mistakes near the end. The benchmarks on this tool are practice targets. Check the current official exam notice for the duration, language, permitted corrections, and qualifying standard that apply to you.',
+      },
+    ],
+  },
+} as const;
+
 export const practiceCopy = {
   quizTitle: 'Daily 3-Question Rapid Quiz',
   quizSchedule: 'Quiz dates follow Indian Standard Time.',

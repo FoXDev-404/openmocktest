@@ -23,9 +23,9 @@ import type { Lang, PaperPayload } from '@/types/domain';
 
 export function buildSscCglHubMetadata(): Metadata {
   return buildPageMetadata({
-    title: 'SSC CGL Tier 1 2025 PYQs (46 Shifts) — Free CBT, Pattern & Syllabus',
+    title: 'SSC CGL Tier 1 2025 PYQs and Syllabus',
     description:
-      'Practice all 46 SSC CGL Tier 1 2025 shifts (92 English and Hindi papers) in a free 60-minute CBT interface with instant scoring, exam pattern, syllabus, selection stages, and FAQs.',
+      'Practise 46 SSC CGL Tier 1 2025 shifts in free timed CBTs. Browse English and Hindi papers, the syllabus, and exam pattern.',
     path: ROUTES.sscCgl,
   });
 }
@@ -99,7 +99,7 @@ function PyqSchema({ title, path, isList }: { title: string; path: string; isLis
   return <script type="application/ld+json">{JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>;
 }
 
-const listTitle = 'SSC CGL Tier 1 2025 Previous Year Question Papers';
+const listTitle = 'SSC CGL Tier 1 2025 PYQs';
 const listDescription = 'Find SSC CGL Tier 1 shift papers and start a free timed practice attempt in English or Hindi.';
 
 export async function buildSscCglListMetadata(): Promise<Metadata> {
@@ -125,8 +125,11 @@ export async function SscCglListPageView() {
 export async function buildSscCglDetailMetadata(slug: string): Promise<Metadata> {
   const { shifts } = await loadSscCglHubData();
   const resolved = resolveSscCglPaperSlug(shifts, slug);
+  const title = resolved
+    ? `SSC CGL PYQ: ${resolved.item.dateLabelEn} Shift ${resolved.item.shiftNumber}`
+    : listTitle;
   return buildPageMetadata({
-    title: resolved?.item.fullTitleEn ?? listTitle,
+    title,
     description: resolved
       ? `Preview the ${resolved.item.fullTitleEn} paper and practice it in the free timed CBT.`
       : listDescription,

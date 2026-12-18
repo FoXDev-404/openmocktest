@@ -10,9 +10,10 @@ import {
   testPath,
   type SocialRouteKey,
 } from '@/config/routes';
-import { SITE_URL, buildPageMetadata } from '@/config/site';
+import { SITE_URL, buildPageMetadata, legalPageDescriptions } from '@/config/site';
 import { getChapterDirectories, getExam, getExamPublishedCounts } from '@/server/catalog';
 import { catalogCopy as c, hubCopy, legalPages } from '@/lib/i18n';
+import { PageJsonLd } from '@/components/PageJsonLd';
 import { HubHeader, HubFooter } from './HubShell';
 import { TestCard } from './TestCard';
 import { Explorer } from './Explorer';
@@ -337,6 +338,12 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
   };
   return (
     <>
+      <PageJsonLd
+        path={ROUTES[page]}
+        title={name}
+        description={legalPageDescriptions[page]}
+        type={page === 'about' ? 'AboutPage' : page === 'contact' ? 'ContactPage' : 'WebPage'}
+      />
       <HubHeader />
       <main className={shell}>
         <article className={card}>
@@ -449,9 +456,33 @@ export function LegalPage({ page }: { page: keyof typeof legalPages }) {
               <div className="space-y-2">
                 <h2 className="font-display text-base font-bold text-slate-900">3. Reviewed previous-year content</h2>
                 <p>
-                  Papers are prepared and reviewed offline from official previous-year questions, then published
-                  in English and Hindi with chapter tags. If you spot an error, report it from the Contact page
-                  with the paper and question number.
+                  Previous-year papers and practice material are prepared offline and grouped by chapter.
+                  NTPC practice editions may include adapted or reconstructed questions and original practice
+                  items. The question display identifies these items.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">4. How to use the practice results</h2>
+                <p>
+                  Start with a timed shift paper to see how you handle the complete exam format. When you
+                  submit it, compare questions you got wrong with the ones you left unanswered. The first
+                  group can help you spot topics you misunderstood. The second can point to questions to
+                  revisit for pacing, calculation time, or confidence.
+                </p>
+                <p>
+                  Use the chapter table to choose a focused drill. Review the explanation, try a similar
+                  question, then return to another shift paper to see whether you can apply the same method
+                  under time pressure. If you sign in, your saved attempts make it easier to compare repeated
+                  practice and find bookmarks again across devices.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="font-display text-base font-bold text-slate-900">5. Report a question</h2>
+                <p>
+                  If an answer, translation, or diagram seems wrong, use the report link in the question or
+                  visit the Contact page. Include the exam, date and shift, question number, language, and a
+                  short explanation of the issue. Use the recruiting authority&apos;s notice to confirm official
+                  eligibility, dates, and scoring rules.
                 </p>
               </div>
             </div>

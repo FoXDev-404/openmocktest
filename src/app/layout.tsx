@@ -42,11 +42,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'OpenMockTest.com — 100% Free SSC, Railway, Police & Banking Mock Tests',
+    default: 'OpenMockTest.com — Free Government Exam Practice',
     template: '%s | OpenMockTest.com',
   },
   description:
-    'Attempt 100% free full-length CBT mock tests, shift-wise previous year papers, typing speed tests, and chapter-wise accuracy analytics for SSC, Railways, Police, and Banking exams. Zero login or OTP required.',
+    'Practise Indian government exams with free CBT papers, chapter drills, a daily quiz, and a typing test. Start as a guest in English or Hindi.',
   icons: {
     icon: [
       { url: '/openmocktest-logo.svg', type: 'image/svg+xml' },

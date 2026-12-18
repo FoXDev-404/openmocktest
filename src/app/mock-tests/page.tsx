@@ -1,14 +1,22 @@
 import { GlobalList } from '@/components/hub/CatalogPages';
+import { PageJsonLd } from '@/components/PageJsonLd';
 import { ROUTES } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
-import { catalogCopy, hubCopy } from '@/lib/i18n';
+import { catalogCopy } from '@/lib/i18n';
 
-export const metadata = buildPageMetadata({
+const pageInfo = {
   title: catalogCopy.mock,
-  description: `${catalogCopy.mock} — ${hubCopy.free}`,
+  description: 'Browse exam hubs for available mock tests, previous-year papers, and chapter drills. Practise online without signing in.',
   path: ROUTES.mockTests,
-});
+};
+
+export const metadata = buildPageMetadata(pageInfo);
 
 export default function Page() {
-  return <GlobalList view="mock" />;
+  return (
+    <>
+      <PageJsonLd {...pageInfo} type="CollectionPage" />
+      <GlobalList view="mock" />
+    </>
+  );
 }

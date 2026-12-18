@@ -7,6 +7,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_SITE_URL).
 
 export const DEFAULT_OG_IMAGE = '/og-image.png';
 
+export const legalPageDescriptions = {
+  about: 'Learn how OpenMockTest prepares free exam papers, chapter drills, and typing practice for English and Hindi learners.',
+  contact: 'Report a question, translation, diagram, or scoring issue to OpenMockTest. Include the exam, shift, question number, and language.',
+  privacyPolicy: 'See what OpenMockTest stores for guests and signed-in users, how service providers are used, and how to delete your account data.',
+  terms: 'Review the terms for personal exam practice, optional accounts, and the use of OpenMockTest scores and analytics.',
+  disclaimer: 'OpenMockTest is an independent practice platform. Verify official dates, eligibility, cutoffs, and results with the recruiting authority.',
+} as const;
+
 type PageMetaInput = {
   title: string;
   description: string;
