@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <div className="site-page flex min-h-screen flex-col">
       <HubHeader />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="sr-only">{practiceCopy.typingTitle}</h1>
         <TypingWidget standalone />
       </main>

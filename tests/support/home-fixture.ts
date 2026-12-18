@@ -51,7 +51,7 @@ export async function seedPractice(page: Page) {
   });
 }
 export async function waitForPractice(page: Page) {
-  await expect(page.locator('#dailyQOptions button')).toHaveCount(4);
+  await expect(page.locator('#daily-quiz')).toHaveCount(0);
   await expect(page.locator('#typingPassageDisplay span')).toHaveCount(home.typingPassage.length);
   await expect(page.locator('#featuredExamsGrid')).toContainText('45 Mocks');
   await expect(page.locator('#typingPassageDisplay')).toHaveText(home.typingPassage);

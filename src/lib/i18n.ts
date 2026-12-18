@@ -728,10 +728,12 @@ export const dashboardCopy = {
   },
 };
 
+export const BRAND_TAGLINE = 'Fast. Free. Real Exam Practice.';
+
 export const hubCopy = {
   openmocktest: 'OpenMockTest',
   com: '.com',
-  text100FreeZeroOtp: '100% Free • Zero OTP',
+  text100FreeZeroOtp: BRAND_TAGLINE,
   text2025Notice: '2025 Notice',
   examPattern: 'Exam Pattern',
   freeMocksPyqs: 'Free Mocks & PYQs',

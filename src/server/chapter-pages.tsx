@@ -12,7 +12,7 @@ import {
   testPath,
 } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
-import { t } from '@/lib/i18n';
+import { BRAND_TAGLINE, t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import { getChapterDirectories, getExam, resolveChapterSlugAlias } from '@/server/catalog';
 
@@ -104,7 +104,7 @@ export async function ChapterDrillPageView({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader tagline="100% Free • Zero OTP">
+      <SiteHeader tagline={BRAND_TAGLINE}>
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
           {SITE_NAV.map(({ href, label }) => (
             <Link key={href} href={href} prefetch={false} className="site-header-nav-link">

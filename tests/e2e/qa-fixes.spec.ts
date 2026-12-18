@@ -415,10 +415,10 @@ test.describe('QA audit remediation & regression checks', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#cmdPaletteModal')).toBeHidden();
 
-    await expect(page.locator('#dailyResetBtn')).toBeVisible();
-    await page.locator('#dailyQOptions button').first().click();
-    await expect(page.locator('#dailyQFeedback')).toBeVisible();
-    await page.locator('#dailyResetBtn').click();
-    await expect(page.locator('#dailyQCounter')).toContainText('1 of 3');
+    await expect(page.locator('#daily-quiz')).toHaveCount(0);
+    await expect(page.locator('#typingInputArea')).toBeVisible();
+    await page.locator('#typingInputArea').fill('C');
+    await page.locator('#typingRestartBtn').click();
+    await expect(page.locator('#typingInputArea')).toHaveValue('');
   });
 });

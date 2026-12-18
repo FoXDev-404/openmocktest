@@ -87,10 +87,10 @@ vi.mock('@/server/catalog', () => ({
 it('renders SSC CGL shifts in grouped mode with direct paper links and no NTPC labels', () => {
   const html = renderToStaticMarkup(createElement(Explorer, { tests: shiftTests, examName: 'SSC CGL' }));
   expect(html).toContain('SSC CGL Shift-Wise Previous Year Papers');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2-en/"');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2-hi/"');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1-en/"');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1-hi/"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=en"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=hi"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1/attempt/?lang=en"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1/attempt/?lang=hi"');
   expect(html).toContain('2 / 2 shifts');
   expect(html).toContain('12 Sep 2025 • Shift 1');
   expect(html).toContain('13 Sep 2025 • Shift 2');
@@ -113,8 +113,8 @@ it('keeps same-length shifts on different dates or shift numbers in separate gro
   expect(html).toContain('2 / 2 shifts');
   expect(html).toContain('12 Sep 2025 • Shift 1');
   expect(html).toContain('13 Sep 2025 • Shift 2');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1-en/"');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2-en/"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1/attempt/?lang=en"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=en"');
 });
 
 it('shows the SSC CGL hub with real shift counts and hides empty RRB NTPC placeholder sections', async () => {
@@ -122,7 +122,7 @@ it('shows the SSC CGL hub with real shift counts and hides empty RRB NTPC placeh
   const html = renderToStaticMarkup(await ExamPage({ slug: 'ssc-cgl', view: 'hub' }));
   expect(html).toContain('Shift-Wise PYQs (2 shifts');
   expect(html).toContain('4 papers');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2-en/"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=en"');
   expect(html).toContain('href="/ssc-cgl/pyq/"');
   expect(html).toContain('SSC CGL Free Mock Tests &amp; PYQs');
   expect(html).not.toContain('Practice live RRB NTPC papers');
@@ -147,7 +147,7 @@ it('renders the SSC CGL PYQ listing without an empty subject-wise section', asyn
   const html = renderToStaticMarkup(await ExamPage({ slug: 'ssc-cgl', view: 'pyq' }));
   expect(html).toContain('Shift-Wise PYQs (2 shifts');
   expect(html).toContain('4 papers');
-  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1-en/"');
+  expect(html).toContain('href="/ssc-cgl/pyq/2025-09-12-shift-1/attempt/?lang=en"');
   expect(html).not.toContain('Subject-Wise PYQs');
   expect(html).not.toContain('RRB NTPC Shift-Wise');
   expect(html).not.toContain('RRB NTPC Previous Year Question Papers');

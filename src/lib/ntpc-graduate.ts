@@ -517,14 +517,14 @@ export function computePublicSectionBreakdown(
     .filter((row) => row.questionCount > 0);
 }
 
-export function pickRelatedShifts(
-  shifts: readonly GraduateShiftItem[],
+export function pickRelatedShifts<T extends { baseSlug: string }>(
+  shifts: readonly T[],
   currentBaseSlug: string,
   limit = 6,
-): GraduateShiftItem[] {
+): T[] {
   const idx = shifts.findIndex((item) => item.baseSlug === currentBaseSlug);
   if (idx === -1) return shifts.slice(0, limit);
-  const others: GraduateShiftItem[] = [];
+  const others: T[] = [];
   for (let offset = 1; others.length < limit && (idx - offset >= 0 || idx + offset < shifts.length); offset += 1) {
     const newer = shifts[idx - offset];
     if (newer) others.push(newer);

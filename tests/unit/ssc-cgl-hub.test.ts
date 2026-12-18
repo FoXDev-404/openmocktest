@@ -153,27 +153,27 @@ describe('shift detail and launch hrefs', () => {
   const pair = shifts.find((shift) => shift.baseSlug === '2025-09-13-shift-2');
   const enOnly = shifts.find((shift) => shift.baseSlug === '2025-10-14-shift-2');
 
-  it('builds language-specific detail and direct-launch links', () => {
-    expect(pair && sscCglShiftDetailHref(pair, 'en')).toBe(
-      '/ssc-cgl/pyq/2025-09-13-shift-2-en/',
+  it('builds one canonical detail URL per shift pair', () => {
+    expect(pair && sscCglShiftDetailHref(pair)).toBe(
+      '/ssc-cgl/pyq/2025-09-13-shift-2/',
     );
-    expect(pair && sscCglShiftDetailHref(pair, 'hi')).toBe(
-      '/ssc-cgl/pyq/2025-09-13-shift-2-hi/',
+    expect(enOnly && sscCglShiftDetailHref(enOnly)).toBe(
+      '/ssc-cgl/pyq/2025-10-14-shift-2/',
     );
+  });
+
+  it('launches the CBT runner from /attempt/ with the chosen language', () => {
     expect(pair && sscCglShiftLaunchHref(pair, 'en')).toBe(
-      '/ssc-cgl/pyq/2025-09-13-shift-2-en/?lang=en&start=1',
+      '/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=en&start=1',
     );
     expect(pair && sscCglShiftLaunchHref(pair, 'hi')).toBe(
-      '/ssc-cgl/pyq/2025-09-13-shift-2-hi/?lang=hi&start=1',
+      '/ssc-cgl/pyq/2025-09-13-shift-2/attempt/?lang=hi&start=1',
     );
   });
 
   it('falls back to the available language when one side is missing', () => {
-    expect(enOnly && sscCglShiftDetailHref(enOnly, 'hi')).toBe(
-      '/ssc-cgl/pyq/2025-10-14-shift-2-en/',
-    );
     expect(enOnly && sscCglShiftLaunchHref(enOnly, 'hi')).toBe(
-      '/ssc-cgl/pyq/2025-10-14-shift-2-en/?lang=en&start=1',
+      '/ssc-cgl/pyq/2025-10-14-shift-2/attempt/?lang=en&start=1',
     );
   });
 });

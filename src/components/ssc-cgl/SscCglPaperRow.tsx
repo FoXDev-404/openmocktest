@@ -18,13 +18,14 @@ import type { Lang } from '@/types/domain';
 type SscCglPaperRowProps = {
   item: SscCglShiftItem;
   pageLang: Lang;
+  listing?: boolean;
 };
 
 /**
  * One SSC CGL Tier 1 shift pair (EN + HI) in the hub's PYQ column.
  * Mirrors the NTPC `PaperActionRow` markup so both hubs share `graduate.css`.
  */
-export function SscCglPaperRow({ item, pageLang }: SscCglPaperRowProps) {
+export function SscCglPaperRow({ item, pageLang, listing = false }: SscCglPaperRowProps) {
   const c = getSscCglHubCopy(pageLang);
 
   const [selectedLang, setSelectedLang] = useState<Lang>(
@@ -48,12 +49,12 @@ export function SscCglPaperRow({ item, pageLang }: SscCglPaperRowProps) {
   }, [activeTest]);
 
   const title = pageLang === 'hi' ? item.titleHi : item.titleEn;
-  const detailHref = sscCglShiftDetailHref(item, selectedLang);
+  const detailHref = sscCglShiftDetailHref(item);
   const launchHref = sscCglShiftLaunchHref(item, selectedLang);
   const actionLabel = progress.status === 'active' ? c.resumeBtn : c.attemptBtn;
 
   return (
-    <article className="grad-paper-row" data-paper-slug={item.baseSlug}>
+    <article className={listing ? 'grad-paper-row grad-pyq-row' : 'grad-paper-row'} data-paper-slug={item.baseSlug}>
       <div className="flex min-w-0 items-start gap-3">
         <span
           aria-hidden="true"

@@ -142,8 +142,23 @@ export function ntpcTrackChapterPath(track: NtpcTrack, chapterSlug: string): str
   return `${ntpcTrackHubPath(track)}chapter/${segment(chapterSlug)}/`;
 }
 
+export function parseSscCglPaperSlug(slug: string) {
+  const match = /^(?:ssc-cgl-)?(\d{4}-\d{2}-\d{2}-shift-\d+)(?:-(en|hi))?$/.exec(
+    trimSlashes(slug.trim().toLowerCase()),
+  );
+  const baseSlug = match?.[1];
+  if (!baseSlug) return null;
+  const lang = match[2] === 'hi' ? 'hi' : match[2] === 'en' ? 'en' : null;
+  return { baseSlug, lang } as const;
+}
+
 export function sscCglPyqDetailPath(setSlug: string): string {
-  return `${ROUTES.sscCglPyq}${segment(setSlug)}/`;
+  const baseSlug = parseSscCglPaperSlug(setSlug)?.baseSlug ?? setSlug;
+  return `${ROUTES.sscCglPyq}${segment(baseSlug)}/`;
+}
+
+export function sscCglPyqAttemptPath(setSlug: string, lang?: Lang, start?: boolean): string {
+  return `${sscCglPyqDetailPath(setSlug)}attempt/${buildAttemptQuery(lang, start)}`;
 }
 
 export function examHubPath(examSlug: string, testOrSetSlug?: string): string {
@@ -184,6 +199,7 @@ export function mockTestPath(examSlug: string, setSlug: string): string {
 }
 
 export function pyqPaperPath(examSlug: string, paperSlug: string): string {
+  if (examSlug === 'ssc-cgl') return sscCglPyqDetailPath(paperSlug);
   const track = resolveNtpcTrackFromSlugs(examSlug, paperSlug);
   if (track) {
     const parsed = parseNtpcShiftSlug(paperSlug);
@@ -247,6 +263,7 @@ export type TestPathInput = {
  * - NTPC full / subject -> /rrb-ntpc-{graduate|undergraduate}/mock-test/{slug}/attempt/?lang=
  * - NTPC pyq_shift / pyq_subject -> /rrb-ntpc-{graduate|undergraduate}/pyq/{slug}/attempt/?lang=
  * - NTPC pyq_chapter -> /rrb-ntpc-{graduate|undergraduate}/chapter/{set}/
+ * - SSC CGL pyq_shift -> /ssc-cgl/pyq/{slug}/attempt/?lang=
  * - Other exams -> /{exam}/mock-test/{set}/, /{exam}/pyq/{set}/, /{exam}/chapter/{set}/
  */
 export function testPath(test: TestPathInput): string {
@@ -256,6 +273,10 @@ export function testPath(test: TestPathInput): string {
     return track ? ntpcTrackChapterPath(track, setSlug) : chapterPyqPath(test.examSlug, setSlug);
   }
   if (test.kind === 'pyq_shift' || test.kind === 'pyq_subject') {
+    if (test.examSlug === 'ssc-cgl') {
+      const paper = parseSscCglPaperSlug(setSlug);
+      if (paper) return sscCglPyqAttemptPath(paper.baseSlug, paper.lang ?? undefined);
+    }
     return pyqPaperPath(track ? `rrb-ntpc-${track}` : test.examSlug, setSlug);
   }
   return mockTestPath(track ? `rrb-ntpc-${track}` : test.examSlug, setSlug);

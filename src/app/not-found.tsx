@@ -3,12 +3,12 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SITE_NAV } from '@/config/exams';
 import { ROUTES } from '@/config/routes';
-import { catalogCopy, t } from '@/lib/i18n';
+import { BRAND_TAGLINE, catalogCopy, t } from '@/lib/i18n';
 
 export default function NotFound() {
   return (
     <div className="site-page flex min-h-screen flex-col">
-      <SiteHeader tagline="100% Free • Zero OTP">
+      <SiteHeader tagline={BRAND_TAGLINE}>
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
           {SITE_NAV.map(({ href, label }) => (
             <Link key={href} href={href} prefetch={false} className="site-header-nav-link">

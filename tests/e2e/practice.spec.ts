@@ -50,7 +50,7 @@ test('query search, command palette and unscheduled content', async ({ page }) =
   await page.goto('/?q=ntpc');
   await expect(page.locator('#hubSearchInput')).toHaveValue('ntpc');
   await expect(page.locator('#heroSearchInput')).toHaveValue('ntpc');
-  await expect(page.locator('#daily-quiz')).toContainText('No daily quiz');
+  await expect(page.locator('#daily-quiz')).toHaveCount(0);
   await expect(page.locator('#typing')).toContainText('No typing passage');
   await expect(page.locator('#featuredExamsGrid')).not.toContainText('45+');
   await page.keyboard.press('Control+k');
@@ -64,6 +64,8 @@ test('query search, command palette and unscheduled content', async ({ page }) =
   await input.fill('typing speed test');
   await input.press('Enter');
   await expect(page).toHaveURL(/\/typing-tool\/$/);
+  await page.goto(ROUTES.dailyQuiz);
+  await expect(page.locator('#daily-quiz')).toContainText('No daily quiz');
 });
 test('signed-in practice sends raw selections and one typing attempt', async ({ page, context, baseURL }) => {
   test.skip(
@@ -92,10 +94,11 @@ test('signed-in practice sends raw selections and one typing attempt', async ({ 
       return route.fulfill({ json: { ok: true, data: {} } });
     });
   await page.clock.install();
-  await page.goto('/');
+  await page.goto(ROUTES.dailyQuiz);
   await completeQuiz(page);
   await expect.poll(() => saved.length).toBe(1);
   expect(saved[0]).toEqual({ answers: expect.any(Object) });
+  await page.goto('/');
   const input = page.locator('#typingInputArea');
   await input.fill('C');
   await page.clock.fastForward(20000);

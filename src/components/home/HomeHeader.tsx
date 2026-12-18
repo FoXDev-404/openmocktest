@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ROUTES } from '@/config/routes';
+import { BRAND_TAGLINE } from '@/lib/i18n';
 
 type HomeHeaderProps = {
   onOpenPalette: () => void;
@@ -19,7 +20,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
   return (
     <SiteHeader
       brandHref="#top"
-      tagline="100% Free • Zero OTP"
+      tagline={BRAND_TAGLINE}
       below={
         <div
           id="mobileMenuDrawer"
@@ -32,13 +33,13 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
           >
             Exams
           </a>
-          <a
-            href="#daily-quiz"
+          <Link
+            href={ROUTES.dailyQuiz}
             className="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium"
             onClick={closeMenu}
           >
             Daily Challenge
-          </a>
+          </Link>
           <a
             href="#typing"
             className="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium"
@@ -85,9 +86,9 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
         <a href="#exams" className="site-header-nav-link">
           Exams
         </a>
-        <a href="#daily-quiz" className="site-header-nav-link">
+        <Link href={ROUTES.dailyQuiz} className="site-header-nav-link">
           Daily Challenge
-        </a>
+        </Link>
         <a href="#typing" className="site-header-nav-link">
           Typing Test
         </a>

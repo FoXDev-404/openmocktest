@@ -23,6 +23,8 @@ type MockupPageSpec = {
 
 const { pages } = parityMapJson as { pages: MockupPageSpec[] };
 const DIFF_DIR = path.join(process.cwd(), 'design', 'diffs');
+const APPROVED_REFERENCE_DIR = path.join(process.cwd(), 'design', 'visual-references');
+const APPROVED_HOME_BANDS = new Set(['hero', 'exams', 'practice']);
 const DIFF_LIMIT_PERCENT = 2;
 const SHOW_ADS = Boolean(
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT || process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDER === '1',
@@ -127,21 +129,28 @@ function compareDiff(options: {
   base: string;
   mockupShot: Buffer;
   appShot: Buffer;
+  useApprovedReference?: boolean;
 }): string | null {
-  const mockupPng = PNG.sync.read(options.mockupShot);
+  const referenceFile = options.useApprovedReference
+    ? path.join(APPROVED_REFERENCE_DIR, `${path.basename(options.base)}.png`)
+    : `${options.base}-mockup.png`;
+  const referenceShot = options.useApprovedReference
+    ? fs.readFileSync(referenceFile)
+    : options.mockupShot;
+  const referencePng = PNG.sync.read(referenceShot);
   const appPng = PNG.sync.read(options.appShot);
 
-  if (mockupPng.width !== appPng.width || mockupPng.height !== appPng.height) {
-    return `Visual size mismatch for ${options.specId} at ${options.label}: mockup ${mockupPng.width}x${mockupPng.height}, app ${appPng.width}x${appPng.height}. See ${options.base}-mockup.png and ${options.base}-app.png`;
+  if (referencePng.width !== appPng.width || referencePng.height !== appPng.height) {
+    return `Visual size mismatch for ${options.specId} at ${options.label}: reference ${referencePng.width}x${referencePng.height}, app ${appPng.width}x${appPng.height}. See ${referenceFile} and ${options.base}-app.png`;
   }
 
-  const diff = new PNG({ width: mockupPng.width, height: mockupPng.height });
+  const diff = new PNG({ width: referencePng.width, height: referencePng.height });
   const diffPixels = pixelmatch(
-    mockupPng.data,
+    referencePng.data,
     appPng.data,
     diff.data,
-    mockupPng.width,
-    mockupPng.height,
+    referencePng.width,
+    referencePng.height,
     {
       threshold: 0.1,
       includeAA: false,
@@ -151,7 +160,7 @@ function compareDiff(options: {
   );
   fs.writeFileSync(`${options.base}.png`, PNG.sync.write(diff));
 
-  const totalPixels = mockupPng.width * mockupPng.height;
+  const totalPixels = referencePng.width * referencePng.height;
   const percent = (diffPixels / totalPixels) * 100;
   console.log(
     `[visual] ${options.specId} @ ${options.label}: ${diffPixels}/${totalPixels} pixels (${percent.toFixed(2)}%) -> ${options.base}.png`,
@@ -167,7 +176,7 @@ for (const spec of pages) {
   test.describe(`visual: ${spec.id}`, () => {
     test.skip(!spec.built, 'page not built yet');
 
-    test('matches the mockup', async ({ page }) => {
+    test('matches the visual references', async ({ page }) => {
       test.setTimeout(180_000);
       test.info().annotations.push({ type: 'fixture', description: spec.fixture });
       test.info().annotations.push({ type: 'mockup', description: spec.mockup });
@@ -293,6 +302,7 @@ for (const spec of pages) {
                   base: `${base}-${band.name}`,
                   mockupShot: mockupBandShot,
                   appShot: appBandShot,
+                  useApprovedReference: true,
                 }),
               );
             }
@@ -356,6 +366,7 @@ for (const spec of pages) {
               base: `${base}-stage2`,
               mockupShot: mockupStage2Shot,
               appShot: appStage2Shot,
+              useApprovedReference: true,
             }),
           );
           continue;
@@ -492,6 +503,7 @@ for (const spec of pages) {
                 base: `${base}-${band.name}`,
                 mockupShot,
                 appShot,
+                useApprovedReference: spec.id === 'home' && APPROVED_HOME_BANDS.has(band.name),
               }),
             );
           }

@@ -147,6 +147,36 @@ describe('SSC CGL Tier 1 2025 hub copy', () => {
     expect(copy.mockEmptyTitle).not.toContain('RRB NTPC');
   });
 
+  it('adds listing and detail copy with identical key sets in both languages', () => {
+    expect(Object.keys(sscCglHubCopy.hi.listing).sort()).toEqual(
+      Object.keys(sscCglHubCopy.en.listing).sort(),
+    );
+    expect(Object.keys(sscCglHubCopy.hi.detail).sort()).toEqual(
+      Object.keys(sscCglHubCopy.en.detail).sort(),
+    );
+    expect(sscCglHubCopy.en.listing.pyqListHeading).toBe('Previous Year Questions (PYQs)');
+    expect(sscCglHubCopy.en.listing.showingRange).toBe(
+      'Showing {start}–{end} of {total} PYQs',
+    );
+    expect(sscCglHubCopy.hi.listing.pyqListHeading).toBe(
+      'पिछले वर्षों के प्रश्न (PYQs)',
+    );
+    expect(sscCglHubCopy.en.detail.patternCols).toHaveLength(4);
+    expect(sscCglHubCopy.hi.detail.patternCols).toHaveLength(4);
+    expect(sscCglHubCopy.en.listing.pyqRowLabel).toContain('{year}');
+    expect(sscCglHubCopy.en.listing.pyqRowLabel).toContain('SSC CGL');
+  });
+
+  it.each(LANGS)('keeps listing and detail copy free of empty strings (%s)', (lang) => {
+    for (const section of ['listing', 'detail'] as const) {
+      const leaves = collectStringLeaves(sscCglHubCopy[lang][section], section);
+      expect(leaves.length).toBeGreaterThan(20);
+      for (const leaf of leaves) {
+        expect(leaf.text.trim().length, `${lang}.${leaf.path} is empty`).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('returns the matching language object from getSscCglHubCopy', () => {
     expect(getSscCglHubCopy('en')).toBe(sscCglHubCopy.en);
     expect(getSscCglHubCopy('hi')).toBe(sscCglHubCopy.hi);

@@ -5,7 +5,7 @@ import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ROUTES, ntpcTrackHubPath } from '@/config/routes';
 import type { NtpcTrack } from '@/lib/ntpc-graduate';
-import type { Lang } from '@/types/domain';
+import type { ExamCategory, Lang } from '@/types/domain';
 import './graduate.css';
 
 type Props = {
@@ -15,6 +15,7 @@ type Props = {
   /** Public hub path used for the sign-in `next` parameter. Defaults to the NTPC track hub. */
   hubHref?: string;
   activeNavHref?: string;
+  footerExamCategory?: ExamCategory;
   children: ReactNode;
 };
 
@@ -24,6 +25,7 @@ export function GraduatePageChrome({
   track = 'graduate',
   hubHref,
   activeNavHref,
+  footerExamCategory,
   children,
 }: Props) {
   useEffect(() => {
@@ -45,7 +47,7 @@ export function GraduatePageChrome({
         hideSignInCta
       />
       <main className="grad-main">{children}</main>
-      <ResultFooter lang={lang} />
+      <ResultFooter lang={lang} examCategory={footerExamCategory} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
-import { cbtDirectLaunchHref, sscCglPyqDetailPath } from '@/config/routes';
+import { parseSscCglPaperSlug, sscCglPyqAttemptPath, sscCglPyqDetailPath } from '@/config/routes';
+import { pickRelatedShifts } from '@/lib/ntpc-graduate';
 import { SSC_CGL_CHAPTERS, type SscCglChapter } from '@/lib/ssc-cgl-chapters';
 import type { CatalogTest } from '@/server/catalog';
-import type { Lang, SubjectKey } from '@/types/domain';
+import type { Lang, PaperPayload, SubjectKey } from '@/types/domain';
 
 /** Official Tier 1 paper size used to flag the seven short source shifts. */
 export const SSC_CGL_FULL_QUESTIONS = 100;
@@ -142,6 +143,20 @@ export type SscCglHubLocaleCopy = {
   minWord: string;
   marksWord: string;
   partialBadge: string;
+  listing: Record<
+    'pyqListHeading' | 'pyqListSub' | 'backToHub' | 'filterYear' | 'allYears' |
+    'filterShift' | 'allShifts' | 'filterCompleteness' | 'searchLabel' | 'searchPlaceholder' |
+    'pyqRowLabel' | 'showingRange' | 'paginationLabel' | 'previousPage' | 'nextPage' | 'pageLabel' |
+    'emptyResults' | 'clearFilters' | 'paperColumn' | 'dateColumn' | 'shiftColumn',
+    string
+  >;
+  detail: Record<
+    'backToPapers' | 'paperLabel' | 'patternTitle' | 'previewTitle' | 'previewSub' | 'previewEmpty' |
+    'relatedTitle' | 'relatedSub' | 'attemptEnglish' | 'attemptHindi' | 'availableLanguages' |
+    'paperLanguage' | 'paperLength' | 'correctMark' | 'wrongMark' | 'durationLabel' |
+    'questionLabel' | 'diagramLabel' | 'freePractice',
+    string
+  > & { patternCols: readonly [string, string, string, string] };
 };
 
 export function formatSscCglDateLabel(dateIso: string, lang: Lang): string {
@@ -227,17 +242,36 @@ export function filterSscCglShifts(
   options: {
     completeness?: SscCglCompletenessFilter;
     dateIso?: string;
+    year?: string;
+    shiftNumber?: number | 'all';
+    query?: string;
   } = {},
 ): SscCglShiftItem[] {
   const completeness = options.completeness ?? 'all';
   const dateIso = options.dateIso ?? 'all';
+  const query = options.query?.toLowerCase().trim().replace(/\s+/g, ' ') ?? '';
 
   return shifts.filter((item) => {
     if (completeness === 'full' && !item.isComplete) return false;
     if (completeness === 'short' && item.isComplete) return false;
     if (dateIso !== 'all' && item.dateIso !== dateIso) return false;
-    return true;
+    if (options.year && options.year !== 'all' && item.year !== options.year) return false;
+    if (typeof options.shiftNumber === 'number' && item.shiftNumber !== options.shiftNumber) {
+      return false;
+    }
+    return [
+      item.dateIso, item.baseSlug, item.titleEn, item.titleHi, item.fullTitleEn, item.fullTitleHi,
+      item.enTest?.slug, item.hiTest?.slug,
+    ].some((value) => value?.toLowerCase().includes(query));
   });
+}
+
+export function sscCglYears(shifts: readonly SscCglShiftItem[]): string[] {
+  return [...new Set(shifts.map((item) => item.year))].sort((a, b) => b.localeCompare(a));
+}
+
+export function sscCglShiftNumbers(shifts: readonly SscCglShiftItem[]): number[] {
+  return [...new Set(shifts.map((item) => item.shiftNumber))].sort((a, b) => a - b);
 }
 
 export function sscCglShiftDates(shifts: readonly SscCglShiftItem[]): string[] {
@@ -255,13 +289,10 @@ function resolveSscCglTest(
   return { test: null, resolvedLang: lang };
 }
 
-/** Blueprint/detail route for the chosen paper language, e.g. `/ssc-cgl/pyq/2025-09-12-shift-1-en/`. */
 export function sscCglShiftDetailHref(
-  item: Pick<SscCglShiftItem, 'enTest' | 'hiTest' | 'baseSlug'>,
-  lang: Lang,
+  item: Pick<SscCglShiftItem, 'baseSlug'>,
 ): string {
-  const { test, resolvedLang } = resolveSscCglTest(item, lang);
-  return sscCglPyqDetailPath(test?.setSlug || `${item.baseSlug}-${resolvedLang}`);
+  return sscCglPyqDetailPath(item.baseSlug);
 }
 
 /** Direct CBT launch (`?lang=...&start=1`) on the chosen paper language. */
@@ -269,8 +300,63 @@ export function sscCglShiftLaunchHref(
   item: Pick<SscCglShiftItem, 'enTest' | 'hiTest' | 'baseSlug'>,
   lang: Lang,
 ): string {
-  const { test, resolvedLang } = resolveSscCglTest(item, lang);
-  return cbtDirectLaunchHref(sscCglShiftDetailHref(item, lang), test ? resolvedLang : lang);
+  const { resolvedLang } = resolveSscCglTest(item, lang);
+  return sscCglPyqAttemptPath(item.baseSlug, resolvedLang, true);
+}
+
+export function resolveSscCglPaperSlug(shifts: readonly SscCglShiftItem[], rawSlug: string) {
+  const parsed = parseSscCglPaperSlug(rawSlug);
+  if (!parsed) return null;
+  const item = shifts.find((shift) => shift.baseSlug === parsed.baseSlug);
+  return item ? { item, requestedLang: parsed.lang } : null;
+}
+
+export function resolveSscCglAttemptTarget(
+  shifts: readonly SscCglShiftItem[],
+  rawSlug: string,
+  queryLang: Lang | null,
+) {
+  const resolved = resolveSscCglPaperSlug(shifts, rawSlug);
+  if (!resolved) return null;
+  const { item, requestedLang } = resolved;
+  const { test, resolvedLang } = resolveSscCglTest(item, queryLang ?? requestedLang ?? 'en');
+  if (!test) return null;
+  return {
+    initialLang: resolvedLang,
+    testSlug: test.slug,
+    alternateTestSlug: (resolvedLang === 'en' ? item.hiTest : item.enTest)?.slug ?? null,
+    canonicalSlug: item.baseSlug,
+    totalQuestions: test.totalQuestions,
+    durationMin: Math.max(1, Math.round(test.durationSec / 60)),
+    marksCorrect: Number(test.marksCorrect),
+    marksWrong: Number(test.marksWrong),
+    titleEn: item.fullTitleEn,
+    titleHi: item.fullTitleHi,
+  };
+}
+
+export const pickRelatedSscCglShifts = pickRelatedShifts<SscCglShiftItem>;
+
+export function computeSscCglSectionBreakdown(paper: PaperPayload, lang: Lang) {
+  const totalQuestions = paper.questions.length;
+  if (totalQuestions === 0) return [];
+  return paper.sections.slice().sort((a, b) => a.sortOrder - b.sortOrder).flatMap((section) => {
+    const questions = paper.questions.filter((question) => question.sectionCode === section.code);
+    if (questions.length === 0) return [];
+    const topics = new Set<string>();
+    for (const { topic } of questions) {
+      const label = lang === 'hi' ? topic?.nameHi || topic?.nameEn : topic?.nameEn;
+      if (label) topics.add(label);
+    }
+    return [{
+      code: section.code,
+      name: lang === 'hi' ? section.nameHi : section.nameEn,
+      questionCount: questions.length,
+      maxMarks: Number((questions.length * paper.test.marksCorrect).toFixed(2)),
+      sharePercent: Math.round(100 * questions.length / totalQuestions),
+      topics: [...topics],
+    }];
+  });
 }
 
 const SYLLABUS_GROUP_META: ReadonlyArray<{

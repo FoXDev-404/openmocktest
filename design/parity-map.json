@@ -12,7 +12,30 @@
       ],
       "mask": ["#cdDays", "#cdHrs", "#cdMin", "#cdSec", "#heroCbtTimer"],
       "ignore": {
-        "ids": ["previewToast", "previewToastTitle", "closeToastBtn", "cdDays", "cdHrs", "cdMin", "cdSec"],
+        "ids": [
+          "previewToast",
+          "previewToastTitle",
+          "closeToastBtn",
+          "cdDays",
+          "cdHrs",
+          "cdMin",
+          "cdSec",
+          "daily-quiz",
+          "dailyFinalHeadline",
+          "dailyFinalScoreNum",
+          "dailyFinalSubtext",
+          "dailyNextBtn",
+          "dailyQCounter",
+          "dailyQFeedback",
+          "dailyQOptions",
+          "dailyQTag",
+          "dailyQText",
+          "dailyQuizBody",
+          "dailyQuizDots",
+          "dailyQuizResult",
+          "dailyResetBtn",
+          "dailyWhatsappShare"
+        ],
         "text": [
           "Start Free Mock",
           "Sunday All-India Free Mock — SSC GD 2027 Full Practice Set 1",
@@ -21,6 +44,15 @@
           "SSC GD Set 1",
           "SSC GD 2027",
           "Can You Score 6 / 6 Today?",
+          "Drill Completed!",
+          "Warm Up Right Here in 60 Seconds",
+          "A Krishna",
+          "B Godavari",
+          "C Kaveri",
+          "D Narmada",
+          "Challenge on WhatsApp",
+          "Next Question →",
+          "Reset Quiz",
           "Everything You Need to Clear the Cutoff",
           "Advertisement",
           "SSC & Railway Hubs",
@@ -45,7 +77,9 @@
         "hrefs": [
           "/ssc-gd/mock-test/full-practice-set-1/",
           "/previous-year-question-papers/",
-          "/rrb-ntpc/"
+          "/rrb-ntpc/",
+          "#daily-quiz",
+          "https://wa.me/"
         ]
       }
     },

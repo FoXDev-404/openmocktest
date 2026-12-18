@@ -43,7 +43,8 @@ it('limits each hub group to five rows but keeps the full count and list', async
   expect(hub).toContain('गणित');
   expect(hub).toContain('Set 4');
   expect(hub).not.toContain('Set 5');
-  expect(hub.match(/Free • Zero OTP<\/span>/g)).toHaveLength(5);
+  expect(hub.match(/Free • Zero OTP<\/span>/g)).toHaveLength(4);
+  expect(hub).toContain('Fast. Free. Real Exam Practice.');
   const list = await render('mock');
   expect(list).toContain('Set 6');
   expect(list).toContain('id="subject-wise"');

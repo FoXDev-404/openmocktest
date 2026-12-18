@@ -343,3 +343,25 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 - **Mobile touch targets:** shared `.grad-anchor-link` gains a `max-width: 639px` min-height of 2.75rem, and SSC CGL reset/strategy links add `max-sm:min-h-[44px]`, matching the 44 px requirement; the NTPC hub benefits from the anchor-link rule.
 - **No new fixtures/parity:** the SSC CGL hub has no `design/` mockup or parity/visual fixture; verification used unit/SSR tests and untracked Playwright screenshots in `qa-audit/evidence/ssc-hub-redesign/`.
 - **Static ISR consequence:** `/ssc-cgl/` is prerendered with `revalidate = 3600` like other hubs; under Wave 0a static-assets interception catalog changes appear after the next deploy/revalidation (same trade-off already logged for other prerendered routes).
+
+
+## 18 December 2026 - Header brand tagline update
+
+- **Header brand tagline (`src/lib/i18n.ts`, `HomeHeader.tsx`, `HubShell.tsx`, `error.tsx`, `not-found.tsx`, `chapter-pages.tsx`):** Updated the shared `"100% Free • Zero OTP"` header tagline under `OpenMockTest.com` (`BRAND_TAGLINE` / `hubCopy.text100FreeZeroOtp`) to `"Fast. Free. Real Exam Practice."` per owner request. `design/home.html` has no header tagline (`BrandLockup` tagline was added in the shared header consolidation) and `design/exam-hub.html` keeps `"100% Free • Zero OTP"` in the read-only mockup; `ResultHeader` (`brandTag`) and `CbtBlueprintLanding` (`Zero-OTP Free CBT`) were not requested to change and keep their existing strings.
+
+## 18 December 2026 - Homepage Daily Quiz card removed & full-width Typing Speed Test workbench
+
+- **`PracticeTools.tsx` & `HomeHeader.tsx`:** Removed `<DailyQuiz />` (`#daily-quiz`) from the homepage practice section and updated the section heading/subtitle (`Check Your Exam Typing Speed`) to remove the "3 rapid-fire questions" reference at the owner's request. Desktop and mobile `Daily Challenge` links in `HomeHeader.tsx` now point to `/daily-quiz/` (`ROUTES.dailyQuiz`) instead of `#daily-quiz`; the standalone `/daily-quiz/` page and `/api/daily-quiz/*` routes remain live.
+- **`TypingWidget.tsx` & `src/app/typing-tool/page.tsx`:** Redesigned `#typing` from a half-width card into a full-width 12-column workbench (`lg:grid-cols-12`: 8-column passage & input workspace with click-to-focus passage and character counter, plus 4-column live 2x2 KPIs, SSC CGL/CHSL 35 WPM and RRB NTPC 30 WPM live benchmark meters, and keystroke breakdown `<dl>`). Switched inner card borders from `border-slate-200/80` to `border-slate-200` so `theme.css` dark mode styles every inner border consistently, and widened `/typing-tool/` from `max-w-2xl` to `max-w-7xl`.
+- **Verification & parity impact (`design/parity-map.json`, `tests/support/home-fixture.ts`, `tests/e2e/practice.spec.ts`, `tests/e2e/qa-fixes.spec.ts`):** `design/home.html` remains unchanged; `design/parity-map.json` ignores the removed `#daily-quiz` card IDs/texts/hrefs and replaced section heading, and E2E/fixture assertions check `#daily-quiz` absence on `/` while keeping `/daily-quiz/` tested directly. `home (practice)` height and layout intentionally diverge from the two-column mockup (`tests/visual/visual.spec.ts` threshold remains 2%).
+
+## SSC CGL PYQ listing and paper routes
+
+- No dedicated mockup exists for these SSC CGL pages. The listing and paper detail reuse the dedicated SSC CGL hub's shift rows, the existing NTPC page tokens, and shared header and footer components. The footer links to SSC hubs on these pages. Paper topics display as labels because SSC CGL chapter pages are unavailable.
+- Each shift has one indexable `/ssc-cgl/pyq/[slug]/` page with an answer-free public preview. Its English and Hindi links open the existing guest CBT at `/ssc-cgl/pyq/[slug]/attempt/`, which carries `noindex, nofollow`. Legacy language-suffixed links redirect and preserve the selected language for direct attempts.
+- Desktop and mobile captures are in `design/diffs/ssc-cgl-pyq/`. The existing mockup visual run produced the previously documented home hero, exam explorer, and typing workbench height differences, plus the CBT runner's 3.05% desktop difference and three mobile runner height differences.
+
+## Approved homepage and CBT visual references
+
+- The approved homepage hero, exam explorer, and typing workbench at 1440 × 900 and 390 × 844 now use fixed Chromium screenshots in `design/visual-references/`. The CBT runner uses the desktop viewport and the mobile toolbar, section tabs, and expanded palette captures. The existing fixture, dimensions, image masks, and 2% per-image limit apply to every capture.
+- The original HTML mockups still drive structural parity and the visual checks for the other bands. The visual harness also saves fresh original mockup and app captures in `design/diffs/` for inspection.

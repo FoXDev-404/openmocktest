@@ -27,12 +27,21 @@ const SOCIAL_LABELS: Record<SocialRouteKey, string> = {
   instagram: 'Instagram',
 };
 
-export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
+export function SiteFooter({
+  lang = 'en',
+  examCategory,
+}: {
+  lang?: Lang;
+  examCategory?: ExamCategory;
+}) {
+  const examGroups = examCategory
+    ? groups.filter(({ categories }) => categories.includes(examCategory))
+    : groups;
   return (
     <footer className="site-footer no-print border-t">
       <div className="site-container py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {groups.map(({ title, categories }, index) => (
+          {examGroups.map(({ title, categories }, index) => (
             <div key={title}>
               {index === 0 && (
                 <div className="mb-3">
@@ -43,7 +52,9 @@ export function SiteFooter({ lang = 'en' }: { lang?: Lang }) {
                 {t(lang, title)}
               </h3>
               <ul className="space-y-2 text-sm">
-                {EXAM_HUBS.filter((exam) => categories.includes(exam.category)).map((exam) => (
+                {EXAM_HUBS.filter((exam) => examCategory
+                  ? exam.category === examCategory
+                  : categories.includes(exam.category)).map((exam) => (
                   <li key={exam.id}>
                     <Link href={examHubPath(exam.id)} prefetch={false}>
                       {exam.name}
