@@ -7,8 +7,12 @@ const issues = [];
 const ids = new Set();
 const papers = new Set();
 const groups = new Map();
+const repeats = new Map();
 let solved = 0, images = 0, matched = 0, records = 0;
 const clean = value => String(value ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/\s+/gu, ' ').trim();
+const equivalentText = value => clean(value)
+  .replace(/&(amp|lt|gt);/g, (_, name) => ({ amp: '&', lt: '<', gt: '>' })[name])
+  .replace(/[\u200b\u200c\u200d\ufeff]/gu, '');
 const files = globSync('data/RRB-NTPC-*/papers/*/*.json').sort();
 if (!files.length) throw Error('Run at repository root with NTPC papers installed');
 
@@ -81,6 +85,16 @@ for (const path of files) {
     const key = JSON.stringify([stem, [...choices].sort(), q.image_key]);
     if (seen.has(key)) problems.push('repeated question within paper');
     seen.add(key);
+    if (stem && choices.length === 4 && !q.image_key) {
+      const repeatKey = JSON.stringify([lang, equivalentText(stem), choices.map(equivalentText).sort()]);
+      if (!repeats.has(repeatKey)) repeats.set(repeatKey, []);
+      repeats.get(repeatKey).push({
+        id: q.external_id,
+        slug,
+        answer: equivalentText(choices[q.correct_index]),
+        flag: () => flag(q, 'Conflicting repeat', 'The same stem and option set recur with a different keyed answer.'),
+      });
+    }
     if (q.image_key) {
       images++;
       const src = join(file.split('/papers/')[0], q.image_key);
@@ -126,7 +140,14 @@ for (const group of groups.values()) {
   if (group[0].value !== group[1].value) group[0].report(group[1].id);
 }
 const output = 'OPENMOCKTEST_QUESTION_ISSUES.json';
+const crossShiftRepeats = [...repeats.values()].filter((group) => new Set(group.map((item) => item.slug)).size > 1);
+for (const group of crossShiftRepeats) {
+  if (new Set(group.map((item) => item.answer)).size > 1) group[0].flag();
+}
+if (process.argv.includes('--repeats')) {
+  for (const group of crossShiftRepeats) process.stdout.write(group.map((item) => item.id).join(' / ') + '\n');
+}
 if (process.argv.includes('--write')) writeFileSync(output, JSON.stringify(issues, null, 2) + '\n');
-process.stdout.write(JSON.stringify({ papers: papers.size, records, images, matched, solved, issues: issues.length }) + '\n');
+process.stdout.write(JSON.stringify({ papers: papers.size, records, images, matched, solved, crossShiftRepeats: crossShiftRepeats.length, issues: issues.length }) + '\n');
 if (!isDeepStrictEqual(JSON.parse(readFileSync(output, 'utf8')), issues)) throw Error('Review changed findings and regenerate with --write');
 

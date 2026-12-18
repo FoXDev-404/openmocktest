@@ -72,7 +72,12 @@ function publicImageUrl(imageKey: string | null, baseUrl: string | undefined): s
 
 /** Native NTPC fields are plain text with explicit line breaks. */
 function formatNtpcText(value: string): string {
-  const lines = value.split(/<br\s*\/?>/i).map((line) => line
+  // Remove stray zero-width spacing and joiners inside ASCII identifiers.
+  // Keep Devanagari joiners for intentional conjunct and half-letter rendering.
+  const clean = value
+    .replace(/[\u200b\ufeff]/gu, '')
+    .replace(/(?<=[\x20-\x7e])[\u200c\u200d](?=[\x20-\x7e])/gu, '');
+  const lines = clean.split(/<br\s*\/?>/i).map((line) => line
     .replace(/&(?!(?:amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);)/gi, '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;'));

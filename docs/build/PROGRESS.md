@@ -356,3 +356,9 @@ Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/supe
 - Changed the distractor `M + N = 5` to `M + N = 4` in the English and Hindi `N65M04` records and marked both adapted for practice. The explanations account for both possible alternating-sum differences, 0 and −11. The audit enumerates the 90 valid digit pairs and checks that exactly one listed option is possible and keyed.
 - Translated Shift 3 Hindi Q76 using the English counterpart's option order. The existing key agrees with the account of English education and political awakening in [NIOS Social Science, lesson 5](https://digital.nios.ac.in/content/213en/Lesson-05.pdf#page=15). The three external IDs, positions, and answer indices remain the same.
 - `npm run audit:ntpc` exited 0 with zero tracked findings across 162 papers and 16,200 records. Both NTPC dry imports, all 544 tests with disposable PostgreSQL, and `npm run typecheck` exited 0. No hosted data changed.
+
+### Step 3 follow-up · normalize NTPC import text and audit repeats
+
+- The NTPC adapter removes stray invisible characters without altering intentional Hindi conjuncts, escaped comparisons, or line breaks. Regressions cover the resulting sanitized values.
+- `npm run audit:ntpc -- --repeats` lists the 19 current cross-shift repeat groups. Their keyed answers agree. The originals remain in the source order of each shift. The closeout documents the independent fixed-language paper policy.
+- The NTPC audit (zero findings), both import dry runs, all 545 tests with disposable PostgreSQL, and typecheck exited 0.

@@ -68,7 +68,7 @@ describe('NTPC dataset adapter', () => {
     };
     const record = source.questions[0]?.en;
     if (!record) throw new Error('Missing fixture question');
-    record.question = 'Compare T<M and A&gt;B<br>then choose one.';
+    record.question = '\u200bCompare T<M and A&gt;B<br>then choose one.';
     record.options[0] = 'Answer one<BR />or answer two';
     record.explanation = 'Core Concept: T<M<br>Step-by-Step Solution: A>B<br>Why Other Options Are Incorrect: <img src=x onerror=alert(1)>';
     const validated = validateDataset(adaptNtpcPaper(source).dataset);
@@ -77,6 +77,22 @@ describe('NTPC dataset adapter', () => {
     expect(reflowQuestionProse(q?.text.en ?? '')).toBe('<p>Compare T&lt;M and A&gt;B<br />then choose one.</p>');
     expect(reflowQuestionProse(q?.options.en?.[0] ?? '')).toBe('<p>Answer one<br />or answer two</p>');
     expect(q?.explanation?.en).toContain('Incorrect: &lt;img src=x onerror=alert(1)&gt;');
+  });
+
+  it('removes stray invisible characters without changing Devanagari conjuncts', () => {
+    const source = readPaper('Hindi', 'rrb-ntpc-graduate-2026-03-16-shift-1-hi.json') as {
+      questions: Array<{ hi: { question: string; options: string[]; explanation: string } }>;
+    };
+    const record = source.questions[0]?.hi;
+    if (!record) throw new Error('Missing Hindi question');
+    record.question = '\u200bABC\u200cD और उद्\u200cदेशिका';
+    record.options[0] = 'Mining &amp; Quarrying\u200b';
+    record.explanation = 'AB\u200dC तथा क्\u200dष';
+
+    const question = validateDataset(adaptNtpcPaper(source).dataset).data?.questions[0];
+    expect(question?.text.hi).toBe('ABCD और उद्\u200cदेशिका');
+    expect(question?.options.hi?.[0]).toBe('Mining &amp; Quarrying');
+    expect(question?.explanation?.hi).toBe('ABC तथा क्\u200dष');
   });
 
   it('serves a retained diagram from bundled assets or the configured image host', () => {
