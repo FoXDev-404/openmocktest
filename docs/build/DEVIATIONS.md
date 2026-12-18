@@ -380,3 +380,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - Shortened metadata on the homepage, NTPC and SSC CGL paper pages, and the legal pages. Added page and breadcrumb structured data to the eight audited routes. The standalone quiz, typing, and About pages have no original mockup and use existing page styles for their new guidance.
 - The social-preview PNG retains the same URL and 1200 × 630 dimensions, at 76,595 bytes.
+
+## Contrast, headings, target sizes, and contact stability
+
+- Strengthened the measured badge, CTA, and result text colors on their existing backgrounds. Corrected standalone tool and footer heading levels. Footer list links and graduate breadcrumbs have a 24 px minimum target.
+- The Contact page has no original mockup. It renders the whole report form on first paint, including when JavaScript is disabled. A client-only query observer applies URL prefills without replacing the form with a loading card.

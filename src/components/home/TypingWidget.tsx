@@ -17,6 +17,7 @@ const EXAM_BENCHMARKS = [
 ] as const;
 
 export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h2' : 'h3';
   const practice = usePractice();
   const [run, setRun] = useState(0);
   const [duration, setDuration] = useState<number>(TYPING_DURATION);
@@ -35,7 +36,7 @@ export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 SSC CHSL / CGL / RRB NTPC Skill Test
               </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">{c.typingTitle}</h3>
+              <Heading className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">{c.typingTitle}</Heading>
             </div>
           </div>
           <p className="my-4 text-sm text-slate-600" role="status">
@@ -99,6 +100,7 @@ function TypingRun({
   duration: number;
   onDurationChange: (seconds: number) => void;
 }) {
+  const Heading = standalone ? 'h2' : 'h3';
   const limit = duration * 1000;
   const [blocked, setBlocked] = useState(false);
   const [backspaces, setBackspaces] = useState(0);
@@ -193,11 +195,11 @@ function TypingRun({
       {/* Workbench Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             SSC CHSL / CGL / RRB NTPC Skill Test
           </span>
-          <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">{c.typingTitle}</h3>
+          <Heading className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">{c.typingTitle}</Heading>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">

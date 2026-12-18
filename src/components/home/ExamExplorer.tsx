@@ -223,11 +223,11 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
                           <span className="text-slate-300">&bull;</span>{' '}
                         </>
                       )}
-                      <span className="text-emerald-600 font-semibold">{secondaryTag}</span>
+                      <span className="text-emerald-700 font-semibold">{secondaryTag}</span>
                     </>
                   )}
                 </div>{' '}
-                <span className="font-semibold text-blue-600 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
+                <span className="font-semibold text-blue-700 group-hover:translate-x-0.5 transition-all">
                   Explore &rarr;
                 </span>
               </div>

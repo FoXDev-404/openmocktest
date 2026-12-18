@@ -13,6 +13,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | OMT-007, OMT-017, OMT-018 · SEO and content | The local production sitemap contains 142 pages with titles at most 60 characters and descriptions at most 160. The eight audited routes include page and breadcrumb JSON-LD. Daily Quiz, Typing Tool, and About now include practical guidance. |
 | OMT-027 · Text hygiene | The NTPC importer removes zero-width spaces, stray BOMs and joiners inside ASCII identifiers. It preserves Devanagari joiners and non-joiners for conjunct rendering. Escaped comparison signs and ampersands render as their visible characters while native markup remains constrained to the import allow-list. |
 | OMT-008 · Search labels | Header search buttons derive their names from their visible labels. The keyboard shortcut is exposed separately. |
+| OMT-009, OMT-019, OMT-020 · Accessibility | Corrected the audited contrast and heading issues. The navigation, footer, and breadcrumb links checked in Chromium met the 24 px minimum. Axe checks covered seven routes in desktop light, mobile light, and desktop dark modes. The final desktop result retest cleared the remaining contrast finding. |
 | OMT-010 · Skip navigation | The first Tab reveals a link that focuses the current main landmark. The link follows the page language and respects existing target IDs. |
 | OMT-011 · Chapter search label | The result search has a persistent English or Hindi accessible name. |
 | OMT-012 · CBT 2 inventory copy | The graduate catalog subtitle identifies CBT 1 practice papers. |
@@ -22,6 +23,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | OMT-021 · Quiz progress | The progress dots expose a localized progressbar with the number of answered questions. |
 | OMT-022 · Submit dialog navigation | Tab and Shift+Tab wrap between enabled actions. Escape closes the dialog and restores focus to the opener. |
 | OMT-023 · Paper pattern scrolling | Both NTPC tracks and SSC CGL expose a named, keyboard-focusable pattern table region. |
+| OMT-024 · Contact CLS | The complete form renders on the first paint and an invisible client component reads prefill parameters. Seven local Chromium runs per scenario found p75 CLS of 0.0068 desktop and 0.0091 mobile for the plain URL, and 0.0249 desktop and 0.0091 mobile for a prefilled URL. |
 | OMT-025 · Quiz delivery | The public quiz GET uses date-keyed KV caching and now returns source-specific server timing. The original warm-latency target still needs a KV-backed measurement during a later rollout. |
 | OMT-028 · EN/HI pairing | The editions retain independent paper order and language-specific IDs. Quiz preview exports both source IDs and complete candidate content for review, and apply checks the same plan under the transaction lock. Position and chapter matching are candidate filters. |
 | OMT-029 · Social image size | The same 1200 × 630 PNG is now 76,595 bytes. Its URL is unchanged. |
@@ -33,8 +35,6 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | Finding | Remaining work |
 | --- | --- |
 | OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
-| OMT-009, OMT-019, OMT-020 · Accessibility | The scoped fixes do not establish site-wide accessibility conformance. Contrast, touch targets, and heading hierarchy still require template-by-template review. |
 | OMT-013, OMT-026 · Platform errors and CSP | The app has a branded error surface and response headers. Worker-generated resource errors and changes to the script policy remain deployment work. |
-| OMT-024 · Contact CLS | The old lab result needs a repeatable measurement before attributing the shift to current markup. |
 
 The temporary OpenCode permission for the earlier push has been restored to the committed `deny` value. The follow-up leaves production data, deployment, and DNS untouched.

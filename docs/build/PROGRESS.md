@@ -377,3 +377,10 @@ Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/supe
 
 - The scheduler can check the next seven IST dates without writes. Its export includes both language-specific source IDs, stems, options, key and explanations; apply compares the reviewed plan inside the transaction. Public quiz responses report cache or database service timing.
 - Disposable PostgreSQL checks confirmed the missing-day exit 1, review export exit 0, edited-plan rejection exit 1, reviewed three-question insert exit 0, passing supply check exit 0, and an idempotent retry with zero inserts. Typecheck, lint, and all 548 tests exited 0. Production supply and Worker KV profiling remain later operational checks.
+
+### Step 13 follow-up · local accessibility and contact stability
+
+- Fixed measured contrast failures in home, typing and results, corrected heading levels, and sized the audited footer and breadcrumb targets. Twenty of 21 scenarios were clear in the first local axe recheck. The final desktop result retest cleared the remaining table-total contrast finding, and the shared target-size probe passed.
+- Contact renders the report form before client JavaScript. The two report browser tests passed, including the check with JavaScript disabled and the prefilled guest workflow. Seven runs per viewport and URL variant measured local p75 CLS between 0.0068 and 0.0249, under 0.1.
+- The production build generated 1,252 pages. Parity and visual runs each passed three checks with the existing exam-hub skip. Maximum visual difference was 1.38% against the 2% limit. DNS, deployment, and hosted data were outside this follow-up.
+- Final typecheck, lint, all 548 tests against disposable PostgreSQL, and the NTPC audit exited 0. The question issue register remains empty across all 16,200 source records.

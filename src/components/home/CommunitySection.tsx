@@ -64,7 +64,7 @@ export function CommunitySection() {
                 <Link
                   prefetch={false}
                   href={SOCIAL_ROUTES.youtube}
-                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition-colors"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs transition-colors"
                 >
                   Watch Solutions &rarr;
                 </Link>
@@ -108,7 +108,7 @@ export function CommunitySection() {
                 <Link
                   prefetch={false}
                   href={SOCIAL_ROUTES.facebook}
-                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition-colors"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-xs transition-colors"
                 >
                   Join Discussion &rarr;
                 </Link>

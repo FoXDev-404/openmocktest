@@ -51,7 +51,7 @@ export function BentoGrid() {
               {/* Status Legend */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px] font-medium text-slate-300 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-md bg-emerald-500 text-white font-mono text-[10px] font-bold flex items-center justify-center">
+                  <span className="w-5 h-5 rounded-md bg-emerald-500 text-slate-950 font-mono text-[10px] font-bold flex items-center justify-center">
                     12
                   </span>
                   <span>Answered</span>
@@ -78,22 +78,22 @@ export function BentoGrid() {
 
               {/* Mini Question Grid Tiles */}
               <div className="grid grid-cols-8 sm:grid-cols-10 gap-2 font-mono text-xs font-semibold">
-                <span className="h-8 rounded-lg bg-emerald-500/90 text-white flex items-center justify-center">
+                <span className="h-8 rounded-lg bg-emerald-500/90 text-slate-950 flex items-center justify-center">
                   01
                 </span>
-                <span className="h-8 rounded-lg bg-emerald-500/90 text-white flex items-center justify-center">
+                <span className="h-8 rounded-lg bg-emerald-500/90 text-slate-950 flex items-center justify-center">
                   02
                 </span>
-                <span className="h-8 rounded-lg bg-rose-500/90 text-white flex items-center justify-center">
+                <span className="h-8 rounded-lg bg-rose-500/90 text-slate-950 flex items-center justify-center">
                   03
                 </span>
-                <span className="h-8 rounded-lg bg-emerald-500/90 text-white flex items-center justify-center">
+                <span className="h-8 rounded-lg bg-emerald-500/90 text-slate-950 flex items-center justify-center">
                   04
                 </span>
                 <span className="h-8 rounded-lg bg-purple-500/90 text-white flex items-center justify-center">
                   05
                 </span>
-                <span className="h-8 rounded-lg bg-emerald-500/90 text-white flex items-center justify-center">
+                <span className="h-8 rounded-lg bg-emerald-500/90 text-slate-950 flex items-center justify-center">
                   06
                 </span>
                 <span className="h-8 rounded-lg bg-blue-600 ring-2 ring-blue-300 text-white flex items-center justify-center">
@@ -281,7 +281,7 @@ export function BentoGrid() {
                     <span className="text-[11px] font-semibold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md">
                       Needs Focus
                     </span>
-                    <span className="font-mono font-bold text-rose-600">35%</span>
+                    <span className="font-mono font-bold text-rose-700">35%</span>
                   </div>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">

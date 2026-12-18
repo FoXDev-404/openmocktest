@@ -48,9 +48,9 @@ export function SiteFooter({
                   <BrandLockup href={ROUTES.home} size="footer" />
                 </div>
               )}
-              <h3 className="mb-3.5" data-i18n={title}>
+              <h2 className="mb-3.5" data-i18n={title}>
                 {t(lang, title)}
-              </h3>
+              </h2>
               <ul className="space-y-2 text-sm">
                 {EXAM_HUBS.filter((exam) => examCategory
                   ? exam.category === examCategory
@@ -65,9 +65,9 @@ export function SiteFooter({
             </div>
           ))}
           <div>
-            <h3 className="mb-3.5" data-i18n="ftCol4">
+            <h2 className="mb-3.5" data-i18n="ftCol4">
               {t(lang, 'ftCol4')}
-            </h3>
+            </h2>
             <ul className="space-y-2 text-sm">
               {legalAndTools.map(([href, label]) => (
                 <li key={href}>

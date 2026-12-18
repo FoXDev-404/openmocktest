@@ -313,7 +313,7 @@ export function ChapterTable({
 
             <div className="relative w-full md:w-64">
               <svg
-                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -494,7 +494,7 @@ export function ChapterTable({
                 <td className="py-3.5 px-2 text-center tabular-nums">{sum.total}</td>
                 <td className="py-3.5 px-2 text-center tabular-nums">{sum.attempted}</td>
                 <td className="py-3.5 px-2 text-center text-emerald-400 tabular-nums">{sum.right}</td>
-                <td className="py-3.5 px-2 text-center text-rose-400 tabular-nums">{sum.wrong}</td>
+                <td className="py-3.5 px-2 text-center text-rose-300 tabular-nums">{sum.wrong}</td>
                 <td className="py-3.5 px-2 text-center text-slate-300 tabular-nums">{sum.unattempted}</td>
                 <td className="py-3.5 px-2.5 text-right tabular-nums whitespace-nowrap">
                   {formatSigned(sum.netMarks)} / {sum.maxMarks}
@@ -578,7 +578,7 @@ function ChapterRow({
     <tr className="hover:bg-blue-50/40 transition-colors">
       <td className="py-3 pl-5 pr-3">
         <div className="flex items-start gap-2">
-          <span className="text-xs font-bold text-slate-400 tabular-nums mt-0.5">{i + 1}.</span>
+          <span className="text-xs font-bold text-slate-600 tabular-nums mt-0.5">{i + 1}.</span>
           <div className="min-w-0">
             <span
               className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border mb-0.5 ${partColors[r.sectionCode]}`}
@@ -594,14 +594,14 @@ function ChapterRow({
       <td className="py-3 px-2 text-center font-bold text-slate-900 tabular-nums">{r.attempted}</td>
       <td className="py-3 px-2 text-center tabular-nums">
         <span
-          className={`inline-flex justify-center min-w-[1.75rem] px-1.5 py-0.5 rounded-full text-xs font-extrabold ${r.right > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'text-slate-400'}`}
+          className={`inline-flex justify-center min-w-[1.75rem] px-1.5 py-0.5 rounded-full text-xs font-extrabold ${r.right > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'text-slate-600'}`}
         >
           {r.right}
         </span>
       </td>
       <td className="py-3 px-2 text-center tabular-nums">
         <span
-          className={`inline-flex justify-center min-w-[1.75rem] px-1.5 py-0.5 rounded-full text-xs font-extrabold ${r.wrong > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'text-slate-400'}`}
+          className={`inline-flex justify-center min-w-[1.75rem] px-1.5 py-0.5 rounded-full text-xs font-extrabold ${r.wrong > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'text-slate-600'}`}
         >
           {r.wrong}
         </span>
@@ -615,12 +615,12 @@ function ChapterRow({
         >
           {formatSigned(r.netMarks)}
         </span>
-        <span className="text-[10px] text-slate-400">/{r.maxMarks}</span>
+        <span className="text-[10px] text-slate-600">/{r.maxMarks}</span>
       </td>
       <td className="py-3 px-3">
         <div className="flex justify-between text-[11px] font-bold tabular-nums mb-1">
           <span>{accText}</span>
-          <span className="text-slate-400 font-medium">
+          <span className="text-slate-600 font-medium">
             {r.right}/{r.total}
           </span>
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
 
@@ -8,9 +8,11 @@ import {
   buildQuestionReport, issueTypes as ISSUE_TYPES, reportContext, supportEmail as SUPPORT_EMAIL,
 } from '@/lib/question-report';
 
-function ReportFormInner() {
+function ReportQuery({ onQuery }: { onQuery: (query: string) => void }) {
   const params = useSearchParams();
-  return <ReportFields key={params.toString()} context={reportContext(params)} />;
+  const query = params.toString();
+  useEffect(() => onQuery(query), [onQuery, query]);
+  return null;
 }
 
 function ReportFields({ context }: { context: ReturnType<typeof reportContext> }) {
@@ -210,9 +212,13 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
 }
 
 export function ContactReportForm() {
+  const [query, setQuery] = useState('');
   return (
-    <Suspense fallback={<div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Loading error report form...</div>}>
-      <ReportFormInner />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <ReportQuery onQuery={setQuery} />
+      </Suspense>
+      <ReportFields key={query} context={reportContext(new URLSearchParams(query))} />
+    </>
   );
 }

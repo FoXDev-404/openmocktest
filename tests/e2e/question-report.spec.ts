@@ -1,5 +1,22 @@
 import { expect, test } from '@playwright/test';
 
+test('contact fields are rendered before browser JavaScript runs', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/contact/');
+    await expect(page.locator('#question-report-form')).toBeVisible();
+    await expect(page.getByLabel('Question Number')).toBeVisible();
+    await expect(page.getByText('Loading error report form...')).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
+});
+
 test('guest report preview detaches stale IDs and works without clipboard access', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
   await page.setViewportSize({ width: 390, height: 844 });

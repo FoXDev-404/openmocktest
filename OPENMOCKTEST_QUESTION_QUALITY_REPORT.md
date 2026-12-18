@@ -1,10 +1,10 @@
 # NTPC question quality review · 14 December 2026
 
-Three records need editorial review across two underlying issues. All source questions and keys remain unchanged. The [review queue](OPENMOCKTEST_QUESTION_ISSUES.json) contains each issue ID, route, file, original text, options, zero-based key, explanation and proposed action.
+**Local follow-up.** The three findings below were corrected in commit `765cf81`. The divisibility question now has one valid listed answer in both languages, and the Hindi history question has a translated stem and options. Question IDs, positions and answer indices are preserved. The [current review queue](OPENMOCKTEST_QUESTION_ISSUES.json) is empty. These corrections have not been imported into the hosted catalog.
 
 ## Manual review queue
 
-All three findings are P1 and **BLOCKED** on source adjudication or translation. Reproduce by running the checker below and inspecting the indicated record in its original file.
+The original review recorded three P1 findings across two issues.
 
 | RRB NTPC Undergraduate CBT-1, 19 August 2025 | Source question ID | Finding and action |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The divisibility questions ask for a *possible* relation in N65M04. With N = 5 a
 
 ## Coverage and reproducibility
 
-From the repository root with Node 24, run `node data/scripts/audit-ntpc.mjs`. The run exited 0 and reproduced the three queued records. A change to the queue fails comparison. After checking any differences, use `--write` to refresh the JSON. A successful comparison means the queue is current.
+From the repository root with Node 24, run `npm run audit:ntpc`. A change to the queue fails comparison. After checking any differences, use `npm run audit:ntpc -- --write` to refresh the JSON. Pass `--repeats` to list current same-language cross-shift matches.
 
 - Scanned 48 Graduate and 114 Undergraduate JSON files, 16,200 language records across 81 shifts. Checked file and shift consistency, counterpart presence, ID uniqueness, order, counts, grading settings, classification format, nonempty content, distinct choices, answer bounds, repeated questions within papers, selected text anomalies and Hindi script. All 12 referenced image files matched their public copies byte for byte.
 - Compared 2,066 unique numeric option sets paired across languages within shifts. All keyed values agreed. Matching choices are a heuristic. Source order differs between versions, as the two divisibility records demonstrate.

@@ -22,6 +22,7 @@ const DEFAULT_SUBTEXT = 'Great warm-up. Challenge your study partner to beat you
 const DEFAULT_SUBTEXT_HI = 'शानदार अभ्यास! अपने दोस्त को अपना स्कोर तोड़ने की चुनौती दें।';
 
 export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h2' : 'h3';
   const quiz = useQuery({
     queryKey: ['daily-quiz'],
     queryFn: async () => {
@@ -59,7 +60,7 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
             <span className="w-2 h-2 rounded-full bg-blue-600" />
             3 Questions &bull; 2 Marks Each (6 Marks)
           </span>
-          <h3 className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</h3>
+          <Heading className="font-display font-bold text-xl text-slate-900 mt-1">{c.quizTitle}</Heading>
           <p role="status" className="my-4 text-sm text-slate-600">
             {quiz.isFetching ? c.loading : quiz.isError ? c.failed : c.noQuiz}
           </p>
@@ -121,6 +122,7 @@ function QuizAttempt({
   const [busy, setBusy] = useState(false);
   const [finished, setFinished] = useState(false);
   const [message, setMessage] = useState('');
+  const Heading = standalone ? 'h2' : 'h3';
   const question = questions[index];
   if (!question) return null;
   const result = answers[index];
@@ -234,9 +236,9 @@ function QuizAttempt({
               <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
               {hi ? 'दैनिक 3-प्रश्न रैपिड क्विज़' : c.quizTitle}
             </span>
-            <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
+            <Heading className="font-display font-bold text-xl text-slate-900 mt-1">
               {hi ? 'क्या आप 6 / 6 स्कोर कर सकते हैं? (3 प्रश्न)' : 'Can You Score 6 / 6? (3 Qs)'}
-            </h3>
+            </Heading>
             {standalone && (
               <time dateTime={quizDate} className="text-xs text-slate-600">
                 {new Date(quizDate + 'T00:00:00+05:30').toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {

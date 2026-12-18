@@ -628,7 +628,7 @@ export function ResultCoreView({
                   <p
                     id="kpi-negative-note"
                     className={`mt-0.5 text-[11px] font-semibold tabular-nums ${
-                      negativeMarks === 0 ? 'text-slate-600' : 'text-rose-600'
+                      negativeMarks === 0 ? 'text-slate-600' : 'text-rose-700'
                     }`}
                   >
                     {negativeMarks === 0
@@ -696,7 +696,7 @@ export function ResultCoreView({
                       {result.correct}
                     </span>
                     <span
-                      className="block text-[10px] font-bold text-emerald-600"
+                      className="block text-[10px] font-bold text-emerald-700"
                       data-i18n="lblRight"
                     >
                       {t(lang, 'lblRight')}
@@ -710,7 +710,7 @@ export function ResultCoreView({
                       {result.wrong}
                     </span>
                     <span
-                      className="block text-[10px] font-bold text-rose-600"
+                      className="block text-[10px] font-bold text-rose-700"
                       data-i18n="lblWrong"
                     >
                       {t(lang, 'lblWrong')}
@@ -924,7 +924,7 @@ export function ResultCoreView({
                   href={fbCompareHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center px-3 py-2 max-sm:inline-flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#1877F2] hover:bg-blue-700 text-white text-xs font-bold transition-colors"
+                  className="flex-1 text-center px-3 py-2 max-sm:inline-flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#1877F2] hover:bg-blue-700 text-slate-950 hover:text-white text-xs font-bold transition-colors"
                   data-i18n="btnFbCompare"
                 >
                   {t(lang, 'btnFbCompare')}
@@ -938,7 +938,7 @@ export function ResultCoreView({
                     )
                   }
                   title="Copy Pre-Formatted Score Caption"
-                  className="px-2.5 py-2 max-sm:min-h-[44px] rounded-lg bg-white hover:bg-blue-100 text-[#1877F2] border border-blue-200 text-xs font-bold transition-colors"
+                  className="px-2.5 py-2 max-sm:min-h-[44px] rounded-lg bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-colors"
                   data-i18n="btnCopyCaption"
                 >
                   {t(lang, 'btnCopyCaption')}
@@ -949,7 +949,7 @@ export function ResultCoreView({
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 flex flex-col justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-7 h-7 rounded-lg bg-[#25D366] text-white flex items-center justify-center font-extrabold text-xs">
+                  <span className="w-7 h-7 rounded-lg bg-[#25D366] text-slate-950 flex items-center justify-center font-extrabold text-xs">
                     WA
                   </span>
                   <span
@@ -972,7 +972,7 @@ export function ResultCoreView({
                 href={waChallengeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#16A34A] hover:bg-emerald-700 text-slate-950 hover:text-white text-xs font-bold transition-colors"
                 data-i18n="btnWaChallenge"
               >
                 {t(lang, 'btnWaChallenge')}
@@ -982,7 +982,7 @@ export function ResultCoreView({
             <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-4 flex flex-col justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-7 h-7 rounded-lg bg-[#229ED9] text-white flex items-center justify-center font-extrabold text-xs">
+                  <span className="w-7 h-7 rounded-lg bg-[#229ED9] text-slate-950 flex items-center justify-center font-extrabold text-xs">
                     TG
                   </span>
                   <span
@@ -1004,7 +1004,7 @@ export function ResultCoreView({
                 href={tgPdfHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white text-xs font-bold transition-colors"
+                className="w-full text-center px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-center max-sm:min-h-[44px] rounded-lg bg-[#0284C7] hover:bg-sky-700 text-slate-950 hover:text-white text-xs font-bold transition-colors"
                 data-i18n="btnTgPdf"
               >
                 {isFixtureSample
