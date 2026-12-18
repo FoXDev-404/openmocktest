@@ -3,8 +3,64 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { SITE_NAV } from '../../src/config/exams';
+import { mockAttemptPaperRoute } from '../support/attempt-fixture';
+import { seedPractice } from '../support/home-fixture';
+import { seedResultRouteMocks } from '../support/result-fixture';
 
 test.describe('QA audit remediation & regression checks', () => {
+  test('OMT-008 and OMT-010: header search has a name and the first Tab can skip navigation', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#openCmdPaletteBtn')).toHaveAccessibleName('Search exams...');
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to main content' });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+  });
+
+  test('OMT-011 and OMT-021: result search and daily quiz progress have accessible names', async ({ page }) => {
+    await seedPractice(page);
+    await page.goto('/daily-quiz/');
+    const progress = page.getByRole('progressbar', { name: 'Quiz progress' });
+    await expect(progress).toHaveAttribute('aria-valuenow', '0');
+    await page.locator('#dailyQOptions button').first().click();
+    await expect(progress).toHaveAttribute('aria-valuenow', '1');
+
+    await seedResultRouteMocks(page);
+    await page.goto('/result/ssc-gd-full-practice-set-1/');
+    await expect(page.locator('#chapter-search-input')).toHaveAccessibleName('Search chapter');
+  });
+
+  test('OMT-016: legacy NTPC shift links under mock-test redirect to the corresponding attempt', async ({ request }) => {
+    const response = await request.get(
+      '/rrb-ntpc/mock-test/rrb-ntpc-graduate-2026-03-16-shift-1/?lang=hi&start=1',
+      { maxRedirects: 0 },
+    );
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe(
+      '/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=hi&start=1',
+    );
+  });
+
+  test('OMT-022: keyboard focus wraps inside the submit dialog and returns on Escape', async ({ page }) => {
+    await mockAttemptPaperRoute(page);
+    await page.goto('/ssc-gd/mock-test/cbt-1-mock-test-01/');
+    await page.locator('[data-launch-cbt]').first().click();
+    const submit = page.locator('#cbt-open-submit');
+    await submit.click();
+    const cancel = page.locator('#cancel-submit-btn');
+    const confirm = page.locator('#confirm-submit-btn');
+    await expect(cancel).toBeFocused();
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let presses = 0; presses < 10; presses += 1) {
+        await page.keyboard.press(key);
+        await expect(presses % 2 === 0 ? confirm : cancel).toBeFocused();
+      }
+    }
+    await page.keyboard.press('Escape');
+    await expect(submit).toBeFocused();
+  });
+
   test('EXAM-01 & A11Y-01 & CONTENT-03/04 & UI-02: Hindi and English 16 Mar Shift 1 grade -41 identically', async ({
     page,
   }) => {

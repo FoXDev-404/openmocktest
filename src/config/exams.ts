@@ -74,7 +74,7 @@ export const EXAM_HUBS: readonly ExamHub[] = [
     "category": "railways",
     "categoryLabel": "Railways",
     "featured": true,
-    "subtitle": "CEN 06/2025 CBT 1 & 2 Series",
+    "subtitle": "CEN 06/2025 CBT 1 Practice Papers",
     "pyqTag": "CBT PYQs",
     "trending": false,
     "monogram": "NT",

@@ -242,11 +242,11 @@ export function GraduatePaperDetailClient({
         {/* Subject Distribution & Exam Pattern */}
         <section className="grad-section grad-stage-grid">
           <article className="grad-card p-5">
-            <h2 className="font-display text-base font-extrabold text-[var(--study-ink)]">
+            <h2 id="pyq-paper-pattern-title" className="font-display text-base font-extrabold text-[var(--study-ink)]">
               {d.patternBoxTitle}
             </h2>
             {sections.length > 0 ? (
-              <div className="mt-3 overflow-x-auto">
+              <div className="mt-3 overflow-x-auto" role="region" aria-labelledby="pyq-paper-pattern-title" tabIndex={0}>
                 <table className="grad-table tabular">
                   <thead>
                     <tr>
@@ -294,7 +294,7 @@ export function GraduatePaperDetailClient({
                 </table>
               </div>
             ) : (
-              <div className="mt-3 overflow-x-auto">
+              <div className="mt-3 overflow-x-auto" role="region" aria-labelledby="pyq-paper-pattern-title" tabIndex={0}>
                 <table className="grad-table tabular">
                   <thead>
                     <tr>

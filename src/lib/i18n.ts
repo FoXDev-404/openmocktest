@@ -730,6 +730,21 @@ export const dashboardCopy = {
 
 export const BRAND_TAGLINE = 'Fast. Free. Real Exam Practice.';
 
+export const accessibilityCopy = {
+  en: {
+    skipToContent: 'Skip to main content',
+    searchExams: 'Search exams',
+    searchChapter: 'Search chapter',
+    quizProgress: 'Quiz progress',
+  },
+  hi: {
+    skipToContent: 'मुख्य सामग्री पर जाएँ',
+    searchExams: 'परीक्षा खोजें',
+    searchChapter: 'अध्याय खोजें',
+    quizProgress: 'क्विज़ की प्रगति',
+  },
+} as const;
+
 export const hubCopy = {
   openmocktest: 'OpenMockTest',
   com: '.com',

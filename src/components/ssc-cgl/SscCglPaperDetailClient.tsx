@@ -64,8 +64,8 @@ export function SscCglPaperDetailClient({
 
       {preview && preview.sections.length > 0 && (
         <section className="grad-card grad-section p-5">
-          <h2 className="font-display text-base font-extrabold">{d.patternTitle}</h2>
-          <div className="mt-3 overflow-x-auto">
+          <h2 id="pyq-paper-pattern-title" className="font-display text-base font-extrabold">{d.patternTitle}</h2>
+          <div className="mt-3 overflow-x-auto" role="region" aria-labelledby="pyq-paper-pattern-title" tabIndex={0}>
             <table className="grad-table tabular">
               <thead>
                 <tr>{d.patternCols.map((label) => <th key={label} scope="col">{label}</th>)}</tr>

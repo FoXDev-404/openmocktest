@@ -147,7 +147,7 @@ export function HubHeader({
             onClick={() => setOpen(true)}
             type="button"
             className="site-header-search shrink-0 whitespace-nowrap"
-            aria-label="Quick Search (Ctrl+K)"
+            aria-keyshortcuts="Control+K"
           >
             <svg
               className="h-3.5 w-3.5"
@@ -159,10 +159,10 @@ export function HubHeader({
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <span className={ntpc ? 'hidden xl:inline' : 'hidden min-[1120px]:inline'}>
+            <span className={ntpc ? 'sr-only xl:not-sr-only' : 'sr-only min-[1120px]:not-sr-only'}>
               {c.search}
             </span>{' '}
-            <kbd className="hidden sm:inline-flex">{c.ctrlK}</kbd>
+            <kbd className="hidden sm:inline-flex" aria-hidden="true">{c.ctrlK}</kbd>
           </button>
 
           <button

@@ -27,6 +27,7 @@ const eslintConfig = [
       'build/**',
       'bundled/**',
       'design/**',
+      'qa-audit/**',
       'next-env.d.ts',
       'cloudflare-env.d.ts',
     ],

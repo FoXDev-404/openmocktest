@@ -125,7 +125,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                   className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-emerald-50/40"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] max-[375px]:break-words min-[376px]:truncate">
                       {name(r)}
                     </p>
                     <p className="text-[11px] text-slate-500">
@@ -166,7 +166,7 @@ export function ResultDiagnostics({ result, test, lang, sections, previews }: An
                   className="px-3.5 py-3 flex items-center justify-between gap-3 rounded-xl hover:bg-rose-50/40"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] truncate">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] max-[375px]:break-words min-[376px]:truncate">
                       {name(r)}
                     </p>
                     <p className="text-[11px] text-slate-500">

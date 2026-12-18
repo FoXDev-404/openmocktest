@@ -64,6 +64,22 @@ export function CbtSubmitModal({
         event.preventDefault();
         if (!submitting) onCancel();
       }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const dialog = event.currentTarget;
+        const buttons = dialog.querySelectorAll<HTMLButtonElement>('button:enabled');
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        const active = document.activeElement;
+        if (!first || !last) {
+          event.preventDefault();
+          return;
+        }
+        if (active === dialog || (event.shiftKey ? active === first : active === last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
     >
       <div className="w-full max-w-md site-dialog p-6 fade-in">
         <h3 id="cbt-confirm-title" className="font-display text-lg font-extrabold text-slate-900">

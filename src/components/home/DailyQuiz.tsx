@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
-import { practiceCopy as c } from '@/lib/i18n';
+import { accessibilityCopy, practiceCopy as c } from '@/lib/i18n';
 import { RichText } from '@/components/RichText';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
@@ -247,7 +247,15 @@ function QuizAttempt({
           </div>
 
           {/* Progress Dots */}
-          <div id="dailyQuizDots" className="flex items-center gap-1.5" aria-label="Quiz progress">
+          <div
+            id="dailyQuizDots"
+            className="flex items-center gap-1.5"
+            role="progressbar"
+            aria-label={accessibilityCopy[hi ? 'hi' : 'en'].quizProgress}
+            aria-valuemin={0}
+            aria-valuemax={questions.length}
+            aria-valuenow={answers.length}
+          >
             {questions.map((item, dotIndex) => {
               let dotClass = 'w-2.5 h-2.5 rounded-full bg-slate-200 transition-all';
               if (finished || dotIndex < index) {

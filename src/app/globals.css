@@ -484,6 +484,19 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
   transition: color 0.15s ease;
 }
 
+.site-skip-link [lang="hi"],
+html[lang="hi"] .site-skip-link [lang="en"] {
+  display: none;
+}
+
+html[lang="hi"] .site-skip-link [lang="hi"] {
+  display: inline;
+}
+
+main:focus {
+  scroll-margin-top: 5rem;
+}
+
 .site-footer h3 {
   color: var(--site-footer-heading);
   font-family: var(--font-display), system-ui, sans-serif;

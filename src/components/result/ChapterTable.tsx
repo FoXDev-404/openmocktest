@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { chapterPyqPath, resolvePublicExamHubSlug } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
-import { t } from '@/lib/i18n';
+import { accessibilityCopy, t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import { buildYoutubeLink, chapterTotals, csvCell, downloadBlob } from '@/lib/result-analysis';
 import { buildUtm } from '@/lib/utm';
@@ -328,6 +328,7 @@ export function ChapterTable({
               <input
                 type="search"
                 id="chapter-search-input"
+                aria-label={accessibilityCopy[lang].searchChapter}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={lang === 'hi' ? 'अध्याय खोजें...' : 'Search chapter...'}

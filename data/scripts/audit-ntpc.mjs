@@ -9,7 +9,7 @@ const papers = new Set();
 const groups = new Map();
 let solved = 0, images = 0, matched = 0, records = 0;
 const clean = value => String(value ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/\s+/gu, ' ').trim();
-const files = globSync('data/*/papers/*/*.json').sort();
+const files = globSync('data/RRB-NTPC-*/papers/*/*.json').sort();
 if (!files.length) throw Error('Run at repository root with NTPC papers installed');
 
 for (const path of files) {
@@ -29,7 +29,7 @@ for (const path of files) {
       question: body?.question ?? null, options: body?.options ?? null, index: q?.correct_index ?? null,
       answer: body?.options?.[q?.correct_index] ?? null, proposedAnswer: null, explanation: body?.explanation ?? null,
       category, evidence, confidence, action, status: 'BLOCKED', cause: 'Source JSON requires editorial review.',
-      fix: 'Queued for review. Content and grading unchanged.', reproduce: 'node data/scripts/audit-ntpc.mjs'
+      fix: 'Queued for review. Content and grading unchanged.', reproduce: 'npm run audit:ntpc'
     });
   }
   if (!shift || shift[1] !== paper.exam_shift_date || !paper.exam_shift_label?.includes('Shift-' + shift[2])

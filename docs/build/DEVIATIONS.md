@@ -365,3 +365,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - The approved homepage hero, exam explorer, and typing workbench at 1440 × 900 and 390 × 844 now use fixed Chromium screenshots in `design/visual-references/`. The CBT runner uses the desktop viewport and the mobile toolbar, section tabs, and expanded palette captures. The existing fixture, dimensions, image masks, and 2% per-image limit apply to every capture.
 - The original HTML mockups still drive structural parity and the visual checks for the other bands. The visual harness also saves fresh original mockup and app captures in `design/diffs/` for inspection.
+
+## QA audit follow-up
+
+- Added a focus-only, bilingual skip link in the shared layout. Header search labels, result chapter search, quiz progress dots, and paper pattern tables now expose the relevant names and roles. The active CBT confirmation dialog wraps keyboard focus between its actions.
+- The result ranking cards wrap chapter names at 375 px and below so they fit beside the score or practice action. The graduate catalog card describes CBT 1 practice papers, matching the published inventory. The original mockup files and visual references are unchanged. The production visual suite measured a maximum 1.34% difference.

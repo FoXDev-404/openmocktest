@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { CbtPageClient } from '@/components/cbt/CbtPageClient';
 import { EXAM_HUBS } from '@/config/exams';
-import { mockTestPath, testPath } from '@/config/routes';
+import { mockTestPath, ntpcTrackPyqAttemptPath, testPath } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
 import { formatMarkNumber } from '@/lib/cbt';
+import { detectNtpcTrackFromSlug, parseNtpcShiftSlug } from '@/lib/ntpc-slugs';
 import { datasetSlug } from '@/lib/validators/dataset';
 import { loadPublishedTestRouteInfo } from '@/server/papers';
 
@@ -44,14 +45,27 @@ export async function generateMetadata({
 
 export default async function MockTestCbtPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ examSlug: string; setSlug: string }>;
+  searchParams?: Promise<{ lang?: string | string[]; start?: string | string[] }>;
 }) {
   const { examSlug, setSlug } = await params;
   const parsedExam = datasetSlug.safeParse(examSlug);
   const parsedSet = datasetSlug.safeParse(setSlug);
   if (!parsedExam.success || !parsedSet.success) notFound();
   if (parsedExam.data === 'rrb-ntpc') {
+    const shift = parseNtpcShiftSlug(parsedSet.data);
+    if (shift) {
+      const query = await searchParams;
+      const lang = query?.lang === 'en' || query?.lang === 'hi' ? query.lang : shift.lang;
+      permanentRedirect(ntpcTrackPyqAttemptPath(
+        shift.track ?? detectNtpcTrackFromSlug(parsedSet.data),
+        shift.canonicalBaseSlug,
+        lang ?? undefined,
+        query?.start === '1',
+      ));
+    }
     permanentRedirect(mockTestPath('rrb-ntpc', parsedSet.data));
   }
   if (!EXAM_HUBS.some((hub) => hub.id === parsedExam.data)) notFound();

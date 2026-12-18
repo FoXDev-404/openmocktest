@@ -29,7 +29,7 @@
     "status": "BLOCKED",
     "cause": "Source JSON requires editorial review.",
     "fix": "Queued for review. Content and grading unchanged.",
-    "reproduce": "node data/scripts/audit-ntpc.mjs"
+    "reproduce": "npm run audit:ntpc"
   },
   {
     "id": "DATA-rrb-ntpc-undergraduate-2025-08-19-shift-2-hi-q016-Ambiguous",
@@ -61,7 +61,7 @@
     "status": "BLOCKED",
     "cause": "Source JSON requires editorial review.",
     "fix": "Queued for review. Content and grading unchanged.",
-    "reproduce": "node data/scripts/audit-ntpc.mjs"
+    "reproduce": "npm run audit:ntpc"
   },
   {
     "id": "DATA-rrb-ntpc-undergraduate-2025-08-19-shift-3-hi-q076-Translation-issue",
@@ -93,6 +93,6 @@
     "status": "BLOCKED",
     "cause": "Source JSON requires editorial review.",
     "fix": "Queued for review. Content and grading unchanged.",
-    "reproduce": "node data/scripts/audit-ntpc.mjs"
+    "reproduce": "npm run audit:ntpc"
   }
 ]

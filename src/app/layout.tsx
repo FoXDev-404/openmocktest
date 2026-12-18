@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import { Providers } from '@/components/Providers';
+import { SkipToContent } from '@/components/SkipToContent';
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/config/site';
 import './globals.css';
 import './theme.css';
@@ -106,6 +107,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${devanagari.variable} ${display.variable} ${mono.variable} font-sans antialiased`}
       >
+        <SkipToContent />
         <Providers>{children}</Providers>
       </body>
     </html>

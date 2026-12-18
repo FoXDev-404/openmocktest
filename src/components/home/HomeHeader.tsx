@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ROUTES } from '@/config/routes';
-import { BRAND_TAGLINE } from '@/lib/i18n';
+import { accessibilityCopy, BRAND_TAGLINE } from '@/lib/i18n';
 
 type HomeHeaderProps = {
   onOpenPalette: () => void;
@@ -106,7 +106,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
           id="openCmdPaletteBtn"
           type="button"
           className="site-header-search"
-          aria-label="Open quick exam search"
+          aria-keyshortcuts="Control+K"
           onClick={onOpenPalette}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
               d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.1 5.1a7.5 7.5 0 0011.55 11.55z"
             />
           </svg>
-          <span className="hidden min-[1120px]:inline">Search exams...</span> <kbd>Ctrl K</kbd>
+          <span className="sr-only min-[1120px]:not-sr-only">{accessibilityCopy.en.searchExams}...</span> <kbd aria-hidden="true">Ctrl K</kbd>
         </button>
 
         <Link
@@ -142,7 +142,7 @@ export function HomeHeader({ onOpenPalette }: HomeHeaderProps) {
           id="mobileSearchTrigger"
           type="button"
           className="site-header-icon-btn"
-          aria-label="Search exams"
+          aria-label={accessibilityCopy.en.searchExams}
           onClick={onOpenPalette}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
