@@ -14,6 +14,7 @@ import {
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { RichText } from '@/components/RichText';
+import { QuestionSource } from '@/components/QuestionSource';
 import {
   ROUTES,
   ntpcTrackChapterPath,
@@ -25,6 +26,7 @@ import {
   resultPath,
 } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
+import { questionSourceCopy } from '@/lib/i18n';
 import {
   availableLanguages,
   computePublicSectionBreakdown,
@@ -170,6 +172,7 @@ export function GraduatePaperDetailClient({
                     : (item as GraduateShiftItem).fullTitleEn
                   : title}
               </h1>
+              {kind === 'pyq' && <p className="mt-2 text-sm text-[var(--study-muted)]">{questionSourceCopy[lang].paper}</p>}
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-[var(--study-muted)] tabular">
                 <span className="inline-flex items-center gap-1.5">
@@ -437,6 +440,7 @@ export function GraduatePaperDetailClient({
                       <span className="font-mono font-extrabold text-[var(--study-link)]">
                         Q{number}
                       </span>
+                      <QuestionSource lang={lang} provenance={question.provenance} />
                       {topicLabel ? (
                         <span className="rounded bg-[var(--grad-tint)] px-2 py-0.5 font-semibold text-[var(--study-muted)]">
                           {topicLabel}

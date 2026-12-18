@@ -730,6 +730,23 @@ export const dashboardCopy = {
 
 export const BRAND_TAGLINE = 'Fast. Free. Real Exam Practice.';
 
+export const questionSourceCopy = {
+  en: {
+    adapted: 'Adapted for practice',
+    reconstructed: 'Reconstructed from source',
+    practice: 'Original practice question',
+    paper: 'This practice edition may include adapted, reconstructed, or original practice questions alongside previous exam questions.',
+    chapter: 'Reviewed PYQs and practice questions',
+  },
+  hi: {
+    adapted: 'अभ्यास के लिए संशोधित',
+    reconstructed: 'स्रोत से पुनर्निर्मित',
+    practice: 'मौलिक अभ्यास प्रश्न',
+    paper: 'इस अभ्यास संस्करण में पिछले परीक्षा प्रश्नों के साथ संशोधित, पुनर्निर्मित या मौलिक अभ्यास प्रश्न भी हो सकते हैं।',
+    chapter: 'समीक्षित पिछले प्रश्न और अभ्यास प्रश्न',
+  },
+} as const;
+
 export const accessibilityCopy = {
   en: {
     skipToContent: 'Skip to main content',

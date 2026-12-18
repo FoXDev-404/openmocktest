@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RichText } from '@/components/RichText';
+import { QuestionSource } from '@/components/QuestionSource';
 import { BrandLockup } from '@/components/BrandLockup';
 import { CbtSubmitModal } from '@/components/cbt/CbtSubmitModal';
 import { questionReportHref } from '@/lib/question-report';
@@ -661,6 +662,7 @@ export function CbtRunnerOverlay({
                 tabIndex={-1}
                 className="text-base font-semibold leading-relaxed text-slate-900 outline-none rounded-sm"
               >
+                <QuestionSource lang={lang} provenance={currentQuestion?.provenance} />
                 <RichText html={questionHtml} questionProse />
               </div>
 

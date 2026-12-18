@@ -14,6 +14,7 @@ import {
 import { readPaperProgress, unattempted, type PaperProgress } from '@/lib/pyq-progress';
 import { cbtDirectLaunchHref, ntpcTrackChapterPath, resultPath } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
+import { questionSourceCopy } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { CatalogTest, ChapterDirectoryEntry } from '@/server/catalog';
 import type { Lang } from '@/types/domain';
@@ -202,7 +203,7 @@ export function ChapterDrillRow({
           </Link>
           <div className="mt-0.5 text-xs text-[var(--study-muted)] tabular">
             {chapter.totalQuestions}{' '}
-            {pageLang === 'hi' ? 'समीक्षा किए गए PYQ प्रश्न' : 'Reviewed PYQ Questions'}
+            {questionSourceCopy[pageLang].chapter}
           </div>
         </div>
       </div>

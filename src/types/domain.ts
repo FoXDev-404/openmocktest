@@ -92,6 +92,8 @@ export type ExamPatternSection = {
   sortOrder: number;
 };
 
+export type QuestionProvenance = 'adapted' | 'reconstructed' | 'practice';
+
 /** Safe to send to the browser: never contains answers or explanations. */
 export type PublicQuestion = {
   id: string;
@@ -105,6 +107,7 @@ export type PublicQuestion = {
   passageHi: string | null;
   imageUrl: string | null;
   partDVariant: PartDChoice | null;
+  provenance?: QuestionProvenance;
   topic?: { nameEn: string | null; nameHi: string | null };
 };
 

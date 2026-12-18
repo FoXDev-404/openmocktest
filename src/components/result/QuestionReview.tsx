@@ -5,6 +5,7 @@ import { bookmarkPrefix, loadGuestBookmarks, reviewCopy, setGuestBookmark } from
 import { questionReportHref } from '@/lib/question-report';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { RichText } from '@/components/RichText';
+import { QuestionSource } from '@/components/QuestionSource';
 import { formatMarkNumber } from '@/lib/cbt';
 import { t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
@@ -329,6 +330,7 @@ function ReviewCard({
           </span>
           <span className="text-xs font-bold text-[var(--site-brand)]">{partLabel(lang, q.sectionCode)}</span>
           <span className="text-xs font-semibold text-slate-500">• {chap}</span>
+          <QuestionSource lang={lang} provenance={q.provenance} />
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-slate-500">

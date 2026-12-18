@@ -8,6 +8,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | --- | --- |
 | OMT-001 · Worker availability | Static cache interception, prerendered paper and chapter routes, and the raw paper KV response were shipped on 16 December. Later recorded sweeps reported zero 5xx responses. Dynamic-route capacity still depends on the Worker CPU budget. |
 | OMT-003, OMT-004 · Question corrections | Fixed the ambiguous distractor in Shift 2 English Q17 and Hindi Q16, and translated Shift 3 Hindi Q76 against its English counterpart. The three answer indices and question IDs are preserved. The audit finds one possible keyed choice in each divisibility item and zero tracked question findings across 16,200 NTPC records. |
+| OMT-005 · Provenance | NTPC shift pages disclose the practice edition. Paper previews, CBT questions, and result review display the recorded adapted, reconstructed, or original practice label. Older cached payloads remain readable and gain per-question labels after a paper refresh. |
 | OMT-006 · Cross-shift repeats | The current corpus contains 19 exact same-language groups without diagrams. All groups agree on the keyed answer. `npm run audit:ntpc -- --repeats` prints the cross-references. The records belong to distinct source shifts and remain in their original positions. |
 | OMT-027 · Text hygiene | The NTPC importer removes zero-width spaces, stray BOMs and joiners inside ASCII identifiers. It preserves Devanagari joiners and non-joiners for conjunct rendering. Escaped comparison signs and ampersands render as their visible characters while native markup remains constrained to the import allow-list. |
 | OMT-008 · Search labels | Header search buttons derive their names from their visible labels. The keyboard shortcut is exposed separately. |
@@ -29,7 +30,6 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | Finding | Remaining work |
 | --- | --- |
 | OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
-| OMT-005 · Provenance | The source files distinguish practice, adapted, and reconstructed records. The public question and review views still need to carry the labels. |
 | OMT-028 · EN/HI pairing | The editions are independent papers with stable language-specific question IDs and source order. Cross-language tooling needs a reviewed mapping between the two IDs before treating records as translations. The audit's numeric-option matching is a diagnostic heuristic. The quiz scheduler's positional candidate matching still needs a review gate. |
 | OMT-007, OMT-017, OMT-018 · SEO and content | The audit's suggested metadata lengths, extra guidance, and structured data coverage apply to a broader content pass. Current canonical and noindex policies remain documented in the build specs. |
 | OMT-009, OMT-019, OMT-020 · Accessibility | The scoped fixes do not establish site-wide accessibility conformance. Contrast, touch targets, and heading hierarchy still require template-by-template review. |

@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 vi.mock('server-only', () => ({}));
 
@@ -20,10 +22,11 @@ vi.mock('@/server/user-data', async (importOriginal) => {
 });
 
 import { PATCH as patchProfile } from '@/app/api/profile/route';
+import { QuestionSource } from '@/components/QuestionSource';
 import { gradeAndBuild } from '@/server/attempts';
 import { buildDailyQuizPayload, istDateString, secondsUntilMidnightIst } from '@/server/daily-quiz';
 import { MAX_BODY_BYTES, readJsonBody } from '@/server/http';
-import { buildPaperPayload, type GradingPaper } from '@/server/papers';
+import { buildPaperPayload, toPublicQuestion, type GradingPaper } from '@/server/papers';
 import { typingScoreSchema } from '@/server/user-data';
 
 function collectKeys(value: unknown, keys: Set<string> = new Set()): Set<string> {
@@ -50,9 +53,25 @@ const forbiddenKeys = [
   'chapter_id',
   'chapterSlug',
   'chapter_slug',
+  'sourceExam',
 ];
 
 describe('public payload stripping', () => {
+  it.each([
+    ['RRB NTPC Undergraduate CBT-1; adapted for practice', 'adapted', 'Adapted for practice'],
+    ['RRB NTPC Undergraduate CBT-1; reconstructed from source', 'reconstructed', 'Reconstructed from source'],
+    ['OpenMockTest original practice question (not PYQ)', 'practice', 'Original practice question'],
+  ] as const)('publishes a bounded provenance label for %s', (sourceExam, provenance, label) => {
+    const publicQuestion = toPublicQuestion({
+      id: 'question', externalId: 'external', sectionCode: 'A', textEn: 'Stem',
+      textHi: null, optionsEn: ['A', 'B', 'C', 'D'], optionsHi: null,
+      passageEn: null, passageHi: null, imageUrl: null, partDVariant: null, sourceExam,
+    });
+    expect(publicQuestion.provenance).toBe(provenance);
+    expect(publicQuestion).not.toHaveProperty('sourceExam');
+    expect(renderToStaticMarkup(createElement(QuestionSource, { lang: 'en', provenance }))).toContain(label);
+  });
+
   it('never leaks answer keys, explanations, or internal chapter identifiers in PaperPayload', () => {
     const rawQuestionWithSecrets = {
       id: '11111111-1111-4111-8111-111111111111',

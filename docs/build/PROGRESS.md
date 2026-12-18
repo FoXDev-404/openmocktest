@@ -362,3 +362,8 @@ Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/supe
 - The NTPC adapter removes stray invisible characters without altering intentional Hindi conjuncts, escaped comparisons, or line breaks. Regressions cover the resulting sanitized values.
 - `npm run audit:ntpc -- --repeats` lists the 19 current cross-shift repeat groups. Their keyed answers agree. The originals remain in the source order of each shift. The closeout documents the independent fixed-language paper policy.
 - The NTPC audit (zero findings), both import dry runs, all 545 tests with disposable PostgreSQL, and typecheck exited 0.
+
+### Step 13 follow-up · disclose NTPC question provenance
+
+- NTPC paper previews and blueprints identify the practice edition. A bounded public category drives English and Hindi labels for adapted, reconstructed, and original practice questions in the preview, runner, and result review. The paper projection excludes the underlying source string, answer key, explanation, and internal chapter IDs.
+- Typecheck, lint, 12 focused payload and grading tests, parity, and visual checks exited 0. Parity and visual each had three passes and the existing exam-hub skip. The largest visual difference was 1.94%. Refreshing hosted paper caches remains part of a later rollout.

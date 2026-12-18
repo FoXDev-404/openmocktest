@@ -370,3 +370,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - Added a focus-only, bilingual skip link in the shared layout. Header search labels, result chapter search, quiz progress dots, and paper pattern tables now expose the relevant names and roles. The active CBT confirmation dialog wraps keyboard focus between its actions.
 - The result ranking cards wrap chapter names at 375 px and below so they fit beside the score or practice action. The graduate catalog card describes CBT 1 practice papers, matching the published inventory. The original mockup files and visual references are unchanged. The production visual suite measured a maximum 1.34% difference.
+
+## NTPC practice edition provenance
+
+- NTPC shift detail and blueprint pages identify the mixed practice edition. For records with an adapted, reconstructed, or original practice source, the preview, timed question and result review show a localized label beside the item. The chapter drill card uses the same practice edition terminology.
+- The public object includes a bounded label category and excludes the underlying source string, answer key and explanation. Older paper payloads can omit the category. The paper cache must be refreshed with the updated data during a later rollout.

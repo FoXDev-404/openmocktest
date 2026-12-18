@@ -66,6 +66,7 @@ export type PaperQuestionRow = {
   passageHi: string | null;
   imageUrl: string | null;
   partDVariant: PartDChoice | null;
+  sourceExam?: string | null;
   topic?: PublicQuestion['topic'];
 };
 
@@ -101,6 +102,11 @@ export type GradingPaper = {
 };
 
 export function toPublicQuestion(row: PaperQuestionRow): PublicQuestion {
+  const source = row.sourceExam?.trim().toLowerCase() ?? '';
+  let provenance: PublicQuestion['provenance'];
+  if (source.includes('original practice question')) provenance = 'practice';
+  else if (source.endsWith('reconstructed from source')) provenance = 'reconstructed';
+  else if (source.endsWith('adapted for practice')) provenance = 'adapted';
   return {
     id: row.id,
     externalId: row.externalId,
@@ -113,6 +119,7 @@ export function toPublicQuestion(row: PaperQuestionRow): PublicQuestion {
     passageHi: row.passageHi,
     imageUrl: row.imageUrl,
     partDVariant: row.partDVariant,
+    ...(provenance ? { provenance } : {}),
     ...(row.topic ? { topic: row.topic } : {}),
   };
 }
@@ -223,6 +230,7 @@ export async function loadPublishedPaperFromDb(
         passageHi: questions.passageHi,
         imageUrl: questions.imageUrl,
         partDVariant: questions.partDVariant,
+        sourceExam: questions.sourceExam,
         chapterNameEn: chapters.nameEn,
         chapterNameHi: chapters.nameHi,
       })
@@ -361,6 +369,7 @@ export async function loadGradingPaperBySlug(
         passageHi: questions.passageHi,
         imageUrl: questions.imageUrl,
         partDVariant: questions.partDVariant,
+        sourceExam: questions.sourceExam,
         correctIndex: questions.correctIndex,
         explanationEn: questions.explanationEn,
         explanationHi: questions.explanationHi,
@@ -403,6 +412,7 @@ export async function loadGradingPaperBySlug(
         passageHi: row.passageHi,
         imageUrl: row.imageUrl,
         partDVariant: row.partDVariant,
+        sourceExam: row.sourceExam,
         correctIndex: row.correctIndex,
         explanationEn: row.explanationEn,
         explanationHi: row.explanationHi,

@@ -11,7 +11,7 @@ import {
   formatMarkNumber,
   type SectionBreakdownRow,
 } from '@/lib/cbt';
-import { cbtCopy, t } from '@/lib/i18n';
+import { cbtCopy, questionSourceCopy, t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
@@ -344,6 +344,10 @@ export function CbtBlueprintLanding({
                     {testTitle}
                   </span>
                 </h1>
+
+                {test.kind === 'pyq_shift' && test.examSlug === 'rrb-ntpc' && (
+                  <p className="mt-3 text-sm text-slate-300">{questionSourceCopy[lang].paper}</p>
+                )}
 
                 <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-300">
                   {hi ? (
