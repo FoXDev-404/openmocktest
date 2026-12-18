@@ -4,6 +4,7 @@ import { readPublicKvJson, writePublicKvJson } from '@/server/kv';
 import type { DailyQuizPayload } from '@/types/domain';
 
 export async function GET() {
+  const started = performance.now();
   const now = new Date();
   const dateKey = istDateString(now);
   const kvKey = `daily-quiz:v1:${dateKey}`;
@@ -16,6 +17,7 @@ export async function GET() {
       headers: {
         'Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=60`,
         'X-Quiz-Source': 'kv',
+        'Server-Timing': `quiz;dur=${(performance.now() - started).toFixed(1)};desc="KV"`,
       },
     });
   }
@@ -39,6 +41,7 @@ export async function GET() {
     headers: {
       'Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=60`,
       'X-Quiz-Source': 'database',
+      'Server-Timing': `quiz;dur=${(performance.now() - started).toFixed(1)};desc="Database"`,
     },
   });
 }

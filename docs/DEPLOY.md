@@ -175,21 +175,20 @@ npm run import
 
 ### Daily Quiz schedule
 
-`daily_quizzes` needs one row per IST day with three ordered question IDs (GK, Reasoning, Maths). After the NTPC papers are published, schedule fresh bilingual days from existing reviewed paper questions:
+The schedule needs three ordered question IDs per IST day (GK, Reasoning, Maths). A read-only check exits 1 when a date is missing in the next seven IST days, including today.
 
-```bash
-# Preview the next 30 days from the day after the latest quiz (no writes)
-npm run quiz:schedule
-npm run quiz:schedule -- --days 60
+~~~bash
+npm run quiz:schedule -- --check-buffer
+npm run quiz:schedule -- --from 2027-01-25 --days 30 --export-review qa-audit/daily-quiz-review.json
+~~~
 
-# Insert the questions and daily_quizzes rows in one transaction
-npm run quiz:schedule -- --apply --days 30
+Review the full exported plan, including each English and Hindi source ID, stem, options, key, and explanation. The two editions retain independent question order. A shared slot, chapter, and keyed index are candidate filters. Confirm that the languages ask the same question and that the keyed option has the same meaning before applying the file.
 
-# Backfill or extend a specific range; already-scheduled dates are skipped
-npm run quiz:schedule -- --from 2026-12-26 --days 30 --apply
-```
+~~~bash
+npm run quiz:schedule -- --from 2027-01-25 --days 30 --apply --review-file qa-audit/daily-quiz-review.json
+~~~
 
-The script pairs each published `pyq_shift` English row (`…-en-qNNN`) with its Hindi counterpart (`…-hi-qNNN`) only when the chapter, correct-answer index, four options and both explanations exist and no image, passage, or HTML/entity markup is present. Each selected pair becomes one merged bilingual `questions` row (`daily-quiz-<pair key>`) used by exactly one quiz date; the source rows are untouched. The latest scheduled quiz date sets the default start, and reruns skip dates already present. The expected answer-key/dataset audit (`audit-ntpc.mjs`) only inspects dataset JSON, so these unlinked daily rows do not affect it. `GET /api/daily-quiz/` caches today's payload in KV until midnight IST; no cache warm-up is needed for future dates.
+The apply command checks the reviewed file against the current plan under the transaction lock. A changed plan requires a fresh export and review. Each accepted pair becomes one bilingual question used on one newly scheduled date. Existing dates and source questions are retained. The public quiz response exposes KV or database timing via Server-Timing. KV expires at midnight IST.
 
 For an existing deployment, check that the 12 retained keys are available on the configured asset host. Publish the replacement and refresh paper entries before deploying the Worker build that drops the old images.
 

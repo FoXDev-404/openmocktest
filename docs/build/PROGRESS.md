@@ -372,3 +372,8 @@ Design `docs/superpowers/specs/2026-12-16-login-page-design.md`, plan `docs/supe
 
 - Shortened titles and descriptions, added page and breadcrumb JSON-LD to the eight audited routes, expanded the Daily Quiz, Typing Tool, and About guidance, and reduced the preview image to 76,595 bytes at 1200 × 630.
 - Everything in the 142-page production sitemap has a title of 60 characters or fewer and a description of 160 characters or fewer in the local build. JSON-LD parsed and matched the canonical URL on the eight audited pages. Typecheck, lint, build, parity, and visual checks exited 0. The existing exam-hub mockup skip remains.
+
+### Step 13 follow-up · verify daily quiz supply and pair review
+
+- The scheduler can check the next seven IST dates without writes. Its export includes both language-specific source IDs, stems, options, key and explanations; apply compares the reviewed plan inside the transaction. Public quiz responses report cache or database service timing.
+- Disposable PostgreSQL checks confirmed the missing-day exit 1, review export exit 0, edited-plan rejection exit 1, reviewed three-question insert exit 0, passing supply check exit 0, and an idempotent retry with zero inserts. Typecheck, lint, and all 548 tests exited 0. Production supply and Worker KV profiling remain later operational checks.

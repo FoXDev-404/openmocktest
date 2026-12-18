@@ -501,6 +501,7 @@ describe('Step 6 API route handlers', () => {
       const okQuiz = await dailyQuizGet();
       expect(okQuiz.status).toBe(200);
       expect(okQuiz.headers.get('cache-control')).toMatch(/^public, s-maxage=\d+, stale-while-revalidate=60$/);
+      expect(okQuiz.headers.get('server-timing')).toMatch(/^quiz;dur=\d+\.\d;desc="Database"$/);
 
       const badChoice = await dailyQuizCheckPost(
         new Request('http://localhost/api/daily-quiz/check/', {

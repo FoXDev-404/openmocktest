@@ -16,13 +16,14 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | OMT-010 · Skip navigation | The first Tab reveals a link that focuses the current main landmark. The link follows the page language and respects existing target IDs. |
 | OMT-011 · Chapter search label | The result search has a persistent English or Hindi accessible name. |
 | OMT-012 · CBT 2 inventory copy | The graduate catalog subtitle identifies CBT 1 practice papers. |
-| OMT-014 · Quiz schedule | The 17 December run filled the gap after 25 December. The recorded schedule covers through 24 January 2027. A refill and the proposed low-supply alert are separate operational work. |
+| OMT-014 · Quiz schedule | The recorded schedule covers through 24 January 2027. The read-only schedule command can check the next seven IST dates and exits nonzero when any is missing. Running it periodically and refilling the live schedule are operational work. |
 | OMT-015 · Empty mock lists | Empty full-mock listings use conditional noindex. Published lists are eligible for indexing. Timed CBT routes use noindex under the repo rule. |
 | OMT-016 · Legacy NTPC shift link | Shift-shaped URLs under the legacy mock path redirect to the canonical PYQ attempt. Valid language and direct-start parameters are preserved. |
 | OMT-021 · Quiz progress | The progress dots expose a localized progressbar with the number of answered questions. |
 | OMT-022 · Submit dialog navigation | Tab and Shift+Tab wrap between enabled actions. Escape closes the dialog and restores focus to the opener. |
 | OMT-023 · Paper pattern scrolling | Both NTPC tracks and SSC CGL expose a named, keyboard-focusable pattern table region. |
-| OMT-025 · Quiz delivery | The public quiz GET uses date-keyed KV caching. The original warm-latency target still needs a comparable measurement. |
+| OMT-025 · Quiz delivery | The public quiz GET uses date-keyed KV caching and now returns source-specific server timing. The original warm-latency target still needs a KV-backed measurement during a later rollout. |
+| OMT-028 · EN/HI pairing | The editions retain independent paper order and language-specific IDs. Quiz preview exports both source IDs and complete candidate content for review, and apply checks the same plan under the transaction lock. Position and chapter matching are candidate filters. |
 | OMT-029 · Social image size | The same 1200 × 630 PNG is now 76,595 bytes. Its URL is unchanged. |
 | OMT-030 · Narrow result labels | Chapter names in the result ranking cards wrap on 320–375 px screens. |
 | V-01 through V-07 · Visual verification | The 16 December follow-up and production recheck documented closure of all seven findings. The approved visual references added in Step 14 cover the separate homepage and runner changes. |
@@ -32,7 +33,6 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 | Finding | Remaining work |
 | --- | --- |
 | OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
-| OMT-028 · EN/HI pairing | The editions are independent papers with stable language-specific question IDs and source order. Cross-language tooling needs a reviewed mapping between the two IDs before treating records as translations. The audit's numeric-option matching is a diagnostic heuristic. The quiz scheduler's positional candidate matching still needs a review gate. |
 | OMT-009, OMT-019, OMT-020 · Accessibility | The scoped fixes do not establish site-wide accessibility conformance. Contrast, touch targets, and heading hierarchy still require template-by-template review. |
 | OMT-013, OMT-026 · Platform errors and CSP | The app has a branded error surface and response headers. Worker-generated resource errors and changes to the script policy remain deployment work. |
 | OMT-024 · Contact CLS | The old lab result needs a repeatable measurement before attributing the shift to current markup. |
