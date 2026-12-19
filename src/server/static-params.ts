@@ -2,6 +2,7 @@ import 'server-only';
 import { loadTrackCatalogData } from '@/server/ntpc-graduate';
 import { getChapterDirectories } from '@/server/catalog';
 import { loadSscCglHubData } from '@/server/ssc-cgl-hub';
+import { loadSscGdHubData } from '@/server/ssc-gd-hub';
 import type { NtpcTrack } from '@/lib/ntpc-slugs';
 
 /**
@@ -44,5 +45,10 @@ export async function ntpcChapterStaticParams(): Promise<Array<{ chapterSlug: st
 
 export async function sscCglPaperStaticParams(): Promise<Array<{ slug: string }>> {
   const { shifts } = await loadSscCglHubData();
+  return shifts.map(({ baseSlug }) => ({ slug: baseSlug }));
+}
+
+export async function sscGdPaperStaticParams(): Promise<Array<{ slug: string }>> {
+  const { shifts } = await loadSscGdHubData();
   return shifts.map(({ baseSlug }) => ({ slug: baseSlug }));
 }

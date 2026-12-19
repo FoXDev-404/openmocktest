@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-19-shift-3",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-19 04:30 PM (Shift-3)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 04:30 PM (Shift-3)) - हिंदी",
+  "duration_minutes": 60,
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-19",
+  "exam_shift_label": "04:30 PM (Shift-3)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the number that can replace the question mark (?) in the following series.\n28431, 9477, 3159, 1053, 351, 117, 39, ?",
+        "options": [
+          "23",
+          "17",
+          "11",
+          "13"
+        ],
+        "explanation": "Core Concept: Identify the constant division ratio in a geometric number series.\nStep-by-Step Solution: Each term is divided by 3 to get the next term: 28431 ÷ 3 = 9477, 9477 ÷ 3 = 3159, ..., 117 ÷ 3 = 39, and 39 ÷ 3 = 13.\nOption Check: Option D (13) matches; 23, 17, and 11 do not divide 39 by 3."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the letter-cluster that can replace the question mark (?) in the following series.\nGI, IN, ?, MX, OC, QH, SM, UR",
+        "options": [
+          "KP",
+          "KS",
+          "IV",
+          "LS"
+        ],
+        "explanation": "Core Concept: Track the alphabetical position shift independently for each letter.\nStep-by-Step Solution: First letters increase by +2: G(7) → I(9) → K(11) → M(13) → O(15). Second letters increase by +5 (wrapping after Z): I(9) → N(14) → S(19) → X(24) → C(3). Thus, the missing term is KS.\nOption Check: Option B (KS) fits both positions; KP, IV, and LS fail one or both shifts."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the letter-cluster that can replace the question mark (?) in the following series.\nEV, HY, MC, ?, UJ, XM, CQ, FT",
+        "options": [
+          "PC",
+          "PF",
+          "RF",
+          "OG"
+        ],
+        "explanation": "Core Concept: Identify alternating increments in each letter position of the series.\nStep-by-Step Solution: First letters follow +3, +5 alternately: E(5)+3=H(8), H+5=M(13), M+3=P(16), P+5=U(21). Second letters follow +3, +4 alternately: V(22)+3=Y(25), Y+4=C(3), C+3=F(6), F+4=J(10). Hence the missing term is PF.\nOption Check: Option B (PF) matches both patterns; PC, RF, and OG break the alternating shifts."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A number series is given in which one term is wrong. Select the wrong term from the given options.\n-128, -3, 122, 247, 372, 497, 622, 745",
+        "options": [
+          "745",
+          "247",
+          "-128",
+          "122"
+        ],
+        "explanation": "Core Concept: Check constant differences between consecutive terms in an arithmetic progression.\nStep-by-Step Solution: Each consecutive term increases by +125: -128 + 125 = -3, -3 + 125 = 122, 122 + 125 = 247, 247 + 125 = 372, 372 + 125 = 497, 497 + 125 = 622, and 622 + 125 = 747 (not 745).\nOption Check: Option A (745) is the wrong term; 247, -128, and 122 follow +125 accurately."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A number series is given in which one term is wrong. Select the wrong term from the given options.\n995, 976, 955, 929, 907, 880, 851, 820",
+        "options": [
+          "907",
+          "929",
+          "880",
+          "995"
+        ],
+        "explanation": "Core Concept: Analyze decreasing differences of consecutive odd numbers.\nStep-by-Step Solution: Differences should be -19, -21, -23, -25, -27, -29, -31: 995 - 19 = 976, 976 - 21 = 955, 955 - 23 = 932 (given 929), 932 - 25 = 907, 907 - 27 = 880, 880 - 29 = 851, 851 - 31 = 820.\nOption Check: Option B (929) is wrong and should be 932; 907, 880, and 995 fit the series."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Five persons A, B, C, D and E are sitting in a straight row facing north. A is sitting fourth to the right of C. B is sitting second to the right of C. D is sitting to the immediate left of B. How many persons are sitting between E and A?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explanation": "Core Concept: Place positions sequentially on a 5-seat north-facing line.\nStep-by-Step Solution: Since A is 4th to the right of C in a 5-person row, C is at seat 1 and A is at seat 5. B is 2nd right of C → seat 3. D is immediate left of B → seat 2. The only remaining seat (seat 4) is E. Order: C, D, B, E, A. Thus, 0 persons sit between E and A.\nOption Check: Option A (0) is correct; E and A are immediate neighbors."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Seven women A, B, C, D, E, F and G are sitting around a circular table facing the center. F is sitting second to the right of C. A is sitting third to the left of C. G is sitting third to the left of F. D is not an immediate neighbor of F. B is not an immediate neighbor of A. Who is sitting to the immediate right of F?",
+        "options": [
+          "E",
+          "B",
+          "A",
+          "C"
+        ],
+        "explanation": "Core Concept: Fix one reference seat on a 7-seat circle (counter-clockwise = right when facing center).\nStep-by-Step Solution: Label seats 1–7 counter-clockwise (increasing = right). Place C at 1 → F is 2nd right at 3. A is 3rd left of C → seat 5. G is 3rd left of F → seat 7. Remaining seats: 2, 4, 6 for B, D, E. D is not adjacent to F (not 2 or 4) → D is at 6. B is not adjacent to A (not 4 or 6) → B is at 2. Thus E takes seat 4, which is immediately to the right of F (seat 3).\nOption Check: Option A (E) is correct; B is left of F, while A and C are not adjacent to F."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Seven boys A, B, C, D, X, Y and Z are sitting around a circular table facing the center. B is not an immediate neighbor of X. C is sitting fifth to the left of D. C is an immediate neighbor of both B and Y. A is an immediate neighbor of both Z and D. Which of the following pairs of boys are immediate neighbors of each other?",
+        "options": [
+          "X and C",
+          "D and Y",
+          "X and Y",
+          "A and B"
+        ],
+        "explanation": "Core Concept: Use 5th left on a 7-seat circle = 2nd right, then place neighbor triplets.\nStep-by-Step Solution: Place D at seat 1 (counter-clockwise = right). C is 5th left (= 2nd right) of D → C is at seat 3. C is between B and Y, so {B, Y} occupy seats 2 and 4. A is between Z and D(1) → Z is at 6, A is at 7 (so A is adjacent to D=1 and Z=6). Seat 5 must be X. Since B is not adjacent to X(5), B cannot be at 4 → B is at 2 and Y is at 4. Thus X(5) and Y(4) are immediate neighbors.\nOption Check: Option C (X and Y) is correct; none of the other pairs are adjacent."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A pipe can fill a tank in 6 hours. What fraction of the tank will it fill in 2 hours?",
+        "options": [
+          "1/2",
+          "1/3",
+          "1/4",
+          "1/6"
+        ],
+        "explanation": "Core Concept: Work done in t hours = t / Total time taken.\nStep-by-Step Solution: In 1 hour, the pipe fills 1/6 of the tank. In 2 hours, it fills 2 × (1/6) = 2/6 = 1/3 of the tank.\nOption Check: Option B (1/3) is exact; 1/2 corresponds to 3 hours, 1/4 to 1.5 hours, and 1/6 to 1 hour."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the third number in the same way as the second number is related to the first number and the sixth number is related to the fifth number.\n7650 : 7705 :: 8436 : ? :: 1123 : 1178",
+        "options": [
+          "8491",
+          "8487",
+          "8489",
+          "8490"
+        ],
+        "explanation": "Core Concept: Find the constant arithmetic relation between the given number pairs.\nStep-by-Step Solution: 7705 − 7650 = +55 and 1178 − 1123 = +55. Applying the same rule: 8436 + 55 = 8491.\nOption Check: Option A (8491) matches; the other options do not equal 8436 + 55."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the third number in the same way as the second number is related to the first number and the sixth number is related to the fifth number.\n8209 : 8243 :: 8433 : ? :: 301 : 335",
+        "options": [
+          "8466",
+          "8469",
+          "8463",
+          "8467"
+        ],
+        "explanation": "Core Concept: Identify the constant addition across both reference pairs.\nStep-by-Step Solution: 8243 − 8209 = +34 and 335 − 301 = +34. Therefore, 8433 + 34 = 8467.\nOption Check: Option D (8467) is exact; 8466, 8469, and 8463 give wrong differences."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a certain code language, 'LAMP' is coded as 'NDJK' and 'PIKE' is coded as 'RLHZ'. How will 'ENVY' be coded in that language?",
+        "options": [
+          "EPTU",
+          "HOUT",
+          "GQST",
+          "FQSR"
+        ],
+        "explanation": "Core Concept: Deduce position-wise letter shifts from both coded examples.\nStep-by-Step Solution: Comparing LAMP → NDJK: L(+2)=N, A(+3)=D, M(−3)=J, P(−5)=K. Verified on PIKE → RLHZ: P(+2)=R, I(+3)=L, K(−3)=H, E(−5)=Z. Applying (+2, +3, −3, −5) to ENVY: E+2=G, N+3=Q, V−3=S, Y−5=T → GQST.\nOption Check: Option C (GQST) matches all four shifts; EPTU, HOUT, and FQSR fail."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nPK27, ?, JG125, GE216, DC343",
+        "options": [
+          "IH81",
+          "LI36",
+          "MI64",
+          "NJ64"
+        ],
+        "explanation": "Core Concept: Analyze letters and numbers separately in an alphanumeric series.\nStep-by-Step Solution: First letters decrease by −3: P(16) → M(13) → J(10) → G(7) → D(4). Second letters decrease by −2: K(11) → I(9) → G(7) → E(5) → C(3). Numbers are consecutive cubes: 3³=27, 4³=64, 5³=125, 6³=216, 7³=343. Thus, the missing term is MI64.\nOption Check: Option C (MI64) satisfies all three components; NJ64 has wrong letters and IH81/LI36 have wrong cubes."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given in which one term is wrong. Select the wrong term from the given options.\nYCB1000, ZBA1113, AAZ1226, BAY1340, CYX1452, DXW1565",
+        "options": [
+          "BAY1340",
+          "DXW1565",
+          "ZBA1113",
+          "YCB1000"
+        ],
+        "explanation": "Core Concept: Check each letter position and the numerical increment independently.\nStep-by-Step Solution: 1st letter: +1 (Y, Z, A, B, C, D). 2nd letter: −1 (C, B, A, Z, Y, X) — so 4th term should have Z, not A. 3rd letter: −1 (B, A, Z, Y, X, W). Numbers: +113 each step (1000, 1113, 1226, 1339, 1452, 1565) — so 4th term should be BZY1339, not BAY1340.\nOption Check: Option A (BAY1340) is clearly the wrong term; all other options fit every rule."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given in which one term is wrong. Select the wrong term from the given options.\nMPA1, PTV3, SXQ9, VCL27, YFG81, BJB243",
+        "options": [
+          "SXQ9",
+          "PTV3",
+          "BJB243",
+          "VCL27"
+        ],
+        "explanation": "Core Concept: Verify letter shifts and geometric number progression across all terms.\nStep-by-Step Solution: 1st letter: +3 (M, P, S, V, Y, B). 2nd letter: +4 (P, T, X, B, F, J) — 4th term has C instead of B. 3rd letter: −5 (A, V, Q, L, G, B). Numbers: ×3 (1, 3, 9, 27, 81, 243). Thus VCL27 should be VBL27.\nOption Check: Option D (VCL27) is the wrong term; SXQ9, PTV3, and BJB243 follow all rules."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Between 1 AM and 2 AM, at approximately what time (in AM) will the angle between the hour hand and the minute hand of a clock be 60 degrees?",
+        "options": [
+          "1:20",
+          "1:22",
+          "1:16",
+          "1:14"
+        ],
+        "explanation": "Core Concept: Use the clock angle formula θ = |5.5M − 30H|.\nStep-by-Step Solution: Here H = 1 and θ = 60°. Setting 5.5M − 30(1) = 60 gives 5.5M = 90 → M = 90 / 5.5 = 180 / 11 ≈ 16.36 minutes. Thus, the time is approximately 1:16 AM.\nOption Check: Option C (1:16) is closest to 1:16.36; 1:14, 1:20, and 1:22 are farther away."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A clock shows the correct time at 4 AM. The clock gains 2 seconds every 4 minutes. What time (in PM) will it show at 4 PM on the same day?",
+        "options": [
+          "4:12:00",
+          "4:06:00",
+          "4:14:00",
+          "4:08:00"
+        ],
+        "explanation": "Core Concept: Compute total gain = (elapsed time) × (gain rate per unit time).\nStep-by-Step Solution: Elapsed time from 4 AM to 4 PM = 12 hours = 720 minutes. Gain rate = 2 sec per 4 min = 0.5 sec/min. Total gain = 720 × 0.5 = 360 seconds = 6 minutes. Hence, the clock shows 4:06:00 PM.\nOption Check: Option B (4:06:00) matches; 4:12:00 doubles the gain erroneously."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following figure series, select the figure from the given options that can be placed at the question mark (?).",
+        "options": [
+          "Figure A",
+          "Figure B",
+          "Figure C",
+          "Figure D"
+        ],
+        "explanation": "Core Concept: Track the step-by-step directional flip of the arrow-box pairs across the 3×2 grid.\nStep-by-Step Solution: Moving from Figure 1 to Figure 4, specific arrow-box symbols reverse orientation in a fixed sequential order across the rows. Continuing the same flip rule from Figure 4 yields the arrow arrangement shown in Figure C.\nOption Check: Option C (Figure C) matches the next state in the sequence; Figures A, B, and D have mismatched arrow directions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-19-shift-3/ssc-gd-2026-05-19-shift-3-q018.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following figure series, select the figure from the given options that can be placed at the question mark (?).",
+        "options": [
+          "Figure A",
+          "Figure B",
+          "Figure C",
+          "Figure D"
+        ],
+        "explanation": "Core Concept: Track how the six letters (K, A, N, M, L, H) permute around the 3×2 grid at each step.\nStep-by-Step Solution: From step to step, the letters shift clockwise/alternately between columns and rows in a consistent cyclic rule. Applying the transformation from Figure 4 (top row M, N; middle H, L; bottom A, K) produces top row N, M; middle L, H; bottom K, A — which is Figure D.\nOption Check: Option D (Figure D) matches every cell; Figure C swaps M and H in the right column."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-19-shift-3/ssc-gd-2026-05-19-shift-3-q019.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following figure series, select the figure from the given options that can be placed at the question mark (?).",
+        "options": [
+          "Figure A",
+          "Figure B",
+          "Figure C",
+          "Figure D"
+        ],
+        "explanation": "Core Concept: Observe both the count and the shading alternation of the small squares.\nStep-by-Step Solution: The series shows: 1 shaded square, 1 unshaded square, 2 shaded squares, 2 unshaded squares. Following this pattern, the 5th figure must have 3 shaded squares.\nOption Check: Option A (Figure A) shows 3 shaded squares; Figures B, C, and D have unshaded squares."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": "ssc-gd-2026-05-19-shift-3/ssc-gd-2026-05-19-shift-3-q020.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Indian region is known for its Baul singing tradition?",
+        "options": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Bengal",
+          "Punjab"
+        ],
+        "explanation": "Core Concept: Baul is a mystic folk musical tradition of Bengal (West Bengal and Bangladesh).\nStep-by-Step Solution: Baul minstrels sing devotional and philosophical songs accompanied by instruments like the ektara and dotara, deeply rooted in Bengal's cultural heritage.\nOption Check: Option C (Bengal) is correct; Gujarat, Tamil Nadu, and Punjab have distinct folk traditions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Thaat is associated with Raga Yaman in Hindustani classical music?",
+        "options": [
+          "Kafi",
+          "Bilawal",
+          "Kalyan",
+          "Bhairav"
+        ],
+        "explanation": "Core Concept: Pandit Vishnu Narayan Bhatkhande classified Hindustani ragas into 10 Thaats.\nStep-by-Step Solution: Raga Yaman (also called Kalyan) belongs to the Kalyan Thaat, characterized by the use of Tivra Madhyam (sharp Ma).\nOption Check: Option C (Kalyan) is correct; Kafi, Bilawal, and Bhairav are separate parent Thaats."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which components of the vascular system of a plant are responsible for water conduction?",
+        "options": [
+          "Sieve tubes and companion cells",
+          "Vessels and tracheids",
+          "Guard cells and stomata",
+          "Phloem fibers"
+        ],
+        "explanation": "Core Concept: Xylem conducts water and minerals; phloem transports food.\nStep-by-Step Solution: Vessels and tracheids are the primary water-conducting elements of xylem tissue, forming continuous tubular channels from roots to leaves.\nOption Check: Option B (Vessels and tracheids) is correct; sieve tubes, companion cells, and phloem fibers belong to phloem, while stomata regulate gas exchange."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which organisms are mainly responsible for decomposing the dead remains of plants and animals?",
+        "options": [
+          "Herbivores",
+          "Producers",
+          "Decomposers",
+          "Carnivores"
+        ],
+        "explanation": "Core Concept: Decomposers break down dead organic matter into simpler inorganic nutrients.\nStep-by-Step Solution: Microorganisms such as bacteria and fungi act as decomposers, recycling nutrients back into the soil and ecosystem.\nOption Check: Option C (Decomposers) is correct; producers synthesize food, while herbivores and carnivores are consumers."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following is considered biodegradable waste?",
+        "options": [
+          "Glass jars",
+          "Dead animals",
+          "Aluminium cans",
+          "Styrofoam"
+        ],
+        "explanation": "Core Concept: Biodegradable wastes can be broken down naturally by microorganisms.\nStep-by-Step Solution: Dead animals consist of organic matter that bacteria and fungi decompose naturally, whereas glass, aluminium, and styrofoam are non-biodegradable.\nOption Check: Option B (Dead animals) is correct; the other three persist in the environment without biological decay."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following features is prominent in the design of the Sacred Heart Church (Sacre-Coeur Church) in Bengaluru?",
+        "options": [
+          "Domed roof",
+          "Stained glass windows",
+          "Corinthian columns",
+          "Flat roof"
+        ],
+        "explanation": "Core Concept: Gothic Revival church architecture is distinguished by pointed arches and stained glass windows.\nStep-by-Step Solution: Built in 1895 in Bengaluru, the Sacred Heart Church is renowned for its French Gothic Revival style featuring intricate stained glass windows.\nOption Check: Option B (Stained glass windows) is correct; flat roofs and domed roofs are not its signature feature."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The green colour of leaves is due to which of the following?",
+        "options": [
+          "Guard cells",
+          "Xylem",
+          "Phloem",
+          "Chlorophyll"
+        ],
+        "explanation": "Core Concept: Chlorophyll is the green photosynthetic pigment present in chloroplasts.\nStep-by-Step Solution: Chlorophyll absorbs red and blue wavelengths of sunlight for photosynthesis and reflects green light, giving leaves their green colour.\nOption Check: Option D (Chlorophyll) is correct; guard cells, xylem, and phloem are structural/vascular elements, not pigments."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which part of a plant is called the 'food factory'?",
+        "options": [
+          "Flower",
+          "Stem",
+          "Root",
+          "Leaf"
+        ],
+        "explanation": "Core Concept: Photosynthesis primarily takes place in the leaves of green plants.\nStep-by-Step Solution: Leaves contain chlorophyll and stomata to capture sunlight and carbon dioxide, synthesizing glucose for the entire plant; hence they are called the 'food factory'.\nOption Check: Option D (Leaf) is correct; roots absorb water, stems support transport, and flowers aid reproduction."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The brain and spinal cord are mainly made up of _________.",
+        "options": [
+          "Muscular tissue",
+          "Connective tissue",
+          "Nervous tissue",
+          "Epithelial tissue"
+        ],
+        "explanation": "Core Concept: The central nervous system (brain and spinal cord) is composed of nervous tissue.\nStep-by-Step Solution: Nervous tissue consists of neurons and neuroglia specialized for receiving stimuli and transmitting electrical impulses throughout the body.\nOption Check: Option C (Nervous tissue) is correct; muscular, connective, and epithelial tissues perform movement, support, and covering functions."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In July 2025, who was honoured with Brazil's highest civilian honour, the Grand Collar of the National Order of the Southern Cross?",
+        "options": [
+          "Droupadi Murmu",
+          "Rahul Gandhi",
+          "Narendra Modi",
+          "S. Jaishankar"
+        ],
+        "explanation": "Core Concept: International state honours conferred on Indian leaders in 2025.\nStep-by-Step Solution: In July 2025, Brazilian President Luiz Inácio Lula da Silva conferred Brazil's highest civilian honour, the Grand Collar of the National Order of the Southern Cross, on Prime Minister Narendra Modi.\nOption Check: Option C (Narendra Modi) is correct; the other leaders did not receive this honour in July 2025."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Who was appointed as the Governor of Kerala in December 2024?",
+        "options": [
+          "Vijay Kumar Singh",
+          "Anusuiya Uikey",
+          "Hari Babu Kambhampati",
+          "Rajendra Vishwanath Arlekar"
+        ],
+        "explanation": "Core Concept: Constitutional gubernatorial appointments made by the President of India in December 2024.\nStep-by-Step Solution: In December 2024, Rajendra Vishwanath Arlekar (formerly Governor of Bihar) was appointed as the Governor of Kerala, succeeding Arif Mohammad Khan.\nOption Check: Option D (Rajendra Vishwanath Arlekar) is correct; V.K. Singh was appointed Governor of Mizoram and Hari Babu Kambhampati to Odisha."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following endocrine glands in males secretes the hormone associated with puberty?",
+        "options": [
+          "Pineal gland",
+          "Testes",
+          "Pancreas",
+          "Thymus gland"
+        ],
+        "explanation": "Core Concept: The testes secrete testosterone, the primary male sex hormone responsible for puberty.\nStep-by-Step Solution: Testosterone regulates secondary sexual characteristics in males during puberty, such as facial hair growth, voice deepening, and muscle development.\nOption Check: Option B (Testes) is correct; pineal secretes melatonin, pancreas secretes insulin/glucagon, and thymus aids immunity."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Who was honoured with the 'Most Impactful Environmentalist' award on World Environment Day 2025?",
+        "options": [
+          "Acharya Prashant",
+          "Gajendra Shekhawat",
+          "Narendra Modi",
+          "Sonu Sood"
+        ],
+        "explanation": "Core Concept: Major environmental awards presented on World Environment Day (5 June 2025).\nStep-by-Step Solution: On World Environment Day 2025, spiritual teacher and author Acharya Prashant was awarded the 'Most Impactful Environmentalist' honour for his climate and sustainability awareness initiatives.\nOption Check: Option A (Acharya Prashant) is correct; the other options did not receive this award."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Indian Institute of Space Science and Technology (IIST) is located in _____.",
+        "options": [
+          "Kochi",
+          "Nagpur",
+          "New Delhi",
+          "Thiruvananthapuram"
+        ],
+        "explanation": "Core Concept: Premier space science institutions under India's Department of Space.\nStep-by-Step Solution: Established in 2007 as Asia's first space university under ISRO/DoS, the Indian Institute of Space Science and Technology (IIST) is located at Valiamala in Thiruvananthapuram, Kerala.\nOption Check: Option D (Thiruvananthapuram) is correct; Kochi, Nagpur, and New Delhi do not house IIST."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "With reference to drug abuse in sports, which of the following is an anabolic agent?\nI. Oxandrolone\nII. Oxabolone",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: WADA Prohibited List classifies synthetic anabolic-androgenic steroids (AAS) under Class S1 (Anabolic Agents).\nStep-by-Step Solution: Both Oxandrolone and Oxabolone are prohibited synthetic anabolic-androgenic steroids banned in sports for artificially enhancing muscle mass and strength.\nOption Check: Option C (Both I and II) is correct; excluding either one is inaccurate."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following North-Eastern states won the highest number of medals in the National Games 2025?",
+        "options": [
+          "Manipur",
+          "Arunachal Pradesh",
+          "Assam",
+          "Mizoram"
+        ],
+        "explanation": "Core Concept: Medal tally performance of North-Eastern states in the 38th National Games (Uttarakhand, 2025).\nStep-by-Step Solution: Among the North-Eastern states, Manipur topped the medal tally in the 38th National Games 2025 with 55 medals (including 14 gold), ahead of Assam, Arunachal Pradesh, and Mizoram.\nOption Check: Option A (Manipur) is correct; Assam and other North-Eastern states finished behind Manipur."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Who was the first Indian to become Commander-in-Chief of the Indian Army in 1949 and later Field Marshal?",
+        "options": [
+          "General P. N. Thapar",
+          "General K. M. Cariappa",
+          "General K. S. Thimayya",
+          "General S. M. Shrinagesh"
+        ],
+        "explanation": "Core Concept: Historic milestones of the Indian Armed Forces (Army Day, 15 January 1949).\nStep-by-Step Solution: General Kodandera Madappa Cariappa took over as the first Indian Commander-in-Chief of the Indian Army on 15 January 1949 (celebrated as Army Day) and was conferred the rank of Field Marshal in 1986.\nOption Check: Option B (General K. M. Cariappa) is correct; the other generals served later as Army Chiefs but were not the 1949 C-in-C."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the rank of the University of Delhi in the QS Asia University Rankings 2025?",
+        "options": [
+          "81",
+          "67",
+          "91",
+          "77"
+        ],
+        "explanation": "Core Concept: Performance of Indian universities in the QS World University Rankings: Asia 2025.\nStep-by-Step Solution: In the QS Asia University Rankings 2025, the University of Delhi improved its position to rank 81st in Asia (up from 94th in 2024).\nOption Check: Option A (81) is correct; 67, 91, and 77 are incorrect ranks."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is India's ranking in the Global Business Complexity Index (GBCI) 2025?",
+        "options": [
+          "71",
+          "33",
+          "11",
+          "18"
+        ],
+        "explanation": "Core Concept: Annual Global Business Complexity Index (GBCI) published by TMF Group.\nStep-by-Step Solution: In the Global Business Complexity Index 2025 released by TMF Group, India ranked 18th among the 79 jurisdictions evaluated.\nOption Check: Option D (18) matches the official 2025 GBCI report; 71, 33, and 11 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Against which team did Sachin Tendulkar play his first Test match in international cricket?",
+        "options": [
+          "Sri Lanka",
+          "Australia",
+          "Pakistan",
+          "England"
+        ],
+        "explanation": "Core Concept: Iconic debut records in Indian cricket history.\nStep-by-Step Solution: Sachin Tendulkar made his international Test debut on 15 November 1989 at Karachi against Pakistan at the age of 16.\nOption Check: Option C (Pakistan) is correct; Sri Lanka, Australia, and England were not his debut Test opponents."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "84 − 56 + 39 × 2 − (31 + 16) = ?",
+        "options": [
+          "59",
+          "63",
+          "61",
+          "65"
+        ],
+        "explanation": "Core Concept: Apply BODMAS (Brackets, Multiplication, Addition/Subtraction).\nStep-by-Step Solution: (31 + 16) = 47 and 39 × 2 = 78. Now compute: 84 − 56 + 78 − 47 = 28 + 78 − 47 = 106 − 47 = 59.\nOption Check: Option A (59) is exact; 63, 61, and 65 result from arithmetic errors."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "93 − 28 + 19 + (42 ÷ 2) + 33 − 17 + 26 = ?",
+        "options": [
+          "149",
+          "151",
+          "153",
+          "147"
+        ],
+        "explanation": "Core Concept: Solve the bracketed division first using BODMAS, then sum left-to-right.\nStep-by-Step Solution: (42 ÷ 2) = 21. Now: 93 − 28 = 65; 65 + 19 = 84; 84 + 21 = 105; 105 + 33 = 138; 138 − 17 = 121; 121 + 26 = 147.\nOption Check: Option D (147) is exact; 149, 151, and 153 are off by 2–6."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The time taken to fill a spherical balloon with air is directly proportional to the cube of its radius. If it takes 5 minutes to fill a balloon of radius 10 cm, how much additional time will it take to fill a balloon of radius 20 cm?",
+        "options": [
+          "25 minutes",
+          "30 minutes",
+          "35 minutes",
+          "40 minutes"
+        ],
+        "explanation": "Core Concept: Direct variation with cube of radius: T₂ / T₁ = (r₂ / r₁)³.\nStep-by-Step Solution: T₂ = 5 × (20 / 10)³ = 5 × 2³ = 5 × 8 = 40 minutes. The question asks for additional time: 40 − 5 = 35 minutes.\nOption Check: Option C (35 minutes) is correct; 40 minutes is the total time, not the additional time."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "mixture-and-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In an alloy, tin and copper are in the ratio 5 : 3. In a second alloy, tin and copper are in the ratio 3 : 1. How much quantity of the first alloy must be mixed with 20 kg of the second alloy to make a new alloy having tin and copper in the ratio 4 : 2?",
+        "options": [
+          "10 kg",
+          "30 kg",
+          "40 kg",
+          "60 kg"
+        ],
+        "explanation": "Core Concept: Apply the rule of alligation using the fraction of tin in each alloy.\nStep-by-Step Solution: Tin fraction in Alloy 1 = 5/8, Alloy 2 = 3/4, Target = 4/6 = 2/3. Ratio (Alloy 1 : Alloy 2) = (3/4 − 2/3) : (2/3 − 5/8) = (1/12) : (1/24) = 2 : 1. Since 1 part = 20 kg, 2 parts = 40 kg.\nOption Check: Option C (40 kg) is exact; 10, 30, and 60 kg do not produce a 2:1 tin-to-copper ratio."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A train covers a certain distance in 4 hours. If its speed is reduced by 20 km/h, it takes 5 hours to cover the same distance. Find the original speed of the train.",
+        "options": [
+          "70 km/h",
+          "100 km/h",
+          "170 km/h",
+          "80 km/h"
+        ],
+        "explanation": "Core Concept: For equal distance, Speed × Time is constant (S₁T₁ = S₂T₂).\nStep-by-Step Solution: Let original speed be v km/h. Then 4v = 5(v − 20) → 4v = 5v − 100 → v = 100 km/h.\nOption Check: Option B (100 km/h) checks out: 100 × 4 = 400 km and 80 × 5 = 400 km."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following is the smallest?",
+        "options": [
+          "13/16",
+          "11/14",
+          "15/18",
+          "8/11"
+        ],
+        "explanation": "Core Concept: For proper fractions with the same difference between numerator and denominator (here 3), the fraction with the smallest numerator is the smallest.\nStep-by-Step Solution: All four fractions have (denominator − numerator) = 3: 13/16 = 0.8125, 11/14 ≈ 0.7857, 15/18 ≈ 0.8333, and 8/11 ≈ 0.7273. Clearly, 8/11 is the smallest.\nOption Check: Option D (8/11) is correct; all other fractions exceed 0.78."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The difference between the squares of two consecutive odd numbers is 80. What is the sum of those two numbers?",
+        "options": [
+          "36",
+          "38",
+          "40",
+          "44"
+        ],
+        "explanation": "Core Concept: Use the identity a² − b² = (a − b)(a + b), where a − b = 2 for consecutive odd numbers.\nStep-by-Step Solution: Since (a − b) = 2 and a² − b² = 80, we get 2(a + b) = 80 → a + b = 40 (the numbers are 19 and 21).\nOption Check: Option C (40) is exact; 21² − 19² = 441 − 361 = 80."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "How many prime numbers lie between 70 and 80?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        "explanation": "Core Concept: A prime number has exactly two distinct positive divisors: 1 and itself.\nStep-by-Step Solution: Testing odd numbers between 70 and 80: 71 (prime), 73 (prime), 75 (÷5), 77 (÷7), 79 (prime). Thus there are 3 prime numbers: 71, 73, and 79.\nOption Check: Option A (3) is exact; 77 = 7 × 11 is often miscounted as prime."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "1 + 4 + 7 + 10 + ...... + 100 = ?",
+        "options": [
+          "1770",
+          "1717",
+          "1777",
+          "1177"
+        ],
+        "explanation": "Core Concept: Sum of an Arithmetic Progression: Sₙ = (n / 2) × (a + l), where n = (l − a)/d + 1.\nStep-by-Step Solution: Here a = 1, d = 3, l = 100. Number of terms n = (100 − 1)/3 + 1 = 33 + 1 = 34. Sum = (34 / 2) × (1 + 100) = 17 × 101 = 1717.\nOption Check: Option B (1717) is exact; 1770, 1777, and 1177 are close distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The length and breadth of a rectangle are 3 cm and 4 cm respectively. What is the diagonal (in cm) of the rectangle?",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "8"
+        ],
+        "explanation": "Core Concept: Diagonal of a rectangle d = √(l² + b²).\nStep-by-Step Solution: d = √(3² + 4²) = √(9 + 16) = √25 = 5 cm.\nOption Check: Option B (5) is exact (standard 3-4-5 Pythagorean triple)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The length and breadth of a rectangle are 15 cm and 20 cm respectively. What is the diagonal (in cm) of the rectangle?",
+        "options": [
+          "25",
+          "30",
+          "35",
+          "50"
+        ],
+        "explanation": "Core Concept: Diagonal of a rectangle d = √(l² + b²).\nStep-by-Step Solution: d = √(15² + 20²) = √(225 + 400) = √625 = 25 cm (5× multiple of the 3-4-5 triple).\nOption Check: Option A (25) is exact; 35 is the sum l + b."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The perimeter of a rectangle is 24 cm. The length of the rectangle is 5 cm. What is the breadth (in cm) of the rectangle?",
+        "options": [
+          "7",
+          "4",
+          "6",
+          "9"
+        ],
+        "explanation": "Core Concept: Perimeter of a rectangle P = 2(l + b).\nStep-by-Step Solution: 2(5 + b) = 24 → 5 + b = 12 → b = 12 − 5 = 7 cm.\nOption Check: Option A (7) checks out: 2(5 + 7) = 24 cm."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "2 + 4 + 6 + 8 + ...... + 496 = ?",
+        "options": [
+          "61752",
+          "61652",
+          "61052",
+          "66752"
+        ],
+        "explanation": "Core Concept: Sum of first n even natural numbers = n(n + 1).\nStep-by-Step Solution: Here the last even number is 2n = 496, so n = 248. Sum = 248 × 249 = 248 × (250 − 1) = 62000 − 248 = 61752.\nOption Check: Option A (61752) is exact; the other options differ in the hundreds or thousands digit."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a match, the average runs scored by 7 players is 60. The runs scored by the first 6 players are 125, 50, 18, 36, 40 and 42 respectively. How many players scored fewer runs than the 7th player?",
+        "options": [
+          "4",
+          "5",
+          "1",
+          "3"
+        ],
+        "explanation": "Core Concept: Total runs = Average × Number of players.\nStep-by-Step Solution: Total runs of 7 players = 7 × 60 = 420. Sum of first 6 players = 125 + 50 + 18 + 36 + 40 + 42 = 311. Runs scored by 7th player = 420 − 311 = 109. Players scoring less than 109 are: 50, 18, 36, 40, and 42 (5 players).\nOption Check: Option B (5) is exact; only the player with 125 runs scored more."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "There are a total of 30 blue and red caps. The average price of blue caps is ₹70. The average price of red caps is ₹50. The average price of all caps is ₹60. What is the number of red caps?",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "13"
+        ],
+        "explanation": "Core Concept: Use alligation (weighted average) to find the ratio of blue to red caps.\nStep-by-Step Solution: Ratio (Blue : Red) = (60 − 50) : (70 − 60) = 10 : 10 = 1 : 1. Out of 30 total caps, red caps = 30 / 2 = 15.\nOption Check: Option B (15) is exact; 15 × 70 + 15 × 50 = 1800 = 30 × 60."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the value of 40 percent of 350 + 20 percent of 600?",
+        "options": [
+          "190",
+          "260",
+          "240",
+          "180"
+        ],
+        "explanation": "Core Concept: x% of y = (x / 100) × y.\nStep-by-Step Solution: 40% of 350 = (40 × 350) / 100 = 140. 20% of 600 = (20 × 600) / 100 = 120. Sum = 140 + 120 = 260.\nOption Check: Option B (260) is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The selling price of an article is ₹4400. If the profit is ₹400, what is the profit percentage?",
+        "options": [
+          "12 percent",
+          "10 percent",
+          "15 percent",
+          "20 percent"
+        ],
+        "explanation": "Core Concept: Cost Price = SP − Profit, and Profit% = (Profit / CP) × 100.\nStep-by-Step Solution: CP = 4400 − 400 = ₹4000. Profit% = (400 / 4000) × 100 = 10%.\nOption Check: Option B (10 percent) is exact; calculating on SP instead of CP is a common trap."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "15 men can complete a work in 40 days. How many men can complete (1/2) of the same work in 20 days?",
+        "options": [
+          "15",
+          "14",
+          "12",
+          "10"
+        ],
+        "explanation": "Core Concept: Use the MDH chain rule: (M₁ × D₁) / W₁ = (M₂ × D₂) / W₂.\nStep-by-Step Solution: (15 × 40) / 1 = (M₂ × 20) / (1/2) → 600 = 40 M₂ → M₂ = 15 men.\nOption Check: Option A (15) is exact: half the work in half the days requires the same number of men."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "M and R together can do a work in 8 days. R and P together can do the same work in 6 days. P and M together can do the same work in 12 days. Working together, what fraction of the work can they complete in 3 days?",
+        "options": [
+          "7/16",
+          "9/16",
+          "11/16",
+          "13/16"
+        ],
+        "explanation": "Core Concept: Find combined daily efficiency using LCM of days and dividing the pairwise sum by 2.\nStep-by-Step Solution: Let total work = LCM(8, 6, 12) = 24 units. Daily rates: (M + R) = 3, (R + P) = 4, (P + M) = 2. Adding gives 2(M + R + P) = 9 → (M + R + P) = 4.5 units/day. Work done in 3 days = 3 × 4.5 = 13.5 units. Fraction = 13.5 / 24 = 27 / 48 = 9/16.\nOption Check: Option B (9/16) is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "There are a total of 360 students in a school. The ratio of boys to girls is 3 : 5 respectively. 30 more boys take admission in the school. What is the total number of boys in the school now?",
+        "options": [
+          "160",
+          "165",
+          "170",
+          "175"
+        ],
+        "explanation": "Core Concept: Split the total in the given ratio, then add the newly admitted boys.\nStep-by-Step Solution: Initial boys = (3 / (3 + 5)) × 360 = (3 / 8) × 360 = 135. After 30 more boys join, total boys = 135 + 30 = 165.\nOption Check: Option B (165) is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "From the alternatives given below, choose the correct meaning of the idiom 'a damp squib'.",
+        "options": [
+          "Someone or something that is pleasing and more than expected",
+          "Someone who has been dead after overexposure to water",
+          "Someone who has been sick after overexposure to water",
+          "Someone or something that disappoints or does not meet expectations"
+        ],
+        "explanation": "Core Concept: A 'squib' is a small firework; a damp one fails to explode properly.\nStep-by-Step Solution: Figuratively, 'a damp squib' refers to an event, person, or outcome that turns out to be disappointing or far less impressive than expected.\nOption Check: Option D matches the exact idiomatic meaning; Options B and C are literal water traps."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following is the closest synonym of \"compel\"?",
+        "options": [
+          "Invite",
+          "Force",
+          "Refuse",
+          "Encourage"
+        ],
+        "explanation": "Core Concept: 'Compel' means to oblige or drive someone to do something through pressure or necessity.\nStep-by-Step Solution: Among the choices, 'force' directly conveys obligation or coercion.\nOption Check: Option B (Force) is the closest synonym; Invite, Refuse, and Encourage differ in meaning."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "There are four underlined words in the sentence given below. One of them is misspelt. Choose the option with the misspelt word.\nGlobal health experts warned that the next pandemic could emerge from zoonotick diseases transmitted between animals and humans.",
+        "options": [
+          "experts",
+          "zoonotick",
+          "pandemic",
+          "transmitted"
+        ],
+        "explanation": "Core Concept: English adjectives ending in '-ic' do not take a trailing 'k'.\nStep-by-Step Solution: The correct spelling is 'zoonotic' (referring to diseases transmitted from animals to humans), not 'zoonotick'.\nOption Check: Option B (zoonotick) is misspelt; experts, pandemic, and transmitted are correctly spelt."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the misspelt word from the given options.",
+        "options": [
+          "Rambuntious",
+          "Reconciliation",
+          "Remuneration",
+          "Repercussion"
+        ],
+        "explanation": "Core Concept: Check silent/medial consonant clusters in standard English spellings.\nStep-by-Step Solution: The correct spelling is 'Rambunctious' (with a 'c' before 't'), meaning uncontrollably exuberant or boisterous.\nOption Check: Option A (Rambuntious) is misspelt; Reconciliation, Remuneration, and Repercussion are all correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the word that is the antonym of Persuade.",
+        "options": [
+          "Convince",
+          "Dissuade",
+          "Urge",
+          "Influence"
+        ],
+        "explanation": "Core Concept: 'Persuade' means to convince someone to take an action; its direct antonym uses the prefix 'dis-'.\nStep-by-Step Solution: 'Dissuade' means to persuade someone NOT to take a particular course of action.\nOption Check: Option B (Dissuade) is the exact antonym; Convince, Urge, and Influence are synonyms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the correct word to complete the sentence.\nThe farmer used a sharp tool to _______ the sheep.",
+        "options": [
+          "shear",
+          "sheer",
+          "seer",
+          "sear"
+        ],
+        "explanation": "Core Concept: Distinguish common English homophones by meaning.\nStep-by-Step Solution: 'Shear' means to cut off the wool of a sheep. 'Sheer' means pure/steep, 'seer' is a prophet, and 'sear' means to burn/scorch.\nOption Check: Option A (shear) fits the agricultural context accurately."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nA false, absurd or distorted representation of something.",
+        "options": [
+          "Travesty",
+          "Solipsism",
+          "Prevarication",
+          "Quiescence"
+        ],
+        "explanation": "Core Concept: Match the exact definition to high-frequency English vocabulary.\nStep-by-Step Solution: A 'travesty' is a false, absurd, or distorted representation of something. Solipsism is extreme self-centeredness, prevarication is evasive speech, and quiescence is stillness.\nOption Check: Option A (Travesty) is exact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice?\nThe students are decorating the auditorium for the function.",
+        "options": [
+          "The auditorium is decorating by the students for the function.",
+          "The auditorium is been decorated by the students for the function.",
+          "The auditorium is being decorated by the students for the function.",
+          "The auditorium is decorated by the students for the function."
+        ],
+        "explanation": "Core Concept: Present Continuous Active (is/am/are + V-ing) converts to Passive as (is/am/are + being + V₃).\nStep-by-Step Solution: Object 'The auditorium' becomes subject; 'are decorating' becomes 'is being decorated' → 'The auditorium is being decorated by the students for the function.'\nOption Check: Option C follows the exact passive tense rule; A, B, and D use incorrect verb forms."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice?\nShe has visited almost every museum in the city.",
+        "options": [
+          "Almost every museum in the city has been visited by her.",
+          "Almost every museum in the city is visited by her.",
+          "Almost every museum in the city will be visited by her.",
+          "Almost every museum in the city had been visited by her."
+        ],
+        "explanation": "Core Concept: Present Perfect Active (has/have + V₃) converts to Passive as (has/have + been + V₃).\nStep-by-Step Solution: 'Almost every museum in the city' (singular) + 'has been visited' + 'by her'.\nOption Check: Option A preserves the present perfect tense accurately; B, C, and D shift the tense."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. In case Options A, B and C are not found suitable, choose Option D: \"No Improvement Required.\"\nThe memorandum of understanding was signed [with a view of promoting bilateral trade relations between] the two countries.",
+        "options": [
+          "with a view for promoting bilateral trade relations between",
+          "with a view to promoting bilateral trade relations between",
+          "with a view towards promoting bilateral trade relation among",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: The fixed idiomatic expression is 'with a view to + gerund (V-ing)'.\nStep-by-Step Solution: 'With a view of promoting' is unidiomatic; it must be 'with a view to promoting', and 'between' is correct for two countries.\nOption Check: Option B is grammatically accurate; Option C wrongly uses 'among' for two countries."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence.\nHariharan was terrified _______ the roaring of a tiger just in front of his room.",
+        "options": [
+          "by",
+          "at",
+          "in",
+          "on"
+        ],
+        "explanation": "Core Concept: In passive participial constructions indicating the cause of fear, 'terrified by' introduces the agent/cause.\nStep-by-Step Solution: 'The roaring of a tiger' is the direct cause/agent causing terror, so 'terrified by' is the appropriate preposition.\nOption Check: Option A (by) fits naturally; at, in, and on do not pair with 'terrified' here."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the first and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are jumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and coherence of the paragraph intact. Choose the correct alternative that best describes the sequence.\nS1. The Snow covered up the grass with her great white cloak, and the Frost painted all the trees silver.\nA. So, the Hail came.\nB. \"This is a delightful spot,\" he said, \"we must ask the Hail on a visit.\"\nC. He was wrapped in furs, and he roared all day about the garden, and blew the chimney pots down.\nD. Then they invited the North Wind to stay with them, and he came.\nS2. Every day for three hours he rattled on the roof of the castle till he broke most of the slates, and then he ran round and round the garden as fast as he could go.",
+        "options": [
+          "DBCA",
+          "CABD",
+          "ABCD",
+          "DCBA"
+        ],
+        "explanation": "Core Concept: Follow pronoun antecedents and narrative chronology from S1 to S2.\nStep-by-Step Solution: 'They' in D refers to Snow and Frost in S1 (introducing the North Wind). C describes the North Wind ('He was wrapped in furs...'). B quotes the North Wind inviting the Hail. A ('So, the Hail came') leads directly into S2 describing the Hail rattling on the roof. Sequence: D-C-B-A.\nOption Check: Option D (DCBA) creates a seamless story flow."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the first and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are jumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and coherence of the paragraph intact. Choose the correct alternative that best describes the sequence.\nS1. Semyon's regiment had once been on the firing line.\nA. Thrice daily Semyon carried a steaming samovar and his officer's meals from the camp kitchen to the ravine.\nB. For a whole week there had been skirmishing with the Turks, with only a deep ravine separating the two hostile armies, and from morn till eve there had been a steady crossfire.\nC. The bullets hummed about him and rattled viciously against the rocks.\nD. Semyon was terrified and cried sometimes, but still he kept right on.\nS2. The officers were pleased with him because he always had hot tea ready for them.",
+        "options": [
+          "BACD",
+          "ACBD",
+          "DCBA",
+          "CBDA"
+        ],
+        "explanation": "Core Concept: Establish setting first, then the character's action, danger, and perseverance.\nStep-by-Step Solution: B sets the battlefield scene (introducing 'a deep ravine'). A refers back to 'the ravine' where Semyon carried meals. C describes bullets humming around him during this task. D shows his fear yet determination, leading smoothly into S2 (the officers being pleased). Sequence: B-A-C-D.\nOption Check: Option A (BACD) is the only coherent order."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. If you feel Options A, B, or C do not improve the sentence, then choose Option D: \"No improvement required.\"\nNeither the manager nor his assistants [was able to attend the conference], which was disappointing for the entire team.",
+        "options": [
+          "is able to attend the conference",
+          "was able to attended the conference",
+          "were able to attend the conference",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: With 'Neither...nor', the verb agrees with the nearer subject (rule of proximity).\nStep-by-Step Solution: The nearer subject 'his assistants' is plural, and the sentence is in past tense ('was disappointing'), so the verb must be plural past 'were able to attend the conference'.\nOption Check: Option C is grammatically correct; A is singular present and B has 'to attended'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. If you feel Options A, B, or C do not improve the sentence, then choose Option D: \"No improvement required.\"\n[Irregardless of the heavy rain and the muddy trails], they pressed on towards the summit, determined to finish the hike.",
+        "options": [
+          "Irregardless of the heavy reins and the muddy trains",
+          "Regardless of the heavy rain and the muddy trails",
+          "Regardless of the heavenly rains and the mighty trails",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: 'Irregardless' is non-standard (double negative); standard English uses 'Regardless'.\nStep-by-Step Solution: Replacing 'Irregardless' with 'Regardless' while keeping 'heavy rain and the muddy trails' intact yields the correct standard phrase.\nOption Check: Option B is accurate; Options A and C distort the nouns ('reins/trains', 'heavenly/mighty')."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the following passage carefully and answer the questions based on the passage:\nSociological criticism enjoyed much popularity in the 20th century. It regards a literary work as a product of the social factors and ideologies prevailing at a given time. Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu. It inspects literary work in the context of the social and historical conditions of its author. It means that all Literary works are products of the times in which they are written.\nA work of art is examined in its social context, and its social effects are also studied.\nKarl Marx also sees the value of literature in promoting social and economic revolution. He argued that people's thinking and behavior in any society are determined by basic economic factors. He believed those groups of people who owned and controlled major industries, the capitalists, could exploit the rest of the working class. Literature, through its revolutionary nature, can affirm better changes that include the overthrow of the dominant capitalist ideology and the loss of power by those with money and privilege.\nAs literature is not created in a vacuum, the relation between the author and society is always at play. This relation includes three basic factors: first, the author's social status; second, the social content of a work (the values presented); and lastly, the role of the audience in shaping the literature.\nWhat does sociological criticism primarily focus on?",
+        "options": [
+          "Literary work as a product of social factors",
+          "Literary work as an isolated artistic creation",
+          "Literary work as an isolated artistic creation",
+          "Literary work as a purely linguistic structure"
+        ],
+        "explanation": "Core Concept: Direct factual comprehension from the opening lines of the passage.\nStep-by-Step Solution: The second sentence explicitly states: 'It regards a literary work as a product of the social factors and ideologies prevailing at a given time.'\nOption Check: Option A matches verbatim; Options B, C, and D contradict the passage."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the following passage carefully and answer the questions based on the passage:\nSociological criticism enjoyed much popularity in the 20th century. It regards a literary work as a product of the social factors and ideologies prevailing at a given time. Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu. It inspects literary work in the context of the social and historical conditions of its author. It means that all Literary works are products of the times in which they are written.\nA work of art is examined in its social context, and its social effects are also studied.\nKarl Marx also sees the value of literature in promoting social and economic revolution. He argued that people's thinking and behavior in any society are determined by basic economic factors. He believed those groups of people who owned and controlled major industries, the capitalists, could exploit the rest of the working class. Literature, through its revolutionary nature, can affirm better changes that include the overthrow of the dominant capitalist ideology and the loss of power by those with money and privilege.\nAs literature is not created in a vacuum, the relation between the author and society is always at play. This relation includes three basic factors: first, the author's social status; second, the social content of a work (the values presented); and lastly, the role of the audience in shaping the literature.\nWho proposed that literature is influenced by \"moment, race, and milieu\"?",
+        "options": [
+          "Karl Marx",
+          "Hippolyte Adolphe Taine",
+          "Friedrich Engels",
+          "Matthew Arnold"
+        ],
+        "explanation": "Core Concept: Locate the attributed thinker in the first paragraph.\nStep-by-Step Solution: The passage states: 'Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu.'\nOption Check: Option B (Hippolyte Adolphe Taine) is directly stated in the text."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the following passage carefully and answer the questions based on the passage:\nSociological criticism enjoyed much popularity in the 20th century. It regards a literary work as a product of the social factors and ideologies prevailing at a given time. Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu. It inspects literary work in the context of the social and historical conditions of its author. It means that all Literary works are products of the times in which they are written.\nA work of art is examined in its social context, and its social effects are also studied.\nKarl Marx also sees the value of literature in promoting social and economic revolution. He argued that people's thinking and behavior in any society are determined by basic economic factors. He believed those groups of people who owned and controlled major industries, the capitalists, could exploit the rest of the working class. Literature, through its revolutionary nature, can affirm better changes that include the overthrow of the dominant capitalist ideology and the loss of power by those with money and privilege.\nAs literature is not created in a vacuum, the relation between the author and society is always at play. This relation includes three basic factors: first, the author's social status; second, the social content of a work (the values presented); and lastly, the role of the audience in shaping the literature.\nAccording to Karl Marx, what role can literature play in society?",
+        "options": [
+          "Reinforcing capitalist ideology",
+          "Eliminating all forms of art",
+          "Promoting social and economic revolution",
+          "Ignoring class struggles"
+        ],
+        "explanation": "Core Concept: Identify Karl Marx's view stated in the third paragraph.\nStep-by-Step Solution: The passage states: 'Karl Marx also sees the value of literature in promoting social and economic revolution.'\nOption Check: Option C matches verbatim; Options A, B, and D contradict Marx's view in the passage."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the following passage carefully and answer the questions based on the passage:\nSociological criticism enjoyed much popularity in the 20th century. It regards a literary work as a product of the social factors and ideologies prevailing at a given time. Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu. It inspects literary work in the context of the social and historical conditions of its author. It means that all Literary works are products of the times in which they are written.\nA work of art is examined in its social context, and its social effects are also studied.\nKarl Marx also sees the value of literature in promoting social and economic revolution. He argued that people's thinking and behavior in any society are determined by basic economic factors. He believed those groups of people who owned and controlled major industries, the capitalists, could exploit the rest of the working class. Literature, through its revolutionary nature, can affirm better changes that include the overthrow of the dominant capitalist ideology and the loss of power by those with money and privilege.\nAs literature is not created in a vacuum, the relation between the author and society is always at play. This relation includes three basic factors: first, the author's social status; second, the social content of a work (the values presented); and lastly, the role of the audience in shaping the literature.\nWhich of the following is NOT one of the three basic factors in the author-society relationship?",
+        "options": [
+          "Author's social status",
+          "Social content of the work",
+          "Role of the audience",
+          "Author's psychological health"
+        ],
+        "explanation": "Core Concept: Check the explicit list of three factors in the final sentence.\nStep-by-Step Solution: The passage lists: (1) the author's social status, (2) the social content of a work, and (3) the role of the audience. 'Author's psychological health' is not mentioned.\nOption Check: Option D is the correct 'NOT' choice."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-19-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "reading-comprehension",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-19",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Read the following passage carefully and answer the questions based on the passage:\nSociological criticism enjoyed much popularity in the 20th century. It regards a literary work as a product of the social factors and ideologies prevailing at a given time. Hippolyte Adolphe Taine, a French thinker, pronounced that literature is extremely influenced by the moment, the race, and the milieu. It inspects literary work in the context of the social and historical conditions of its author. It means that all Literary works are products of the times in which they are written.\nA work of art is examined in its social context, and its social effects are also studied.\nKarl Marx also sees the value of literature in promoting social and economic revolution. He argued that people's thinking and behavior in any society are determined by basic economic factors. He believed those groups of people who owned and controlled major industries, the capitalists, could exploit the rest of the working class. Literature, through its revolutionary nature, can affirm better changes that include the overthrow of the dominant capitalist ideology and the loss of power by those with money and privilege.\nAs literature is not created in a vacuum, the relation between the author and society is always at play. This relation includes three basic factors: first, the author's social status; second, the social content of a work (the values presented); and lastly, the role of the audience in shaping the literature.\nWhy does sociological criticism argue that literature is not created in a vacuum?",
+        "options": [
+          "Literature is independent of social influence",
+          "Literature is shaped by social and historical conditions",
+          "Literature ignores cultural and economic factors",
+          "Literature exists only for aesthetic pleasure"
+        ],
+        "explanation": "Core Concept: Synthesize the central thesis linking the first and final paragraphs.\nStep-by-Step Solution: The passage states that all literary works are products of the social and historical conditions of their times and that the relation between author and society is always at play.\nOption Check: Option B accurately reflects this thesis; Options A, C, and D contradict it."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

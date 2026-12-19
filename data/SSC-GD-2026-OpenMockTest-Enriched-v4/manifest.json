@@ -1,0 +1,2945 @@
+{
+  "dataset": "SSC-GD-2026-OpenMockTest-Enriched-v4-FINAL",
+  "version": "v4-FINAL",
+  "exam_slug": "ssc-gd-2026",
+  "generated_at": "2026-12-19T09:02:21Z",
+  "image_format": "webp",
+  "summary": {
+    "total_shifts": 59,
+    "total_json_files": 118,
+    "total_questions": 8360,
+    "english": {
+      "papers": 59,
+      "full_80q_papers": 12,
+      "pure_60q_papers": 47,
+      "questions": 3780,
+      "difficulty_counts": {
+        "medium": 1567,
+        "easy": 1626,
+        "hard": 587
+      },
+      "section_counts": {
+        "A": 1180,
+        "B": 1180,
+        "C": 1180,
+        "D": 240
+      }
+    },
+    "hindi": {
+      "papers": 59,
+      "full_80q_papers": 52,
+      "pure_60q_papers": 7,
+      "questions": 4580,
+      "difficulty_counts": {
+        "medium": 1696,
+        "easy": 2349,
+        "hard": 535
+      },
+      "section_counts": {
+        "A": 1180,
+        "B": 1180,
+        "C": 1180,
+        "D": 1040
+      }
+    },
+    "total_images": 186,
+    "total_canonical_chapters": 68
+  },
+  "sections": [
+    {
+      "section_code": "A",
+      "name_en": "General Intelligence & Reasoning",
+      "name_hi": "सामान्य बुद्धिमत्ता और तर्कशक्ति",
+      "questions_per_shift": 20
+    },
+    {
+      "section_code": "B",
+      "name_en": "General Knowledge & General Awareness",
+      "name_hi": "सामान्य ज्ञान और सामान्य जागरूकता",
+      "questions_per_shift": 20
+    },
+    {
+      "section_code": "C",
+      "name_en": "Elementary Mathematics",
+      "name_hi": "प्रारंभिक गणित",
+      "questions_per_shift": 20
+    },
+    {
+      "section_code": "D",
+      "name_en": "English / Hindi",
+      "name_hi": "अंग्रेज़ी / हिंदी",
+      "questions_per_shift": 20,
+      "variants": [
+        "english",
+        "hindi"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_slug": "active-and-passive-voice",
+      "name_en": "Active & Passive Voice",
+      "name_hi": "कर्तृवाच्य और कर्मवाच्य (Active/Passive)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 22,
+      "hindi_questions": 0,
+      "total_questions": 22
+    },
+    {
+      "chapter_slug": "algebra",
+      "name_en": "Algebra",
+      "name_hi": "बीजगणित",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 35,
+      "hindi_questions": 35,
+      "total_questions": 70
+    },
+    {
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "name_en": "Alphabetical Order & Word Formation",
+      "name_hi": "वर्णमाला क्रम और शब्द निर्माण",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 45,
+      "hindi_questions": 45,
+      "total_questions": 90
+    },
+    {
+      "chapter_slug": "alphanumeric-series",
+      "name_en": "Alphanumeric Series",
+      "name_hi": "अक्षरांकीय श्रृंखला",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 91,
+      "hindi_questions": 91,
+      "total_questions": 182
+    },
+    {
+      "chapter_slug": "analogy",
+      "name_en": "Analogy",
+      "name_hi": "सादृश्यता",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 278,
+      "hindi_questions": 278,
+      "total_questions": 556
+    },
+    {
+      "chapter_slug": "ancient-indian-history",
+      "name_en": "Ancient Indian History",
+      "name_hi": "प्राचीन भारतीय इतिहास",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 30,
+      "hindi_questions": 30,
+      "total_questions": 60
+    },
+    {
+      "chapter_slug": "antonyms",
+      "name_en": "Antonyms",
+      "name_hi": "विलोम शब्द (Antonyms)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 15,
+      "hindi_questions": 0,
+      "total_questions": 15
+    },
+    {
+      "chapter_slug": "art-culture-and-festivals",
+      "name_en": "Art, Culture & Festivals",
+      "name_hi": "कला, संस्कृति और त्योहार",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 267,
+      "hindi_questions": 267,
+      "total_questions": 534
+    },
+    {
+      "chapter_slug": "biology",
+      "name_en": "Biology",
+      "name_hi": "जीव विज्ञान",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 54,
+      "hindi_questions": 54,
+      "total_questions": 108
+    },
+    {
+      "chapter_slug": "blood-relations",
+      "name_en": "Blood Relations",
+      "name_hi": "रक्त संबंध",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 4,
+      "hindi_questions": 4,
+      "total_questions": 8
+    },
+    {
+      "chapter_slug": "calendar-and-clock",
+      "name_en": "Calendar & Clock",
+      "name_hi": "कैलेंडर और घड़ी",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 117,
+      "hindi_questions": 117,
+      "total_questions": 234
+    },
+    {
+      "chapter_slug": "chemistry",
+      "name_en": "Chemistry",
+      "name_hi": "रसायन विज्ञान",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 12,
+      "hindi_questions": 12,
+      "total_questions": 24
+    },
+    {
+      "chapter_slug": "cloze-test",
+      "name_en": "Cloze Test",
+      "name_hi": "क्लोज़ टेस्ट (Cloze Test)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 35,
+      "hindi_questions": 0,
+      "total_questions": 35
+    },
+    {
+      "chapter_slug": "coding-decoding",
+      "name_en": "Coding-Decoding",
+      "name_hi": "कोडिंग-डिकोडिंग",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 69,
+      "hindi_questions": 69,
+      "total_questions": 138
+    },
+    {
+      "chapter_slug": "current-affairs-and-awards",
+      "name_en": "Current Affairs & Awards",
+      "name_hi": "समसामयिकी और पुरस्कार",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 9,
+      "hindi_questions": 9,
+      "total_questions": 18
+    },
+    {
+      "chapter_slug": "discount",
+      "name_en": "Discount",
+      "name_hi": "बट्टा (छूट)",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 56,
+      "hindi_questions": 56,
+      "total_questions": 112
+    },
+    {
+      "chapter_slug": "environment-and-ecology",
+      "name_en": "Environment & Ecology",
+      "name_hi": "पर्यावरण और पारिस्थितिकी",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 35,
+      "hindi_questions": 35,
+      "total_questions": 70
+    },
+    {
+      "chapter_slug": "error-spotting",
+      "name_en": "Error Spotting",
+      "name_hi": "त्रुटि पहचान (Error Spotting)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 8,
+      "hindi_questions": 0,
+      "total_questions": 8
+    },
+    {
+      "chapter_slug": "figure-analogy",
+      "name_en": "Figure Analogy",
+      "name_hi": "आकृति सादृश्यता",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 80,
+      "hindi_questions": 80,
+      "total_questions": 160
+    },
+    {
+      "chapter_slug": "figure-series",
+      "name_en": "Figure Series",
+      "name_hi": "आकृति श्रृंखला",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 100,
+      "hindi_questions": 100,
+      "total_questions": 200
+    },
+    {
+      "chapter_slug": "fill-in-the-blanks",
+      "name_en": "Fill in the Blanks",
+      "name_hi": "रिक्त स्थान पूर्ति (Fill in the Blanks)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 23,
+      "hindi_questions": 0,
+      "total_questions": 23
+    },
+    {
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "name_en": "Hindi Comprehension & Cloze",
+      "name_hi": "गद्यांश और रिक्त स्थान",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 260,
+      "total_questions": 260
+    },
+    {
+      "chapter_slug": "government-schemes-and-census",
+      "name_en": "Government Schemes & Census",
+      "name_hi": "सरकारी योजनाएँ और जनगणना",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 69,
+      "hindi_questions": 69,
+      "total_questions": 138
+    },
+    {
+      "chapter_slug": "hindi-vyakaran-aur-viram-chinh",
+      "name_en": "Hindi Grammar & Punctuation",
+      "name_hi": "हिंदी व्याकरण और विराम चिह्न",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 30,
+      "total_questions": 30
+    },
+    {
+      "chapter_slug": "idioms-and-phrases",
+      "name_en": "Idioms & Phrases",
+      "name_hi": "मुहावरे और वाक्यांश (Idioms & Phrases)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 18,
+      "hindi_questions": 0,
+      "total_questions": 18
+    },
+    {
+      "chapter_slug": "indian-economy",
+      "name_en": "Indian Economy",
+      "name_hi": "भारतीय अर्थव्यवस्था",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 107,
+      "hindi_questions": 107,
+      "total_questions": 214
+    },
+    {
+      "chapter_slug": "indian-geography",
+      "name_en": "Indian Geography",
+      "name_hi": "भारतीय भूगोल",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 95,
+      "hindi_questions": 95,
+      "total_questions": 190
+    },
+    {
+      "chapter_slug": "indian-polity-and-constitution",
+      "name_en": "Indian Polity & Constitution",
+      "name_hi": "भारतीय राजव्यवस्था और संविधान",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 103,
+      "hindi_questions": 103,
+      "total_questions": 206
+    },
+    {
+      "chapter_slug": "lcm-and-hcf",
+      "name_en": "LCM & HCF",
+      "name_hi": "लघुत्तम और महत्तम समापवर्त्य",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 94,
+      "hindi_questions": 94,
+      "total_questions": 188
+    },
+    {
+      "chapter_slug": "letter-series",
+      "name_en": "Letter Series",
+      "name_hi": "अक्षर श्रृंखला",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 120,
+      "hindi_questions": 120,
+      "total_questions": 240
+    },
+    {
+      "chapter_slug": "mathematical-operations",
+      "name_en": "Mathematical Operations",
+      "name_hi": "गणितीय संक्रियाएँ",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 41,
+      "hindi_questions": 41,
+      "total_questions": 82
+    },
+    {
+      "chapter_slug": "medieval-indian-history",
+      "name_en": "Medieval Indian History",
+      "name_hi": "मध्यकालीन भारतीय इतिहास",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 27,
+      "hindi_questions": 27,
+      "total_questions": 54
+    },
+    {
+      "chapter_slug": "mensuration",
+      "name_en": "Mensuration",
+      "name_hi": "क्षेत्रमिति",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 4,
+      "hindi_questions": 4,
+      "total_questions": 8
+    },
+    {
+      "chapter_slug": "mirror-and-water-image",
+      "name_en": "Mirror & Water Image",
+      "name_hi": "दर्पण और जल प्रतिबिंब",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 1,
+      "hindi_questions": 1,
+      "total_questions": 2
+    },
+    {
+      "chapter_slug": "mixture-and-alligation",
+      "name_en": "Mixture & Alligation",
+      "name_hi": "मिश्रण और पृथ्थीकरण",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 7,
+      "hindi_questions": 7,
+      "total_questions": 14
+    },
+    {
+      "chapter_slug": "modern-indian-history",
+      "name_en": "Modern Indian History",
+      "name_hi": "आधुनिक भारतीय इतिहास",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 57,
+      "hindi_questions": 57,
+      "total_questions": 114
+    },
+    {
+      "chapter_slug": "number-series",
+      "name_en": "Number Series",
+      "name_hi": "संख्या श्रृंखला",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 114,
+      "hindi_questions": 114,
+      "total_questions": 228
+    },
+    {
+      "chapter_slug": "number-system",
+      "name_en": "Number System",
+      "name_hi": "संख्या पद्धति",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 100,
+      "hindi_questions": 100,
+      "total_questions": 200
+    },
+    {
+      "chapter_slug": "one-word-substitution",
+      "name_en": "One Word Substitution",
+      "name_hi": "अनेक शब्दों के लिए एक शब्द (English)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 18,
+      "hindi_questions": 0,
+      "total_questions": 18
+    },
+    {
+      "chapter_slug": "order-and-ranking",
+      "name_en": "Order & Ranking",
+      "name_hi": "क्रम और रैंकिंग",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 32,
+      "hindi_questions": 32,
+      "total_questions": 64
+    },
+    {
+      "chapter_slug": "para-jumbles",
+      "name_en": "Para Jumbles",
+      "name_hi": "वाक्य पुनर्व्यवस्था (Para Jumbles)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 14,
+      "hindi_questions": 0,
+      "total_questions": 14
+    },
+    {
+      "chapter_slug": "paribhashik-aur-prashasanik-shabdavali",
+      "name_en": "Technical & Administrative Vocabulary",
+      "name_hi": "पारिभाषिक और प्रशासनिक शब्दावली",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 249,
+      "total_questions": 249
+    },
+    {
+      "chapter_slug": "paryayvachi-shabd",
+      "name_en": "Hindi Synonyms (Paryayvachi)",
+      "name_hi": "पर्यायवाची शब्द",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 24,
+      "total_questions": 24
+    },
+    {
+      "chapter_slug": "percentage",
+      "name_en": "Percentage",
+      "name_hi": "प्रतिशतता",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 90,
+      "hindi_questions": 90,
+      "total_questions": 180
+    },
+    {
+      "chapter_slug": "physics",
+      "name_en": "Physics",
+      "name_hi": "भौतिक विज्ञान",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 63,
+      "hindi_questions": 63,
+      "total_questions": 126
+    },
+    {
+      "chapter_slug": "pipes-and-cisterns",
+      "name_en": "Pipes & Cisterns",
+      "name_hi": "नल और टंकी",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 11,
+      "hindi_questions": 11,
+      "total_questions": 22
+    },
+    {
+      "chapter_slug": "profit-and-loss",
+      "name_en": "Profit & Loss",
+      "name_hi": "लाभ और हानि",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 120,
+      "hindi_questions": 120,
+      "total_questions": 240
+    },
+    {
+      "chapter_slug": "ratio-and-proportion",
+      "name_en": "Ratio & Proportion",
+      "name_hi": "अनुपात और समानुपात",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 215,
+      "hindi_questions": 215,
+      "total_questions": 430
+    },
+    {
+      "chapter_slug": "reading-comprehension",
+      "name_en": "Reading Comprehension",
+      "name_hi": "अपठित गद्यांश (Reading Comprehension)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 25,
+      "hindi_questions": 0,
+      "total_questions": 25
+    },
+    {
+      "chapter_slug": "sandhi-upsarg-pratyay",
+      "name_en": "Sandhi, Upsarg & Pratyay",
+      "name_hi": "संधि, उपसर्ग और प्रत्यय",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 19,
+      "total_questions": 19
+    },
+    {
+      "chapter_slug": "science-and-technology",
+      "name_en": "Science & Technology",
+      "name_hi": "विज्ञान और प्रौद्योगिकी",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 48,
+      "hindi_questions": 48,
+      "total_questions": 96
+    },
+    {
+      "chapter_slug": "seating-arrangement",
+      "name_en": "Seating Arrangement",
+      "name_hi": "बैठक व्यवस्था",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 85,
+      "hindi_questions": 85,
+      "total_questions": 170
+    },
+    {
+      "chapter_slug": "sentence-improvement",
+      "name_en": "Sentence Improvement",
+      "name_hi": "वाक्य सुधार (Sentence Improvement)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 28,
+      "hindi_questions": 0,
+      "total_questions": 28
+    },
+    {
+      "chapter_slug": "shabd-arth-aur-bhandar",
+      "name_en": "Hindi Vocabulary & Word Meaning",
+      "name_hi": "शब्द अर्थ और शब्द भंडार",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 162,
+      "total_questions": 162
+    },
+    {
+      "chapter_slug": "simplification",
+      "name_en": "Simplification",
+      "name_hi": "सरलीकरण",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 241,
+      "hindi_questions": 241,
+      "total_questions": 482
+    },
+    {
+      "chapter_slug": "spelling-check",
+      "name_en": "Spelling Check",
+      "name_hi": "वर्तनी जाँच (Spelling Check)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 21,
+      "hindi_questions": 0,
+      "total_questions": 21
+    },
+    {
+      "chapter_slug": "sports",
+      "name_en": "Sports",
+      "name_hi": "खेलकूद",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 132,
+      "hindi_questions": 132,
+      "total_questions": 264
+    },
+    {
+      "chapter_slug": "static-gk-and-books",
+      "name_en": "Static GK & Books",
+      "name_hi": "स्टैटिक जीके और पुस्तकें",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 50,
+      "hindi_questions": 50,
+      "total_questions": 100
+    },
+    {
+      "chapter_slug": "syllogism",
+      "name_en": "Syllogism",
+      "name_hi": "न्याय निगमन",
+      "section_code": "A",
+      "part_d_variant": null,
+      "english_questions": 3,
+      "hindi_questions": 3,
+      "total_questions": 6
+    },
+    {
+      "chapter_slug": "synonyms",
+      "name_en": "Synonyms",
+      "name_hi": "समानार्थी शब्द (Synonyms)",
+      "section_code": "D",
+      "part_d_variant": "english",
+      "english_questions": 13,
+      "hindi_questions": 0,
+      "total_questions": 13
+    },
+    {
+      "chapter_slug": "tatsam-tadbhav-aur-shabd-bhed",
+      "name_en": "Tatsam, Tadbhav & Word Types",
+      "name_hi": "तत्सम, तद्भव और शब्द भेद",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 13,
+      "total_questions": 13
+    },
+    {
+      "chapter_slug": "time-and-work",
+      "name_en": "Time & Work",
+      "name_hi": "समय और कार्य",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 105,
+      "hindi_questions": 105,
+      "total_questions": 210
+    },
+    {
+      "chapter_slug": "time-speed-and-distance",
+      "name_en": "Time, Speed & Distance",
+      "name_hi": "समय, चाल और दूरी",
+      "section_code": "C",
+      "part_d_variant": null,
+      "english_questions": 102,
+      "hindi_questions": 102,
+      "total_questions": 204
+    },
+    {
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "name_en": "Hindi Sentence Correction",
+      "name_hi": "वाक्य शुद्धि और प्रतिस्थापन",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 112,
+      "total_questions": 112
+    },
+    {
+      "chapter_slug": "vakyansh-ke-liye-ek-shabd",
+      "name_en": "Hindi One Word Substitution",
+      "name_hi": "वाक्यांश के लिए एक शब्द",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 21,
+      "total_questions": 21
+    },
+    {
+      "chapter_slug": "vartani-shuddhi",
+      "name_en": "Hindi Spelling Correction",
+      "name_hi": "वर्तनी शुद्धि",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 125,
+      "total_questions": 125
+    },
+    {
+      "chapter_slug": "vilom-shabd",
+      "name_en": "Hindi Antonyms (Vilom)",
+      "name_hi": "विलोम शब्द",
+      "section_code": "D",
+      "part_d_variant": "hindi",
+      "english_questions": 0,
+      "hindi_questions": 25,
+      "total_questions": 25
+    },
+    {
+      "chapter_slug": "world-and-physical-geography",
+      "name_en": "World & Physical Geography",
+      "name_hi": "विश्व और भौतिक भूगोल",
+      "section_code": "B",
+      "part_d_variant": null,
+      "english_questions": 22,
+      "hindi_questions": 22,
+      "total_questions": 44
+    }
+  ],
+  "shifts": [
+    {
+      "shift_slug": "ssc-gd-2026-04-27-shift-2",
+      "exam_shift_date": "2026-04-27",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-27-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-04-27-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-27 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-27 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 23,
+          "medium": 30,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-27-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-04-27-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-27 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-27 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 37,
+          "medium": 36,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-28-shift-1",
+      "exam_shift_date": "2026-04-28",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-28-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-04-28-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-28 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-28 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 0,
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 25,
+          "hard": 5
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-28-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-04-28-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-28 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-28 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 0,
+        "difficulty_counts": {
+          "easy": 47,
+          "medium": 28,
+          "hard": 5
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-28-shift-3",
+      "exam_shift_date": "2026-04-28",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-28-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-04-28-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-28 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-28 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 18,
+          "medium": 31,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-28-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-04-28-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-28 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-28 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 38,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-29-shift-1",
+      "exam_shift_date": "2026-04-29",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-29-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 16,
+          "hard": 12
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-29-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 44,
+          "medium": 24,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-29-shift-2",
+      "exam_shift_date": "2026-04-29",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-29-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 33,
+          "medium": 39,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-29-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 27,
+          "medium": 26,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-29-shift-3",
+      "exam_shift_date": "2026-04-29",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-29-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 23,
+          "medium": 29,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-29-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-04-29-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-29 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 35,
+          "medium": 37,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-30-shift-1",
+      "exam_shift_date": "2026-04-30",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-30-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 20,
+          "medium": 30,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-30-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 33,
+          "medium": 37,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-30-shift-2",
+      "exam_shift_date": "2026-04-30",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-30-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 25,
+          "medium": 23,
+          "hard": 12
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-30-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 42,
+          "medium": 26,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-04-30-shift-3",
+      "exam_shift_date": "2026-04-30",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-04-30-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 40,
+          "medium": 30,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-04-30-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-04-30-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-04-30 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 21,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-04-shift-1",
+      "exam_shift_date": "2026-05-04",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-04-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 38,
+          "medium": 33,
+          "hard": 9
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-04-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 22,
+          "hard": 6
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-04-shift-2",
+      "exam_shift_date": "2026-05-04",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-04-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 25,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-04-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 43,
+          "medium": 30,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-04-shift-3",
+      "exam_shift_date": "2026-05-04",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-04-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 40,
+          "medium": 14,
+          "hard": 6
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-04-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-04-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-04 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 60,
+          "medium": 14,
+          "hard": 6
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-05-shift-1",
+      "exam_shift_date": "2026-05-05",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-05-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 0,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 24,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-05-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 0,
+        "difficulty_counts": {
+          "easy": 43,
+          "medium": 29,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-05-shift-2",
+      "exam_shift_date": "2026-05-05",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-05-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 44,
+          "medium": 27,
+          "hard": 9
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-05-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 17,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-05-shift-3",
+      "exam_shift_date": "2026-05-05",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-05-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 23,
+          "medium": 29,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-05-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-05-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-05 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-05 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 41,
+          "medium": 31,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-06-shift-1",
+      "exam_shift_date": "2026-05-06",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-06-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 34,
+          "medium": 19,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-06-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 53,
+          "medium": 20,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-06-shift-2",
+      "exam_shift_date": "2026-05-06",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-06-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 29,
+          "medium": 24,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-06-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 47,
+          "medium": 26,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-06-shift-3",
+      "exam_shift_date": "2026-05-06",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-06-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 26,
+          "hard": 4
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-06-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-06-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-06 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-06 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 44,
+          "medium": 32,
+          "hard": 4
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-07-shift-1",
+      "exam_shift_date": "2026-05-07",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-07-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 21,
+          "medium": 25,
+          "hard": 14
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-07-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 38,
+          "medium": 28,
+          "hard": 14
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-07-shift-2",
+      "exam_shift_date": "2026-05-07",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-07-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 25,
+          "medium": 24,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-07-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 39,
+          "medium": 30,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-07-shift-3",
+      "exam_shift_date": "2026-05-07",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-07-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 20,
+          "medium": 33,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-07-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-07-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-07 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-07 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 33,
+          "medium": 40,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-08-shift-1",
+      "exam_shift_date": "2026-05-08",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-08-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 33,
+          "medium": 20,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-08-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 46,
+          "medium": 27,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-08-shift-2",
+      "exam_shift_date": "2026-05-08",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-08-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 18,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-08-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 46,
+          "medium": 24,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-08-shift-3",
+      "exam_shift_date": "2026-05-08",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-08-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 31,
+          "hard": 17
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-08-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-08-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-08 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-08 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 41,
+          "medium": 31,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-09-shift-1",
+      "exam_shift_date": "2026-05-09",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-09-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 22,
+          "medium": 25,
+          "hard": 13
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-09-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 35,
+          "medium": 32,
+          "hard": 13
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-09-shift-2",
+      "exam_shift_date": "2026-05-09",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-09-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 20,
+          "medium": 33,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-09-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 38,
+          "medium": 35,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-09-shift-3",
+      "exam_shift_date": "2026-05-09",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-09-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 23,
+          "medium": 29,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-09-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-09-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-09 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-09 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 36,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-18-shift-1",
+      "exam_shift_date": "2026-05-18",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-18-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 27,
+          "medium": 23,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-18-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 46,
+          "medium": 24,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-18-shift-2",
+      "exam_shift_date": "2026-05-18",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-18-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 25,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-18-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 43,
+          "medium": 30,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-18-shift-3",
+      "exam_shift_date": "2026-05-18",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-18-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 27,
+          "medium": 30,
+          "hard": 23
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-18-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-18-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-18 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-18 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 27,
+          "hard": 17
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-19-shift-1",
+      "exam_shift_date": "2026-05-19",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-19-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 22,
+          "medium": 24,
+          "hard": 14
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-19-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 30,
+          "hard": 14
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-19-shift-2",
+      "exam_shift_date": "2026-05-19",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-19-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 6,
+        "difficulty_counts": {
+          "easy": 35,
+          "medium": 30,
+          "hard": 15
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-19-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 6,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 23,
+          "hard": 9
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-19-shift-3",
+      "exam_shift_date": "2026-05-19",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-19-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 33,
+          "hard": 19
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-19-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-19-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-19 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-19 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 39,
+          "medium": 29,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-20-shift-1",
+      "exam_shift_date": "2026-05-20",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-20-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 6,
+        "difficulty_counts": {
+          "easy": 21,
+          "medium": 28,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-20-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 6,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 33,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-20-shift-2",
+      "exam_shift_date": "2026-05-20",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-20-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 24,
+          "medium": 28,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-20-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 39,
+          "medium": 33,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-20-shift-3",
+      "exam_shift_date": "2026-05-20",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-20-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 17,
+          "medium": 33,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-20-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-20-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-20 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-20 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 39,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-21-shift-1",
+      "exam_shift_date": "2026-05-21",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-21-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 16,
+          "hard": 12
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-21-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 50,
+          "medium": 18,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-21-shift-2",
+      "exam_shift_date": "2026-05-21",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-21-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 32,
+          "medium": 19,
+          "hard": 9
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-21-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 52,
+          "medium": 19,
+          "hard": 9
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-21-shift-3",
+      "exam_shift_date": "2026-05-21",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-21-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 22,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-21-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-21-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-21 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-21 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 45,
+          "medium": 27,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-22-shift-1",
+      "exam_shift_date": "2026-05-22",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-22-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 29,
+          "hard": 15
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-22-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 41,
+          "medium": 31,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-22-shift-2",
+      "exam_shift_date": "2026-05-22",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-22-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 25,
+          "hard": 4
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-22-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 50,
+          "medium": 26,
+          "hard": 4
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-22-shift-3",
+      "exam_shift_date": "2026-05-22",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-22-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 25,
+          "medium": 27,
+          "hard": 8
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-22-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-22-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-22 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-22 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 5,
+        "difficulty_counts": {
+          "easy": 45,
+          "medium": 27,
+          "hard": 8
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-25-shift-1",
+      "exam_shift_date": "2026-05-25",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-25-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 19,
+          "medium": 30,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-25-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 37,
+          "medium": 32,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-25-shift-2",
+      "exam_shift_date": "2026-05-25",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-25-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 23,
+          "medium": 27,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-25-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 41,
+          "medium": 29,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-25-shift-3",
+      "exam_shift_date": "2026-05-25",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-25-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 23,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-25-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-25-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-25 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 44,
+          "medium": 29,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-26-shift-1",
+      "exam_shift_date": "2026-05-26",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-26-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 34,
+          "medium": 21,
+          "hard": 5
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-26-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 53,
+          "medium": 22,
+          "hard": 5
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-26-shift-2",
+      "exam_shift_date": "2026-05-26",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-26-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 26,
+          "medium": 33,
+          "hard": 21
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-26-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 34,
+          "medium": 30,
+          "hard": 16
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-26-shift-3",
+      "exam_shift_date": "2026-05-26",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-26-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 24,
+          "medium": 30,
+          "hard": 6
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-26-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-26-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-26 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-26 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 38,
+          "hard": 6
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-27-shift-1",
+      "exam_shift_date": "2026-05-27",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-27-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 16,
+          "medium": 32,
+          "hard": 12
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-27-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 40,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-27-shift-2",
+      "exam_shift_date": "2026-05-27",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-27-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 21,
+          "medium": 28,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-27-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 37,
+          "medium": 32,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-27-shift-3",
+      "exam_shift_date": "2026-05-27",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-27-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 26,
+          "medium": 25,
+          "hard": 9
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-27-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-27-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-27 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 39,
+          "medium": 32,
+          "hard": 9
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-29-shift-1",
+      "exam_shift_date": "2026-05-29",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-29-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 31,
+          "hard": 13
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-29-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 26,
+          "medium": 22,
+          "hard": 12
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-29-shift-2",
+      "exam_shift_date": "2026-05-29",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-29-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 23,
+          "hard": 7
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-29-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 50,
+          "medium": 23,
+          "hard": 7
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-29-shift-3",
+      "exam_shift_date": "2026-05-29",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-29-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "english",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 36,
+          "hard": 13
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-29-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-29-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-29 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 26,
+          "medium": 24,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-30-shift-1",
+      "exam_shift_date": "2026-05-30",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-30-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 22,
+          "medium": 28,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-30-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 36,
+          "medium": 34,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-30-shift-2",
+      "exam_shift_date": "2026-05-30",
+      "exam_shift_label": "01:00 PM (Shift-2)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-30-shift-2-en.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 28,
+          "medium": 22,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-30-shift-2-hi.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-2",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 01:00 PM (Shift-2)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 01:00 PM (Shift-2)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 3,
+        "difficulty_counts": {
+          "easy": 47,
+          "medium": 23,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-30-shift-3",
+      "exam_shift_date": "2026-05-30",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-30-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 22,
+          "medium": 27,
+          "hard": 11
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-30-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-30-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-30 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-30 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 4,
+        "difficulty_counts": {
+          "easy": 35,
+          "medium": 34,
+          "hard": 11
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-31-shift-1",
+      "exam_shift_date": "2026-05-31",
+      "exam_shift_label": "10:00 AM (Shift-1)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-31-shift-1-en.json",
+        "test_slug": "ssc-gd-2026-05-31-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-31 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-31 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 26,
+          "medium": 24,
+          "hard": 10
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-31-shift-1-hi.json",
+        "test_slug": "ssc-gd-2026-05-31-shift-1",
+        "title_en": "SSC GD Constable 2026 (2026-05-31 10:00 AM (Shift-1)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-31 10:00 AM (Shift-1)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 1,
+        "difficulty_counts": {
+          "easy": 42,
+          "medium": 28,
+          "hard": 10
+        }
+      }
+    },
+    {
+      "shift_slug": "ssc-gd-2026-05-31-shift-3",
+      "exam_shift_date": "2026-05-31",
+      "exam_shift_label": "04:30 PM (Shift-3)",
+      "english": {
+        "file": "papers/English/ssc-gd-2026-05-31-shift-3-en.json",
+        "test_slug": "ssc-gd-2026-05-31-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-31 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-31 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 60,
+        "duration_minutes": 45,
+        "is_full_80q": false,
+        "part_d_variant": null,
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 31,
+          "medium": 23,
+          "hard": 6
+        }
+      },
+      "hindi": {
+        "file": "papers/Hindi/ssc-gd-2026-05-31-shift-3-hi.json",
+        "test_slug": "ssc-gd-2026-05-31-shift-3",
+        "title_en": "SSC GD Constable 2026 (2026-05-31 04:30 PM (Shift-3)) - English",
+        "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-31 04:30 PM (Shift-3)) - हिंदी",
+        "total_questions": 80,
+        "duration_minutes": 60,
+        "is_full_80q": true,
+        "part_d_variant": "hindi",
+        "image_count": 2,
+        "difficulty_counts": {
+          "easy": 43,
+          "medium": 31,
+          "hard": 6
+        }
+      }
+    }
+  ]
+}

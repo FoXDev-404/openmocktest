@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-04-29-shift-2",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-04-29 01:00 PM (Shift-2)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-29 01:00 PM (Shift-2)) - हिंदी",
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-04-29",
+  "exam_shift_label": "01:00 PM (Shift-2)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "duration_minutes": 60,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the first letter cluster in the same way as the fourth letter cluster is related to the third letter cluster and the sixth letter cluster is related to the fifth letter cluster.\nNY : ? :: XW : RP :: AE : UX",
+        "options": [
+          "JR",
+          "HP",
+          "FP",
+          "HR"
+        ],
+        "explanation": "Core Concept: Apply fixed backward positional shifts (−6, −7) to the first and second letters.\nStep-by-Step Solution: X(24)−6 = R(18), W(23)−7 = P(16); A(1)−6 = U(21), E(5)−7 = X(24). Applying (−6, −7) to NY: N(14)−6 = H(8) and Y(25)−7 = R(18) → HR.\nOption Check: Option (D) HR matches both letter shifts; JR, HP, and FP fail at least one position."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In the following question, sets of letter clusters are given. The letter clusters of each set are related to the letter clusters of the same set by some logic/rule/relation. From the given alternatives, select a group of letter clusters which follows the same logic/rule/relation.\n(NF, QI, TL)\n(XO, AR, DU)",
+        "options": [
+          "(JM, NN, QS)",
+          "(ZA, CD, FG)",
+          "(YF, YG, BL)",
+          "(VQ, BQ, EW)"
+        ],
+        "explanation": "Core Concept: Check constant (+3, +3) forward shifts across all three letter clusters in each set.\nStep-by-Step Solution: In (NF, QI, TL): N→Q→T (+3) and F→I→L (+3). In (XO, AR, DU): X→A→D (+3) and O→R→U (+3). Checking (ZA, CD, FG): Z→C→F (+3) and A→D→G (+3).\nOption Check: Option (B) (ZA, CD, FG) follows the exact (+3, +3) progression; the other options break the constant +3 step."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following pairs of years have identical calendars?",
+        "options": [
+          "1912 and 1923",
+          "1917 and 1923",
+          "1921 and 1925",
+          "1918 and 1924"
+        ],
+        "explanation": "Core Concept: Two non-leap years have identical calendars if the total odd days between them is a multiple of 7 (0 mod 7).\nStep-by-Step Solution: Between 1917 and 1923 (both non-leap years), there are 6 years including 1 leap year (1920): total odd days = 6 + 1 = 7 ≡ 0 (mod 7). Thus 1917 and 1923 have identical calendars.\nOption Check: Option (B) 1917 and 1923 is exact; 1912 and 1924 are leap years paired with non-leap years, and 1921–1925 has 5 odd days."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "5 teachers S, G, H, A and B are sitting in a row facing south (not necessarily in the same order). B is to the immediate right of S. A is fourth to the right of G. H is to the left of S. Who is sitting at the third position from the right end of the row?",
+        "options": [
+          "S",
+          "H",
+          "G",
+          "B"
+        ],
+        "explanation": "Core Concept: For a row facing south, a person's right is toward the viewer's left and their left is toward the viewer's right.\nStep-by-Step Solution: Number seats 1 to 5 from the teachers' right end to left end (so 1 = extreme right end, 5 = extreme left end). A is 4th to the right of G ⇒ G = 5 and A = 1. B is to the immediate right of S (B has smaller index than S) and H is to the left of S (H has larger index than S), forcing B = 2, S = 3, H = 4. Thus the 3rd person from the right end is S.\nOption Check: Option (A) S sits in the exact middle (3rd from either end)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "7 boys A, B, C, D, E, F and G are sitting in a row facing north (not necessarily in the same order). Only four boys are to the right of C. A is second to the left of C. E is fifth to the right of D. B is second to the left of G. Which of the following boys are immediate neighbours of each other?",
+        "options": [
+          "A and C",
+          "C and F",
+          "G and E",
+          "D and B"
+        ],
+        "explanation": "Core Concept: Fix each boy's position 1 to 7 from left to right in a north-facing row.\nStep-by-Step Solution: Only 4 boys are to the right of C ⇒ C = 3. A is 2nd left of C(3) ⇒ A = 1. E is 5th right of D ⇒ (D, E) = (2, 7) since A = 1 is occupied. B is 2nd left of G among remaining seats {4, 5, 6} ⇒ B = 4 and G = 6, leaving F = 5. Full left-to-right order: A, D, C, B, F, G, E. Clearly G(6) and E(7) are immediate neighbours.\nOption Check: Option (C) G and E are adjacent; A & C, C & F, and D & B all have someone sitting between them."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In the given four options, different words are given. Mark the word which can be formed using the letters of the word 'VEGETATION'.",
+        "options": [
+          "NEGOTIATED",
+          "NEGATIVES",
+          "VINTAGE",
+          "VOTINGS"
+        ],
+        "explanation": "Core Concept: Check each option's letters against the available letters of VEGETATION (V, E, G, E, T, A, T, I, O, N).\nStep-by-Step Solution: VINTAGE uses V, I, N, T, A, G, E — every letter is present in VEGETATION.\nOption Check: Option (C) VINTAGE can be formed; NEGOTIATED needs 'D', while NEGATIVES and VOTINGS need 'S', which are absent in VEGETATION."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which word cannot be formed from the letters of the word 'ADMINISTRATION'?",
+        "options": [
+          "MIND",
+          "RAIN",
+          "ROAD",
+          "ROYAL"
+        ],
+        "explanation": "Core Concept: Identify the option containing letters absent from ADMINISTRATION.\nStep-by-Step Solution: ROYAL contains 'Y' and 'L', neither of which appears in ADMINISTRATION.\nOption Check: Option (D) ROYAL cannot be formed; MIND, RAIN, and ROAD use only letters available in ADMINISTRATION."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Find the missing number in the series.\n789, 765, 744, 726, ?",
+        "options": [
+          "710",
+          "711",
+          "712",
+          "713"
+        ],
+        "explanation": "Core Concept: Track second-order differences in a decreasing number series.\nStep-by-Step Solution: Differences are −24 (765 − 789), −21 (744 − 765), and −18 (726 − 744). The magnitude decreases by 3 each step, so the next difference is −15: 726 − 15 = 711.\nOption Check: Option (B) 711 is exact; 710, 712, and 713 do not follow the +3 shift in differences."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Find the missing number in the series.\n608, 592, 576, 560, ?",
+        "options": [
+          "542",
+          "544",
+          "546",
+          "548"
+        ],
+        "explanation": "Core Concept: Identify the constant common difference in an arithmetic progression.\nStep-by-Step Solution: Each term decreases by 16: 608 − 16 = 592, 592 − 16 = 576, 576 − 16 = 560. Next term = 560 − 16 = 544.\nOption Check: Option (B) 544 matches exactly; 542, 546, and 548 are off by ±2 or +4."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Find the next number in the sequence.\n4, 11, 38, 159, 806, ?",
+        "options": [
+          "2418",
+          "5235",
+          "4030",
+          "4849"
+        ],
+        "explanation": "Core Concept: Progressive multiplication-plus-odd-prime recurrence: a(n) = a(n−1) × k + pₖ, where k increases by 1 and pₖ are consecutive odd primes (3, 5, 7, 11, 13).\nStep-by-Step Solution: 4 × 2 + 3 = 11; 11 × 3 + 5 = 38; 38 × 4 + 7 = 159; 159 × 5 + 11 = 795 + 11 = 806. Next term: 806 × 6 + 13 = 4836 + 13 = 4849.\nOption Check: Option (D) 4849 matches 806 × 6 + 13 exactly; the other options do not fit the recurrence."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option (A) — Square, Triangle, Diamond, Circle",
+          "Option (B) — Square, Diamond, Triangle, Circle",
+          "Option (C) — Square, Diamond, Circle, Square",
+          "Option (D) — Square, Diamond, Circle, Triangle"
+        ],
+        "explanation": "Core Concept: Track the pairwise vertical swap of the top two symbols and the bottom two symbols.\nStep-by-Step Solution: In the first pair, positions (1, 2) swap (△, ○ → ○, △) and positions (3, 4) swap (□, ◇ → ◇, □). Applying the same pairwise swap to (◇, □, ○, △) swaps (1, 2) to (□, ◇) and (3, 4) to (△, ○), giving top-to-bottom order: □, ◇, △, ○.\nOption Check: Option (B) shows □, ◇, △, ○ from top to bottom; (A), (C), and (D) misorder or duplicate symbols."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-04-29-shift-2/ssc-gd-2026-04-29-shift-2-q011.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option (A) — See figure",
+          "Option (B) — See figure",
+          "Option (C) — See figure",
+          "Option (D) — See figure"
+        ],
+        "explanation": "Core Concept: Track both the 90° anticlockwise rotation of corner symbols and shading of the central shape.\nStep-by-Step Solution: In the first pair, the 4 corner symbols rotate 90° anticlockwise (H moves top-left → bottom-left, B moves bottom-left → bottom-right, T moves bottom-right → top-right, S moves top-right → top-left) while the central triangle becomes solid black. Applying this to the third box moves ○ to bottom-left, △ to bottom-right, □ to top-right, right-triangle to top-left, and shades the central rectangle black.\nOption Check: Option (A) matches all four rotated corners and the black central rectangle; (B), (C), and (D) misplace corner symbols."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-04-29-shift-2/ssc-gd-2026-04-29-shift-2-q012.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the fifth letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and the fourth is related to the third.\n(Note: Operations should be performed on the whole numbers, without breaking down the numbers into constituent digits.)\nPL446 : OK300 :: KC356 : JB210 :: EZ550 : ?",
+        "options": [
+          "DY404",
+          "DA304",
+          "YD604",
+          "YB404"
+        ],
+        "explanation": "Core Concept: Apply (−1, −1) to the letters and subtract 146 from the number.\nStep-by-Step Solution: P−1 = O, L−1 = K, 446 − 146 = 300; K−1 = J, C−1 = B, 356 − 146 = 210. For EZ550: E−1 = D, Z−1 = Y, and 550 − 146 = 404 → DY404.\nOption Check: Option (A) DY404 matches both letters and number; the other options fail letters or subtraction."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the fifth letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and the fourth is related to the third.\n(Note: Operations should be performed on the whole numbers, without breaking down the numbers into constituent digits.)\nKNP80 : NQS280 :: ADI90 : DGL290 :: LVY100 : ?",
+        "options": [
+          "OYB300",
+          "YBP200",
+          "BZP300",
+          "OYC400"
+        ],
+        "explanation": "Core Concept: Apply (+3, +3, +3) to the three letters and add 200 to the number.\nStep-by-Step Solution: KNP + 3 = NQS and 80 + 200 = 280; ADI + 3 = DGL and 90 + 200 = 290. For LVY100: L+3 = O, V+3 = Y, Y+3 = B, and 100 + 200 = 300 → OYB300.\nOption Check: Option (A) OYB300 matches all components; the other options fail either letters or +200."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the fourth number in the same way as the first number is related to the second number and the fifth number is related to the sixth number.\n(Note: Operations should be performed on the whole numbers, without breaking down the numbers into constituent digits.)\n7817 : 7766 :: ? : 4069 :: 3063 : 3012",
+        "options": [
+          "4119",
+          "4120",
+          "4117",
+          "4124"
+        ],
+        "explanation": "Core Concept: Identify the constant subtraction (−51) from the first number to the second number.\nStep-by-Step Solution: 7817 − 7766 = 51 and 3063 − 3012 = 51. Therefore, ? = 4069 + 51 = 4120.\nOption Check: Option (B) 4120 gives 4120 − 51 = 4069; the other options do not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the first number in the same way as the fourth number is related to the third number and the sixth number is related to the fifth number.\n(Note: Operations should be performed on the whole numbers, without breaking down the numbers into constituent digits.)\n23 : ? :: 77 : 145 :: 545 : 1081",
+        "options": [
+          "37",
+          "47",
+          "39",
+          "31"
+        ],
+        "explanation": "Core Concept: Identify the linear rule Second = (First × 2) − 9.\nStep-by-Step Solution: 77 × 2 − 9 = 154 − 9 = 145; 545 × 2 − 9 = 1090 − 9 = 1081. Applying to 23: 23 × 2 − 9 = 46 − 9 = 37.\nOption Check: Option (A) 37 is exact; 47, 39, and 31 do not match (23×2 − 9)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In a certain code language, 'VISE' is coded as 'WMQA' and 'FLIT' is coded as 'GPGP'. How will 'TWIN' be coded in the same code language?",
+        "options": [
+          "UAGJ",
+          "VBFL",
+          "UBEJ",
+          "SCGI"
+        ],
+        "explanation": "Core Concept: Identify the position-wise letter shift vector (+1, +4, −2, −4).\nStep-by-Step Solution: VISE → WMQA: V+1=W, I+4=M, S−2=Q, E−4=A. FLIT → GPGP: F+1=G, L+4=P, I−2=G, T−4=P. Apply (+1, +4, −2, −4) to TWIN: T+1=U, W+4=A, I−2=G, N−4=J → UAGJ.\nOption Check: Option (A) UAGJ matches all four positions; VBFL, UBEJ, and SCGI fail."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In a certain code language, 'CAST' is coded as '68' and 'TAPES' is coded as '77'. How will 'LOAD' be coded in that code language?",
+        "options": [
+          "78",
+          "79",
+          "81",
+          "83"
+        ],
+        "explanation": "Core Concept: Sum the reverse-alphabet positional values (A = 26, B = 25, ..., Z = 1) and add a constant (+3).\nStep-by-Step Solution: For CAST: C(24) + A(26) + S(8) + T(7) = 65; 65 + 3 = 68. For TAPES: T(7) + A(26) + P(11) + E(22) + S(8) = 74; 74 + 3 = 77. For LOAD: L(15) + O(12) + A(26) + D(23) = 76; 76 + 3 = 79.\nOption Check: Option (B) 79 matches exactly; 78, 81, and 83 do not fit."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nZD82, ?, XB328, WA451, VZ574",
+        "options": [
+          "YC205",
+          "XD206",
+          "ZX205",
+          "YD204"
+        ],
+        "explanation": "Core Concept: Track the (−1, −1) letter progression and constant (+123) numeric progression.\nStep-by-Step Solution: First letters (−1): Z → Y → X → W → V. Second letters (−1): D → C → B → A → Z. Numbers (+123): 82 + 123 = 205, 205 + 123 = 328, 328 + 123 = 451, 451 + 123 = 574. Missing term = YC205.\nOption Check: Option (A) YC205 matches all three components; the other options fail either letters or the number."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The angles between the minute hand and the hour hand of a clock at 2:50 and 7:20 are J and K respectively. What is the difference (in degrees) between J and K?",
+        "options": [
+          "30",
+          "60",
+          "50",
+          "45"
+        ],
+        "explanation": "Core Concept: Use the clock-angle formula θ = |30H − 5.5M| (taking the smaller angle ≤ 180°).\nStep-by-Step Solution: At 2:50: |30(2) − 5.5(50)| = |60 − 275| = 215°, so smaller angle J = 360° − 215° = 145°. At 7:20: K = |30(7) − 5.5(20)| = |210 − 110| = 100°. Difference |J − K| = |145° − 100°| = 45°.\nOption Check: Option (D) 45 matches exactly; 30, 60, and 50 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which body recommends the distribution of tax revenues between the Union and the States?",
+        "options": [
+          "NITI Aayog",
+          "Parliament",
+          "Finance Commission",
+          "Planning Commission"
+        ],
+        "explanation": "Core Concept: Article 280 of the Indian Constitution establishes the Finance Commission for fiscal federalism.\nStep-by-Step Solution: The Finance Commission, constituted every five years by the President under Article 280, recommends the vertical and horizontal distribution of net proceeds of taxes between the Union and the States.\nOption Check: Option (C) Finance Commission is correct; NITI Aayog is a policy think tank and does not allocate constitutional tax shares."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "During a Financial Emergency under Article 360, the President can:",
+        "options": [
+          "Reduce salaries of government employees",
+          "Dismiss State Governments",
+          "Dissolve Parliament",
+          "Suspend Fundamental Rights"
+        ],
+        "explanation": "Core Concept: Know the constitutional powers triggered during a Financial Emergency (Article 360).\nStep-by-Step Solution: Under Article 360, the President can direct the reduction of salaries and allowances of all or any class of persons serving the Union or a State, including Judges of the Supreme Court and High Courts.\nOption Check: Option (A) is correct; suspending Fundamental Rights applies to National Emergency (Article 352), and dismissing State Governments relates to Article 356."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Why is the 'Raga Tarangini' considered highly important in Hindustani music history?",
+        "options": [
+          "It uses only southern ragas",
+          "It introduces tabla and harmonium",
+          "It uses many raga names still in use today",
+          "It rejects traditional Indian theories"
+        ],
+        "explanation": "Core Concept: Know landmark treatises of Hindustani classical music.\nStep-by-Step Solution: 'Raga Tarangini', written by Lochan Kavi (15th/17th century), classified ragas into 12 Thaats (melas) and documented numerous Hindustani raga names (such as Bhairavi, Todi, Yaman, Kedar, Sarang) that remain in active use today.\nOption Check: Option (C) is correct; it deals with Hindustani (northern) music, not solely Carnatic ragas or the harmonium."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Archimedes' principle states that a body immersed in a fluid experiences an upward force equal to ________.",
+        "options": [
+          "Its own weight",
+          "The volume of the body",
+          "The weight of the fluid displaced",
+          "The density of the fluid"
+        ],
+        "explanation": "Core Concept: Archimedes' Principle defines buoyant force in fluid mechanics.\nStep-by-Step Solution: When a body is partially or fully submerged in a fluid, the upward buoyant force acting on it equals the weight of the fluid displaced by the body.\nOption Check: Option (C) is the exact statement of Archimedes' principle; the other options confuse force with volume, density, or body weight."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which poetic collection by Sumitranandan Pant won him the Jnanpith Award?",
+        "options": [
+          "Pallav",
+          "Kala Aur Budhdha Chand",
+          "Chidambara",
+          "Veena"
+        ],
+        "explanation": "Core Concept: Recall India's first Hindi Jnanpith Award winner and his awarded work.\nStep-by-Step Solution: In 1968, renowned Chhayavaadi poet Sumitranandan Pant became the first Hindi writer to receive the Jnanpith Award for his poetry collection 'Chidambara'.\nOption Check: Option (C) Chidambara is correct; 'Kala Aur Budhdha Chand' won him the Sahitya Akademi Award (1960), not the Jnanpith."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Sundarbans Delta is formed by the confluence of which rivers?",
+        "options": [
+          "Ganga and Yamuna",
+          "Ganga and Brahmaputra",
+          "Godavari and Krishna",
+          "Mahanadi and Godavari"
+        ],
+        "explanation": "Core Concept: Know the major river systems forming the Sundarbans Delta.\nStep-by-Step Solution: The Sundarbans Delta (the world's largest delta) is formed by the confluence of the Ganga, Brahmaputra, and Meghna rivers emptying into the Bay of Bengal.\nOption Check: Option (B) Ganga and Brahmaputra is correct; the other river pairs form different basins/deltas."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Himalayas are wider in which sector of India?",
+        "options": [
+          "Western Himalayas",
+          "Central Himalayas",
+          "Eastern Himalayas",
+          "Shiwalik Himalayas"
+        ],
+        "explanation": "Core Concept: Compare the east-to-west width gradient of the Himalayan mountain system.\nStep-by-Step Solution: The Himalayas are widest in the Western sector (around 400 km in Jammu & Kashmir and Ladakh) and narrow progressively eastward to about 150 km in Arunachal Pradesh.\nOption Check: Option (A) Western Himalayas is correct; the Eastern Himalayas are narrower though steeper."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Who won the ICC Men's ODI Cricketer of the Year award in 2023?",
+        "options": [
+          "Pat Cummins",
+          "Suryakumar Yadav",
+          "Usman Khawaja",
+          "Virat Kohli"
+        ],
+        "explanation": "Core Concept: Recall the winners of the 2023 ICC Annual Awards.\nStep-by-Step Solution: Virat Kohli won the ICC Men's ODI Cricketer of the Year 2023 after scoring 1,377 runs in 27 ODIs (including a record 765 runs in the 2023 World Cup).\nOption Check: Option (D) Virat Kohli is correct; Pat Cummins won Cricketer of the Year, Suryakumar Yadav won T20I Cricketer of the Year, and Usman Khawaja won Test Cricketer of the Year."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "current-affairs-and-awards",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "How many key variables are used to rank countries in the World Happiness Index?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "explanation": "Core Concept: Know the methodology of the World Happiness Report.\nStep-by-Step Solution: The World Happiness Report explains national life evaluations using 6 key variables: GDP per capita, social support, healthy life expectancy, freedom to make life choices, generosity, and perceptions of corruption.\nOption Check: Option (C) 6 is exact; 4, 5, and 7 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "When did India's men's national football team last qualify for the Olympic Games?",
+        "options": [
+          "1956",
+          "1960",
+          "1964",
+          "1972"
+        ],
+        "explanation": "Core Concept: Recall India's Olympic football participation history.\nStep-by-Step Solution: India's men's football team played in four consecutive Olympics (1948, 1952, 1956 — finishing 4th — and 1960 in Rome). 1960 was the last time India qualified for Olympic football.\nOption Check: Option (B) 1960 is correct; 1956 was India's best finish (4th place), not its last appearance."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which telescope provided the first direct image of a black hole?",
+        "options": [
+          "Hubble",
+          "Event Horizon Telescope",
+          "Spitzer",
+          "Kepler"
+        ],
+        "explanation": "Core Concept: Recall landmark space/astronomy observations.\nStep-by-Step Solution: In April 2019, the Event Horizon Telescope (EHT) — a global network of radio telescopes — released the first-ever direct image of a supermassive black hole (at the centre of galaxy M87).\nOption Check: Option (B) Event Horizon Telescope is correct; Hubble, Spitzer, and Kepler are space telescopes for optical/infrared/exoplanet observations."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "If an astronaut's mass is 70 kg, what will be their weight on the Moon (1/6th of Earth's gravity)?",
+        "options": [
+          "70 N",
+          "117 N",
+          "420 N",
+          "686 N"
+        ],
+        "explanation": "Core Concept: Weight W = m × g, where g on the Moon is g_Earth / 6 ≈ 9.8 / 6 (or 10 / 6) m/s².\nStep-by-Step Solution: Weight on Earth = 70 × 10 = 700 N (or 70 × 9.8 = 686 N). Weight on the Moon = 700 / 6 ≈ 116.7 N ≈ 117 N (or 686 / 6 ≈ 114.3 N, closest option 117 N).\nOption Check: Option (B) 117 N matches 70 × 10 / 6 ≈ 116.7 N; 686 N is the weight on Earth, and 70 N confuses mass with weight."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Minimum Support Price (MSP) was introduced in India in the ________.",
+        "options": [
+          "1950s",
+          "1960s",
+          "1970s",
+          "1980s"
+        ],
+        "explanation": "Core Concept: Know the origin of India's agricultural Minimum Support Price (MSP) regime during the Green Revolution.\nStep-by-Step Solution: Following the establishment of the Agricultural Prices Commission (now CACP) in 1965, MSP was first introduced in India in 1966–67 (1960s) starting with wheat.\nOption Check: Option (B) 1960s is correct; 1950s predates CACP, while 1970s and 1980s are too late."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The 'Make in India' initiative was launched in:",
+        "options": [
+          "2010",
+          "2012",
+          "2014",
+          "2015"
+        ],
+        "explanation": "Core Concept: Recall launch years of flagship Government of India initiatives.\nStep-by-Step Solution: The 'Make in India' initiative was launched by Prime Minister Narendra Modi on 25 September 2014 to promote domestic manufacturing and foreign investment.\nOption Check: Option (C) 2014 is exact; 2010, 2012, and 2015 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which micro-missile system did India test in 2025?",
+        "options": [
+          "Astra-II",
+          "Vibhavasu",
+          "Bhargavastra",
+          "Pralay"
+        ],
+        "explanation": "Core Concept: Recall 2025 Indian defence technology tests.\nStep-by-Step Solution: In 2025, India successfully tested 'Bhargavastra', its first indigenous counter-drone swarm micro-missile system developed by Economic Explosives Ltd (Solar Group) at Gopalpur, Odisha.\nOption Check: Option (C) Bhargavastra is correct; Astra-II is an air-to-air missile and Pralay is a tactical surface-to-surface ballistic missile."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which index measures wholesale prices?",
+        "options": [
+          "Gross Domestic Product Deflator",
+          "Consumer Price Index",
+          "Index of Industrial Production",
+          "Wholesale Price Index"
+        ],
+        "explanation": "Core Concept: Match Indian macroeconomic price indices to what they measure.\nStep-by-Step Solution: The Wholesale Price Index (WPI), compiled by the Office of the Economic Adviser (Ministry of Commerce and Industry), measures changes in the prices of goods sold and traded in bulk at the wholesale level.\nOption Check: Option (D) Wholesale Price Index is exact; CPI measures retail/consumer prices and IIP measures industrial output."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which structural constraint continues to be the most critical factor limiting agricultural productivity in India?",
+        "options": [
+          "Inadequacy of fertile soils across major regions",
+          "High dependence on monsoonal variability",
+          "Chronic shortage of agricultural labor",
+          "Weakness of domestic market linkages"
+        ],
+        "explanation": "Core Concept: Identify key structural challenges in Indian agriculture.\nStep-by-Step Solution: Roughly half of India's net sown area remains rainfed, making high dependence on irregular and variable monsoons the single most critical structural constraint on agricultural productivity.\nOption Check: Option (B) High dependence on monsoonal variability is correct; India actually has vast fertile alluvial/black soils and surplus agricultural labor."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In ________, the Centre officially announced the scrapping of the 'No-Detention Policy' for Classes 5 and 8 in central government-run schools.",
+        "options": [
+          "November 2024",
+          "December 2024",
+          "January 2025",
+          "October 2024"
+        ],
+        "explanation": "Core Concept: Recall major Indian education policy notifications from late 2024.\nStep-by-Step Solution: In December 2024, the Union Ministry of Education notified amendments to the RTE Rules, officially scrapping the 'No-Detention Policy' for Classes 5 and 8 in central government-run schools (like KVs, JNVs, and Sainik Schools).\nOption Check: Option (B) December 2024 matches the exact notification month; the other months are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Who among the following was never the Nawab of Bengal?",
+        "options": [
+          "Alivardi Khan",
+          "Saadat Ali Khan",
+          "Mir Qasim",
+          "Siraj-ud-Daulah"
+        ],
+        "explanation": "Core Concept: Distinguish the Nawabs of Bengal from the Nawabs of Awadh.\nStep-by-Step Solution: Alivardi Khan (1740–1756), Siraj-ud-Daulah (1756–1757), and Mir Qasim (1760–1763) were all Nawabs of Bengal. Saadat Ali Khan (Burhan-ul-Mulk) was the founder/Nawab of Awadh, not Bengal.\nOption Check: Option (B) Saadat Ali Khan is correct; the other three ruled Bengal."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Henry Lawrence was the Chief Commissioner of which state during the Revolt of 1857?",
+        "options": [
+          "Awadh",
+          "Odisha",
+          "Maharashtra",
+          "Punjab"
+        ],
+        "explanation": "Core Concept: Recall key British officers stationed at major centres of the 1857 Revolt.\nStep-by-Step Solution: Sir Henry Lawrence was the Chief Commissioner of Awadh (Oudh) at Lucknow when the Revolt of 1857 broke out; he was killed during the Siege of Lucknow Residency in July 1857.\nOption Check: Option (A) Awadh is correct; his brother John Lawrence was Chief Commissioner of Punjab."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "92 + 58 − 66 + (39 + 24) − 73 + 41 = ?",
+        "options": [
+          "115",
+          "117",
+          "119",
+          "121"
+        ],
+        "explanation": "Core Concept: Simplify inside brackets first, then perform left-to-right addition and subtraction.\nStep-by-Step Solution: (39 + 24) = 63. Now 92 + 58 − 66 + 63 − 73 + 41 = 150 − 66 + 63 − 73 + 41 = 84 + 63 − 73 + 41 = 147 − 73 + 41 = 74 + 41 = 115.\nOption Check: Option (A) 115 is exact; 117, 119, and 121 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "84 − 63 ÷ 7 + (36 × 2) − 19 + 45 ÷ 5 = ?",
+        "options": [
+          "130",
+          "137",
+          "134",
+          "136"
+        ],
+        "explanation": "Core Concept: Apply BODMAS (Brackets → Division → Addition and Subtraction).\nStep-by-Step Solution: 63 ÷ 7 = 9, (36 × 2) = 72, and 45 ÷ 5 = 9. Substituting: 84 − 9 + 72 − 19 + 9 = 84 + 72 − 19 = 156 − 19 = 137.\nOption Check: Option (B) 137 is exact; 130, 134, and 136 do not match."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following is greater than (7/13)?",
+        "options": [
+          "8/15",
+          "21/40",
+          "14/27",
+          "4/7"
+        ],
+        "explanation": "Core Concept: Compare fractions against 7/13 ≈ 0.5385 by converting to decimals or cross-multiplying.\nStep-by-Step Solution: 7/13 ≈ 0.5385. Checking options: 8/15 ≈ 0.5333 (< 7/13), 21/40 = 0.525 (< 7/13), 14/27 ≈ 0.5185 (< 7/13), and 4/7 ≈ 0.5714 (> 7/13, since 4×13 = 52 > 7×7 = 49).\nOption Check: Option (D) 4/7 is the only fraction greater than 7/13."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "0.625 ÷ 0.00625 = ?",
+        "options": [
+          "10",
+          "100",
+          "1000",
+          "0.1"
+        ],
+        "explanation": "Core Concept: Shift the decimal point equally in numerator and denominator to eliminate decimals.\nStep-by-Step Solution: 0.625 / 0.00625 = (0.625 × 100000) / (0.00625 × 100000) = 62500 / 625 = 100.\nOption Check: Option (B) 100 is exact; 10, 1000, and 0.1 misplace the decimal."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "45³ − 30³ − 3 × 45 × 30 × 15 = ?",
+        "options": [
+          "3475",
+          "3375",
+          "3745",
+          "3735"
+        ],
+        "explanation": "Core Concept: Recognize the algebraic identity a³ − b³ − 3ab(a − b) = (a − b)³.\nStep-by-Step Solution: Here a = 45, b = 30, and a − b = 45 − 30 = 15. Thus the expression equals (45 − 30)³ = 15³ = 3375.\nOption Check: Option (B) 3375 is exact; 3475, 3745, and 3735 are distractors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The area of a rhombus is 216 sq cm. One of the diagonals is 18 cm. What is the side (in cm) of the rhombus?",
+        "options": [
+          "15",
+          "19",
+          "25",
+          "12"
+        ],
+        "explanation": "Core Concept: Use Area = (1/2) × d₁ × d₂ and side a = √((d₁/2)² + (d₂/2)²).\nStep-by-Step Solution: 216 = (1/2) × 18 × d₂ ⇒ d₂ = 24 cm. Half-diagonals are 9 cm and 12 cm. Side a = √(9² + 12²) = √225 = 15 cm.\nOption Check: Option (A) 15 is exact; 19, 25, and 12 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The area of a rhombus is 120 sq cm. One of the diagonals is 15 cm. What is the ratio of the two diagonals?",
+        "options": [
+          "12 : 7",
+          "15 : 17",
+          "15 : 16",
+          "17 : 14"
+        ],
+        "explanation": "Core Concept: Compute the second diagonal from Area = (1/2) × d₁ × d₂ and form the ratio.\nStep-by-Step Solution: 120 = (1/2) × 15 × d₂ ⇒ d₂ = 240 / 15 = 16 cm. Ratio of the two diagonals = 15 : 16.\nOption Check: Option (C) 15 : 16 is exact; the other ratios do not match d₁ = 15, d₂ = 16."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Least Common Multiple of A and B is 18. The Least Common Multiple of C and D is 24. What is the Least Common Multiple of A, B, C and D?",
+        "options": [
+          "72",
+          "144",
+          "48",
+          "36"
+        ],
+        "explanation": "Core Concept: LCM(A, B, C, D) = LCM(LCM(A, B), LCM(C, D)).\nStep-by-Step Solution: LCM(18, 24) = LCM(2 × 3², 2³ × 3) = 2³ × 3² = 72.\nOption Check: Option (A) 72 is exact; 144 is a higher common multiple, while 48 and 36 are not divisible by both 18 and 24."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Highest Common Factor of two numbers is 10. Which of the following can be the Least Common Multiple of the two numbers?",
+        "options": [
+          "135",
+          "120",
+          "166",
+          "175"
+        ],
+        "explanation": "Core Concept: The LCM of two numbers must be an exact multiple of their HCF.\nStep-by-Step Solution: Since HCF = 10, the LCM must be divisible by 10 (end in 0). Among the options, only 120 is divisible by 10.\nOption Check: Option (B) 120 is divisible by 10; 135, 166, and 175 are not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The cost price of an article is ₹5000. The loss percentage is 30%. What is the selling price of the article?",
+        "options": [
+          "₹3800",
+          "₹3500",
+          "₹4200",
+          "₹4000"
+        ],
+        "explanation": "Core Concept: SP = CP × (100 − Loss%) / 100.\nStep-by-Step Solution: SP = 5000 × (70 / 100) = ₹3500.\nOption Check: Option (B) ₹3500 is exact; loss is ₹1500 and 5000 − 1500 = ₹3500."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "40% of 500 eggs are rotten. How many eggs are NOT rotten?",
+        "options": [
+          "300",
+          "320",
+          "350",
+          "340"
+        ],
+        "explanation": "Core Concept: Good eggs = (100% − Rotten%) of total eggs.\nStep-by-Step Solution: Non-rotten percentage = 100% − 40% = 60%. Number of good eggs = 60% of 500 = 300.\nOption Check: Option (A) 300 is exact; 40% (200) are rotten and 500 − 200 = 300."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A student scores a total of 50% marks in 6 subjects of 100 marks each. He scored 30% of the total marks obtained by him in Subject 1. What is his score in Subject 1?",
+        "options": [
+          "70",
+          "80",
+          "90",
+          "60"
+        ],
+        "explanation": "Core Concept: Compute total marks obtained first, then take 30% of that total.\nStep-by-Step Solution: Maximum marks = 6 × 100 = 600. Total marks obtained = 50% of 600 = 300. Score in Subject 1 = 30% of 300 = 90.\nOption Check: Option (C) 90 is exact; 70, 80, and 60 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A person has a loss of 20% on the selling price. What will be his loss percentage on the cost price?",
+        "options": [
+          "37.5%",
+          "25%",
+          "16.67%",
+          "18%"
+        ],
+        "explanation": "Core Concept: Convert loss on SP to loss on CP using CP = SP + Loss.\nStep-by-Step Solution: Let SP = 100. Loss = 20, so CP = 100 + 20 = 120. Loss % on CP = (20 / 120) × 100 = 100/6 ≈ 16.67%.\nOption Check: Option (C) 16.67% is exact; 25% would occur for a 20% profit on SP, not loss."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A, B and C together can complete a work in 8 days. A and B together can complete the same work in 10 days. In how many days can C alone complete (3/8) of the same work?",
+        "options": [
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "explanation": "Core Concept: Find C's daily rate from (A+B+C) − (A+B), then compute time for 3/8 of total work.\nStep-by-Step Solution: Let total work = LCM(8, 10) = 40 units. Rate(A+B+C) = 40/8 = 5 units/day; Rate(A+B) = 40/10 = 4 units/day. Rate(C) = 5 − 4 = 1 unit/day. Target work = (3/8) × 40 = 15 units. Time for C = 15 / 1 = 15 days.\nOption Check: Option (D) 15 is exact; 12, 13, and 14 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "M and R together can do a work in 16 days. R and P together can do the same work in 24 days. P and M together can do the same work in 12 days. In how many days can P alone do the same work?",
+        "options": [
+          "36",
+          "30",
+          "48",
+          "32"
+        ],
+        "explanation": "Core Concept: Sum all three pairwise rates to get 2(M + R + P), halve it, and subtract (M + R) to isolate P.\nStep-by-Step Solution: Let total work = LCM(16, 24, 12) = 48 units. Rates: (M+R) = 3, (R+P) = 2, (P+M) = 4. Adding: 2(M+R+P) = 9 ⇒ (M+R+P) = 4.5 units/day. Rate(P) = 4.5 − 3 = 1.5 units/day. Time for P alone = 48 / 1.5 = 32 days.\nOption Check: Option (D) 32 is exact; 36, 30, and 48 do not equal 48/1.5."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A train is moving at a speed of 75 m/s. What will be the speed of this train in km/hr?",
+        "options": [
+          "270",
+          "200",
+          "275",
+          "250"
+        ],
+        "explanation": "Core Concept: Convert m/s to km/hr by multiplying by 18/5.\nStep-by-Step Solution: Speed = 75 × (18/5) = 15 × 18 = 270 km/hr.\nOption Check: Option (A) 270 is exact; 200, 275, and 250 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A 500-metre-long train crosses a man walking in the opposite direction in 5 seconds. The speed of the train is 9 times the speed of the man. What is the speed (in km/hr) of the train?",
+        "options": [
+          "360",
+          "324",
+          "384",
+          "348"
+        ],
+        "explanation": "Core Concept: In opposite directions, Relative Speed = v_train + v_man = Length / Time.\nStep-by-Step Solution: Relative speed = 500 / 5 = 100 m/s. Let man's speed = v, then train's speed = 9v. Total = 10v = 100 ⇒ v = 10 m/s, so train's speed = 90 m/s. Converting to km/hr: 90 × (18/5) = 18 × 18 = 324 km/hr.\nOption Check: Option (B) 324 is exact; 360 km/hr is the combined relative speed, not the train's speed alone."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The marked price of an article is ₹X. A person purchased it for ₹Y after a discount of 30% on the marked price. He then sold it for ₹Z. If Z is 25% more than X, then Z is how much percent more/less than Y?",
+        "options": [
+          "70% less",
+          "78.57% more",
+          "42.5% more",
+          "48.75% less"
+        ],
+        "explanation": "Core Concept: Assume X = 100 to compute Y and Z directly and find the percentage difference relative to Y.\nStep-by-Step Solution: Let X = 100. After 30% discount, Y = 70. Z is 25% more than X ⇒ Z = 125. Percentage more than Y = ((125 − 70) / 70) × 100 = (55 / 70) × 100 = 550 / 7 ≈ 78.57% more.\nOption Check: Option (B) 78.57% more matches 550/7 exactly; the other options are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Two successive discounts of 25% and 20% are given on an article. What is the net discount?",
+        "options": [
+          "50%",
+          "45%",
+          "40%",
+          "35%"
+        ],
+        "explanation": "Core Concept: Net successive discount formula: D = d₁ + d₂ − (d₁ × d₂) / 100.\nStep-by-Step Solution: Net discount = 25 + 20 − (25 × 20) / 100 = 45 − 5 = 40%.\nOption Check: Option (C) 40% is exact; 45% ignores the overlap term."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Two successive discounts of 50% and 30% are given on an article. What is the net discount?",
+        "options": [
+          "70%",
+          "75%",
+          "65%",
+          "80%"
+        ],
+        "explanation": "Core Concept: Use the successive discount formula D = d₁ + d₂ − (d₁ × d₂) / 100.\nStep-by-Step Solution: Net discount = 50 + 30 − (50 × 30) / 100 = 80 − 15 = 65%.\nOption Check: Option (C) 65% is exact; 80% is the naive sum."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Selecting from the given alternatives, fill in the blank in the following sentence with the correct idiom with the meaning 'to come into the possession of someone undesirable such as an opponent or a competitor'.\nDo not disclose your weaknesses to anyone as it may ________.",
+        "options": [
+          "wound up in the right hands",
+          "end up in the right ends",
+          "wind up in the wrong hands",
+          "mend up in the odd hands"
+        ],
+        "explanation": "Core Concept: Identify the standard English idiom matching the given definition.\nStep-by-Step Solution: 'Wind up in the wrong hands' means to fall into the possession of an undesirable person, rival, or opponent, fitting the modal verb 'may' + base verb 'wind'.\nOption Check: Option (C) 'wind up in the wrong hands' is the exact idiom; the other options distort both wording and meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Selecting from the given alternatives, fill in the blank in the following sentence with the correct idiom with the meaning 'a person who is widely admired'.\nKapil Dev has been ________ after his World Cup victory.",
+        "options": [
+          "the pie of the town",
+          "the burger of the city",
+          "the toast of the wilderness",
+          "the toast of the town"
+        ],
+        "explanation": "Core Concept: Recognize standard English idiomatic expressions.\nStep-by-Step Solution: 'The toast of the town' is a well-known idiom meaning a person who is widely admired, celebrated, and popular in a community.\nOption Check: Option (D) 'the toast of the town' is the only real English idiom here."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Choose the word that is the closest synonym to the word 'guard'.",
+        "options": [
+          "Defend",
+          "Attack",
+          "Discard",
+          "Abandon"
+        ],
+        "explanation": "Core Concept: Match the target word with the option closest in meaning.\nStep-by-Step Solution: 'Guard' means to watch over in order to protect or shield from danger, whose closest synonym is 'Defend'.\nOption Check: Option (A) Defend is correct; Attack, Discard, and Abandon are opposite or unrelated in meaning."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following words is the closest synonym of the word 'promise'?",
+        "options": [
+          "Pledge",
+          "Deny",
+          "Break",
+          "Forget"
+        ],
+        "explanation": "Core Concept: Identify the word carrying the same core meaning as 'promise'.\nStep-by-Step Solution: A 'pledge' is a solemn promise or commitment, making it the closest synonym to 'promise'.\nOption Check: Option (A) Pledge is correct; Deny, Break, and Forget are antonyms or unrelated."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Choose the misspelt word from the given options.",
+        "options": [
+          "Wrangeling",
+          "Worldliness",
+          "Waterproof",
+          "Willingness"
+        ],
+        "explanation": "Core Concept: Apply the silent-'e' drop rule when adding '-ing' to verbs ending in '-le'.\nStep-by-Step Solution: The verb 'wrangle' drops its final 'e' before '-ing', so the correct spelling is 'Wrangling' (not 'Wrangeling').\nOption Check: Option (A) Wrangeling is misspelt; Worldliness, Waterproof, and Willingness are all correctly spelt."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Choose the word that is the most appropriate antonym of the word 'important'.",
+        "options": [
+          "Essential",
+          "Trivial",
+          "Useful",
+          "Major"
+        ],
+        "explanation": "Core Concept: Select the word opposite in meaning to 'important'.\nStep-by-Step Solution: 'Trivial' means of little value or importance, making it the direct antonym of 'important'.\nOption Check: Option (B) Trivial is correct; Essential, Useful, and Major are synonyms or near-synonyms of important."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nThe main antagonist in a movie.",
+        "options": [
+          "Hero",
+          "Protagonist",
+          "Villain",
+          "Sidekick"
+        ],
+        "explanation": "Core Concept: Identify the standard literary/film term for the main evil character or antagonist.\nStep-by-Step Solution: A 'Villain' is the main antagonist whose actions oppose the hero/protagonist.\nOption Check: Option (C) Villain is exact; Hero and Protagonist are the main positive lead, and Sidekick is a companion."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nAn action that cannot be changed.",
+        "options": [
+          "Irascible",
+          "Irrevocable",
+          "Irrefutable",
+          "Irreplicable"
+        ],
+        "explanation": "Core Concept: Match Latin-root adjectives to their exact meanings.\nStep-by-Step Solution: 'Irrevocable' means not able to be changed, reversed, or recovered.\nOption Check: Option (B) Irrevocable is correct; Irascible means easily angered, Irrefutable means impossible to disprove, and Irreplicable means impossible to duplicate."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence.\nMany people in the world are blind ________ their own faults.",
+        "options": [
+          "for",
+          "by",
+          "about",
+          "to"
+        ],
+        "explanation": "Core Concept: Use the fixed adjective-preposition collocation 'blind to' for figurative unawareness.\nStep-by-Step Solution: 'Blind to' means unwilling or unable to notice or acknowledge something (e.g., blind to one's own faults), whereas 'blind in' is used for physical loss of sight in an eye.\nOption Check: Option (D) 'to' is the standard grammatical preposition; for, by, and about are incorrect collocations."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice?\nHad she sent invitation cards to all the guests on Monday?",
+        "options": [
+          "Had invitation cards been sent by her to all the guests on Monday?",
+          "Have invitation cards been sent by her to all the guests on Monday?",
+          "Were invitation cards sent by her to all the guests on Monday?",
+          "Were all the guests send invitation cards by her on Monday?"
+        ],
+        "explanation": "Core Concept: Past Perfect interrogative active ('Had + S + V3 + O?') converts to passive as 'Had + O + been + V3 + by + S?'.\nStep-by-Step Solution: Keeping the Past Perfect tense ('Had') and inserting 'been + V3 (sent)' gives: 'Had invitation cards been sent by her to all the guests on Monday?'\nOption Check: Option (A) preserves the Past Perfect tense and passive structure accurately; (B) shifts to Present Perfect, and (C)/(D) shift to Simple Past."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Active Voice?\nThe annual award ceremony was attended by hundreds of distinguished guests from different countries.",
+        "options": [
+          "Hundreds of distinguished guests from different countries attend the annual award ceremony.",
+          "Hundreds of distinguished guests from different countries attended the annual award ceremony.",
+          "Hundreds of distinguished guests from different countries are attending the annual award ceremony.",
+          "Hundreds of distinguished guests from different countries will attend the annual award ceremony."
+        ],
+        "explanation": "Core Concept: Simple Past passive ('was/were + V3') converts to Simple Past active ('S + V2 + O').\nStep-by-Step Solution: Moving the agent 'Hundreds of distinguished guests from different countries' to subject position and changing 'was attended' to Simple Past 'attended' yields Option (B).\nOption Check: Option (B) retains Simple Past tense accurately; (A) is Simple Present, (C) is Present Continuous, and (D) is Simple Future."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence.\nThe principal promised the student that he would look ________ the matter.",
+        "options": [
+          "for",
+          "in",
+          "to",
+          "into"
+        ],
+        "explanation": "Core Concept: Choose the correct phrasal verb with 'look' meaning 'to investigate'.\nStep-by-Step Solution: 'Look into' means to investigate or examine a matter carefully.\nOption Check: Option (D) 'into' is exact; 'look for' means search for, 'look in' means pay a brief visit, and 'look to' means rely on."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. In case Options A, B and C are not found suitable, choose Option D: 'No improvement required.'\nThe principal stated that the proposed plan was (in accordance to the guidelines) issued by the education department.",
+        "options": [
+          "in accordance with the guidelines",
+          "in accordance for the guidelines",
+          "in accordance on the guidelines",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Use the fixed prepositional phrase 'in accordance with'.\nStep-by-Step Solution: The standard English idiom is 'in accordance with' (meaning in conformity or agreement with), not 'in accordance to'.\nOption Check: Option (A) 'in accordance with the guidelines' is grammatically exact; 'for' and 'on' are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are fixed in their positions. Rearrange the jumbled sentences A, B, C, and D in a logical sequence.\nS1. 'What is sixteen and three multiplied?' asked the teacher.\nA. The boy evidently was trying to fool him and was being contrary on purpose.\nB. The boy blinked.\nC. He had corrected this error repeatedly, and now the boy persisted in saying twenty-four.\nD. The teacher persisted, and the boy promptly answered: 'Twenty-four,' with, as it seemed to the teacher, a wicked smile on his lips.\nS2. How could this fellow be made to obtain fifty in the class test and go up by double-promotion to the first form, as his parents fondly hoped?",
+        "options": [
+          "DACB",
+          "BDAC",
+          "BACD",
+          "CDAB"
+        ],
+        "explanation": "Core Concept: Follow cause-and-effect dialogue flow and pronoun/demonstrative links ('this error', 'persisted').\nStep-by-Step Solution: After the teacher's question (S1), the boy's immediate reaction is B ('The boy blinked.'). Next, D follows naturally ('The teacher persisted, and the boy promptly answered: Twenty-four...'). Then A interprets the boy's wicked smile ('The boy evidently was trying to fool him...'), followed by C explaining 'this error' ('He had corrected this error repeatedly, and now the boy persisted in saying twenty-four.'), leading smoothly into S2. Sequence: B → D → A → C.\nOption Check: Option (B) BDAC creates the only coherent chronological narrative; DACB and CDAB place reactions before the prompt."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option that can replace the underlined part to improve the sentence. If you feel Options A, B, or C do not improve the sentence, then choose Option D: 'No improvement required.'\nHe studied all night for the exam but (failed to remember nothing) the next day.",
+        "options": [
+          "failed to remember anything",
+          "failed to forget everything",
+          "failed to forget anything",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Avoid double negatives in standard English ('failed to ... nothing').\nStep-by-Step Solution: Since 'failed' already carries negative meaning, pairing it with 'nothing' creates a double negative. Replacing 'nothing' with 'anything' gives the grammatically correct 'failed to remember anything'.\nOption Check: Option (A) 'failed to remember anything' resolves the double negative cleanly; (B) and (C) reverse the intended meaning."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\n\nTea and coffee are consumed daily by millions of people and are integral to various cultural rituals. The consumption of tea, particularly in countries like China and India, is deeply rooted in history and tradition. However, coffee has become a staple in Western countries, especially in the form of espresso and cappuccino. Both beverages have been credited with providing an energy boost, as they contain caffeine, a natural stimulant that _____(A)_____ the central nervous system.\nWhile many people enjoy tea for its calming and soothing qualities, coffee is often preferred for its stronger, more stimulating effects. Some studies suggest that tea, especially green tea, has a higher concentration of antioxidants, which _____(B)_____ contribute to improved health. Coffee, however, has been linked to several health benefits, such as improving _____(C)_____ (Cognitive) function and reducing the risk of certain diseases. Despite these benefits, excessive consumption of both drinks may lead to negative health effects like insomnia, anxiety, and digestive issues.\nInterestingly, both tea and coffee are also known for their social functions. In many cultures, drinking tea or coffee serves as a moment of relaxation or a way to bond with others. These drinks are commonly shared during breaks at work or in social gatherings, making them an important _____(D)_____ in daily life.\nWhether consumed for energy, socializing, or health, tea and coffee are beverages that have stood the test of time, continuing to _____(E)_____ (influence) people's routines and habits worldwide. Their global significance is undeniable, and their popularity only seems to expand.\n\nFill in blank (A) with the correct verb form to complete the sentence.",
+        "options": [
+          "stimulates",
+          "has stimulate",
+          "stimulated",
+          "stimulating"
+        ],
+        "explanation": "Core Concept: Match subject-verb agreement and Simple Present tense for a general scientific fact.\nStep-by-Step Solution: The antecedent 'a natural stimulant' is singular and the sentence states a general truth in present tense, requiring the singular present verb 'stimulates'.\nOption Check: Option (A) stimulates is grammatically exact; 'has stimulate' is ungrammatical, 'stimulated' shifts tense, and 'stimulating' lacks an auxiliary."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\n\nTea and coffee are consumed daily by millions of people and are integral to various cultural rituals. The consumption of tea, particularly in countries like China and India, is deeply rooted in history and tradition. However, coffee has become a staple in Western countries, especially in the form of espresso and cappuccino. Both beverages have been credited with providing an energy boost, as they contain caffeine, a natural stimulant that _____(A)_____ the central nervous system.\nWhile many people enjoy tea for its calming and soothing qualities, coffee is often preferred for its stronger, more stimulating effects. Some studies suggest that tea, especially green tea, has a higher concentration of antioxidants, which _____(B)_____ contribute to improved health. Coffee, however, has been linked to several health benefits, such as improving _____(C)_____ (Cognitive) function and reducing the risk of certain diseases. Despite these benefits, excessive consumption of both drinks may lead to negative health effects like insomnia, anxiety, and digestive issues.\nInterestingly, both tea and coffee are also known for their social functions. In many cultures, drinking tea or coffee serves as a moment of relaxation or a way to bond with others. These drinks are commonly shared during breaks at work or in social gatherings, making them an important _____(D)_____ in daily life.\nWhether consumed for energy, socializing, or health, tea and coffee are beverages that have stood the test of time, continuing to _____(E)_____ (influence) people's routines and habits worldwide. Their global significance is undeniable, and their popularity only seems to expand.\n\nFill in blank (B) with the correct modal verb expressing ability.",
+        "options": [
+          "can",
+          "may",
+          "should",
+          "will"
+        ],
+        "explanation": "Core Concept: Select the modal verb that specifically expresses capability/ability.\nStep-by-Step Solution: Among the four modals, 'can' directly expresses ability/capacity ('which can contribute to improved health').\nOption Check: Option (A) 'can' fits the explicit prompt requirement ('expressing ability'); 'may' expresses permission/possibility, 'should' obligation, and 'will' future certainty."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\n\nTea and coffee are consumed daily by millions of people and are integral to various cultural rituals. The consumption of tea, particularly in countries like China and India, is deeply rooted in history and tradition. However, coffee has become a staple in Western countries, especially in the form of espresso and cappuccino. Both beverages have been credited with providing an energy boost, as they contain caffeine, a natural stimulant that _____(A)_____ the central nervous system.\nWhile many people enjoy tea for its calming and soothing qualities, coffee is often preferred for its stronger, more stimulating effects. Some studies suggest that tea, especially green tea, has a higher concentration of antioxidants, which _____(B)_____ contribute to improved health. Coffee, however, has been linked to several health benefits, such as improving _____(C)_____ (Cognitive) function and reducing the risk of certain diseases. Despite these benefits, excessive consumption of both drinks may lead to negative health effects like insomnia, anxiety, and digestive issues.\nInterestingly, both tea and coffee are also known for their social functions. In many cultures, drinking tea or coffee serves as a moment of relaxation or a way to bond with others. These drinks are commonly shared during breaks at work or in social gatherings, making them an important _____(D)_____ in daily life.\nWhether consumed for energy, socializing, or health, tea and coffee are beverages that have stood the test of time, continuing to _____(E)_____ (influence) people's routines and habits worldwide. Their global significance is undeniable, and their popularity only seems to expand.\n\nChoose the most appropriate meaning of the word in (C): 'Cognitive'.",
+        "options": [
+          "Emotional",
+          "Physical",
+          "Social",
+          "Intellectual"
+        ],
+        "explanation": "Core Concept: Know the vocabulary meaning of 'cognitive'.\nStep-by-Step Solution: 'Cognitive' relates to mental processes of thinking, learning, memory, and understanding — closest in meaning to 'Intellectual'.\nOption Check: Option (D) Intellectual is correct; Emotional, Physical, and Social refer to different domains."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\n\nTea and coffee are consumed daily by millions of people and are integral to various cultural rituals. The consumption of tea, particularly in countries like China and India, is deeply rooted in history and tradition. However, coffee has become a staple in Western countries, especially in the form of espresso and cappuccino. Both beverages have been credited with providing an energy boost, as they contain caffeine, a natural stimulant that _____(A)_____ the central nervous system.\nWhile many people enjoy tea for its calming and soothing qualities, coffee is often preferred for its stronger, more stimulating effects. Some studies suggest that tea, especially green tea, has a higher concentration of antioxidants, which _____(B)_____ contribute to improved health. Coffee, however, has been linked to several health benefits, such as improving _____(C)_____ (Cognitive) function and reducing the risk of certain diseases. Despite these benefits, excessive consumption of both drinks may lead to negative health effects like insomnia, anxiety, and digestive issues.\nInterestingly, both tea and coffee are also known for their social functions. In many cultures, drinking tea or coffee serves as a moment of relaxation or a way to bond with others. These drinks are commonly shared during breaks at work or in social gatherings, making them an important _____(D)_____ in daily life.\nWhether consumed for energy, socializing, or health, tea and coffee are beverages that have stood the test of time, continuing to _____(E)_____ (influence) people's routines and habits worldwide. Their global significance is undeniable, and their popularity only seems to expand.\n\nFill in blank (D) with the correct noun expressing a repeated practice or tradition.",
+        "options": [
+          "occasion",
+          "activity",
+          "value",
+          "ritual"
+        ],
+        "explanation": "Core Concept: Select the noun that specifically denotes a repeated cultural practice or tradition.\nStep-by-Step Solution: 'Ritual' means a regularly repeated customary practice or tradition (echoing the passage's opening 'cultural rituals').\nOption Check: Option (D) ritual matches the definition directly; occasion, activity, and value are too general."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-29-shift-2-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-29",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\n\nTea and coffee are consumed daily by millions of people and are integral to various cultural rituals. The consumption of tea, particularly in countries like China and India, is deeply rooted in history and tradition. However, coffee has become a staple in Western countries, especially in the form of espresso and cappuccino. Both beverages have been credited with providing an energy boost, as they contain caffeine, a natural stimulant that _____(A)_____ the central nervous system.\nWhile many people enjoy tea for its calming and soothing qualities, coffee is often preferred for its stronger, more stimulating effects. Some studies suggest that tea, especially green tea, has a higher concentration of antioxidants, which _____(B)_____ contribute to improved health. Coffee, however, has been linked to several health benefits, such as improving _____(C)_____ (Cognitive) function and reducing the risk of certain diseases. Despite these benefits, excessive consumption of both drinks may lead to negative health effects like insomnia, anxiety, and digestive issues.\nInterestingly, both tea and coffee are also known for their social functions. In many cultures, drinking tea or coffee serves as a moment of relaxation or a way to bond with others. These drinks are commonly shared during breaks at work or in social gatherings, making them an important _____(D)_____ in daily life.\nWhether consumed for energy, socializing, or health, tea and coffee are beverages that have stood the test of time, continuing to _____(E)_____ (influence) people's routines and habits worldwide. Their global significance is undeniable, and their popularity only seems to expand.\n\nChoose the antonym of the word in (E): 'influence'.",
+        "options": [
+          "Control",
+          "Power",
+          "Weakness",
+          "Neglect"
+        ],
+        "explanation": "Core Concept: Select the word most opposite in meaning to 'influence' (affect/shape/have an effect on).\nStep-by-Step Solution: In the passage, 'influence' is used as a verb ('continuing to influence people's routines'), meaning to actively shape or affect. Its most direct verb antonym among the options is 'Neglect' (to pay no attention to / fail to affect or care for).\nOption Check: Option (D) Neglect matches the official answer key; Control and Power are near-synonyms of influence, while Weakness is a noun referring to lack of strength."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

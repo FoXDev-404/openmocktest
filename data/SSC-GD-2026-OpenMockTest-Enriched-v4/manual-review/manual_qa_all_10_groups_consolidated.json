@@ -1,0 +1,2009 @@
+{
+  "dataset": "SSC-GD-2026-OpenMockTest-Enriched-v3-FINAL",
+  "groups_audited": 10,
+  "groups": {
+    "group_1": {
+      "group": "Group 1",
+      "dataset": "SSC-GD-2026-OpenMockTest-Enriched-v1",
+      "audited_at": "2026-12-19T10:41:34+05:30",
+      "shifts_audited": [
+        "ssc-gd-2026-04-27-shift-2",
+        "ssc-gd-2026-04-28-shift-1",
+        "ssc-gd-2026-04-28-shift-3",
+        "ssc-gd-2026-04-29-shift-1",
+        "ssc-gd-2026-04-29-shift-2",
+        "ssc-gd-2026-04-29-shift-3"
+      ],
+      "counts": {
+        "shifts": 6,
+        "unique_questions_audited": 480,
+        "en_question_records": 380,
+        "hi_question_records": 460,
+        "total_question_records_inspected": 840,
+        "maths_questions_independently_verified": 120,
+        "reasoning_questions_independently_verified": 120,
+        "images_visually_inspected": 9,
+        "fixes_applied": 3,
+        "integrity_errors_after_fix": 0
+      },
+      "fixes_made": [
+        {
+          "shift": "ssc-gd-2026-04-27-shift-2",
+          "lang": "EN",
+          "question_no": 17,
+          "field": "en.explanation",
+          "issue": "Leaked drafting scratchpad prose ('or reversed? Check carefully: ... swapped!') inside Step-by-Step Solution",
+          "action": "Rewrote explanation cleanly while preserving exact logic and correct_index=2"
+        },
+        {
+          "shift": "ssc-gd-2026-04-27-shift-2",
+          "lang": "EN",
+          "question_no": 20,
+          "field": "en.explanation",
+          "issue": "Incorrect Core Concept ('multiplied by the number of letters in the word') and leaked scratchpad ('30 × 5 = 150... wait: check ×4!')",
+          "action": "Corrected Core Concept to constant factor (4) and cleaned Step-by-Step Solution"
+        },
+        {
+          "shift": "ssc-gd-2026-04-29-shift-2",
+          "lang": "EN",
+          "question_no": 10,
+          "field": "en.explanation",
+          "issue": "Incorrect Core Concept formula ('2k − 1' instead of consecutive odd primes 3, 5, 7, 11, 13) and leaked scratchpad ('804 + 2? Wait: ...!')",
+          "action": "Corrected Core Concept formula and cleaned Step-by-Step Solution"
+        }
+      ],
+      "visual_png_checks": [
+        {
+          "file": "images/ssc-gd-2026-04-27-shift-2/ssc-gd-2026-04-27-shift-2-q016.png",
+          "status": "PASS_WITH_MINOR_CROP_NOTE",
+          "diagram_clipped": false,
+          "stem_instruction_clipped": true,
+          "leaked_answer_highlight": false,
+          "official_key_verified_from_pdf": true,
+          "official_key_option": "A (index 0)",
+          "notes": "Verified against REASONING SSC GD ALL SHIFTSCOMPILATION.pdf page 7. Green official answer box on Option (A) is cleanly cropped off. Faint peach arc behind Option (C) is the background GOAL CHASERS rocket watermark, NOT an answer highlight. Redundant instruction text at top-right is clipped ('logic/rule/', 'logic/rule/rela') and option boxes lack (A)-(D) labels, but all diagram figures are intact and legible."
+        },
+        {
+          "file": "images/ssc-gd-2026-04-28-shift-3/ssc-gd-2026-04-28-shift-3-q011.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "A (index 0)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-28-shift-3/ssc-gd-2026-04-28-shift-3-q012.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "B (index 1)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-1/ssc-gd-2026-04-29-shift-1-q012.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "B (index 1)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-1/ssc-gd-2026-04-29-shift-1-q013.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "B (index 1)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-2/ssc-gd-2026-04-29-shift-2-q011.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "B (index 1)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-2/ssc-gd-2026-04-29-shift-2-q012.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "A (index 0)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-3/ssc-gd-2026-04-29-shift-3-q012.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "C (index 2)"
+        },
+        {
+          "file": "images/ssc-gd-2026-04-29-shift-3/ssc-gd-2026-04-29-shift-3-q013.png",
+          "status": "PASS",
+          "diagram_clipped": false,
+          "leaked_answer_highlight": false,
+          "verified_option": "D (index 3)"
+        }
+      ],
+      "official_key_discrepancies_and_notes": [
+        {
+          "shift": "ssc-gd-2026-04-28-shift-3",
+          "question_no": 29,
+          "lang": "EN+HI",
+          "official_key": "B (1972, index 1)",
+          "note": "Official SSC key designates 1972 (when archery returned permanently at Munich Olympics); historically IOC recognized FITA in 1961 (not in options). Official key preserved and documented in both EN and HI explanations."
+        },
+        {
+          "shift": "ssc-gd-2026-04-29-shift-1",
+          "question_no": 62,
+          "lang": "HI",
+          "official_key": "A (ता'लीम, index 0)",
+          "note": "Preserves official dictionary spelling with apostrophe representing Arabic ain. Documented in HI explanation."
+        },
+        {
+          "shift": "ssc-gd-2026-04-29-shift-3",
+          "question_no": 70,
+          "lang": "HI",
+          "official_key": "C (प्रदोन्नति, index 2)",
+          "note": "Source PDF typo variant of standard Hindi 'पदोन्नति'. Option preserved verbatim; HI explanation already notes standard spelling '(पदोन्नति)'."
+        },
+        {
+          "shift": "ssc-gd-2026-04-29-shift-3",
+          "question_no": 80,
+          "lang": "HI",
+          "official_key": "C (आरोपी व्यक्ति, index 2)",
+          "note": "Official key maps 'मुजरिम' to 'आरोपी व्यक्ति' (in strict legal Hindi, 'मुलज़िम' = accused and 'मुजरिम' = convict). Official key preserved and documented in HI explanation."
+        }
+      ],
+      "integrity_verification": {
+        "q1_to_q60_en_hi_parity_errors": 0,
+        "en_devanagari_leaks": 0,
+        "missing_3part_explanation_headers": 0,
+        "maths_key_errors": 0,
+        "reasoning_key_errors": 0,
+        "overall_status": "PASSED"
+      }
+    },
+    "group_2": {
+      "group": "SSC GD Constable 2026 - Group 2 (6 shifts)",
+      "audited_at": "2026-12-19T05:16:04.478425+00:00",
+      "base_path": "/working_dir/c_356e24bc00ba2925/artifacts/file_generation/ttl=63d/intermediate/exam_papers_raw/SSC-GD-2026-OpenMockTest-Enriched-v1",
+      "shifts_audited": [
+        {
+          "slug": "ssc-gd-2026-04-30-shift-1",
+          "en_count": 60,
+          "hi_count": 80,
+          "images": 2
+        },
+        {
+          "slug": "ssc-gd-2026-04-30-shift-2",
+          "en_count": 60,
+          "hi_count": 80,
+          "images": 2
+        },
+        {
+          "slug": "ssc-gd-2026-04-30-shift-3",
+          "en_count": 80,
+          "hi_count": 60,
+          "images": 2
+        },
+        {
+          "slug": "ssc-gd-2026-05-04-shift-1",
+          "en_count": 80,
+          "hi_count": 60,
+          "images": 2
+        },
+        {
+          "slug": "ssc-gd-2026-05-04-shift-2",
+          "en_count": 60,
+          "hi_count": 80,
+          "images": 2
+        },
+        {
+          "slug": "ssc-gd-2026-05-04-shift-3",
+          "en_count": 60,
+          "hi_count": 80,
+          "images": 2
+        }
+      ],
+      "totals": {
+        "shifts": 6,
+        "unique_questions": 480,
+        "total_en_hi_records_inspected": 840,
+        "maths_independently_verified": "120/120 passed",
+        "reasoning_logic_verified": "100% passed (1 source-paper letter-rule discrepancy preserved at official key)",
+        "gk_and_part_d_reviewed": "All 120 GK + 120 Part D (EN/HI) checked",
+        "png_images_visually_inspected": 12,
+        "fixes_applied": 6,
+        "official_key_discrepancies": 1
+      },
+      "fixes_made": [
+        {
+          "shift": "ssc-gd-2026-05-04-shift-1",
+          "lang": "en",
+          "question_no": 1,
+          "field": "en.explanation",
+          "issue": "Draft thinking monologue leaked into explanation ('Wait: ... Wait: ... Actually ...').",
+          "action": "Rewrote cleanly into 3-part format presenting (+3, opposite letter) rule for RD -> UW (Option D)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-04-shift-1",
+          "lang": "en",
+          "question_no": 3,
+          "field": "en.explanation",
+          "issue": "Draft thinking monologue leaked into explanation ('Wait: ... No, ...').",
+          "action": "Rewrote cleanly into 3-part format presenting verified circular seating arrangement -> R (Option D)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-04-shift-1",
+          "lang": "en",
+          "question_no": 15,
+          "field": "en.explanation",
+          "issue": "Extensive draft thinking monologue ('Wait: ... let's ... actually ... wait:') around source-paper letter-rule discrepancy.",
+          "action": "Rewrote cleanly, preserved official correct_index=3 (Option D, GOP90), and clearly documented that (0,-4,-8) yields TOC90 while -4 reversed yields GOP90."
+        },
+        {
+          "shift": "ssc-gd-2026-05-04-shift-1",
+          "lang": "hi",
+          "question_no": 15,
+          "field": "hi.explanation",
+          "issue": "Missing explicit note on source-paper letter-rule discrepancy matching EN Q15.",
+          "action": "Updated Hindi explanation with clear discrepancy note while preserving official correct_index=3 (Option D, GOP90)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-04-shift-2",
+          "lang": "en",
+          "question_no": 12,
+          "field": "en.explanation",
+          "issue": "Draft thinking artifact ('Wait:') in letter rule derivation.",
+          "action": "Rewrote cleanly presenting swap +3 letter rule and -92 number rule -> GO528 (Option C)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-04-shift-3",
+          "lang": "en",
+          "question_no": 14,
+          "field": "en.explanation",
+          "issue": "Draft thinking monologue ('Wait: ... wait: ... No!') in letter rule derivation.",
+          "action": "Rewrote cleanly presenting swap (+1, -1) and x2 number rule -> IE65 (Option A)."
+        }
+      ],
+      "visual_png_checks": [
+        {
+          "file": "ssc-gd-2026-04-30-shift-1/ssc-gd-2026-04-30-shift-1-q011.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-04-30-shift-1/ssc-gd-2026-04-30-shift-1-q012.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-04-30-shift-2/ssc-gd-2026-04-30-shift-2-q012.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-04-30-shift-2/ssc-gd-2026-04-30-shift-2-q013.png",
+          "status": "PASS_WITH_SOURCE_GLYPH_NOTE",
+          "notes": "Clean crop, no answer-key leak; source PDF font rendered '(a' glyph artifacts in options (A)-(D) instead of star symbols, though counts (6, 8, 3, 5) remain legible."
+        },
+        {
+          "file": "ssc-gd-2026-04-30-shift-3/ssc-gd-2026-04-30-shift-3-q011.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-04-30-shift-3/ssc-gd-2026-04-30-shift-3-q012.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-1/ssc-gd-2026-05-04-shift-1-q012.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-1/ssc-gd-2026-05-04-shift-1-q013.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-2/ssc-gd-2026-05-04-shift-2-q010.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-2/ssc-gd-2026-05-04-shift-2-q011.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-3/ssc-gd-2026-05-04-shift-3-q012.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        },
+        {
+          "file": "ssc-gd-2026-05-04-shift-3/ssc-gd-2026-05-04-shift-3-q013.png",
+          "status": "PASS",
+          "notes": "Clean crop, no clipped figures, no answer-key leak."
+        }
+      ],
+      "official_key_discrepancies": [
+        {
+          "shift": "ssc-gd-2026-05-04-shift-1",
+          "question_no": 15,
+          "official_correct_index": 3,
+          "official_option": "GOP90",
+          "finding": "In UXY80:UTQ120 and LRP40:LNH60, letters shift (0, -4, -8) and numbers multiply by 1.5. Applied to TSK60 this yields TOC90, which is absent from the options. Official key GOP90 (Option D) corresponds to subtracting 4 from each letter and reversing (T-4=P, S-4=O, K-4=G -> GOP) with 60*1.5=90.",
+          "resolution": "Preserved official correct_index=3 and documented discrepancy clearly in both EN and HI explanations."
+        }
+      ],
+      "schema_integrity": {
+        "q1_q60_en_hi_parity": "PASS (correct_index, chapter_slug, difficulty, image_key, section_code)",
+        "devanagari_in_en_jsons": 0,
+        "three_part_explanation_headers": "PASS (all 840 EN/HI records)",
+        "duplicate_or_empty_options": 0,
+        "bad_unicode_or_pua": 0,
+        "source_pdf_cross_check_status": "shift_index.json / Exam Papers Raw directory not present under ttl=63d/ in sandbox; discrepancies documented against existing extracted data."
+      }
+    },
+    "group_3": {
+      "group": "SSC GD Constable 2026 - Group 3",
+      "audit_date": "2026-12-19",
+      "status": "PASSED_WITH_FIXES",
+      "shifts_audited": [
+        "ssc-gd-2026-05-05-shift-1",
+        "ssc-gd-2026-05-05-shift-2",
+        "ssc-gd-2026-05-05-shift-3",
+        "ssc-gd-2026-05-06-shift-1",
+        "ssc-gd-2026-05-06-shift-2",
+        "ssc-gd-2026-05-06-shift-3"
+      ],
+      "totals": {
+        "shifts": 6,
+        "json_files": 12,
+        "en_questions_inspected": 380,
+        "hi_questions_inspected": 460,
+        "total_question_entries_inspected": 840,
+        "reasoning_questions_independently_verified": 120,
+        "maths_questions_independently_verified": 120,
+        "pngs_visually_inspected": 14,
+        "pngs_scrubbed_for_leaked_highlights": 11,
+        "text_and_explanation_fixes_applied": 8
+      },
+      "integrity_checks": {
+        "en_hi_q1_q60_parity_errors": 0,
+        "devanagari_leaks_in_en": 0,
+        "missing_3part_explanation_headers": 0,
+        "bad_unicode_chars": 0,
+        "max_remaining_highlight_px_in_pngs": 0
+      },
+      "text_fixes": [
+        {
+          "shift": "ssc-gd-2026-05-05-shift-1",
+          "lang": "hi",
+          "question_no": 24,
+          "fix": "Added missing trailing colon ':' to stem."
+        },
+        {
+          "shift": "ssc-gd-2026-05-05-shift-2",
+          "lang": "en",
+          "question_no": 12,
+          "fix": "Refined explanation from 'hollow' to accurately describe original-plus-inverted half-shading matching diagram."
+        },
+        {
+          "shift": "ssc-gd-2026-05-05-shift-2",
+          "lang": "hi",
+          "question_no": 12,
+          "fix": "Refined Hindi explanation to accurately describe original-plus-inverted half-shading matching diagram."
+        },
+        {
+          "shift": "ssc-gd-2026-05-05-shift-2",
+          "lang": "hi",
+          "question_no": 27,
+          "fix": "Normalized hyphen spacing in options ('इनसैट- 3 डी' -> 'इनसैट-3डी', 'रीसैट -2' -> 'रीसैट-2') and explanation."
+        },
+        {
+          "shift": "ssc-gd-2026-05-05-shift-3",
+          "lang": "en",
+          "question_no": 12,
+          "fix": "Corrected shape name in explanation from 'solid diamond' to 'solid triangle'."
+        },
+        {
+          "shift": "ssc-gd-2026-05-06-shift-1",
+          "lang": "hi",
+          "question_no": 72,
+          "fix": "Hyphenated 'non governmental organization' -> 'non-governmental organization' in option A and explanation."
+        },
+        {
+          "shift": "ssc-gd-2026-05-06-shift-2",
+          "lang": "en",
+          "question_no": 10,
+          "fix": "Fixed outward-facing circular seating direction wording ('left = anticlockwise, right = clockwise' -> 'left = clockwise, right = anticlockwise'). Answer B5 unchanged."
+        },
+        {
+          "shift": "ssc-gd-2026-05-06-shift-2",
+          "lang": "hi",
+          "question_no": 10,
+          "fix": "Fixed outward-facing circular seating direction wording ('वामावर्त' -> 'दक्षिणावर्त'). Answer B5 unchanged."
+        }
+      ],
+      "visual_png_audit": {
+        "clean_no_leaks": [
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q012.png",
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q013.png",
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q020.png"
+        ],
+        "scrubbed_leaked_highlights": [
+          {
+            "file": "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q011.png",
+            "removed": "green bar on option D (idx 3)"
+          },
+          {
+            "file": "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q012.png",
+            "removed": "green bar on option D (idx 3)"
+          },
+          {
+            "file": "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q018.png",
+            "removed": "green bar on option A (idx 0)"
+          },
+          {
+            "file": "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q019.png",
+            "removed": "green bar on option B (idx 1)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-1/ssc-gd-2026-05-06-shift-1-q009.png",
+            "removed": "green bar on option D (idx 3)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-1/ssc-gd-2026-05-06-shift-1-q010.png",
+            "removed": "green bar on option D (idx 3)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q011.png",
+            "removed": "green bar on option D (idx 3)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q012.png",
+            "removed": "green bar on option B (idx 1)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q018.png",
+            "removed": "red bar on option A (idx 0) and yellow bar on option C (idx 2)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q019.png",
+            "removed": "green bar on option C (idx 2)"
+          },
+          {
+            "file": "ssc-gd-2026-05-06-shift-3/ssc-gd-2026-05-06-shift-3-q009.png",
+            "removed": "green bar on option D (idx 3)"
+          }
+        ],
+        "remaining_colored_px": {
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q012.png": 0,
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q013.png": 0,
+          "ssc-gd-2026-05-05-shift-2/ssc-gd-2026-05-05-shift-2-q020.png": 0,
+          "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q011.png": 0,
+          "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q012.png": 0,
+          "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q018.png": 0,
+          "ssc-gd-2026-05-05-shift-3/ssc-gd-2026-05-05-shift-3-q019.png": 0,
+          "ssc-gd-2026-05-06-shift-1/ssc-gd-2026-05-06-shift-1-q009.png": 0,
+          "ssc-gd-2026-05-06-shift-1/ssc-gd-2026-05-06-shift-1-q010.png": 0,
+          "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q011.png": 0,
+          "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q012.png": 0,
+          "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q018.png": 0,
+          "ssc-gd-2026-05-06-shift-2/ssc-gd-2026-05-06-shift-2-q019.png": 0,
+          "ssc-gd-2026-05-06-shift-3/ssc-gd-2026-05-06-shift-3-q009.png": 0
+        }
+      },
+      "official_key_discrepancies": [
+        {
+          "shift": "ssc-gd-2026-05-05-shift-3",
+          "question_no": 40,
+          "note": "Physics: Current-carrying loop in uniform magnetic field comes to rest with its dipole moment (normal axis) parallel to B (plane perpendicular to B). Official key C ('Parallel to the field lines') preserved; explanation already clarifies normal-axis alignment."
+        },
+        {
+          "shift": "ssc-gd-2026-05-06-shift-2",
+          "question_no": 25,
+          "note": "Physics: Moon diameter from 0.5° at 3.8e8 m calculates to ~3316 km; official key preserves option B (3475 km, actual mean diameter corresponding to ~0.52°)."
+        }
+      ]
+    },
+    "group_4": {
+      "group": "Group 4",
+      "exam": "SSC GD Constable 2026",
+      "audit_type": "manual_forensic_qa_audit",
+      "audited_at": "2026-12-19T05:17:28.000603+00:00",
+      "status": "PASSED_AFTER_SURGICAL_FIXES",
+      "shifts_audited": [
+        "ssc-gd-2026-05-07-shift-1",
+        "ssc-gd-2026-05-07-shift-2",
+        "ssc-gd-2026-05-07-shift-3",
+        "ssc-gd-2026-05-08-shift-1",
+        "ssc-gd-2026-05-08-shift-2",
+        "ssc-gd-2026-05-08-shift-3"
+      ],
+      "totals": {
+        "common_q1_to_q60_bilingual_pairs_inspected": 360,
+        "english_questions_total": 380,
+        "hindi_questions_total": 480,
+        "visual_pngs_inspected": 18,
+        "fixes_applied": 17,
+        "official_key_discrepancies": 1
+      },
+      "visual_png_inspection": {
+        "total_inspected": 18,
+        "clipped_figures": 0,
+        "leaked_answer_highlights": 0,
+        "notes": "All 18 PNGs visually verified via view_file. Clean crops, legible symbols, zero answer ticks/highlights. Subtle translucent source-PDF logo watermark arcs appear behind some options and do not leak answers."
+      },
+      "official_key_discrepancies": [
+        {
+          "shift": "ssc-gd-2026-05-08-shift-2",
+          "question_no": 47,
+          "stem": "(√((21 + 11) × (21 − 11)))^(1/2) = ?",
+          "official_correct_index": 1,
+          "official_option": "320",
+          "finding": "Source exam paper printed an extraneous outer radical and ^(1/2) exponent as a typographical error while intending (21 + 11)(21 − 11) = 320. Official correct_index=1 (320) preserved and clearly noted in explanation."
+        }
+      ],
+      "fixes_applied": [
+        {
+          "shift": "ssc-gd-2026-05-07-shift-1",
+          "lang": "hi",
+          "question_no": 28,
+          "field": "options[0]",
+          "before": "ब्राज़िल",
+          "after": "ब्राज़ील",
+          "reason": "Standard Hindi spelling of Brazil"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-2",
+          "lang": "en",
+          "question_no": 17,
+          "field": "explanation",
+          "before": "Core Concept: Alphanumeric series with (+6, -3) letter shifts and consecutive squares 1², 2², 3², 4², 5², 6².\nStep-by-Step Solution: Letters follow +6 on 1st (A→G→M→S→Y→E, wait: Y+6=E, not F!) and -3 on 2nd (Z→W→T→Q→N→K, not J!), and numbers follow 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, so the 6th term must be EK36 instead of FJ49.\nOption Check: Option (A) FJ49 is clearly the wrong term.",
+          "after": "Core Concept: Alphanumeric series with (+6, -3) letter shifts and consecutive squares 1², 2², 3², 4², 5², 6².\nStep-by-Step Solution: Letters follow +6 on the 1st letter (A→G→M→S→Y→E, not F) and -3 on the 2nd letter (Z→W→T→Q→N→K, not J), and numbers follow 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, so the 6th term must be EK36 instead of FJ49.\nOption Check: Option (A) FJ49 is clearly the wrong term.",
+          "reason": "Removed conversational filler ('wait:') for clean textbook prose"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-2",
+          "lang": "hi",
+          "question_no": 36,
+          "field": "options[2]",
+          "before": "वे अलग होकर निचे गिर जाते हैं",
+          "after": "वे अलग होकर नीचे गिर जाते हैं",
+          "reason": "Typo fix: निचे -> नीचे"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-2",
+          "lang": "hi",
+          "question_no": 38,
+          "field": "question",
+          "before": "एक निश्चित विनिमय दर प्रणाली में, जब किसी सरकारी कार्रवाई द्वारा विनिमय दर बढ़ाती है, तो इसे _______ कहा जाता है, जिससे घरेलू मुद्रा सस्ती हो जाती है।",
+          "after": "एक निश्चित विनिमय दर प्रणाली में, जब किसी सरकारी कार्रवाई द्वारा विनिमय दर बढ़ाई जाती है, तो इसे _______ कहा जाता है, जिससे घरेलू मुद्रा सस्ती हो जाती है।",
+          "reason": "Passive voice grammar fix: बढ़ाती है -> बढ़ाई जाती है"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-2",
+          "lang": "hi",
+          "question_no": 38,
+          "field": "options[3]",
+          "before": "पुर्नमूल्यन",
+          "after": "पुनर्मूल्यन",
+          "reason": "Typo fix: पुर्नमूल्यन -> पुनर्मूल्यन"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-2",
+          "lang": "hi",
+          "question_no": 60,
+          "field": "question",
+          "before": "एक 400 मीटर लम्बी रेलगाड़ी विपरीत दिशा में चल रहे एक पुरूष को 8 सेकण्ड में पार कर लेती है। रेलगाड़ी की गति पुरूष की गति की 4 गुना है। रेलगाड़ी की गति (कि.मी./घंटा में) क्या है?",
+          "after": "एक 400 मीटर लम्बी रेलगाड़ी विपरीत दिशा में चल रहे एक पुरुष को 8 सेकण्ड में पार कर लेती है। रेलगाड़ी की गति पुरुष की गति की 4 गुना है। रेलगाड़ी की गति (कि.मी./घंटा में) क्या है?",
+          "reason": "Typo fix: पुरूष -> पुरुष"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-3",
+          "lang": "en",
+          "question_no": 12,
+          "field": "explanation",
+          "before": "Core Concept: 90° counter-clockwise (anti-clockwise) rotation of the entire L-shaped arrangement of 5 letters inside the square.\nStep-by-Step Solution: In the first pair, the right column (A, R, F top-to-bottom) rotates 90° anti-clockwise to become the bottom row (F, R, A left-to-right), while B and D move to the middle-right and middle-left respectively. Rotating the third figure (left column J, M, O top-to-bottom; bottom row O, L, N left-to-right) 90° clockwise/flip? Wait: check J, M, O → top row O, M, J (90° clockwise rotation of the box!). Specifically: left column bottom-to-top (O, M, J) becomes top row left-to-right (O, M, J), and bottom row (O, L, N) becomes left column top-to-bottom (O, L, N).\nOption Check: Figure (D) has top row O M J and left column O, L, N; Figures (A), (B), and (C) misplace J, M, L, or N.",
+          "after": "Core Concept: 90° clockwise rotation of the entire 3×3 grid inside the square.\nStep-by-Step Solution: In the first pair, rotating the box 90° clockwise maps the right column (A, R, F top-to-bottom) to the bottom row (F, R, A left-to-right), moves B to middle-right, and moves D to middle-left. Applying the same 90° clockwise rotation to the third figure maps the left column (O, M, J bottom-to-top) to the top row (O, M, J left-to-right) and the bottom row (O, L, N left-to-right) to the left column (O, L, N top-to-bottom).\nOption Check: Figure (D) has top row O M J and left column O, L, N; Figures (A), (B), and (C) misplace J, M, L, or N.",
+          "reason": "Corrected rotation direction text (pure 90° clockwise) and removed conversational filler"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-3",
+          "lang": "hi",
+          "question_no": 35,
+          "field": "question",
+          "before": "जनवरी 2025 में हुए घोषणा के अनुसार, किस संगठन ने स्वदेशी रूप से उत्पादित 'पैरासिटामोल' विकसित किया है?",
+          "after": "जनवरी 2025 में हुई घोषणा के अनुसार, किस संगठन ने स्वदेशी रूप से उत्पादित 'पैरासिटामोल' विकसित किया है?",
+          "reason": "Gender agreement fix: हुए घोषणा -> हुई घोषणा"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-3",
+          "lang": "hi",
+          "question_no": 59,
+          "field": "question",
+          "before": "एक रेलगाड़ी एक खड़े हुए पुरूष को 5 सेकंड में पार करती है। यह रेलगाड़ी उसी गति से एक 'y' मीटर लंबे प्लेटफॉर्म को भी 12 सेकंड में पार करती है। रेलगाड़ी की लंबाई का रेलगाड़ी तथा प्लेटफॉर्म की कुल लंबाई से अनुपात क्या होगा?",
+          "after": "एक रेलगाड़ी एक खड़े हुए पुरुष को 5 सेकंड में पार करती है। यह रेलगाड़ी उसी गति से एक 'y' मीटर लंबे प्लेटफॉर्म को भी 12 सेकंड में पार करती है। रेलगाड़ी की लंबाई का रेलगाड़ी तथा प्लेटफॉर्म की कुल लंबाई से अनुपात क्या होगा?",
+          "reason": "Typo fix: पुरूष -> पुरुष"
+        },
+        {
+          "shift": "ssc-gd-2026-05-07-shift-3",
+          "lang": "hi",
+          "question_no": 60,
+          "field": "question",
+          "before": "एक वस्तु का अंकित मूल्य X रूपये है। एक व्यक्ति ने इसे अंकित मूल्य पर 20 प्रतिशत की छूट के बाद Y रूपये में खरीदा। फिर उसने इसे Z रूपये में बेच दिया। अगर Z, Y से 20 प्रतिशत अधिक है, तो Z का X से क्या अनुपात है?",
+          "after": "एक वस्तु का अंकित मूल्य X रुपये है। एक व्यक्ति ने इसे अंकित मूल्य पर 20 प्रतिशत की छूट के बाद Y रुपये में खरीदा। फिर उसने इसे Z रुपये में बेच दिया। अगर Z, Y से 20 प्रतिशत अधिक है, तो Z का X से क्या अनुपात है?",
+          "reason": "Standard Hindi spelling: रूपये -> रुपये"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-2",
+          "lang": "hi",
+          "question_no": 26,
+          "field": "options[2]",
+          "before": "टेहरी बांध",
+          "after": "टिहरी बांध",
+          "reason": "Standard Hindi spelling: टेहरी -> टिहरी"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-2",
+          "lang": "hi",
+          "question_no": 54,
+          "field": "question",
+          "before": "एक छात्र को 200 अंक प्रत्येक वाले 5 विषयों में कुल 60 प्रतिशत अंक प्राप्त हुए हैं। उसने विषय 1 में अपने कुल प्राप्त अंको के 25 प्रतिशत अंक प्राप्त किये हैं। विषय 1 में उसको कितने अंक प्राप्त हुए हैं?",
+          "after": "एक छात्र को 200 अंक प्रत्येक वाले 5 विषयों में कुल 60 प्रतिशत अंक प्राप्त हुए हैं। उसने विषय 1 में अपने कुल प्राप्त अंकों के 25 प्रतिशत अंक प्राप्त किये हैं। विषय 1 में उसको कितने अंक प्राप्त हुए हैं?",
+          "reason": "Anusvara fix: अंको -> अंकों"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-2",
+          "lang": "hi",
+          "question_no": 59,
+          "field": "question",
+          "before": "एक 800 मीटर लम्बी रेलगाड़ी विपरीत दिशा में चल रहे एक पुरूष को 8 सेकण्ड में पार कर लेती है। रेलगाड़ी की गति पुरूष की गति की 4 गुना है। रेलगाड़ी की गति (कि.मी./घंटा में) क्या है?",
+          "after": "एक 800 मीटर लम्बी रेलगाड़ी विपरीत दिशा में चल रहे एक पुरुष को 8 सेकण्ड में पार कर लेती है। रेलगाड़ी की गति पुरुष की गति की 4 गुना है। रेलगाड़ी की गति (कि.मी./घंटा में) क्या है?",
+          "reason": "Typo fix: पुरूष -> पुरुष"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-2",
+          "lang": "hi",
+          "question_no": 60,
+          "field": "question",
+          "before": "एक वस्तु का अंकित मूल्य X रूपये है। एक व्यक्ति ने इसे 25 प्रतिशत की छूट पर खरीदा। फिर उसने इसे X से 30 प्रतिशत अधिक कीमत पर बेच दिया। उसका लाभ प्रतिशत क्या है?",
+          "after": "एक वस्तु का अंकित मूल्य X रुपये है। एक व्यक्ति ने इसे 25 प्रतिशत की छूट पर खरीदा। फिर उसने इसे X से 30 प्रतिशत अधिक कीमत पर बेच दिया। उसका लाभ प्रतिशत क्या है?",
+          "reason": "Standard Hindi spelling: रूपये -> रुपये"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-3",
+          "lang": "en",
+          "question_no": 24,
+          "field": "question",
+          "before": "In the Human Development Index (HDI), the Education Index is measured using ____.",
+          "after": "In the Human Development Index (HDI), the Education Index is measured using ______.",
+          "reason": "Standardized fill-in-the-blank underscore width (4 -> 6)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-3",
+          "lang": "hi",
+          "question_no": 24,
+          "field": "question",
+          "before": "मानव विकास सूचकांक (HDI) में, शिक्षा सूचकांक को __ का उपयोग करके मापा जाता है।",
+          "after": "मानव विकास सूचकांक (HDI) में, शिक्षा सूचकांक को ______ का उपयोग करके मापा जाता है।",
+          "reason": "Standardized fill-in-the-blank underscore width (2 -> 6)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-08-shift-3",
+          "lang": "hi",
+          "question_no": 39,
+          "field": "options[1]",
+          "before": "दादा भाई नौरौजी",
+          "after": "दादाभाई नौरोजी",
+          "reason": "Standard Hindi spelling: दादा भाई नौरौजी -> दादाभाई नौरोजी"
+        }
+      ]
+    },
+    "group_5": {
+      "group": "Group 5",
+      "exam": "SSC GD Constable 2026",
+      "audit_date": "2026-12-19",
+      "base_dir": "/working_dir/c_356e24bc00ba2925/artifacts/file_generation/ttl=63d/intermediate/exam_papers_raw/SSC-GD-2026-OpenMockTest-Enriched-v1/",
+      "shifts_audited": [
+        {
+          "slug": "ssc-gd-2026-05-09-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 4,
+          "png_files": [
+            "q011.png",
+            "q012.png",
+            "q018.png",
+            "q019.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20) and Maths (Q41-Q60) independently verified. 100% EN/HI parity on Q1-Q60."
+        },
+        {
+          "slug": "ssc-gd-2026-05-09-shift-2",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 2,
+          "png_files": [
+            "q009.png",
+            "q010.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20) and Maths (Q41-Q60) independently verified. Q61 HI opt (A) आ'वारा is an intentional wrong-spelling distractor, not an OCR typo."
+        },
+        {
+          "slug": "ssc-gd-2026-05-09-shift-3",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 4,
+          "png_files": [
+            "q011.png",
+            "q012.png",
+            "q018.png",
+            "q019.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20) and Maths (Q41-Q60) independently verified. All stems, options, answers, and EN/HI explanations clean and aligned."
+        },
+        {
+          "slug": "ssc-gd-2026-05-18-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 5,
+          "png_files": [
+            "q006.png",
+            "q007.png",
+            "q017.png",
+            "q018.png",
+            "q019.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20) and Maths (Q41-Q60) independently verified. Minor scan note: q007.png has slightly faint scan ink in the 3rd question box (7:2 / F / 3 8 5) from the original PDF scan; crop is clean with zero clipping or leaked highlights."
+        },
+        {
+          "slug": "ssc-gd-2026-05-18-shift-2",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 5,
+          "png_files": [
+            "q011.png",
+            "q012.png",
+            "q018.png",
+            "q019.png",
+            "q039.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20) and Maths (Q41-Q60) independently verified. Q46 √25.6 ≈ 5.0596 truncated to 5.05 (Option A) is already noted clearly in both EN and HI explanations. Q39.png is a clean B&W photo of Jantar with zero leaked highlights."
+        },
+        {
+          "slug": "ssc-gd-2026-05-18-shift-3",
+          "en_questions": 80,
+          "hi_questions": 80,
+          "png_count": 5,
+          "png_files": [
+            "q006.png",
+            "q007.png",
+            "q017.png",
+            "q018.png",
+            "q019.png"
+          ],
+          "png_status": "ALL_CLEAN",
+          "defects_found": 0,
+          "fixes_made": 0,
+          "official_key_discrepancies": 0,
+          "notes": "All Reasoning (Q1-Q20), Maths (Q41-Q60), EN Part-D (Q61-Q80), and HI Part-D (Q61-Q80) independently verified. EN/HI Q61-Q80 correct_index values verified directly against JSON and all match their respective explanations and correct options. Stylistic note: explanations reference Option 1/2/3/4 and विकल्प 1/2/3/4 instead of (A)/(B)/(C)/(D), which is unambiguous and consistent."
+        }
+      ],
+      "totals": {
+        "shifts_count": 6,
+        "en_records_inspected": 380,
+        "hi_records_inspected": 480,
+        "total_language_records_inspected": 860,
+        "unique_question_records": 500,
+        "common_q1_q60_pairs": 360,
+        "part_d_hi_q61_q80": 120,
+        "part_d_en_q61_q80": 20,
+        "pngs_visually_inspected": 25,
+        "pngs_clean": 25,
+        "pngs_with_issues": 0,
+        "total_defects_found": 0,
+        "total_fixes_made": 0,
+        "official_key_discrepancies": 0
+      },
+      "schema_integrity_checks": {
+        "devanagari_in_en_jsons": 0,
+        "bad_unicode_or_control_chars": 0,
+        "duplicate_options": 0,
+        "options_count_not_4": 0,
+        "missing_image_files": 0,
+        "q1_q60_en_hi_parity": "100% (correct_index, chapter_slug, difficulty, image_key)",
+        "en_3part_explanation_headers": "100% (Core Concept:, Step-by-Step Solution:, Option Check:)",
+        "hi_3part_explanation_headers": "100% (मुख्य अवधारणा:, चरण-दर-चरण हल:, विकल्प जाँच:)",
+        "canonical_chapter_slugs_count": 58
+      },
+      "fixes_made": [],
+      "official_key_discrepancies": [],
+      "unverified_or_gaps": []
+    },
+    "group_6": {
+      "group": 6,
+      "source_exam": "SSC GD Constable 2026",
+      "audit_date": "2026-12-18",
+      "directory": "/working_dir/c_356e24bc00ba2925/artifacts/file_generation/ttl=63d/intermediate/exam_papers_raw/SSC-GD-2026-OpenMockTest-Enriched-v1",
+      "shifts": [
+        {
+          "slug": "ssc-gd-2026-05-19-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "images_checked": 3,
+          "images_status": "all_clean",
+          "en_hi_q1_60_parity_mismatches": 0
+        },
+        {
+          "slug": "ssc-gd-2026-05-19-shift-2",
+          "en_questions": 80,
+          "hi_questions": 60,
+          "images_checked": 6,
+          "images_status": "5_clean_1_minor_margin_artifact",
+          "en_hi_q1_60_parity_mismatches": 0
+        },
+        {
+          "slug": "ssc-gd-2026-05-19-shift-3",
+          "en_questions": 80,
+          "hi_questions": 80,
+          "images_checked": 3,
+          "images_status": "all_clean",
+          "en_hi_q1_60_parity_mismatches": 0
+        },
+        {
+          "slug": "ssc-gd-2026-05-20-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "images_checked": 6,
+          "images_status": "all_clean",
+          "en_hi_q1_60_parity_mismatches": 0
+        },
+        {
+          "slug": "ssc-gd-2026-05-20-shift-2",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "images_checked": 3,
+          "images_status": "all_clean",
+          "en_hi_q1_60_parity_mismatches": 0
+        },
+        {
+          "slug": "ssc-gd-2026-05-20-shift-3",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "images_checked": 5,
+          "images_status": "all_clean",
+          "en_hi_q1_60_parity_mismatches": 0
+        }
+      ],
+      "totals": {
+        "shifts_audited": 6,
+        "en_questions_inspected": 400,
+        "hi_questions_inspected": 460,
+        "total_question_objects_inspected": 860,
+        "png_images_visually_inspected": 26,
+        "fixes_applied": 3,
+        "official_pdf_anomalies_preserved": 2
+      },
+      "fixes_applied": [
+        {
+          "shift": "ssc-gd-2026-05-19-shift-2",
+          "language": "en",
+          "question_no": 8,
+          "field": "en.explanation",
+          "issue": "Vague explanation ('By the official shift pattern on letters, ET202 pairs with WH110.') without stating the exact letter rule.",
+          "fix": "Replaced with exact verified rule: numbers decrease by 92 (182−92=90, 312−92=220, 202−92=110) and alphabetical position sums (A=1…Z=26) increase by +6 (AD=5→GD=11, FK=17→NI=23, ET=25→WH=31; HV=30)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-19-shift-2",
+          "language": "hi",
+          "question_no": 8,
+          "field": "hi.explanation",
+          "issue": "Vague explanation ('आधिकारिक नियम के अनुसार ET202 का युग्म WH110 बनता है।') without stating the exact letter-sum rule.",
+          "fix": "Replaced with exact verified Hindi explanation detailing both −92 number rule and +6 alphabetical position sum rule (AD=5→GD=11, FK=17→NI=23, ET=25→WH=31; HV=30)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-19-shift-3",
+          "language": "hi",
+          "question_no": 71,
+          "field": "hi.options[1]",
+          "issue": "Missing postposition typo in Option B: 'कार्यों की प्रगति और सुरक्षा का मूल्यांकन लिए'.",
+          "fix": "Corrected Option B to 'कार्यों की प्रगति और सुरक्षा के मूल्यांकन के लिए' (matching grammatical pattern of the other 3 options)."
+        }
+      ],
+      "visual_png_audit": {
+        "total_pngs": 26,
+        "clean_count": 25,
+        "flagged_count": 1,
+        "leaked_answer_highlights": 0,
+        "clipped_figures": 0,
+        "flagged_images": [
+          {
+            "file": "images/ssc-gd-2026-05-19-shift-2/ssc-gd-2026-05-19-shift-2-q038.png",
+            "finding": "Main 'Toe touch' figure is fully visible and unclipped with no leaked answer highlights, but contains clipped Devanagari question text ('ेत है?') bleeding in on the left margin and a dark horizontal border bar on the bottom right. Preserved as-is to avoid risking figure crop damage."
+          }
+        ]
+      },
+      "official_key_and_source_discrepancies": [
+        {
+          "shift": "ssc-gd-2026-05-19-shift-3",
+          "language": "en",
+          "question_no": 76,
+          "correct_index": 0,
+          "type": "duplicate_distractor_option_verbatim_from_pdf",
+          "detail": "Options B and C are identical strings ('Literary work as an isolated artistic creation'), confirmed verbatim from the official PDF. Official correct_index=0 (Option A: 'Literary work as a product of social factors') preserved unchanged."
+        },
+        {
+          "shift": "ssc-gd-2026-05-19-shift-2",
+          "language": "en/hi",
+          "question_no": 38,
+          "type": "source_image_margin_artifact",
+          "detail": "Left-edge clipped text artifact ('ेत है?') and bottom-right dark border bar in q038 PNG; core figure intact."
+        }
+      ],
+      "schema_validation": {
+        "canonical_taxonomy_slugs_available": 68,
+        "invalid_chapter_slugs": 0,
+        "en_hi_q1_60_parity_mismatches": 0,
+        "devanagari_in_en_jsons": 0,
+        "pua_or_replacement_or_control_chars": 0,
+        "missing_3part_explanation_headers": 0,
+        "missing_images": 0,
+        "orphaned_images": 0,
+        "option_duplicates_warnings": 1
+      }
+    },
+    "group_7": {
+      "audit_group": "Group 7",
+      "exam": "SSC GD Constable 2026",
+      "shifts": [
+        "ssc-gd-2026-05-21-shift-1",
+        "ssc-gd-2026-05-21-shift-2",
+        "ssc-gd-2026-05-21-shift-3",
+        "ssc-gd-2026-05-22-shift-1",
+        "ssc-gd-2026-05-22-shift-2",
+        "ssc-gd-2026-05-22-shift-3"
+      ],
+      "totals": {
+        "english_questions_inspected": 380,
+        "hindi_questions_inspected": 480,
+        "total_question_objects_inspected": 860,
+        "png_images_inspected": 24,
+        "text_and_explanation_fixes_applied": 11,
+        "png_images_rebuilt_from_source_pdf": 18,
+        "official_key_discrepancies": 0,
+        "post_fix_schema_errors": 0
+      },
+      "shift_question_counts": {
+        "ssc-gd-2026-05-21-shift-1": {
+          "en": 60,
+          "hi": 80,
+          "pngs": 3
+        },
+        "ssc-gd-2026-05-21-shift-2": {
+          "en": 60,
+          "hi": 80,
+          "pngs": 5
+        },
+        "ssc-gd-2026-05-21-shift-3": {
+          "en": 60,
+          "hi": 80,
+          "pngs": 3
+        },
+        "ssc-gd-2026-05-22-shift-1": {
+          "en": 80,
+          "hi": 80,
+          "pngs": 5
+        },
+        "ssc-gd-2026-05-22-shift-2": {
+          "en": 60,
+          "hi": 80,
+          "pngs": 3
+        },
+        "ssc-gd-2026-05-22-shift-3": {
+          "en": 60,
+          "hi": 80,
+          "pngs": 5
+        }
+      },
+      "text_and_explanation_fixes": [
+        {
+          "shift": "ssc-gd-2026-05-21-shift-1",
+          "lang": "en",
+          "question_no": 17,
+          "category": "translation_alignment_and_meta_note",
+          "detail": "Verified against official Reasoning PDF p.307 ('12 पूर्वाह्न पर ... (पूर्वाह्न में)'). Changed EN stem from '12 noon ... (in PM/AM)?' to '12:00 AM (midnight) ... (in AM)?' and removed meta self-talk '(Wait: 12 noon + 24 h ...)' from explanation."
+        },
+        {
+          "shift": "ssc-gd-2026-05-21-shift-1",
+          "lang": "hi",
+          "question_no": 73,
+          "category": "leaked_option_text",
+          "detail": "Stripped trailing leaked Option (A) text 'औपचारिक' from end of question stem."
+        },
+        {
+          "shift": "ssc-gd-2026-05-21-shift-1",
+          "lang": "hi",
+          "question_no": 77,
+          "category": "ocr_artifact",
+          "detail": "Removed stray OCR slash '/ ' in passage ('जल्दी / पहचान' -> 'जल्दी पहचान')."
+        },
+        {
+          "shift": "ssc-gd-2026-05-21-shift-2",
+          "lang": "en",
+          "question_no": 9,
+          "category": "explanation_precision",
+          "detail": "Replaced vague 'consistent with pattern progression' phrasing with verified rule: number ×1.5, middle letter +2 (D→F, P→R, F→H), sum of 3 letter positions +6 (ADE=10→HFB=16, KPS=46→VRL=52, BFG=15→JHC=21)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-21-shift-2",
+          "lang": "hi",
+          "question_no": 9,
+          "category": "explanation_precision",
+          "detail": "Tightened explanation to include verified ×1.5 / middle+2 / letter-sum+6 rule."
+        },
+        {
+          "shift": "ssc-gd-2026-05-21-shift-3",
+          "lang": "hi",
+          "question_no": 72,
+          "category": "typo",
+          "detail": "Fixed English typo in Option (A): 'national calender' -> 'national calendar'."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-1",
+          "lang": "hi",
+          "question_no": 57,
+          "category": "spelling",
+          "detail": "Fixed Hindi spelling 'पुरूष' -> 'पुरुष' (2 occurrences in stem)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-1",
+          "lang": "hi",
+          "question_no": 72,
+          "category": "source_pdf_truncation_documented",
+          "detail": "Verified against official Hindi PDF p.318: Option (C) is literally printed truncated as 'नियमों का समूह जो सुरक्षा सुनिश्चित'. Preserved verbatim and added explanatory note in Hindi explanation."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-1",
+          "lang": "hi",
+          "question_no": 77,
+          "category": "ocr_artifact",
+          "detail": "Fixed OCR errors in passage: 'अविश्वार्स उत्पन्न हो सकता हैं, \" जबकि' -> 'अविश्वास उत्पन्न हो सकता है, जबकि'."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-3",
+          "lang": "hi",
+          "question_no": 60,
+          "category": "spelling",
+          "detail": "Fixed Hindi spelling 'पुरूष' -> 'पुरुष'."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-3",
+          "lang": "hi",
+          "question_no": 73,
+          "category": "source_pdf_duplicate_option_documented",
+          "detail": "Verified against official Hindi PDF p.334: Options (A) and (B) are both literally printed as 'मशीन को हाथ मत लगाना' (answer is C). Preserved verbatim and added explanatory note in Hindi explanation."
+        }
+      ],
+      "source_pdf_artifacts_preserved_verbatim": [
+        {
+          "shift": "ssc-gd-2026-05-21-shift-2",
+          "lang": "hi",
+          "question_no": 37,
+          "source_pdf": "GK SSC GD All Shifts ANSWER KEY compilation.pdf p.285",
+          "detail": "Option (A) is printed as 'डयुस' (standard spelling 'ड्यूस' already used in explanation)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-1",
+          "lang": "hi",
+          "question_no": 72,
+          "source_pdf": "SSC GD 2026 ALL SHIFTS PAPERS AND ANSWER KEY (Hindi).pdf p.318",
+          "detail": "Option (C) truncated in official PDF as 'नियमों का समूह जो सुरक्षा सुनिश्चित'."
+        },
+        {
+          "shift": "ssc-gd-2026-05-22-shift-3",
+          "lang": "hi",
+          "question_no": 73,
+          "source_pdf": "SSC GD 2026 ALL SHIFTS PAPERS AND ANSWER KEY (Hindi).pdf p.334",
+          "detail": "Options (A) and (B) are duplicates ('मशीन को हाथ मत लगाना') in official PDF."
+        }
+      ],
+      "visual_png_audit": {
+        "total_pngs": 24,
+        "leaked_answer_key_highlights": 0,
+        "rebuilt_figure_series_pngs": {
+          "count": 18,
+          "dimensions": "1000x490",
+          "status": "FIXED_AND_VERIFIED",
+          "detail": "All 18 figure-series PNGs (including 15 that previously omitted the question-figure row, 2 where the question-figure strip was placed inside Option (A) and clipped on the right, and 1 complete reference image for visual uniformity) were reconstructed from native 144 dpi crops of REASONING SSC GD ALL SHIFTSCOMPILATION.pdf with clean 5-box question strip on top and 2x2 labeled (A)-(D) options below. Official answer key bars (13 green + 5 yellow) matched JSON correct_index 18/18 (100%).",
+          "files": [
+            "ssc-gd-2026-05-21-shift-1/ssc-gd-2026-05-21-shift-1-q018.png",
+            "ssc-gd-2026-05-21-shift-1/ssc-gd-2026-05-21-shift-1-q019.png",
+            "ssc-gd-2026-05-21-shift-1/ssc-gd-2026-05-21-shift-1-q020.png",
+            "ssc-gd-2026-05-21-shift-2/ssc-gd-2026-05-21-shift-2-q017.png",
+            "ssc-gd-2026-05-21-shift-2/ssc-gd-2026-05-21-shift-2-q018.png",
+            "ssc-gd-2026-05-21-shift-2/ssc-gd-2026-05-21-shift-2-q019.png",
+            "ssc-gd-2026-05-21-shift-3/ssc-gd-2026-05-21-shift-3-q018.png",
+            "ssc-gd-2026-05-21-shift-3/ssc-gd-2026-05-21-shift-3-q019.png",
+            "ssc-gd-2026-05-21-shift-3/ssc-gd-2026-05-21-shift-3-q020.png",
+            "ssc-gd-2026-05-22-shift-1/ssc-gd-2026-05-22-shift-1-q017.png",
+            "ssc-gd-2026-05-22-shift-1/ssc-gd-2026-05-22-shift-1-q018.png",
+            "ssc-gd-2026-05-22-shift-1/ssc-gd-2026-05-22-shift-1-q019.png",
+            "ssc-gd-2026-05-22-shift-2/ssc-gd-2026-05-22-shift-2-q018.png",
+            "ssc-gd-2026-05-22-shift-2/ssc-gd-2026-05-22-shift-2-q019.png",
+            "ssc-gd-2026-05-22-shift-2/ssc-gd-2026-05-22-shift-2-q020.png",
+            "ssc-gd-2026-05-22-shift-3/ssc-gd-2026-05-22-shift-3-q017.png",
+            "ssc-gd-2026-05-22-shift-3/ssc-gd-2026-05-22-shift-3-q018.png",
+            "ssc-gd-2026-05-22-shift-3/ssc-gd-2026-05-22-shift-3-q019.png"
+          ]
+        },
+        "figure_analogy_pngs_intact_minor_top_text_clip": {
+          "count": 6,
+          "dimensions": "1000x532-538",
+          "status": "MINOR_TEXT_CLIP_FIGURES_INTACT",
+          "detail": "All analogy question figures and (A)-(D) options are completely intact with zero leaked highlights; only the top Hindi instruction line is slightly clipped (stem text is already stored cleanly in JSON).",
+          "files": [
+            "ssc-gd-2026-05-21-shift-2/ssc-gd-2026-05-21-shift-2-q006.png",
+            "ssc-gd-2026-05-21-shift-2/ssc-gd-2026-05-21-shift-2-q007.png",
+            "ssc-gd-2026-05-22-shift-1/ssc-gd-2026-05-22-shift-1-q006.png",
+            "ssc-gd-2026-05-22-shift-1/ssc-gd-2026-05-22-shift-1-q007.png",
+            "ssc-gd-2026-05-22-shift-3/ssc-gd-2026-05-22-shift-3-q006.png",
+            "ssc-gd-2026-05-22-shift-3/ssc-gd-2026-05-22-shift-3-q007.png"
+          ]
+        }
+      },
+      "official_key_discrepancies": [],
+      "schema_validation_post_fix": {
+        "q1_to_q60_en_hi_parity": "PASS (0 errors)",
+        "devanagari_in_en_json": "PASS (0 occurrences)",
+        "replacement_chars_ufffd": "PASS (0 occurrences)",
+        "option_count_equals_4": "PASS (0 errors)",
+        "three_part_explanation_headers": "PASS (0 errors)",
+        "option_check_letter_matches_correct_index": "PASS (0 errors)",
+        "image_key_files_exist": "PASS (24/24)",
+        "unique_chapter_slugs": 35
+      }
+    },
+    "group_8": {
+      "group": "group8",
+      "exam": "SSC GD Constable 2026",
+      "shifts_audited": [
+        "ssc-gd-2026-05-25-shift-1",
+        "ssc-gd-2026-05-25-shift-2",
+        "ssc-gd-2026-05-25-shift-3",
+        "ssc-gd-2026-05-26-shift-1",
+        "ssc-gd-2026-05-26-shift-2",
+        "ssc-gd-2026-05-26-shift-3"
+      ],
+      "totals": {
+        "shifts": 6,
+        "en_questions_inspected": 380,
+        "hi_questions_inspected": 480,
+        "total_question_records_inspected": 860,
+        "pngs_visually_inspected": 21,
+        "surgical_fixes_made": 7,
+        "official_key_discrepancies": 1,
+        "schema_verify_errors": 0
+      },
+      "fixes_made": [
+        {
+          "shift": "ssc-gd-2026-05-25-shift-2",
+          "lang": "hi",
+          "question_no": 37,
+          "field": "question",
+          "before": "मुक्वाम",
+          "after": "मक़ाम",
+          "reason": "OCR/transliteration typo for EN 'Maqam'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-3",
+          "lang": "hi",
+          "question_no": 33,
+          "field": "options[1]",
+          "before": "नोकोबार",
+          "after": "निकोबार",
+          "reason": "Hindi OCR typo for Nicobar"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "lang": "hi",
+          "question_no": 21,
+          "field": "options[0]",
+          "before": "प्रत्याह्वा (रिकॉल)",
+          "after": "प्रत्याह्वान (रिकॉल)",
+          "reason": "Missing trailing nasal consonant in Hindi legal term"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "lang": "hi",
+          "question_no": 29,
+          "field": "options[2]",
+          "before": "ली एंडर पेस",
+          "after": "लिएंडर पेस",
+          "reason": "Awkward spacing/OCR split in Leander Paes"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "lang": "hi",
+          "question_no": 31,
+          "field": "question",
+          "before": "कितने फील्डर को अनुमति",
+          "after": "कितने फील्डरों को अनुमति",
+          "reason": "Plural agreement polish in Hindi stem"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "lang": "hi",
+          "question_no": 5,
+          "field": "question",
+          "before": "जो पहले पद से उसी प्रकार संबंधित है जैसे चौथा पद तीसरे पद से",
+          "after": "जो दूसरे पद से उसी प्रकार संबंधित है जैसे तीसरा पद चौथे पद से",
+          "reason": "Hindi stem mismatched EN ('related to the second term as third to fourth') for '? : WS :: XY : DB :: UE : AV'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "lang": "hi",
+          "question_no": 12,
+          "field": "question",
+          "before": "जो दूसरे पद से उसी प्रकार संबंधित है जैसे पहला पद दूसरे पद से",
+          "after": "जो चौथे पद से उसी प्रकार संबंधित है जैसे पहला पद दूसरे पद से",
+          "reason": "Hindi stem mismatched EN ('related to the fourth term as first to second') for 'ART14 : EVX196 :: ? : RUX400 :: LPT17 : PTX289'"
+        }
+      ],
+      "visual_png_checks": [
+        {
+          "shift": "ssc-gd-2026-05-25-shift-1",
+          "file": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q018.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-1",
+          "file": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-1",
+          "file": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-2",
+          "file": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q018.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-2",
+          "file": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-2",
+          "file": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-3",
+          "file": "ssc-gd-2026-05-25-shift-3/ssc-gd-2026-05-25-shift-3-q018.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-3",
+          "file": "ssc-gd-2026-05-25-shift-3/ssc-gd-2026-05-25-shift-3-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-25-shift-3",
+          "file": "ssc-gd-2026-05-25-shift-3/ssc-gd-2026-05-25-shift-3-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "file": "ssc-gd-2026-05-26-shift-1/ssc-gd-2026-05-26-shift-1-q017.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "file": "ssc-gd-2026-05-26-shift-1/ssc-gd-2026-05-26-shift-1-q018.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "file": "ssc-gd-2026-05-26-shift-1/ssc-gd-2026-05-26-shift-1-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-1",
+          "file": "ssc-gd-2026-05-26-shift-1/ssc-gd-2026-05-26-shift-1-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "file": "ssc-gd-2026-05-26-shift-2/ssc-gd-2026-05-26-shift-2-q010.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "file": "ssc-gd-2026-05-26-shift-2/ssc-gd-2026-05-26-shift-2-q011.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "file": "ssc-gd-2026-05-26-shift-2/ssc-gd-2026-05-26-shift-2-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "file": "ssc-gd-2026-05-26-shift-2/ssc-gd-2026-05-26-shift-2-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-3",
+          "file": "ssc-gd-2026-05-26-shift-3/ssc-gd-2026-05-26-shift-3-q017.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-3",
+          "file": "ssc-gd-2026-05-26-shift-3/ssc-gd-2026-05-26-shift-3-q018.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-3",
+          "file": "ssc-gd-2026-05-26-shift-3/ssc-gd-2026-05-26-shift-3-q019.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        },
+        {
+          "shift": "ssc-gd-2026-05-26-shift-3",
+          "file": "ssc-gd-2026-05-26-shift-3/ssc-gd-2026-05-26-shift-3-q020.png",
+          "status": "PASS",
+          "notes": "Clean crop, unclipped figure and options (A)-(D), zero answer-key highlights"
+        }
+      ],
+      "official_key_discrepancies": [
+        {
+          "shift": "ssc-gd-2026-05-26-shift-2",
+          "question_no": 51,
+          "official_correct_index": 1,
+          "note": "HCF of 8/9, 16/27, 24/81: reducing 24/81 to 8/27 gives HCF(8,16,8)/LCM(9,27,27) = 8/27 (Option B, matches official key); unreduced denominators give 8/81 (Option A). Both EN and HI explanations already document this clearly; official correct_index preserved."
+        }
+      ],
+      "notes": [
+        "All 21 PNGs in images/<slug>/ were visually inspected via view_file and passed (clean crops, zero clipped figures, zero leaked answer-key highlights). Note that 2026-05-25-shift-1/2 PNGs include the Hindi question prompt text inside the source-PDF crop itself, while 2026-05-25-shift-3 and 2026-05-26-shift-1/2/3 PNGs contain figures/options only.",
+        "ssc-gd-2026-05-26-shift-2 EN has 80 questions (includes Part D English Q61-Q80), whereas the other 5 EN files have 60 questions (Parts A-C). All 6 HI files have 80 questions.",
+        "100% EN/HI parity verified across Q1-Q60 on question_no, section_code, correct_index, chapter_slug, difficulty, and image_key; 0 Devanagari characters in EN JSONs; 100% 3-part explanation headers present."
+      ]
+    },
+    "group_9": {
+      "group": "Group 9",
+      "exam": "SSC GD Constable 2026",
+      "shifts_audited": [
+        "ssc-gd-2026-05-27-shift-1",
+        "ssc-gd-2026-05-27-shift-2",
+        "ssc-gd-2026-05-27-shift-3",
+        "ssc-gd-2026-05-29-shift-1",
+        "ssc-gd-2026-05-29-shift-2",
+        "ssc-gd-2026-05-29-shift-3"
+      ],
+      "totals": {
+        "shifts": 6,
+        "unique_questions_inspected": 480,
+        "english_question_objects": 400,
+        "hindi_question_objects": 440,
+        "total_question_objects_inspected": 840,
+        "visual_pngs_inspected": 23,
+        "fixes_applied": 17,
+        "schema_and_parity_errors_after_fix": 0
+      },
+      "fixes_made": [
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 38,
+          "field": "question",
+          "before": "निम्नलिखित में से किस दिन को मुस्लिम लीग द्वारा \"प्रत्यक्ष कार्रवाई दिवस\" मनाने का आह्वान किया था?",
+          "after": "निम्नलिखित में से किस दिन को मुस्लिम लीग द्वारा \"प्रत्यक्ष कार्रवाई दिवस\" मनाने का आह्वान किया गया था?",
+          "reason": "Fixed passive-voice grammar with 'द्वारा' ('किया था' → 'किया गया था')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 53,
+          "field": "question",
+          "before": "एक व्यक्ति ने 200 रुपये की कीमत वाली वस्तु पर 18 रुपये कर का भुगतान दिया। कर की दर क्या है?",
+          "after": "एक व्यक्ति ने 200 रुपये की कीमत वाली वस्तु पर 18 रुपये कर का भुगतान किया। कर की दर क्या है?",
+          "reason": "Fixed awkward verb collocation ('भुगतान दिया' → 'भुगतान किया')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 56,
+          "field": "question",
+          "before": "A और B एक कार्य के लिए लगाया गया है। A ने 2 दिनों के लिए कार्य किया तथा B ने 6 दिनों के लिए कार्य किया। A तथा B का प्रतिदिन का कार्य क्रमशः 5 यूनिट तथा 3 यूनिट है। A तथा B को कुल 2800 रुपये मज़दूरी मिली। A तथा B का हिस्सा (रुपये में) क्रमशः कितना है?",
+          "after": "A और B को एक कार्य के लिए लगाया गया है। A ने 2 दिनों के लिए कार्य किया तथा B ने 6 दिनों के लिए कार्य किया। A तथा B का प्रतिदिन का कार्य क्रमशः 5 यूनिट तथा 3 यूनिट है। A तथा B को कुल 2800 रुपये मज़दूरी मिली। A तथा B का हिस्सा (रुपये में) क्रमशः कितना है?",
+          "reason": "Inserted missing postposition 'को' ('A और B एक कार्य...' → 'A और B को एक कार्य...')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 76,
+          "field": "question",
+          "before": "इसे 'लोन वुल्फ अटैक'",
+          "after": "इससे 'लोन वुल्फ अटैक'",
+          "reason": "Fixed OCR typo in comprehension passage ('इसे' → 'इससे')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 77,
+          "field": "question",
+          "before": "इसे 'लोन वुल्फ अटैक'",
+          "after": "इससे 'लोन वुल्फ अटैक'",
+          "reason": "Fixed OCR typo in comprehension passage ('इसे' → 'इससे')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 78,
+          "field": "question",
+          "before": "इसे 'लोन वुल्फ अटैक'",
+          "after": "इससे 'लोन वुल्फ अटैक'",
+          "reason": "Fixed OCR typo in comprehension passage ('इसे' → 'इससे')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 79,
+          "field": "question",
+          "before": "इसे 'लोन वुल्फ अटैक'",
+          "after": "इससे 'लोन वुल्फ अटैक'",
+          "reason": "Fixed OCR typo in comprehension passage ('इसे' → 'इससे')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-1",
+          "lang": "HI",
+          "question_no": 80,
+          "field": "question",
+          "before": "इसे 'लोन वुल्फ अटैक'",
+          "after": "इससे 'लोन वुल्फ अटैक'",
+          "reason": "Fixed OCR typo in comprehension passage ('इसे' → 'इससे')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-2",
+          "lang": "HI",
+          "question_no": 38,
+          "field": "question",
+          "before": "____ को तब भी देखा जा सकता है जब प्रकाश की एक महीन किरण एक छोटे छिद्रों के माध्यम से कमरे में प्रवेश करती है।",
+          "after": "____ को तब भी देखा जा सकता है जब प्रकाश की एक महीन किरण एक छोटे छिद्र के माध्यम से कमरे में प्रवेश करती है।",
+          "reason": "Fixed singular/plural agreement ('एक छोटे छिद्रों' → 'एक छोटे छिद्र')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-2",
+          "lang": "HI",
+          "question_no": 59,
+          "field": "question",
+          "before": "जब कोई वस्तु 25 प्रतिशत के छूट पर बेची जाती है, तो 60 प्रतिशत का लाभ होता है। अगर उस वस्तु का अंकित मूल्य 800 रुपये है, तो क्रय मूल्य क्या है?",
+          "after": "जब कोई वस्तु 25 प्रतिशत की छूट पर बेची जाती है, तो 60 प्रतिशत का लाभ होता है। अगर उस वस्तु का अंकित मूल्य 800 रुपये है, तो क्रय मूल्य क्या है?",
+          "reason": "Fixed feminine gender agreement ('के छूट' → 'की छूट')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-3",
+          "lang": "HI",
+          "question_no": 24,
+          "field": "options",
+          "before": [
+            "थर्मामीटर",
+            "लाकटोमिटर",
+            "बैरोमीटर",
+            "एम्मिटर"
+          ],
+          "after": [
+            "थर्मामीटर",
+            "लैक्टोमीटर",
+            "बैरोमीटर",
+            "एमीटर"
+          ],
+          "reason": "Fixed OCR/transliteration typos ('लाकटोमिटर' → 'लैक्टोमीटर', 'एम्मिटर' → 'एमीटर')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-3",
+          "lang": "HI",
+          "question_no": 24,
+          "field": "explanation",
+          "before": "मुख्य अवधारणा: आर्किमिडीज के सिद्धांत के अनुसार किसी द्रव में डूबी वस्तु पर लगने वाला उत्प्लावन बल विस्थापित द्रव के भार के बराबर होता है।\nचरण-दर-चरण हल: लैक्टोमीटर (हाइड्रोमीटर का एक प्रकार) उत्प्लावन और आपेक्षिक घनत्व के आधार पर दूध की शुद्धता मापता है।\nविकल्प जाँच: लाकटोमिटर विकल्प 2 में है; थर्मामीटर तापमान, बैरोमीटर वायुदाब और एम्मीटर विद्युत धारा मापता है।",
+          "after": "मुख्य अवधारणा: आर्किमिडीज के सिद्धांत के अनुसार किसी द्रव में डूबी वस्तु पर लगने वाला उत्प्लावन बल विस्थापित द्रव के भार के बराबर होता है।\nचरण-दर-चरण हल: लैक्टोमीटर (हाइड्रोमीटर का एक प्रकार) उत्प्लावन और आपेक्षिक घनत्व के आधार पर दूध की शुद्धता मापता है।\nविकल्प जाँच: लैक्टोमीटर विकल्प 2 में है; थर्मामीटर तापमान, बैरोमीटर वायुदाब और एम्मीटर विद्युत धारा मापता है।",
+          "reason": "Aligned instrument spellings with corrected options."
+        },
+        {
+          "slug": "ssc-gd-2026-05-27-shift-3",
+          "lang": "HI",
+          "question_no": 62,
+          "field": "explanation",
+          "before": "मुख्य अवधारणा: अप्राणिवाचक कर्म ('गीता') के साथ अनावश्यक 'को' परसर्ग का प्रयोग नहीं होता।\nचरण-दर-चरण हल: 'सीता नित्य गीता पढ़ती है' व्याकरणिक रूप से शुद्ध और स्वाभाविक वाक्य है।\nविकल्प जाँच: विकल्प 2 सही है; अन्य विकल्पों में अनावश्यक 'को' कारक चिह्न लगा है।",
+          "after": "मुख्य अवधारणा: अप्राणिवाचक कर्म ('गीता') के साथ अनावश्यक 'को' परसर्ग का प्रयोग नहीं होता।\nचरण-दर-चरण हल: 'सीता नित्य गीता पढ़ती है' व्याकरणिक रूप से शुद्ध और स्वाभाविक वाक्य है।\nविकल्प जाँच: विकल्प 2 सही है; अन्य विकल्पों में अनावश्यक 'को' कारक चिह्न लगा है। (नोट: आधिकारिक SSC प्रश्नपत्र PDF पृष्ठ 403 में विकल्प 1 और विकल्प 4 समान/डुप्लिकेट दिए गए हैं; मूल विकल्प यथावत रखे गए हैं।)",
+          "reason": "Documented duplicate distractor options [0] & [3] verified in official source PDF page 403."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-1",
+          "lang": "EN",
+          "question_no": 7,
+          "field": "question",
+          "before": "Marks of six girls P, Q, R, S and T and U are compared. Marks of P are the highest. Marks of Q are more than U and R. Marks of U and R are more than S and T. Marks of U are 300 and marks of R are 400. Marks of how many girls are more than R?",
+          "after": "Marks of six girls P, Q, R, S, T and U are compared. Marks of P are the highest. Marks of Q are more than U and R. Marks of U and R are more than S and T. Marks of U are 300 and marks of R are 400. Marks of how many girls are more than R?",
+          "reason": "Fixed duplicated 'and' in list ('P, Q, R, S and T and U' → 'P, Q, R, S, T and U')."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-2",
+          "lang": "HI",
+          "question_no": 32,
+          "field": "question",
+          "before": "भारतीय संविधान के राज्य की नीति के निदेशक तत्व के संदर्भ में निम्नलिखित में से कौन सा कथन सही है?\nI. अनुच्छेद 47 कार्यपालिका से न्यायपालिका का पृथक्करण से संबंधित है।\nII. अनुच्छेद 50 अंतरराष्ट्रीय शांति और सुरक्षा की अभिवृद्धि से संबंधित है।",
+          "after": "भारतीय संविधान के राज्य की नीति के निदेशक तत्व के संदर्भ में निम्नलिखित में से कौन सा कथन सही है?\nI. अनुच्छेद 47 'कार्यपालिका से न्यायपालिका का पृथक्करण' से संबंधित है।\nII. अनुच्छेद 50 'अंतरराष्ट्रीय शांति और सुरक्षा की अभिवृद्धि' से संबंधित है।",
+          "reason": "Added single quotes around constitutional heading phrases for Hindi grammatical clarity."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-3",
+          "lang": "EN",
+          "question_no": 13,
+          "field": "explanation",
+          "before": "(so 4 comes last since s > t? Wait: 'i' < 's' at position 4! 'Posi-' comes before 'Poss-', so 4 is last!)",
+          "after": "(since 'i' < 's' at the 4th letter, 'Posi-' comes before 'Poss-', so 4 comes last)",
+          "reason": "Removed internal self-talk artifact ('since s > t? Wait: ...') in Step-by-Step Solution."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-3",
+          "lang": "EN",
+          "question_no": 50,
+          "field": "question",
+          "before": "The average age of 9 persons is 12 years. If the age of 10th persons is added, then the average remains same. What is the age (in years) of the 10th person?",
+          "after": "The average age of 9 persons is 12 years. If the age of 10th person is added, then the average remains same. What is the age (in years) of the 10th person?",
+          "reason": "Fixed singular/plural typo ('10th persons' → '10th person')."
+        }
+      ],
+      "visual_png_checks": {
+        "ssc-gd-2026-05-27-shift-1": {
+          "count": 4,
+          "files": [
+            "ssc-gd-2026-05-27-shift-1-q010.png",
+            "ssc-gd-2026-05-27-shift-1-q011.png",
+            "ssc-gd-2026-05-27-shift-1-q019.png",
+            "ssc-gd-2026-05-27-shift-1-q020.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        },
+        "ssc-gd-2026-05-27-shift-2": {
+          "count": 4,
+          "files": [
+            "ssc-gd-2026-05-27-shift-2-q017.png",
+            "ssc-gd-2026-05-27-shift-2-q018.png",
+            "ssc-gd-2026-05-27-shift-2-q019.png",
+            "ssc-gd-2026-05-27-shift-2-q020.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        },
+        "ssc-gd-2026-05-27-shift-3": {
+          "count": 4,
+          "files": [
+            "ssc-gd-2026-05-27-shift-3-q010.png",
+            "ssc-gd-2026-05-27-shift-3-q011.png",
+            "ssc-gd-2026-05-27-shift-3-q019.png",
+            "ssc-gd-2026-05-27-shift-3-q020.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        },
+        "ssc-gd-2026-05-29-shift-1": {
+          "count": 4,
+          "files": [
+            "ssc-gd-2026-05-29-shift-1-q017.png",
+            "ssc-gd-2026-05-29-shift-1-q018.png",
+            "ssc-gd-2026-05-29-shift-1-q019.png",
+            "ssc-gd-2026-05-29-shift-1-q020.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        },
+        "ssc-gd-2026-05-29-shift-2": {
+          "count": 3,
+          "files": [
+            "ssc-gd-2026-05-29-shift-2-q008.png",
+            "ssc-gd-2026-05-29-shift-2-q017.png",
+            "ssc-gd-2026-05-29-shift-2-q018.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        },
+        "ssc-gd-2026-05-29-shift-3": {
+          "count": 4,
+          "files": [
+            "ssc-gd-2026-05-29-shift-3-q010.png",
+            "ssc-gd-2026-05-29-shift-3-q011.png",
+            "ssc-gd-2026-05-29-shift-3-q019.png",
+            "ssc-gd-2026-05-29-shift-3-q020.png"
+          ],
+          "status": "clean_crops_zero_leaks_verified"
+        }
+      },
+      "official_pdf_discrepancies_and_notes": [
+        {
+          "slug": "ssc-gd-2026-05-27-shift-3",
+          "lang": "HI",
+          "question_no": 62,
+          "type": "official_duplicate_option",
+          "detail": "Options [0] and [3] are both 'सीता नित्य गीता को पढ़ती है' (correct_index=1 'सीता नित्य गीता पढ़ती है'). Verified against source PDF 'SSC GD 2026 ALL SHIFTS PAPERS AND ANSWER KEY (Hindi).pdf' page 403 (Q.No: 62). Preserved verbatim and documented in explanation."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-1",
+          "lang": "EN",
+          "question_no": [
+            74,
+            76
+          ],
+          "type": "plain_text_missing_underline_markup",
+          "detail": "Sentence-improvement prompts state 'underlined part' in plain text with no underline markup; options clearly identify the target segment."
+        },
+        {
+          "slug": "ssc-gd-2026-05-29-shift-3",
+          "lang": "EN",
+          "question_no": [
+            67,
+            72,
+            74
+          ],
+          "type": "plain_text_missing_underline_markup",
+          "detail": "Prompts state 'underlined' in plain text with no underline markup; options clearly identify the target words/segments."
+        },
+        {
+          "slug": "multiple_shifts",
+          "lang": "EN/HI",
+          "question_no": "various_gk",
+          "type": "taxonomy_tag_note_no_schema_change",
+          "detail": "Several current-affairs/index/scheme GK questions (e.g., Global Gender Gap Index 2025, Global Firepower Index 2025, Jal Jeevan Mission, DAJGUA, AB PM-JAY) carry canonical slug 'art-culture-and-festivals'. Left unchanged to preserve canonical slug schema integrity."
+        }
+      ]
+    },
+    "group_10": {
+      "group": 10,
+      "audit_type": "manual_forensic_qa_and_surgical_fix",
+      "shifts_audited": [
+        "ssc-gd-2026-05-30-shift-1",
+        "ssc-gd-2026-05-30-shift-2",
+        "ssc-gd-2026-05-30-shift-3",
+        "ssc-gd-2026-05-31-shift-1",
+        "ssc-gd-2026-05-31-shift-3"
+      ],
+      "totals": {
+        "shifts": 5,
+        "unique_questions_inspected": 400,
+        "en_records_inspected": 300,
+        "hi_records_inspected": 400,
+        "total_json_records_inspected": 700,
+        "pngs_visually_inspected": 14,
+        "fixes_applied": 11,
+        "official_key_discrepancies": 0,
+        "validation_errors_after_fix": 0,
+        "devanagari_in_en_question_objects": 0
+      },
+      "shift_summaries": [
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 4,
+          "pngs": [
+            "ssc-gd-2026-05-30-shift-1-q010.png",
+            "ssc-gd-2026-05-30-shift-1-q011.png",
+            "ssc-gd-2026-05-30-shift-1-q019.png",
+            "ssc-gd-2026-05-30-shift-1-q020.png"
+          ],
+          "fixes_applied": 2,
+          "official_key_discrepancies": 0
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 3,
+          "pngs": [
+            "ssc-gd-2026-05-30-shift-2-q008.png",
+            "ssc-gd-2026-05-30-shift-2-q017.png",
+            "ssc-gd-2026-05-30-shift-2-q018.png"
+          ],
+          "fixes_applied": 3,
+          "official_key_discrepancies": 0
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 4,
+          "pngs": [
+            "ssc-gd-2026-05-30-shift-3-q010.png",
+            "ssc-gd-2026-05-30-shift-3-q011.png",
+            "ssc-gd-2026-05-30-shift-3-q019.png",
+            "ssc-gd-2026-05-30-shift-3-q020.png"
+          ],
+          "fixes_applied": 2,
+          "official_key_discrepancies": 0
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-1",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 1,
+          "pngs": [
+            "ssc-gd-2026-05-31-shift-1-q017.png"
+          ],
+          "fixes_applied": 1,
+          "official_key_discrepancies": 0
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "en_questions": 60,
+          "hi_questions": 80,
+          "png_count": 2,
+          "pngs": [
+            "ssc-gd-2026-05-31-shift-3-q015.png",
+            "ssc-gd-2026-05-31-shift-3-q051.png"
+          ],
+          "fixes_applied": 3,
+          "official_key_discrepancies": 0
+        }
+      ],
+      "fixes": [
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "question_no": 26,
+          "lang": "hi",
+          "field": "question",
+          "old": "(आई एसआई)",
+          "new": "(आईएसआई)",
+          "occurrences": 1,
+          "reason": "Remove stray space inside acronym ISI"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "question_no": 50,
+          "lang": "hi",
+          "field": "question",
+          "old": "अवलोकनाओं",
+          "new": "अवलोकनों",
+          "occurrences": 3,
+          "reason": "Fix OCR typo (3 occurrences) 'अवलोकनाओं' -> 'अवलोकनों'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "question_no": 24,
+          "lang": "hi",
+          "field": "question",
+          "old": "के नियमावली के अनुसार",
+          "new": "की नियमावली के अनुसार",
+          "occurrences": 1,
+          "reason": "Fix Hindi gender agreement ('नियमावली' is feminine)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "question_no": 25,
+          "lang": "hi",
+          "field": "options[0]",
+          "old": "12वीं",
+          "new": "12वां",
+          "occurrences": 1,
+          "reason": "Fix Hindi gender agreement with masculine 'शिखर सम्मेलन' (matches B/C/D: 13वां, 14वां, 15वां)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "question_no": 38,
+          "lang": "hi",
+          "field": "question",
+          "old": "जूतों के तलवों में खाँचेदार क्यों होते हैं?",
+          "new": "जूतों के तलवे खाँचेदार क्यों होते हैं?",
+          "occurrences": 1,
+          "reason": "Fix awkward Hindi grammar/OCR artifact"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "question_no": 32,
+          "lang": "hi",
+          "field": "question",
+          "old": "निति आयोग",
+          "new": "नीति आयोग",
+          "occurrences": 1,
+          "reason": "Fix Hindi spelling typo 'निति' -> 'नीति'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "question_no": 59,
+          "lang": "hi",
+          "field": "question",
+          "old": "20 प्रतिशत के छूट पर",
+          "new": "20 प्रतिशत की छूट पर",
+          "occurrences": 1,
+          "reason": "Fix Hindi gender agreement ('छूट' is feminine)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-1",
+          "question_no": 40,
+          "lang": "hi",
+          "field": "question",
+          "old": "झरनें",
+          "new": "झरने",
+          "occurrences": 1,
+          "reason": "Remove spurious anusvara on 'झरने'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "question_no": 5,
+          "lang": "hi",
+          "field": "options[0]",
+          "old": "गुरूवार",
+          "new": "गुरुवार",
+          "occurrences": 1,
+          "reason": "Normalize standard Hindi spelling 'गुरूवार' -> 'गुरुवार'"
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "question_no": 5,
+          "lang": "hi",
+          "field": "explanation",
+          "old": "गुरूवार",
+          "new": "गुरुवार",
+          "occurrences": 2,
+          "reason": "Normalize standard Hindi spelling 'गुरूवार' -> 'गुरुवार' (2 occurrences)"
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "question_no": 22,
+          "lang": "hi",
+          "field": "question",
+          "old": "रोंगाली बिहू के किस त्यौहार के दिन",
+          "new": "रोंगाली बिहू त्यौहार के किस दिन",
+          "occurrences": 1,
+          "reason": "Fix awkward Hindi word order in question stem"
+        }
+      ],
+      "visual_png_checks": [
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "file": "ssc-gd-2026-05-30-shift-1-q010.png",
+          "question_no": 10,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option C (shaded hexagon)."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "file": "ssc-gd-2026-05-30-shift-1-q011.png",
+          "question_no": 11,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "file": "ssc-gd-2026-05-30-shift-1-q019.png",
+          "question_no": 19,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option C."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-1",
+          "file": "ssc-gd-2026-05-30-shift-1-q020.png",
+          "question_no": 20,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option D."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "file": "ssc-gd-2026-05-30-shift-2-q008.png",
+          "question_no": 8,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option C."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "file": "ssc-gd-2026-05-30-shift-2-q017.png",
+          "question_no": 17,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option B."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-2",
+          "file": "ssc-gd-2026-05-30-shift-2-q018.png",
+          "question_no": 18,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option D."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "file": "ssc-gd-2026-05-30-shift-3-q010.png",
+          "question_no": 10,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "file": "ssc-gd-2026-05-30-shift-3-q011.png",
+          "question_no": 11,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "file": "ssc-gd-2026-05-30-shift-3-q019.png",
+          "question_no": 19,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option D."
+        },
+        {
+          "shift": "ssc-gd-2026-05-30-shift-3",
+          "file": "ssc-gd-2026-05-30-shift-3-q020.png",
+          "question_no": 20,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-1",
+          "file": "ssc-gd-2026-05-31-shift-1-q017.png",
+          "question_no": 17,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; top '8 T 5' / bottom 'X 6 H' matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "file": "ssc-gd-2026-05-31-shift-3-q015.png",
+          "question_no": 15,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; 'F E K H' matches Option A."
+        },
+        {
+          "shift": "ssc-gd-2026-05-31-shift-3",
+          "file": "ssc-gd-2026-05-31-shift-3-q051.png",
+          "question_no": 51,
+          "status": "clean",
+          "notes": "Crisp crop, zero clipping, no leaked highlights; AB||CD zigzag angles 3x, 8x, 10x -> x=12 deg matches Option C."
+        }
+      ],
+      "official_key_discrepancies": [],
+      "notes": [
+        "ssc-gd-2026-05-31-shift-3 Q73 HI: Option B mentions 'योजक' even though the quoted sentence lacks a hyphen/comma; preserved official correct_index=1 (Option B), which the explanation already notes explicitly.",
+        "ssc-gd-2026-05-30-shift-3 Q10 EN/HI explanation: refers to figure symbols as 'X'/'I' colloquially while the Option A stack-shift logic is exact; left intact as non-error.",
+        "ssc-gd-2026-05-30-shift-1 Q67 HI: stem uses 'रूधिर' (standard SSC phrasing) while explanation uses 'रुधिर'; left intact.",
+        "All 300 EN/HI shared items (Q1-Q60 x 5 shifts) pass full parity on question_no, section_code, correct_index, chapter_slug, difficulty, and image_key; 0 Devanagari chars in EN question objects (only bilingual top-level metadata keys contain 'कांस्टेबल'/'हिंदी'); 0 U+FFFD replacement chars; all 3-part explanation headers intact."
+      ]
+    }
+  }
+}

@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-04-30-shift-3",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-04-30 04:30 PM (Shift-3)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-30 04:30 PM (Shift-3)) - हिंदी",
+  "duration_minutes": 60,
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-04-30",
+  "exam_shift_label": "04:30 PM (Shift-3)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the second letter-cluster in the same way as the third letter-cluster is related to the fourth letter-cluster and the fifth letter-cluster is related to the sixth letter-cluster.\n? : WW :: ON : MG :: UC : SV",
+        "options": [
+          "YD",
+          "YC",
+          "AA",
+          "WD"
+        ],
+        "explanation": "Core Concept: Positional letter shift (−2 on first letter, −7 on second letter with cyclic wrap-around).\nStep-by-Step Solution: O(15)−2=M(13), N(14)−7=G(7); U(21)−2=S(19), C(3)−7=V(22). Reversing for WW: W(23)+2=Y(25) and W(23)+7=D(4) → YD.\nOption Check: Option (A) YD satisfies Y−2=W and D−7=W; YC, AA, and WD fail."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following question, sets of letter-clusters are given. The letter-clusters of each set are related to each other by some logic/rule/relation. From the given alternatives, select a group of letter-clusters which follows the same logic/rule/relation.\n(SK, WO, AS)\n(BG, FK, JO)",
+        "options": [
+          "(CO, GS, KW)",
+          "(NF, PJ, VN)",
+          "(WS, CW, EA)",
+          "(SU, XY, AC)"
+        ],
+        "explanation": "Core Concept: Constant +4 shift on both letter positions across the triad.\nStep-by-Step Solution: S+4=W+4=A and K+4=O+4=S; B+4=F+4=J and G+4=K+4=O. Checking (CO, GS, KW): C+4=G+4=K and O+4=S+4=W.\nOption Check: Option (A) (CO, GS, KW) follows the exact +4 rule; (B), (C), and (D) break the constant +4 step."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The calendar for the year 2011 will be the same as which of the following years?",
+        "options": [
+          "2017",
+          "2023",
+          "2035",
+          "2022"
+        ],
+        "explanation": "Core Concept: A non-leap year of the form (leap + 3) repeats its calendar after 11 years.\nStep-by-Step Solution: 2008 is a leap year, so 2011 is (leap + 3). Adding 11 years gives 2011 + 11 = 2022 (total odd days from 2011 to 2022 = 14 ≡ 0 mod 7).\nOption Check: Option (D) 2022 is exact; 2017 (+6), 2023 (+12), and 2035 (+24) do not have 0 odd days from 2011."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "5 persons J, K, L, P and Q are sitting in a row facing north (not necessarily in the same order). L is second to the left of J. L is second to the right of P. K is second to the left of Q. Who is sitting at the middle of the row?",
+        "options": [
+          "Q",
+          "L",
+          "K",
+          "P"
+        ],
+        "explanation": "Core Concept: Linear seating arrangement with 5 positions.\nStep-by-Step Solution: L is 2nd to the right of P and 2nd to the left of J → P _ L _ J, which immediately fixes L at position 3 (the exact middle). Placing K 2nd left of Q gives P, K, L, Q, J.\nOption Check: Option (B) L is in the middle (position 3); Q, K, and P occupy positions 4, 2, and 1."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "7 students P, Q, R, S, T, U and V are sitting around a circular table facing towards the centre (not necessarily in the same order). V is fourth to the right of Q. Considering towards the left of S, there is only 1 student between S and Q. T is not the immediate neighbour of V or S. P is fourth to the right of U. Considering towards the left of T, how many students are sitting between T and S?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "explanation": "Core Concept: Circular seating arrangement (7 seats facing centre).\nStep-by-Step Solution: Number seats 1–7 moving right (anticlockwise). Place Q at 1 → V (4th right) is at 5. One student between S and Q towards left of S → S is at 3 (going left from 3: 2 is between S and Q at 1). T is not adjacent to V(5) or S(3), so T cannot be at 2, 4, or 6 → T is at 7. Remaining seats {2, 4, 6} hold P, U, R with P 4th right of U → U at 2, P at 6, R at 4. Order (moving right): Q(1), U(2), S(3), R(4), V(5), P(6), T(7). Moving left (clockwise) from T(7) to S(3): seats 6(P), 5(V), 4(R) → 3 students.\nOption Check: Option (A) 3 is exact; 4, 2, and 1 do not match the unique circular arrangement."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "From the given alternatives, which word cannot be formed using the letters of the word CATASTROPHE?",
+        "options": [
+          "ATTACHED",
+          "CARPET",
+          "CHEAP",
+          "HORSE"
+        ],
+        "explanation": "Core Concept: Letter-availability check against the source word.\nStep-by-Step Solution: CATASTROPHE has no letter 'D'. ATTACHED requires 'D', so it cannot be formed. CARPET, CHEAP, and HORSE use only letters present in CATASTROPHE.\nOption Check: Option (A) ATTACHED cannot be formed; (B), (C), and (D) can all be formed."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following options, which word can be formed from the letters of the word 'CONGRATULATIONS'?",
+        "options": [
+          "GROAN",
+          "CONSENT",
+          "UNIFORM",
+          "RENT"
+        ],
+        "explanation": "Core Concept: Verifying that every letter of the candidate word exists in the source word.\nStep-by-Step Solution: All letters of GROAN (G, R, O, A, N) appear in CONGRATULATIONS. CONSENT and RENT require 'E', and UNIFORM requires 'F' and 'M', none of which exist in CONGRATULATIONS.\nOption Check: Option (A) GROAN can be formed; (B), (C), and (D) use absent letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Find the missing number in the series.\n325, 340, 355, 370, ?",
+        "options": [
+          "383",
+          "385",
+          "387",
+          "389"
+        ],
+        "explanation": "Core Concept: Arithmetic progression with a constant difference of +15.\nStep-by-Step Solution: 325+15=340, 340+15=355, 355+15=370. Next term = 370 + 15 = 385.\nOption Check: Option (B) 385 is exact; 383, 387, and 389 break the +15 step."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Find the missing number in the series.\n601, 597, 589, 577, ?",
+        "options": [
+          "561",
+          "562",
+          "563",
+          "564"
+        ],
+        "explanation": "Core Concept: Decreasing series with differences growing in multiples of 4 (−4, −8, −12, −16).\nStep-by-Step Solution: 601−4=597, 597−8=589, 589−12=577. Next term = 577 − 16 = 561.\nOption Check: Option (A) 561 is exact; 562, 563, and 564 do not subtract 16."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Find the next number in the sequence.\n8, 23, 90, 447, 2678, ?",
+        "options": [
+          "12,451",
+          "17,239",
+          "18,741",
+          "19,025"
+        ],
+        "explanation": "Core Concept: Multiplicative series with rule ×n − (n − 2).\nStep-by-Step Solution: 8×3−1 = 23; 23×4−2 = 90; 90×5−3 = 447; 447×6−4 = 2678. Next: 2678×7−5 = 18,746 − 5 = 18,741.\nOption Check: Option (C) 18,741 is exact; the other options do not match 2678×7−5."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Downward cyclic column shift in a 3×2 letter grid.\nStep-by-Step Solution: In the first pair, both columns shift cyclically downward by 1 row: left column [A, B, C] → [C, A, B] and right column [D, E, F] → [F, D, E]. Applying the same rule to [G, H, I] and [J, K, L] yields [I, G, H] on the left and [L, J, K] on the right.\nOption Check: Option (C) shows rows I L / G J / H K; (A) swaps the top row, (B) swaps J and K, and (D) swaps G and J."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-04-30-shift-3/ssc-gd-2026-04-30-shift-3-q011.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Equal split of inward and outward arrows on polygon sides.\nStep-by-Step Solution: In the first pair, the 6-sided regular hexagon gains 6 arrows — exactly half (3) pointing inward and half (3) pointing outward. For the 4-sided square, it must gain 4 arrows — exactly 2 pointing inward and 2 pointing outward.\nOption Check: Option (B) has 2 outward arrows (top, left) and 2 inward arrows (bottom, right); (A) has 3 inward, (C) has 3 outward, and (D) has all 4 outward."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-04-30-shift-3/ssc-gd-2026-04-30-shift-3-q012.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the fourth letter-number cluster in the same way as the first letter-number cluster is related to the second letter-number cluster and the fifth letter-number cluster is related to the sixth letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits.)\nAF150 : ZE270 :: ? : JP190 :: TL200 : SK320",
+        "options": [
+          "QR90",
+          "KR70",
+          "QK80",
+          "KQ70"
+        ],
+        "explanation": "Core Concept: Uniform −1 letter shift and +120 numeric addition.\nStep-by-Step Solution: A−1=Z, F−1=E, 150+120=270; T−1=S, L−1=K, 200+120=320. Reversing for JP190: J+1=K, P+1=Q, and 190−120=70 → KQ70.\nOption Check: Option (D) KQ70 satisfies both rules; QR90, KR70, and QK80 fail on letters or number."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the third letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and the sixth letter-number cluster is related to the fifth letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits.)\nLM230 : ER330 :: JK420 : ? :: TU310 : MZ410",
+        "options": [
+          "CQ500",
+          "PC520",
+          "CP520",
+          "PD500"
+        ],
+        "explanation": "Core Concept: Letter shifts (−7, +5) paired with +100 numeric addition.\nStep-by-Step Solution: L(12)−7=E(5), M(13)+5=R(18), 230+100=330; T(20)−7=M(13), U(21)+5=Z(26), 310+100=410. Applying to JK420: J(10)−7=C(3), K(11)+5=P(16), 420+100=520 → CP520.\nOption Check: Option (C) CP520 is exact; PC520 reverses the letters and (A)/(D) have wrong numbers."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the first number in the same way as the fourth number is related to the third number and the sixth number is related to the fifth number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits.)\n4543 : ? :: 6368 : 6318 :: 6850 : 6800",
+        "options": [
+          "4493",
+          "4488",
+          "4491",
+          "4486"
+        ],
+        "explanation": "Core Concept: Constant subtraction (−50) number analogy.\nStep-by-Step Solution: 6368 − 50 = 6318 and 6850 − 50 = 6800. Therefore, 4543 − 50 = 4493.\nOption Check: Option (A) 4493 is exact; 4488, 4491, and 4486 do not subtract 50."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the fourth number in the same way as the first number is related to the second number and the fifth number is related to the sixth number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits.)\n347 : 685 :: ? : 1903 :: 610 : 1211",
+        "options": [
+          "956",
+          "947",
+          "954",
+          "965"
+        ],
+        "explanation": "Core Concept: Linear transformation rule: Second = 2 × First − 9.\nStep-by-Step Solution: 347 × 2 − 9 = 694 − 9 = 685; 610 × 2 − 9 = 1220 − 9 = 1211. Reversing for 1903: First = (1903 + 9) / 2 = 1912 / 2 = 956.\nOption Check: Option (A) 956 satisfies 956 × 2 − 9 = 1903; 947, 954, and 965 do not."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a certain code language, 'LOLL' is coded as 'MSHG' and 'ULNA' is coded as 'VPJV'. How will 'YARN' be coded in the same code language?",
+        "options": [
+          "BFNJ",
+          "BFLG",
+          "ZENI",
+          "XCMG"
+        ],
+        "explanation": "Core Concept: Position-specific letter shifts (+1, +4, −4, −5).\nStep-by-Step Solution: L+1=M, O+4=S, L−4=H, L−5=G ('MSHG'); U+1=V, L+4=P, N−4=J, A−5=V ('VPJV'). Applying to YARN: Y+1=Z, A+4=E, R−4=N, N−5=I → ZENI.\nOption Check: Option (C) ZENI matches every letter; BFNJ, BFLG, and XCMG fail on the first letter Y+1=Z."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a certain code language, 'ELUTE' is coded as 'FNXXJ' and 'CRICK' is coded as 'DTLGP'. How will 'CLUED' be coded in the same code language?",
+        "options": [
+          "BLYKJ",
+          "EOXHK",
+          "DNXII",
+          "BNVJJ"
+        ],
+        "explanation": "Core Concept: Progressive letter shifts (+1, +2, +3, +4, +5).\nStep-by-Step Solution: E+1=F, L+2=N, U+3=X, T+4=X, E+5=J ('FNXXJ'); C+1=D, R+2=T, I+3=L, C+4=G, K+5=P ('DTLGP'). Applying to CLUED: C+1=D, L+2=N, U+3=X, E+4=I, D+5=I → DNXII.\nOption Check: Option (C) DNXII is exact; the other options fail on the first letter C+1=D."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term wrong. Select that wrong term from the given alternatives.\nCN12, DR24, EV36, FY48, GD60, HH72",
+        "options": [
+          "DR24",
+          "FY48",
+          "HH72",
+          "CN12"
+        ],
+        "explanation": "Core Concept: Wrong-term detection in an alphanumeric series (+1 on 1st letter, +4 on 2nd letter, +12 on number).\nStep-by-Step Solution: First letters: C, D, E, F, G, H (+1). Numbers: 12, 24, 36, 48, 60, 72 (+12). Second letters (+4): N(14)→R(18)→V(22)→Z(26)→D(4)→H(8). Thus the 4th term should be FZ48, not FY48.\nOption Check: Option (B) FY48 is the wrong term; DR24, HH72, and CN12 all follow the rule."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A clock is 6 minutes slow at 2:20 PM and 12 minutes slow at 8:20 PM. At what time (in AM) did it show the correct time?",
+        "options": [
+          "8:20",
+          "9:20",
+          "7:20",
+          "10:20"
+        ],
+        "explanation": "Core Concept: Uniform rate of time loss in a slow clock.\nStep-by-Step Solution: From 2:20 PM to 8:20 PM is 6 hours, during which the clock loses 12 − 6 = 6 minutes (1 min/hr). To be 6 minutes slow at 2:20 PM, it must have shown the correct time 6 hours earlier: 2:20 PM − 6 hours = 8:20 AM.\nOption Check: Option (A) 8:20 is exact; 9:20, 7:20, and 10:20 do not produce a 6-minute lag by 2:20 PM."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Council of Ministers in a state is collectively responsible to:",
+        "options": [
+          "President",
+          "Supreme Court",
+          "Governor",
+          "State Legislature"
+        ],
+        "explanation": "Core Concept: Collective responsibility of the State Council of Ministers under Article 164(2).\nStep-by-Step Solution: Article 164(2) states that the Council of Ministers in a state is collectively responsible to the Legislative Assembly of the State (State Legislature).\nOption Check: Option (D) State Legislature is correct; ministers hold office individually at the pleasure of the Governor, not collectively."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Under which Article of the Indian Constitution is the joint sitting of Parliament provided?",
+        "options": [
+          "Article 107",
+          "Article 108",
+          "Article 109",
+          "Article 110"
+        ],
+        "explanation": "Core Concept: Constitutional provisions for resolving legislative deadlocks between Lok Sabha and Rajya Sabha.\nStep-by-Step Solution: Article 108 provides for a joint sitting of both Houses of Parliament (summoned by the President and presided over by the Lok Sabha Speaker) in case of deadlock on an ordinary bill.\nOption Check: Option (B) Article 108 is exact; Article 107 deals with introduction/passing of bills, Article 109 with Money Bill procedure, and Article 110 with definition of Money Bills."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the main medium of transmission in Indian folk and tribal music?",
+        "options": [
+          "Written notation",
+          "Audio recordings",
+          "Guru-Shishya tradition",
+          "Oral tradition"
+        ],
+        "explanation": "Core Concept: Characteristics of Indian folk and tribal music vs. classical music.\nStep-by-Step Solution: Indian folk and tribal music is preserved and passed down across generations primarily through oral tradition (community singing, storytelling, and seasonal rituals) rather than formal written notation.\nOption Check: Option (D) Oral tradition is exact; Guru-Shishya parampara is chiefly associated with formal classical music gharanas."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The rolling of thunder is mainly due to:",
+        "options": [
+          "Resonance of clouds",
+          "Successive reflections of sound",
+          "Lightning effect",
+          "Interference of sound waves"
+        ],
+        "explanation": "Core Concept: Multiple reflection of sound waves (NCERT Class 9 Physics — Sound).\nStep-by-Step Solution: The rolling sound of thunder occurs due to successive reflections of the acoustic shockwave from multiple reflecting surfaces such as clouds and the Earth's surface.\nOption Check: Option (B) Successive reflections of sound is exact; resonance, lightning effect, and wave interference are not the primary cause."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Aravalli Range extends in which direction?",
+        "options": [
+          "North to South",
+          "East to West",
+          "Northeast to Southwest",
+          "Northwest to Southeast"
+        ],
+        "explanation": "Core Concept: Orientation of major mountain ranges of India.\nStep-by-Step Solution: The Aravalli Range — one of the world's oldest fold mountain systems — runs roughly 670 km from Delhi/Haryana in the northeast to Gujarat (Palanpur) in the southwest.\nOption Check: Option (C) Northeast to Southwest is exact; the other directions are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Rann of Kutch is located in which Indian state?",
+        "options": [
+          "Gujarat",
+          "Maharashtra",
+          "Rajasthan",
+          "Uttar Pradesh"
+        ],
+        "explanation": "Core Concept: Major salt marshes and physiographic regions of western India.\nStep-by-Step Solution: The Great and Little Rann of Kutch are vast seasonal salt marshes located in the Kutch district of Gujarat.\nOption Check: Option (A) Gujarat is exact; Maharashtra, Rajasthan, and Uttar Pradesh do not contain the Rann of Kutch."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "'The Serpent and the Rope' (Novel) is written by ______.",
+        "options": [
+          "R.K. Narayan",
+          "Raja Rao",
+          "Mulk Raj Anand",
+          "Khushwant Singh"
+        ],
+        "explanation": "Core Concept: Landmark works of Indian English literature.\nStep-by-Step Solution: 'The Serpent and the Rope' (1960) is a celebrated semi-autobiographical philosophical novel by Raja Rao, which won the Sahitya Akademi Award in 1964.\nOption Check: Option (B) Raja Rao is exact; R.K. Narayan (Malgudi Days), Mulk Raj Anand (Untouchable), and Khushwant Singh (Train to Pakistan) wrote other classics."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which state elected the world's first democratically elected communist government, with E.M.S. Namboodiripad as Chief Minister?",
+        "options": [
+          "West Bengal",
+          "Kerala",
+          "Tripura",
+          "Andhra Pradesh"
+        ],
+        "explanation": "Core Concept: Post-independence Indian political history.\nStep-by-Step Solution: In the 1957 state assembly elections, Kerala elected the Communist Party of India (CPI) to power under Chief Minister E.M.S. Namboodiripad.\nOption Check: Option (B) Kerala is exact; West Bengal (1977) and Tripura (1978) elected Left Front governments much later."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Healthy life expectancy in the World Happiness Index is based on:",
+        "options": [
+          "Number of hospitals",
+          "Expected years of healthy living",
+          "Total fertility rate",
+          "Average years of schooling"
+        ],
+        "explanation": "Core Concept: Six key variables of the World Happiness Report.\nStep-by-Step Solution: Healthy life expectancy at birth (sourced from WHO Global Health Observatory data) measures the average number of years a newborn is expected to live in full/good health.\nOption Check: Option (B) Expected years of healthy living is exact; the other options measure infrastructure, demographics, or education."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What capability does Project NETRA provide to ISRO?",
+        "options": [
+          "Deep-space communication",
+          "Space debris tracking and situational awareness",
+          "Human-rated life support",
+          "Lunar landing navigation"
+        ],
+        "explanation": "Core Concept: ISRO's Space Situational Awareness (SSA) initiative.\nStep-by-Step Solution: Project NETRA (Network for Space Object Tracking and Analysis) is an early-warning system using radars and optical telescopes to track space debris and protect Indian satellites from collisions.\nOption Check: Option (B) Space debris tracking and situational awareness is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which year did the Indian men's hockey team win its last Olympic gold medal?",
+        "options": [
+          "1972",
+          "1976",
+          "1980",
+          "1984"
+        ],
+        "explanation": "Core Concept: India's 8 Olympic gold medals in men's field hockey.\nStep-by-Step Solution: India won its 8th and most recent Olympic hockey gold medal at the 1980 Moscow Olympics under captain Vasudevan Baskaran, defeating Spain 4–3 in the final.\nOption Check: Option (C) 1980 is exact; 1972 yielded bronze, while 1976 and 1984 yielded no medal."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "India plans to explore Venus's thick atmosphere and greenhouse effect. Which mission is planned for this?",
+        "options": [
+          "LUPEX",
+          "Shukrayaan (Venus Orbiter)",
+          "Chandrayaan-4",
+          "MOM-2"
+        ],
+        "explanation": "Core Concept: ISRO's upcoming planetary exploration missions.\nStep-by-Step Solution: The Venus Orbiter Mission (popularly called Shukrayaan-1) is ISRO's approved mission to study Venus's surface, dense carbon-dioxide atmosphere, and runaway greenhouse effect.\nOption Check: Option (B) Shukrayaan (Venus Orbiter) is exact; LUPEX and Chandrayaan-4 are lunar missions, and MOM-2 is for Mars."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Who was appointed as the new Comptroller and Auditor General (CAG) of India (succeeding Girish Chandra Murmu)?",
+        "options": [
+          "Girish Chandra Murmu",
+          "K. Sanjay Murthy",
+          "Vineet Pandey",
+          "Girish Chandra Tripathi"
+        ],
+        "explanation": "Core Concept: Constitutional appointments in India (Article 148 — CAG).\nStep-by-Step Solution: K. Sanjay Murthy (1989-batch IAS officer, former Higher Education Secretary) was appointed as the 15th Comptroller and Auditor General (CAG) of India, succeeding Girish Chandra Murmu.\nOption Check: Option (B) K. Sanjay Murthy is exact; Girish Chandra Murmu was the outgoing CAG."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Manmohan Singh Committee / reforms of 1991 are known for:",
+        "options": [
+          "Liberalization and structural adjustment",
+          "Banking reforms",
+          "Agricultural reforms",
+          "Fiscal reforms"
+        ],
+        "explanation": "Core Concept: 1991 New Economic Policy (LPG reforms — Liberalization, Privatization, Globalization).\nStep-by-Step Solution: Following the 1991 Balance of Payments crisis, Finance Minister Dr. Manmohan Singh spearheaded India's liberalization and structural adjustment reforms, dismantling the Licence Raj and opening the economy.\nOption Check: Option (A) Liberalization and structural adjustment is exact; banking reforms are specifically associated with the Narasimham Committee (1991)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The bank nationalization in 1969 was primarily aimed at:",
+        "options": [
+          "Promoting exports",
+          "Controlling inflation",
+          "Reducing foreign investment",
+          "Extending credit to agriculture, small industries, and priority sectors"
+        ],
+        "explanation": "Core Concept: Nationalization of 14 major commercial banks on 19 July 1969.\nStep-by-Step Solution: The 1969 bank nationalization aimed to curb private monopoly over banking credit and expand institutional credit to rural areas, agriculture, small-scale industries, and priority sectors.\nOption Check: Option (D) accurately states the core socio-economic objective of the 1969 nationalization."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which economist gave the concept of comparative advantage?",
+        "options": [
+          "Keynes",
+          "Adam Smith",
+          "Hicks",
+          "Ricardo"
+        ],
+        "explanation": "Core Concept: Classical theories of international trade.\nStep-by-Step Solution: David Ricardo formulated the Theory of Comparative Advantage in his 1817 book 'On the Principles of Political Economy and Taxation', showing how nations benefit from trade by specializing in goods with lower opportunity cost.\nOption Check: Option (D) Ricardo is exact; Adam Smith proposed Absolute Advantage, while Keynes founded modern macroeconomics."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following most accurately reflects the fundamental orientation of public sector industries in India?",
+        "options": [
+          "They are primarily export-driven enterprises",
+          "They function with the exclusive motive of profit maximization",
+          "They are predominantly under foreign ownership and control",
+          "They prioritize wider socio-economic developmental objectives"
+        ],
+        "explanation": "Core Concept: Role of Public Sector Undertakings (PSUs) in India's mixed economy.\nStep-by-Step Solution: Public sector enterprises in India are state-owned entities designed to build strategic infrastructure, generate employment, reduce regional disparities, and advance wider socio-economic welfare rather than pure profit maximization.\nOption Check: Option (D) is exact; options (A), (B), and (C) mischaracterize PSU ownership and objectives."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "About ______ of children in India aged 6–23 months lack minimum dietary diversity as suggested by the World Health Organization (WHO) in 2024.",
+        "options": [
+          "77%",
+          "12%",
+          "90%",
+          "32%"
+        ],
+        "explanation": "Core Concept: WHO / UNICEF child nutrition findings on minimum dietary diversity in India.\nStep-by-Step Solution: Based on NFHS-5 and 2024 WHO/UNICEF child food poverty analyses, roughly 77% of Indian children aged 6–23 months do not receive the recommended minimum dietary diversity.\nOption Check: Option (A) 77% matches the reported figure; 12%, 90%, and 32% are distractors."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which of the following years did the East India Company ultimately annex Punjab?",
+        "options": [
+          "1836",
+          "1841",
+          "1849",
+          "1856"
+        ],
+        "explanation": "Core Concept: Second Anglo-Sikh War and British annexation under Lord Dalhousie.\nStep-by-Step Solution: Following the defeat of the Sikh forces in the Second Anglo-Sikh War (1848–49), Lord Dalhousie formally annexed Punjab to British India on 29 March 1849.\nOption Check: Option (C) 1849 is exact; 1856 was the annexation of Awadh."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which of the following years did the Court of Directors of the East India Company in London send an educational (Wood's) Despatch to the Governor-General in India?",
+        "options": [
+          "1830",
+          "1854",
+          "1861",
+          "1875"
+        ],
+        "explanation": "Core Concept: Wood's Despatch of 1854 — the 'Magna Carta of English Education in India'.\nStep-by-Step Solution: In 1854, Sir Charles Wood, President of the Board of Control, sent the landmark educational despatch to Governor-General Lord Dalhousie recommending universities in Calcutta, Bombay, and Madras and graded schools.\nOption Check: Option (B) 1854 is exact; 1830, 1861, and 1875 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "65 + 83 − 44 + (39 + 16) × 2 − 88 = ?",
+        "options": [
+          "120",
+          "122",
+          "124",
+          "126"
+        ],
+        "explanation": "Core Concept: BODMAS order of operations.\nStep-by-Step Solution: (39 + 16) = 55; 55 × 2 = 110. Now 65 + 83 − 44 + 110 − 88 = 148 − 44 + 22 = 104 + 22 = 126.\nOption Check: Option (D) 126 is exact; 120, 122, and 124 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "53 + 45 − 18 + 66 ÷ 6 − (24 of 1) + 37 = ?",
+        "options": [
+          "114",
+          "104",
+          "122",
+          "126"
+        ],
+        "explanation": "Core Concept: BODMAS rule evaluating 'of' and division before addition/subtraction.\nStep-by-Step Solution: 24 of 1 = 24 and 66 ÷ 6 = 11. Expression = 53 + 45 − 18 + 11 − 24 + 37 = 80 + 11 − 24 + 37 = 104.\nOption Check: Option (B) 104 is exact; 114, 122, and 126 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "420 + 42.005 + 4.2005 + 0.42005 = ?",
+        "options": [
+          "466.62555",
+          "466.6266",
+          "466.63555",
+          "466.62055"
+        ],
+        "explanation": "Core Concept: Place-value aligned decimal addition.\nStep-by-Step Solution: Integer parts: 420 + 42 + 4 + 0 = 466. Decimal parts: 0.00500 + 0.20050 + 0.42005 = 0.62555. Total = 466.62555.\nOption Check: Option (A) 466.62555 is exact; the other options misalign decimal digits."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "(2.5)² × 2.5 − 3 × 0.5 × (2.5)² + 3 × 2.5 × (0.5)² − (0.5)³ = ?",
+        "options": [
+          "8.0",
+          "9.5",
+          "9.0",
+          "10.125"
+        ],
+        "explanation": "Core Concept: Algebraic cubic identity a³ − 3a²b + 3ab² − b³ = (a − b)³.\nStep-by-Step Solution: With a = 2.5 and b = 0.5, the expression equals (2.5 − 0.5)³ = 2³ = 8.0.\nOption Check: Option (A) 8.0 is exact; 9.5, 9.0, and 10.125 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "1 + 2 + 3 + … + 30 = ?",
+        "options": [
+          "450",
+          "465",
+          "496",
+          "475"
+        ],
+        "explanation": "Core Concept: Sum of first n natural numbers = n(n + 1) / 2.\nStep-by-Step Solution: For n = 30, Sum = (30 × 31) / 2 = 15 × 31 = 465.\nOption Check: Option (B) 465 is exact; 496 is the sum up to 31."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The perimeter of a rhombus is 52 cm. One of the diagonals is 24 cm. What is the length (in cm) of the other diagonal?",
+        "options": [
+          "13",
+          "9",
+          "10",
+          "5"
+        ],
+        "explanation": "Core Concept: Rhombus side a = Perimeter/4, and half-diagonals form a right triangle with side a.\nStep-by-Step Solution: Side a = 52 / 4 = 13 cm. Half of known diagonal = 24 / 2 = 12 cm. Half of other diagonal = √(13² − 12²) = √25 = 5 cm ⇒ full diagonal = 10 cm.\nOption Check: Option (C) 10 cm is exact; 5 cm is only half the diagonal."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The sum of the diagonals of a rhombus is 46 cm. The side of the rhombus is 17 cm. What is the area (in square cm) of the rhombus?",
+        "options": [
+          "240",
+          "224",
+          "256",
+          "216"
+        ],
+        "explanation": "Core Concept: 4a² = d₁² + d₂² and Area = (1/2)d₁d₂.\nStep-by-Step Solution: d₁² + d₂² = 4 × 17² = 1156. Since (d₁ + d₂)² = 46² = 2116, 2d₁d₂ = 2116 − 1156 = 960 ⇒ Area = d₁d₂ / 2 = 960 / 4 = 240 sq. cm (diagonals 16 cm and 30 cm).\nOption Check: Option (A) 240 is exact (8-15-17 right triangle); 224, 256, and 216 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the Least Common Multiple (LCM) of 3/4, 6/8 and 9/10?",
+        "options": [
+          "9/2",
+          "18/2",
+          "18/5",
+          "27/4"
+        ],
+        "explanation": "Core Concept: LCM of fractions (in lowest terms) = LCM(numerators) / HCF(denominators).\nStep-by-Step Solution: Simplify 6/8 = 3/4. Now find LCM(3/4, 3/4, 9/10) = LCM(3, 3, 9) / HCF(4, 4, 10) = 9 / 2.\nOption Check: Option (A) 9/2 is exact; 18/2 (=9) fails to reduce 6/8 before taking HCF."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Highest Common Factor of two numbers is 18 and their Least Common Multiple is 540. What is the product of the two numbers?",
+        "options": [
+          "9720",
+          "9800",
+          "9000",
+          "10260"
+        ],
+        "explanation": "Core Concept: Product of two numbers = HCF × LCM.\nStep-by-Step Solution: Product = 18 × 540 = 9720.\nOption Check: Option (A) 9720 is exact; 9800, 9000, and 10260 do not equal 18 × 540."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The cost price of an article is Rs. 4800. The loss percentage is 40 percent. What is the selling price of the article?",
+        "options": [
+          "Rs. 2880",
+          "Rs. 2500",
+          "Rs. 2750",
+          "Rs. 2875"
+        ],
+        "explanation": "Core Concept: SP = CP × (1 − Loss% / 100).\nStep-by-Step Solution: SP = 4800 × (60 / 100) = 48 × 60 = Rs. 2880.\nOption Check: Option (A) Rs. 2880 is exact; the other options do not equal 60% of 4800."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "30 percent of 420 eggs are rotten. How many eggs are NOT rotten?",
+        "options": [
+          "294",
+          "260",
+          "310",
+          "330"
+        ],
+        "explanation": "Core Concept: Complement percentage: if 30% are rotten, 70% are good.\nStep-by-Step Solution: Good eggs = 70% of 420 = 0.7 × 420 = 294.\nOption Check: Option (A) 294 is exact; 260, 310, and 330 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The ratio of the selling price of an article to the cost price of the article is 5 : 4. What is the profit percentage?",
+        "options": [
+          "25 percent",
+          "20 percent",
+          "15 percent",
+          "10 percent"
+        ],
+        "explanation": "Core Concept: Profit % = [(SP − CP) / CP] × 100.\nStep-by-Step Solution: Let SP = 5 and CP = 4. Profit % = [(5 − 4) / 4] × 100 = 25%.\nOption Check: Option (A) 25 percent is exact; 20% mistakenly divides by SP (5)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "One-fourth of 80 percent of a number is equal to 3/5 of 30 percent of another number. If the difference between the numbers is 400, then what is the value of 25 percent of the sum of both the numbers?",
+        "options": [
+          "1100",
+          "1700",
+          "1900",
+          "1150"
+        ],
+        "explanation": "Core Concept: Forming a ratio from percentage equality and scaling by difference.\nStep-by-Step Solution: (1/4) × 80% × A = (3/5) × 30% × B ⇒ 20% A = 18% B ⇒ A : B = 9 : 10. Difference = 1 unit = 400 ⇒ Sum = (9 + 10) × 400 = 7600. Required 25% of sum = 7600 / 4 = 1900.\nOption Check: Option (C) 1900 is exact; 1100, 1700, and 1150 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "R alone can do a work in 18 days. P alone can do the same work in 24 days. G alone can do the same work in 36 days. They started and completed the work together. They received Rs. 7200 for this work. What is the share (in Rs.) of P?",
+        "options": [
+          "2000",
+          "2200",
+          "2400",
+          "2800"
+        ],
+        "explanation": "Core Concept: Wages for joint work are divided in the ratio of efficiencies.\nStep-by-Step Solution: Total work = LCM(18, 24, 36) = 72 units. Efficiencies: R = 4, P = 3, G = 2 (total = 9). P's share = (3 / 9) × 7200 = Rs. 2400.\nOption Check: Option (C) 2400 is exact; 2000, 2200, and 2800 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "R alone can do a work in 12 days working 4 hours a day. S alone can do the same work in 6 days working 8 hours a day. How many hours do they need to work together in a day to complete the same work in 4 days?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "explanation": "Core Concept: Converting work time to total hours.\nStep-by-Step Solution: R needs 12 × 4 = 48 hours; S needs 6 × 8 = 48 hours. Working together, they finish the work in 48 / 2 = 24 hours. To finish in 4 days, they must work 24 / 4 = 6 hours per day.\nOption Check: Option (B) 6 hours/day is exact; 5, 7, and 8 do not yield 24 total hours in 4 days."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A train is moving at a speed of 50 m/s. What will be the speed of this train in km/hr?",
+        "options": [
+          "190",
+          "180",
+          "200",
+          "150"
+        ],
+        "explanation": "Core Concept: Unit conversion from m/s to km/hr by multiplying by 18/5.\nStep-by-Step Solution: 50 × (18 / 5) = 10 × 18 = 180 km/hr.\nOption Check: Option (B) 180 km/hr is exact; 190, 200, and 150 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A car travels three equal distances at speeds of 10 km/hr, 30 km/hr and 60 km/hr respectively. What is the average speed (in km/hr) for this journey?",
+        "options": [
+          "25",
+          "15",
+          "20",
+          "32"
+        ],
+        "explanation": "Core Concept: Average speed for three equal distances is the harmonic mean: 3 / (1/v₁ + 1/v₂ + 1/v₃).\nStep-by-Step Solution: Let each segment be 60 km (LCM of 10, 30, 60). Times: 6 hr, 2 hr, 1 hr (total = 9 hr). Total distance = 180 km. Average speed = 180 / 9 = 20 km/hr.\nOption Check: Option (C) 20 km/hr is exact; 25, 15, and 32 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The marked price of an article is 450 percent of its cost price. Its cost price is 25 percent of its selling price. What is the discount percentage?",
+        "options": [
+          "11.11 percent",
+          "22.22 percent",
+          "9.09 percent",
+          "10 percent"
+        ],
+        "explanation": "Core Concept: Discount % = [(MP − SP) / MP] × 100.\nStep-by-Step Solution: Let CP = 100. Then MP = 450. Since CP is 25% (= 1/4) of SP, SP = 400. Discount % = [(450 − 400) / 450] × 100 = (50 / 450) × 100 = 100/9 ≈ 11.11%.\nOption Check: Option (A) 11.11 percent matches 100/9%; the other options are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "After two successive discounts of 20 percent and 25 percent, an article is sold for Rs. 18000. What is the marked price of the article?",
+        "options": [
+          "Rs. 30000",
+          "Rs. 27000",
+          "Rs. 35200",
+          "Rs. 38250"
+        ],
+        "explanation": "Core Concept: SP = MP × (1 − d₁/100) × (1 − d₂/100).\nStep-by-Step Solution: MP × 0.80 × 0.75 = 18000 ⇒ 0.60 × MP = 18000 ⇒ MP = 18000 / 0.60 = Rs. 30000.\nOption Check: Option (A) Rs. 30000 is exact; check 30000 × 0.8 × 0.75 = 18000."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The marked price of an article is Rs. 4000. After giving two successive discounts of 25 percent and A percent, the article is sold for Rs. 2400. What is the value of A?",
+        "options": [
+          "15",
+          "20",
+          "10",
+          "30"
+        ],
+        "explanation": "Core Concept: Stepwise discount calculation.\nStep-by-Step Solution: Price after 25% discount = 4000 × 0.75 = Rs. 3000. Second discount = 3000 − 2400 = Rs. 600. Thus A = (600 / 3000) × 100 = 20%.\nOption Check: Option (B) 20 is exact; 15, 10, and 30 do not reduce Rs. 3000 to Rs. 2400."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which among the following is an idiom?",
+        "options": [
+          "Water under the ocean",
+          "Water under the soil",
+          "Water under the tunnel",
+          "Water under the bridge"
+        ],
+        "explanation": "Core Concept: Standard English idioms.\nStep-by-Step Solution: 'Water under the bridge' is an established idiom meaning past events or conflicts that are over and no longer worth worrying about.\nOption Check: Option (D) 'Water under the bridge' is the only valid idiom; (A), (B), and (C) are distorted variants."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the meaning of the idiom 'top banana'?",
+        "options": [
+          "A person whose hands are very thin",
+          "A beggar or a very poor person",
+          "A person whose neck is long",
+          "A leader, boss, chief person in a group"
+        ],
+        "explanation": "Core Concept: Idiomatic expressions referring to leadership.\nStep-by-Step Solution: 'Top banana' is an informal idiom meaning the most important person, leader, or boss in a group or organization.\nOption Check: Option (D) accurately defines 'top banana'; (A), (B), and (C) are literal/unrelated distractors."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the correct synonym of the bold word.\nThe company invested a **considerable** amount of money in the new project.",
+        "options": [
+          "Tiny",
+          "Significant",
+          "Limited",
+          "Differentiate"
+        ],
+        "explanation": "Core Concept: Contextual synonyms.\nStep-by-Step Solution: 'Considerable' means notably large in size, amount, or extent, which is synonymous with 'Significant'.\nOption Check: Option (B) Significant matches; Tiny and Limited are antonyms, and Differentiate is a verb."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following words is the closest synonym of the word \"confess\"?",
+        "options": [
+          "Admit",
+          "Deny",
+          "Refuse",
+          "Ignore"
+        ],
+        "explanation": "Core Concept: Vocabulary synonyms.\nStep-by-Step Solution: 'Confess' means to acknowledge or declare a fault or truth openly, matching 'Admit'.\nOption Check: Option (A) Admit is exact; Deny and Refuse are antonyms, while Ignore means to disregard."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the misspelt word from the given options.",
+        "options": [
+          "Whimsical",
+          "Whistleblower",
+          "Wrechedness",
+          "Wilderness"
+        ],
+        "explanation": "Core Concept: Identifying English orthography errors.\nStep-by-Step Solution: 'Wrechedness' is misspelt; the correct spelling is 'Wretchedness' (with a 't' before 'ch'). Whimsical, Whistleblower, and Wilderness are all spelled correctly.\nOption Check: Option (C) Wrechedness is the misspelt word."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the word that is the most appropriate antonym of the word \"developed\".",
+        "options": [
+          "Advanced",
+          "Evolved",
+          "Backward",
+          "Modern"
+        ],
+        "explanation": "Core Concept: Vocabulary antonyms.\nStep-by-Step Solution: 'Developed' denotes progress or maturity; its opposite is 'Backward' (underdeveloped).\nOption Check: Option (C) Backward is the antonym; Advanced, Evolved, and Modern are synonyms."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nA person who writes screenplays.",
+        "options": [
+          "Scriptwriter",
+          "Screenplayer",
+          "Playwright",
+          "Ghostwriter"
+        ],
+        "explanation": "Core Concept: One-word substitution for professions.\nStep-by-Step Solution: A person who writes scripts/screenplays for films or television is a 'Scriptwriter'.\nOption Check: Option (A) Scriptwriter is exact; Playwright writes stage plays, Ghostwriter writes for another person's credit, and Screenplayer is not a standard word."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nOne who is escaping from the law.",
+        "options": [
+          "Inmate",
+          "Suspect",
+          "Fugitive",
+          "Criminal"
+        ],
+        "explanation": "Core Concept: Legal vocabulary one-word substitution.\nStep-by-Step Solution: A person who has escaped from custody or is fleeing arrest/law enforcement is called a 'Fugitive'.\nOption Check: Option (C) Fugitive is exact; Inmate is a prisoner inside jail, Suspect is suspected of a crime, and Criminal is a general term."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition / prepositional phrase in the following sentence.\nBoth of them wore white-colored shirts ______ their friendship.",
+        "options": [
+          "in token of",
+          "in lieu of",
+          "by dint of",
+          "with respect to"
+        ],
+        "explanation": "Core Concept: Idiomatic prepositional phrases.\nStep-by-Step Solution: 'In token of' means as a symbol, sign, or expression of (e.g., friendship or gratitude). Thus 'in token of their friendship' fits naturally.\nOption Check: Option (A) in token of is exact; 'in lieu of' means instead of, 'by dint of' means by force/means of, and 'with respect to' means concerning."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Passive Voice?\nDid the magician perform amazing tricks at the fair?",
+        "options": [
+          "Were amazing tricks performed at the fair by the magician?",
+          "Have amazing tricks been performed at the fair by the magician?",
+          "Are amazing tricks performed at the fair by the magician?",
+          "Will amazing tricks be performed at the fair by the magician?"
+        ],
+        "explanation": "Core Concept: Active-to-Passive voice conversion in Simple Past interrogative ('Did + S + V1 + O?' → 'Was/Were + O + V3 + by S?').\nStep-by-Step Solution: The plural object 'amazing tricks' takes 'Were' + past participle 'performed': 'Were amazing tricks performed at the fair by the magician?'\nOption Check: Option (A) preserves the Simple Past tense; (B) is present perfect, (C) is simple present, and (D) is simple future."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into Active Voice?\nWill the infrastructure projects have been completed by the government before the deadline set by the council?",
+        "options": [
+          "Will the government complete the infrastructure projects before the deadline set by the council?",
+          "Will the government have completed the infrastructure projects before the deadline set by the council?",
+          "Will have the government completed the infrastructure projects before the deadline set by the council?",
+          "Will the government completed the infrastructure projects before the deadline set by the council?"
+        ],
+        "explanation": "Core Concept: Passive-to-Active voice conversion in Future Perfect interrogative ('Will + O + have been + V3 + by S?' → 'Will + S + have + V3 + O?').\nStep-by-Step Solution: Converting to active voice keeps Future Perfect: 'Will the government have completed the infrastructure projects before the deadline set by the council?'\nOption Check: Option (B) has the exact auxiliary order and tense; (A) changes tense to simple future, (C) misplaces 'have', and (D) omits 'have'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence.\nBipasha has acted ______ several Hindi movies in the last decade.",
+        "options": [
+          "on",
+          "in",
+          "at",
+          "with"
+        ],
+        "explanation": "Core Concept: Standard verb-preposition collocation ('act in a movie/play').\nStep-by-Step Solution: We use the preposition 'in' with films, plays, or shows: 'acted in several Hindi movies'.\nOption Check: Option (B) in is exact; on, at, and with do not collocate with 'acted ___ movies'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. In case Options A, B and C are not found suitable, choose Option D: \"No improvement required.\"\nEach of the representatives from the various states [have presented their reports] on healthcare reforms.",
+        "options": [
+          "have presented their report",
+          "has presented their reports",
+          "were presented their reports",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Subject-verb agreement with 'Each of + plural noun' taking a singular verb.\nStep-by-Step Solution: The subject is the singular distributive pronoun 'Each', so it requires the singular verb 'has presented' instead of 'have presented'.\nOption Check: Option (B) has presented their reports corrects the verb agreement; (A) keeps plural 'have' and (C) uses incorrect passive 'were presented'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are fixed in their positions. The other four sentences between them are jumbled up and numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence.\nS1. One day, as he was walking about beneath the tree, he saw several young snakes coming out of a hole in the ground.\nA. I left you starving, and now here you are, well and strong!\"\nB. When they grew strong and began to move about in the jungle, they met their mother, who exclaimed: \"I can't believe it!\nC. The herdsman felt sorry for them, so every day he gave them some milk.\nD. They looked thin and miserable.\nS2. They told her how the herdsman had taken care of them.",
+        "options": [
+          "DCBA",
+          "CDAB",
+          "BDCA",
+          "ACBD"
+        ],
+        "explanation": "Core Concept: Chronological narrative coherence and quoted-speech continuity (para-jumble).\nStep-by-Step Solution: S1 introduces young snakes → D describes their condition ('thin and miserable') → C explains the herdsman's pity and feeding them milk → B describes them growing strong and meeting their mother whose quote starts → A completes the mother's exclamation → S2 gives their reply. Sequence: D-C-B-A.\nOption Check: Option (A) DCBA creates a seamless narrative and connects the split quote B→A."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option that can replace the underlined part to improve the sentence. If you feel Options A, B, or C do not improve the sentence, then choose Option D: \"No improvement required.\"\n[She didn't study for the test], so she was unable to answer most of the questions.",
+        "options": [
+          "She didn't studied for the test",
+          "She don't study for the test",
+          "She doesn't study for the test",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Simple Past negative construction ('did not + base verb') matching past-tense main clause ('was unable').\nStep-by-Step Solution: 'She didn't study for the test' correctly uses 'didn't' + base verb 'study' and matches the past tense 'was unable'.\nOption Check: Option (D) No improvement required is exact; (A) uses 'studied' after 'didn't', while (B) and (C) use present tense."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\nLife in Iceland is shaped by its dramatic natural environment, from glaciers and volcanoes to hot springs and long, dark winters. Despite the challenging climate, Icelanders enjoy one of the highest standards of living in the world. Much of this is thanks to the country's use of renewable energy, with all electricity and heating (A)___ from geothermal and hydroelectric sources.\nIceland is also known for its keen sense of community. In smaller towns, people rarely lock their doors, and children often play outside without close supervision. The crime rate is among the lowest globally, which many attribute to the country's high level of education and (B)___ trust in public institutions.\nWinters in Iceland are long and dark, with some parts receiving only a few hours of daylight each day. However, locals adapt through cultural events, cozy indoor traditions, and even public festivals celebrating the return of sunlight. Summer, on the other hand, brings the (C)___ sun, where daylight can last 24 hours in parts of the country.\nTourism has become an important part of the economy, as more people come to experience the Northern Lights, unique landscapes, and (D) (vibrant) Reykjavik culture. Yet, Icelanders continue to balance modern life with deep respect for ancient traditions and a close connection to nature. Life in Iceland may be isolated, but it is rich, resilient, and deeply rooted in both (E) (heritage) and innovation.\nChoose the correct verb form to fill in blank (A).",
+        "options": [
+          "comes",
+          "coming",
+          "come",
+          "came"
+        ],
+        "explanation": "Core Concept: Participial phrase after 'with + noun' ('with all electricity and heating coming from...').\nStep-by-Step Solution: The prepositional phrase 'with + subject + present participle' requires 'coming' to modify 'all electricity and heating'.\nOption Check: Option (B) coming is grammatically required; finite verbs comes, come, and came cannot follow 'with + noun' without a conjunction."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\nLife in Iceland is shaped by its dramatic natural environment, from glaciers and volcanoes to hot springs and long, dark winters. Despite the challenging climate, Icelanders enjoy one of the highest standards of living in the world. Much of this is thanks to the country's use of renewable energy, with all electricity and heating (A)___ from geothermal and hydroelectric sources.\nIceland is also known for its keen sense of community. In smaller towns, people rarely lock their doors, and children often play outside without close supervision. The crime rate is among the lowest globally, which many attribute to the country's high level of education and (B)___ trust in public institutions.\nWinters in Iceland are long and dark, with some parts receiving only a few hours of daylight each day. However, locals adapt through cultural events, cozy indoor traditions, and even public festivals celebrating the return of sunlight. Summer, on the other hand, brings the (C)___ sun, where daylight can last 24 hours in parts of the country.\nTourism has become an important part of the economy, as more people come to experience the Northern Lights, unique landscapes, and (D) (vibrant) Reykjavik culture. Yet, Icelanders continue to balance modern life with deep respect for ancient traditions and a close connection to nature. Life in Iceland may be isolated, but it is rich, resilient, and deeply rooted in both (E) (heritage) and innovation.\nChoose the correct adjective to fill in blank (B).",
+        "options": [
+          "strong",
+          "strongly",
+          "strength",
+          "strengthening"
+        ],
+        "explanation": "Core Concept: Part-of-speech selection — an adjective is needed to modify the noun 'trust'.\nStep-by-Step Solution: 'high level of education and strong trust in public institutions' requires the adjective 'strong'.\nOption Check: Option (A) strong is an adjective; strongly is an adverb, strength is a noun, and strengthening is a participle/gerund."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\nLife in Iceland is shaped by its dramatic natural environment, from glaciers and volcanoes to hot springs and long, dark winters. Despite the challenging climate, Icelanders enjoy one of the highest standards of living in the world. Much of this is thanks to the country's use of renewable energy, with all electricity and heating (A)___ from geothermal and hydroelectric sources.\nIceland is also known for its keen sense of community. In smaller towns, people rarely lock their doors, and children often play outside without close supervision. The crime rate is among the lowest globally, which many attribute to the country's high level of education and (B)___ trust in public institutions.\nWinters in Iceland are long and dark, with some parts receiving only a few hours of daylight each day. However, locals adapt through cultural events, cozy indoor traditions, and even public festivals celebrating the return of sunlight. Summer, on the other hand, brings the (C)___ sun, where daylight can last 24 hours in parts of the country.\nTourism has become an important part of the economy, as more people come to experience the Northern Lights, unique landscapes, and (D) (vibrant) Reykjavik culture. Yet, Icelanders continue to balance modern life with deep respect for ancient traditions and a close connection to nature. Life in Iceland may be isolated, but it is rich, resilient, and deeply rooted in both (E) (heritage) and innovation.\nChoose the correct adjective that fits best in blank (C).",
+        "options": [
+          "always shining",
+          "midnight",
+          "continuing",
+          "forever"
+        ],
+        "explanation": "Core Concept: Geographical collocation ('the midnight sun') for polar/sub-polar summers.\nStep-by-Step Solution: In high-latitude countries like Iceland, 24-hour summer daylight is famously called 'the midnight sun'.\nOption Check: Option (B) midnight is the exact standard term; the other options are non-idiomatic."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\nLife in Iceland is shaped by its dramatic natural environment, from glaciers and volcanoes to hot springs and long, dark winters. Despite the challenging climate, Icelanders enjoy one of the highest standards of living in the world. Much of this is thanks to the country's use of renewable energy, with all electricity and heating (A)___ from geothermal and hydroelectric sources.\nIceland is also known for its keen sense of community. In smaller towns, people rarely lock their doors, and children often play outside without close supervision. The crime rate is among the lowest globally, which many attribute to the country's high level of education and (B)___ trust in public institutions.\nWinters in Iceland are long and dark, with some parts receiving only a few hours of daylight each day. However, locals adapt through cultural events, cozy indoor traditions, and even public festivals celebrating the return of sunlight. Summer, on the other hand, brings the (C)___ sun, where daylight can last 24 hours in parts of the country.\nTourism has become an important part of the economy, as more people come to experience the Northern Lights, unique landscapes, and (D) (vibrant) Reykjavik culture. Yet, Icelanders continue to balance modern life with deep respect for ancient traditions and a close connection to nature. Life in Iceland may be isolated, but it is rich, resilient, and deeply rooted in both (E) (heritage) and innovation.\nChoose the word that best matches the meaning of the word in (D): (vibrant).",
+        "options": [
+          "Quiet",
+          "Dull",
+          "Simple",
+          "Lively"
+        ],
+        "explanation": "Core Concept: Contextual synonym in a reading passage.\nStep-by-Step Solution: 'Vibrant' means full of energy, life, and enthusiasm, which matches 'Lively'.\nOption Check: Option (D) Lively is the exact synonym; Quiet and Dull are antonyms."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-30-shift-3-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-30",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Complete the passage by filling in the blanks with the most appropriate words.\nLife in Iceland is shaped by its dramatic natural environment, from glaciers and volcanoes to hot springs and long, dark winters. Despite the challenging climate, Icelanders enjoy one of the highest standards of living in the world. Much of this is thanks to the country's use of renewable energy, with all electricity and heating (A)___ from geothermal and hydroelectric sources.\nIceland is also known for its keen sense of community. In smaller towns, people rarely lock their doors, and children often play outside without close supervision. The crime rate is among the lowest globally, which many attribute to the country's high level of education and (B)___ trust in public institutions.\nWinters in Iceland are long and dark, with some parts receiving only a few hours of daylight each day. However, locals adapt through cultural events, cozy indoor traditions, and even public festivals celebrating the return of sunlight. Summer, on the other hand, brings the (C)___ sun, where daylight can last 24 hours in parts of the country.\nTourism has become an important part of the economy, as more people come to experience the Northern Lights, unique landscapes, and (D) (vibrant) Reykjavik culture. Yet, Icelanders continue to balance modern life with deep respect for ancient traditions and a close connection to nature. Life in Iceland may be isolated, but it is rich, resilient, and deeply rooted in both (E) (heritage) and innovation.\nChoose the word that best matches the meaning of the word in (E): (heritage).",
+        "options": [
+          "Property",
+          "Ancestors",
+          "Inheritance",
+          "History and traditions"
+        ],
+        "explanation": "Core Concept: Contextual meaning of 'heritage' in a cultural passage.\nStep-by-Step Solution: In 'deeply rooted in both heritage and innovation', 'heritage' refers to cultural 'History and traditions' handed down from the past.\nOption Check: Option (D) History and traditions captures the cultural context best; Property and Inheritance refer mainly to legal/material assets."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

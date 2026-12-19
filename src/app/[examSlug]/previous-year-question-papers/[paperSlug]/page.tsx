@@ -1,6 +1,12 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
-import { parseSscCglPaperSlug, pyqPaperPath, sscCglPyqAttemptPath } from '@/config/routes';
+import {
+  parseSscCglPaperSlug,
+  parseSscGdPaperSlug,
+  pyqPaperPath,
+  sscCglPyqAttemptPath,
+  sscGdPyqAttemptPath,
+} from '@/config/routes';
 import { datasetSlug } from '@/lib/validators/dataset';
 
 export default async function LegacyExamPyqPaperRedirectPage({
@@ -26,6 +32,14 @@ export default async function LegacyExamPyqPaperRedirectPage({
     if (paper && query?.start === '1') {
       const lang = query.lang === 'en' || query.lang === 'hi' ? query.lang : paper.lang;
       permanentRedirect(sscCglPyqAttemptPath(paper.baseSlug, lang ?? undefined, true));
+    }
+  }
+  if (parsedExam.data === 'ssc-gd') {
+    const paper = parseSscGdPaperSlug(parsedPaper.data);
+    const query = await searchParams;
+    if (paper && query?.start === '1') {
+      const lang = query.lang === 'en' || query.lang === 'hi' ? query.lang : paper.lang;
+      permanentRedirect(sscGdPyqAttemptPath(paper.baseSlug, lang ?? undefined, true));
     }
   }
   permanentRedirect(pyqPaperPath(parsedExam.data, parsedPaper.data));

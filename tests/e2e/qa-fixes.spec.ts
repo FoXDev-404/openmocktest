@@ -308,14 +308,14 @@ test.describe('QA audit remediation & regression checks', () => {
     const robotsMeta = page.locator('meta[name="robots"]');
     await expect(robotsMeta).toHaveAttribute('content', /noindex/);
 
-    // Sitemap omits empty hubs like /ssc-gd/ and /ibps-po/, while keeping the canonical Graduate track
+    // Sitemap omits empty hubs like /ssc-chsl/ and /ibps-po/, while keeping the canonical Graduate track
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain('/rrb-ntpc-graduate/');
     expect(sitemapXml).toContain('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/');
     expect(sitemapXml).not.toContain('/rrb-ntpc/');
-    expect(sitemapXml).not.toContain('/ssc-gd/');
+    expect(sitemapXml).not.toContain('/ssc-chsl/');
     expect(sitemapXml).not.toContain('/ibps-po/');
 
     // 404 has single Mock Tests nav link (no duplicate CTA)

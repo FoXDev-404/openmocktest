@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-04-shift-1",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-04 10:00 AM (Shift-1)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-04 10:00 AM (Shift-1)) - हिंदी",
+  "duration_minutes": 60,
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-04",
+  "exam_shift_label": "10:00 AM (Shift-1)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the first letter cluster in the same way as the fourth letter cluster is related to the third letter cluster and sixth letter cluster is related to fifth letter cluster.\nRD : ? :: HM : KN :: XG : AT",
+        "options": [
+          "UT",
+          "XZ",
+          "SW",
+          "UW"
+        ],
+        "explanation": "Core Concept: Letter-cluster analogy combining a +3 shift on the first letter with the opposite-letter pair (positional sum = 27) for the second letter.\nStep-by-Step Solution: In HM : KN, H(8)+3 = K(11) and M(13) maps to its opposite letter N(14) (13+14 = 27). In XG : AT, X(24)+3 = A(1) (with wrap-around) and G(7) maps to its opposite letter T(20) (7+20 = 27). Applying the same rule to RD: R(18)+3 = U(21) and D(4) maps to W(23) (4+23 = 27), giving UW.\nOption Check: Option (D) UW matches both transformations; UT, XZ, and SW do not satisfy (+3, opposite letter)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, a set of letter clusters is given. The letter clusters of each set are related to the letter clusters of the same set by some logic/rule/relation. From the given alternatives, select a group of letter clusters which follows the same logic/rule/relation.\n(BS, DW, FA)\n(KD, MH, OL)",
+        "options": [
+          "(NZ, PD, RH)",
+          "(NB, PD, WH)",
+          "(TS, VU, YY)",
+          "(UL, WN, ZR)"
+        ],
+        "explanation": "Core Concept: Letter-cluster triad with uniform positional increments across corresponding letters.\nStep-by-Step Solution: In (BS, DW, FA): first letters B→D→F (+2, +2) and second letters S→W→A (+4, +4). In (KD, MH, OL): K→M→O (+2, +2) and D→H→L (+4, +4). Checking option (A) (NZ, PD, RH): N→P→R (+2, +2) and Z→D→H (+4, +4).\nOption Check: Only (NZ, PD, RH) obeys (+2, +4) throughout."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "7 children P, Q, R, S, T, U and V are sitting around a circular table facing towards the centre (not necessarily in the same order). V is second to the right of R. S and T are next to each other. S is not the immediate neighbour of R or V. Q is third to the left of P. T is third to the right of U. Q is the immediate neighbour of T. Who is sitting fourth to the left of T?",
+        "options": [
+          "S",
+          "U",
+          "V",
+          "R"
+        ],
+        "explanation": "Core Concept: Circular seating arrangement facing the centre (left = clockwise, right = anticlockwise).\nStep-by-Step Solution: Number seats 1 to 7 anticlockwise (moving right = +1, moving left = −1). Place R at 1, so V is at 3 (second to the right of R). Since S is not adjacent to R(1) or V(3), S ∈ {5, 6}. S and T are adjacent, and Q is adjacent to T. If S = 5, T = 6, Q = 7, then 'T is third to the right of U' forces U = 3 (conflict with V). Hence S = 6, T = 5, Q = 4, which places U at 2 and the remaining child P at 7 (confirming Q(4) is third to the left of P(7): 7→6→5→4). Valid clockwise order: R(1), P(7), S(6), T(5), Q(4), V(3), U(2). Moving left (clockwise) from T(5): 1st = Q(4), 2nd = V(3), 3rd = U(2), 4th = R(1).\nOption Check: Option (D) R sits fourth to the left of T; S, U, and V occupy other positions."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "7 workers A, B, C, D, E, F and G are sitting around a circular table facing towards the centre (not necessarily in the same order). B is the immediate neighbour of D and E. C is second to the right of G. F is to the immediate right of C. A is third to the left of E. Who is sitting to the immediate right of F?",
+        "options": [
+          "E",
+          "B",
+          "A",
+          "D"
+        ],
+        "explanation": "Core Concept: Circular seating arrangement facing the centre.\nStep-by-Step Solution: Number seats 1 to 7 anticlockwise (right = +1, left = −1). Let G = 1 ⇒ C = 3 (2nd right of G) and F = 4 (immediate right of C). Remaining seats for D–B–E block and A are {5, 6, 7, 2}. The only 3 consecutive empty seats are 5, 6, 7, so B = 6, {D, E} = {5, 7}, and A = 2. Since A(2) is third to the left (−3) of E: 5 − 3 = 2, so E = 5 and D = 7. Thus immediate right (+1) of F(4) is E(5).\nOption Check: E is option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the smallest positive integer that is divisible by all 5, 8, 9 and 10?",
+        "options": [
+          "180",
+          "240",
+          "360",
+          "720"
+        ],
+        "explanation": "Core Concept: The smallest positive integer divisible by a set of numbers is their Least Common Multiple (LCM).\nStep-by-Step Solution: Prime factorizations: 5 = 5, 8 = 2³, 9 = 3², 10 = 2 × 5. LCM = 2³ × 3² × 5 = 8 × 9 × 5 = 360.\nOption Check: 180 is not divisible by 8; 240 is not divisible by 9; 720 is a larger multiple. Thus 360 (option C) is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The average score of 40 students is 72. The average score of another 20 students is 78. Find the average score of all 60 students.",
+        "options": [
+          "73",
+          "74",
+          "75",
+          "76"
+        ],
+        "explanation": "Core Concept: Combined (weighted) average = (n₁x₁ + n₂x₂) ÷ (n₁ + n₂).\nStep-by-Step Solution: Total score = 40 × 72 + 20 × 78 = 2880 + 1560 = 4440. Combined average = 4440 ÷ 60 = 74.\nOption Check: 74 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Ravi is younger than Sohan but older than Meena. Arjun is older than Ravi but younger than Karan. Who is the youngest?",
+        "options": [
+          "Meena",
+          "Ravi",
+          "Arjun",
+          "Sohan"
+        ],
+        "explanation": "Core Concept: Transitive ordering of age inequalities.\nStep-by-Step Solution: From the statements: Meena < Ravi < Sohan, and Ravi < Arjun < Karan. Everyone else (Ravi, Sohan, Arjun, Karan) is older than Meena.\nOption Check: Meena is unambiguously the youngest (option A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the missing number.\n22, 35, 51, 70, 92, ?",
+        "options": [
+          "101",
+          "108",
+          "117",
+          "125"
+        ],
+        "explanation": "Core Concept: Number series with an arithmetic progression in consecutive differences.\nStep-by-Step Solution: Differences: 35 − 22 = 13, 51 − 35 = 16, 70 − 51 = 19, 92 − 70 = 22. Each difference increases by +3, so the next difference is 22 + 3 = 25. Next term = 92 + 25 = 117.\nOption Check: 117 matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the missing number in the series.\n16, 32, 64, ?, 256",
+        "options": [
+          "120",
+          "128",
+          "136",
+          "140"
+        ],
+        "explanation": "Core Concept: Geometric progression with common ratio 2.\nStep-by-Step Solution: Each term is multiplied by 2: 16 × 2 = 32, 32 × 2 = 64, 64 × 2 = 128, and 128 × 2 = 256.\nOption Check: 128 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the next term in the sequence.\n7F, 18K, 37P, 66U, 107Z, ?",
+        "options": [
+          "161D",
+          "162E",
+          "164F",
+          "155C"
+        ],
+        "explanation": "Core Concept: Alphanumeric series combining a quadratic number sequence and constant letter shift.\nStep-by-Step Solution: Letters: F(6) → K(11) → P(16) → U(21) → Z(26) → E(5) (+5 each step). Numbers: differences are 11, 19, 29, 41 (second differences are +8, +10, +12; next second difference = +14). Next first difference = 41 + 14 = 55, so 107 + 55 = 162. Thus next term = 162E.\nOption Check: 162E matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nVKC, YGH, ?, EYR, HUW",
+        "options": [
+          "ABN",
+          "BCM",
+          "NMC",
+          "CBM"
+        ],
+        "explanation": "Core Concept: Three-letter series with independent constant shifts per position.\nStep-by-Step Solution: 1st letter (+3): V(22)→Y(25)→B(2)→E(5)→H(8). 2nd letter (−4): K(11)→G(7)→C(3)→Y(25)→U(21). 3rd letter (+5): C(3)→H(8)→M(13)→R(18)→W(23). Missing term = BCM.\nOption Check: BCM matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Figure analogy based on polygon side-count increment and inner shading.\nStep-by-Step Solution: In the first pair, an unshaded triangle (3 sides) becomes a smaller shaded triangle enclosed inside an unshaded square (4 sides, i.e., +1 side). Applying the same rule to the unshaded pentagon (5 sides): it becomes a smaller shaded pentagon enclosed inside an unshaded hexagon (6 sides).\nOption Check: Option (C) shows a shaded pentagon inside an unshaded hexagon; options A, B, and D swap the polygons or use a square."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-04-shift-1/ssc-gd-2026-05-04-shift-1-q012.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Figure analogy combining clockwise corner rotation with lateral (mirror) inversion of every element.\nStep-by-Step Solution: In the first pair, the 4 corner symbols (top-left triangle, top-right 6, bottom-right 2, bottom-left 4) each shift one step clockwise and are horizontally mirrored (left–right reversed). Applying this to [R, G; 6, Z]: 6 moves to top-left (mirrored), R moves to top-right (mirrored), G moves to bottom-right (mirrored), and Z moves to bottom-left (mirrored).\nOption Check: Only Option (D) has all four symbols rotated one step clockwise and each laterally inverted."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-04-shift-1/ssc-gd-2026-05-04-shift-1-q013.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the first letter-number cluster in the same way as the fourth letter-number cluster is related to the third letter-number cluster and sixth letter-number cluster is related to fifth letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)\nTV120 : ? :: AC300 : CG240 :: PK125 : RO65",
+        "options": [
+          "ZW80",
+          "VZ60",
+          "ZV80",
+          "WZ60"
+        ],
+        "explanation": "Core Concept: Letter-number analogy with constant letter shifts and constant subtraction on the whole number.\nStep-by-Step Solution: Compare AC300 → CG240 and PK125 → RO65: 1st letter +2 (A→C, P→R), 2nd letter +4 (C→G, K→O), number −60 (300−60=240, 125−60=65). Applying to TV120: T(20)+2 = V(22), V(22)+4 = Z(26), 120 − 60 = 60 → VZ60.\nOption Check: VZ60 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the third letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and sixth letter-number cluster is related to fifth letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)\nUXY80 : UTQ120 :: TSK60 : ? :: LRP40 : LNH60",
+        "options": [
+          "QGP80",
+          "GOQ90",
+          "POG80",
+          "GOP90"
+        ],
+        "explanation": "Core Concept: Letter-number cluster analogy with proportional numeric scaling (×1.5) and positional letter shifts.\nStep-by-Step Solution: Number rule: 80 × 1.5 = 120 and 40 × 1.5 = 60, so 60 × 1.5 = 90. Note on official question discrepancy: in the two example pairs, the letter pattern is (0, −4, −8) (UXY → UTQ and LRP → LNH), which would yield TOC90 for TSK60, not listed among the options. However, subtracting 4 from each letter of TSK (T−4 = P, S−4 = O, K−4 = G) and reversing gives GOP, yielding GOP90.\nOption Check: Official answer key selects option (D) GOP90, which has the exact scaled number 60 × 1.5 = 90 (note the letter-rule discrepancy in the source paper)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Hunt\n2. Hunk\n3. Hunch\n4. Hunger\n5. Hurl",
+        "options": [
+          "32415",
+          "34251",
+          "34215",
+          "32451"
+        ],
+        "explanation": "Core Concept: Lexicographical (dictionary) ordering letter by letter.\nStep-by-Step Solution: All start with 'Hu'. Comparing 3rd and 4th letters: Hun-c (3. Hunch) < Hun-g (4. Hunger) < Hun-k (2. Hunk) < Hun-t (1. Hunt) < Hur-l (5. Hurl). Order: 3, 4, 2, 1, 5 → 34215.\nOption Check: 34215 matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the third number in the same way as the second number is related to the first number and sixth number is related to fifth number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)\n527 : 2114 :: 408 : ? :: 965 : 3866",
+        "options": [
+          "1639",
+          "1629",
+          "1630",
+          "1638"
+        ],
+        "explanation": "Core Concept: Whole-number analogy using a linear rule (×a + b).\nStep-by-Step Solution: Check 527 × 4 + 6 = 2108 + 6 = 2114, and 965 × 4 + 6 = 3860 + 6 = 3866. Applying to 408: 408 × 4 + 6 = 1632 + 6 = 1638.\nOption Check: 1638 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the third number in the same way as the second number is related to the first number and sixth number is related to fifth number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)\n398 : 120 :: 719 : ? :: 84 : -194",
+        "options": [
+          "441",
+          "432",
+          "451",
+          "457"
+        ],
+        "explanation": "Core Concept: Whole-number analogy with a constant subtraction.\nStep-by-Step Solution: Check differences: 398 − 120 = 278, and 84 − (−194) = 278. Thus the rule is (first number − 278). Applying to 719: 719 − 278 = 441.\nOption Check: 441 matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain coded language 'BEGUN' is coded as 'EHJXQ' and 'SIZED' is coded as 'VLCHG'. How will 'BOULE' be coded in the same code language?",
+        "options": [
+          "CTWQH",
+          "FPZMI",
+          "ERXOH",
+          "DPYMF"
+        ],
+        "explanation": "Core Concept: Caesar-shift letter coding with uniform +3 increment.\nStep-by-Step Solution: Each letter advances by +3: B→E, E→H, G→J, U→X, N→Q; S→V, I→L, Z→C, E→H, D→G. For BOULE: B+3=E, O+3=R, U+3=X, L+3=O, E+3=H → ERXOH.\nOption Check: ERXOH matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain coded language 'DOTTY' is coded as 'EPVWC' and 'CHIRP' is coded as 'DIKUT'. How will 'FEELS' be coded in the same code language?",
+        "options": [
+          "HGHOW",
+          "GFGOW",
+          "IDFNX",
+          "IFHPX"
+        ],
+        "explanation": "Core Concept: Progressive positional shift coding (+1, +1, +2, +3, +4).\nStep-by-Step Solution: Verify DOTTY → EPVWC: D+1=E, O+1=P, T+2=V, T+3=W, Y+4=C. Verify CHIRP → DIKUT: C+1=D, H+1=I, I+2=K, R+3=U, P+4=T. Apply to FEELS: F+1=G, E+1=F, E+2=G, L+3=O, S+4=W → GFGOW.\nOption Check: GFGOW matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Citizenship provisions are given in which part of the Indian Constitution?",
+        "options": [
+          "Part I",
+          "Part II",
+          "Part III",
+          "Part IV"
+        ],
+        "explanation": "Core Concept: Parts of the Indian Constitution.\nStep-by-Step Solution: Part II of the Indian Constitution (Articles 5 to 11) deals with Citizenship.\nOption Check: Part I covers the Union and its Territory; Part III covers Fundamental Rights; Part IV covers Directive Principles (DPSP). Thus Part II (option B) is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Who has the power to create new states and alter boundaries of existing states?",
+        "options": [
+          "Parliament",
+          "State Legislature",
+          "Supreme Court",
+          "President"
+        ],
+        "explanation": "Core Concept: Article 3 of the Indian Constitution governs reorganization of states.\nStep-by-Step Solution: Under Article 3, Parliament alone has the power by law to form a new state or alter the area, boundaries, or name of any existing state (on the President's prior recommendation).\nOption Check: State Legislatures can only express views; Supreme Court and President do not enact reorganization laws. Thus Parliament (option A) is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which deity is predominantly worshipped through Manipuri dance?",
+        "options": [
+          "Shiva",
+          "Krishna",
+          "Durga",
+          "Ganesha"
+        ],
+        "explanation": "Core Concept: Classical dances of India and their devotional themes.\nStep-by-Step Solution: Manipuri classical dance (especially Raas Leela) is deeply rooted in Vaishnavism and predominantly depicts the love and devotion of Radha and Lord Krishna.\nOption Check: Shiva, Durga, and Ganesha are not the primary deity of Manipuri Raas Leela; Krishna (option B) is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is a key characteristic of Bhangra music?",
+        "options": [
+          "Soft and melodic tunes",
+          "Fast and energetic beats",
+          "Complex rhythms with slow tempos",
+          "Instrumental Music only"
+        ],
+        "explanation": "Core Concept: Folk music traditions of Punjab.\nStep-by-Step Solution: Bhangra, originating as a harvest celebration folk form in Punjab, is characterized by fast, lively dhol beats, energetic rhythms, and celebratory vocals.\nOption Check: Soft tunes, slow tempos, and instrumental-only descriptions contradict Bhangra's vibrant style; option (B) is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In which year did the Jaipur Literature Festival begin?",
+        "options": [
+          "2002",
+          "2005",
+          "2006",
+          "2008"
+        ],
+        "explanation": "Core Concept: Major cultural and literary festivals of India.\nStep-by-Step Solution: The Jaipur Literature Festival (JLF), co-founded by Namita Gokhale and William Dalrymple, began in 2006 as part of the Jaipur Heritage International Festival and has since grown into the world's largest free literary festival.\nOption Check: 2006 matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which river of India has the largest catchment area?",
+        "options": [
+          "Godavari",
+          "Ganga",
+          "Narmada",
+          "Brahmaputra"
+        ],
+        "explanation": "Core Concept: River basins and drainage systems of India.\nStep-by-Step Solution: The Ganga river basin is the largest in India, covering roughly 8.6 lakh sq. km (about 26% of India's geographical area), far larger than the Godavari (second largest in India) or Brahmaputra basins within India.\nOption Check: Ganga (option B) is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following plate boundaries formed the Himalayas?",
+        "options": [
+          "Divergent boundary",
+          "Transform boundary",
+          "Hotspot boundary",
+          "Convergent boundary"
+        ],
+        "explanation": "Core Concept: Plate tectonics and fold-mountain formation.\nStep-by-Step Solution: The Himalayas are young fold mountains formed by the collision of the Indian Plate with the Eurasian Plate along a continent–continent convergent boundary.\nOption Check: Divergent boundaries create rifts/ridges and transform boundaries cause lateral sliding; convergent boundary (option D) is correct."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "world-and-physical-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Why are the days on Venus longer than its years?",
+        "options": [
+          "Venus has a slower rotation than revolution",
+          "Venus revolves very slowly around the Sun",
+          "Venus does not rotate",
+          "Venus spins on its axis in the opposite direction"
+        ],
+        "explanation": "Core Concept: Planetary rotation (sidereal day) vs. orbital revolution (year).\nStep-by-Step Solution: Venus takes about 243 Earth days to complete one rotation on its axis, whereas it takes only about 225 Earth days to complete one revolution around the Sun. Because its rotation is slower than its revolution, its sidereal day is longer than its year.\nOption Check: Option (A) directly explains this phenomenon."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "medieval-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which mosque within Agra Fort was constructed by Shah Jahan for the royal ladies and features three domes?",
+        "options": [
+          "Moti Masjid",
+          "Mina Masjid",
+          "Nagina Masjid",
+          "Jama Masjid"
+        ],
+        "explanation": "Core Concept: Mughal architecture inside Agra Fort.\nStep-by-Step Solution: The Nagina Masjid (Gem Mosque) inside Agra Fort was built in pure white marble by Shah Jahan specifically for the ladies of the royal court (zenana) and features three graceful domes.\nOption Check: Moti Masjid was built for royal court members and Mina Masjid was Shah Jahan's private mosque; Nagina Masjid (option C) is the ladies' mosque with three domes."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "world-and-physical-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which planet has a magnetic field that is offset from its center and tilted about 59 degrees to its rotational axis?",
+        "options": [
+          "Earth",
+          "Jupiter",
+          "Uranus",
+          "Saturn"
+        ],
+        "explanation": "Core Concept: Planetary magnetospheres in the Solar System.\nStep-by-Step Solution: Voyager 2 discovered that Uranus has an unusually tilted magnetic field—inclined about 59° to its rotational axis and offset from the planet's center by about one-third of its radius.\nOption Check: Earth's tilt is ~11°, Jupiter's ~10°, and Saturn's is nearly aligned (~0°); Uranus (option C) is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the maximum duration of a standard boxing bout in the Olympics?",
+        "options": [
+          "Three 3-minute rounds",
+          "Four 2-minute rounds",
+          "Two 3-minute rounds",
+          "Three 2-minute rounds"
+        ],
+        "explanation": "Core Concept: Olympic boxing rules and bout format.\nStep-by-Step Solution: Standard Olympic boxing bouts (both men's and women's under current IOC/World Boxing rules) consist of three rounds of 3 minutes each, with a 1-minute rest interval between rounds.\nOption Check: Three 3-minute rounds matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "How many Asian Games medals did India win in shooting at Hangzhou 2023?",
+        "options": [
+          "18",
+          "22",
+          "19",
+          "21"
+        ],
+        "explanation": "Core Concept: India's performance at the 19th Asian Games (Hangzhou 2022, held in 2023).\nStep-by-Step Solution: Indian shooters achieved a historic haul of 22 medals (7 gold, 9 silver, and 6 bronze) at the Hangzhou Asian Games, contributing significantly to India's record total of 107 medals.\nOption Check: 22 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Blood is classified under which type of animal tissue?",
+        "options": [
+          "Muscular tissue",
+          "Nervous tissue",
+          "Connective tissue",
+          "Epithelial tissue"
+        ],
+        "explanation": "Core Concept: Classification of animal tissues.\nStep-by-Step Solution: Blood is a fluid connective tissue composed of plasma (fluid matrix) and formed elements (RBCs, WBCs, platelets) that connects and transports materials across all body organs.\nOption Check: Connective tissue (option C) is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is an example of chemotropism in plants?",
+        "options": [
+          "Shoot bending towards light",
+          "Root growing downwards",
+          "Pollen tube growing towards ovule",
+          "Leaf folding on touch"
+        ],
+        "explanation": "Core Concept: Plant tropisms (directional growth responses to stimuli).\nStep-by-Step Solution: Chemotropism is directional growth in response to a chemical stimulus—the classic example is the growth of a pollen tube towards the ovule guided by chemicals secreted by the synergids/ovule.\nOption Check: Bending toward light is phototropism; root growing downward is geotropism; leaf folding on touch is thigmonasty. Option (C) is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Chipko Movement is associated with:",
+        "options": [
+          "Forest conservation",
+          "Air pollution",
+          "Wildlife trafficking",
+          "River pollution"
+        ],
+        "explanation": "Core Concept: Environmental conservation movements in India.\nStep-by-Step Solution: Started in the 1970s in Uttarakhand (Chamoli district, led by Chandi Prasad Bhatt, Gaura Devi, and Sunderlal Bahuguna), the Chipko Movement involved villagers hugging trees to prevent commercial felling and promote forest conservation.\nOption Check: Forest conservation (option A) is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Rs. 6000 crores allocated for One Nation One Subscription initiative ensures smooth implementation of ONOS from 1st January 2025 to 31st December ______.",
+        "options": [
+          "2032",
+          "2030",
+          "2029",
+          "2027"
+        ],
+        "explanation": "Core Concept: Union Cabinet's One Nation One Subscription (ONOS) scheme.\nStep-by-Step Solution: Approved in November 2024 with a ₹6,000 crore outlay for three calendar years, ONOS provides country-wide access to international scholarly journals from 1 January 2025 to 31 December 2027.\nOption Check: 2027 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which crop did the British force the peasants of Maharashtra to produce?",
+        "options": [
+          "Cotton",
+          "Tea",
+          "Jute",
+          "Barley"
+        ],
+        "explanation": "Core Concept: Commercialization of agriculture under British colonial rule.\nStep-by-Step Solution: In the black-soil Deccan region of Maharashtra, British policies and revenue demands pushed peasants heavily into cultivating cotton as a cash crop to supply Lancashire textile mills.\nOption Check: Tea was concentrated in Assam/Darjeeling and jute in Bengal; cotton (option A) is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In which year was the World Parliament of Religions held in Chicago?",
+        "options": [
+          "1893",
+          "1895",
+          "1897",
+          "1899"
+        ],
+        "explanation": "Core Concept: Swami Vivekananda's historic Chicago address.\nStep-by-Step Solution: The first Parliament of the World's Religions was held in Chicago in September 1893, where Swami Vivekananda delivered his iconic speech on 11 September 1893.\nOption Check: 1893 matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Who was the first Indian woman to win an Olympic silver medal?",
+        "options": [
+          "Aanchal Thakur",
+          "P. V. Sindhu",
+          "Sania Mirza",
+          "Dipa Karmakar"
+        ],
+        "explanation": "Core Concept: Indian women Olympic medallists.\nStep-by-Step Solution: Badminton player P. V. Sindhu became the first Indian woman to win an Olympic silver medal at the 2016 Rio Olympics (and later won bronze at Tokyo 2020).\nOption Check: P. V. Sindhu (option B) is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following ministries has unveiled the 'Logistics Ease Across Different States (LEADS) 2024' Report?",
+        "options": [
+          "Ministry of Commerce & Industry",
+          "Ministry of Finance",
+          "Ministry of Ports, Shipping and Waterways",
+          "Ministry of Cooperation"
+        ],
+        "explanation": "Core Concept: LEADS index for state-level logistics performance.\nStep-by-Step Solution: The Logistics Ease Across Different States (LEADS) 2024 report was released in January 2025 by DPIIT under the Ministry of Commerce & Industry.\nOption Check: Ministry of Commerce & Industry (option A) is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "73 + 88 − 64 + (47 + 15) × 2 − 99 = ?",
+        "options": [
+          "223",
+          "219",
+          "122",
+          "146"
+        ],
+        "explanation": "Core Concept: BODMAS order of operations (Brackets → Multiplication → Addition/Subtraction).\nStep-by-Step Solution: (47 + 15) = 62; 62 × 2 = 124. Then 73 + 88 = 161; 161 − 64 = 97; 97 + 124 = 221; 221 − 99 = 122.\nOption Check: 122 matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "63 + 41 − 29 + (33 of 1) − 18 + 26 ÷ 2 = ?",
+        "options": [
+          "122",
+          "124",
+          "126",
+          "103"
+        ],
+        "explanation": "Core Concept: BODMAS rule ('of' and division before addition/subtraction).\nStep-by-Step Solution: 33 of 1 = 33, and 26 ÷ 2 = 13. Expression = 63 + 41 − 29 + 33 − 18 + 13 = 104 − 29 + 33 − 18 + 13 = 75 + 33 − 18 + 13 = 108 − 18 + 13 = 90 + 13 = 103.\nOption Check: 103 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following lies between 1/4 and 3/4?",
+        "options": [
+          "7/11",
+          "11/13",
+          "9/11",
+          "15/17"
+        ],
+        "explanation": "Core Concept: Comparing fractions by converting to decimals.\nStep-by-Step Solution: 1/4 = 0.25 and 3/4 = 0.75. Evaluate options: 7/11 ≈ 0.636 (lies in (0.25, 0.75)), 11/13 ≈ 0.846, 9/11 ≈ 0.818, 15/17 ≈ 0.882.\nOption Check: Only 7/11 (option A) lies between 0.25 and 0.75."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "(9.8 + 1.8)² − 4 × 9.8 × 1.8 = ?",
+        "options": [
+          "72",
+          "64",
+          "81",
+          "49"
+        ],
+        "explanation": "Core Concept: Algebraic identity (a + b)² − 4ab = (a − b)².\nStep-by-Step Solution: Let a = 9.8 and b = 1.8. Then (a + b)² − 4ab = (a − b)² = (9.8 − 1.8)² = 8² = 64.\nOption Check: 64 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The area of a rhombus is 336 square cm. One of the diagonals is 14 cm. What is the perimeter (in cm) of the rhombus?",
+        "options": [
+          "92",
+          "75",
+          "150",
+          "100"
+        ],
+        "explanation": "Core Concept: Rhombus area = (d₁ × d₂) ÷ 2; diagonals bisect at right angles so side a = √((d₁/2)² + (d₂/2)²).\nStep-by-Step Solution: 336 = (14 × d₂) ÷ 2 ⇒ d₂ = 48 cm. Half-diagonals are 7 cm and 24 cm. Side a = √(7² + 24²) = √(49 + 576) = √625 = 25 cm. Perimeter = 4 × 25 = 100 cm.\nOption Check: 100 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The adjacent angles of a parallelogram are in the ratio of 4 : 5. What is the measure (in degrees) of the larger angle?",
+        "options": [
+          "120",
+          "100",
+          "135",
+          "90"
+        ],
+        "explanation": "Core Concept: Adjacent angles of a parallelogram are supplementary (sum = 180°).\nStep-by-Step Solution: Let the angles be 4x and 5x. 4x + 5x = 180° ⇒ 9x = 180° ⇒ x = 20°. Larger angle = 5x = 5 × 20° = 100°.\nOption Check: 100 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Least Common Multiple of 11 and 30 is X, Highest Common Factor of 11 and 30 is Y. Then what is the value of (X − 2Y)?",
+        "options": [
+          "327",
+          "328",
+          "329",
+          "330"
+        ],
+        "explanation": "Core Concept: For two coprime numbers, HCF = 1 and LCM = their product.\nStep-by-Step Solution: Since 11 and 30 are coprime, X = LCM(11, 30) = 11 × 30 = 330, and Y = HCF(11, 30) = 1. Therefore X − 2Y = 330 − 2(1) = 328.\nOption Check: 328 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Highest Common Factor of two numbers is 7 and their Least Common Multiple is 252. The ratio of the numbers is 9 : 4. What is the sum of the two numbers?",
+        "options": [
+          "48",
+          "77",
+          "91",
+          "88"
+        ],
+        "explanation": "Core Concept: If two numbers in ratio a : b (coprime) have HCF = h, the numbers are ha and hb.\nStep-by-Step Solution: Numbers are 7 × 9 = 63 and 7 × 4 = 28 (check: LCM(63, 28) = 7 × 9 × 4 = 252). Sum = 63 + 28 = 91.\nOption Check: 91 matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which number is 60 percent less than 50 percent of 600?",
+        "options": [
+          "120",
+          "140",
+          "110",
+          "130"
+        ],
+        "explanation": "Core Concept: Sequential percentage calculation.\nStep-by-Step Solution: 50% of 600 = 300. A number 60% less than 300 is 40% of 300 = (40/100) × 300 = 120.\nOption Check: 120 matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "50 percent of 450 eggs are rotten. How many eggs are NOT rotten?",
+        "options": [
+          "220",
+          "225",
+          "300",
+          "275"
+        ],
+        "explanation": "Core Concept: Complementary percentage.\nStep-by-Step Solution: If 50% are rotten, 50% are not rotten. 50% of 450 = 450 ÷ 2 = 225.\nOption Check: 225 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A person sells an article at a profit of 40 percent. Cost price and selling price both are decreased by 50 percent. What will be the new profit percentage?",
+        "options": [
+          "25 percent",
+          "30 percent",
+          "40 percent",
+          "20 percent"
+        ],
+        "explanation": "Core Concept: Scaling both CP and SP by the same positive factor leaves the profit percentage unchanged.\nStep-by-Step Solution: Let CP = 100, SP = 140. Decreasing both by 50% gives new CP = 50, new SP = 70. New profit % = ((70 − 50) ÷ 50) × 100 = 40%.\nOption Check: 40 percent matches option (C)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A person sells an article at a loss of 30 percent. Cost price and selling price both are decreased by 40 percent. What will be the new loss percentage?",
+        "options": [
+          "25 percent",
+          "30 percent",
+          "20 percent",
+          "35 percent"
+        ],
+        "explanation": "Core Concept: Scaling both CP and SP by the same percentage leaves the loss percentage unchanged.\nStep-by-Step Solution: Let CP = 100, SP = 70. Decreasing both by 40% gives new CP = 60, new SP = 42. New loss % = ((60 − 42) ÷ 60) × 100 = (18/60) × 100 = 30%.\nOption Check: 30 percent matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "R did 2/3 part of a work on the first day. He did 1/4 part of the remaining work on the second day. If the total work is 84 units, then how much work (in units) is remaining now?",
+        "options": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "explanation": "Core Concept: Successive fractional reduction of remaining work.\nStep-by-Step Solution: After day 1, remaining work = (1 − 2/3) = 1/3 of 84 = 28 units. On day 2, R completes 1/4 of 28 = 7 units. Remaining work = 28 − 7 = 21 units.\nOption Check: 21 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A and B are employed in a work. A worked for 5 days and B worked for 6 days. Per day work of A and B is 3 units and 2 units respectively. Difference between the shares of A and B is Rs. 600. What is the share (in Rs.) of A?",
+        "options": [
+          "2800",
+          "3000",
+          "3200",
+          "3400"
+        ],
+        "explanation": "Core Concept: Wages are distributed in proportion to total work completed.\nStep-by-Step Solution: Work by A = 5 × 3 = 15 units; work by B = 6 × 2 = 12 units. Difference = 15 − 12 = 3 units ≡ ₹600 ⇒ 1 unit ≡ ₹200. Share of A = 15 × 200 = ₹3000.\nOption Check: 3000 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Speed of stream is 5 km/hr. Speed of the boat in still water is 17 km/hr. What is the downstream speed (in km/hr) of the boat?",
+        "options": [
+          "21",
+          "22",
+          "24",
+          "26"
+        ],
+        "explanation": "Core Concept: Downstream speed = speed of boat in still water + speed of stream.\nStep-by-Step Solution: Downstream speed = 17 + 5 = 22 km/hr.\nOption Check: 22 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A car covers a distance of 36 km in 60 minutes. If its speed is decreased by 20 km/hr, then what will be the time (in minutes) taken by it to cover the same distance?",
+        "options": [
+          "135",
+          "140",
+          "125",
+          "155"
+        ],
+        "explanation": "Core Concept: Time = Distance ÷ Speed.\nStep-by-Step Solution: Initial speed = 36 km ÷ 1 hr = 36 km/hr. New speed = 36 − 20 = 16 km/hr. New time = (36 ÷ 16) hr = 2.25 hr = 2.25 × 60 = 135 minutes.\nOption Check: 135 matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The ratio of two numbers A and B is 5 : 3. If both numbers are increased by 5, then the ratio of A and B becomes 3 : 2. What is the sum of initial values of A and B?",
+        "options": [
+          "48",
+          "24",
+          "32",
+          "40"
+        ],
+        "explanation": "Core Concept: Cross-multiplication for ratio changes.\nStep-by-Step Solution: Let A = 5x, B = 3x. Then (5x + 5) / (3x + 5) = 3 / 2 ⇒ 10x + 10 = 9x + 15 ⇒ x = 5. Sum of initial values = 5x + 3x = 8x = 8 × 5 = 40.\nOption Check: 40 matches option (D)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "An article is sold for 40 percent profit. The value of discount given is equal to 5/14 of the marked price. Cost price of the article is how much percent less than its marked price?",
+        "options": [
+          "54.08 percent",
+          "52.85 percent",
+          "44.54 percent",
+          "42.84 percent"
+        ],
+        "explanation": "Core Concept: Relating CP, SP, and MP via profit and discount fractions.\nStep-by-Step Solution: Let MP = 140. Discount = (5/14) × 140 = 50 ⇒ SP = 140 − 50 = 90. Since profit = 40%, CP = 90 ÷ 1.4 = 900/14 = 450/7 ≈ 64.286. Percentage by which CP is less than MP = ((140 − 450/7) ÷ 140) × 100 = ((530/7) ÷ 140) × 100 = 5300/98 ≈ 54.08%.\nOption Check: 54.08 percent matches option (A)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The marked price of an article is 50 percent more than its cost price. If the profit earned is 25 percent, then what is the discount offered on the article?",
+        "options": [
+          "17.85 percent",
+          "16.67 percent",
+          "18.25 percent",
+          "19.25 percent"
+        ],
+        "explanation": "Core Concept: Discount % = ((MP − SP) ÷ MP) × 100.\nStep-by-Step Solution: Let CP = 100. Then MP = 150 and SP = 125. Discount = 150 − 125 = 25. Discount % = (25 ÷ 150) × 100 = 100/6 ≈ 16.67%.\nOption Check: 16.67 percent matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the fourth proportional of 18, 4 and 45?",
+        "options": [
+          "12",
+          "10",
+          "16",
+          "20"
+        ],
+        "explanation": "Core Concept: If a : b :: c : d, then fourth proportional d = (b × c) ÷ a.\nStep-by-Step Solution: d = (4 × 45) ÷ 18 = 180 ÷ 18 = 10.\nOption Check: 10 matches option (B)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "From the alternatives given below, choose the correct meaning of the idiom 'trials and tribulations'.",
+        "options": [
+          "A situation in which one is placed under extreme pressure or stress and expected as a means of testing one's ability to learn or perform",
+          "Various difficulties, hardships, or problems, especially those that test one's courage, endurance, or resolve",
+          "A preliminary or tentative execution of a plan or idea in order to gauge the interest or approval of someone else, especially the public",
+          "A process of determining the correct way in which to do something by making multiple attempts and learning from any possible failures or mistakes"
+        ],
+        "explanation": "Core Concept: Idiom comprehension — 'trials and tribulations'.\nStep-by-Step Solution: The phrase 'trials and tribulations' refers to a series of hardships, difficulties, or distressing experiences that test one's resilience and endurance.\nOption Check: Option (B) captures this exact meaning; (A), (C), and (D) describe unrelated concepts of stress-testing, trial runs, and trial-and-error."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "From the alternatives given below, choose the correct meaning of the idiom 'to fit the bill'.",
+        "options": [
+          "To become very or unreasonably angry or upset",
+          "To cram too much into a small container or space",
+          "To be helpful, useful, or what is needed in a certain situation",
+          "To occupy only a very small space when written down"
+        ],
+        "explanation": "Core Concept: Idiom comprehension — 'to fit the bill'.\nStep-by-Step Solution: 'To fit the bill' means to be exactly suitable, helpful, or adequate for a particular requirement or situation.\nOption Check: Option (C) states the exact idiom meaning; (A), (B), and (D) are literal or unrelated distractors."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the word that is the most appropriate synonym of \"abhor\".",
+        "options": [
+          "Like",
+          "Adore",
+          "Hate",
+          "Love"
+        ],
+        "explanation": "Core Concept: Vocabulary — synonyms of 'abhor'.\nStep-by-Step Solution: 'Abhor' means to regard with extreme disgust, loathing, or intense hatred.\nOption Check: Option (C) 'Hate' is the direct synonym; 'Like', 'Adore', and 'Love' are antonyms."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the misspelt word from the given options.",
+        "options": [
+          "Transmutation",
+          "Temperamental",
+          "Telecomunication",
+          "Transcontinental"
+        ],
+        "explanation": "Core Concept: Orthography and double-consonant spelling rules.\nStep-by-Step Solution: 'Telecommunication' is formed from 'tele-' + 'communication' and requires a double 'm' (mm), not a single 'm'.\nOption Check: Option (C) 'Telecomunication' is misspelt; 'Transmutation', 'Temperamental', and 'Transcontinental' are spelt correctly."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the misspelt word from the given options.",
+        "options": [
+          "Unaminous",
+          "Ubiquitous",
+          "Utilitarian",
+          "Unobtrusive"
+        ],
+        "explanation": "Core Concept: Spelling accuracy of high-frequency adjectives.\nStep-by-Step Solution: The correct spelling is 'Unanimous' (from Latin 'unus' + 'animus', meaning of one mind), with 'n' before 'm'.\nOption Check: Option (A) 'Unaminous' transposes 'm' and 'n' and is misspelt; 'Ubiquitous', 'Utilitarian', and 'Unobtrusive' are correctly spelt."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the word that is the antonym of Edge.",
+        "options": [
+          "Border",
+          "Rim",
+          "Center",
+          "Margin"
+        ],
+        "explanation": "Core Concept: Vocabulary — antonyms of 'edge'.\nStep-by-Step Solution: 'Edge' denotes the outer boundary, margin, or perimeter of an object or area; its opposite is the middle point or 'Center'.\nOption Check: Option (C) 'Center' is the antonym; 'Border', 'Rim', and 'Margin' are synonyms of 'Edge'."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the most suitable one-word substitution for the following.\nA ghostly counterpart of a living person.",
+        "options": [
+          "Sybarite",
+          "Doppelganger",
+          "Deja-vu",
+          "Neophyte"
+        ],
+        "explanation": "Core Concept: One-word substitution for literary and folklore terms.\nStep-by-Step Solution: A 'doppelganger' (German for 'double-goer') is a ghostly double or look-alike counterpart of a living person.\nOption Check: Option (B) is exact; 'Sybarite' means a luxury-lover, 'Deja-vu' is the feeling of having experienced something before, and 'Neophyte' means a beginner."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition/prepositional phrase in the following sentence.\n______ paying him a timely salary, they also bore his travel expenses",
+        "options": [
+          "Unless",
+          "Notwithstanding",
+          "Besides",
+          "Inasmuch as"
+        ],
+        "explanation": "Core Concept: Prepositions expressing addition ('besides').\nStep-by-Step Solution: The sentence adds a second benefit ('also bore his travel expenses') on top of paying a timely salary, requiring the additive preposition 'Besides' (in addition to).\nOption Check: Option (C) 'Besides' fits grammatically and logically; 'Unless', 'Notwithstanding', and 'Inasmuch as' do not express addition."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into active voice?\nThe newly constructed library will be inaugurated by the President of the university next week.",
+        "options": [
+          "The President of the university inaugurates the newly constructed library next week.",
+          "The President of the university inaugurated the newly constructed library next week.",
+          "The President of the university will inaugurate the newly constructed library next week.",
+          "The President of the university has inaugurated the newly constructed library next week."
+        ],
+        "explanation": "Core Concept: Future simple passive to active voice conversion.\nStep-by-Step Solution: Passive 'will be + V3 (inaugurated) by [agent]' converts to active '[agent] + will + V1 (inaugurate) + [object]': 'The President of the university will inaugurate the newly constructed library next week.'\nOption Check: Option (C) preserves the simple future tense accurately; (A) is present simple, (B) is past simple, and (D) is present perfect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following options is the most suitable conversion of the following sentence into active voice?\nLet the premises be vacated immediately.",
+        "options": [
+          "Please vacate the premises immediately.",
+          "Vacate the premises immediately.",
+          "You are let to vacate the premises immediately.",
+          "The premises is to be vacated immediately."
+        ],
+        "explanation": "Core Concept: Imperative sentence passive to active voice conversion.\nStep-by-Step Solution: A passive imperative of the form 'Let + object + be + V3' converts directly to the base-verb command 'V1 + object': 'Vacate the premises immediately.'\nOption Check: Option (B) is the exact active imperative; (A) adds an unstated polite 'Please', while (C) and (D) are ungrammatical."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct alternative to fill in the blank with the correct preposition in the following sentence.\nThe people felt really sorry ______ the flood victims.",
+        "options": [
+          "for",
+          "about",
+          "at",
+          "in"
+        ],
+        "explanation": "Core Concept: Fixed prepositional collocation — 'sorry for [someone]'.\nStep-by-Step Solution: We use 'sorry for' when expressing sympathy or compassion toward a person or group suffering misfortune ('sorry for the flood victims'), whereas 'sorry about' is typically used for an event or situation.\nOption Check: Option (A) 'for' is the standard idiomatic collocation here; 'about', 'at', and 'in' are less appropriate or incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option which can replace the underlined part to improve the sentence. In\ncase Options A, B and C are not found suitable, choose Option D: \"No Improvement Required.\"\nNeither the chairman nor the members of the committee [was able to find a solution] to the pressing issue.",
+        "options": [
+          "was able to find out a solution",
+          "were able to find a solution",
+          "had been able to find for a solution",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Subject-verb agreement with 'neither ... nor'.\nStep-by-Step Solution: With correlative conjunctions 'neither ... nor', the verb agrees with the nearer subject. Here, 'the members of the committee' is plural, so the plural past verb 'were' is required.\nOption Check: Option (B) 'were able to find a solution' corrects the agreement cleanly; (A) keeps singular 'was' and (C) uses the ungrammatical 'find for'."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the\nfirst and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are\njumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and\ncoherence of the paragraph intact. Choose the correct alternative that best describes the sequence.\nS1. It was a chill, rain-washed afternoon of a late August day, that indefinite season when partridges are still in security or cold\nstorage, and there is nothing to hunt - unless one is bounded on the north by the Bristol Channel, in which case one may lawfully\ngallop after fat red stags.\nA. Of all her guests, he was the one who had come to Lady Blemley with the vaguest reputation.\nB. The undisguised open-mouthed attention of the entire party was fixed on the homely negative personality of Mr. Cornelius Appin.\nC. Lady Blemley's house-party was not bounded on the north by the Bristol Channel, hence there was a full gathering of her guests\nround the tea-table on this particular afternoon.\nD. And, in spite of the blankness of the season and the triteness of the occasion, there was no trace in the company of that fatigued\nrestlessness which means a dread of the pianola and a subdued hankering for auction bridge.\nS2. Someone had said he was \"clever,\" and he had got his invitation in the moderate expectation, on the part of his hostess, that\nsome portion at least of his cleverness would be contributed to the general entertainment.",
+        "options": [
+          "DBCA",
+          "DCBA",
+          "CDBA",
+          "BDCA"
+        ],
+        "explanation": "Core Concept: Paragraph coherence and pronoun-antecedent chaining (S1–S2).\nStep-by-Step Solution: S1 mentions being 'bounded on the north by the Bristol Channel'; C directly echoes this ('not bounded on the north by the Bristol Channel') to introduce Lady Blemley's house-party. D continues the mood of the company ('in spite of the blankness...'), B narrows focus to Mr. Cornelius Appin, and A ('Of all her guests, he...') links directly to S2 ('Someone had said he was clever').\nOption Check: Option (C) 'CDBA' establishes every lexical and pronoun link seamlessly."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Given below are six sentences taken from a paragraph. The first and the last sentences are numbered S1 and S2 and are placed in the\nfirst and last positions respectively and are fixed in their positions. The other four sentences between the first and last sentences are\njumbled up and are numbered A, B, C, and D. Rearrange the jumbled sentences in a logical sequence keeping the unity and\ncoherence of the paragraph intact. Choose the correct alternative that best describes the sequence.\nS1. I wanted to conquer my fear of Red.\nA. This was my first piece of journalism in verse.\nB. One morning on my way to school, I suddenly came upon Red and his lieutenants.\nC. By the next day, the whole street knew it by heart and exulted with triumphant hatred.\nD. So, I wrote a poem about him.\nS2. His eyes seemed to bore through me.",
+        "options": [
+          "BCDA",
+          "DBCA",
+          "ACDB",
+          "DACB"
+        ],
+        "explanation": "Core Concept: Chronological and cause-effect sequencing (S1–S2).\nStep-by-Step Solution: S1 states the goal ('I wanted to conquer my fear of Red'); D gives the direct action ('So, I wrote a poem about him'), A comments on that poem ('This was my first piece...'), C shows its immediate effect ('By the next day, the whole street knew it...'), and B introduces the encounter leading into S2 ('His eyes seemed to bore through me').\nOption Check: Option (D) 'DACB' maintains exact cause-effect and temporal continuity."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A part of the following sentence is underlined. Choose the option that can replace the underlined part to improve the sentence. If you\nfeel Options A, B, or C do not improve the sentence, then choose Option D: \"No improvement required.\"\nAfter failing the exam, he realised [there was no one to blame but oneself] for not preparing better.",
+        "options": [
+          "there was nothing to blame but himself",
+          "there was no one to blame himself",
+          "there was no one to blame but himself",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: Reflexive pronoun agreement with the subject.\nStep-by-Step Solution: The subject of the sentence is 'he', so the corresponding reflexive pronoun must be 'himself', not the impersonal 'oneself'.\nOption Check: Option (C) 'there was no one to blame but himself' fixes the pronoun mismatch while preserving the exact meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Complete the cloze passage by filling in the blanks with the most appropriate words.\nHorses _____(A)_____ companions of humans for thousands of years. They carried warriors into battles, pulled carts _____(B)_____ villages, and became symbols of power and grace. Even today, they remain important in sports, farming, and therapy sessions.\nHave you ever wondered why horses are often described as noble animals? Their strength, loyalty, and ability to understand human\nemotions make them unique. A horse does not simply run; it runs with a spirit that seems (C) (untamed) and free.\nTake care of your horse well, for it _____(D)_____ on you for food, shelter, and affection. Groom it regularly and ensure it is treated\nwith kindness. When horses are cared for, they respond with trust and gentleness, creating a bond that lasts a lifetime.\nHow (E) (incredible) it is to watch a herd of horses galloping across an open field! Their hooves thunder against the ground,\ntheir manes fly in the wind, and their eyes shine with energy. Truly, horses are living poetry in motion!\nAs the saying goes, \"The wind of heaven is that which blows between a horse's ears.\" Horses remind us that freedom, loyalty, and\nbeauty can exist together in one magnificent creature. They are not just animals of burden but teachers of patience, courage, and\nrespect.\nChoose the correct option to fill in the blank (A)",
+        "options": [
+          "Was",
+          "had",
+          "will be",
+          "have been"
+        ],
+        "explanation": "Core Concept: Present perfect tense with duration ('for thousands of years').\nStep-by-Step Solution: An action or state that started in the past and continues into the present with 'for thousands of years' takes the present perfect tense: 'Horses have been companions...'\nOption Check: Option (D) 'have been' agrees with plural 'Horses' and the ongoing time span; 'Was', 'had', and 'will be' fail tense or number agreement."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Complete the cloze passage by filling in the blanks with the most appropriate words.\nHorses _____(A)_____ companions of humans for thousands of years. They carried warriors into battles, pulled carts _____(B)_____ villages, and became symbols of power and grace. Even today, they remain important in sports, farming, and therapy sessions.\nHave you ever wondered why horses are often described as noble animals? Their strength, loyalty, and ability to understand human\nemotions make them unique. A horse does not simply run; it runs with a spirit that seems (C) (untamed) and free.\nTake care of your horse well, for it _____(D)_____ on you for food, shelter, and affection. Groom it regularly and ensure it is treated\nwith kindness. When horses are cared for, they respond with trust and gentleness, creating a bond that lasts a lifetime.\nHow (E) (incredible) it is to watch a herd of horses galloping across an open field! Their hooves thunder against the ground,\ntheir manes fly in the wind, and their eyes shine with energy. Truly, horses are living poetry in motion!\nAs the saying goes, \"The wind of heaven is that which blows between a horse's ears.\" Horses remind us that freedom, loyalty, and\nbeauty can exist together in one magnificent creature. They are not just animals of burden but teachers of patience, courage, and\nrespect.\nFill in blank (B) with correct preposition.",
+        "options": [
+          "behind",
+          "across",
+          "into",
+          "onto"
+        ],
+        "explanation": "Core Concept: Contextual preposition of movement/area ('across').\nStep-by-Step Solution: 'Pulled carts across villages' conveys movement from one side of villages to another over an area.\nOption Check: Option (B) 'across' fits naturally; 'behind', 'into', and 'onto' distort the spatial sense."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Complete the cloze passage by filling in the blanks with the most appropriate words.\nHorses _____(A)_____ companions of humans for thousands of years. They carried warriors into battles, pulled carts _____(B)_____ villages, and became symbols of power and grace. Even today, they remain important in sports, farming, and therapy sessions.\nHave you ever wondered why horses are often described as noble animals? Their strength, loyalty, and ability to understand human\nemotions make them unique. A horse does not simply run; it runs with a spirit that seems (C) (untamed) and free.\nTake care of your horse well, for it _____(D)_____ on you for food, shelter, and affection. Groom it regularly and ensure it is treated\nwith kindness. When horses are cared for, they respond with trust and gentleness, creating a bond that lasts a lifetime.\nHow (E) (incredible) it is to watch a herd of horses galloping across an open field! Their hooves thunder against the ground,\ntheir manes fly in the wind, and their eyes shine with energy. Truly, horses are living poetry in motion!\nAs the saying goes, \"The wind of heaven is that which blows between a horse's ears.\" Horses remind us that freedom, loyalty, and\nbeauty can exist together in one magnificent creature. They are not just animals of burden but teachers of patience, courage, and\nrespect.\nChoose the correct meaning of the word in (C) : (untamed).",
+        "options": [
+          "Wild and uncontrolled",
+          "Carefully trained",
+          "Polite and obedient",
+          "Weak and fragile"
+        ],
+        "explanation": "Core Concept: Vocabulary in context — meaning of 'untamed'.\nStep-by-Step Solution: Paired with 'and free', 'untamed' describes a horse's spirit as wild, unrestrained, and uncontrolled.\nOption Check: Option (A) 'Wild and uncontrolled' matches directly; (B), (C), and (D) are opposite or unrelated meanings."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Complete the cloze passage by filling in the blanks with the most appropriate words.\nHorses _____(A)_____ companions of humans for thousands of years. They carried warriors into battles, pulled carts _____(B)_____ villages, and became symbols of power and grace. Even today, they remain important in sports, farming, and therapy sessions.\nHave you ever wondered why horses are often described as noble animals? Their strength, loyalty, and ability to understand human\nemotions make them unique. A horse does not simply run; it runs with a spirit that seems (C) (untamed) and free.\nTake care of your horse well, for it _____(D)_____ on you for food, shelter, and affection. Groom it regularly and ensure it is treated\nwith kindness. When horses are cared for, they respond with trust and gentleness, creating a bond that lasts a lifetime.\nHow (E) (incredible) it is to watch a herd of horses galloping across an open field! Their hooves thunder against the ground,\ntheir manes fly in the wind, and their eyes shine with energy. Truly, horses are living poetry in motion!\nAs the saying goes, \"The wind of heaven is that which blows between a horse's ears.\" Horses remind us that freedom, loyalty, and\nbeauty can exist together in one magnificent creature. They are not just animals of burden but teachers of patience, courage, and\nrespect.\nChoose the correct form of verb to fill in blank (D).",
+        "options": [
+          "depend",
+          "depended",
+          "depends",
+          "depending"
+        ],
+        "explanation": "Core Concept: Simple present subject-verb agreement with singular 'it'.\nStep-by-Step Solution: The sentence states a general truth in simple present tense with third-person singular subject 'it', requiring the '-s' form 'depends'.\nOption Check: Option (C) 'depends' is grammatically correct; 'depend' is plural, 'depended' is past, and 'depending' is a participle."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-04-shift-1-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-04",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Complete the cloze passage by filling in the blanks with the most appropriate words.\nHorses _____(A)_____ companions of humans for thousands of years. They carried warriors into battles, pulled carts _____(B)_____ villages, and became symbols of power and grace. Even today, they remain important in sports, farming, and therapy sessions.\nHave you ever wondered why horses are often described as noble animals? Their strength, loyalty, and ability to understand human\nemotions make them unique. A horse does not simply run; it runs with a spirit that seems (C) (untamed) and free.\nTake care of your horse well, for it _____(D)_____ on you for food, shelter, and affection. Groom it regularly and ensure it is treated\nwith kindness. When horses are cared for, they respond with trust and gentleness, creating a bond that lasts a lifetime.\nHow (E) (incredible) it is to watch a herd of horses galloping across an open field! Their hooves thunder against the ground,\ntheir manes fly in the wind, and their eyes shine with energy. Truly, horses are living poetry in motion!\nAs the saying goes, \"The wind of heaven is that which blows between a horse's ears.\" Horses remind us that freedom, loyalty, and\nbeauty can exist together in one magnificent creature. They are not just animals of burden but teachers of patience, courage, and\nrespect.\nSelect the antonym of the word in (E): (incredible).",
+        "options": [
+          "Amazing",
+          "Ordinary",
+          "Wonderful",
+          "Extraordinary"
+        ],
+        "explanation": "Core Concept: Vocabulary in context — antonym of 'incredible'.\nStep-by-Step Solution: 'Incredible' means extraordinary, astonishing, or hard to believe; its direct opposite is 'Ordinary'.\nOption Check: Option (B) 'Ordinary' is the antonym; 'Amazing', 'Wonderful', and 'Extraordinary' are synonyms."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

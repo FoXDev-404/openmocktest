@@ -1,0 +1,1639 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-04-27-shift-2",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-04-27 01:00 PM (Shift-2)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-04-27 01:00 PM (Shift-2)) - हिंदी",
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-04-27",
+  "exam_shift_label": "01:00 PM (Shift-2)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "duration_minutes": 45,
+  "total_questions": 60,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the fourth letter cluster in the same way as the first letter cluster is related to the second letter cluster and fifth letter cluster is related to sixth letter cluster.\nLK : GE :: ? : YD :: FG : AA",
+        "options": [
+          "DI",
+          "CK",
+          "DJ",
+          "BJ"
+        ],
+        "explanation": "Core Concept: Positional alphabetical shift between paired letter clusters.\nStep-by-Step Solution: L(12)−5 = G(7), K(11)−6 = E(5); F(6)−5 = A(1), G(7)−6 = A(1). Reversing the rule for YD: Y(25)+5 = 30 ≡ D(4), D(4)+6 = J(10) → DJ.\nOption Check: Option (C) DJ satisfies (−5, −6) to give YD; DI, CK, and BJ do not."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "2nd of a month is Monday. This month has 31 days. What will be the 10th of next month?",
+        "options": [
+          "Sunday",
+          "Saturday",
+          "Friday",
+          "Thursday"
+        ],
+        "explanation": "Core Concept: Calendar odd-day calculation across consecutive months.\nStep-by-Step Solution: Days remaining in the current month after the 2nd = 31 − 2 = 29 days. Add 10 days of next month → 29 + 10 = 39 days. 39 ÷ 7 leaves remainder 4. Monday + 4 days = Friday.\nOption Check: Option (C) Friday matches Monday + 4 odd days; Sunday, Saturday, and Thursday correspond to different remainders."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "What was the first day of the year 1666?",
+        "options": [
+          "Sunday",
+          "Saturday",
+          "Friday",
+          "Monday"
+        ],
+        "explanation": "Core Concept: Gregorian calendar odd-day counting from a 400-year zero-odd-day cycle (1600).\nStep-by-Step Solution: Completed years = 1665 = 1600 + 65. 1600 years have 0 odd days. In 65 years, there are 16 leap years and 49 ordinary years → (16×2 + 49×1) = 81 ≡ 4 odd days. Add 1st January (+1 day) → 4 + 1 = 5 → Friday.\nOption Check: Option (C) Friday corresponds to odd-day code 5; Sunday (0), Saturday (6), and Monday (1) are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Runs scored by 5 boys R, B, C, L and Q are compared. Runs of no two boys are same. Runs of B are less than Q but more than C. Runs of L are more than R but less than C. Which of the following is the correct sequence of runs scored by these boys?\nI. Q > L > R\nII. B > L > C",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Chaining linear inequality relations to build a strict descending order.\nStep-by-Step Solution: From the clues: Q > B > C and C > L > R. Combining them gives the complete order: Q > B > C > L > R. Checking statements: I. Q > L > R is true; II. B > L > C is false because C > L.\nOption Check: Option (A) Only I is correct; options (B), (C), and (D) fail because statement II contradicts C > L."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Height of 6 boys M, N, O, P, Q and R is compared. Height of M is less than only Q and O. Height of P is more than R but less than N. Height of no two boys is same. O is the tallest boy among these boys. Height of which of the following is less than M but more than P?",
+        "options": [
+          "O",
+          "R",
+          "Q",
+          "N"
+        ],
+        "explanation": "Core Concept: Rank ordering from top-k and relative comparison constraints.\nStep-by-Step Solution: O is tallest (1st), and M is shorter than only O and Q → O > Q > M. The remaining three satisfy N > P > R. Full order: O > Q > M > N > P > R. The boy shorter than M and taller than P is N.\nOption Check: Option (D) N lies directly between M and P; O and Q are taller than M, while R is shorter than P."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "By rearranging the letters of the word 'EAGLES', which of the following words can be formed?",
+        "options": [
+          "SAGE",
+          "LEGS",
+          "GALE",
+          "ALL OF THESE"
+        ],
+        "explanation": "Core Concept: Letter-inventory check for word formation using available letters without exceeding frequency.\nStep-by-Step Solution: Available letters in EAGLES: {E:2, A:1, G:1, L:1, S:1}. Check each word: SAGE uses S,A,G,E (valid); LEGS uses L,E,G,S (valid); GALE uses G,A,L,E (valid).\nOption Check: Option (D) ALL OF THESE is correct because all three candidate words can be formed from EAGLES."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Pooja is older than Neha but younger than Rina. Seema is younger than Neha but older than Kiran. Who is the youngest?",
+        "options": [
+          "Neha",
+          "Pooja",
+          "Seema",
+          "Kiran"
+        ],
+        "explanation": "Core Concept: Chaining age inequalities from oldest to youngest.\nStep-by-Step Solution: From the first sentence: Rina > Pooja > Neha. From the second sentence: Neha > Seema > Kiran. Combined order: Rina > Pooja > Neha > Seema > Kiran. Thus, Kiran is the youngest.\nOption Check: Option (D) Kiran is at the bottom of the age order; Neha, Pooja, and Seema are all older than Kiran."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "syllogism",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In the following question, two statements are given followed by two conclusions I and II. You have to consider the two statements to be true even if they seem to be at variance from commonly known facts and then decide which of the given conclusion(s) logically follows/follow from the given statements.\nStatements:\n1. All the trains are cats.\n2. Some bikes are cats.\nConclusions:\nI. All the trains are bikes.\nII. Some bikes are trains.",
+        "options": [
+          "Only conclusion I follows",
+          "Only conclusion II follows",
+          "Both conclusions I and II follow",
+          "Neither conclusion I nor II follows"
+        ],
+        "explanation": "Core Concept: Syllogism with an undistributed middle term ('cats') yields no definite link between extreme terms.\nStep-by-Step Solution: 'All trains are cats' places the Train circle inside the Cat circle. 'Some bikes are cats' overlaps Bikes with Cats, which need not intersect Trains at all. Hence neither 'All trains are bikes' nor 'Some bikes are trains' definitely follows.\nOption Check: Option (D) Neither conclusion I nor II follows is correct; both I and II are only possibilities, not certainties."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the analogy.\nCFI : HMO :: BDF : ?",
+        "options": [
+          "IOP",
+          "ILN",
+          "HLP",
+          "GKL"
+        ],
+        "explanation": "Core Concept: Position-wise progressive alphabetical increments across corresponding letters.\nStep-by-Step Solution: Compare CFI (3, 6, 9) to HMO (8, 13, 15): 3+5 = 8(H), 6+7 = 13(M), 9+6 = 15(O) → shifts are (+5, +7, +6). Apply (+5, +7, +6) to BDF (2, 4, 6): 2+5 = 7(G), 4+7 = 11(K), 6+6 = 12(L) → GKL.\nOption Check: Option (D) GKL matches (+5, +7, +6) exactly; IOP, ILN, and HLP fail on the first letter G."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Complete the analogy.\nBEG : CFH :: DFH : ?",
+        "options": [
+          "EGI",
+          "FHI",
+          "EHK",
+          "FIK"
+        ],
+        "explanation": "Core Concept: Uniform +1 alphabetical shift applied to each letter of the cluster.\nStep-by-Step Solution: B+1 = C, E+1 = F, G+1 = H → BEG becomes CFH. Applying +1 to DFH: D+1 = E, F+1 = G, H+1 = I → EGI.\nOption Check: Option (A) EGI matches (+1, +1, +1); FHI, EHK, and FIK violate the uniform +1 shift."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In the question, assuming the given statements to be true, find which of the conclusion(s) among the given two conclusions is/are definitely true and then give your answer accordingly.\nStatements: L = F < D ≤ R; Y = T ≥ Q = L\nConclusions:\nI. T > F\nII. F ≤ Y",
+        "options": [
+          "Only conclusion I is true",
+          "Both conclusions I and II are true",
+          "Only conclusion II is true",
+          "Neither conclusion I nor II is true"
+        ],
+        "explanation": "Core Concept: Combining coded inequalities through a common link variable (L).\nStep-by-Step Solution: Linking via L: Y = T ≥ Q = L = F < D ≤ R. Thus Y = T ≥ F, meaning T ≥ F (so T > F is not definitely true, as T = F is possible). However, Y ≥ F is identical to F ≤ Y, which is definitely true.\nOption Check: Option (C) Only conclusion II is true matches; conclusion I fails because equality T = F is allowed."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Find the missing number in the series.\n840, 820, 780, 720, ?",
+        "options": [
+          "640",
+          "650",
+          "660",
+          "670"
+        ],
+        "explanation": "Core Concept: Decreasing number series with consecutive multiples of 20 subtracted.\nStep-by-Step Solution: Find consecutive differences: 840 − 820 = 20, 820 − 780 = 40, 780 − 720 = 60. The next difference is 80 → 720 − 80 = 640.\nOption Check: Option (A) 640 fits the −20, −40, −60, −80 pattern; 650, 660, and 670 do not."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Find the missing term in the series.\nAAB1, BCE2, CEH3, ?, EIN5",
+        "options": [
+          "DGL4",
+          "DGK4",
+          "DHK3",
+          "EGK3"
+        ],
+        "explanation": "Core Concept: Independent arithmetic progressions for each letter position and trailing digit.\nStep-by-Step Solution: 1st letter (+1): A, B, C, D, E. 2nd letter (+2): A(1), C(3), E(5), G(7), I(9). 3rd letter (+3): B(2), E(5), H(8), K(11), N(14). Number (+1): 1, 2, 3, 4, 5. Missing term = DGK4.\nOption Check: Option (B) DGK4 matches all four positions; DGL4 fails on the 3rd letter, and DHK3/EGK3 fail on the number."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A company's monthly revenue (in ₹) for January, February, March, and April was 75,000, 82,500, 90,750, and 99,825. If the same trend continues, what will be the revenue in June?",
+        "options": [
+          "₹1,50,168.33",
+          "₹1,40,712.56",
+          "₹1,20,788.25",
+          "₹1,70,128.56"
+        ],
+        "explanation": "Core Concept: Geometric progression with a constant monthly growth factor.\nStep-by-Step Solution: Check ratios: 82,500 ÷ 75,000 = 1.1; 90,750 ÷ 82,500 = 1.1; 99,825 ÷ 90,750 = 1.1 (10% monthly growth). May revenue = 99,825 × 1.1 = ₹1,09,807.50. June revenue = 1,09,807.50 × 1.1 = ₹1,20,788.25.\nOption Check: Option (C) ₹1,20,788.25 is exact; all other options significantly overestimate two months of 10% growth."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which number completes the analogy?\n12 : 144 :: 9 : 81 :: 7 : 49 :: 8 : __",
+        "options": [
+          "49",
+          "64",
+          "144",
+          "81"
+        ],
+        "explanation": "Core Concept: Number analogy where the second term is the square of the first term (n : n²).\nStep-by-Step Solution: 12² = 144, 9² = 81, 7² = 49. Applying the same rule to 8: 8² = 64.\nOption Check: Option (B) 64 equals 8²; 49 (7²), 144 (12²), and 81 (9²) are squares of other numbers already given."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Two figures given on the left side of (::) are related with some logic/rule/relation. Select the missing figure on the right side of (::) from the given alternatives based on the same logic/rule/relation.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Geometric figure analogy based on fixed-angle rotation.\nStep-by-Step Solution: Comparing the first pair, the diagonal figure rotates 45° counter-clockwise to become vertical with its prongs pointing left. Applying the same 45° counter-clockwise rotation (or matching orientation reversal) to the third vertical figure rotates its stem diagonally from top-right to bottom-left with the square-tipped branch pointing down-left and arrow pointing up-right, matching Figure A.\nOption Check: Option (A) matches the rotated orientation and branch positions exactly; options (B), (C), and (D) misplace the square, circle, or arrow endpoints."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-04-27-shift-2/ssc-gd-2026-04-27-shift-2-q016.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Select the option that is related to the fifth letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and fourth letter-number cluster is related to third letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)\nTL210 : JV105 :: EK320 : IG160 :: DL500 : ?",
+        "options": [
+          "FG250",
+          "JG250",
+          "JF250",
+          "FK250"
+        ],
+        "explanation": "Core Concept: Cross-positional letter shifts (−2, +2) combined with whole-number division (÷2) in alphanumeric clusters.\nStep-by-Step Solution: Number rule: 210 ÷ 2 = 105 and 320 ÷ 2 = 160, so 500 ÷ 2 = 250. Letter rule: subtract 2 from the 2nd letter to get the 1st output letter, and add 2 to the 1st letter to get the 2nd output letter. Check TL→JV: L(12)−2 = J(10), T(20)+2 = V(22). Check EK→IG: K(11)−2 = I(9), E(5)+2 = G(7). Apply to DL: L(12)−2 = J(10), D(4)+2 = F(6) → JF250.\nOption Check: Option (C) JF250 satisfies both the cross-letter (−2, +2) rule and the ÷2 number rule; FG250, JG250, and FK250 fail on the letters."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Cylinder\n2. Cyclone\n3. Cycle\n4. Cymbal\n5. Cyclostyle",
+        "options": [
+          "32514",
+          "32541",
+          "45132",
+          "45123"
+        ],
+        "explanation": "Core Concept: Lexicographical (dictionary) ordering letter by letter from left to right.\nStep-by-Step Solution: All start with 'Cy'. Compare 3rd letter: 'c' (1,2,3,5) comes before 'm' (4. Cymbal is last). Among 'Cycl-', compare 5th letter: Cycle (e, 3) < Cyclone (o-n, 2) < Cyclostyle (o-s, 5). Next is Cylinder (i, 1). Order: 3, 2, 5, 1, 4 → 32514.\nOption Check: Option (A) 32514 is exact; 32541 misplaces Cymbal before Cylinder, and 45132/45123 start with 4."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Violate\n2. Vinegar\n3. Violence\n4. Violent\n5. Violaceous",
+        "options": [
+          "25314",
+          "52134",
+          "52314",
+          "25134"
+        ],
+        "explanation": "Core Concept: Letter-by-letter dictionary sorting.\nStep-by-Step Solution: 'Vin-' (2. Vinegar) comes before 'Viol-'. Among 'Viol-': Violaceous (5, a-c) < Violate (1, a-t) < Violence (3, e-n-c) < Violent (4, e-n-t). Complete sequence: 2, 5, 1, 3, 4 → 25134.\nOption Check: Option (D) 25134 matches exactly; 25314 places Violence before Violate, and 52134/52314 start with 5 instead of 2."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In a certain code language, 'CENT' is coded as '168' and 'TAPE' is coded as '168'. How will 'PEACE' be coded in that code language?",
+        "options": [
+          "120",
+          "124",
+          "130",
+          "136"
+        ],
+        "explanation": "Core Concept: Sum of alphabetical letter values multiplied by a constant factor (4).\nStep-by-Step Solution: CENT = (3 + 5 + 14 + 20) × 4 = 42 × 4 = 168. TAPE = (20 + 1 + 16 + 5) × 4 = 42 × 4 = 168. Applying the same constant multiplier of 4 to PEACE: (16 + 5 + 1 + 3 + 5) × 4 = 30 × 4 = 120.\nOption Check: Option (A) 120 equals 30 × 4 exactly; 124, 130, and 136 do not match."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which body recommends the distribution of taxes between Center and States?",
+        "options": [
+          "Planning Commission",
+          "Finance Commission",
+          "Parliament",
+          "NITI Aayog"
+        ],
+        "explanation": "Core Concept: Article 280 of the Indian Constitution establishes the Finance Commission for Centre–State fiscal devolution.\nStep-by-Step Solution: Every five years, the Finance Commission recommends the vertical and horizontal distribution of net tax proceeds between the Union and the States.\nOption Check: Option (B) Finance Commission is correct; Planning Commission (abolished) and NITI Aayog are non-constitutional advisory bodies, while Parliament enacts tax laws rather than making devolution recommendations."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Who appoints the chairman and members of the Finance Commission?",
+        "options": [
+          "Parliament",
+          "Union Cabinet",
+          "President",
+          "Prime Minister"
+        ],
+        "explanation": "Core Concept: Constitutional appointment authority under Article 280(1).\nStep-by-Step Solution: Under Article 280 of the Constitution of India, the President constitutes the Finance Commission and appoints its Chairman and four other members.\nOption Check: Option (C) President is correct; Parliament only prescribes qualifications by law, and the Union Cabinet/Prime Minister do not directly issue the constitutional warrant of appointment."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "During which festival is Gaur dance predominantly performed?",
+        "options": [
+          "Diwali",
+          "Holi",
+          "Navratri",
+          "Baisakhi"
+        ],
+        "explanation": "Core Concept: Traditional tribal folk dances of Chhattisgarh and Madhya Pradesh.\nStep-by-Step Solution: The Gaur (Bison Horn Maria) dance is a famous tribal dance of the Maria Gond tribe of Bastar (Chhattisgarh), traditionally performed during Holi and major community celebrations.\nOption Check: Option (B) Holi matches the official answer key; Diwali, Navratri, and Baisakhi are not the primary festival associated with Gaur dance."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which Sikh scripture is recited during Hola Mohalla?",
+        "options": [
+          "Guru Granth Sahib",
+          "Bhagavad Gita",
+          "Quran",
+          "Bible"
+        ],
+        "explanation": "Core Concept: Sikh festivals and sacred scriptures.\nStep-by-Step Solution: Hola Mohalla is a three-day Sikh festival founded by Guru Gobind Singh Ji at Anandpur Sahib, featuring martial displays (Gatka) and continuous recitation of the Sikh holy scripture, Guru Granth Sahib.\nOption Check: Option (A) Guru Granth Sahib is the sacred Sikh scripture; the other three belong to Hinduism, Islam, and Christianity."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "When is acceleration considered positive?",
+        "options": [
+          "When it is opposite to velocity",
+          "When velocity is decreasing",
+          "When it is in the direction of velocity",
+          "When the object is at rest"
+        ],
+        "explanation": "Core Concept: Kinematics sign convention for acceleration relative to velocity.\nStep-by-Step Solution: Acceleration is positive when it acts in the same direction as the object's velocity, causing its speed to increase.\nOption Check: Option (C) When it is in the direction of velocity is correct; opposite to velocity or decreasing velocity represents negative acceleration (retardation), and an object at rest has zero acceleration."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Frankenstein is written by ______.",
+        "options": [
+          "Mary Shelley",
+          "Bram Stoker",
+          "H.G. Wells",
+          "Robert Louis Stevenson"
+        ],
+        "explanation": "Core Concept: Classic world literature — authors of iconic Gothic and science-fiction novels.\nStep-by-Step Solution: 'Frankenstein; or, The Modern Prometheus' was published in 1818 by English author Mary Shelley.\nOption Check: Option (A) Mary Shelley is correct; Bram Stoker wrote Dracula, H.G. Wells wrote The Time Machine, and Robert Louis Stevenson wrote Treasure Island."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Ease of Doing Business (EODB) indicator \"Enforcing Contracts\" measures:",
+        "options": [
+          "Implementation of labor regulations",
+          "Ease of paying and managing taxes",
+          "Efficiency of the judicial system in resolving commercial disputes",
+          "Effectiveness of law enforcement agencies"
+        ],
+        "explanation": "Core Concept: World Bank Ease of Doing Business (EODB) methodology.\nStep-by-Step Solution: The 'Enforcing Contracts' indicator evaluates the time, cost, and quality of judicial processes involved in resolving a standardized commercial dispute in a local first-instance court.\nOption Check: Option (C) accurately defines Enforcing Contracts; options (A), (B), and (D) refer to labor, taxation ('Paying Taxes'), and policing respectively."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In which city and year were the first World Athletics Championships held?",
+        "options": [
+          "Helsinki, 1983",
+          "Tokyo, 1991",
+          "Rome, 1987",
+          "Berlin, 1993"
+        ],
+        "explanation": "Core Concept: History of major international athletics competitions.\nStep-by-Step Solution: The inaugural IAAF World Championships in Athletics were held in Helsinki, Finland, in August 1983.\nOption Check: Option (A) Helsinki, 1983 is correct; Rome (1987) hosted the 2nd edition and Tokyo (1991) hosted the 3rd edition."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "If a spacecraft travels at 30 km/s, how long will it take to cover 1 AU (150 million km)?",
+        "options": [
+          "15 days",
+          "58 days",
+          "100 days",
+          "365 days"
+        ],
+        "explanation": "Core Concept: Time = Distance ÷ Speed with unit conversion from seconds to days.\nStep-by-Step Solution: Time = 150,000,000 km ÷ 30 km/s = 5,000,000 seconds. Since 1 day = 86,400 seconds, Time in days = 5,000,000 ÷ 86,400 ≈ 57.87 days ≈ 58 days.\nOption Check: Option (B) 58 days is the closest integer value; 15, 100, and 365 days are far off."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "In which year did India take over the BRICS Chairship from Russia?",
+        "options": [
+          "2020",
+          "2021",
+          "2022",
+          "2023"
+        ],
+        "explanation": "Core Concept: Rotational annual chairship of the BRICS grouping (Brazil–Russia–India–China–South Africa).\nStep-by-Step Solution: Following Russia's 2020 presidency, India assumed the BRICS Chairship in 2021 and hosted the 13th BRICS Summit virtually.\nOption Check: Option (B) 2021 is correct; Russia held it in 2020, China in 2022, and South Africa in 2023."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "What was the main drawback of small-scale industry reservation policies?",
+        "options": [
+          "They encouraged monopoly power",
+          "They eliminated export opportunities",
+          "They excluded rural entrepreneurs",
+          "They restricted economies of scale and technological upgrading"
+        ],
+        "explanation": "Core Concept: Industrial Policy reforms in India (pre-1991 SSI reservation vs post-1991 dereservation).\nStep-by-Step Solution: Reserving products exclusively for small-scale industries capped investment limits, which prevented firms from expanding to achieve economies of scale and hindered modern technological upgrading.\nOption Check: Option (D) states the core economic criticism noted by committees like the Abid Hussain Committee; options (A), (B), and (C) are inaccurate."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which was the model for the First Five-Year Plan (1951–1956)?",
+        "options": [
+          "Solow model",
+          "Harrod-Domar model",
+          "Keynesian model",
+          "Mahalanobis model"
+        ],
+        "explanation": "Core Concept: Economic growth models underlying India's Five-Year Plans.\nStep-by-Step Solution: India's First Five-Year Plan (1951–1956), focused on agriculture and irrigation, was based on the Harrod-Domar growth model.\nOption Check: Option (B) Harrod-Domar model is correct; the Mahalanobis model was used for the Second Five-Year Plan (1956–1961)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "What is the length of a standard field hockey pitch?",
+        "options": [
+          "80 m",
+          "91.4 m",
+          "100 m",
+          "105 m"
+        ],
+        "explanation": "Core Concept: Standard FIH field dimensions for international field hockey.\nStep-by-Step Solution: According to the International Hockey Federation (FIH), a standard field hockey pitch measures 91.4 meters (100 yards) in length and 55 meters (60 yards) in width.\nOption Check: Option (B) 91.4 m is exact; 105 m is typical for FIFA football pitches."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "What is the goal of the Atal Mission for Rejuvenation and Urban Transformation (AMRUT) scheme launched in 2015?",
+        "options": [
+          "Promote digital services",
+          "Expand rural employment",
+          "Enhance agricultural marketing",
+          "Urban infrastructure and water supply"
+        ],
+        "explanation": "Core Concept: Flagship Government of India urban development schemes.\nStep-by-Step Solution: Launched in June 2015, AMRUT aims to provide basic urban civic infrastructure—especially tap water supply, sewerage, storm-water drainage, urban transport, and green spaces.\nOption Check: Option (D) Urban infrastructure and water supply matches AMRUT's mandate; the other options describe Digital India, MGNREGA, and e-NAM."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which financial institution plays the lead role in supporting India's export and import activities?",
+        "options": [
+          "NABARD",
+          "EXIM Bank",
+          "World Bank",
+          "SIDBI"
+        ],
+        "explanation": "Core Concept: Specialized All-India Financial Institutions (AIFIs) and their mandates.\nStep-by-Step Solution: The Export-Import Bank of India (EXIM Bank), established in 1982, is the principal financial institution financing, facilitating, and promoting India's foreign trade.\nOption Check: Option (B) EXIM Bank is correct; NABARD supports agriculture/rural development, SIDBI supports MSMEs, and the World Bank is a multilateral development bank."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "medieval-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Who mentioned the role of the Banjaras in transporting grain in his memoirs?",
+        "options": [
+          "Babur",
+          "Humayun",
+          "Sher Shah Suri",
+          "Jahangir"
+        ],
+        "explanation": "Core Concept: Mughal primary sources and medieval Indian trade networks (NCERT Class VII History).\nStep-by-Step Solution: Emperor Jahangir wrote in his memoirs (Tuzuk-i-Jahangiri) that the Banjaras carried grain on their bullocks from different areas and sold it in towns, and also transported food grain for the Mughal army during military campaigns.\nOption Check: Option (D) Jahangir is directly attested in NCERT history; Babur, Humayun, and Sher Shah Suri are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "ancient-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "What term was used to describe the student stage of life in early Hindu philosophy?",
+        "options": [
+          "Vanaprastha",
+          "Brahmachari",
+          "Sannyasin",
+          "Grihastha"
+        ],
+        "explanation": "Core Concept: The four Ashramas (stages of life) in ancient Indian philosophy.\nStep-by-Step Solution: The four stages are Brahmacharya (student stage, practitioner called Brahmachari), Grihastha (householder), Vanaprastha (forest dweller/retirement), and Sannyasa (renunciation).\nOption Check: Option (B) Brahmachari refers to the student stage; Grihastha, Vanaprastha, and Sannyasin represent the later three stages."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "As per a report by Prime Minister's Economic Advisory Panel EAC-PM, the number of domestic migrants have lowered by nearly ______ between 2011 and 2023.",
+        "options": [
+          "12%",
+          "9%",
+          "15%",
+          "21%"
+        ],
+        "explanation": "Core Concept: EAC-PM working paper on internal migration trends in India (2011–2023).\nStep-by-Step Solution: The Economic Advisory Council to the Prime Minister (EAC-PM) report '400 Million Dreams' noted that the total number of domestic migrants in India declined by nearly 12% (11.78%) between the 2011 Census and 2023.\nOption Check: Option (A) 12% matches the EAC-PM headline figure; 9%, 15%, and 21% do not."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The PCPNDT Act was enacted by the Government of India in ______ for prohibition of sex selection.",
+        "options": [
+          "1991",
+          "1994",
+          "2011",
+          "2015"
+        ],
+        "explanation": "Core Concept: Landmark social legislation in India.\nStep-by-Step Solution: The Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994 (PCPNDT Act) was enacted by the Indian Parliament in 1994 to stop female foeticide and prohibit prenatal sex determination.\nOption Check: Option (B) 1994 is the exact year of enactment; 1991, 2011, and 2015 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "To whom did the rebel soldiers of the Meerut Regiment want to hand over the rule of the country?",
+        "options": [
+          "Bahadur Shah Zafar",
+          "Peshwa Baji Rao II",
+          "Nana Saheb",
+          "Rani Lakshmibai"
+        ],
+        "explanation": "Core Concept: Revolt of 1857 — uprising in Meerut and march to Delhi.\nStep-by-Step Solution: On 10–11 May 1857, the sepoys who revolted at Meerut marched to Delhi and proclaimed the ageing Mughal emperor Bahadur Shah Zafar as the symbolic Emperor of Hindustan (Shahenshah-e-Hindustan).\nOption Check: Option (A) Bahadur Shah Zafar is correct; Nana Saheb led Kanpur and Rani Lakshmibai led Jhansi."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "72 × 2 − 19 + (61 − 28) + 35 = ?",
+        "options": [
+          "193",
+          "189",
+          "187",
+          "199"
+        ],
+        "explanation": "Core Concept: BODMAS order of arithmetic operations (Brackets → Multiplication → Addition/Subtraction).\nStep-by-Step Solution: (61 − 28) = 33 and 72 × 2 = 144. Now evaluate left to right: 144 − 19 + 33 + 35 = 125 + 68 = 193.\nOption Check: Option (A) 193 matches exactly; 189, 187, and 199 differ from the sum."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "76 − 33 + 28 of 2 + 36 ÷ 3 − (22) + 19 = ?",
+        "options": [
+          "134",
+          "136",
+          "108",
+          "140"
+        ],
+        "explanation": "Core Concept: BODMAS order (Brackets → Of → Division → Addition/Subtraction).\nStep-by-Step Solution: 28 of 2 = 56; 36 ÷ 3 = 12. Substitute: 76 − 33 + 56 + 12 − 22 + 19 = 43 + 56 + 12 − 22 + 19 = 111 − 22 + 19 = 89 + 19 = 108.\nOption Check: Option (C) 108 matches; 134, 136, and 140 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "78 − 33 + 29 × 1 + 44 ÷ 4 + (17 of 2) − 19 = ?",
+        "options": [
+          "105",
+          "123",
+          "125",
+          "100"
+        ],
+        "explanation": "Core Concept: BODMAS order of operations.\nStep-by-Step Solution: (17 of 2) = 34; 44 ÷ 4 = 11; 29 × 1 = 29. Evaluate: 78 − 33 + 29 + 11 + 34 − 19 = 45 + 29 + 11 + 34 − 19 = 119 − 19 = 100.\nOption Check: Option (D) 100 is exact; 105, 123, and 125 do not match."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "96 − 42 + 33 ÷ 3 + 21 of 2 + (18 − 14) = ?",
+        "options": [
+          "104",
+          "125",
+          "108",
+          "111"
+        ],
+        "explanation": "Core Concept: BODMAS rule (Brackets → Of → Division → Addition/Subtraction).\nStep-by-Step Solution: (18 − 14) = 4; 21 of 2 = 42; 33 ÷ 3 = 11. Now evaluate: 96 − 42 + 11 + 42 + 4 = 54 + 11 + 42 + 4 = 111.\nOption Check: Option (D) 111 is exact; 104, 125, and 108 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "mensuration",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "One angle of a parallelogram is 60 degrees. What is the value (in degrees) of its adjacent angle?",
+        "options": [
+          "110",
+          "120",
+          "80",
+          "130"
+        ],
+        "explanation": "Core Concept: Adjacent (consecutive) angles of a parallelogram are supplementary (sum to 180°).\nStep-by-Step Solution: Adjacent angle = 180° − 60° = 120°.\nOption Check: Option (B) 120 matches 180 − 60; 110, 80, and 130 do not sum with 60 to 180."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Least Common Multiple of A and B is 15. Least Common Multiple of C and D is 25. What is the Least Common Multiple of A, B, C and D?",
+        "options": [
+          "150",
+          "125",
+          "75",
+          "50"
+        ],
+        "explanation": "Core Concept: Associative property of LCM: LCM(A, B, C, D) = LCM(LCM(A, B), LCM(C, D)).\nStep-by-Step Solution: LCM(15, 25) = LCM(3×5, 5²) = 3 × 5² = 75.\nOption Check: Option (C) 75 is the smallest common multiple of 15 and 25; 150 is a higher multiple, and 125/50 are not divisible by 15."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Least Common Multiple of A and B is 30 and C = 18. What is the Least Common Multiple of A, B and C?",
+        "options": [
+          "90",
+          "180",
+          "60",
+          "270"
+        ],
+        "explanation": "Core Concept: Associativity of LCM: LCM(A, B, C) = LCM(LCM(A, B), C).\nStep-by-Step Solution: LCM(30, 18) = LCM(2×3×5, 2×3²) = 2 × 3² × 5 = 90.\nOption Check: Option (A) 90 is the least common multiple; 60 is not divisible by 18, and 180/270 are larger multiples."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The Least Common Multiple of two numbers is 150. Which of the following can be the Highest Common Factor of the two numbers?",
+        "options": [
+          "15",
+          "20",
+          "35",
+          "28"
+        ],
+        "explanation": "Core Concept: The HCF of two numbers always divides their LCM exactly.\nStep-by-Step Solution: Test divisibility of 150 by each option: 150 ÷ 15 = 10 (exact integer). 150 is not divisible by 20, 35, or 28.\nOption Check: Option (A) 15 is the only exact divisor of 150."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "An article is sold for a loss of Rs. 81. Loss percentage is 18 percent. What is the selling price of the article?",
+        "options": [
+          "Rs. 320",
+          "Rs. 324",
+          "Rs. 369",
+          "Rs. 330"
+        ],
+        "explanation": "Core Concept: Loss % = (Loss ÷ CP) × 100, and SP = CP − Loss.\nStep-by-Step Solution: 18% of CP = ₹81 → CP = (81 × 100) ÷ 18 = ₹450. Selling Price = CP − Loss = 450 − 81 = ₹369.\nOption Check: Option (C) Rs. 369 equals 450 − 81; 320, 324, and 330 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Out of two numbers, 40 percent of the smaller number is equal to 20 percent of the larger number. If the sum of both the numbers is 750, then what is the value of the larger number?",
+        "options": [
+          "450",
+          "500",
+          "550",
+          "600"
+        ],
+        "explanation": "Core Concept: Forming a ratio from equal percentages of two quantities.\nStep-by-Step Solution: 40% of S = 20% of L → L/S = 40/20 = 2/1. So L : S = 2 : 1 (total 3 parts = 750). Larger number L = (2/3) × 750 = 500.\nOption Check: Option (B) 500 gives S = 250, and 40% of 250 = 100 = 20% of 500; other options fail the sum/ratio check."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A person sells an article at a loss of 25 percent. Cost price and selling price are increased by 40 percent and 'y' percent respectively. If the new loss percentage is 15 percent, then what is the value of 'y'?",
+        "options": [
+          "54.57",
+          "58.67",
+          "72.48",
+          "64.75"
+        ],
+        "explanation": "Core Concept: Percentage change in CP and SP with base assumption CP = 100.\nStep-by-Step Solution: Let initial CP = 100 → initial SP = 75 (25% loss). New CP = 100 × 1.40 = 140. With 15% new loss, New SP = 140 × 0.85 = 119. Percentage increase in SP: y = ((119 − 75) ÷ 75) × 100 = (44 ÷ 75) × 100 = 58.67%.\nOption Check: Option (B) 58.67 matches 4400/75 = 58.666...%; other options are far from 58.67."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "S alone can complete 3/4 part of a work in 18 days. R is 3 times as efficient as S. In how many days will R alone complete the same total work?",
+        "options": [
+          "9",
+          "7",
+          "8",
+          "10"
+        ],
+        "explanation": "Core Concept: Time is inversely proportional to efficiency for the same total work.\nStep-by-Step Solution: S completes 3/4 work in 18 days → S completes full work in 18 × (4/3) = 24 days. Since R is 3 times as efficient as S, R takes 24 ÷ 3 = 8 days.\nOption Check: Option (C) 8 matches 24 ÷ 3; 9, 7, and 10 do not."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "M and R together can do a work in 18 days. R and P together can do the same work in 24 days. P and M together can do the same work in 36 days. Working together, how much part of work can they do in 4 days?",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "1/6"
+        ],
+        "explanation": "Core Concept: Pairwise combined work rates using LCM of days.\nStep-by-Step Solution: Take total work = LCM(18, 24, 36) = 72 units. Daily rates: M+R = 4, R+P = 3, P+M = 2. Adding: 2(M+R+P) = 9 → M+R+P = 4.5 units/day. Work done in 4 days = 4 × 4.5 = 18 units. Fraction of work = 18/72 = 1/4.\nOption Check: Option (A) 1/4 is exact; 1/3, 1/2, and 1/6 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Speed of a boat downstream and upstream is 42 km/hr and 36 km/hr respectively. What is the speed (in km/hr) of the boat in still water?",
+        "options": [
+          "31",
+          "39",
+          "42",
+          "35"
+        ],
+        "explanation": "Core Concept: Speed in still water = (Downstream speed + Upstream speed) ÷ 2.\nStep-by-Step Solution: Speed in still water = (42 + 36) ÷ 2 = 78 ÷ 2 = 39 km/hr.\nOption Check: Option (B) 39 is the exact midpoint of 36 and 42; 31, 42, and 35 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The speed of a boat in still water is 23 km/hr. If the upstream speed of the boat is 17 km/hr, then what is the speed (in km/hr) of the stream?",
+        "options": [
+          "7",
+          "6",
+          "4",
+          "5"
+        ],
+        "explanation": "Core Concept: Upstream speed = Boat speed in still water − Stream speed.\nStep-by-Step Solution: Stream speed = 23 − 17 = 6 km/hr.\nOption Check: Option (B) 6 satisfies 23 − 6 = 17; 7, 4, and 5 do not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The downstream speed of a boat is 35 km/hr. Speed of stream is 5 km/hr. What will be the total time (in hours) taken by the boat to cover 350 km downstream and 150 km upstream?",
+        "options": [
+          "12",
+          "16",
+          "18",
+          "20"
+        ],
+        "explanation": "Core Concept: Upstream speed = Downstream speed − 2 × Stream speed; Time = Distance ÷ Speed.\nStep-by-Step Solution: Boat speed = 35 − 5 = 30 km/hr, so upstream speed = 30 − 5 = 25 km/hr. Downstream time = 350 ÷ 35 = 10 hr. Upstream time = 150 ÷ 25 = 6 hr. Total time = 10 + 6 = 16 hours.\nOption Check: Option (B) 16 matches 10 + 6; 12, 18, and 20 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "The cost price of an article is Rs. 10000. It is sold at a profit of 40 percent. A discount of 30 percent was given. What is the marked price of the article?",
+        "options": [
+          "Rs. 21000",
+          "Rs. 20000",
+          "Rs. 18000",
+          "Rs. 24000"
+        ],
+        "explanation": "Core Concept: Relation between CP, SP, and MP: MP/CP = (100 + Profit%) ÷ (100 − Discount%).\nStep-by-Step Solution: SP = 10000 × 1.40 = ₹14000. Since 30% discount was given, 70% of MP = 14000 → MP = 14000 ÷ 0.70 = ₹20000.\nOption Check: Option (B) Rs. 20000 is exact; 21000, 18000, and 24000 do not yield SP = ₹14000 at 30% off."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "Which of the following will have the highest marked price?",
+        "options": [
+          "Selling price = Rs. 4000 and Discount = 10 percent",
+          "Selling price = Rs. 5000 and Discount = 25 percent",
+          "Selling price = Rs. 6000 and Discount = 45 percent",
+          "Selling price = Rs. 6250 and Discount = 20 percent"
+        ],
+        "explanation": "Core Concept: Marked Price = SP ÷ (1 − Discount%/100).\nStep-by-Step Solution: Compute MP for each: (A) 4000 ÷ 0.90 = ₹4444.44; (B) 5000 ÷ 0.75 = ₹6666.67; (C) 6000 ÷ 0.55 = ₹10909.09; (D) 6250 ÷ 0.80 = ₹7812.50.\nOption Check: Option (C) gives the highest MP (₹10,909.09), clearly above options (A), (B), and (D)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "After two successive discounts of 20 percent and 30 percent an article is sold for Rs. 4480. What is the marked price of the article?",
+        "options": [
+          "Rs. 11000",
+          "Rs. 8000",
+          "Rs. 12000",
+          "Rs. 15000"
+        ],
+        "explanation": "Core Concept: Successive discounts multiply retention factors: SP = MP × (1 − d₁) × (1 − d₂).\nStep-by-Step Solution: MP × 0.80 × 0.70 = 4480 → MP × 0.56 = 4480 → MP = 4480 ÷ 0.56 = ₹8000.\nOption Check: Option (B) Rs. 8000 gives 8000 × 0.56 = ₹4480; 11000, 12000, and 15000 give much higher selling prices."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-04-27-shift-2-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-04-27",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": {
+        "question": "A 1.8 meter tall boy casts a shadow 1.2 meter. At the same time a building casts a shadow 8 metre long. What is the height of the building?",
+        "options": [
+          "12 meter",
+          "14 meter",
+          "10 meter",
+          "18 meter"
+        ],
+        "explanation": "Core Concept: Similar triangles at the same sun elevation give equal height-to-shadow ratios.\nStep-by-Step Solution: Height/Shadow = 1.8 / 1.2 = 3/2 = 1.5. Building height = 1.5 × 8 = 12 meters.\nOption Check: Option (A) 12 meter satisfies 12/8 = 1.8/1.2 = 1.5; 14, 10, and 18 fail the proportion."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

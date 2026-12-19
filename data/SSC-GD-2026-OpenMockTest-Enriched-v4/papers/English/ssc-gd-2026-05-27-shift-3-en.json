@@ -1,0 +1,1639 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-27-shift-3",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-27 04:30 PM (Shift-3)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-27 04:30 PM (Shift-3)) - हिंदी",
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-27",
+  "exam_shift_label": "04:30 PM (Shift-3)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "duration_minutes": 45,
+  "total_questions": 60,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term wrong. Select that wrong term from the given alternatives.\n-194, -187, -180, -173, -166, -160, -152, -145",
+        "options": [
+          "-173",
+          "-166",
+          "-180",
+          "-160"
+        ],
+        "explanation": "Core Concept: Check the constant difference between consecutive terms in an arithmetic number series.\nStep-by-Step Solution: Each term increases by +7: -194 + 7 = -187, -187 + 7 = -180, -180 + 7 = -173, -173 + 7 = -166, -166 + 7 = -159, -159 + 7 = -152, -152 + 7 = -145. Hence, -160 is wrong (it should be -159).\nOption Check: -160 matches Option 4; all other options fit the +7 rule."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\n-69, -139, -418, -837, ?, -5025, -15076, -30153",
+        "options": [
+          "-2511",
+          "-2512",
+          "-2516",
+          "-2508"
+        ],
+        "explanation": "Core Concept: Alternating multiplication-and-subtraction pattern (×2 − 1, ×3 − 1).\nStep-by-Step Solution: -69 × 2 − 1 = -139; -139 × 3 − 1 = -418; -418 × 2 − 1 = -837; -837 × 3 − 1 = -2511 − 1 = -2512. Verify next: -2512 × 2 − 1 = -5025; -5025 × 3 − 1 = -15076.\nOption Check: -2512 matches Option 2; -2511 omits the −1 step."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\n?, M, T, Z, G, M, T, Z",
+        "options": [
+          "J",
+          "G",
+          "E",
+          "H"
+        ],
+        "explanation": "Core Concept: Periodic repeating letter cycle (or alternating +6, +7 positional shifts).\nStep-by-Step Solution: The sequence repeats the 4-letter block G, M, T, Z (G+6=M, M+7=T, T+6=Z, Z+7=G). Thus the missing first term before M, T, Z is G.\nOption Check: G is Option 2; J, E, and H break the repeating G, M, T, Z pattern."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nEN, IS, MX, QC, ?, YM, CR, GW",
+        "options": [
+          "UH",
+          "TK",
+          "WH",
+          "UI"
+        ],
+        "explanation": "Core Concept: Track each letter position independently using alphabetical values (A=1 to Z=26).\nStep-by-Step Solution: 1st letter shifts +4 each step: E(5) → I(9) → M(13) → Q(17) → U(21) → Y(25). 2nd letter shifts +5 each step: N(14) → S(19) → X(24) → C(3) → H(8) → M(13). Combining gives UH.\nOption Check: UH is Option 1; TK, WH, and UI fail the (+4, +5) rule."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the fourth letter-cluster in the same way as the first letter-cluster is related to the second letter-cluster and the fifth letter-cluster is related to the sixth letter-cluster.\nYA : CG :: ? : TH :: RL : VR",
+        "options": [
+          "SB",
+          "PZ",
+          "MZ",
+          "PB"
+        ],
+        "explanation": "Core Concept: Identify the positional shift from the first cluster to the second cluster in each pair.\nStep-by-Step Solution: Y(25)+4 = C(3), A(1)+6 = G(7). Similarly, R(18)+4 = V(22), L(12)+6 = R(18). Reversing this for TH: T(20)−4 = P(16), H(8)−6 = B(2) → PB.\nOption Check: PB is Option 4; SB, PZ, and MZ do not give TH after (+4, +6)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following question, a set of letter-clusters is given. The letter-clusters in each set are related to each other by some logic/rule/relation. Select a set of letter-clusters from the given alternatives that follows the same logic/rule/relation.\n(IY, KA, PZ)\n(PS, RU, IF)",
+        "options": [
+          "(DG, FK, VT)",
+          "(CD, EC, WU)",
+          "(EH, GJ, TQ)",
+          "(QD, SH, IT)"
+        ],
+        "explanation": "Core Concept: Combine forward positional shift (+2, +2) with opposite-letter pairs (sum of positions = 27).\nStep-by-Step Solution: In (IY, KA, PZ): I+2=K, Y+2=A; then K(11)↔P(16) and A(1)↔Z(26) are opposite letters. In (PS, RU, IF): P+2=R, S+2=U; R(18)↔I(9) and U(21)↔F(6). Testing (EH, GJ, TQ): E+2=G, H+2=J; opposite of G(7) is T(20) and opposite of J(10) is Q(17).\nOption Check: Only Option 3 (EH, GJ, TQ) satisfies both +2/+2 and opposite-letter rules."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a leap year, 10 February is a Monday. How many total Thursdays and Mondays will there be in March of that year?",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "explanation": "Core Concept: In a leap year, February has 29 days; a 31-day month has 5 occurrences of the days falling on the 1st, 2nd, and 3rd, and 4 occurrences of all other days.\nStep-by-Step Solution: From 10 Feb to 1 March in a leap year = (29 − 10) + 1 = 20 days. 20 mod 7 = 6 odd days → Monday + 6 = Sunday (1 March). Thus 1 March = Sun, 2 March = Mon, 3 March = Tue occur 5 times each, while Thursday occurs 4 times. Total Mondays + Thursdays = 5 + 4 = 9.\nOption Check: 9 matches Option 3; forgetting the leap year (29 Feb) gives an incorrect count."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "5 boys L, M, N, P and A are sitting in a row facing north (not necessarily in the same order). N is second to the right of L. A is fourth to the right of L. P is not an immediate neighbour of L. How many boys are sitting to the right of P?",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "3"
+        ],
+        "explanation": "Core Concept: Fix the anchor pair with maximum span (A is 4th to the right of L in a 5-seat row).\nStep-by-Step Solution: Since there are 5 seats (1 to 5 from left to right) and A is 4th to the right of L, L must be at seat 1 and A at seat 5. N is 2nd to the right of L → N is at seat 3. P is not adjacent to L(1) → P cannot be at seat 2, so P is at seat 4 and M is at seat 2. Order: L, M, N, P, A. Only 1 boy (A) sits to the right of P.\nOption Check: 1 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "7 girls G1, G2, G3, G4, G5, G6 and G7 are sitting around a circular table facing away from the centre (not necessarily in the same order). G4 is not an immediate neighbour of G6. G2 is not an immediate neighbour of G1. G6 is second to the left of G3. G1 is third to the right of G3. G7 is third to the right of G6. Who is sitting second to the left of G5?",
+        "options": [
+          "G7",
+          "G4",
+          "G3",
+          "G2"
+        ],
+        "explanation": "Core Concept: When facing away from the centre, Left = Clockwise and Right = Counter-clockwise.\nStep-by-Step Solution: Number seats 1–7 clockwise. Place G3 at 1. G6 is 2nd to left (CW) of G3 → G6 = 3. G1 is 3rd to right (CCW) of G3 → G1 = 5. G7 is 3rd to right (CCW) of G6 → G7 = 7. Remaining seats: 2, 4, 6. G4 is not next to G6(3) → G4 = 6. G2 is not next to G1(5) → G2 = 2. Hence G5 = 4. Moving 2nd to the left (CW) from G5(4) reaches seat 6, which is G4.\nOption Check: G4 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The two figures on the left of (::) are related by some logic/rule/relation. Based on the same logic/rule/relation, select the missing figure on the right of (::) from the given alternatives.",
+        "options": [
+          "Figure (A)",
+          "Figure (B)",
+          "Figure (C)",
+          "Figure (D)"
+        ],
+        "explanation": "Core Concept: Count the number of sides of the inner polygon in each figure.\nStep-by-Step Solution: In the first pair, a 7-sided heptagon changes to a 6-sided hexagon (number of sides decreases by 1). Applying the same −1 side rule to the 4-sided rhombus/quadrilateral gives a 3-sided triangle.\nOption Check: Figure (D) shows a triangle inside the square, matching Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": "ssc-gd-2026-05-27-shift-3/ssc-gd-2026-05-27-shift-3-q010.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "figure-analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The two figures on the left of (::) are related by some logic/rule/relation. Based on the same logic/rule/relation, select the missing figure on the right of (::) from the given alternatives.",
+        "options": [
+          "Figure (A)",
+          "Figure (B)",
+          "Figure (C)",
+          "Figure (D)"
+        ],
+        "explanation": "Core Concept: Identify the rotation angle and direction of the entire figure including its internal characters.\nStep-by-Step Solution: The first square (B top, E right, V bottom, N left) rotates 90° clockwise as a rigid whole: N moves to top, B to right, E to bottom, V to left (each letter also rotated 90° CW). Rotating the second square (2 top, 5 right, 6 bottom, 7 left) by 90° clockwise places 7 at top, 2 at right, 5 at bottom, and 6 at left.\nOption Check: Figure (D) shows 7(top), 2(right), 5(bottom), 6(left) rotated 90° clockwise, matching Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-27-shift-3/ssc-gd-2026-05-27-shift-3-q011.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the third letter-number cluster in the same way as the second letter-number cluster is related to the first letter-number cluster and the sixth letter-number cluster is related to the fifth letter-number cluster.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)\nCLR22 : GPW44 :: TKU33 : ? :: ADJ55 : EHO110",
+        "options": [
+          "XOZ66",
+          "OZX46",
+          "XZO66",
+          "ZOX46"
+        ],
+        "explanation": "Core Concept: Separate the letter shifts and the whole-number arithmetic operation.\nStep-by-Step Solution: Letters shift by (+4, +4, +5): C+4=G, L+4=P, R+5=W; and A+4=E, D+4=H, J+5=O. Numbers double (×2): 22×2=44, 55×2=110. Applying to TKU33: T+4=X, K+4=O, U+5=Z, and 33×2=66 → XOZ66.\nOption Check: XOZ66 matches Option 1; XZO66 swaps the last two letters."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Receipt\n2. Receptacle\n3. Recessim\n4. Reception\n5. Recess",
+        "options": [
+          "12354",
+          "21453",
+          "12453",
+          "21543"
+        ],
+        "explanation": "Core Concept: Compare words letter by letter from left to right; a shorter prefix comes before a longer word.\nStep-by-Step Solution: All share 'Rece'. Comparing the 5th letter: i (1. Receipt) < p (2. Receptacle, 4. Reception) < s (5. Recess, 3. Recessim). Between 2 and 4, 'Recepta' < 'Recepti' → 2 before 4. Between 5 and 3, 'Recess' ends before 'Recessim' → 5 before 3. Sequence: 1, 2, 4, 5, 3.\nOption Check: 12453 matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the fifth number in the same way as the second number is related to the first number and the fourth number is related to the third number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)\n2794 : 2739 :: 102 : 47 :: 7618 : ?",
+        "options": [
+          "7558",
+          "7563",
+          "7556",
+          "7569"
+        ],
+        "explanation": "Core Concept: Check for a constant whole-number difference between each pair.\nStep-by-Step Solution: 2794 − 2739 = 55 and 102 − 47 = 55. Applying the same −55 operation to 7618: 7618 − 55 = 7563.\nOption Check: 7563 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Select the option that is related to the fifth number in the same way as the second number is related to the first number and the fourth number is related to the third number.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)\n13 : 121 :: 15 : 169 :: 19 : ?",
+        "options": [
+          "256",
+          "289",
+          "324",
+          "400"
+        ],
+        "explanation": "Core Concept: Recognize perfect squares linked to the first number by a fixed offset: (n − 2)².\nStep-by-Step Solution: (13 − 2)² = 11² = 121; (15 − 2)² = 13² = 169. Therefore, (19 − 2)² = 17² = 289.\nOption Check: 289 matches Option 2; 324 is 18² and 256 is 16²."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In a certain code language, 'PAID' is written as '28' and 'DEAR' is written as '26'. How will 'PEAR' be written in that code language?",
+        "options": [
+          "35",
+          "41",
+          "43",
+          "38"
+        ],
+        "explanation": "Core Concept: Sum the alphabetical positions (A=1..Z=26) of all letters and check for a constant offset.\nStep-by-Step Solution: PAID = 16 + 1 + 9 + 4 = 30, and 30 − 2 = 28. DEAR = 4 + 5 + 1 + 18 = 28, and 28 − 2 = 26. For PEAR: 16 + 5 + 1 + 18 = 40, and 40 − 2 = 38.\nOption Check: 38 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given in which one term is wrong. Select that wrong term from the given alternatives.\nGHI1800, JMA1586, MRS1372, OPD1158, SBC944, VGU730",
+        "options": [
+          "SBC944",
+          "VGU730",
+          "MRS1372",
+          "OPD1158"
+        ],
+        "explanation": "Core Concept: Verify each letter position and the numerical part independently across the series.\nStep-by-Step Solution: Numbers decrease by 214 each step (1800, 1586, 1372, 1158, 944, 730 — all valid). Letters follow: 1st letter +3 (G, J, M, P, S, V), 2nd letter +5 (H, M, R, W, B, G), 3rd letter −8 (I, A, S, K, C, U). Thus the 4th term should be PWK1158, making OPD1158 the wrong term.\nOption Check: OPD1158 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nWCD100, YEB204, AGZ308, ?, EKV516",
+        "options": [
+          "EHW420",
+          "CIX412",
+          "BJY421",
+          "DIX402"
+        ],
+        "explanation": "Core Concept: Analyze the 3 letter positions and the numeric progression separately.\nStep-by-Step Solution: 1st letter +2: W → Y → A → C → E. 2nd letter +2: C → E → G → I → K. 3rd letter −2: D → B → Z → X → V. Number +104: 100 → 204 → 308 → 412 → 516. Hence the missing term is CIX412.\nOption Check: CIX412 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following figure series, select the figure which can be placed at the sign of question mark (?) from the given alternatives.",
+        "options": [
+          "Figure (A)",
+          "Figure (B)",
+          "Figure (C)",
+          "Figure (D)"
+        ],
+        "explanation": "Core Concept: Track the incremental addition of connected squares and the alternating shading rule.\nStep-by-Step Solution: Each step adds one new small square along the clockwise path (bottom-left → top-left → top-middle → top-right → bottom-right). In odd-numbered figures (1, 3, 5) all squares are unfilled (white), whereas in even-numbered figures (2, 4) the newly added terminal square is shaded black. Therefore, the 5th figure adds an unfilled square at the bottom-right.\nOption Check: Figure (D) shows 5 connected unfilled squares ending at the bottom-right, matching Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-27-shift-3/ssc-gd-2026-05-27-shift-3-q019.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In the following figure series, select the figure which can be placed at the sign of question mark (?) from the given alternatives.",
+        "options": [
+          "Figure (A)",
+          "Figure (B)",
+          "Figure (C)",
+          "Figure (D)"
+        ],
+        "explanation": "Core Concept: Track how the 6 letters shift clockwise around the 2×3 grid while a new letter enters.\nStep-by-Step Solution: Moving from one box to the next, the top-left letter shifts right, top-middle shifts right, top-right moves to bottom-right, bottom-right shifts left, bottom-middle shifts left, and the old bottom-left letter drops out while a new letter enters at top-left. Applying this to [Z C E / X V A] moves Z→top-mid, C→top-right, E→bottom-right, A→bottom-mid, V→bottom-left, and introduces B at top-left → [B Z C / V A E].\nOption Check: Figure (C) displays B Z C on top and V A E on the bottom, matching Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-27-shift-3/ssc-gd-2026-05-27-shift-3-q020.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following was the First Constitutional Amendment Act?",
+        "options": [
+          "1951",
+          "1952",
+          "1961",
+          "1969"
+        ],
+        "explanation": "Core Concept: The First Amendment to the Constitution of India was enacted by the Provisional Parliament in 1951.\nStep-by-Step Solution: Passed in June 1951, the Constitution (First Amendment) Act, 1951 added the Ninth Schedule, Article 31A and 31B for land reforms, and reasonable restrictions under Article 19(2).\nOption Check: 1951 is Option 1; 1952, 1961, and 1969 correspond to later years."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The Speaker of the Lok Sabha can be removed by which of the following?",
+        "options": [
+          "President",
+          "Prime Minister",
+          "Joint sitting of Parliament",
+          "A resolution passed by a majority in the Lok Sabha"
+        ],
+        "explanation": "Core Concept: Article 94(c) of the Indian Constitution governs the removal of the Lok Sabha Speaker.\nStep-by-Step Solution: Under Article 94(c), the Speaker may be removed from office by a resolution of the House of the People (Lok Sabha) passed by a majority of all the then members of the House (effective majority), after giving at least 14 days' notice.\nOption Check: Option 4 states a resolution passed by a majority in the Lok Sabha; the President, PM, or a joint sitting cannot remove the Speaker."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which Indian state did the Kuchipudi dance originate?",
+        "options": [
+          "Tamil Nadu",
+          "Andhra Pradesh",
+          "Karnataka",
+          "Kerala"
+        ],
+        "explanation": "Core Concept: Kuchipudi is one of the eight classical dance forms of India, named after a village in Krishna district.\nStep-by-Step Solution: Kuchipudi originated in the village of Kuchipudi in Andhra Pradesh, traditionally developed by Siddhendra Yogi.\nOption Check: Andhra Pradesh is Option 2; Tamil Nadu is Bharatanatyam, Kerala is Kathakali/Mohiniyattam, and Karnataka is known for Yakshagana."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following instruments works on Archimedes' principle?",
+        "options": [
+          "Thermometer",
+          "Lactometer",
+          "Barometer",
+          "Ammeter"
+        ],
+        "explanation": "Core Concept: Archimedes' principle states that the upward buoyant force equals the weight of the fluid displaced.\nStep-by-Step Solution: A lactometer (a type of hydrometer) measures the purity/relative density of milk based on buoyancy (Archimedes' principle).\nOption Check: Lactometer is Option 2; thermometer uses thermal expansion, barometer measures atmospheric pressure, and ammeter measures electric current."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the main theme of the novel 'Across the Black Waters' written by Mulk Raj Anand?",
+        "options": [
+          "Partition of India",
+          "Indian soldiers in the First World War",
+          "Tribal life in India",
+          "Urban poverty in post-independence India"
+        ],
+        "explanation": "Core Concept: 'Across the Black Waters' (1939) is the second book in Mulk Raj Anand's Lalu trilogy.\nStep-by-Step Solution: The novel follows Lalu, a young Punjabi peasant soldier fighting on the Western Front in France and Flanders during World War I, portraying the experiences of Indian soldiers in the First World War.\nOption Check: Option 2 accurately describes the theme."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which year did India win the first ICC T20 World Cup?",
+        "options": [
+          "2005",
+          "2007",
+          "2009",
+          "2011"
+        ],
+        "explanation": "Core Concept: The inaugural ICC World Twenty20 was held in South Africa in September 2007.\nStep-by-Step Solution: Under captain MS Dhoni, India defeated Pakistan by 5 runs in the final at Johannesburg in 2007 to win the first ICC T20 World Cup.\nOption Check: 2007 is Option 2; 2011 was India's ODI World Cup victory."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which type of epithelial tissue lines the inner surface of the oesophagus and mouth, providing protection against friction?",
+        "options": [
+          "Columnar epithelium",
+          "Squamous epithelium",
+          "Cuboidal epithelium",
+          "Glandular epithelium"
+        ],
+        "explanation": "Core Concept: Flat, thin squamous epithelial cells form protective linings in areas subject to wear and tear.\nStep-by-Step Solution: The oesophagus and the lining of the mouth are covered with squamous epithelium (specifically stratified squamous epithelium), which protects against mechanical friction.\nOption Check: Squamous epithelium is Option 2; columnar lines the intestine, cuboidal lines kidney tubules, and glandular secretes substances."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "India's 1991 external sector reforms included a move towards trade liberalisation. Which measure is the best example of this policy shift?",
+        "options": [
+          "Imposing high tariffs to protect domestic industries",
+          "Abolishing the import licensing system for most goods",
+          "Increasing quantitative restrictions on imports",
+          "Setting export quotas to control foreign exchange reserves"
+        ],
+        "explanation": "Core Concept: Trade liberalisation under the 1991 LPG reforms focused on dismantling bureaucratic controls and reducing trade barriers.\nStep-by-Step Solution: Abolishing import licensing (except for hazardous and environmentally sensitive industries) and lowering tariffs opened Indian trade, whereas high tariffs, quantitative restrictions, and export quotas are protectionist measures.\nOption Check: Option 2 is the only liberalisation measure."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "How many points is a 'field goal' worth in American football?",
+        "options": [
+          "1 point",
+          "2 points",
+          "3 points",
+          "6 points"
+        ],
+        "explanation": "Core Concept: Standard scoring rules in American football (NFL/NCAA).\nStep-by-Step Solution: In American football, a touchdown is worth 6 points, a field goal (kicking the ball through the uprights) is worth 3 points, a safety is 2 points, and an extra point (PAT) is 1 point.\nOption Check: 3 points matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "India's first Economic Survey was presented in ________.",
+        "options": [
+          "1947-48",
+          "1950-51",
+          "1951-52",
+          "1952-53"
+        ],
+        "explanation": "Core Concept: Historical milestone of India's Economic Survey published by the Ministry of Finance.\nStep-by-Step Solution: The first Economic Survey of India was presented for the year 1950-51 along with the Union Budget (it was delinked from the Budget in 1964).\nOption Check: 1950-51 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "How does India Post act as a catalyst for the rural economy?",
+        "options": [
+          "Digital services and microcredit expansion",
+          "Water supply",
+          "Health insurance",
+          "Telecom services"
+        ],
+        "explanation": "Core Concept: India Post and India Post Payments Bank (IPPB) drive rural financial inclusion.\nStep-by-Step Solution: Through its vast rural branch network, India Post delivers digital banking, Aadhaar-enabled payments, DBT, and microcredit/savings access to underserved rural households.\nOption Check: Option 1 correctly identifies India Post's economic role; water supply, health insurance, and telecom are not its primary rural catalyst functions."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following is classified as a non-conventional energy resource in India?",
+        "options": [
+          "Petroleum",
+          "Natural gas",
+          "Coal",
+          "Solar energy"
+        ],
+        "explanation": "Core Concept: Conventional (non-renewable fossil) vs. non-conventional (renewable) energy resources.\nStep-by-Step Solution: Coal, petroleum, and natural gas are conventional fossil fuels, whereas solar energy is a renewable, non-conventional energy source.\nOption Check: Solar energy is Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The number of Jan Dhan accounts in India has increased to ________ crore by June 2025.",
+        "options": [
+          "42.94",
+          "22.94",
+          "25.22",
+          "55.22"
+        ],
+        "explanation": "Core Concept: Pradhan Mantri Jan Dhan Yojana (PMJDY) financial inclusion milestone (2025).\nStep-by-Step Solution: According to Ministry of Finance data, total PMJDY accounts crossed 55.22 crore by June 2025.\nOption Check: 55.22 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "ancient-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Kanishka is famous in history as a great patron of ________.",
+        "options": [
+          "Jainism",
+          "Buddhism",
+          "Christianity",
+          "Zoroastrianism"
+        ],
+        "explanation": "Core Concept: Kushan Emperor Kanishka (1st–2nd century CE) and his patronage of Mahayana Buddhism.\nStep-by-Step Solution: Kanishka convened the Fourth Buddhist Council in Kundalvana (Kashmir) and promoted the spread of Buddhism across Central Asia and China.\nOption Check: Buddhism matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "By May 2025, ________ kilometres of metro lines will be operational in India, helping reduce distance and increase social connectivity.",
+        "options": [
+          "2013",
+          "3013",
+          "4013",
+          "1013"
+        ],
+        "explanation": "Core Concept: Expansion of India's operational metro rail network (Ministry of Housing and Urban Affairs, 2025).\nStep-by-Step Solution: India's operational metro network crossed the 1,000 km milestone in early 2025, reaching 1,013 km across cities by May 2025.\nOption Check: 1013 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Apollo-XI mission is associated with which of the following countries?",
+        "options": [
+          "France",
+          "China",
+          "India",
+          "U.S.A."
+        ],
+        "explanation": "Core Concept: Apollo 11 was NASA's historic crewed lunar landing mission in July 1969.\nStep-by-Step Solution: Launched by the United States (NASA), Apollo 11 landed Neil Armstrong and Buzz Aldrin on the Moon on 20 July 1969.\nOption Check: U.S.A. is Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In which of the following years did the British authorities pass a law in favour of widow remarriage?",
+        "options": [
+          "1833",
+          "1856",
+          "1861",
+          "1885"
+        ],
+        "explanation": "Core Concept: The Hindu Widows' Remarriage Act was enacted in 1856.\nStep-by-Step Solution: Driven by Ishwar Chandra Vidyasagar's reform movement, the Hindu Widows' Remarriage Act was drafted under Lord Dalhousie and passed in July 1856 during Lord Canning's tenure.\nOption Check: 1856 is Option 2; 1833 is Charter Act, 1861 is Indian Councils Act, and 1885 is INC foundation."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which of the following is low in the final stage of Demographic Transition Theory?\nI. Fertility\nII. Mortality rate",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Demographic Transition Theory describes population shifts from high birth/death rates to low birth/death rates.\nStep-by-Step Solution: In the final stage (Stage III/IV of developed, urbanised economies), both fertility (birth rate) and mortality (death rate) decline significantly and remain low, stabilizing population growth.\nOption Check: Both I and II matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "In tennis, if both players win ________ games in a set, the set goes into a tiebreaker.",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "explanation": "Core Concept: Standard tiebreak set scoring rule in tennis.\nStep-by-Step Solution: A player wins a set by winning 6 games with a 2-game lead. If the score reaches 6–6 (both players win 6 games), a tiebreaker is played to decide the set.\nOption Check: 6 matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Which Indian state achieved the first rank in the Urban Governance Index (UGI) in 2024?",
+        "options": [
+          "Haryana",
+          "Kerala",
+          "Tamil Nadu",
+          "Himachal Pradesh"
+        ],
+        "explanation": "Core Concept: Praja Foundation's Urban Governance Index (UGI) 2024 evaluates urban local governance across Indian states.\nStep-by-Step Solution: In the UGI 2024 report released by Praja Foundation, Kerala secured the 1st rank nationwide for empowering urban local bodies and fiscal/administrative governance.\nOption Check: Kerala matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "45 + 76 − (32 + 18) + 27 × 2 = ?",
+        "options": [
+          "125",
+          "123",
+          "121",
+          "119"
+        ],
+        "explanation": "Core Concept: Apply the BODMAS rule (Brackets → Multiplication → Addition/Subtraction).\nStep-by-Step Solution: Brackets: 32 + 18 = 50. Multiplication: 27 × 2 = 54. Expression: 45 + 76 − 50 + 54 = 121 − 50 + 54 = 71 + 54 = 125.\nOption Check: 125 matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "91 − 37 + (26 + 14) × 2 − 61 + 23 = ?",
+        "options": [
+          "125",
+          "127",
+          "96",
+          "86"
+        ],
+        "explanation": "Core Concept: Evaluate inside brackets first, then multiply, then add/subtract left to right (BODMAS).\nStep-by-Step Solution: (26 + 14) = 40; 40 × 2 = 80. Now 91 − 37 + 80 − 61 + 23 = 54 + 80 − 61 + 23 = 134 − 61 + 23 = 73 + 23 = 96.\nOption Check: 96 matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "[8 × (2.5)³ + 1] / [(5)² − 4] = ?",
+        "options": [
+          "7",
+          "6",
+          "8",
+          "5"
+        ],
+        "explanation": "Core Concept: Notice 8 × (2.5)³ = (2 × 2.5)³ = 5³ and use a³ + b³ = (a + b)(a² − ab + b²).\nStep-by-Step Solution: Numerator = (2 × 2.5)³ + 1³ = 5³ + 1 = 125 + 1 = 126. Denominator = 5² − 4 = 25 − 4 = 21. Value = 126 ÷ 21 = 6.\nOption Check: 6 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The sum of a number and its positive square root is 42. What is the value of that number?",
+        "options": [
+          "25",
+          "32",
+          "36",
+          "38"
+        ],
+        "explanation": "Core Concept: Set up x + √x = 42, or let y = √x so y² + y − 42 = 0.\nStep-by-Step Solution: (y + 7)(y − 6) = 0 ⇒ y = 6 (since y > 0). Therefore, x = y² = 6² = 36. Check: 36 + √36 = 36 + 6 = 42.\nOption Check: 36 matches Option 3; 25 + 5 = 30 ≠ 42."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "[(√6 + √2)² + (√6 − √2)²] / 32 = ?",
+        "options": [
+          "3/4",
+          "1/2",
+          "1",
+          "5/4"
+        ],
+        "explanation": "Core Concept: Use the algebraic identity (a + b)² + (a − b)² = 2(a² + b²).\nStep-by-Step Solution: Here a = √6 and b = √2, so numerator = 2(6 + 2) = 2 × 8 = 16. Dividing by 32 gives 16 / 32 = 1/2.\nOption Check: 1/2 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "24 + 26 + 28 + ...... + 138 = ?",
+        "options": [
+          "4798",
+          "4699",
+          "4799",
+          "4698"
+        ],
+        "explanation": "Core Concept: Sum of an Arithmetic Progression (AP): S = (n/2) × (first term + last term).\nStep-by-Step Solution: Here a = 24, l = 138, d = 2. Number of terms n = (138 − 24)/2 + 1 = 57 + 1 = 58. Sum = (58/2) × (24 + 138) = 29 × 162 = 4698.\nOption Check: 4698 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The perimeter of a rhombus is 60 cm. One of its diagonals is 24 cm. What is the ratio of both diagonals?",
+        "options": [
+          "4 : 3",
+          "2 : 3",
+          "3 : 5",
+          "3 : 8"
+        ],
+        "explanation": "Core Concept: All four sides of a rhombus are equal, and its diagonals bisect each other at right angles.\nStep-by-Step Solution: Side a = 60 / 4 = 15 cm. Half of first diagonal = 24 / 2 = 12 cm. By Pythagoras theorem, half of second diagonal = √(15² − 12²) = √(225 − 144) = √81 = 9 cm ⇒ second diagonal = 18 cm. Ratio = 24 : 18 = 4 : 3.\nOption Check: 4 : 3 matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "4 + 8 + 12 + 16 + 20 + ...... + 296 = ?",
+        "options": [
+          "11111",
+          "11110",
+          "11000",
+          "11100"
+        ],
+        "explanation": "Core Concept: Factor out 4 and apply the sum of first n natural numbers: n(n + 1)/2.\nStep-by-Step Solution: 4(1 + 2 + 3 + ... + 74) = 4 × [74 × 75 / 2] = 2 × 74 × 75 = 148 × 75 = 11100.\nOption Check: 11100 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The average of 11 numbers is 8. Each number becomes 4 times itself. What will be the new average of the numbers?",
+        "options": [
+          "24",
+          "28",
+          "32",
+          "30"
+        ],
+        "explanation": "Core Concept: If every observation in a dataset is multiplied by k, the average is also multiplied by k.\nStep-by-Step Solution: New average = Old average × 4 = 8 × 4 = 32.\nOption Check: 32 matches Option 3."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The average of 9 consecutive natural numbers starting from 'a' is x. What will be the average of 9 consecutive natural numbers starting from 'a + 5'?",
+        "options": [
+          "x + 5",
+          "x + 4",
+          "x + 1",
+          "x + 3"
+        ],
+        "explanation": "Core Concept: Shifting every number in a set by +k increases the average by +k.\nStep-by-Step Solution: Moving the starting point from 'a' to 'a + 5' increases each of the 9 consecutive numbers by 5. Hence, the new average = x + 5.\nOption Check: x + 5 matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "What is the highest common factor (HCF) of 2⁴ × 3⁶ × 5³ × 7⁴ and 2³ × 3⁴ × 5 × 11³?",
+        "options": [
+          "2³ × 3⁴ × 5",
+          "2 × 3 × 5 × 7 × 11",
+          "2⁴ × 3⁶ × 5³",
+          "2 × 3³ × 5²"
+        ],
+        "explanation": "Core Concept: HCF in prime-factorized form is the product of common prime factors with their lowest powers.\nStep-by-Step Solution: Common primes are 2, 3, and 5 (7 and 11 are not common). Lowest powers: min(4,3)=3 for 2, min(6,4)=4 for 3, min(3,1)=1 for 5. Hence HCF = 2³ × 3⁴ × 5.\nOption Check: 2³ × 3⁴ × 5 matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Find the maximum number of students among whom 165 chips and 385 toffees can be distributed such that each student gets the same number of each item.",
+        "options": [
+          "15",
+          "55",
+          "35",
+          "25"
+        ],
+        "explanation": "Core Concept: Maximum equal distribution corresponds to the Highest Common Factor (HCF).\nStep-by-Step Solution: Prime factors: 165 = 3 × 5 × 11; 385 = 5 × 7 × 11. HCF(165, 385) = 5 × 11 = 55.\nOption Check: 55 matches Option 2 (each student gets 3 chips and 7 toffees)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "40% of 50% of a number is equal to 160. What is 20% of that number?",
+        "options": [
+          "180",
+          "160",
+          "190",
+          "170"
+        ],
+        "explanation": "Core Concept: Successive percentages multiply: 40% of 50% = (0.40 × 0.50) = 20%.\nStep-by-Step Solution: 40% × 50% of N = (40/100) × (50/100) × N = 20% of N. Since this is given as 160, 20% of that number is directly 160.\nOption Check: 160 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The ratio of the profit earned on an article to the selling price of the article is 1 : 5. What is the profit percentage?",
+        "options": [
+          "25%",
+          "30%",
+          "35%",
+          "40%"
+        ],
+        "explanation": "Core Concept: Cost Price (CP) = Selling Price (SP) − Profit; Profit% = (Profit / CP) × 100.\nStep-by-Step Solution: Let Profit = 1 unit and SP = 5 units. Then CP = 5 − 1 = 4 units. Profit% = (1 / 4) × 100 = 25%.\nOption Check: 25% matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "R completed 4/7 of a work on the first day. On the second day, he completed 2/5 of the remaining work. If the total work is 70 units, how much work (in units) is left now?",
+        "options": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "explanation": "Core Concept: Compute remaining work sequentially after each fraction completed.\nStep-by-Step Solution: Total work = 70 units. Day 1 done = (4/7) × 70 = 40 units ⇒ remaining = 70 − 40 = 30 units. Day 2 done = (2/5) × 30 = 12 units ⇒ remaining = 30 − 12 = 18 units.\nOption Check: 18 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "30 women can do half of the total work in 10 days. How many more women will be required to complete the remaining work in 2 days?",
+        "options": [
+          "100",
+          "110",
+          "90",
+          "120"
+        ],
+        "explanation": "Core Concept: Use the M₁ × D₁ / W₁ = M₂ × D₂ / W₂ formula for equal portions of work.\nStep-by-Step Solution: Half work = 30 × 10 = 300 woman-days. To finish the remaining half work (300 woman-days) in 2 days, total women needed = 300 / 2 = 150. Additional women required = 150 − 30 = 120.\nOption Check: 120 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A 400 metre long train crosses another 600 metre long train in 36 seconds. They are travelling in opposite directions. If the speeds of both trains are equal, what is the speed of each train (in km/h)?",
+        "options": [
+          "75",
+          "50",
+          "25",
+          "40"
+        ],
+        "explanation": "Core Concept: In opposite directions, relative speed = v₁ + v₂ = (L₁ + L₂) / t; convert m/s to km/h by multiplying by 18/5.\nStep-by-Step Solution: Total distance = 400 + 600 = 1000 m. Relative speed = (1000 / 36) × (18 / 5) = 100 km/h. Since both trains have equal speed v, 2v = 100 ⇒ v = 50 km/h.\nOption Check: 50 matches Option 2."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "A boat can cover 30 km in 6 hours in still water. It can cover 72 km downstream and 18 km upstream in a total of 26 hours. What is the speed of the stream (in km/h)?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "explanation": "Core Concept: Downstream speed = b + s; Upstream speed = b − s.\nStep-by-Step Solution: Boat speed in still water b = 30 / 6 = 5 km/h. Given: 72/(5 + s) + 18/(5 − s) = 26. Testing s = 4: 72/(5 + 4) + 18/(5 − 4) = 72/9 + 18/1 = 8 + 18 = 26 hours (exact match).\nOption Check: 4 matches Option 4."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "Selling an article at (15/17) of its marked price yields a profit of 40%. What will be the ratio of the marked price of the article to its cost price?",
+        "options": [
+          "119 : 75",
+          "75 : 119",
+          "19 : 13",
+          "21 : 17"
+        ],
+        "explanation": "Core Concept: Equate Selling Price (SP) expressed in terms of Marked Price (MP) and Cost Price (CP).\nStep-by-Step Solution: SP = (15/17) × MP and SP = 140% of CP = (7/5) × CP. Equating: (15/17) × MP = (7/5) × CP ⇒ MP / CP = (7/5) × (17/15) = 119 / 75.\nOption Check: 119 : 75 matches Option 1; 75 : 119 is the inverse ratio CP : MP."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-27-shift-3-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "discount",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-27",
+      "shift_label": "04:30 PM (Shift-3)",
+      "en": {
+        "question": "The marked price of an article is ₹2000. It is sold at a discount of 28%. If the cost price of the article is ₹1200, what is the value of profit?",
+        "options": [
+          "₹240",
+          "₹280",
+          "₹320",
+          "₹360"
+        ],
+        "explanation": "Core Concept: SP = MP × (100 − Discount%)/100; Profit = SP − CP.\nStep-by-Step Solution: SP = 2000 × (100 − 28)/100 = 2000 × 72/100 = ₹1440. Profit = 1440 − 1200 = ₹240.\nOption Check: ₹240 matches Option 1."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

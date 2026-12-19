@@ -62,6 +62,16 @@ function parseShiftIdentity(test: CatalogTest): ShiftIdentity | null {
       lang: sscCgl[4] === 'hi' ? 'hi' : 'en',
     };
   }
+  const sscGd = /^(ssc-gd)-(\d{4}-\d{2}-\d{2})-shift-(\d+)-(en|hi)$/.exec(test.slug);
+  if (sscGd) {
+    return {
+      baseSlug,
+      level: 'none',
+      dateIso: sscGd[2] ?? '',
+      shiftNum: Number(sscGd[3]),
+      lang: sscGd[4] === 'hi' ? 'hi' : 'en',
+    };
+  }
   return null;
 }
 

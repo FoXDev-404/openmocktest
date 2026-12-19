@@ -1,0 +1,1639 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-25-shift-1",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-25 10:00 AM (Shift-1)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 10:00 AM (Shift-1)) - हिंदी",
+  "duration_minutes": 45,
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-25",
+  "exam_shift_label": "10:00 AM (Shift-1)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "total_questions": 60,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\n-120, -123, -129, ?, -150, -165, -183, -204",
+        "options": [
+          "-135",
+          "-141",
+          "-134",
+          "-138"
+        ],
+        "explanation": "Core Concept: A difference-based number series where consecutive differences decrease by multiples of 3.\nStep-by-Step Solution: Check differences: -120 - 3 = -123, -123 - 6 = -129; next step subtracts 9: -129 - 9 = -138. Verify further: -138 - 12 = -150, -150 - 15 = -165, -165 - 18 = -183, -183 - 21 = -204.\nOption Check: Option (D) -138 fits the pattern exactly; the other options break the -9, -12 progression."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\n?, VZ, ZF, DL, HR, LX, PD, TJ",
+        "options": [
+          "QQ",
+          "RT",
+          "RU",
+          "PT"
+        ],
+        "explanation": "Core Concept: A two-letter alphabetical series with constant positional shifts in each letter column.\nStep-by-Step Solution: First letters advance by +4 (V→Z→D→H→L→P→T), so stepping back from V(22) gives 22 - 4 = 18 (R). Second letters advance by +6 (Z→F→L→R→X→D→J), so stepping back from Z(26) gives 26 - 6 = 20 (T). Missing term = RT.\nOption Check: Option (B) RT matches both shifts; QQ, RU, and PT fail at least one column."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nYA, DG, IM, NS, SY, ?, CK, HQ",
+        "options": [
+          "XD",
+          "VE",
+          "XE",
+          "AG"
+        ],
+        "explanation": "Core Concept: Cyclic alphabetical progression with fixed increments per letter position.\nStep-by-Step Solution: First letter shifts by +5 each step: Y(25)→D(4)→I(9)→N(14)→S(19)→X(24)→C(3). Second letter shifts by +6 each step: A(1)→G(7)→M(13)→S(19)→Y(25)→E(5)→K(11). The missing term is XE.\nOption Check: Option (C) XE matches both shifts; XD fails the second letter, while VE and AG fail the first."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\n932, 1023, 1114, 1205, 1296, 1387, 1478, ?",
+        "options": [
+          "1566",
+          "1573",
+          "1569",
+          "1565"
+        ],
+        "explanation": "Core Concept: An arithmetic progression with a constant positive common difference.\nStep-by-Step Solution: Each consecutive term increases by 91 (1023 - 932 = 91, ..., 1478 - 1387 = 91). Thus, next term = 1478 + 91 = 1569.\nOption Check: Option (C) 1569 is exact; the other options do not end in the unit digit 9."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one wrong term. Select that wrong term from the given alternatives.\n562, 628, 698, 766, 834, 902, 970, 1038",
+        "options": [
+          "698",
+          "766",
+          "562",
+          "628"
+        ],
+        "explanation": "Core Concept: Wrong-term detection identifies the single value that breaks a uniform arithmetic difference.\nStep-by-Step Solution: From 698 onward, each term increases by +68 (698→766→834→902→970→1038). Applying +68 from 562 gives 562 + 68 = 630 (and 630 + 68 = 698), so 628 is incorrect.\nOption Check: Option (D) 628 is the wrong term; 562, 698, and 766 all fit the +68 progression."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Five persons A, B, C, D and E are sitting around a circular table facing the centre (not necessarily in the same order). Only one person sits between C and D when counted from the right of D. B sits second to the left of D. A sits to the immediate right of B. Who sits to the immediate right of A?",
+        "options": [
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "explanation": "Core Concept: In a circular seating arrangement facing the centre, right is anticlockwise and left is clockwise.\nStep-by-Step Solution: Number 5 seats 1 to 5 anticlockwise. Place D at 1. One person between D and C from D's right places C at 3. B is second to D's left (clockwise), so B = 4. A is to the immediate right of B, so A = 5, leaving E at 2. Thus, immediate right of A(5) is seat 1, which is D.\nOption Check: Option (C) D is correct; B is to A's immediate left, and C and E are not adjacent to A."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Seven workers A, B, C, D, E, F and G are sitting around a circular table facing the centre (not necessarily in the same order). B is an immediate neighbour of D and E. C sits second to the right of G. F sits to the immediate right of C. A sits third to the left of E. Who sits second to the left of A?",
+        "options": [
+          "D",
+          "B",
+          "C",
+          "F"
+        ],
+        "explanation": "Core Concept: Anchor fixed positions in a 7-seat circular arrangement, then place the consecutive block (D-B-E).\nStep-by-Step Solution: Label seats 1–7 anticlockwise. Set G = 1 → C = 3 (2nd right) → F = 4 (immediate right). The consecutive trio D-B-E must take seats 5, 6, 7 with B = 6, leaving A = 2. Since A(2) is 3rd left (clockwise) of E, E = 5 and D = 7. Counting 2nd left (clockwise) from A(2) lands on seat 7, which is D.\nOption Check: Option (A) D is correct; G is 1st left, B is 3rd left, and C is immediate right."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Seven boys A, B, C, D, E, F and G are sitting in a row facing North (not necessarily in the same order). D sits fourth to the left of F. Only G sits to the right of F. A sits to the immediate left of B. B is not an immediate neighbour of F or E. If D and C interchange their positions, how many boys will be sitting to the right of D?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "explanation": "Core Concept: Linear seating arrangement facing North orders seats 1 (leftmost) to 7 (rightmost).\nStep-by-Step Solution: Only G is right of F → F = 6, G = 7. D is 4th left of F → D = 2. Remaining seats: 1, 3, 4, 5. Since A is immediate left of B and B is not adjacent to F(6), we get A = 3, B = 4. Since B is not adjacent to E, E = 1 and C = 5. Swapping D(2) and C(5) puts D at seat 5, leaving F(6) and G(7) — 2 boys — to D's right.\nOption Check: Option (C) 2 is exact; 3, 4, and 1 do not match seats 6 and 7."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "mathematical-operations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "If the cost of 10 notebooks is equal to the cost of 4 pens, then what is the ratio of the cost of one notebook to that of one pen?",
+        "options": [
+          "1:2",
+          "2:3",
+          "2:5",
+          "2:1"
+        ],
+        "explanation": "Core Concept: Setting equal total costs directly yields the unit-price ratio by cross-division.\nStep-by-Step Solution: Let the cost of 1 notebook be N and 1 pen be P. Given 10N = 4P → N/P = 4/10 = 2/5, so N : P = 2:5.\nOption Check: Option (C) 2:5 is the reduced ratio; 1:2, 2:3, and 2:1 do not satisfy 10N = 4P."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the third number in the same way as the second number is related to the first number and the sixth number is related to the fifth number. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting / multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.)\n677 : 623 :: 4042 : ? :: 6057 : 6003",
+        "options": [
+          "3984",
+          "3987",
+          "3988",
+          "3994"
+        ],
+        "explanation": "Core Concept: Whole-number analogy using a constant subtraction rule across all pairs.\nStep-by-Step Solution: Check the first and third pairs: 677 - 54 = 623 and 6057 - 54 = 6003. Applying the same rule to 4042 gives 4042 - 54 = 3988.\nOption Check: Option (C) 3988 is exact; 3984, 3987, and 3994 give differences of 58, 55, and 48."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that is related to the second number in the same way as the third number is related to the fourth number and the fifth number is related to the sixth number. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting / multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.)\n? : 226 :: 880 : 844 :: 1162 : 1126",
+        "options": [
+          "263",
+          "262",
+          "265",
+          "267"
+        ],
+        "explanation": "Core Concept: Whole-number analogy where the first term exceeds the second by a constant value.\nStep-by-Step Solution: Verify the known pairs: 880 - 844 = 36 and 1162 - 1126 = 36. Therefore, the missing first term is 226 + 36 = 262.\nOption Check: Option (B) 262 matches the +36 offset; 263, 265, and 267 do not."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "coding-decoding",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In a certain code language, 'VARY' is coded as 'YEPV' and 'MIEN' is coded as 'PMCK'. How will 'EVEN' be coded in that language?",
+        "options": [
+          "GBBL",
+          "FXBK",
+          "JZBK",
+          "HZCK"
+        ],
+        "explanation": "Core Concept: Positional letter-shift coding applying a fixed sequence of shifts (+3, +4, -2, -3) to each letter.\nStep-by-Step Solution: Check 'VARY' → V(+3)Y, A(+4)E, R(-2)P, Y(-3)V = YEPV; 'MIEN' → M(+3)P, I(+4)M, E(-2)C, N(-3)K = PMCK. Apply to 'EVEN': E(+3)H, V(+4)Z, E(-2)C, N(-3)K = HZCK.\nOption Check: Option (D) HZCK is exact; GBBL, FXBK, and JZBK fail on the very first letter H."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nTR60, SQ183, RP306, QO429, ?",
+        "options": [
+          "OM552",
+          "PN552",
+          "OO553",
+          "PL551"
+        ],
+        "explanation": "Core Concept: Alphanumeric series combining independent letter shifts and arithmetic number increments.\nStep-by-Step Solution: First letter decreases by 1 (T→S→R→Q→P); second letter decreases by 1 (R→Q→P→O→N); number increases by +123 (60→183→306→429→552). Combining gives PN552.\nOption Check: Option (B) PN552 matches both letters and number; OM552, OO553, and PL551 fail at least one component."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one wrong term. Select that wrong term from the given alternatives.\nKMN20, OJR150, QGT288, TDW422, WAZ556, ZXC690",
+        "options": [
+          "KMN20",
+          "TDW422",
+          "QGT288",
+          "OJR150"
+        ],
+        "explanation": "Core Concept: Identify the anomalous term in an alphanumeric progression with independent letter and number rules.\nStep-by-Step Solution: From QGT288→TDW422→WAZ556→ZXC690, the pattern is +3 (1st letter), -3 (2nd), +3 (3rd), and +134 (number). From KMN20, the next term should be N(K+3), J(M-3), Q(N+3), and 20+134=154 (NJQ154), not OJR150.\nOption Check: Option (D) OJR150 breaks the rule; KMN20, QGT288, and TDW422 fit the consistent progression."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one wrong term. Select that wrong term from the given alternatives.\nTSZ6, WUW12, ZAP24, CEK48, FIF96, IMA192",
+        "options": [
+          "TSZ6",
+          "FIF96",
+          "WUW12",
+          "ZAP24"
+        ],
+        "explanation": "Core Concept: Wrong-term detection in an alphanumeric series with fixed letter shifts and geometric number growth.\nStep-by-Step Solution: Check each column: 1st letter +3 (T→W→Z→C→F→I), 2nd letter +4 (S→W→A→E→I→M), 3rd letter -5 (Z→U→P→K→F→A), number ×2 (6→12→24→48→96→192). Thus the 2nd term should be WWU12 instead of WUW12.\nOption Check: Option (C) WUW12 is the wrong term; TSZ6, ZAP24, and FIF96 follow every rule."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "At approximately what time (in AM) between 1 AM and 2 AM will the hour and minute hands of a clock coincide?",
+        "options": [
+          "1:05",
+          "1:10",
+          "1:02",
+          "1:08"
+        ],
+        "explanation": "Core Concept: Between H and (H+1) o'clock, the clock hands coincide (0° angle) at (60/11) × H minutes past H.\nStep-by-Step Solution: For H = 1, the hands meet at 60/11 = 5 5/11 minutes ≈ 5 minutes 27 seconds past 1, i.e., approximately 1:05 AM.\nOption Check: Option (A) 1:05 is the closest approximation; 1:02, 1:08, and 1:10 are much farther from 1:05:27."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A clock shows the correct time at 6 AM. The clock gains 2 seconds every 5 minutes. What time (in PM) will it show at 6 PM on the same day?",
+        "options": [
+          "6:04:48",
+          "6:04:00",
+          "6:05:00",
+          "6:06:24"
+        ],
+        "explanation": "Core Concept: Total time gained equals the number of elapsed intervals multiplied by the gain per interval.\nStep-by-Step Solution: From 6 AM to 6 PM is 12 hours = 720 minutes. Number of 5-minute intervals = 720 / 5 = 144. Total gain = 144 × 2 = 288 seconds = 4 minutes 48 seconds. Thus, at 6 PM it shows 6:04:48.\nOption Check: Option (A) 6:04:48 matches exactly; the other options do not equal 288 seconds of gain."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from the given options that can replace the question mark (?) in the following figure series.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: In this figure series, the four directional symbols flip their orientation one by one in anticlockwise order.\nStep-by-Step Solution: From figure 1→2 the top symbol flips; 2→3 the left symbol flips; 3→4 the bottom symbol flips. Following this cycle, from 4→5 the right symbol flips while the other three stay as in figure 4.\nOption Check: Option (C) shows the exact next state; options (A), (B), and (D) invert the wrong symbols."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q018.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from the given options that can replace the question mark (?) in the following figure series.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: Letter-grid figure series where corner letters and the middle row follow independent cyclic shifts.\nStep-by-Step Solution: Across the four given boxes, the corners cycle back to their starting layout (top A, C; bottom H, E) on the 5th figure, while the middle row returns to K B D.\nOption Check: Option (C) matches the exact layout (A C / K B D / H E); the other options misplace either the corners or the middle letters."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q019.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from the given options that can replace the question mark (?) in the following figure series.",
+        "options": [
+          "Option A (See Figure)",
+          "Option B (See Figure)",
+          "Option C (See Figure)",
+          "Option D (See Figure)"
+        ],
+        "explanation": "Core Concept: All six letters inside the box shift by one position along a fixed cyclic path in each step.\nStep-by-Step Solution: Tracing the 6-position cycle from Box 1 (K L / R T O P) through Box 4 (O T / P L K R), each step moves every letter one slot forward. Stepping once more from Box 4 places T and R on top and O P L K on the bottom.\nOption Check: Option (D) shows T R / O P L K exactly; options (A), (B), and (C) break the cyclic order."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-1/ssc-gd-2026-05-25-shift-1-q020.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Who is known as the \"Father of Microbiology\"?",
+        "options": [
+          "Antonie van Leeuwenhoek",
+          "Louis Pasteur",
+          "Robert Hooke",
+          "Edward Jenner"
+        ],
+        "explanation": "Core Concept: Antonie van Leeuwenhoek pioneered microscopy and was the first to observe and describe microorganisms.\nStep-by-Step Solution: Using handcrafted single-lens microscopes in the 17th century, Leeuwenhoek first observed bacteria and protozoa, earning the title \"Father of Microbiology\".\nOption Check: Option (A) is correct; Louis Pasteur is noted for germ theory/pasteurization, Robert Hooke coined 'cell', and Edward Jenner developed the smallpox vaccine."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following ozone-depleting substances (ODS) releases bromine atoms when exposed to ultraviolet (UV) radiation in the stratosphere?",
+        "options": [
+          "Hydrochlorofluorocarbons (HCFCs)",
+          "Halons",
+          "Chlorofluorocarbons (CFCs)",
+          "Carbon tetrachloride"
+        ],
+        "explanation": "Core Concept: Brominated ozone-depleting substances release reactive bromine radicals under stratospheric UV radiation.\nStep-by-Step Solution: Halons contain bromine atoms bound to carbon; when broken down by UV rays in the stratosphere, they release bromine atoms that catalytically destroy ozone.\nOption Check: Option (B) Halons is correct; HCFCs, CFCs, and carbon tetrachloride release chlorine atoms instead."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is a correct pair of an ozone-depleting substance (ODS) and the halogen it releases upon exposure to UV radiation?",
+        "options": [
+          "Methyl bromide - Iodine",
+          "Carbon tetrachloride - Bromine",
+          "Hydrochlorofluorocarbons - Chlorine",
+          "Halons - Nitrogen"
+        ],
+        "explanation": "Core Concept: Ozone-depleting substances release the specific halogen (chlorine or bromine) present in their molecular formula.\nStep-by-Step Solution: Hydrochlorofluorocarbons (HCFCs) contain chlorine atoms and release chlorine radicals under UV radiation.\nOption Check: Option (C) is correctly paired; methyl bromide and halons release bromine, and carbon tetrachloride releases chlorine."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which part of the brain is primarily responsible for thinking?",
+        "options": [
+          "Midbrain",
+          "Forebrain",
+          "Hindbrain",
+          "Spinal cord"
+        ],
+        "explanation": "Core Concept: The forebrain (especially the cerebrum) is the main thinking and cognitive-processing centre of the human brain.\nStep-by-Step Solution: The forebrain handles complex functions such as thinking, reasoning, memory, and sensory interpretation.\nOption Check: Option (B) Forebrain is correct; midbrain and hindbrain regulate involuntary actions and balance, while the spinal cord mediates reflex actions."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which Telangana MLA resigned in June 2025 citing dissatisfaction with the state leadership?",
+        "options": [
+          "Bandi Sanjay",
+          "T. Raja Singh",
+          "Kishan Reddy",
+          "Etela Rajender"
+        ],
+        "explanation": "Core Concept: Current affairs from Indian state politics in June 2025.\nStep-by-Step Solution: In June 2025, Goshamahal MLA T. Raja Singh resigned from his party citing dissatisfaction over the Telangana state leadership decision.\nOption Check: Option (B) T. Raja Singh is correct; Bandi Sanjay, Kishan Reddy, and Etela Rajender are MPs who did not resign over this issue."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Who was appointed as the Deputy Chief Minister of Tamil Nadu in September 2024?",
+        "options": [
+          "Udhayanidhi Stalin",
+          "K. Palaniswami",
+          "O. Panneerselvam",
+          "V. Senthil Balaji"
+        ],
+        "explanation": "Core Concept: Major state-level cabinet appointments in India during 2024.\nStep-by-Step Solution: In September 2024, Udhayanidhi Stalin was elevated and appointed as the Deputy Chief Minister of Tamil Nadu.\nOption Check: Option (A) Udhayanidhi Stalin is correct; K. Palaniswami and O. Panneerselvam are former Chief Ministers, and V. Senthil Balaji served as a cabinet minister."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following statements is/are correct regarding excretion in humans?\nI. Kidneys are located in the abdomen, one on either side of the backbone.\nII. Urine produced in the kidneys passes through the ureters into the urinary bladder.",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Structure and urine pathway of the human excretory system.\nStep-by-Step Solution: Statement I is correct—a pair of kidneys lies in the abdomen on either side of the vertebral column. Statement II is also correct—urine formed in the kidneys travels via the ureters to the urinary bladder for storage.\nOption Check: Option (C) Both I and II is correct; eliminating either statement contradicts basic human anatomy."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Ministry of Environment, Forest and Climate Change notified the Ecomark Rules in ______.",
+        "options": [
+          "January 2024",
+          "September 2024",
+          "January 2025",
+          "September 2025"
+        ],
+        "explanation": "Core Concept: Environmental policy notification under India's LiFE (Lifestyle for Environment) initiative.\nStep-by-Step Solution: The Ministry of Environment, Forest and Climate Change (MoEFCC) notified the Ecomark Rules, 2024 in September 2024 to certify eco-friendly products.\nOption Check: Option (B) September 2024 is exact; the other months do not match the official notification date."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "world-and-physical-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following planets is the fifth largest planet in our solar system?",
+        "options": [
+          "Mercury",
+          "Venus",
+          "Earth",
+          "Uranus"
+        ],
+        "explanation": "Core Concept: Descending size order of solar system planets: Jupiter > Saturn > Uranus > Neptune > Earth > Venus > Mars > Mercury.\nStep-by-Step Solution: Following the four outer giant planets, Earth ranks 5th in size (and is the largest terrestrial planet).\nOption Check: Option (C) Earth is correct; Uranus is 3rd, Venus is 6th, and Mercury is 8th (smallest)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is an indigenous wind instrument also known as 'Nayanam'?",
+        "options": [
+          "Gogona",
+          "Timki",
+          "Harmonium",
+          "Nadaswaram"
+        ],
+        "explanation": "Core Concept: Traditional Indian musical instruments classified under Sushira Vadya (wind instruments).\nStep-by-Step Solution: Nadaswaram, a classical double-reed wind instrument of South India, is traditionally also called 'Nayanam'.\nOption Check: Option (D) Nadaswaram is correct; Timki is a percussion instrument, Gogona is a jaw harp from Assam, and Harmonium is a bellows-driven reed keyboard."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "'Tur', a cylindrical musical instrument made of clay with leather surfaces on both sides, is a type of ______.",
+        "options": [
+          "Harmonium",
+          "Drum",
+          "Cymbals",
+          "Guitar"
+        ],
+        "explanation": "Core Concept: Percussion instruments with stretched membranes on a hollow body belong to the drum (Avanaddha Vadya) family.\nStep-by-Step Solution: 'Tur' is a double-headed cylindrical clay instrument covered with leather on both ends, making it a traditional type of drum.\nOption Check: Option (B) Drum is correct; cymbals are metallic idiophones, guitar is a string instrument, and harmonium is a reed instrument."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "medieval-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Shalimar Bagh in Jammu and Kashmir was built by ______.",
+        "options": [
+          "Jahangir",
+          "Akbar",
+          "Babur",
+          "Humayun"
+        ],
+        "explanation": "Core Concept: Mughal garden architecture in Kashmir under Emperor Jahangir.\nStep-by-Step Solution: Shalimar Bagh in Srinagar (Jammu and Kashmir) was built in 1619 CE by Mughal Emperor Jahangir for his wife Nur Jahan.\nOption Check: Option (A) Jahangir is correct; Akbar, Babur, and Humayun did not construct Shalimar Bagh."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Asian Games medallist Sachin Nag is associated with which of the following sports?",
+        "options": [
+          "Swimming",
+          "Golf",
+          "Football",
+          "Hockey"
+        ],
+        "explanation": "Core Concept: Historic Indian medallists at the inaugural 1951 Asian Games.\nStep-by-Step Solution: Sachin Nag won India's very first gold medal at the 1951 Asian Games in New Delhi in the men's 100m freestyle swimming event.\nOption Check: Option (A) Swimming is correct; Golf, Football, and Hockey are unrelated to Sachin Nag."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following cricket equipment is primarily made of wood?\nI. Helmet\nII. Bat",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Standard materials used in sports equipment.\nStep-by-Step Solution: A cricket bat is traditionally made of willow wood (English or Kashmir willow), whereas a cricket helmet is made of composite shells, foam padding, and a metal grille.\nOption Check: Option (B) Only II is correct; a helmet is not made of wood."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is an example of a biotic factor responsible for storage losses in grains?\nI. Inappropriate moisture\nII. Rodents",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Factors causing grain storage loss are divided into biotic (living organisms) and abiotic (non-living environmental conditions).\nStep-by-Step Solution: Rodents (along with insects, fungi, mites, and bacteria) are biotic factors, whereas inappropriate moisture and temperature are abiotic factors.\nOption Check: Option (B) Only II is correct; inappropriate moisture is an abiotic factor."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following statements is/are correct regarding poultry farming?\nI. Poultry farming is undertaken to raise domestic fowl.\nII. Poultry production includes egg production and broiler production for poultry meat.",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Poultry farming involves raising domestic fowl for both egg and meat production.\nStep-by-Step Solution: Both statements match standard agricultural biology: domestic fowl are raised for eggs (layers) and chicken meat (broilers).\nOption Check: Option (C) Both I and II is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "biology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the primary function of the plant cell wall?",
+        "options": [
+          "Provides structural rigidity to plants",
+          "Helps in cell division",
+          "Synthesis of food",
+          "Performs photosynthesis in plants"
+        ],
+        "explanation": "Core Concept: The cellulose-rich plant cell wall forms a rigid outer boundary outside the plasma membrane.\nStep-by-Step Solution: Its primary role is to provide mechanical strength, fixed shape, and structural rigidity to plant cells.\nOption Check: Option (A) is correct; food synthesis and photosynthesis are performed by chloroplasts, not the cell wall."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Municipal Performance Index is associated with which of the following ministries?",
+        "options": [
+          "Ministry of Housing and Urban Affairs",
+          "Ministry of Social Justice and Empowerment",
+          "Ministry of Home Affairs",
+          "Ministry of Jal Shakti"
+        ],
+        "explanation": "Core Concept: National governance indices evaluating urban local bodies in India.\nStep-by-Step Solution: The Municipal Performance Index (MPI) is released by the Ministry of Housing and Urban Affairs (MoHUA) to assess municipalities across services, finance, policy, technology, and governance.\nOption Check: Option (A) is correct; the other ministries do not publish the MPI."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In which event did Avinash Sable win a gold medal at the 2023 Asian Games?",
+        "options": [
+          "Badminton",
+          "Golf",
+          "Cycling",
+          "Steeplechase"
+        ],
+        "explanation": "Core Concept: Indian athletics gold medallists at the 2023 Hangzhou Asian Games.\nStep-by-Step Solution: Avinash Sable won gold in the men's 3000m steeplechase at the 2023 Asian Games with a Games record.\nOption Check: Option (D) Steeplechase is correct; Badminton, Golf, and Cycling are unrelated to Avinash Sable."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following indices is NOT published by the World Economic Forum?",
+        "options": [
+          "Global Gender Gap Index",
+          "Energy Transition Index",
+          "Global Competitiveness Index",
+          "Human Development Index"
+        ],
+        "explanation": "Core Concept: Major global indices and their publishing international organizations.\nStep-by-Step Solution: The Global Gender Gap Index, Energy Transition Index, and Global Competitiveness Index are published by the World Economic Forum (WEF), whereas the Human Development Index (HDI) is published by the United Nations Development Programme (UNDP).\nOption Check: Option (D) Human Development Index is the correct choice."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "49 + 86 − 58 + (39 + 16) × 2 − 47 = ?",
+        "options": [
+          "120",
+          "122",
+          "130",
+          "140"
+        ],
+        "explanation": "Core Concept: Apply BODMAS order of operations (Brackets → Multiplication → Addition/Subtraction).\nStep-by-Step Solution: (39 + 16) = 55; 55 × 2 = 110. Then 49 + 86 − 58 + 110 − 47 = 77 + 110 − 47 = 140.\nOption Check: Option (D) 140 is exact; 120, 122, and 130 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "88 + 26 − (19 × 1) + 37 ÷ 1 + 32 − 28 + 14 = ?",
+        "options": [
+          "150",
+          "152",
+          "154",
+          "156"
+        ],
+        "explanation": "Core Concept: BODMAS evaluation of arithmetic expressions.\nStep-by-Step Solution: Evaluate 19 × 1 = 19 and 37 ÷ 1 = 37. Then 88 + 26 − 19 + 37 + 32 − 28 + 14 = 114 − 19 + 37 + 18 = 150.\nOption Check: Option (A) 150 is exact; 152, 154, and 156 do not match."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A and B can complete a piece of work in 10 days and 15 days, respectively. They start working together. After 3 days, A leaves the work. How many days will B take to complete the remaining work, and how many total days will be taken to complete the entire work?",
+        "options": [
+          "7 days ; 10 days",
+          "7.5 days ; 10.5 days",
+          "8 days ; 11 days",
+          "9 days ; 12 days"
+        ],
+        "explanation": "Core Concept: Use the LCM method to find total work units and daily efficiencies.\nStep-by-Step Solution: Total work = LCM(10, 15) = 30 units. Efficiencies: A = 3 units/day, B = 2 units/day. Work done in 3 days together = 3 × (3 + 2) = 15 units. Remaining work = 15 units. Time taken by B = 15 / 2 = 7.5 days. Total time = 3 + 7.5 = 10.5 days.\nOption Check: Option (B) 7.5 days ; 10.5 days matches both values."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "mixture-and-alligation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In what ratio must two mixtures containing milk and water in the ratios 3:1 and 5:3 be mixed so that the resulting mixture has milk and water in the ratio 4:2?",
+        "options": [
+          "1:2",
+          "3:2",
+          "4:3",
+          "5:3"
+        ],
+        "explanation": "Core Concept: Apply the rule of alligation on the fraction of milk in each mixture.\nStep-by-Step Solution: Milk fractions are 3/4 (first), 5/8 (second), and 4/6 = 2/3 (target). By alligation, required ratio = (2/3 − 5/8) : (3/4 − 2/3) = (1/24) : (1/12) = 1:2.\nOption Check: Option (A) 1:2 is exact; 3:2, 4:3, and 5:3 yield different milk-to-water ratios."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A group of 8 pumps can fill a tank in 15 hours. After working for 5 hours, 4 more pumps are added. Find the total time taken to fill the tank.",
+        "options": [
+          "20.52 hours",
+          "18.16 hours",
+          "33.54 hours",
+          "11.67 hours"
+        ],
+        "explanation": "Core Concept: Total work = Number of pumps × Time (pump-hours).\nStep-by-Step Solution: Total capacity = 8 × 15 = 120 pump-hours. Work done in first 5 hours = 8 × 5 = 40 pump-hours. Remaining = 80 pump-hours with 8 + 4 = 12 pumps → 80 / 12 = 6.67 hours. Total time = 5 + 6.67 = 11.67 hours.\nOption Check: Option (D) 11.67 hours is exact; adding pumps must reduce total time below 15 hours, eliminating (A), (B), and (C)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Arrange the following values in descending order.\n4 1/3, 14/3, 4 1/2, 29/6",
+        "options": [
+          "29/6 > 14/3 > 4 1/3 > 4 1/2",
+          "4 1/3 > 4 1/2 > 14/3 > 29/6",
+          "29/6 > 14/3 > 4 1/2 > 4 1/3",
+          "4 1/3 > 4 1/2 > 29/6 > 14/3"
+        ],
+        "explanation": "Core Concept: Convert mixed and improper fractions to a common denominator to compare them.\nStep-by-Step Solution: Using denominator 6: 4 1/3 = 26/6, 14/3 = 28/6, 4 1/2 = 27/6, and 29/6. Descending order: 29/6 > 28/6 > 27/6 > 26/6, i.e., 29/6 > 14/3 > 4 1/2 > 4 1/3.\nOption Check: Option (C) is exact; option (A) swaps 4 1/2 and 4 1/3, while (B) and (D) start with the smallest value."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The product of three consecutive odd numbers is 9177. Which is the largest of the three numbers?",
+        "options": [
+          "19",
+          "15",
+          "23",
+          "21"
+        ],
+        "explanation": "Core Concept: The product of three consecutive odd numbers (n − 2)n(n + 2) ≈ n³.\nStep-by-Step Solution: Since 21³ = 9261 is just above 9177, test n = 21: 19 × 21 × 23 = 399 × 23 = 9177. The largest of the three numbers is 23.\nOption Check: Option (C) 23 is correct; 19 is the smallest and 21 is the middle number."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the sum of all prime numbers between 120 and 140?",
+        "options": [
+          "550",
+          "547",
+          "532",
+          "534"
+        ],
+        "explanation": "Core Concept: Identify all prime numbers in the given interval by eliminating multiples of 2, 3, 5, 7, and 11.\nStep-by-Step Solution: The primes between 120 and 140 are 127, 131, 137, and 139 (121 = 11², 133 = 7 × 19). Their sum = 127 + 131 + 137 + 139 = 534.\nOption Check: Option (D) 534 is exact; 550, 547, and 532 do not equal the sum of these four primes."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "(380 + 120)² − (380 − 120)² = ?",
+        "options": [
+          "760 × 240",
+          "780 × 130",
+          "385 × 480",
+          "1487 × 373"
+        ],
+        "explanation": "Core Concept: Algebraic identity (a + b)² − (a − b)² = 4ab = (2a) × (2b).\nStep-by-Step Solution: With a = 380 and b = 120, the expression equals 4 × 380 × 120 = (2 × 380) × (2 × 120) = 760 × 240.\nOption Check: Option (A) 760 × 240 matches identically; the other products do not equal 182,400."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The side length of a square park is 10 cm, and there is a 2 cm wide path inside it. What is the area of the path (in sq. cm)?",
+        "options": [
+          "73",
+          "64",
+          "55",
+          "58"
+        ],
+        "explanation": "Core Concept: Area of an inner uniform path inside a square = Outer area − Inner area.\nStep-by-Step Solution: Outer side = 10 cm → outer area = 10² = 100 cm². Inner side = 10 − 2(2) = 6 cm → inner area = 6² = 36 cm². Path area = 100 − 36 = 64 sq. cm.\nOption Check: Option (B) 64 is exact; 73, 55, and 58 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The length and breadth of a rectangle are 5 cm and 7 cm, respectively. What is the area of the rectangle (in sq. cm)?",
+        "options": [
+          "28",
+          "32",
+          "35",
+          "40"
+        ],
+        "explanation": "Core Concept: Area of a rectangle = length × breadth.\nStep-by-Step Solution: Area = 5 × 7 = 35 sq. cm.\nOption Check: Option (C) 35 is exact; 28, 32, and 40 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The perimeter of a rectangle is 40 cm. The length of the rectangle is 12 cm. What is the area of the rectangle (in sq. cm)?",
+        "options": [
+          "64",
+          "108",
+          "88",
+          "96"
+        ],
+        "explanation": "Core Concept: Rectangle perimeter = 2(l + b) and area = l × b.\nStep-by-Step Solution: 2(12 + b) = 40 → 12 + b = 20 → b = 8 cm. Area = 12 × 8 = 96 sq. cm.\nOption Check: Option (D) 96 is exact; 64, 108, and 88 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "21² + 22² + 23² + ...... + 50² = ?",
+        "options": [
+          "41155",
+          "40055",
+          "40000",
+          "41000"
+        ],
+        "explanation": "Core Concept: Sum of squares of the first n natural numbers is n(n + 1)(2n + 1) / 6.\nStep-by-Step Solution: Sum from 21² to 50² = (sum 1² to 50²) − (sum 1² to 20²) = (50 × 51 × 101)/6 − (20 × 21 × 41)/6 = 42925 − 2870 = 40055.\nOption Check: Option (B) 40055 is exact; 41155, 40000, and 41000 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The average expenditure of R for 5 days is Rs. 150. His expenditure for the first 4 days is Rs. 100, Rs. 155, Rs. 70 and Rs. 200, respectively. What is his expenditure (in Rs.) on the 5th day?",
+        "options": [
+          "225",
+          "270",
+          "210",
+          "280"
+        ],
+        "explanation": "Core Concept: Total sum = Average × Number of items.\nStep-by-Step Solution: Total expenditure for 5 days = 5 × 150 = Rs. 750. Sum of first 4 days = 100 + 155 + 70 + 200 = Rs. 525. 5th day expenditure = 750 − 525 = Rs. 225.\nOption Check: Option (A) 225 is exact; 270, 210, and 280 do not sum to 750."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The average age of 12 boys is 15 years. The average age of 8 girls is 10 years. What is the combined average age (in years) of these boys and girls?",
+        "options": [
+          "13",
+          "15",
+          "12",
+          "16"
+        ],
+        "explanation": "Core Concept: Weighted (combined) average = (Sum of all values) / (Total count).\nStep-by-Step Solution: Total age of boys = 12 × 15 = 180; total age of girls = 8 × 10 = 80. Combined average = (180 + 80) / (12 + 8) = 260 / 20 = 13 years.\nOption Check: Option (A) 13 is exact; 15, 12, and 16 do not match 260 / 20."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which number is 30 percent less than 60 percent of 800?",
+        "options": [
+          "336",
+          "340",
+          "420",
+          "380"
+        ],
+        "explanation": "Core Concept: Decreasing a value by 30% leaves 70% of that value.\nStep-by-Step Solution: 60% of 800 = 0.60 × 800 = 480. 30% less than 480 = 0.70 × 480 = 336.\nOption Check: Option (A) 336 is exact; 340, 420, and 380 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The cost price of 25 articles is Rs. 197. The selling price of 30 articles is Rs. 197. What is the ratio of the value of profit/loss on 1 article to the selling price of 1 article? (Cost price of all articles is the same. Selling price of all articles is the same.)",
+        "options": [
+          "3 : 4",
+          "4 : 3",
+          "5 : 1",
+          "1 : 5"
+        ],
+        "explanation": "Core Concept: When 25 × CP = 30 × SP, the ratio CP : SP = 30 : 25 = 6 : 5 regardless of the fixed rupee amount.\nStep-by-Step Solution: Let CP = 6 units and SP = 5 units. Loss per article = 6 − 5 = 1 unit. Required ratio (Loss : SP) = 1 : 5.\nOption Check: Option (D) 1 : 5 is exact; option (C) 5 : 1 reverses the ratio."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A pipe can empty a tank in 36 minutes. In how much time (in minutes) can it empty 1/4 of this tank?",
+        "options": [
+          "9",
+          "7",
+          "8",
+          "6"
+        ],
+        "explanation": "Core Concept: At a uniform emptying rate, time taken is directly proportional to the fraction of the tank.\nStep-by-Step Solution: Time to empty 1/4 of the tank = (1/4) × 36 = 9 minutes.\nOption Check: Option (A) 9 is exact; 7, 8, and 6 do not equal 36 / 4."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "R1 alone can complete a work in 18 days working 6 hours per day. R2 alone can complete the same work in 12 days working 9 hours per day. Working 6 hours per day, in how many days can R1 and R2 together complete the same work?",
+        "options": [
+          "7",
+          "10",
+          "8",
+          "9"
+        ],
+        "explanation": "Core Concept: Convert each worker's time into total working hours before combining efficiencies.\nStep-by-Step Solution: R1 takes 6 × 18 = 108 hours; R2 takes 9 × 12 = 108 hours. Since both have equal rates, together they need 108 / 2 = 54 hours. At 6 hours/day, days required = 54 / 6 = 9 days.\nOption Check: Option (D) 9 is exact; 7, 8, and 10 are incorrect."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The sum of 6 percent of the first number and 4 percent of the second number is twice the sum of 2 percent of the first number and 5 percent of the second number. What is the ratio of the first number to the second number?",
+        "options": [
+          "3 : 1",
+          "2 : 1",
+          "6 : 1",
+          "5 : 3"
+        ],
+        "explanation": "Core Concept: Translate the percentage condition into a linear equation and solve for the ratio.\nStep-by-Step Solution: Let the numbers be A and B. Given 6%A + 4%B = 2(2%A + 5%B) → 6A + 4B = 4A + 10B → 2A = 6B → A : B = 3 : 1.\nOption Check: Option (A) 3 : 1 is exact; 2:1, 6:1, and 5:3 do not satisfy 2A = 6B."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

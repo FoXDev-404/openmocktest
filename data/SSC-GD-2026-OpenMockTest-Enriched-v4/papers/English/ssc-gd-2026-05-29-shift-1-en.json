@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-29-shift-1",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-29 10:00 AM (Shift-1)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-29 10:00 AM (Shift-1)) - हिंदी",
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-29",
+  "exam_shift_label": "10:00 AM (Shift-1)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "duration_minutes": 60,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, select the missing number from the given series.\n67, 74, 81, 88, 95, 102, 109, ?",
+        "options": [
+          "115",
+          "116",
+          "117",
+          "118"
+        ],
+        "explanation": "Core Concept: An arithmetic progression increases by a constant common difference between consecutive terms.\nStep-by-Step Solution: Each term increases by +7 (67 + 7 = 74, 74 + 7 = 81, ..., 102 + 7 = 109). Adding 7 to 109 gives 109 + 7 = 116.\nOption Check: Option (B) 116 matches; 115, 117, and 118 do not maintain the +7 step."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, select the missing number from the given series.\n?, -25, -52, -107, -215, -432, -867, -1735",
+        "options": [
+          "-10",
+          "-12",
+          "-13",
+          "-11"
+        ],
+        "explanation": "Core Concept: Look for a repeating multiplicative-and-subtraction pattern across consecutive terms.\nStep-by-Step Solution: Check the transitions: -25 × 2 − 2 = -52, -52 × 2 − 3 = -107, -107 × 2 − 1 = -215, -215 × 2 − 2 = -432, -432 × 2 − 3 = -867, -867 × 2 − 1 = -1735. The offsets repeat as (-1, -2, -3). Thus, (? × 2) − 1 = -25 ⇒ ? = -12.\nOption Check: Option (B) -12 satisfies -12 × 2 − 1 = -25; the other values fail."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nZ, V, ?, K, D, V, M, C",
+        "options": [
+          "R",
+          "Q",
+          "S",
+          "P"
+        ],
+        "explanation": "Core Concept: Alphabetical series can follow linearly increasing backward shifts modulo 26.\nStep-by-Step Solution: Using A = 1 to Z = 26: Z(26) − 4 = V(22); V(22) − 5 = Q(17); Q(17) − 6 = K(11); K(11) − 7 = D(4); D(4) − 8 = V(22); V(22) − 9 = M(13); M(13) − 10 = C(3). The missing letter is Q.\nOption Check: Option (B) Q fits the -4, -5, -6, ..., -10 progression."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nGK, IO, KS, MW, OA, QE, ?, UM",
+        "options": [
+          "SH",
+          "SI",
+          "TH",
+          "TI"
+        ],
+        "explanation": "Core Concept: In two-letter series, track the first and second letter positions independently.\nStep-by-Step Solution: First letters shift by +2: G(7), I(9), K(11), M(13), O(15), Q(17), S(19), U(21). Second letters shift by +4 (mod 26): K(11), O(15), S(19), W(23), A(1), E(5), I(9), M(13). Combining gives SI.\nOption Check: Option (B) SI matches both independent shifts."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Price of five cars A, B, M, S and T are compared. Price of only three cars is more than A. Price of S is more than at least four cars. Price of T is less than M and S. Price of T is not the least. Price of M is more than how many cars?",
+        "options": [
+          "4",
+          "1",
+          "3",
+          "2"
+        ],
+        "explanation": "Core Concept: Translate each comparative condition into a strict linear ordering from highest to lowest.\nStep-by-Step Solution: Only 3 cars cost more than A ⇒ A is 4th. S costs more than at least 4 cars ⇒ S is 1st (highest). T < M and T < S, and T is not the least ⇒ B must be 5th (least), T is 3rd, and M is 2nd. Order: S > M > T > A > B. Therefore, M is costlier than 3 cars (T, A, B).\nOption Check: Option (C) 3 matches the derived order."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Radius of six circles A, B, C, D, E and F are compared. Radius of A is more than only E. Radius of F is less than C. Radius of B is more than C. Radius of D is not more than F. Which of the following circle has the smallest radius?",
+        "options": [
+          "A",
+          "D",
+          "F",
+          "E"
+        ],
+        "explanation": "Core Concept: Identify the unique element that sits strictly below all others in a ranking puzzle.\nStep-by-Step Solution: 'Radius of A is more than only E' immediately means E is strictly smaller than A and no other circle is smaller than A. Hence E has the smallest radius among all six circles (order: B > C > F ≥ D > A > E).\nOption Check: Option (D) E is directly fixed as the smallest."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "order-and-ranking",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Marks of six girls P, Q, R, S, T and U are compared. Marks of P are the highest. Marks of Q are more than U and R. Marks of U and R are more than S and T. Marks of U are 300 and marks of R are 400. Marks of how many girls are more than R?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ],
+        "explanation": "Core Concept: Combine comparative inequalities with given numeric values to determine exact ranks.\nStep-by-Step Solution: P is highest (1st). Q > R and Q > U. Since R = 400 and U = 300, R > U. Also both R and U are greater than S and T. Thus the top three are P > Q > R > U > {S, T}. Exactly 2 girls (P and Q) scored more than R.\nOption Check: Option (C) 2 matches P and Q."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "blood-relations",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A is the father of B and C. B is the son of A, and C is the daughter of A. D is the sister of B. How is D related to C?",
+        "options": [
+          "Sister",
+          "Mother",
+          "Aunt",
+          "Cousin"
+        ],
+        "explanation": "Core Concept: Siblings sharing the same parent are brothers or sisters based on gender.\nStep-by-Step Solution: B and C are children of A (making them siblings). D is the sister of B, which means D is female and is also a child of A. Therefore, D is the sister of C.\nOption Check: Option (A) Sister is exact; Mother, Aunt, and Cousin are different generations or branches."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Drown\n2. Drove\n3. Drop\n4. Dross\n5. Drone",
+        "options": [
+          "53421",
+          "54321",
+          "35421",
+          "53241"
+        ],
+        "explanation": "Core Concept: Dictionary ordering compares words letter by letter from left to right.\nStep-by-Step Solution: All words begin with 'Dro-'. Comparing the 4th letter: Drone (n), Drop (p), Dross (s), Drove (v), Drown (w). Alphabetical order: n < p < s < v < w ⇒ 5, 3, 4, 2, 1.\nOption Check: Option (A) 53421 matches the exact alphabetical order."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "alphabetical-order-and-word-formation",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Arrange the given words in the sequence in which they occur in the dictionary.\n1. Struggle\n2. Strung\n3. Strumpet\n4. Structure\n5. Strumatic",
+        "options": [
+          "14532",
+          "41352",
+          "45132",
+          "41532"
+        ],
+        "explanation": "Core Concept: Compare words letter by letter at the first position where they differ.\nStep-by-Step Solution: All start with 'Stru-'. Compare the 5th letter: Structure (c), Struggle (g), Strumatic (m-a), Strumpet (m-p), Strung (n). Alphabetical order: c < g < ma < mp < n ⇒ 4, 1, 5, 3, 2.\nOption Check: Option (D) 41532 is the exact sequence."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, select the related number from the given alternatives.\n5394 : 5345 :: 3516 : ? :: 84 : 35",
+        "options": [
+          "3467",
+          "3457",
+          "3477",
+          "3465"
+        ],
+        "explanation": "Core Concept: Identify the arithmetic operation linking each pair in a number analogy.\nStep-by-Step Solution: Check the difference in the given pairs: 5394 − 5345 = 49, and 84 − 35 = 49. Applying the same rule to 3516 gives 3516 − 49 = 3467.\nOption Check: Option (A) 3467 matches; the other options do not differ by 49."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nFV200, CY319, ZB438, ?, TH676",
+        "options": [
+          "WE556",
+          "WD557",
+          "XE557",
+          "WE557"
+        ],
+        "explanation": "Core Concept: Separate alphanumeric terms into letter streams and a numeric stream.\nStep-by-Step Solution: 1st letter shifts by -3: F(6) → C(3) → Z(26) → W(23) → T(20). 2nd letter shifts by +3: V(22) → Y(25) → B(2) → E(5) → H(8). Numbers increase by +119: 200 → 319 → 438 → 557 → 676. Combining gives WE557.\nOption Check: Option (D) WE557 satisfies all three patterns."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, find the wrong term from the given series.\nTOW1000, SKP947, RHJ894, QCB841, PYU788, OUN735",
+        "options": [
+          "SKP947",
+          "QCB841",
+          "RHJ894",
+          "PYU788"
+        ],
+        "explanation": "Core Concept: Verify each component of every term against the uniform progression across the series.\nStep-by-Step Solution: 1st letters shift by -1 (T, S, R, Q, P, O). 2nd letters shift by -4: O(15) → K(11) → G(7) → C(3) → Y(25) → U(21). 3rd letters shift by -7: W(23) → P(16) → I(9) → B(2) → U(21) → N(14). Numbers decrease by -53 (1000 → 947 → 894 → 841 → 788 → 735). The 3rd term should be RGI894, not RHJ894.\nOption Check: Option (C) RHJ894 is the wrong term."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.\nMUC750, KSA614, IQY478, ?, EMU206",
+        "options": [
+          "GOW340",
+          "GPW342",
+          "GOW342",
+          "HOW342"
+        ],
+        "explanation": "Core Concept: Track constant shifts in each letter position and the numeric component.\nStep-by-Step Solution: Each letter shifts by -2: M→K→I→G→E, U→S→Q→O→M, C→A→Y→W→U. Numbers decrease by -136: 750 − 136 = 614, 614 − 136 = 478, 478 − 136 = 342, 342 − 136 = 206. Thus the missing term is GOW342.\nOption Check: Option (C) GOW342 matches all components."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "At approximately what time between 8 PM and 9 PM will the hands of a clock be in a straight line but not together (i.e., opposite to each other)?",
+        "options": [
+          "8:11",
+          "8:15",
+          "8:10",
+          "8:12"
+        ],
+        "explanation": "Core Concept: Between H and (H+1) o'clock (for H ≥ 6), the hands are opposite (180° apart) at (H − 6) × (60/11) minutes past H.\nStep-by-Step Solution: For H = 8: minutes = (8 − 6) × 60/11 = 120/11 = 10 10/11 ≈ 10.91 minutes. Rounding to the nearest minute gives approximately 8:11.\nOption Check: Option (A) 8:11 is the closest approximation to 8:10.91."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A clock which gains uniformly is 8 minutes slow at 6:30 AM and 4 minutes fast at 6:30 PM on the same day. When was it correct?",
+        "options": [
+          "1:30 PM",
+          "2:30 PM",
+          "3:00 PM",
+          "2:00 PM"
+        ],
+        "explanation": "Core Concept: A uniformly gaining clock moves from slow to fast at a constant rate per hour.\nStep-by-Step Solution: From 6:30 AM to 6:30 PM is 12 hours. Total gain = 8 + 4 = 12 minutes, so the clock gains 1 minute per hour. To make up the initial 8-minute lag and show the exact time, it needs 8 hours: 6:30 AM + 8 hours = 2:30 PM.\nOption Check: Option (B) 2:30 PM matches; other times do not correspond to 8 hours after 6:30 AM."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from among the given options that can replace the question mark (?) in the following series.",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4"
+        ],
+        "explanation": "Core Concept: Track how shapes transfer between the top and bottom positions while toggling shading.\nStep-by-Step Solution: In each step, the hollow shape at the top moves to the bottom as a shaded version in the next figure, while a new hollow shape appears at the top, and the previous bottom shape reappears in the alternating cycle. Continuing the sequence from Figure 4 (bottom shaded bar) places the matching hollow horizontal bar at the top in Figure 5, which matches Option 4.\nOption Check: Option (D) Option 4 matches the required top-bottom pairing."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-29-shift-1/ssc-gd-2026-05-29-shift-1-q017.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from among the given options that can replace the question mark (?) in the following series.",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4"
+        ],
+        "explanation": "Core Concept: Track the rotation of shaded regions and internal elements in a 2×2 grid.\nStep-by-Step Solution: Across the four given squares, the black shaded quadrant and the small inner square rotate systematically around the 2×2 cells. Advancing one more step from Figure 4 places the shaded cell and inner square in the exact arrangement shown in Option 2.\nOption Check: Option (B) Option 2 matches the next rotational state."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-29-shift-1/ssc-gd-2026-05-29-shift-1-q018.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from among the given options that can replace the question mark (?) in the following series.",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4"
+        ],
+        "explanation": "Core Concept: Track letter permutations across fixed cells in a 3×2 matrix.\nStep-by-Step Solution: Following the cyclic shift of the letters {N, O, P, R, S, T} from Figure 1 through Figure 4, the next step places T and P in the top row, S and R in the middle row, and N and O in the bottom row. This matches Option 1.\nOption Check: Option (A) Option 1 matches the exact 3×2 letter layout."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-29-shift-1/ssc-gd-2026-05-29-shift-1-q019.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the figure from among the given options that can replace the question mark (?) in the following series.",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4"
+        ],
+        "explanation": "Core Concept: A 90° rotation per step completes a full 360° cycle every 4 steps, so Figure 5 repeats Figure 1.\nStep-by-Step Solution: In each step, the four letters (N, L, O, P) in the 2×2 cross grid shift 90° clockwise: Fig 1 [N L / P O] → Fig 2 [P N / O L] → Fig 3 [O P / L N] → Fig 4 [L O / N P] → Fig 5 returns to [N L / P O], which is Option 1.\nOption Check: Option (A) Option 1 matches [N L / P O]."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": "ssc-gd-2026-05-29-shift-1/ssc-gd-2026-05-29-shift-1-q020.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which sector was given priority in the Second Five-Year Plan?",
+        "options": [
+          "Agriculture",
+          "Heavy industry",
+          "Service sector",
+          "Small scale cottage industries"
+        ],
+        "explanation": "Core Concept: India's Second Five-Year Plan (1956–1961) was based on the P. C. Mahalanobis model.\nStep-by-Step Solution: While the First Plan prioritized agriculture, the Second Five-Year Plan focused on rapid industrialization and the development of heavy and basic industries (steel plants at Bhilai, Durgapur, and Rourkela).\nOption Check: Option (B) Heavy industry is correct; Agriculture was the First Plan's priority."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-economy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The idea of five year plans in India was borrowed from the ______.",
+        "options": [
+          "United States of America",
+          "United Kingdom",
+          "Germany",
+          "Former Soviet Union"
+        ],
+        "explanation": "Core Concept: Economic planning through Five-Year Plans originated in the USSR.\nStep-by-Step Solution: India adopted the concept of Five-Year Plans from the former Soviet Union (USSR), which launched its first Five-Year Plan under Joseph Stalin in 1928.\nOption Check: Option (D) Former Soviet Union is correct."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The Gonds practiced which type of cultivation?",
+        "options": [
+          "Plantation",
+          "Terrace farming",
+          "Shifting cultivation",
+          "Intensive farming"
+        ],
+        "explanation": "Core Concept: Traditional forest-dwelling tribal communities in central India practiced shifting cultivation.\nStep-by-Step Solution: Historically, the Gond tribe of central India (Gondwana region) practiced shifting cultivation (locally called Dippa or Penda), clearing forest patches for seasonal crops before moving to new land.\nOption Check: Option (C) Shifting cultivation is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Article 53 of the Indian Constitution is related to which of the following?",
+        "options": [
+          "Election of President",
+          "Executive power of the Union",
+          "Term of office of President",
+          "Manner of election of President"
+        ],
+        "explanation": "Core Concept: Part V (Articles 52–78) of the Indian Constitution deals with the Union Executive.\nStep-by-Step Solution: Article 53 states that the executive power of the Union shall be vested in the President and shall be exercised either directly or through subordinate officers in accordance with the Constitution.\nOption Check: Option (B) Executive power of the Union is correct (Art. 54 = Election, Art. 55 = Manner, Art. 56 = Term)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which is the nodal ministry for the Atal Mission for Rejuvenation and Urban Transformation (AMRUT) scheme?",
+        "options": [
+          "Ministry of Housing and Urban Affairs",
+          "Ministry of Rural Development",
+          "Ministry of Jal Shakti",
+          "Ministry of Commerce and Industry"
+        ],
+        "explanation": "Core Concept: AMRUT is India's flagship urban water supply, sewerage, and civic infrastructure mission.\nStep-by-Step Solution: Launched in June 2015 (with AMRUT 2.0 in October 2021), the scheme is implemented by the Ministry of Housing and Urban Affairs (MoHUA).\nOption Check: Option (A) Ministry of Housing and Urban Affairs is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following statements is/are correct?\nI. Article 27 of the Indian Constitution deals with freedom as to payment of taxes for promotion of any particular religion.\nII. Article 28 of the Indian Constitution deals with prohibition of traffic in human beings and forced labour.",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: Articles 25–28 cover Right to Freedom of Religion, while Articles 23–24 cover Right against Exploitation.\nStep-by-Step Solution: Statement I is correct: Article 27 forbids compelling any person to pay taxes specifically for promoting any religion. Statement II is incorrect: prohibition of human trafficking and forced labour is in Article 23, whereas Article 28 deals with freedom as to attendance at religious instruction in educational institutions.\nOption Check: Option (A) Only I is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following statements is INCORRECT about the peninsular plateau of India?",
+        "options": [
+          "It is composed of old crystalline, igneous and metamorphic rocks.",
+          "It was formed due to the breaking and drifting of the Gondwana land.",
+          "The relief is highly even.",
+          "It has broad and shallow valleys and rounded hills."
+        ],
+        "explanation": "Core Concept: The Peninsular Plateau is India's oldest and most geologically diverse landmass.\nStep-by-Step Solution: The plateau consists of ancient crystalline, igneous, and metamorphic rocks from Gondwanaland with broad, shallow valleys and rounded hills. However, its relief is NOT highly even—it features escarpments, tors, block mountains, rift valleys, and varied elevations.\nOption Check: Option (C) 'The relief is highly even.' is the incorrect statement."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "government-schemes-and-census",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following is a social development scheme of the Government of India?\nI. Pradhan Mantri Anusuchit Jaati Abhyuday Yojna (PM-AJAY)\nII. Support for Marginalised Individuals for Livelihood and Enterprise (SMILE)",
+        "options": [
+          "Only I",
+          "Only II",
+          "Both I and II",
+          "Neither I nor II"
+        ],
+        "explanation": "Core Concept: The Ministry of Social Justice and Empowerment implements targeted social welfare schemes.\nStep-by-Step Solution: Both PM-AJAY (aimed at reducing poverty among SC communities through skill development and infrastructure) and SMILE (comprehensive rehabilitation for transgender persons and people engaged in begging) are flagship social development schemes of the Government of India.\nOption Check: Option (C) Both I and II is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Article 256 of the Indian Constitution is related to ______.",
+        "options": [
+          "Power of the Union to confer powers, etc., on States in certain cases",
+          "Obligation of States and the Union",
+          "Control of the Union over States in certain cases",
+          "Jurisdiction of the Union in relation to territories outside India"
+        ],
+        "explanation": "Core Concept: Part XI, Chapter II (Articles 256–263) governs administrative relations between the Union and the States.\nStep-by-Step Solution: Article 256 ('Obligation of States and the Union') mandates that the executive power of every State shall be exercised to ensure compliance with laws made by Parliament, and empowers the Union to give necessary directions to a State.\nOption Check: Option (B) Obligation of States and the Union is correct (Art. 257 = Control of Union over States; Art. 258 = Conferring powers)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Nongkrem dance is a traditional dance form of which Indian state?",
+        "options": [
+          "Nagaland",
+          "Meghalaya",
+          "Assam",
+          "Manipur"
+        ],
+        "explanation": "Core Concept: Nongkrem is a major harvest and thanksgiving festival of the Khasi tribe.\nStep-by-Step Solution: Celebrated annually in November at Smit near Shillong, the Nongkrem dance (Ka Pomblang Nongkrem) is a traditional folk dance of the Khasi community in Meghalaya.\nOption Check: Option (B) Meghalaya is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Ranmale is a traditional folk dance associated with which state?",
+        "options": [
+          "Goa",
+          "Assam",
+          "Punjab",
+          "Odisha"
+        ],
+        "explanation": "Core Concept: Ranmale is a ritualistic folk theatre and dance form performed during the Shigmo festival.\nStep-by-Step Solution: Performed in the Sattari and Sanguem talukas of Goa (and adjoining Konkan border areas) during Holi/Shigmo, Ranmale depicts mythological episodes from the Ramayana and Mahabharata.\nOption Check: Option (A) Goa is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In 2025, a new species of ______ named 'Zographetus mathewi' was discovered in the Western Ghats.",
+        "options": [
+          "butterfly",
+          "frog",
+          "spider",
+          "lizard"
+        ],
+        "explanation": "Core Concept: Zographetus is a genus of skipper butterflies (family Hesperiidae).\nStep-by-Step Solution: In 2025, researchers discovered a new skipper butterfly species, Zographetus mathewi, in the Western Ghats of India (named in honour of entomologist Dr. George Mathew).\nOption Check: Option (A) butterfly is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Where is the Thumba Equatorial Rocket Launching Station (TERLS) located?",
+        "options": [
+          "Karnataka",
+          "Andhra Pradesh",
+          "Kerala",
+          "Tamil Nadu"
+        ],
+        "explanation": "Core Concept: TERLS is India's first rocket launching facility, established in 1963 near the magnetic equator.\nStep-by-Step Solution: The Thumba Equatorial Rocket Launching Station (TERLS) is located at Thumba near Thiruvananthapuram, Kerala, and is operated by ISRO.\nOption Check: Option (C) Kerala is correct (Sriharikota is in Andhra Pradesh)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "physics",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following statements is NOT correct about friction?",
+        "options": [
+          "Friction opposes the relative motion between two surfaces in contact.",
+          "Friction depends on the nature of surfaces in contact.",
+          "Sliding friction is slightly smaller than static friction.",
+          "Friction can be decreased by making the surface rough."
+        ],
+        "explanation": "Core Concept: Friction arises from microscopic interlocking of surface irregularities.\nStep-by-Step Solution: Making a surface rougher increases interlocking and therefore INCREASES friction, not decreases it. Polishing or lubricating surfaces decreases friction.\nOption Check: Option (D) is the incorrect statement; options (A), (B), and (C) are all true laws of friction."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The verses of Saint Kabir are compiled in which of the following texts?",
+        "options": [
+          "Bijak",
+          "Sur Sagar",
+          "Ramcharitmanas",
+          "Vinaya Patrika"
+        ],
+        "explanation": "Core Concept: Saint Kabir (15th century) was a leading figure of the Nirguna Bhakti movement.\nStep-by-Step Solution: Kabir's dohas, shabads, and ramainis are compiled in the 'Bijak' (sacred text of the Kabirpanth). Sur Sagar is by Surdas, while Ramcharitmanas and Vinaya Patrika are by Tulsidas.\nOption Check: Option (A) Bijak is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "chemistry",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the colour of the middle zone of partial combustion in a candle flame?",
+        "options": [
+          "Blue",
+          "Yellow",
+          "Black",
+          "Green"
+        ],
+        "explanation": "Core Concept: A candle flame has three zones: innermost (dark/unburnt wax), middle (luminous/partial combustion), and outermost (non-luminous/complete combustion).\nStep-by-Step Solution: In the middle zone, incomplete combustion produces glowing unburnt carbon particles that emit a bright yellow light. The outermost zone is blue, and the innermost zone is black.\nOption Check: Option (B) Yellow is correct."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which research reactor at BARC achieved its first criticality using indigenous low-enriched uranium (LEU) fuel?",
+        "options": [
+          "DHRUVA",
+          "APSARA-U",
+          "CIRUS",
+          "KAMINI"
+        ],
+        "explanation": "Core Concept: APSARA-U (Apsara-Upgraded) is a swimming-pool type research reactor at BARC, Trombay.\nStep-by-Step Solution: Commissioned in September 2018, APSARA-U achieved criticality using indigenous plate-type dispersion fuel made of Low Enriched Uranium (LEU) silicide.\nOption Check: Option (B) APSARA-U is correct (DHRUVA uses natural uranium; KAMINI uses U-233)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the Olympic Games, a table tennis team match is played as the best of how many individual matches?",
+        "options": [
+          "3",
+          "7",
+          "5",
+          "9"
+        ],
+        "explanation": "Core Concept: Olympic table tennis team ties follow a fixed five-match format.\nStep-by-Step Solution: An Olympic table tennis team event tie consists of a best-of-5 format (1 doubles match followed by up to 4 singles matches); the first team to win 3 matches wins the tie.\nOption Check: Option (C) 5 is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In field hockey, what is the distance between the inner edges of the two goalposts?",
+        "options": [
+          "3.66 metres",
+          "4.20 metres",
+          "2.80 metres",
+          "5.00 metres"
+        ],
+        "explanation": "Core Concept: Standard FIH field hockey goal dimensions are 3.66 m wide by 2.14 m high.\nStep-by-Step Solution: According to International Hockey Federation (FIH) rules, the goalposts are placed 3.66 metres (12 feet) apart measured between their inner edges, with the crossbar at 2.14 metres (7 feet).\nOption Check: Option (A) 3.66 metres is correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What was India's overall rank by total medal count at the 2018 Commonwealth Games?",
+        "options": [
+          "1st",
+          "2nd",
+          "3rd",
+          "4th"
+        ],
+        "explanation": "Core Concept: The 2018 Commonwealth Games were held in Gold Coast, Australia.\nStep-by-Step Solution: India finished 3rd overall on the medal table at the 2018 Commonwealth Games with 66 total medals (26 Gold, 20 Silver, 20 Bronze), behind Australia (1st) and England (2nd).\nOption Check: Option (C) 3rd is correct."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the value of 87 − 43 + 92 − (38 + 17) + 41 × 2?",
+        "options": [
+          "161",
+          "163",
+          "165",
+          "167"
+        ],
+        "explanation": "Core Concept: Apply BODMAS (Brackets, Orders, Division/Multiplication, Addition/Subtraction).\nStep-by-Step Solution: First evaluate bracket and multiplication: 38 + 17 = 55 and 41 × 2 = 82. Then 87 − 43 + 92 − 55 + 82 = 44 + 92 − 55 + 82 = 136 − 55 + 82 = 81 + 82 = 163.\nOption Check: Option (B) 163 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "If a = 2 and b = 5, what is the value of [(a + b)⁵ − (a − b)³] ÷ (4ab)?",
+        "options": [
+          "418.85",
+          "421.85",
+          "420.85",
+          "419.85"
+        ],
+        "explanation": "Core Concept: Substitute the given variable values directly and respect signs on odd powers.\nStep-by-Step Solution: a + b = 7 ⇒ 7⁵ = 16807. a − b = −3 ⇒ (−3)³ = −27. Numerator = 16807 − (−27) = 16834. Denominator = 4 × 2 × 5 = 40. Result = 16834 ÷ 40 = 420.85.\nOption Check: Option (C) 420.85 matches exactly."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following fractions is greater than 13/24?",
+        "options": [
+          "11/22",
+          "19/36",
+          "25/46",
+          "17/32"
+        ],
+        "explanation": "Core Concept: Convert fractions to decimals or cross-multiply to compare with 13/24.\nStep-by-Step Solution: 13/24 ≈ 0.5417. Check options: 11/22 = 0.5000, 19/36 ≈ 0.5278, 25/46 ≈ 0.5435, and 17/32 = 0.53125. Cross-check: 25 × 24 = 600 > 13 × 46 = 598, so 25/46 > 13/24.\nOption Check: Option (C) 25/46 is the only fraction greater than 13/24."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the value of (0.25 × 0.25 + 0.015) / (0.2 × 0.2 + 0.01)?",
+        "options": [
+          "1.45",
+          "1.55",
+          "1.65",
+          "1.35"
+        ],
+        "explanation": "Core Concept: Compute numerator and denominator separately before dividing.\nStep-by-Step Solution: Numerator = 0.0625 + 0.015 = 0.0775. Denominator = 0.04 + 0.01 = 0.05. Value = 0.0775 / 0.05 = 7.75 / 5 = 1.55.\nOption Check: Option (B) 1.55 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What will be the remainder when 1200 is divided by 9?",
+        "options": [
+          "6",
+          "5",
+          "3",
+          "4"
+        ],
+        "explanation": "Core Concept: The remainder when a number is divided by 9 equals the remainder when the sum of its digits is divided by 9.\nStep-by-Step Solution: Sum of digits of 1200 = 1 + 2 + 0 + 0 = 3. Dividing 3 by 9 leaves a remainder of 3 (also 1200 = 9 × 133 + 3).\nOption Check: Option (C) 3 is exact."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A square has a side of 15 cm. A path of uniform width 3 cm is made inside the square along all its sides. What is the area (in square cm) of the path?",
+        "options": [
+          "136",
+          "140",
+          "144",
+          "152"
+        ],
+        "explanation": "Core Concept: Area of an inner path = Outer area − Inner area.\nStep-by-Step Solution: Outer side = 15 cm ⇒ Outer area = 15² = 225 cm². Inner side = 15 − 2(3) = 9 cm ⇒ Inner area = 9² = 81 cm². Area of path = 225 − 81 = 144 cm².\nOption Check: Option (C) 144 matches exactly."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The perimeter of a rectangle is 50 cm and its length is 15 cm. What is the area (in square cm) of the rectangle?",
+        "options": [
+          "150",
+          "160",
+          "140",
+          "175"
+        ],
+        "explanation": "Core Concept: For a rectangle, Perimeter = 2(L + B) and Area = L × B.\nStep-by-Step Solution: 2(15 + B) = 50 ⇒ 15 + B = 25 ⇒ B = 10 cm. Area = 15 × 10 = 150 cm².\nOption Check: Option (A) 150 is exact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The perimeter of a rectangle is 40 cm and its length is 12 cm. What is the sum of its length and breadth (in cm)?",
+        "options": [
+          "18",
+          "20",
+          "22",
+          "24"
+        ],
+        "explanation": "Core Concept: Semi-perimeter of a rectangle equals (Length + Breadth) = Perimeter / 2.\nStep-by-Step Solution: 2(L + B) = 40 ⇒ L + B = 40 / 2 = 20 cm (here L = 12 cm and B = 8 cm).\nOption Check: Option (B) 20 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "If x = (3 + √8) / (3 − √8) and y = (3 − √8) / (3 + √8), then what is the value of x² + y²?",
+        "options": [
+          "1152",
+          "1156",
+          "1154",
+          "1150"
+        ],
+        "explanation": "Core Concept: Rationalize reciprocal surds and apply x² + y² = (x + y)² − 2xy.\nStep-by-Step Solution: Since 3² − (√8)² = 9 − 8 = 1, rationalizing gives x = (3 + √8)² = 17 + 6√8 and y = (3 − √8)² = 17 − 6√8. Thus x + y = 34 and xy = 1. Therefore, x² + y² = 34² − 2(1) = 1156 − 2 = 1154.\nOption Check: Option (C) 1154 is exact."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the value of 31 + 33 + 35 + ...... + 203?",
+        "options": [
+          "10169",
+          "10179",
+          "10189",
+          "10159"
+        ],
+        "explanation": "Core Concept: The sum of an arithmetic progression is n × (First + Last) / 2.\nStep-by-Step Solution: Here a = 31, l = 203, d = 2. Number of terms n = (203 − 31)/2 + 1 = 172/2 + 1 = 87. Average = (31 + 203)/2 = 117. Sum = 87 × 117 = 10179.\nOption Check: Option (B) 10179 matches 87 × 117."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The average of three numbers is 30. The first number is 1/3 of the third number, and the third number is 15 more than the second number. What is the first number?",
+        "options": [
+          "15",
+          "20",
+          "18",
+          "12"
+        ],
+        "explanation": "Core Concept: Sum of observations = Average × Count.\nStep-by-Step Solution: Sum of the three numbers = 30 × 3 = 90. Let the third number be x. Then first = x/3 and second = x − 15. So x/3 + (x − 15) + x = 90 ⇒ 7x/3 = 105 ⇒ x = 45. First number = 45/3 = 15.\nOption Check: Option (A) 15 matches (numbers are 15, 30, 45; average = 30)."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "What is the smallest positive number which when increased by 30 is divisible by 6, 10 and 12?",
+        "options": [
+          "30",
+          "60",
+          "24",
+          "40"
+        ],
+        "explanation": "Core Concept: The smallest number divisible by given divisors is their LCM.\nStep-by-Step Solution: LCM(6, 10, 12) = 60. Since (Number + 30) = 60, the required smallest positive number = 60 − 30 = 30.\nOption Check: Option (A) 30 gives 30 + 30 = 60, divisible by 6, 10, and 12."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Find the least number which when divided by 9, 16, 30 and 24 leaves a remainder of 6 in each case.",
+        "options": [
+          "714",
+          "726",
+          "720",
+          "736"
+        ],
+        "explanation": "Core Concept: The least number leaving a constant remainder r when divided by several numbers is LCM(divisors) + r.\nStep-by-Step Solution: Prime factors: 9 = 3², 16 = 2⁴, 30 = 2 × 3 × 5, 24 = 2³ × 3. LCM = 2⁴ × 3² × 5 = 16 × 9 × 5 = 720. Required number = 720 + 6 = 726.\nOption Check: Option (B) 726 leaves remainder 6 with all four divisors."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A person donates 30% of his income and deposits 50% of the remaining in a bank. If he is left with Rs. 3500, what is his total income?",
+        "options": [
+          "Rs. 9000",
+          "Rs. 10000",
+          "Rs. 12000",
+          "Rs. 8000"
+        ],
+        "explanation": "Core Concept: Apply successive percentage reductions to the remaining amount.\nStep-by-Step Solution: After donating 30%, 70% remains. Depositing 50% of the remainder leaves 50% of 70% = 35% of total income. Since 35% = Rs. 3500, 100% = (3500 / 35) × 100 = Rs. 10000.\nOption Check: Option (B) Rs. 10000 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The ratio of loss to selling price is 7 : 11. What is the loss percentage?",
+        "options": [
+          "36.36 percent",
+          "38.89 percent",
+          "40.25 percent",
+          "35.50 percent"
+        ],
+        "explanation": "Core Concept: Cost Price = Selling Price + Loss, and Loss% = (Loss / CP) × 100.\nStep-by-Step Solution: Let Loss = 7 units and SP = 11 units. Then CP = 11 + 7 = 18 units. Loss% = (7 / 18) × 100 = 38.888...% ≈ 38.89 percent.\nOption Check: Option (B) 38.89 percent matches."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The ratio of loss to selling price is 5 : 7. What is the loss percentage?",
+        "options": [
+          "40.25 percent",
+          "38.50 percent",
+          "42.85 percent",
+          "41.67 percent"
+        ],
+        "explanation": "Core Concept: Cost Price = Selling Price + Loss, and Loss% = (Loss / CP) × 100.\nStep-by-Step Solution: Let Loss = 5 units and SP = 7 units. Then CP = 7 + 5 = 12 units. Loss% = (5 / 12) × 100 = 41.666...% ≈ 41.67 percent.\nOption Check: Option (D) 41.67 percent is exact."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "pipes-and-cisterns",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A pipe can fill a tank in 80 minutes. In how many seconds will it fill 25% of the tank?",
+        "options": [
+          "1000",
+          "1200",
+          "1500",
+          "900"
+        ],
+        "explanation": "Core Concept: At a constant flow rate, time taken is directly proportional to the fraction of the tank filled.\nStep-by-Step Solution: Time for 25% (1/4) of the tank = 80 × (1/4) = 20 minutes. Converting to seconds: 20 × 60 = 1200 seconds.\nOption Check: Option (B) 1200 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "A vehicle covers a distance of 12 km in 36 minutes. If its speed is decreased by 8 km/hr, how much time (in minutes) will it take to cover the same distance?",
+        "options": [
+          "48",
+          "54",
+          "60",
+          "72"
+        ],
+        "explanation": "Core Concept: Speed = Distance / Time; convert minutes to hours consistently.\nStep-by-Step Solution: Initial speed = 12 km / (36/60 hr) = 12 / 0.6 = 20 km/hr. New speed = 20 − 8 = 12 km/hr. New time for 12 km = 12 / 12 = 1 hour = 60 minutes.\nOption Check: Option (C) 60 minutes matches exactly."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "An article is sold at a loss of 25%. The discount given is 5/9 of the selling price. The cost price is what percentage of the marked price?",
+        "options": [
+          "85.71 percent",
+          "80.00 percent",
+          "75.00 percent",
+          "82.50 percent"
+        ],
+        "explanation": "Core Concept: Relate CP, SP, and MP through a common unit base.\nStep-by-Step Solution: A 25% loss means SP = (3/4)CP. Let SP = 9 units ⇒ CP = 12 units. Discount = (5/9) × 9 = 5 units, so MP = SP + Discount = 9 + 5 = 14 units. Thus (CP / MP) × 100 = (12 / 14) × 100 = (6/7) × 100 ≈ 85.71 percent.\nOption Check: Option (A) 85.71 percent is exact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "The marked price of 600 pens is Rs. 450. What will be the selling price of 18000 pens after a discount of 40%?",
+        "options": [
+          "Rs. 8000",
+          "Rs. 8100",
+          "Rs. 8400",
+          "Rs. 7800"
+        ],
+        "explanation": "Core Concept: Scale the marked price proportionally to the quantity, then apply the discount.\nStep-by-Step Solution: 18000 / 600 = 30 lots. Marked price of 18000 pens = 30 × 450 = Rs. 13500. After a 40% discount, SP = 13500 × 0.60 = Rs. 8100.\nOption Check: Option (B) Rs. 8100 is exact."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the passage below and choose the correct word for each blank.\n\nSleep is essential for good health, yet many people ignore its importance. A lack of sleep can (1)______ memory, mood, and concentration. Adults need an (2)______ of seven to nine hours of sleep per night. During sleep, the body repairs tissues and (3)______ information gathered during the day. Without proper rest, the immune system weakens, making it harder to (4)______ well. Good sleep habits help (5)______ overall health and daily performance.\n\n(1)",
+        "options": [
+          "affect",
+          "effect",
+          "defect",
+          "perfect"
+        ],
+        "explanation": "Core Concept: 'Affect' is a verb meaning to influence; 'effect' is usually a noun meaning result.\nStep-by-Step Solution: After the modal 'can', a base verb is required. A lack of sleep can 'affect' (influence negatively) memory, mood, and concentration.\nOption Check: Option (A) affect is grammatically and contextually correct."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the passage below and choose the correct word for each blank.\n\nSleep is essential for good health, yet many people ignore its importance. A lack of sleep can (1)______ memory, mood, and concentration. Adults need an (2)______ of seven to nine hours of sleep per night. During sleep, the body repairs tissues and (3)______ information gathered during the day. Without proper rest, the immune system weakens, making it harder to (4)______ well. Good sleep habits help (5)______ overall health and daily performance.\n\n(2)",
+        "options": [
+          "total",
+          "excess",
+          "average",
+          "extra"
+        ],
+        "explanation": "Core Concept: Collocation 'an average of' is used to express a typical range.\nStep-by-Step Solution: The sentence gives a typical range ('seven to nine hours'), and the article 'an' requires a vowel sound, making 'an average of' the exact fit.\nOption Check: Option (C) average matches both grammar ('an') and meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the passage below and choose the correct word for each blank.\n\nSleep is essential for good health, yet many people ignore its importance. A lack of sleep can (1)______ memory, mood, and concentration. Adults need an (2)______ of seven to nine hours of sleep per night. During sleep, the body repairs tissues and (3)______ information gathered during the day. Without proper rest, the immune system weakens, making it harder to (4)______ well. Good sleep habits help (5)______ overall health and daily performance.\n\n(3)",
+        "options": [
+          "hides",
+          "forgets",
+          "processes",
+          "breaks"
+        ],
+        "explanation": "Core Concept: Parallel verbs joined by 'and' must match in tense and scientific context.\nStep-by-Step Solution: During sleep, the body 'repairs' tissues and 'processes' information gathered during the day (consolidating memories).\nOption Check: Option (C) processes fits the parallel singular verb form and meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the passage below and choose the correct word for each blank.\n\nSleep is essential for good health, yet many people ignore its importance. A lack of sleep can (1)______ memory, mood, and concentration. Adults need an (2)______ of seven to nine hours of sleep per night. During sleep, the body repairs tissues and (3)______ information gathered during the day. Without proper rest, the immune system weakens, making it harder to (4)______ well. Good sleep habits help (5)______ overall health and daily performance.\n\n(4)",
+        "options": [
+          "function",
+          "sleep",
+          "dream",
+          "rest"
+        ],
+        "explanation": "Core Concept: Choose the verb that collocates naturally with 'well' in the context of bodily performance.\nStep-by-Step Solution: When the immune system weakens due to lack of rest, it becomes harder for the body to 'function' well.\nOption Check: Option (A) function fits the meaning best."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "cloze-test",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Read the passage below and choose the correct word for each blank.\n\nSleep is essential for good health, yet many people ignore its importance. A lack of sleep can (1)______ memory, mood, and concentration. Adults need an (2)______ of seven to nine hours of sleep per night. During sleep, the body repairs tissues and (3)______ information gathered during the day. Without proper rest, the immune system weakens, making it harder to (4)______ well. Good sleep habits help (5)______ overall health and daily performance.\n\n(5)",
+        "options": [
+          "build",
+          "lose",
+          "reduce",
+          "harm"
+        ],
+        "explanation": "Core Concept: Positive sleep habits produce a beneficial outcome for health.\nStep-by-Step Solution: Good sleep habits help 'build' (strengthen/improve) overall health and daily performance; the other three verbs are negative.\nOption Check: Option (A) build is the only positive, contextually logical verb."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Which of the following idioms means 'not paying attention to one's duties or failing to notice something important'?",
+        "options": [
+          "burn the midnight oil",
+          "hit the sack",
+          "asleep at the switch",
+          "call it a day"
+        ],
+        "explanation": "Core Concept: 'Asleep at the switch' originates from railway signalling and means failing to stay alert at a critical moment.\nStep-by-Step Solution: 'Asleep at the switch' directly means not paying attention to one's responsibilities or missing an important event.\nOption Check: Option (C) asleep at the switch is exact ('burn the midnight oil' = work late; 'hit the sack' = go to sleep; 'call it a day' = stop working)."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the most appropriate synonym of the word 'pulled'.",
+        "options": [
+          "Dragged",
+          "Pushed",
+          "Thrown",
+          "Dropped"
+        ],
+        "explanation": "Core Concept: A synonym is a word with the same or nearly the same meaning.\nStep-by-Step Solution: 'Pulled' means drawn or hauled with force; 'Dragged' is its closest synonym, whereas 'Pushed' is an antonym.\nOption Check: Option (A) Dragged matches 'pulled'."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "synonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the most appropriate synonym of the word 'deceive'.",
+        "options": [
+          "Assist",
+          "Guide",
+          "Trust",
+          "Trick"
+        ],
+        "explanation": "Core Concept: 'Deceive' means to mislead or cheat someone.\nStep-by-Step Solution: 'Trick' means to deceive or outwit someone, making it the direct synonym.\nOption Check: Option (D) Trick is correct; Assist, Guide, and Trust have positive/opposite meanings."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "spelling-check",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the incorrectly spelt word from the given options.",
+        "options": [
+          "stability",
+          "capability",
+          "reliability",
+          "volatelity"
+        ],
+        "explanation": "Core Concept: Check vowel spelling in '-ility' abstract nouns.\nStep-by-Step Solution: The correct spelling is 'volatility' (with an 'i' before 'lity', derived from 'volatile'), not 'volatelity'.\nOption Check: Option (D) volatelity is misspelt; the other three are spelt correctly."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "antonyms",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the most appropriate antonym of the word 'genuine'.",
+        "options": [
+          "Real",
+          "Authentic",
+          "True",
+          "False"
+        ],
+        "explanation": "Core Concept: An antonym expresses the opposite meaning.\nStep-by-Step Solution: 'Genuine' means authentic or real. Its direct opposite is 'False'.\nOption Check: Option (D) False is the antonym; Real, Authentic, and True are synonyms."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct passive form of the given sentence.\nThey say that honesty is the best policy.",
+        "options": [
+          "It is said that honesty is the best policy.",
+          "It was said that honesty is the best policy.",
+          "Honesty was said to be the best policy.",
+          "It has been said that honesty was the best policy."
+        ],
+        "explanation": "Core Concept: Impersonal reporting verbs in simple present ('They say that...') become 'It is said that...' in passive voice.\nStep-by-Step Solution: Keep the simple present tense ('say' → 'is said') and leave the universal truth clause ('honesty is the best policy') unchanged.\nOption Check: Option (A) preserves both the reporting tense and the universal truth."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "active-and-passive-voice",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct active form of the given sentence.\nIs a complete health check-up provided by the insurance company every year?",
+        "options": [
+          "Does the insurance company provide a complete health check-up every year?",
+          "Did the insurance company provide a complete health check-up every year?",
+          "Is the insurance company providing a complete health check-up every year?",
+          "Has the insurance company provided a complete health check-up every year?"
+        ],
+        "explanation": "Core Concept: Simple present passive interrogative ('Is + object + V3 + by subject?') converts to 'Does/Do + subject + V1 + object?'.\nStep-by-Step Solution: Subject = 'the insurance company' (singular) → auxiliary 'Does' + base verb 'provide'.\nOption Check: Option (A) accurately converts simple present passive to simple present active."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct preposition to fill in the blank.\nShe lives ______ a small house near the river.",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "into"
+        ],
+        "explanation": "Core Concept: Use 'in' for enclosed living spaces such as a house, flat, or room.\nStep-by-Step Solution: 'Lives in a small house' is the standard idiomatic preposition for residing inside a building.\nOption Check: Option (A) in is correct; 'into' implies motion and 'on' implies surface contact."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that can replace the underlined part to improve the sentence.\nThe police promised to look onto the matter immediately.",
+        "options": [
+          "look over the matter",
+          "look out the matter",
+          "look into the matter",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: 'Look into' is the phrasal verb meaning to investigate.\nStep-by-Step Solution: 'Look onto' is incorrect here; the police investigate ('look into') a matter.\nOption Check: Option (C) look into the matter is the exact phrasal verb required."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "fill-in-the-blanks",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the correct prepositional phrase to fill in the blank.\nThe official statement was published ______ the president.",
+        "options": [
+          "in spite of",
+          "in lieu of",
+          "at the instance of",
+          "by dint of"
+        ],
+        "explanation": "Core Concept: 'At the instance of' means at the request, suggestion, or urging of someone.\nStep-by-Step Solution: Publishing an official statement on someone's direction/request takes 'at the instance of'.\nOption Check: Option (C) at the instance of fits the formal context; the other phrases mean despite, instead of, and by means of."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "sentence-improvement",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the option that can replace the underlined part to improve the sentence.\nSeveral key decisions were made by the time the new director joined the firm.",
+        "options": [
+          "several key decisions had been made",
+          "several key decisions have been made",
+          "several key decisions are made",
+          "No improvement required"
+        ],
+        "explanation": "Core Concept: An action completed before another past action ('by the time ... joined') uses Past Perfect tense.\nStep-by-Step Solution: In passive voice, Past Perfect is 'had been + V3' → 'several key decisions had been made'.\nOption Check: Option (A) correctly uses past perfect passive."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the most appropriate one-word substitute.\nA person who operates the flying controls of an aircraft:",
+        "options": [
+          "Captain",
+          "Pilot",
+          "Navigator",
+          "Astronaut"
+        ],
+        "explanation": "Core Concept: Match the occupational definition to its exact English noun.\nStep-by-Step Solution: A person trained to fly an aircraft is a 'Pilot'.\nOption Check: Option (B) Pilot is exact (Astronaut = spacecraft; Navigator = plans route)."
+      },
+      "hi": null,
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "one-word-substitution",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Choose the most appropriate one-word substitute.\nA person who studies human societies, cultures, and their development:",
+        "options": [
+          "Archaeologist",
+          "Geologist",
+          "Biologist",
+          "Anthropologist"
+        ],
+        "explanation": "Core Concept: 'Anthropos' (Greek) means human; '-logy' means study.\nStep-by-Step Solution: An 'Anthropologist' studies human societies, cultures, and evolution.\nOption Check: Option (D) Anthropologist is exact (Archaeologist studies ancient artifacts; Geologist studies Earth)."
+      },
+      "hi": null,
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "idioms-and-phrases",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "Select the most appropriate meaning of the given idiom.\nA square peg in a round hole",
+        "options": [
+          "A person who adapts quickly to any environment",
+          "A person who solves difficult problems easily",
+          "A person who is unsuited for a particular position, role, or situation.",
+          "A person who works tirelessly for success"
+        ],
+        "explanation": "Core Concept: A square peg does not fit into a round hole, symbolizing a mismatch.\nStep-by-Step Solution: The idiom 'a square peg in a round hole' refers to someone who is unsuited for a particular job, role, or environment.\nOption Check: Option (C) states the exact meaning."
+      },
+      "hi": null,
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-29-shift-1-en-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "para-jumbles",
+      "part_d_variant": "english",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-29",
+      "shift_label": "10:00 AM (Shift-1)",
+      "en": {
+        "question": "In the following question, the first and the last parts of the passage are numbered 1 and 6. The rest of the passage is split into four parts - P, Q, R, and S. Find the most logical order of the parts between 1 and 6.\n\n1. A mother was worried about her son's poor grades.\nP. She decided to speak to his class teacher.\nQ. Together, they created a daily study timetable.\nR. The teacher explained that the boy needed better time management.\nS. Slowly, his focus and marks began to improve.\n6. Both the mother and the teacher felt proud of his progress.",
+        "options": [
+          "PRQS",
+          "PQRS",
+          "RPQS",
+          "PSRQ"
+        ],
+        "explanation": "Core Concept: Arrange narrative sentences by cause-and-effect and chronological sequence.\nStep-by-Step Solution: Worried (1) → She speaks to the teacher (P) → Teacher explains the problem (R) → Together they make a timetable (Q) → Focus and marks improve (S) → Proud of progress (6). Sequence: PRQS.\nOption Check: Option (A) PRQS forms a coherent chronological story."
+      },
+      "hi": null,
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}

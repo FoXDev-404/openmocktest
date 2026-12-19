@@ -1,0 +1,77 @@
+{
+  "dataset": "SSC-GD-2026-OpenMockTest-Enriched-v1",
+  "status": "PASSED",
+  "total_defects": 0,
+  "counts": {
+    "shifts": 59,
+    "json_files": 118,
+    "english_shifts_80q": 12,
+    "english_shifts_60q": 47,
+    "hindi_shifts_80q": 52,
+    "hindi_shifts_60q": 7,
+    "english_questions": 3780,
+    "hindi_questions": 4580,
+    "combined_questions": 8360,
+    "visual_pngs": 186,
+    "visual_pngs_mb": 4.85,
+    "unique_chapter_slugs": 68,
+    "difficulty_distribution": {
+      "medium": 3263,
+      "easy": 3975,
+      "hard": 1122
+    }
+  },
+  "suites": {
+    "schema": 0,
+    "parity": 0,
+    "options_invalid": 0,
+    "official_duplicate_distractors": 3,
+    "control_or_html": 0,
+    "latex": 0,
+    "watermark": 0,
+    "en_devanagari": 0,
+    "hi_english_leak": 0,
+    "explanation_missing_or_short": 0,
+    "explanation_structure": 0,
+    "slug_invalid": 0,
+    "difficulty_invalid": 0,
+    "dangling_images": 0,
+    "orphan_images": 0,
+    "corrupt_images": 0,
+    "stray_files": 0
+  },
+  "official_duplicate_distractors_preserved": [
+    "ssc-gd-2026-05-19-shift-3 EN Q76",
+    "ssc-gd-2026-05-22-shift-3 HI Q73",
+    "ssc-gd-2026-05-27-shift-3 HI Q62"
+  ],
+  "v2_upgrades": {
+    "unique_chapter_slugs_before": 241,
+    "unique_chapter_slugs_after": 68,
+    "difficulty_before": {
+      "easy": 5918,
+      "medium": 2301,
+      "hard": 141
+    },
+    "difficulty_after": {
+      "medium": 3263,
+      "easy": 3975,
+      "hard": 1122
+    },
+    "double_spaces_cleaned": 0,
+    "bilingual_parity_errors": 0,
+    "schema_errors": 0
+  },
+  "v4_upgrade": {
+    "dataset": "SSC-GD-2026-OpenMockTest-Enriched-v4-FINAL",
+    "root_folder": "SSC-GD-2026-OpenMockTest-Enriched-v4",
+    "manifest_added": true,
+    "bilingual_chapters_indexed": 68,
+    "images_converted_to_webp": 186,
+    "webp_lossless_count": 119,
+    "webp_q90_count": 67,
+    "png_bytes_before": 5290591,
+    "webp_bytes_after": 3015898,
+    "manual_review_cleaned_to_v3_consolidated_only": true
+  }
+}

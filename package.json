@@ -21,6 +21,7 @@
     "import:dry": "tsx data/scripts/import-dataset.ts --dry-run",
     "import": "tsx data/scripts/import-dataset.ts",
     "import:ssc-cgl": "tsx data/scripts/import-ssc-cgl.ts",
+    "import:ssc-gd": "tsx data/scripts/import-ssc-gd.ts",
     "audit:ntpc": "tsx data/scripts/audit-ntpc.mjs",
     "quiz:schedule": "tsx data/scripts/schedule-daily-quizzes.ts"
   },

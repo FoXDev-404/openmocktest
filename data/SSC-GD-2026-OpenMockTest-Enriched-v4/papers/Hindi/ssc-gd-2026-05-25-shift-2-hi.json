@@ -1,0 +1,2179 @@
+{
+  "exam_slug": "ssc-gd-2026",
+  "test_slug": "ssc-gd-2026-05-25-shift-2",
+  "test_type": "full_pyq",
+  "title_en": "SSC GD Constable 2026 (2026-05-25 01:00 PM (Shift-2)) - English",
+  "title_hi": "SSC GD कांस्टेबल 2026 (2026-05-25 01:00 PM (Shift-2)) - हिंदी",
+  "duration_minutes": 60,
+  "marks_correct": 2,
+  "marks_wrong": 0.25,
+  "ur_cutoff_benchmark": null,
+  "exam_shift_date": "2026-05-25",
+  "exam_shift_label": "01:00 PM (Shift-2)",
+  "yt_full_solution_url": null,
+  "fb_score_thread_url": null,
+  "tg_pdf_url": null,
+  "total_questions": 80,
+  "questions": [
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q001",
+      "question_no": 1,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\n?, 119, 239, 479, 959, 1919, 3839, 7679",
+        "options": [
+          "59",
+          "55",
+          "57",
+          "62"
+        ],
+        "explanation": "मुख्य अवधारणा: इस संख्या श्रृंखला में प्रत्येक अगला पद पिछले पद के दोगुने से 1 अधिक (×2 + 1) है।\nचरण-दर-चरण हल: 119 × 2 + 1 = 239, 239 × 2 + 1 = 479, 479 × 2 + 1 = 959... अतः ? × 2 + 1 = 119 ⇒ ? = (119 − 1) / 2 = 59।\nविकल्प जाँच: विकल्प (A) 59 सही है; 55, 57 और 62 से 119 प्राप्त नहीं होता।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q002",
+      "question_no": 2,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\n7, 17, 54, 111, ?, 675, 2028, 4059",
+        "options": [
+          "338",
+          "332",
+          "335",
+          "336"
+        ],
+        "explanation": "मुख्य अवधारणा: एकांतर गुणन-योग श्रृंखला में क्रमशः (×2 + 3) और (×3 + 3) नियम लागू होते हैं।\nचरण-दर-चरण हल: 7 × 2 + 3 = 17; 17 × 3 + 3 = 54; 54 × 2 + 3 = 111; अगला पद = 111 × 3 + 3 = 336। आगे जाँच: 336 × 2 + 3 = 675; 675 × 3 + 3 = 2028; 2028 × 2 + 3 = 4059।\nविकल्प जाँच: विकल्प (D) 336 सटीक है; अन्य विकल्प आगे 675 नहीं देते।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q003",
+      "question_no": 3,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\nOH, TN, YT, DZ, ?, NL, SR, XX",
+        "options": [
+          "HI",
+          "IG",
+          "KF",
+          "IF"
+        ],
+        "explanation": "मुख्य अवधारणा: दो-अक्षरीय श्रृंखला में पहले अक्षर में +5 और दूसरे अक्षर में +6 की चक्रीय वृद्धि होती है।\nचरण-दर-चरण हल: पहला अक्षर: O(15)→T(20)→Y(25)→D(4)→I(9)→N(14)। दूसरा अक्षर: H(8)→N(14)→T(20)→Z(26)→F(6)→L(12)। अतः लुप्त पद IF है।\nविकल्प जाँच: विकल्प (D) IF सही है; HI, IG और KF पैटर्न से मेल नहीं खाते।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q004",
+      "question_no": 4,
+      "section_code": "A",
+      "chapter_slug": "letter-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\nCA, EF, GK, IP, KU, MZ, OE, ?",
+        "options": [
+          "QJ",
+          "NJ",
+          "QK",
+          "TH"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षर-युग्म श्रृंखला में पहला अक्षर +2 और दूसरा अक्षर +5 बढ़ता है।\nचरण-दर-चरण हल: पहला अक्षर: C→E→G→I→K→M→O→Q (+2)। दूसरा अक्षर: A→F→K→P→U→Z→E→J (+5)। अतः अगला पद QJ होगा।\nविकल्प जाँच: विकल्प (A) QJ सही है; NJ, QK और TH में से कोई न कोई अक्षर गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q005",
+      "question_no": 5,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित प्रश्न में, अक्षर समूहों का एक सेट दिया गया है। प्रत्येक सेट के अक्षर समूह उसी सेट के अक्षर समूहों से किसी तर्क/नियम/संबंध द्वारा संबंधित हैं। दिए गए विकल्पों में से, अक्षर समूहों का एक ऐसा सेट चुनिए जो समान तर्क/नियम/संबंध का अनुसरण करता हो।\n(BR, EW, HB)\n(AL, DQ, GV)",
+        "options": [
+          "(RU, TU, YZ)",
+          "(XF, DF, IK)",
+          "(OV, RA, UF)",
+          "(GV, GZ, LE)"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षर-समूह सेट में क्रमिक पदों के बीच समान वर्णमाला अंतर की पहचान करना।\nचरण-दर-चरण हल: (BR, EW, HB) में पहला अक्षर +3 (B→E→H) और दूसरा अक्षर +5 (R→W→B) बढ़ता है। (AL, DQ, GV) में भी +3 (A→D→G) और +5 (L→Q→V) है। विकल्प (C) (OV, RA, UF) में O(+3)R(+3)U और V(+5)A(+5)F समान नियम का पालन करता है।\nविकल्प जाँच: विकल्प (C) सही है; अन्य तीनों विकल्प (+3, +5) नियम तोड़ते हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q006",
+      "question_no": 6,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित प्रश्न में, अक्षर समूहों का एक सेट दिया गया है। प्रत्येक सेट के अक्षर समूह उसी सेट के अक्षर समूहों से किसी तर्क/नियम/संबंध द्वारा संबंधित हैं। दिए गए विकल्पों में से, अक्षर समूहों का एक ऐसा सेट चुनिए जो समान तर्क/नियम/संबंध का अनुसरण करता हो।\n(FZ, CW, XD)\n(ZG, WD, DW)",
+        "options": [
+          "(FZ, BC, WX)",
+          "(EJ, DI, XR)",
+          "(OE, NI, HR)",
+          "(PS, MP, NK)"
+        ],
+        "explanation": "मुख्य अवधारणा: पहले से दूसरे युग्म में (-3, -3) का विस्थापन और दूसरे से तीसरे युग्म में विपरीत अक्षर-युग्म (A↔Z, B↔Y...) का नियम है।\nचरण-दर-चरण हल: FZ(-3,-3)→CW, और CW का विपरीत युग्म XD है (C↔X, W↔D)। इसी प्रकार ZG(-3,-3)→WD, और WD का विपरीत युग्म DW है। विकल्प (D) में PS(-3,-3)→MP, और MP का विपरीत युग्म NK है (M↔N, P↔K)।\nविकल्प जाँच: विकल्प (D) (PS, MP, NK) नियम का पूर्ण पालन करता है; अन्य विकल्प विफल हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q007",
+      "question_no": 7,
+      "section_code": "A",
+      "chapter_slug": "number-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक अनुक्रम दिया गया है, जिसमें से एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो अनुक्रम को पूरा करे।\n681, ?, 793, 849, 905, 961, 1017, 1073",
+        "options": [
+          "739",
+          "737",
+          "734",
+          "736"
+        ],
+        "explanation": "मुख्य अवधारणा: समांतर संख्या श्रृंखला में प्रत्येक पद में स्थिर संख्या +56 जोड़ी गई है।\nचरण-दर-चरण हल: 849 − 793 = 56, 905 − 849 = 56, ..., 1073 − 1017 = 56। अतः लुप्त पद = 681 + 56 = 737 (और 737 + 56 = 793)।\nविकल्प जाँच: विकल्प (B) 737 सही है; 739, 734 और 736 से अंतर 56 नहीं बनता।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q008",
+      "question_no": 8,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "5 व्यक्ति P, B, S, V और T एक पंक्ति में उत्तर की ओर मुंह करके बैठे हैं (जरूरी नहीं कि इसी क्रम में हों)। V और T निकटतम पड़ोसी नहीं हैं। S के दाईं ओर केवल एक व्यक्ति बैठा है। P और S निकटतम पड़ोसी हैं। T के बाईं ओर कोई नहीं बैठा है। P, B के ठीक साथ में बैठा है। T और S के बीच कितने व्यक्ति बैठे हैं?",
+        "options": [
+          "3",
+          "1",
+          "0",
+          "2"
+        ],
+        "explanation": "मुख्य अवधारणा: रैखिक पंक्ति (सीट 1 से 5, बाएँ से दाएँ) में किनारों के संकेतों से स्थिति तय करें।\nचरण-दर-चरण हल: T के बाईं ओर कोई नहीं है ⇒ T = 1। S के दाईं ओर केवल एक व्यक्ति है ⇒ S = 4। P, S का पड़ोसी और B के साथ बैठा है ⇒ P = 3, B = 2 तथा V = 5 (V और T पड़ोसी नहीं हैं)। क्रम: T(1), B(2), P(3), S(4), V(5)। अतः T और S के बीच B और P अर्थात् 2 व्यक्ति बैठे हैं।\nविकल्प जाँच: विकल्प (D) 2 सही उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q009",
+      "question_no": 9,
+      "section_code": "A",
+      "chapter_slug": "seating-arrangement",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "7 व्यक्ति G, H, I, J, K, L और M एक वृत्ताकार मेज के चारों ओर केंद्र की ओर मुंह करके बैठे हैं (जरूरी नहीं कि इसी क्रम में हों)। M, L के दाईं ओर तीसरे स्थान पर बैठा है। G, K के दाईं ओर दूसरे स्थान पर तथा J के बाईं ओर दूसरे स्थान पर बैठा है। I, J का निकटतम पड़ोसी नहीं है। M, H का निकटतम पड़ोसी नहीं है। J के बाईं ओर तीसरे स्थान पर कौन बैठा है?",
+        "options": [
+          "K",
+          "M",
+          "G",
+          "I"
+        ],
+        "explanation": "मुख्य अवधारणा: केंद्र की ओर मुख वाले 7-सीट वृत्ताकार क्रम में दायाँ वामावर्त और बायाँ दक्षिणावर्त होता है।\nचरण-दर-चरण हल: सीटों को वामावर्त 1–7 मानें। K = 1 ⇒ G = 3 (दाएँ दूसरा) ⇒ J = 5 (क्योंकि G, J के बाएँ दूसरा है)। M, L के दाएँ तीसरा है और M, H का पड़ोसी नहीं है तथा I, J का पड़ोसी नहीं है। L = 6 रखने पर M = 2 बनता है; तब I = 7 (J से दूर) और H = 4 (M से दूर) सभी शर्तें संतुष्ट करते हैं। अंतिम क्रम (वामावर्त): K(1), M(2), G(3), H(4), J(5), L(6), I(7)। J(5) के बाएँ (दक्षिणावर्त) तीसरे स्थान पर M(2) बैठा है।\nविकल्प जाँच: विकल्प (B) M सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q010",
+      "question_no": 10,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "उस विकल्प का चयन करें जो तीसरे अक्षर-संख्या समूह से उसी प्रकार संबंधित है जिस प्रकार दूसरा अक्षर-संख्या समूह पहले अक्षर-संख्या समूह से संबंधित है और छठा अक्षर-संख्या समूह पांचवें अक्षर-संख्या समूह से संबंधित है। (ध्यान दें: संख्याओं को उनके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण 13 - 13 पर संक्रियाएँ जैसे 13 में जोड़ना / घटाना / गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है)\nKH120 : GD500 :: JT320 : ? :: PO420 : LK800",
+        "options": [
+          "FP700",
+          "FO600",
+          "EP700",
+          "EO600"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षर-संख्या सादृश्यता में अक्षरों और संख्याओं पर स्वतंत्र समान संक्रिया लागू होती है।\nचरण-दर-चरण हल: पहले और तीसरे युग्म में: दोनों अक्षरों में -4 (K→G, H→D; P→L, O→K) तथा संख्या में +380 (120 + 380 = 500; 420 + 380 = 800)। यही नियम JT320 पर लगाने पर: J(-4)=F, T(-4)=P और 320 + 380 = 700 ⇒ FP700।\nविकल्प जाँच: विकल्प (A) FP700 सटीक है; अन्य विकल्प अक्षर या संख्या में विफल हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q011",
+      "question_no": 11,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "उस विकल्प का चयन करें जो पांचवें अक्षर-संख्या समूह से उसी प्रकार संबंधित है जिस प्रकार दूसरा अक्षर-संख्या समूह पहले अक्षर-संख्या समूह से संबंधित है और चौथा अक्षर-संख्या समूह तीसरे अक्षर-संख्या समूह से संबंधित है। (ध्यान दें: संख्याओं को उनके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण 13 - 13 पर संक्रियाएँ जैसे 13 में जोड़ना / घटाना / गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है)\nBKL780 : YHI540 :: ZMO600 : WJL360 :: ANP540 : ?",
+        "options": [
+          "XKM300",
+          "YKN320",
+          "KXM300",
+          "YNM320"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रत्येक अक्षर में -3 तथा संख्या में -240 का समान पैटर्न लागू होता है।\nचरण-दर-चरण हल: BKL→YHI (-3,-3,-3) और 780 − 240 = 540; ZMO→WJL (-3,-3,-3) और 600 − 240 = 360। अब ANP540 पर लागू करें: A(-3)=X, N(-3)=K, P(-3)=M और 540 − 240 = 300 ⇒ XKM300।\nविकल्प जाँच: विकल्प (A) XKM300 सही है; KXM300 में पहले दो अक्षर उलटे हैं और अन्य में संख्या 320 गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q012",
+      "question_no": 12,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "उस विकल्प का चयन करें जो तीसरी संख्या से उसी प्रकार संबंधित है जिस प्रकार दूसरी संख्या पहली संख्या से और छठी संख्या पाँचवीं संख्या से संबंधित है। (ध्यान दें: संख्याओं को उनके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण 13 - 13 पर संक्रियाएँ जैसे 13 में जोड़ना / घटाना / गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है)\n8439 : 8482 :: 2724 : ? :: 39 : 82",
+        "options": [
+          "2765",
+          "2766",
+          "2767",
+          "2764"
+        ],
+        "explanation": "मुख्य अवधारणा: पूर्ण संख्या सादृश्यता में दूसरी संख्या पहली संख्या से स्थिर मान अधिक है।\nचरण-दर-चरण हल: 8482 − 8439 = 43 तथा 82 − 39 = 43। अतः 2724 + 43 = 2767।\nविकल्प जाँच: विकल्प (C) 2767 सही है; 2765, 2766 और 2764 का अंतर 43 नहीं है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q013",
+      "question_no": 13,
+      "section_code": "A",
+      "chapter_slug": "analogy",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "उस विकल्प का चयन करें जो तीसरी संख्या से उसी प्रकार संबंधित है जिस प्रकार दूसरी संख्या पहली संख्या से और छठी संख्या पाँचवीं संख्या से संबंधित है। (ध्यान दें: संख्याओं को उनके घटक अंकों में विभाजित किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण 13 - 13 पर संक्रियाएँ जैसे 13 में जोड़ना / घटाना / गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है)\n175 : -101 :: 855 : ? :: 923 : 647",
+        "options": [
+          "592",
+          "571",
+          "579",
+          "597"
+        ],
+        "explanation": "मुख्य अवधारणा: पूर्ण संख्या सादृश्यता में पहली संख्या से स्थिर मान 276 घटाया गया है।\nचरण-दर-चरण हल: 175 − (-101) = 276 तथा 923 − 647 = 276। अतः 855 − 276 = 579।\nविकल्प जाँच: विकल्प (C) 579 सही उत्तर है; 592, 571 और 597 गलत हैं।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q014",
+      "question_no": 14,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक श्रृंखला दी गई है, जिसमें एक पद लुप्त है। दिए गए विकल्पों में से वह सही विकल्प चुनिए, जो श्रृंखला को पूरा करेगा।\nAC100, EG280, ?, MO640, QS820",
+        "options": [
+          "HK460",
+          "IJ470",
+          "JL450",
+          "IK460"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरांकीय श्रृंखला में अक्षर और संख्या अलग-अलग स्थिर अंतर से बढ़ते हैं।\nचरण-दर-चरण हल: पहला अक्षर +4 (A→E→I→M→Q), दूसरा अक्षर +4 (C→G→K→O→S), और संख्या +180 (100→280→460→640→820)। अतः लुप्त पद = IK460।\nविकल्प जाँच: विकल्प (D) IK460 सटीक है; अन्य विकल्पों में अक्षर या संख्या गलत है।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q015",
+      "question_no": 15,
+      "section_code": "A",
+      "chapter_slug": "alphanumeric-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक श्रृंखला दी गई है जिसमें एक पद गलत है। दिए गए विकल्पों में से उस गलत पद का चयन कीजिए।\nWCW270, YZA540, AWE810, CTI1080, DPN1350, GNQ1620",
+        "options": [
+          "WCW270",
+          "DPN1350",
+          "AWE810",
+          "GNQ1620"
+        ],
+        "explanation": "मुख्य अवधारणा: अक्षरांकीय श्रृंखला में प्रत्येक अक्षर स्थान के नियम की जाँच कर असंगत पद पहचानें।\nचरण-दर-चरण हल: पहला अक्षर +2 (W→Y→A→C→E→G), दूसरा अक्षर -3 (C→Z→W→T→Q→N), तीसरा अक्षर +4 (W→A→E→I→M→Q), तथा संख्या +270। अतः पाँचवाँ पद EQM1350 होना चाहिए था, न कि DPN1350।\nविकल्प जाँच: विकल्प (B) DPN1350 गलत पद है; शेष तीनों विकल्प नियम के अनुरूप हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q016",
+      "question_no": 16,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "7 पूर्वाह्न और 8 पूर्वाह्न के बीच (लगभग) किस समय (पूर्वाह्न में) घड़ी की घंटे और मिनट की सुई के बीच का कोण 150 डिग्री होगा?",
+        "options": [
+          "7:11",
+          "7:13",
+          "7:09",
+          "7:14"
+        ],
+        "explanation": "मुख्य अवधारणा: घड़ी की सुइयों के बीच कोण सूत्र: θ = |30H − 5.5M|।\nचरण-दर-चरण हल: H = 7 और θ = 150° रखने पर: 30(7) − 5.5M = 150 ⇒ 210 − 150 = 5.5M ⇒ M = 60 / 5.5 = 120 / 11 ≈ 10.91 मिनट ≈ 7:11 पूर्वाह्न।\nविकल्प जाँच: विकल्प (A) 7:11 निकटतम मान है; 7:09, 7:13 और 7:14 वास्तविक समय 7:10:55 से दूर हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q017",
+      "question_no": 17,
+      "section_code": "A",
+      "chapter_slug": "calendar-and-clock",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक घड़ी 5 पूर्वाह्न पर सही समय दिखाती है। घड़ी प्रत्येक 5 मिनट में 1 सेकंड आगे बढ़ जाती है। उसी दिन 5 अपराह्न पर वह क्या समय (अपराह्न में) दिखाएगी?",
+        "options": [
+          "5:02:24",
+          "5:03:00",
+          "5:01:36",
+          "5:04:00"
+        ],
+        "explanation": "मुख्य अवधारणा: कुल समय अंतराल में प्राप्त अतिरिक्त समय = (कुल मिनट / 5) × प्रति 5 मिनट बढ़त।\nचरण-दर-चरण हल: 5 पूर्वाह्न से 5 अपराह्न = 12 घंटे = 720 मिनट। 5-मिनट के अंतराल = 720 / 5 = 144। कुल बढ़त = 144 × 1 = 144 सेकंड = 2 मिनट 24 सेकंड। अतः घड़ी 5:02:24 दिखाएगी।\nविकल्प जाँच: विकल्प (A) 5:02:24 सटीक है; अन्य विकल्प 144 सेकंड से मेल नहीं खाते।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q018",
+      "question_no": 18,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से उस आकृति का चयन कीजिए जिसे प्रश्नवाचक चिन्ह (?) के स्थान पर रखा जा सकता है।",
+        "options": [
+          "विकल्प A (आकृति देखें)",
+          "विकल्प B (आकृति देखें)",
+          "विकल्प C (आकृति देखें)",
+          "विकल्प D (आकृति देखें)"
+        ],
+        "explanation": "मुख्य अवधारणा: इस आकृति श्रृंखला में केंद्र का क्रॉस (+ और × के बीच) तथा भीतर के तीनों प्रतीक प्रत्येक चरण में 45° दक्षिणावर्त घूमते हैं।\nचरण-दर-चरण हल: आकृति 1 (+) → 2 (×) → 3 (+) → 4 (×) → अतः आकृति 5 में '+' होगा। साथ ही भरा वर्ग, खाली वर्ग और त्रिभुज प्रत्येक चरण में 45° दक्षिणावर्त आगे बढ़कर आकृति 5 में क्रमशः ऊपर-बाएँ, नीचे-दाएँ और नीचे-बाएँ चतुर्थांश में पहुँच जाते हैं।\nविकल्प जाँच: विकल्प (A) की आकृति इस स्थिति को सटीक दर्शाती है; अन्य विकल्पों में प्रतीकों का स्थान गलत है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q018.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q019",
+      "question_no": 19,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से उस आकृति का चयन कीजिए जिसे प्रश्नवाचक चिन्ह (?) के स्थान पर रखा जा सकता है।",
+        "options": [
+          "विकल्प A (आकृति देखें)",
+          "विकल्प B (आकृति देखें)",
+          "विकल्प C (आकृति देखें)",
+          "विकल्प D (आकृति देखें)"
+        ],
+        "explanation": "मुख्य अवधारणा: विभाजक रेखा प्रत्येक चरण में 90° दक्षिणावर्त घूमती है, वृत्तों की संख्या 1 घटती है (5→4→3→2→1) और त्रिभुजों की संख्या 1 बढ़ती है (1→2→3→4→5)।\nचरण-दर-चरण हल: चार बार 90° घूमने के बाद पाँचवीं आकृति में रेखा पुनः क्षैतिज हो जाती है, ऊपर बाईं ओर 1 वृत्त तथा नीचे 5 त्रिभुज होते हैं।\nविकल्प जाँच: विकल्प (A) में ऊपर बाईं ओर 1 वृत्त और नीचे 5 त्रिभुज हैं, जो बिल्कुल सही है; विकल्प (B) में वृत्त दाईं ओर है और (C)-(D) में केवल 4 त्रिभुज हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q019.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q020",
+      "question_no": 20,
+      "section_code": "A",
+      "chapter_slug": "figure-series",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित आकृति श्रृंखला में, दिए गए विकल्पों में से उस आकृति का चयन कीजिए जिसे प्रश्नवाचक चिन्ह (?) के स्थान पर रखा जा सकता है।",
+        "options": [
+          "विकल्प A (आकृति देखें)",
+          "विकल्प B (आकृति देखें)",
+          "विकल्प C (आकृति देखें)",
+          "विकल्प D (आकृति देखें)"
+        ],
+        "explanation": "मुख्य अवधारणा: कोनों के 4 अक्षर और मध्य पंक्ति के 3 अक्षर एक निश्चित चक्रीय नियम से स्थानांतरित होते हैं और 4 चरणों के बाद मूल आकृति लौटती है।\nचरण-दर-चरण हल: आकृति 1 (ऊपर E, S; मध्य F P T; नीचे V, U) से 4 चरणों के बाद वही व्यवस्था पुनः प्राप्त होती है।\nविकल्प जाँच: विकल्प (D) में ऊपर E S, मध्य F P T और नीचे V U है, जो सटीक उत्तर है; अन्य विकल्पों में अक्षर क्रम भिन्न है।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": "ssc-gd-2026-05-25-shift-2/ssc-gd-2026-05-25-shift-2-q020.webp",
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q021",
+      "question_no": 21,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "टिप्पाणी नृत्य करने वाली महिलाओं द्वारा पहना जाने वाला पारंपरिक परिधान क्या है?",
+        "options": [
+          "भारी गहनों के साथ साड़ी",
+          "आभूषणों के साथ चनिया चोली (पारंपरिक स्कर्ट और ब्लाउज)",
+          "सादी सूती पोशाक",
+          "पैंट और शर्ट"
+        ],
+        "explanation": "मुख्य अवधारणा: टिप्पाणी गुजरात (सौराष्ट्र के चोरवाड़ क्षेत्र) का एक प्रसिद्ध लोकनृत्य है।\nचरण-दर-चरण हल: टिप्पाणी नृत्य करने वाली महिलाएँ पारंपरिक गुजराती परिधान—आभूषणों के साथ चनिया चोली (स्कर्ट और ब्लाउज)—पहनकर लकड़ी की छड़ी (टिप्पाणी) से फर्श पीटते हुए नृत्य करती हैं।\nविकल्प जाँच: विकल्प (B) सही उत्तर है; अन्य विकल्प इस लोकनृत्य की पारंपरिक वेशभूषा नहीं हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q022",
+      "question_no": 22,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "दक्कन का पठार किस प्रकार की मिट्टी से समृद्ध है?",
+        "options": [
+          "जलोढ़",
+          "काली",
+          "लाल",
+          "लैटेराइट"
+        ],
+        "explanation": "मुख्य अवधारणा: दक्कन ट्रैप का निर्माण बेसाल्टिक लावा के अपक्षय से हुआ है, जिससे काली (रेगुर) मिट्टी बनती है।\nचरण-दर-चरण हल: दक्कन का पठार (महाराष्ट्र, मध्य प्रदेश, गुजरात आदि) काली मिट्टी से समृद्ध है, जो कपास की खेती के लिए सर्वोत्तम मानी जाती है।\nविकल्प जाँच: विकल्प (B) काली सही है; जलोढ़ मिट्टी उत्तरी मैदानों में प्रमुख है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q023",
+      "question_no": 23,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "भारतीय न्याय संहिता, 2023 (BNS) ने किस प्रकार की न्याय प्रणाली पर ध्यान केंद्रित किया है?",
+        "options": [
+          "औपनिवेशिक दंड संहिता",
+          "जूरी-आधारित परीक्षण",
+          "अभियुक्त-उन्मुख उदारता",
+          "पीड़ित-केंद्रित और पुनर्स्थापनात्मक न्याय"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय न्याय संहिता, 2023 (BNS) ने 1860 की भारतीय दंड संहिता (IPC) का स्थान लिया और दंड से न्याय की ओर बदलाव किया।\nचरण-दर-चरण हल: BNS का मुख्य उद्देश्य औपनिवेशिक दंडात्मक दृष्टिकोण के स्थान पर पीड़ित-केंद्रित (victim-centric) और पुनर्स्थापनात्मक न्याय (restorative justice, जैसे सामुदायिक सेवा) को बढ़ावा देना है।\nविकल्प जाँच: विकल्प (D) सही है; औपनिवेशिक दंड संहिता को समाप्त किया गया है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q024",
+      "question_no": 24,
+      "section_code": "B",
+      "chapter_slug": "medieval-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "मनसबदारी व्यवस्था में, मनसबदार द्वारा रखे जाने वाले घुड़सवार सैनिकों को किस शब्द से संदर्भित किया जाता था?",
+        "options": [
+          "जात",
+          "सवार",
+          "ज़मींदार",
+          "जागीर"
+        ],
+        "explanation": "मुख्य अवधारणा: मुगल सम्राट अकबर द्वारा शुरू की गई मनसबदारी प्रणाली में दो पद-सूचक थे—'जात' और 'सवार'।\nचरण-दर-चरण हल: 'जात' मनसबदार के व्यक्तिगत पद और वेतन को दर्शाता था, जबकि 'सवार' उसके द्वारा रखे जाने वाले घुड़सवार सैनिकों की संख्या को दर्शाता था।\nविकल्प जाँच: विकल्प (B) सवार सही है; जागीर भूमि राजस्व अनुदान और ज़मींदार स्थानीय भू-मध्यस्थ थे।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q025",
+      "question_no": 25,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "अप्रैल 2025 में, केरल के 50वें मुख्य सचिव के रूप में किसे नियुक्त किया गया है?",
+        "options": [
+          "ए. जयतिलक",
+          "शैलेश सी. मेहता",
+          "एस. महेंद्र देव",
+          "सुदर्शन वेणु"
+        ],
+        "explanation": "मुख्य अवधारणा: अप्रैल 2025 की प्रमुख राज्य प्रशासनिक नियुक्तियाँ।\nचरण-दर-चरण हल: वरिष्ठ आईएएस अधिकारी डॉ. ए. जयतिलक (A. Jayathilak) को अप्रैल 2025 में केरल का 50वाँ मुख्य सचिव नियुक्त किया गया।\nविकल्प जाँच: विकल्प (A) ए. जयतिलक सही है; अन्य विकल्प भिन्न क्षेत्रों से जुड़े व्यक्तित्व हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q026",
+      "question_no": 26,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "मई 2025 में, उत्तरी सेना कमान के कमांडर-इन-चीफ के रूप में किसे नियुक्त किया गया है?",
+        "options": [
+          "लेफ्टिनेंट जनरल धीरज सेठ",
+          "लेफ्टिनेंट जनरल प्रतीक शर्मा",
+          "लेफ्टिनेंट जनरल अनिंद्य सेनगुप्ता",
+          "लेफ्टिनेंट जनरल राम चंद्र तिवारी"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय थल सेना के प्रमुख कमानों में मई 2025 की शीर्ष नियुक्तियाँ।\nचरण-दर-चरण हल: लेफ्टिनेंट जनरल प्रतीक शर्मा ने मई 2025 में भारतीय सेना की उत्तरी कमान (Northern Command, उधमपुर) के जनरल ऑफिसर कमांडिंग-इन-चीफ (GOC-in-C) का पदभार संभाला।\nविकल्प जाँच: विकल्प (B) लेफ्टिनेंट जनरल प्रतीक शर्मा सही है; अन्य अधिकारी अन्य सेना कमानों से जुड़े हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q027",
+      "question_no": 27,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "भारतीय संविधान के निम्नलिखित में से किस संशोधन अधिनियम ने भारत द्वारा कुछ क्षेत्रों के अधिग्रहण और कुछ अन्य क्षेत्रों को बांग्लादेश को हस्तांतरित करने को प्रभावी किया था?",
+        "options": [
+          "91वां संशोधन अधिनियम, 2003",
+          "97वां संशोधन अधिनियम, 2011",
+          "100वां संशोधन अधिनियम, 2015",
+          "96वां संशोधन अधिनियम, 2011"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत-बांग्लादेश भूमि सीमा समझौता (LBA) 100वें संविधान संशोधन द्वारा लागू किया गया।\nचरण-दर-चरण हल: 100वें संविधान संशोधन अधिनियम, 2015 ने भारत और बांग्लादेश के बीच परिक्षेत्रों (enclaves) के आदान-प्रदान एवं सीमा समायोजन को संवैधानिक मान्यता दी।\nविकल्प जाँच: विकल्प (C) 100वां संशोधन अधिनियम, 2015 सही है; 91वां मंत्रिपरिषद आकार, 96वां उड़िया से ओड़िया नाम और 97वां सहकारी समितियों से संबंधित है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q028",
+      "question_no": 28,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "भारत में, राज्य सभा को ______ में लोक सभा के समान शक्तियां प्राप्त हैं।",
+        "options": [
+          "धन विधेयक",
+          "संविधान संशोधन विधेयक",
+          "अविश्वास प्रस्ताव",
+          "राष्ट्रपति का निर्वाचन"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय संसद में संविधान संशोधन विधेयक (अनुच्छेद 368) पर राज्य सभा और लोक सभा को पूर्णतः समान शक्तियाँ प्राप्त हैं।\nचरण-दर-चरण हल: संविधान संशोधन विधेयक को दोनों सदनों द्वारा अलग-अलग विशेष बहुमत से पारित किया जाना अनिवार्य है (संयुक्त बैठक का प्रावधान नहीं)।\nविकल्प जाँच: विकल्प (B) संविधान संशोधन विधेयक सही है; धन विधेयक और अविश्वास प्रस्ताव केवल लोक सभा के विशेषाधिकार हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q029",
+      "question_no": 29,
+      "section_code": "B",
+      "chapter_slug": "environment-and-ecology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन झारखंड का पहला रामसर स्थल है?",
+        "options": [
+          "उधवा झील",
+          "खेचियोपलरी आर्द्रभूमि",
+          "सक्करकोट्टई पक्षी अभयारण्य",
+          "थेर्थगल पक्षी अभयारण्य"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत के नए नामित रामसर स्थल (2025) और उनके संबंधित राज्य।\nचरण-दर-चरण हल: झारखंड के साहिबगंज जिले में स्थित उधवा झील पक्षी अभयारण्य को झारखंड का पहला रामसर स्थल घोषित किया गया।\nविकल्प जाँच: विकल्प (A) उधवा झील सही है; खेचियोपलरी सिक्किम का पहला रामसर स्थल है, जबकि सक्करकोट्टई और थेर्थगल तमिलनाडु में स्थित हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q030",
+      "question_no": 30,
+      "section_code": "B",
+      "chapter_slug": "science-and-technology",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "1980 के दशक में भारतीय उपग्रह प्रक्षेपण में प्रयुक्त स्वदेशी प्रक्षेपण यान ______ था।",
+        "options": [
+          "एस.एल.वी.-3",
+          "पी.एस.एल.वी.",
+          "ए.एस.एल.वी.",
+          "जी.एस.एल.वी."
+        ],
+        "explanation": "मुख्य अवधारणा: भारत का प्रथम स्वदेशी उपग्रह प्रक्षेपण यान SLV-3 था।\nचरण-दर-चरण हल: 18 जुलाई 1980 को एस.एल.वी.-3 (SLV-3) ने रोहिणी उपग्रह (RS-1) को सफलतापूर्वक कक्षा में स्थापित किया, जिससे भारत अंतरिक्ष-सक्षम देशों के समूह में शामिल हुआ।\nविकल्प जाँच: विकल्प (A) एस.एल.वी.-3 सही है; PSLV का सफल प्रक्षेपण 1990 के दशक में और GSLV का 2001 में हुआ।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q031",
+      "question_no": 31,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "फरवरी 2025 में किस संस्थान के शोधकर्ताओं ने जल-विकर्षक, चालकीय टेक्सटाइल विकसित किया?",
+        "options": [
+          "आई.आई.टी. दिल्ली",
+          "आई.आई.टी. मद्रास",
+          "आई.आई.टी. खड़गपुर",
+          "आई.आई.टी. गुवाहाटी"
+        ],
+        "explanation": "मुख्य अवधारणा: फरवरी 2025 की भारतीय विज्ञान एवं प्रौद्योगिकी नवाचार समसामयिकी।\nचरण-दर-चरण हल: फरवरी 2025 में आई.आई.टी. गुवाहाटी के शोधकर्ताओं ने जल-विकर्षक (water-repellent) और विद्युत चालकीय (conductive) स्मार्ट टेक्सटाइल विकसित किया।\nविकल्प जाँच: विकल्प (D) आई.आई.टी. गुवाहाटी सही उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q032",
+      "question_no": 32,
+      "section_code": "B",
+      "chapter_slug": "indian-geography",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "मध्य प्रदेश में मझगवां खदान ______ के लिए प्रसिद्ध है।",
+        "options": [
+          "हीरा",
+          "लिथियम",
+          "कोबाल्ट",
+          "चाँदी"
+        ],
+        "explanation": "मुख्य अवधारणा: मध्य प्रदेश का पन्ना जिला भारत में हीरा उत्पादन का प्रमुख केंद्र है।\nचरण-दर-चरण हल: पन्ना (मध्य प्रदेश) स्थित मझगवां खदान (Majhgawan mine) भारत की प्रमुख यांत्रिक हीरा खदान है, जिसका संचालन NMDC द्वारा किया जाता है।\nविकल्प जाँच: विकल्प (A) हीरा सही है; लिथियम, कोबाल्ट और चाँदी इस खदान के मुख्य खनिज नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q033",
+      "question_no": 33,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "भारतीय ग्रां प्री का इतिहास ______ से शुरू हुआ, जब कोलकाता में भारतीय ग्रां प्री की मेजबानी की योजना थी।",
+        "options": [
+          "1997",
+          "1994",
+          "1991",
+          "1981"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत में फॉर्मूला वन (Indian Grand Prix) के प्रारंभिक प्रस्ताव का इतिहास।\nचरण-दर-चरण हल: भारतीय ग्रां प्री का इतिहास 1997 से शुरू माना जाता है, जब पहली बार कोलकाता में भारतीय ग्रां प्री की मेजबानी की योजना बनाई गई थी (बाद में 2011 में बुद्ध इंटरनेशनल सर्किट, ग्रेटर नोएडा में पहला आयोजन हुआ)।\nविकल्प जाँच: विकल्प (A) 1997 सही उत्तर है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q034",
+      "question_no": 34,
+      "section_code": "B",
+      "chapter_slug": "static-gk-and-books",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "मरकोसुर निम्नलिखित में से किस महाद्वीप से संबंधित एक व्यापारिक समूह है?",
+        "options": [
+          "एशिया",
+          "यूरोप",
+          "अफ्रीका",
+          "दक्षिण अमेरिका"
+        ],
+        "explanation": "मुख्य अवधारणा: मरकोसुर (MERCOSUR - Southern Common Market) एक क्षेत्रीय आर्थिक एवं व्यापारिक समूह है।\nचरण-दर-चरण हल: 1991 में असुनसियन की संधि द्वारा स्थापित मरकोसुर दक्षिण अमेरिका के प्रमुख देशों (ब्राजील, अर्जेंटीना, पैराग्वे, उरुग्वे आदि) का व्यापारिक समूह है।\nविकल्प जाँच: विकल्प (D) दक्षिण अमेरिका सही है; एशिया, यूरोप और अफ्रीका इसके महाद्वीप नहीं हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q035",
+      "question_no": 35,
+      "section_code": "B",
+      "chapter_slug": "sports",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा शब्द सामान्यतः जिम्नास्टिक से संबंधित है?",
+        "options": [
+          "पावर टम्बलिंग",
+          "पेन होल्ड ग्रिप",
+          "साइड स्पिन ड्राइव",
+          "पॉपिंग क्रीज"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रमुख खेलों से जुड़ी विशिष्ट शब्दावली।\nचरण-दर-चरण हल: 'पावर टम्बलिंग' (Power Tumbling) जिम्नास्टिक की एक कलाबाजी विधा है।\nविकल्प जाँच: विकल्प (A) सही है; पेन होल्ड ग्रिप व साइड स्पिन ड्राइव टेबल टेनिस से तथा पॉपिंग क्रीज क्रिकेट से संबंधित है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q036",
+      "question_no": 36,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "विट्ठलस्वामी मंदिर ______ में स्थित है।",
+        "options": [
+          "पुरी",
+          "हम्पी",
+          "दिसपुर",
+          "ग्वालियर"
+        ],
+        "explanation": "मुख्य अवधारणा: विजयनगर साम्राज्य की स्थापत्य कला और यूनेस्को विश्व धरोहर स्थल।\nचरण-दर-चरण हल: प्रसिद्ध विट्ठलस्वामी (विजया विट्ठला) मंदिर कर्नाटक के हम्पी में स्थित है, जो अपने पत्थर के रथ और संगीतमय स्तंभों के लिए विख्यात है।\nविकल्प जाँच: विकल्प (B) हम्पी सही है; पुरी जगन्नाथ मंदिर के लिए प्रसिद्ध है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q037",
+      "question_no": 37,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "'सूफियाना कलाम', शास्त्रीय संगीत शैली जो अपने स्वयं के रागों का उपयोग करती है जिसे मक़ाम के रूप में जाना जाता है, ______ से संबंधित है।",
+        "options": [
+          "कश्मीर",
+          "केरल",
+          "तेलंगाना",
+          "पश्चिम बंगाल"
+        ],
+        "explanation": "मुख्य अवधारणा: भारत की क्षेत्रीय शास्त्रीय एवं सूफी संगीत परंपराएँ।\nचरण-दर-चरण हल: 'सूफियाना कलाम' (सूफियाना मौसीकी) कश्मीर का पारंपरिक शास्त्रीय संगीत है, जिसमें संतूर और साज-ए-कश्मीर जैसे वाद्यों के साथ 'मुकाम' (मकाम) नामक रागों का प्रयोग होता है।\nविकल्प जाँच: विकल्प (A) कश्मीर सही है; केरल, तेलंगाना और पश्चिम बंगाल इस शैली से संबंधित नहीं हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q038",
+      "question_no": 38,
+      "section_code": "B",
+      "chapter_slug": "modern-indian-history",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "'लोकनायक' के नाम से लोकप्रिय कौन हैं जो \"संपूर्ण क्रांति\" की अवधारणा के लेखक थे?",
+        "options": [
+          "मोरारजी देसाई",
+          "राजेंद्र प्रसाद",
+          "लाल बहादुर शास्त्री",
+          "जयप्रकाश नारायण"
+        ],
+        "explanation": "मुख्य अवधारणा: भारतीय स्वतंत्रता एवं समकालीन राजनीतिक इतिहास के प्रमुख उपनाम और आंदोलन।\nचरण-दर-चरण हल: जयप्रकाश नारायण को 'लोकनायक' के नाम से जाना जाता है; उन्होंने 1974 में बिहार आंदोलन के दौरान 'संपूर्ण क्रांति' (Total Revolution) का आह्वान किया था।\nविकल्प जाँच: विकल्प (D) जयप्रकाश नारायण सही है; राजेंद्र प्रसाद को 'देशरत्न' कहा जाता है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q039",
+      "question_no": 39,
+      "section_code": "B",
+      "chapter_slug": "indian-polity-and-constitution",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "भारत की नगर-प्रणालियों का वार्षिक सर्वेक्षण (ए.एस.आई.सी.एस.) निम्नलिखित में से किसके द्वारा प्रकाशित किया गया था?",
+        "options": [
+          "नागरिकता और लोकतंत्र के लिए जनाग्रह केंद्र",
+          "नीति आयोग",
+          "सामाजिक विकास परिषद",
+          "सामाजिक न्याय एवं अधिकारिता मंत्रालय"
+        ],
+        "explanation": "मुख्य अवधारणा: शहरी शासन सुधार पर प्रकाशित प्रमुख भारतीय रिपोर्टें।\nचरण-दर-चरण हल: भारत की नगर-प्रणालियों का वार्षिक सर्वेक्षण (Annual Survey of India's City-Systems - ASICS) बेंगलुरु स्थित गैर-लाभकारी संस्था 'नागरिकता और लोकतंत्र के लिए जनाग्रह केंद्र' (Janaagraha Centre for Citizenship and Democracy) द्वारा प्रकाशित किया जाता है।\nविकल्प जाँच: विकल्प (A) सही उत्तर है; नीति आयोग या मंत्रालय इसे प्रकाशित नहीं करते।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q040",
+      "question_no": 40,
+      "section_code": "B",
+      "chapter_slug": "art-culture-and-festivals",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन सा देश ग्लोबल बिजनेस कॉम्प्लेक्सिटी इंडेक्स 2025 में 79वें स्थान पर है?",
+        "options": [
+          "केमन द्वीपसमूह",
+          "नीदरलैंड",
+          "नॉर्वे",
+          "मॉरीशस"
+        ],
+        "explanation": "मुख्य अवधारणा: TMF ग्रुप द्वारा जारी ग्लोबल बिजनेस कॉम्प्लेक्सिटी इंडेक्स (GBCI) 2025 में 79 देशों/अधिकार क्षेत्रों की रैंकिंग की गई है (79वाँ स्थान सबसे सरल व्यापारिक परिवेश दर्शाता है)।\nचरण-दर-चरण हल: GBCI 2025 में केमन द्वीपसमूह (Cayman Islands) 79वें (सबसे कम जटिल) स्थान पर रहा।\nविकल्प जाँच: विकल्प (A) केमन द्वीपसमूह सही उत्तर है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q041",
+      "question_no": 41,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "61 + 84 − 49 + (29 + 19) × 2 − 83 = ?",
+        "options": [
+          "110",
+          "112",
+          "114",
+          "109"
+        ],
+        "explanation": "मुख्य अवधारणा: BODMAS नियम से पहले कोष्ठक और गुणा, फिर जोड़-घटाव हल करें।\nचरण-दर-चरण हल: (29 + 19) = 48; 48 × 2 = 96। अब 61 + 84 − 49 + 96 − 83 = 145 − 49 + 96 − 83 = 96 + 96 − 83 = 192 − 83 = 109।\nविकल्प जाँच: विकल्प (D) 109 सटीक है; अन्य विकल्प गलत हैं।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q042",
+      "question_no": 42,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "71 + 27 − 34 + (18 × 1) + 39 ÷ 3 + 21 = ?",
+        "options": [
+          "112",
+          "125",
+          "127",
+          "116"
+        ],
+        "explanation": "मुख्य अवधारणा: BODMAS नियम के अनुसार कोष्ठक और भाग पहले हल करें।\nचरण-दर-चरण हल: 18 × 1 = 18 तथा 39 ÷ 3 = 13। अब 71 + 27 − 34 + 18 + 13 + 21 = 98 − 34 + 52 = 64 + 52 = 116।\nविकल्प जाँच: विकल्प (D) 116 सही उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q043",
+      "question_no": 43,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक ठेकेदार ने पाया कि 8 पुरुष एक काम को 12 दिनों में पूरा कर सकते हैं, जबकि 12 महिलाएँ उसी काम को 18 दिनों में पूरा कर सकती हैं। यदि 4 पुरुष और 6 महिलाएँ मिलकर काम करें, तो उन्हें काम पूरा करने में कितने दिन लगेंगे?",
+        "options": [
+          "12.5 दिन",
+          "15.5 दिन",
+          "13.5 दिन",
+          "14.4 दिन"
+        ],
+        "explanation": "मुख्य अवधारणा: कुल कार्य को पुरुषों और महिलाओं की दक्षता के अनुपात में बदलकर संयुक्त समय निकालें।\nचरण-दर-चरण हल: 8M × 12 = 12W × 18 ⇒ 96M = 216W ⇒ 4M = 9W। कुल कार्य = 216W। अब 4M + 6W = 9W + 6W = 15W। अभीष्ट दिन = 216 / 15 = 14.4 दिन।\nविकल्प जाँच: विकल्प (D) 14.4 दिन सटीक है।"
+      },
+      "correct_index": 3,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q044",
+      "question_no": 44,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "3 1/3 + 33 1/15 + 333 1/35 + ...... + 33333 1/99 = ?",
+        "options": [
+          "37035 6/11",
+          "37035 5/11",
+          "37036 5/11",
+          "37034 6/11"
+        ],
+        "explanation": "मुख्य अवधारणा: पूर्णांक भाग और भिन्नात्मक टेलिस्कोपिंग श्रेणी को अलग-अलग जोड़ें।\nचरण-दर-चरण हल: पूर्णांक योग = 3 + 33 + 333 + 3333 + 33333 = 37035। भिन्न योग = 1/(1×3) + 1/(3×5) + 1/(5×7) + 1/(7×9) + 1/(9×11) = (1/2)(1 − 1/11) = (1/2)(10/11) = 5/11। कुल योग = 37035 5/11।\nविकल्प जाँच: विकल्प (B) 37035 5/11 सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q045",
+      "question_no": 45,
+      "section_code": "C",
+      "chapter_slug": "simplification",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "0.6 × 0.2 + 0.85 − 0.75 = ?",
+        "options": [
+          "0.22",
+          "0.20",
+          "0.25",
+          "0.23"
+        ],
+        "explanation": "मुख्य अवधारणा: दशमलव संक्रियाओं में पहले गुणा, फिर जोड़-घटाव करें।\nचरण-दर-चरण हल: 0.6 × 0.2 = 0.12 तथा 0.85 − 0.75 = 0.10। योग = 0.12 + 0.10 = 0.22।\nविकल्प जाँच: विकल्प (A) 0.22 सटीक मान है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q046",
+      "question_no": 46,
+      "section_code": "C",
+      "chapter_slug": "algebra",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "50³ − 20³ − 3 × 50 × 20 × 30 = ?",
+        "options": [
+          "30000",
+          "27000",
+          "21000",
+          "25000"
+        ],
+        "explanation": "मुख्य अवधारणा: बीजगणितीय सर्वसमिका a³ − b³ − 3ab(a − b) = (a − b)³।\nचरण-दर-चरण हल: यहाँ a = 50, b = 20 और (a − b) = 30 है। अतः मान = (50 − 20)³ = 30³ = 27000।\nविकल्प जाँच: विकल्प (B) 27000 सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q047",
+      "question_no": 47,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक वर्ग का परिमाप 28 से.मी. है। उस वर्ग का विकर्ण (से.मी. में) कितना है?",
+        "options": [
+          "5√2",
+          "7√2",
+          "4√2",
+          "7√3"
+        ],
+        "explanation": "मुख्य अवधारणा: वर्ग की भुजा a = परिमाप / 4 तथा विकर्ण = a√2।\nचरण-दर-चरण हल: भुजा a = 28 / 4 = 7 से.मी.। अतः विकर्ण = 7√2 से.मी.।\nविकल्प जाँच: विकल्प (B) 7√2 सही है; 7√3 घन का विकर्ण होता है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q048",
+      "question_no": 48,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक वर्ग का परिमाप 24 से.मी. है। उस वर्ग का विकर्ण (से.मी. में) कितना है?",
+        "options": [
+          "5√2",
+          "4√2",
+          "6√2",
+          "7√2"
+        ],
+        "explanation": "मुख्य अवधारणा: वर्ग की भुजा = परिमाप / 4 तथा विकर्ण = भुजा × √2।\nचरण-दर-चरण हल: भुजा = 24 / 4 = 6 से.मी. ⇒ विकर्ण = 6√2 से.मी.।\nविकल्प जाँच: विकल्प (C) 6√2 सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q049",
+      "question_no": 49,
+      "section_code": "C",
+      "chapter_slug": "number-system",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "1 + 3 + 5 + 7 + ...... + 295 = ?",
+        "options": [
+          "21609",
+          "21704",
+          "22609",
+          "21904"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रथम n विषम प्राकृतिक संख्याओं का योग = n² होता है, जहाँ n = (अंतिम पद + 1) / 2।\nचरण-दर-चरण हल: n = (295 + 1) / 2 = 148। योग = 148² = (150 − 2)² = 22500 − 600 + 4 = 21904।\nविकल्प जाँच: विकल्प (D) 21904 सटीक उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q050",
+      "question_no": 50,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "14 अध्यापकों की औसत आयु 45 वर्ष है। एक और अध्यापक को शामिल किया जाता है तथा औसत 2 वर्ष से बढ़ जाती है। नए अध्यापक की आयु (वर्ष में) क्या है?",
+        "options": [
+          "75",
+          "60",
+          "69",
+          "84"
+        ],
+        "explanation": "मुख्य अवधारणा: नए सदस्य का मान = पुराना औसत + (नई कुल संख्या × औसत में वृद्धि)।\nचरण-दर-चरण हल: नए अध्यापक की आयु = 45 + (15 × 2) = 45 + 30 = 75 वर्ष। (जाँच: 15 × 47 − 14 × 45 = 705 − 630 = 75)।\nविकल्प जाँच: विकल्प (A) 75 सटीक है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q051",
+      "question_no": 51,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "15 लड़कों द्वारा प्राप्त औसत अंक 55 है (प्रत्येक लड़के द्वारा प्राप्त अंकों का मान भिन्न है)। यदि प्राप्त किए गए अधिकतम अंक तथा न्यूनतम अंक को हटा दिया जाए, तो औसत 1 से घट जाती है। प्राप्त किए गए अधिकतम तथा न्यूनतम अंकों का औसत क्या है?",
+        "options": [
+          "63.5",
+          "64.5",
+          "61.5",
+          "67"
+        ],
+        "explanation": "मुख्य अवधारणा: हटाए गए दो मानों का योग = प्रारंभिक कुल योग − शेष कुल योग।\nचरण-दर-चरण हल: 15 लड़कों का कुल योग = 15 × 55 = 825। शेष 13 लड़कों का कुल योग = 13 × 54 = 702। अधिकतम + न्यूनतम = 825 − 702 = 123। इनका औसत = 123 / 2 = 61.5।\nविकल्प जाँच: विकल्प (C) 61.5 सही उत्तर है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q052",
+      "question_no": 52,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "दो संख्याएँ 3 : 5 के अनुपात में हैं। यदि उन संख्याओं का महत्तम समापवर्तक 18 है, तो उन संख्याओं का योग ______ होगा।",
+        "options": [
+          "144",
+          "162",
+          "126",
+          "108"
+        ],
+        "explanation": "मुख्य अवधारणा: यदि संख्याएँ a : b अनुपात में हों और म.स. (HCF) = h हो, तो संख्याएँ ah तथा bh और उनका योग h(a + b) होता है।\nचरण-दर-चरण हल: संख्याओं का योग = 18 × (3 + 5) = 18 × 8 = 144।\nविकल्प जाँच: विकल्प (A) 144 सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q053",
+      "question_no": 53,
+      "section_code": "C",
+      "chapter_slug": "lcm-and-hcf",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "छह घंटियाँ एक साथ बजना शुरू करती हैं एवं वह क्रमशः 5, 10, 15, 20, 25 तथा 30 सेकंड के अंतराल पर बजती हैं। 20 मिनट में वे कितनी बार एक साथ बजेंगी? (शुरुआत में एक साथ बजने को मिलाकर)",
+        "options": [
+          "5",
+          "4",
+          "6",
+          "7"
+        ],
+        "explanation": "मुख्य अवधारणा: घंटियाँ अपने अंतरालों के ल.स. (LCM) पर एक साथ बजती हैं; शुरुआत को मिलाकर कुल बार = (कुल समय / LCM) + 1।\nचरण-दर-चरण हल: LCM(5, 10, 15, 20, 25, 30) = 300 सेकंड = 5 मिनट। 20 मिनट में एक साथ बजने की संख्या = (20 / 5) + 1 = 4 + 1 = 5 बार।\nविकल्प जाँच: विकल्प (A) 5 सही उत्तर है; 4 में प्रारंभिक बार शामिल नहीं है।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q054",
+      "question_no": 54,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "किसी वस्तु पर कमाए गए लाभ के मान का वस्तु के विक्रय मूल्य से अनुपात 3 : 8 है। लाभ प्रतिशत क्या है?",
+        "options": [
+          "60 प्रतिशत",
+          "40 प्रतिशत",
+          "50 प्रतिशत",
+          "30 प्रतिशत"
+        ],
+        "explanation": "मुख्य अवधारणा: क्रय मूल्य (CP) = विक्रय मूल्य (SP) − लाभ, तथा लाभ% = (लाभ / CP) × 100।\nचरण-दर-चरण हल: मान लें लाभ = 3 और SP = 8 ⇒ CP = 8 − 3 = 5। लाभ% = (3 / 5) × 100 = 60%।\nविकल्प जाँच: विकल्प (A) 60 प्रतिशत सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q055",
+      "question_no": 55,
+      "section_code": "C",
+      "chapter_slug": "percentage",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक व्यक्ति अपनी धनराशि का 30 प्रतिशत खर्च करता है। बची हुई धनराशि का 60 प्रतिशत वह बैंक में जमा कर देता है। यदि अब उसके पास 2100 रुपये बचे हैं, तो शुरू में उसके पास कितनी धनराशि थी?",
+        "options": [
+          "8700 रुपये",
+          "8100 रुपये",
+          "7500 रुपये",
+          "6400 रुपये"
+        ],
+        "explanation": "मुख्य अवधारणा: क्रमिक प्रतिशत कटौती में अंतिम शेष = प्रारंभिक राशि × (1 − r₁/100) × (1 − r₂/100)।\nचरण-दर-चरण हल: 30% खर्च के बाद शेष = 70%। शेष का 60% जमा करने पर बचा भाग = 70% × 40% = 28%। दिया है 28% = 2100 ⇒ प्रारंभिक राशि = (2100 × 100) / 28 = 7500 रुपये।\nविकल्प जाँच: विकल्प (C) 7500 रुपये सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q056",
+      "question_no": 56,
+      "section_code": "C",
+      "chapter_slug": "profit-and-loss",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "15 वस्तुओं का क्रय मूल्य 197 रुपये है। 12 वस्तुओं का विक्रय मूल्य 197 रुपये है। 1 वस्तु पर हुए लाभ/हानि के मान का 1 वस्तु के विक्रय मूल्य से अनुपात क्या है? (सभी वस्तुओं का क्रय मूल्य समान है। सभी वस्तुओं का विक्रय मूल्य समान है।)",
+        "options": [
+          "3 : 2",
+          "2 : 3",
+          "1 : 5",
+          "5 : 1"
+        ],
+        "explanation": "मुख्य अवधारणा: जब 15 × CP = 12 × SP हो, तो CP : SP = 12 : 15 = 4 : 5 होता है।\nचरण-दर-चरण हल: CP = 4 और SP = 5 मानने पर 1 वस्तु पर लाभ = 5 − 4 = 1 इकाई। अतः लाभ : SP = 1 : 5।\nविकल्प जाँच: विकल्प (C) 1 : 5 सही है; विकल्प (D) 5 : 1 इसका उल्टा है।"
+      },
+      "correct_index": 2,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q057",
+      "question_no": 57,
+      "section_code": "C",
+      "chapter_slug": "time-and-work",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "A अकेला एक कार्य को 10 दिनों में कर सकता है। B अकेला उसी कार्य को 20 दिनों में कर सकता है। C अकेला उसी कार्य को 40 दिनों में कर सकता है। उन्होंने एक साथ कार्य शुरू किया। A तथा B दोनों ने 4 दिनों पश्चात कार्य छोड़ दिया। C शेष कार्य को कितने दिनों में पूरा कर सकता है?",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "explanation": "मुख्य अवधारणा: LCM विधि से कुल कार्य और दैनिक क्षमताएँ निकालें।\nचरण-दर-चरण हल: कुल कार्य = LCM(10, 20, 40) = 40 इकाई। क्षमताएँ: A = 4, B = 2, C = 1। पहले 4 दिनों में तीनों का कार्य = 4 × (4 + 2 + 1) = 28 इकाई। शेष कार्य = 40 − 28 = 12 इकाई। C द्वारा शेष कार्य का समय = 12 / 1 = 12 दिन।\nविकल्प जाँच: विकल्प (D) 12 सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q058",
+      "question_no": 58,
+      "section_code": "C",
+      "chapter_slug": "time-speed-and-distance",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "R, A से B तक यात्रा करता है। P, B से A तक यात्रा करता है। A तथा B के बीच की दूरी 540 कि.मी. है। R की गति 55 कि.मी./घंटा है। P की गति 35 कि.मी./घंटा है। वे एक ही समय पर यात्रा करना शुरू करते हैं। कितने घंटे बाद वे मिलेंगे?",
+        "options": [
+          "5",
+          "6",
+          "8",
+          "9"
+        ],
+        "explanation": "मुख्य अवधारणा: विपरीत दिशाओं में चलने पर सापेक्ष गति = दोनों गतियों का योग।\nचरण-दर-चरण हल: सापेक्ष गति = 55 + 35 = 90 कि.मी./घंटा। मिलने का समय = दूरी / सापेक्ष गति = 540 / 90 = 6 घंटे।\nविकल्प जाँच: विकल्प (B) 6 सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q059",
+      "question_no": 59,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "एक मिश्रधातु में A तथा B का अनुपात 14 : 11 है। 275 कि.ग्रा. मिश्रधातु में A की मात्रा कितनी होगी?",
+        "options": [
+          "132 कि.ग्रा.",
+          "121 कि.ग्रा.",
+          "165 कि.ग्रा.",
+          "154 कि.ग्रा."
+        ],
+        "explanation": "मुख्य अवधारणा: किसी घटक की मात्रा = कुल मात्रा × (घटक का अनुपात / अनुपातों का योग)।\nचरण-दर-चरण हल: अनुपातों का योग = 14 + 11 = 25। A की मात्रा = 275 × (14 / 25) = 11 × 14 = 154 कि.ग्रा.।\nविकल्प जाँच: विकल्प (D) 154 कि.ग्रा. सही है; 121 कि.ग्रा. B की मात्रा है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q060",
+      "question_no": 60,
+      "section_code": "C",
+      "chapter_slug": "ratio-and-proportion",
+      "part_d_variant": null,
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "P तथा Q की आय का अनुपात क्रमशः 4 : 9 है। P तथा Q के व्ययों का अनुपात क्रमशः 3 : 5 है। P की बचत उसकी आय का (1/6) है। क्रमशः P तथा Q की बचत का अनुपात क्या है?",
+        "options": [
+          "6 : 31",
+          "7 : 30",
+          "7 : 25",
+          "5 : 24"
+        ],
+        "explanation": "मुख्य अवधारणा: बचत = आय − व्यय; P की दी गई शर्त से आय और व्यय के अनुपात गुणांकों में संबंध स्थापित करें।\nचरण-दर-चरण हल: मान लें आय 4x, 9x और व्यय 3y, 5y हैं। P की बचत = (1/6)(4x) = 2x/3 ⇒ P का व्यय = 4x − 2x/3 = 10x/3 = 3y ⇒ y = 10x/9। तब Q की बचत = 9x − 5y = 9x − 50x/9 = 31x/9। अनुपात P : Q = (2x/3) : (31x/9) = 6 : 31।\nविकल्प जाँच: विकल्प (A) 6 : 31 सटीक है।"
+      },
+      "correct_index": 0,
+      "difficulty": "hard",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q061",
+      "question_no": 61,
+      "section_code": "D",
+      "chapter_slug": "vartani-shuddhi",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "नीचे दिए गए विकल्पों में से शुद्ध शब्द कौन-सा है?",
+        "options": [
+          "आशीर्वाद",
+          "आशिर्वाद",
+          "आशीरवाद",
+          "आसिरवाद"
+        ],
+        "explanation": "मुख्य अवधारणा: 'आशीः + वाद' (विसर्ग संधि) से शुद्ध वर्तनी 'आशीर्वाद' बनती है, जहाँ रेफ (र्) 'वा' के ऊपर लगता है।\nचरण-दर-चरण हल: 'आशीर्वाद' में दीर्घ 'शी' और 'वा' पर रेफ का प्रयोग शुद्ध है।\nविकल्प जाँच: विकल्प (A) आशीर्वाद शुद्ध है; आशिर्वाद, आशीरवाद और आसिरवाद अशुद्ध रूप हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q062",
+      "question_no": 62,
+      "section_code": "D",
+      "chapter_slug": "vartani-shuddhi",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्न में से किसी एक सही वर्तनी का चयन कीजिए।",
+        "options": [
+          "ज़हीन",
+          "जहीन",
+          "जाहिन",
+          "जाहिन्न"
+        ],
+        "explanation": "मुख्य अवधारणा: उर्दू-फारसी आगत शब्दों में नुक्ता (ज़) और दीर्घ मात्रा का सही प्रयोग वर्तनी शुद्धि निर्धारित करता है।\nचरण-दर-चरण हल: 'ज़हीन' (अर्थ: बुद्धिमान/तेज दिमाग वाला) की मानक वर्तनी नुक्ता युक्त 'ज़' तथा दीर्घ 'ई' के साथ होती है।\nविकल्प जाँच: विकल्प (A) ज़हीन सही उत्तर है; अन्य विकल्प अशुद्ध हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q063",
+      "question_no": 63,
+      "section_code": "D",
+      "chapter_slug": "vartani-shuddhi",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्न में से किसी एक सही वर्तनी का चयन कीजिए।",
+        "options": [
+          "प्रयाग",
+          "पर्याग",
+          "परयाग",
+          "प्रयग"
+        ],
+        "explanation": "मुख्य अवधारणा: 'प्र + याग' से बनने वाले तत्सम शब्द में पदेन 'र' का प्रयोग होता है।\nचरण-दर-चरण हल: 'प्रयाग' शुद्ध वर्तनी है।\nविकल्प जाँच: विकल्प (A) प्रयाग सही है; पर्याग, परयाग और प्रयग अशुद्ध रूप हैं।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q064",
+      "question_no": 64,
+      "section_code": "D",
+      "chapter_slug": "paribhashik-aur-prashasanik-shabdavali",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्नलिखित में से कौन-सा एक उपयुक्त पारिभाषिक शब्द 'प्रथम दृष्टया मामला' के लिए होगा?",
+        "options": [
+          "Strong case",
+          "Valid case",
+          "Trial case",
+          "Prima facie case"
+        ],
+        "explanation": "मुख्य अवधारणा: विधिक एवं प्रशासनिक पारिभाषिक शब्दावली में हिंदी-अंग्रेजी समकक्ष शब्द।\nचरण-दर-चरण हल: 'प्रथम दृष्टया मामला' का मानक विधिक अंग्रेजी पारिभाषिक शब्द 'Prima facie case' होता है।\nविकल्प जाँच: विकल्प (D) Prima facie case सही है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q065",
+      "question_no": 65,
+      "section_code": "D",
+      "chapter_slug": "vilom-shabd",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "'चोर' का विपरीतार्थक शब्द क्या होगा?",
+        "options": [
+          "साधु",
+          "मूढ़",
+          "वाचाल",
+          "कायर"
+        ],
+        "explanation": "मुख्य अवधारणा: हिंदी विलोम शब्द परंपरा में 'चोर' का मानक विलोम 'साधु' होता है।\nचरण-दर-चरण हल: 'चोर' (असाधु/चोरी करने वाला) का विपरीतार्थक 'साधु' (सज्जन/ईमानदार) है।\nविकल्प जाँच: विकल्प (A) साधु सही है; मूढ़ का ज्ञानी, वाचाल का मूक और कायर का वीर विलोम होता है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q066",
+      "question_no": 66,
+      "section_code": "D",
+      "chapter_slug": "paryayvachi-shabd",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "निम्न में से कौन-सा एक 'अग्नि' का पर्यायवाची शब्द है?",
+        "options": [
+          "ज्वाला",
+          "तम",
+          "वायु",
+          "वन"
+        ],
+        "explanation": "मुख्य अवधारणा: 'अग्नि' के प्रमुख पर्यायवाची—आग, अनल, पावक, दहन, ज्वाला, हुताशन।\nचरण-दर-चरण हल: दिए गए विकल्पों में 'ज्वाला' अग्नि का पर्यायवाची है।\nविकल्प जाँच: विकल्प (A) ज्वाला सही है; तम अंधकार, वायु हवा और वन जंगल का पर्यायवाची है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q067",
+      "question_no": 67,
+      "section_code": "D",
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "जिस सूची में गश्त का समय और स्थान लिखा जाता है, वह क्या कहलाती है?",
+        "options": [
+          "गश्त तालिका",
+          "चार्जशीट",
+          "ड्यूटी डायरी",
+          "नियुक्ति पत्र"
+        ],
+        "explanation": "मुख्य अवधारणा: पुलिस एवं सुरक्षा प्रशासन से संबंधित वाक्यांश के लिए एक शब्द।\nचरण-दर-चरण हल: गश्त (patrol) के समय और स्थान को दर्शाने वाली सूची 'गश्त तालिका' कहलाती है।\nविकल्प जाँच: विकल्प (A) गश्त तालिका सटीक है; चार्जशीट आरोप-पत्र और नियुक्ति पत्र सेवा नियुक्ति दस्तावेज है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q068",
+      "question_no": 68,
+      "section_code": "D",
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "कार्यालय में सभी कर्मचारियों की ड्यूटी की समय-सारणी किसमें होती है?",
+        "options": [
+          "निर्देश पुस्तिका",
+          "तैनाती तालिका",
+          "आगंतुक रजिस्टर",
+          "आदेश पत्र"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रशासनिक दस्तावेजों और रजिस्टरों के कार्य की पहचान।\nचरण-दर-चरण हल: सभी कर्मचारियों की ड्यूटी एवं तैनाती की समय-सारणी 'तैनाती तालिका' (Duty Roster) में दर्ज होती है।\nविकल्प जाँच: विकल्प (B) तैनाती तालिका सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q069",
+      "question_no": 69,
+      "section_code": "D",
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "किस पत्र के माध्यम से सुरक्षा कर्मी को प्रशिक्षण हेतु बुलाया जाता है?",
+        "options": [
+          "आदेश पत्र",
+          "प्रशिक्षण आदेश",
+          "नियुक्ति पत्र",
+          "पहचान पत्र"
+        ],
+        "explanation": "मुख्य अवधारणा: विभागीय पत्राचार की सटीक शब्दावली।\nचरण-दर-चरण हल: सुरक्षा कर्मियों को प्रशिक्षण (training) हेतु बुलाने के लिए जारी पत्र को 'प्रशिक्षण आदेश' (Training Order) कहा जाता है।\nविकल्प जाँच: विकल्प (B) प्रशिक्षण आदेश सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q070",
+      "question_no": 70,
+      "section_code": "D",
+      "chapter_slug": "shabd-arth-aur-bhandar",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "\"सूचना दें\" का क्या तात्पर्य है?",
+        "options": [
+          "कोई बात छिपाएँ",
+          "किसी विषय पर जानकारी प्रदान करना",
+          "खेलें",
+          "मौन रहें"
+        ],
+        "explanation": "मुख्य अवधारणा: सामान्य हिंदी वाक्यांश का सटीक अर्थ।\nचरण-दर-चरण हल: 'सूचना दें' का अर्थ किसी विषय या घटना के संबंध में जानकारी प्रदान करना है।\nविकल्प जाँच: विकल्प (B) सही है; अन्य विकल्प इसके विपरीत या असंगत हैं।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q071",
+      "question_no": 71,
+      "section_code": "D",
+      "chapter_slug": "shabd-arth-aur-bhandar",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "\"नैतिक आचरण\" क्यों जरूरी है?",
+        "options": [
+          "समय काटने के लिए",
+          "सुरक्षा सेवाओं में विश्वास और अनुशासन बनाए रखने के लिए",
+          "खाने के लिए",
+          "वेतन बढ़ाने के लिए"
+        ],
+        "explanation": "मुख्य अवधारणा: शब्दार्थ और संदर्भानुसार नैतिक मूल्य का महत्व।\nचरण-दर-चरण हल: सुरक्षा सेवाओं में जन-विश्वास, निष्पक्षता और अनुशासन बनाए रखने के लिए नैतिक आचरण आवश्यक है।\nविकल्प जाँच: विकल्प (B) सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q072",
+      "question_no": 72,
+      "section_code": "D",
+      "chapter_slug": "paribhashik-aur-prashasanik-shabdavali",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "नीचे दिए गए शब्द की सही पारिभाषिक शब्दावली क्या होगा:\nराष्ट्रीयकरण",
+        "options": [
+          "nationalization",
+          "nationality",
+          "national integration",
+          "nationalism"
+        ],
+        "explanation": "मुख्य अवधारणा: प्रशासनिक एवं आर्थिक पारिभाषिक शब्दावली।\nचरण-दर-चरण हल: 'राष्ट्रीयकरण' का सटीक अंग्रेजी पारिभाषिक शब्द 'nationalization' होता है।\nविकल्प जाँच: विकल्प (A) सही है; nationality = राष्ट्रीयता, national integration = राष्ट्रीय एकता, nationalism = राष्ट्रवाद।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q073",
+      "question_no": 73,
+      "section_code": "D",
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "आंतरिक सुरक्षा में दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है। अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं, पर स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।\n\nतात्कालिक प्रतिक्रियाओं की तुलना में क्या अधिक प्रभावी बताया गया है?",
+        "options": [
+          "प्रशासनिक नियंत्रण",
+          "दीर्घकालिक नीति निर्माण",
+          "दंड प्रक्रिया",
+          "निगरानी तंत्र"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश में दिए गए सीधे तथ्य की पहचान।\nचरण-दर-चरण हल: पहली पंक्ति स्पष्ट कहती है कि 'दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है।'\nविकल्प जाँच: विकल्प (B) दीर्घकालिक नीति निर्माण सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "medium",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q074",
+      "question_no": 74,
+      "section_code": "D",
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "आंतरिक सुरक्षा में दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है। अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं, पर स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।\n\nअल्पकालिक निर्णय क्या कर सकते हैं?",
+        "options": [
+          "स्थायी समाधान",
+          "दीर्घकालिक सुरक्षा",
+          "तत्काल समस्या समाधान",
+          "नीति निर्माण"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश के वाक्य से प्रत्यक्ष जानकारी निकालना।\nचरण-दर-चरण हल: गद्यांश के अनुसार 'अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं।'\nविकल्प जाँच: विकल्प (C) तत्काल समस्या समाधान सही है।"
+      },
+      "correct_index": 2,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q075",
+      "question_no": 75,
+      "section_code": "D",
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "आंतरिक सुरक्षा में दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है। अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं, पर स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।\n\nस्थायी समाधान किससे संभव बताए गए हैं?",
+        "options": [
+          "संसाधनों से",
+          "तकनीक से",
+          "दंड से",
+          "नीति आधारित योजनाओं से"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश की अंतिम पंक्ति से उत्तर चयन।\nचरण-दर-चरण हल: गद्यांश में स्पष्ट लिखा है—'स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।'\nविकल्प जाँच: विकल्प (D) नीति आधारित योजनाओं से सही उत्तर है।"
+      },
+      "correct_index": 3,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q076",
+      "question_no": 76,
+      "section_code": "D",
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "आंतरिक सुरक्षा में दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है। अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं, पर स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।\n\nगद्यांश किस अंतर को स्पष्ट करता है?",
+        "options": [
+          "सुरक्षा और कानून",
+          "तात्कालिकता और स्थायित्व",
+          "तकनीक और मानव",
+          "नीति और दंड"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश के केंद्रीय तुलनात्मक बिंदु को पहचानना।\nचरण-दर-चरण हल: गद्यांश तात्कालिक प्रतिक्रियाओं/अल्पकालिक निर्णयों तथा दीर्घकालिक नीति/स्थायी समाधान के बीच के अंतर को स्पष्ट करता है।\nविकल्प जाँच: विकल्प (B) तात्कालिकता और स्थायित्व सही है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q077",
+      "question_no": 77,
+      "section_code": "D",
+      "chapter_slug": "gadyansh-aur-rikt-sthan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "आंतरिक सुरक्षा में दीर्घकालिक नीति निर्माण तात्कालिक प्रतिक्रियाओं से अधिक प्रभावी माना जाता है। अल्पकालिक निर्णय तत्काल समस्या सुलझा सकते हैं, पर स्थायी समाधान नीति आधारित योजनाओं से ही संभव होते हैं।\n\nयह गद्यांश किस सोच पर आधारित है?",
+        "options": [
+          "रणनीतिक नीति आधारित सोच",
+          "प्रतिक्रियात्मक सोच",
+          "दंडात्मक सोच",
+          "केंद्रीकृत सोच"
+        ],
+        "explanation": "मुख्य अवधारणा: गद्यांश के मूल दृष्टिकोण की पहचान।\nचरण-दर-चरण हल: गद्यांश दीर्घकालिक नीति निर्माण और योजनाबद्ध स्थायी समाधान पर बल देता है, जो रणनीतिक नीति आधारित सोच को दर्शाता है।\nविकल्प जाँच: विकल्प (A) सही उत्तर है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q078",
+      "question_no": 78,
+      "section_code": "D",
+      "chapter_slug": "shabd-arth-aur-bhandar",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "'गवाह' किसे कहा जाता है?",
+        "options": [
+          "न्याय देने वाला अधिकारी",
+          "घटना को देखने या जानने वाला व्यक्ति",
+          "अपराध करने वाला व्यक्ति",
+          "पुलिस अधिकारी"
+        ],
+        "explanation": "मुख्य अवधारणा: विधिक शब्द 'गवाह' (साक्षी/Witness) का अर्थ।\nचरण-दर-चरण हल: किसी घटना को प्रत्यक्ष देखने या उसके बारे में प्रमाणिक जानकारी रखने वाला व्यक्ति 'गवाह' कहलाता है।\nविकल्प जाँच: विकल्प (B) सही उत्तर है।"
+      },
+      "correct_index": 1,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q079",
+      "question_no": 79,
+      "section_code": "D",
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "पुलिस द्वारा किए गए कार्य की समीक्षा क्या कहलाती है?",
+        "options": [
+          "मूल्यांकन",
+          "परीक्षण",
+          "निरीक्षण",
+          "विश्लेषण"
+        ],
+        "explanation": "मुख्य अवधारणा: कार्य-समीक्षा के लिए उपयुक्त प्रशासनिक एक शब्द।\nचरण-दर-चरण हल: किए गए कार्य के गुण-दोष और प्रभावशीलता की समीक्षा को 'मूल्यांकन' (Evaluation) कहा जाता है।\nविकल्प जाँच: विकल्प (A) मूल्यांकन सही उत्तर है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    },
+    {
+      "external_id": "ssc-gd-2026-05-25-shift-2-hi-q080",
+      "question_no": 80,
+      "section_code": "D",
+      "chapter_slug": "vakya-shuddhi-aur-pratisthapan",
+      "part_d_variant": "hindi",
+      "source_exam": "SSC GD Constable 2026",
+      "exam_date": "2026-05-25",
+      "shift_label": "01:00 PM (Shift-2)",
+      "en": null,
+      "hi": {
+        "question": "पुलिस द्वारा क्षेत्र की सीमा तय करना क्या कहलाता है?",
+        "options": [
+          "सीमांकन",
+          "क्षेत्र निर्धारण",
+          "सीमा निर्माण",
+          "परिक्षेत्र"
+        ],
+        "explanation": "मुख्य अवधारणा: वाक्यांश के लिए एक सटीक शब्द।\nचरण-दर-चरण हल: किसी क्षेत्र की सीमा रेखा चिह्नित करने या तय करने की क्रिया 'सीमांकन' (Demarcation) कहलाती है।\nविकल्प जाँच: विकल्प (A) सीमांकन सही है।"
+      },
+      "correct_index": 0,
+      "difficulty": "easy",
+      "image_key": null,
+      "yt_timestamp_sec": null,
+      "yt_short_url": null,
+      "fb_doubt_url": null
+    }
+  ]
+}
