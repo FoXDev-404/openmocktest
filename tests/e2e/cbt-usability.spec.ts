@@ -12,10 +12,11 @@ test('narrow CBT keeps answers across language switches and confirms exit', asyn
   await page.locator('[data-launch-cbt]').first().click();
   await expect(page.locator('#cbt-q-text')).toBeFocused();
   await expect(page.locator('#cbt-q-chap')).toBeHidden();
+  const routeTestSlug = 'ssc-gd-cbt-1-mock-test-01';
   const readStartedAt = () => page.evaluate((slug) => {
     const saved = localStorage.getItem(`omt:attempt:${slug}`);
     return saved ? JSON.parse(saved).state.startedAt : null;
-  }, paper.test.slug);
+  }, routeTestSlug);
   const startedAt = await readStartedAt();
   expect(typeof startedAt).toBe('number');
 

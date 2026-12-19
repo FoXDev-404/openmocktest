@@ -450,7 +450,7 @@ test.describe('QA audit remediation & regression checks', () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-    // 6. Home interactive regression at 390x844: 16 hubs, Ctrl+K modal, Hero role="tab", DailyQuiz Reset, zero overflow
+    // 6. Home interactive regression at 390x844: 17 hubs, Ctrl+K modal, Hero role="tab", DailyQuiz Reset, zero overflow
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     expect(
@@ -458,7 +458,7 @@ test.describe('QA audit remediation & regression checks', () => {
     ).toBe(true);
     const featuredCount = await page.locator('#featuredExamsGrid a').count();
     const moreCount = await page.locator('#moreExamsGrid a').count();
-    expect(featuredCount + moreCount).toBe(16);
+    expect(featuredCount + moreCount).toBe(17);
 
     const heroTab0 = page.locator('[aria-label="Sample CBT Questions"] [role="tab"]').first();
     const heroTab1 = page.locator('[aria-label="Sample CBT Questions"] [role="tab"]').nth(1);

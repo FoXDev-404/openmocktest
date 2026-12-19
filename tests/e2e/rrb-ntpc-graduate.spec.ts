@@ -99,7 +99,7 @@ test.describe('RRB NTPC Graduate & Undergraduate hubs, canonical routes, direct 
 
     // Listing /mock-test/ shows honest empty state + live chapter drills with EN/HI toggle
     await page.goto(ROUTES.rrbNtpcGraduateMockTest);
-    await expect(page.locator('h1')).toContainText('Mock Test Series');
+    await expect(page.locator('h1')).toContainText('RRB NTPC Graduate Mock Tests');
     await expect(page.locator('article.grad-paper-row').first()).toBeVisible();
   });
 
@@ -132,7 +132,7 @@ test.describe('RRB NTPC Graduate & Undergraduate hubs, canonical routes, direct 
     await expect(ugRows.first()).toContainText('RRB NTPC Undergraduate – PYQ (2025)');
     await expect(page.locator('main')).toContainText('Showing 1–6 of 57 PYQs');
     await page.goto(ROUTES.rrbNtpcUndergraduateMockTest);
-    await expect(page.locator('h1')).toContainText('Undergraduate Mock Test Series');
+    await expect(page.locator('h1')).toContainText('RRB NTPC UG Mock Tests');
   });
 
   test('permanently redirects legacy /rrb-ntpc/ and /previous-year-question-papers/ URLs and keeps sitemap clean', async ({

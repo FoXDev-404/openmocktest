@@ -6,7 +6,6 @@ export const generateStaticParams = sscCglPaperStaticParams;
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string | string[]; start?: string | string[] }>;
 };
 
 export async function generateMetadata({ params }: Props) {
@@ -14,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   return buildSscCglDetailMetadata(slug);
 }
 
-export default async function SscCglPaperPage({ params, searchParams }: Props) {
+export default async function SscCglPaperPage({ params }: Props) {
   const { slug } = await params;
-  return <SscCglDetailPageView slug={slug} searchParams={searchParams} />;
+  return <SscCglDetailPageView slug={slug} />;
 }

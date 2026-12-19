@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -499,5 +501,16 @@ describe('SSC CGL paper attempt', () => {
     await expect(
       SscCglAttemptPageView({ slug: '2025-09-13-shift-9', queryLang: 'en' }),
     ).rejects.toThrow('NEXT_NOT_FOUND');
+  });
+
+  it('keeps ISR SSC CGL detail and attempt routes free of searchParams (Workers DYNAMIC_SERVER_USAGE guard)', () => {
+    for (const rel of [
+      'src/app/ssc-cgl/pyq/[slug]/page.tsx',
+      'src/app/ssc-cgl/pyq/[slug]/attempt/page.tsx',
+      'src/server/ssc-cgl-pages.tsx',
+    ]) {
+      const source = readFileSync(path.join(process.cwd(), rel), 'utf8');
+      expect(source, rel).not.toContain('searchParams');
+    }
   });
 });

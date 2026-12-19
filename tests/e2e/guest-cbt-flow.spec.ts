@@ -42,8 +42,12 @@ function chapterSlugFor(name: string): string {
     .replace(/^-|-$/g, '');
 }
 
-async function setupEmptyCatalogMocks(page: Page): Promise<string> {
-  const paper = buildAttemptPaperPayload();
+async function setupEmptyCatalogMocks(page: Page, routeTestSlug = 'ssc-gd-cbt-1-mock-test-01'): Promise<string> {
+  const basePaper = buildAttemptPaperPayload();
+  const paper = {
+    ...basePaper,
+    test: { ...basePaper.test, slug: routeTestSlug, examSlug: 'ssc-gd' },
+  };
   const fixtureQuestions = attemptFixture.questions as FixtureQuestion[];
 
   await page.route(`**${API_ROUTES.mockPaper(paper.test.slug)}**`, async (route) => {

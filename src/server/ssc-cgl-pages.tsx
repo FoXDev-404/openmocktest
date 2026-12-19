@@ -138,12 +138,6 @@ export async function buildSscCglDetailMetadata(slug: string): Promise<Metadata>
   });
 }
 
-type Search = Promise<{ lang?: string | string[]; start?: string | string[] }>;
-
-function selectedLanguage(value: string | string[] | undefined): Lang | undefined {
-  return value === 'en' || value === 'hi' ? value : undefined;
-}
-
 async function loadPublicPaper(slug: string | undefined): Promise<PaperPayload | null> {
   if (!slug) return null;
   return await readPublicPaper(slug) ?? await getCachedPaperBySlug(slug);
@@ -158,18 +152,13 @@ function paperPreview(paper: PaperPayload | null, language: Lang, actualLanguage
   };
 }
 
-export async function SscCglDetailPageView({ slug, searchParams }: { slug: string; searchParams?: Search }) {
+export async function SscCglDetailPageView({ slug }: { slug: string }) {
   const { shifts } = await loadSscCglHubData();
   const resolved = resolveSscCglPaperSlug(shifts, slug);
   if (!resolved) notFound();
   const { item } = resolved;
   const path = sscCglPyqDetailPath(item.baseSlug);
   if (slug !== item.baseSlug) {
-    const query = await searchParams;
-    if (query?.start === '1') {
-      const target = resolveSscCglAttemptTarget(shifts, slug, selectedLanguage(query.lang) ?? null);
-      if (target) permanentRedirect(sscCglPyqAttemptPath(item.baseSlug, target.initialLang, true));
-    }
     permanentRedirect(path);
   }
 
@@ -207,22 +196,15 @@ export async function buildSscCglAttemptMetadata(slug: string, queryLang: Lang |
 export async function SscCglAttemptPageView({
   slug,
   queryLang,
-  searchParams,
 }: {
   slug: string;
   queryLang: Lang | null;
-  searchParams?: Search;
 }) {
   const { shifts } = await loadSscCglHubData();
   const target = resolveSscCglAttemptTarget(shifts, slug, queryLang);
   if (!target) notFound();
   if (slug !== target.canonicalSlug) {
-    const query = await searchParams;
-    const requested = selectedLanguage(query?.lang);
-    const language = requested
-      ? resolveSscCglAttemptTarget(shifts, slug, requested)?.initialLang
-      : target.initialLang;
-    permanentRedirect(sscCglPyqAttemptPath(target.canonicalSlug, language, query?.start === '1'));
+    permanentRedirect(sscCglPyqAttemptPath(target.canonicalSlug, target.initialLang));
   }
 
   return (
