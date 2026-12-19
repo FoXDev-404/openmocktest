@@ -6,7 +6,7 @@ Deployment and operations reference for **OpenMockTest.com** on **Next.js 15 + O
 
 ## 1. Environment Variables (`.env.example`)
 
-Copy `.env.example` to `.env` (or `.env.local`) for local development and set `NEXT_PUBLIC_*` variables in your CI/build environment before running `npm run cf:build`. Never commit secrets to git and never print secret values in CI logs.
+Copy `.env.example` to `.env.local` (preferred) or `.env` for local development—`.env.local` takes precedence over `.env` in `vitest.config.mts`, `data/scripts/import-dataset.ts`, and `@next/env` (`loadEnvConfig`)—and set `NEXT_PUBLIC_*` variables in your CI/build environment before running `npm run cf:build`. Never commit secrets to git and never print secret values in CI logs.
 
 ### Production / Build / Runtime Variables
 
@@ -17,11 +17,14 @@ Copy `.env.example` to `.env` (or `.env.local`) for local development and set `N
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Build + Server + Client | Production Supabase public `anon` key paired with `NEXT_PUBLIC_SUPABASE_URL`. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server Secret only | Production Supabase service-role key. Referenced **only** in `src/lib/supabase/admin.ts` (`import 'server-only'`) for `DELETE /api/profile/` (`auth.admin.deleteUser`). Store as a Cloudflare Worker secret. |
 | `DATABASE_URL` | Server / CLI Secret | Supavisor transaction pooler URL (`port 6543`, used with `postgres.js` `prepare: false, max: 1`). Required for Drizzle migrations, `npm run import`, and local Next.js runs; Workers runtime prefers the `HYPERDRIVE` binding when present (`src/db/index.ts`). |
-| `ADMIN_IMPORT_SECRET` | Server / CLI Secret | Shared secret validated in constant time (`x-admin-secret`) by `POST /api/admin/revalidate/`. Store as a Cloudflare Worker secret. |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | Build + Client | Google AdSense publisher ID (`ca-pub-...`). When unset, AdSense `<Script>` is omitted and Home/Result render CLS-safe placeholders. |
-| `NEXT_PUBLIC_HUB_AD_SLOT_1` | Build + Client | AdSense slot ID for leaderboard #1 on `/rrb-ntpc/`. |
-| `NEXT_PUBLIC_HUB_AD_SLOT_2` | Build + Client | AdSense slot ID for leaderboard #2 on `/rrb-ntpc/`. |
-| `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` | Build + Server + CLI | Public HTTPS origin hosting question diagrams (currently `https://openmocktest.rajpal010304.workers.dev` for temporary in-repo `public/images/` assets until Cloudflare R2 billing is enabled). Configures `next.config.ts` `images.remotePatterns` and `validateDataset` image host checks. |
+| `ADMIN_IMPORT_SECRET` | Server / CLI Secret | Shared secret validated in constant time (`x-admin-secret`) by `POST /api/admin/revalidate/`. Expects a strict 2-tag JSON payload: `{"tags":["catalog","mock:<slug>"]}` (one `'catalog'` tag and one `mock:<slug>` tag per call). Store as a Cloudflare Worker secret. |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | Build + Client | Google AdSense publisher ID (`ca-pub-...`). When unset, AdSense `<Script>` is omitted and Home/Result omit placeholder bands unless `NEXT_PUBLIC_SHOW_AD_PLACEHOLDER=1`. |
+| `NEXT_PUBLIC_HUB_AD_SLOT_1` | Unused (legacy) | **Unused in `src/`.** Left over from the retired legacy `/rrb-ntpc/` hub (which now 308-redirects to `/rrb-ntpc-graduate/`). Keep unset unless re-introduced. |
+| `NEXT_PUBLIC_HUB_AD_SLOT_2` | Unused (legacy) | **Unused in `src/`.** Left over from the retired legacy `/rrb-ntpc/` hub (which now 308-redirects to `/rrb-ntpc-graduate/`). Keep unset unless re-introduced. |
+| `NEXT_PUBLIC_SHOW_AD_PLACEHOLDER` | Build + Client (optional) | Set to `1` in local/visual test builds to render dashed 100 px placeholder bands when `NEXT_PUBLIC_ADSENSE_CLIENT` is unset (`HomeAdSlot.tsx`, `ResultAdSlot.tsx`). |
+| `NEXT_PUBLIC_ENABLE_UTM_INSPECTOR` | Build + Client (optional) | Set to `1` to show the developer UTM inspector panel (`#utm-inspector-panel`) on result pages (`ResultCoreView.tsx`). |
+| `NEXT_PUBLIC_ENABLE_BLUEPRINT_JSON` | Build + Client (optional) | Set to `1` to show the `#open-json-btn` blueprint JSON modal on CBT landing views (`CbtBlueprintLanding.tsx`). |
+| `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` | Build + Server + CLI | Public HTTPS origin hosting question diagrams when Cloudflare R2 (or another external image host) is active. Leave unset to store/serve same-origin `/images/` paths from Worker `ASSETS` (`public/images/`); confirm the active value before running imports so DB `image_url` entries match hosted assets. Configures `next.config.ts` `images.remotePatterns` and `validateDataset` image host checks. |
 
 Optional local Worker dev variable:
 - `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`: When set during `next dev`, `next.config.ts` calls `initOpenNextCloudflareForDev()` to emulate Cloudflare Hyperdrive bindings locally.
@@ -69,20 +72,21 @@ Optional local Worker dev variable:
 
 Headless Playwright cannot automate interactive Google OAuth consent screens. `tests/e2e/guest-to-google-sync.spec.ts` therefore targets the dedicated throwaway Supabase project **`foxdev.404`** (`tiouvvaipovjjjqyzhjv`, `https://tiouvvaipovjjjqyzhjv.supabase.co`):
 1. Enable **Email** provider (with password sign-in) **only** on `tiouvvaipovjjjqyzhjv`.
-2. Apply `0001_init.sql` and `0002_ntpc_language_and_precision.sql` to `TEST_DATABASE_URL`.
-3. Set `TEST_DATABASE_URL`, `TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY`, and `TEST_SUPABASE_SERVICE_ROLE_KEY` in `.env` (or CI secrets).
+2. Apply `0001_init.sql`, `0002_ntpc_language_and_precision.sql`, and `0003_guest_grade_receipts.sql` to `TEST_DATABASE_URL`.
+3. Set `TEST_DATABASE_URL`, `TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY`, and `TEST_SUPABASE_SERVICE_ROLE_KEY` in `.env.local` (or `.env`; `.env.local` takes precedence) or CI secrets.
 4. The E2E spec explicitly asserts `TEST_SUPABASE_URL !== NEXT_PUBLIC_SUPABASE_URL` and `TEST_DATABASE_URL !== DATABASE_URL` before creating a confirmed test user via `admin.createUser({ email_confirm: true })`, signing in with `signInWithPassword`, verifying single-shot `omt:unsynced` cloud sync, and cleaning up all test records/users afterwards.
 
 ### Database Migrations & Exact RLS / Policy Verification
 
-Apply the schema migrations in order using `DATABASE_URL` (`npx drizzle-kit migrate` or the Supabase SQL Editor):
+Apply the schema migrations in order using `DATABASE_URL` (`npx drizzle-kit migrate` reads `src/db/migrations/meta/_journal.json`, which registers all three entries, or run them in the Supabase SQL Editor). Verify live migration status read-only before rollout (Step 2):
 1. `src/db/migrations/0001_init.sql` (15 tables, `private.handle_new_user()` signup trigger, `public.bump_score_bucket()`, `REVOKE ALL` + RLS policies)
 2. `src/db/migrations/0002_ntpc_language_and_precision.sql` (`mock_tests.language`, nullable translations, `numeric(12, 10)` negative marking precision)
+3. `src/db/migrations/0003_guest_grade_receipts.sql` (16th table: `guest_grade_receipts`, RLS enabled, `REVOKE ALL FROM anon, authenticated`, 0 policies, `guest_grade_receipts_age` index; operational notes in §6)
 
 Run these exact verification queries in the Supabase SQL Editor after migrating and confirm every assertion passes:
 
 ```sql
--- 1. Confirm RLS is enabled on ALL 15 tables in public (every row must show true):
+-- 1. Confirm RLS is enabled on ALL 16 tables in public (every row must show true):
 select
   c.relname as table_name,
   c.relrowsecurity as rls_enabled,
@@ -93,7 +97,7 @@ where n.nspname = 'public'
   and c.relkind = 'r'
 order by 1;
 
--- Cross-check via pg_tables (all 15 rows must have rowsecurity = true):
+-- Cross-check via pg_tables (all 16 rows must have rowsecurity = true):
 select tablename, rowsecurity
 from pg_tables
 where schemaname = 'public'
@@ -102,7 +106,7 @@ order by 1;
 
 ```sql
 -- 2. Confirm exact RLS policies (expect 11 SELECT policies total; ZERO rows for
---    questions, mock_test_questions, daily_quizzes, and score_histogram):
+--    questions, mock_test_questions, daily_quizzes, score_histogram, and guest_grade_receipts):
 select tablename, policyname, roles, cmd, qual, with_check
 from pg_policies
 where schemaname = 'public'
@@ -112,17 +116,17 @@ order by 1, 2;
 select tablename, policyname, roles, cmd
 from pg_policies
 where schemaname = 'public'
-  and tablename in ('questions', 'mock_test_questions', 'daily_quizzes', 'score_histogram');
+  and tablename in ('questions', 'mock_test_questions', 'daily_quizzes', 'score_histogram', 'guest_grade_receipts');
 ```
 
 Expected policy matrix (11 policies, all `cmd = 'SELECT'`):
 - Public catalog (`anon, authenticated`): `exams` (`is_active`), `exam_sections` (`true`), `chapters` (`true`), `mock_tests` (`is_published`), `typing_passages` (`true`).
 - User own-row reads (`authenticated`): `profiles` (`id = (select auth.uid())`), `test_attempts`, `user_chapter_stats`, `user_bookmarks`, `user_typing_scores`, `user_daily_quiz_attempts` (`user_id = (select auth.uid())`).
-- Zero `anon` / `authenticated` policies or table grants on `questions`, `mock_test_questions`, `daily_quizzes`, and `score_histogram`.
+- Zero `anon` / `authenticated` policies or table grants on all 5 server-only tables: `questions`, `mock_test_questions`, `daily_quizzes`, `score_histogram`, and `guest_grade_receipts`.
 
 ```sql
 -- 3. Confirm anon/authenticated have NO INSERT/UPDATE/DELETE grants anywhere in public
---    and NO grants at all on questions, mock_test_questions, daily_quizzes, score_histogram:
+--    and NO grants at all on questions, mock_test_questions, daily_quizzes, score_histogram, guest_grade_receipts:
 select grantee, table_name, privilege_type
 from information_schema.role_table_grants
 where table_schema = 'public'
@@ -136,28 +140,32 @@ order by table_name, grantee, privilege_type;
 
 ### Current Temporary Setup (In-Repo `public/images/` Until R2 Billing Is Enabled)
 
-Cloudflare R2 currently returns API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account. Until R2 billing is enabled:
-- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers and the **12 diagrams** across the SSC CGL Tier 1 2025 shifts are mirrored from the enriched datasets into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
-- Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin.
+Cloudflare R2 previously returned API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account (re-verify current billing status in Step 5). Until R2 billing is enabled:
+- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers and the **12 diagrams** across the SSC CGL Tier 1 2025 shifts (24 PNGs total) are mirrored from the enriched datasets into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
+- Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin (confirm the active setting before running imports so DB `image_url` values match hosted assets).
 
 ### Target Production Cloudflare R2 Setup (Once Billing Is Enabled)
 
 1. Enable R2 in the Cloudflare Dashboard and create two buckets:
    - `openmocktest-images` (publicly readable question diagrams)
    - `openmocktest-cache` (Next.js incremental cache for OpenNext)
-2. Attach a public custom domain (e.g., `https://img.openmocktest.com`) to `openmocktest-images`.
-3. Upload the referenced PNG assets preserving the `images/<folder>/qNNN.png` key structure, with `Cache-Control: public, max-age=31536000, immutable`.
-4. Enable the R2 incremental cache binding in `wrangler.jsonc` (currently commented out at lines 29–32):
+2. Attach a public custom domain (e.g., `https://img.openmocktest.com`, deferred until the custom domain is active; or `r2.dev` interim) to `openmocktest-images`.
+3. Upload all 24 referenced PNG assets (12 NTPC Graduate + 12 SSC CGL; UG has 0) preserving the `images/<folder>/qNNN.png` key structure, with `Cache-Control: public, max-age=31536000, immutable`.
+4. Enable the R2 incremental cache binding in `wrangler.jsonc` (currently commented out at lines 44–47):
    ```jsonc
    "r2_buckets": [
      { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "openmocktest-cache" }
    ]
    ```
-5. Update `NEXT_PUBLIC_R2_PUBLIC_BASE_URL=https://img.openmocktest.com` (build + import env), remove the temporary `public/images/` directory from the repo, rebuild (`npm run cf:build`), and redeploy.
+   Also replace `staticAssetsIncrementalCache` in `open-next.config.ts` with the R2 incremental cache override when switching off read-only static-assets caching.
+5. Update `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` (build + import env), re-import **both** NTPC (`162` papers: 48 Graduate with diagrams + 114 image-free UG) **and** SSC CGL (`92` papers, 12 diagrams) so DB `image_url` rows switch to R2, and **refresh `paper:v1:*` KV entries for all diagram-bearing papers** (verifying HTTP 200 payloads serve R2 URLs). Only *after* KV refresh passes should you remove the temporary `public/images/` directory from the repo, rebuild (`npm run cf:build`), and redeploy—otherwise KV payloads will point at deleted `/images/` paths.
 
 ### Dataset Import (`npm run import`)
 
-Ensure `0001_init.sql` and `0002_ntpc_language_and_precision.sql` are applied, the `rrb-ntpc` row exists in `exams`, and `DATABASE_URL` is set. The default input is `data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean`. Only the files under `papers/English/` and `papers/Hindi/` are used as import inputs.
+Ensure `0001_init.sql`, `0002_ntpc_language_and_precision.sql`, and `0003_guest_grade_receipts.sql` are applied, the `rrb-ntpc` row exists in `exams`, and `DATABASE_URL` is set. The default input is `data/RRB-NTPC-Graduate-CBT1-CEN-06-2025-Enriched-Clean`. Only the files under `papers/English/` and `papers/Hindi/` are used as import inputs.
+
+> [!IMPORTANT]
+> **Deferring KV refresh until after Worker deploy:** When importing updated datasets *before* deploying a new Worker version (for example, adding `provenance` fields or text normalization), explicitly pass `ADMIN_IMPORT_SECRET=''` on the import command. `data/scripts/import-dataset.ts` calls `process.loadEnvFile('.env.local' / '.env')`, which does not override already-set keys; setting an empty string prevents premature calls to `POST /api/admin/revalidate/` against an older Worker that would write stale KV shapes and trigger unnecessary catalog KV deletes.
 
 ```bash
 # 1. Preflight check (validates 48 papers, 4,800 questions, 12 diagrams)
@@ -205,7 +213,7 @@ npm run import:dry -- data/RRB-NTPC-UG-CBT1-CEN-06-2024-Clean
 npm run import -- data/RRB-NTPC-UG-CBT1-CEN-06-2024-Clean --publish
 ```
 
-The extra Undergraduate PYQs filter appears on the RRB NTPC hub when the catalog includes published UG papers. The normal import updates UG paper keys. `--replace-ntpc` remains reserved for the Graduate 2026 collection.
+Both tracks publish through the shared `rrb-ntpc` catalog slug with dedicated public hubs (`/rrb-ntpc-graduate/` and `/rrb-ntpc-undergraduate/`; legacy `/rrb-ntpc/` 308-redirects to `/rrb-ntpc-graduate/`). The normal import updates UG paper keys. `--replace-ntpc` remains reserved for the Graduate 2026 collection.
 
 ### SSC CGL Tier 1 2025 import (`npm run import:ssc-cgl`)
 
@@ -224,7 +232,7 @@ npm run import:ssc-cgl -- --apply --skip-revalidate
 
 The importer upserts the `ssc-cgl` exam row (sort order after the current maximum), its four `exam_sections` (A reasoning, B gk, C maths, D english, 25 questions each), inserts only missing chapters from the 63-slug metadata list (existing chapter rows are never overwritten), upserts `mock_tests` by source slug (`ssc-cgl-YYYY-MM-DD-shift-N-(en|hi)`), upserts `questions` by `external_id`, and replaces `mock_test_questions` with sequential positions. Seven source shifts are incomplete (96, 88, 75, 99, 96, 98, 94 questions) and keep their actual counts; non-contiguous source question numbers are renumbered for display. The 12 diagrams are copied to `public/images/ssc-cgl-*/` and served by Worker `ASSETS` until R2 is enabled.
 
-Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`), covering `practice:v1-v3`, `exam-counts:v1-v3`, `catalog:v1-v3:<slug>`, `chapters:v1-v2:<slug>`, and the shared `rrb-ntpc` base slug. After deploying a Worker with this invalidation to an existing deployment whose previous Worker only cleared v1/v2 keys, run one authenticated `POST /api/admin/revalidate/` with `{"tags":["catalog","mock:ssc-cgl-2025-09-12-shift-1-en"]}` (or any valid published SSC CGL slug) to clear stale v3 catalog entries.
+Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`), covering `practice:v1-v3`, `exam-counts:v1-v3`, `catalog:v1-v3:<slug>`, `chapters:v1-v2:<slug>`, and the shared `rrb-ntpc` base slug. `POST /api/admin/revalidate/` accepts **exactly 2 tags per call**—one `'catalog'` tag and one `mock:<slug>` tag (`{"tags":["catalog","mock:<slug>"]}`, `src/app/api/admin/revalidate/route.ts`); sending multiple `mock:*` slugs fails with HTTP `400` (`INVALID_TAGS`). Because `invalidateCatalogKvCaches()` clears all catalog keys across all 17 `EXAM_HUBS` (plus `rrb-ntpc`) on every call, 162 sequential calls perform 162 paper puts and 15,552 KV deletes (`96 × 162`). Calling `revalidateTag()` inside the route **cannot** refresh prerendered HTML/ISR pages on Cloudflare Workers while `open-next.config.ts` uses read-only `staticAssetsIncrementalCache`; KV entries update immediately, while prerendered HTML updates only on a new build/deploy. *(Historical one-off note: when upgrading from a pre-v3 Worker that only cleared v1/v2 keys, one authenticated call with `{"tags":["catalog","mock:ssc-cgl-2025-09-12-shift-1-en"]}` clears stale v3 entries.)*
 
 ---
 
@@ -232,13 +240,15 @@ Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`),
 
 ### NTPC Chapter Practice
 
-After publishing the reviewed NTPC shift papers and verifying the chapter labels, run `npx tsx data/scripts/publish-ntpc-chapter-drills.ts` to preview drill and question counts for the selected `DATABASE_URL`. The `--apply` flag publishes the chapter drills in one transaction. It reuses question IDs and leaves existing attempts, published drills and shift papers intact. Revalidate the catalog after publication and check both languages at `/rrb-ntpc/previous-year-question-papers/chapter/ratio-and-proportion/`.
+After publishing the reviewed NTPC shift papers and verifying the chapter labels, run `npx tsx data/scripts/publish-ntpc-chapter-drills.ts` to preview drill and question counts for the selected `DATABASE_URL`. The `--apply` flag publishes the chapter drills in one transaction. It reuses question IDs and leaves existing attempts, published drills and shift papers intact. Revalidate the catalog after publication and check both languages at `/rrb-ntpc-graduate/chapter/ratio-and-proportion/` (the legacy `/rrb-ntpc/previous-year-question-papers/chapter/ratio-and-proportion/` path 308-redirects here).
 
 ### Hyperdrive & Worker Deploy
 
-The `PUBLIC_PAPERS` KV binding serves public paper payloads for the reviewed NTPC shift collection. The authenticated revalidation endpoint refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
+The `PUBLIC_PAPERS` KV binding serves cached public payloads for published papers (162 NTPC + 92 SSC CGL), plus catalog (`catalog:v3:*`, `chapters:v2:*`, `exam-counts:v3`), practice (`practice:v3`), and daily-quiz (`daily-quiz:v1:<IST-date>`) entries. The authenticated `POST /api/admin/revalidate/` endpoint (strict single-slug contract: `{"tags":["catalog","mock:<slug>"]}`) refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public paper endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
 
-After deploying the CBT chapter chip, refresh each already-cached NTPC shift paper through the revalidation endpoint. The older entries lack question chapter labels. Refresh entries in place and verify that the paper responses still report `X-Paper-Source: kv` and now include the localized labels. This requires no reimport.
+`open-next.config.ts` configures read-only `staticAssetsIncrementalCache` with `enableCacheInterception: true` to stay inside the Workers Free 10 ms CPU budget. Consequently, `revalidate = 3600` and `revalidateTag()` **cannot** regenerate prerendered HTML/ISR routes at runtime—HTML content is frozen at build time and refreshes on the next Worker deploy, whereas `PUBLIC_PAPERS` KV updates live.
+
+*(Historical one-off note from the 13 Dec chapter-chip rollout:)* After deploying the CBT chapter chip, existing cached NTPC shift papers without chapter labels were refreshed in place via `/api/admin/revalidate/` (no reimport required). For current releases that change `toPublicQuestion()` output (such as `provenance`), deploy the new Worker first, then refresh `paper:v1:*` KV entries.
 
 `wrangler.jsonc` already declares the production Hyperdrive binding:
 - **Name / Binding:** `HYPERDRIVE` (`openmocktest-postgres`)
@@ -246,7 +256,7 @@ After deploying the CBT chapter chip, refresh each already-cached NTPC shift pap
 - `src/db/index.ts` reads `getCloudflareContext().env.HYPERDRIVE?.connectionString` inside each request and falls back to `process.env.DATABASE_URL` only when running outside Cloudflare Workers.
 
 Deploy sequence:
-1. Ensure build-time `NEXT_PUBLIC_*` environment variables (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_R2_PUBLIC_BASE_URL`, and optionally `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_HUB_AD_SLOT_1`, `NEXT_PUBLIC_HUB_AD_SLOT_2`) are exported.
+1. Ensure build-time `NEXT_PUBLIC_*` environment variables (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, optional `NEXT_PUBLIC_R2_PUBLIC_BASE_URL`, `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_SHOW_AD_PLACEHOLDER`, `NEXT_PUBLIC_ENABLE_UTM_INSPECTOR`, `NEXT_PUBLIC_ENABLE_BLUEPRINT_JSON`) are exported. (`NEXT_PUBLIC_HUB_AD_SLOT_1` / `_2` are unused in `src/`.)
 2. Push Worker runtime secrets (one-time or on rotation):
    ```bash
    npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
@@ -261,9 +271,20 @@ Deploy sequence:
    npx wrangler deploy
    ```
 
-### Cloudflare Rate Limiting & Cache Rules (Custom Domain Zone Required)
+### Additional Tool & Public API Routes
 
-Because Worker isolates share no in-memory state (`AGENTS.md`), rate limiting and edge API caching are enforced at the Cloudflare zone layer once a custom domain (e.g., `openmocktest.com`) is onboarded to Cloudflare DNS (`workers.dev` subdomains do not expose zone WAF/Cache Rules):
+| Route | Method | Backing / Cache | Notes |
+|---|---|---|---|
+| `/api/revision/` | `POST` | Postgres (`withDb`), `private, no-store` | Untimed recall prompt fetch and server-side single-question grading (`src/app/api/revision/route.ts`). |
+| `/api/practice/` | `GET` | KV `practice:v3` (300 s TTL) + DB fallback (`X-Practice-Source`) | Published exam counts and English typing passage (`src/app/api/practice/route.ts`). |
+| `/api/diagnostic/` | `POST` | Stateless (`gradeAttempt`), `private, no-store` | 5-question NTPC readiness scorer (`src/app/api/diagnostic/route.ts`); legacy `Ntpc.tsx` UI widget was retired—confirm with owner whether to keep or remove the route. |
+
+### Cloudflare Rate Limiting & Cache Rules (**Deferred — Custom Domain Zone Required**)
+
+> [!NOTE]
+> **Deferred per owner decision:** Adding or cutting over `openmocktest.com` / `www.openmocktest.com` is currently deferred; the site continues serving on `*.workers.dev`, which does not expose zone WAF Rate Limiting or Cache Rules. Apply the rules below once the custom domain is moved to Cloudflare DNS.
+
+Because Worker isolates share no in-memory state (`AGENTS.md`), rate limiting and edge API caching are enforced at the Cloudflare zone layer once a custom domain (e.g., `openmocktest.com`) is onboarded to Cloudflare DNS:
 
 1. **Rate Limiting Rules (Security → WAF → Rate limiting rules):**
    Configure IP-keyed sliding-window rules (`Block` or `Managed Challenge` on excess):
@@ -276,13 +297,13 @@ Because Worker isolates share no in-memory state (`AGENTS.md`), rate limiting an
    - **Typing Score Write (`/api/typing/score`):**
      - Expression: `(http.request.uri.path eq "/api/typing/score" or http.request.uri.path eq "/api/typing/score/") and (http.request.method eq "POST")`
      - Suggested limit: `15 requests / 1 minute` per IP.
-   - *(Optional)* Apply a similar `30 requests / 1 minute` rule to `POST /api/diagnostic/` and `POST /api/daily-quiz/record/`.
+   - *(Optional)* Apply a similar `30 requests / 1 minute` rule to `POST /api/revision/`, `POST /api/diagnostic/`, and `POST /api/daily-quiz/record/`.
 
 2. **Cache Rule (Caching → Cache Rules):**
    - **Public Paper Payload (`/api/mocks/*/paper`):**
      - Expression: `(http.request.uri.path wildcard "/api/mocks/*/paper*") and (http.request.method eq "GET")`
      - Action: **Eligible for cache**, Edge TTL = **Use cache-control header if present** (the route emits `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400` and `ETag`), Browser TTL = **Respect origin**.
-     - Purge cached paper endpoints via Cloudflare Cache Purge (or trigger `/api/admin/revalidate/` for Next.js tag cache) after updating published papers.
+     - Purge cached paper endpoints via Cloudflare Cache Purge after updating published papers (use `POST /api/admin/revalidate/` to refresh `PUBLIC_PAPERS` KV entries; prerendered HTML under `staticAssetsIncrementalCache` refreshes on deploy).
 
 ---
 
@@ -294,12 +315,12 @@ Because Worker isolates share no in-memory state (`AGENTS.md`), rate limiting an
    ```
 2. **Environment variables & slot IDs:**
    - Set `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-0000000000000000`.
-   - Set `NEXT_PUBLIC_HUB_AD_SLOT_1` and `NEXT_PUBLIC_HUB_AD_SLOT_2` for `/rrb-ntpc/`.
+   - `NEXT_PUBLIC_HUB_AD_SLOT_1` and `NEXT_PUBLIC_HUB_AD_SLOT_2` are **unused in `src/`** (left over from the retired legacy `/rrb-ntpc/` hub).
    - Before enabling live AdSense (`NEXT_PUBLIC_ADSENSE_CLIENT`), also replace the placeholder slot IDs in `src/components/home/HomePage.tsx` (`home-top`, `home-bottom`) and `src/components/result/ResultAdSlot.tsx` / `ResultCoreView.tsx` (`1111111111`, `2222222222`) with real AdSense unit IDs.
 3. **CLS & policy guards (already enforced in code):**
    - Every `<ins className="adsbygoogle block">` renders inside `<ClsSafeAdSlot />` (`min-h-[100px] my-8`), and `src/app/globals.css` collapses unfilled slots (`ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }`).
-   - **Zero ad slots** appear on any CBT route (`/[examSlug]/mock-test/[setSlug]/`, `/[examSlug]/previous-year-question-papers/[paperSlug]/`, `/[examSlug]/previous-year-question-papers/chapter/[chapterSlug]/`).
-   - CBT, `/result/*`, `/dashboard/*`, and `/login/` routes emit `robots: { index: false, follow: false }`, are excluded from `src/app/sitemap.ts`, and remain crawlable in `src/app/robots.ts` (which disallows `/api/` only) so search engines can read the `noindex` directive.
+   - **Zero ad slots** appear on any CBT route (canonical `/rrb-ntpc-{graduate,undergraduate}/{mock-test,pyq}/[slug]/attempt/`, `/ssc-cgl/pyq/[slug]/attempt/`, `/rrb-ntpc-{graduate,undergraduate}/chapter/[chapterSlug]/`, and generic `/[examSlug]/mock-test/[setSlug]/`, `/[examSlug]/previous-year-question-papers/[paperSlug]/`).
+   - Canonical NTPC and SSC CGL attempt routes (`src/server/ntpc-pages.tsx`, `src/server/ssc-cgl-pages.tsx`), generic CBT routes, `/result/*`, `/dashboard/*`, and `/login/` emit `robots: { index: false, follow: false }`, are excluded from `src/app/sitemap.ts`, and remain crawlable in `src/app/robots.ts` (which disallows `/api/` only) so search engines can read the `noindex` directive.
 
 ---
 
@@ -321,9 +342,9 @@ Set up an automated off-platform `pg_dump` schedule before going live:
    ```
 3. Store dumps in encrypted private object storage (with 14–30 day retention) and periodically test restoration (`pg_restore`) against `TEST_DATABASE_URL` to confirm integrity.
 
-## Guest grading receipts (migration 0003)
+## Guest grading receipts (migration 0003 — operational notes)
 
-After release approval, back up the database and apply migrations through `src/db/migrations/0003_guest_grade_receipts.sql` before switching Worker versions. An older Worker can run with this additive table in place. The new grade endpoint requires it. Confirm RLS is enabled, no anon or authenticated grants exist, and the server database role can read, insert and delete receipts. Use a disposable database to run the retry tests.
+See §2 for migration ordering (`0001`–`0003`) and the 16-table / 5-zero-policy RLS verification queries. Confirm live DB status read-only during Step 2 (historical release notes record `0003` applied on 15 Dec 2026). Always back up the database (§6 above) before applying schema migrations to a new or unmigrated environment. An older Worker can run with this additive table in place; the current grade endpoint requires it. Confirm RLS is enabled, no anon or authenticated grants exist, and the server database role can read, insert and delete receipts. Use a disposable database to run the retry tests.
 
 Each guest grade uses the paper UUID and random client attempt UUID to claim a score histogram update atomically. No answers, profile, IP or score are kept in receipts. The next grading calls prune at most 16 records older than 24 hours per request. This is a retry window, not permanent deduplication. Expired receipts can remain during inactivity. Monitor table and index sizes against the database budget. Keep rate limits on the grading endpoint.
 

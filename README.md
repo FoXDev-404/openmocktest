@@ -25,7 +25,11 @@ aspirants (SSC, Railways, State Police, Banking).
 ```bash
 npm run dev
 npm run build
+npm run start
 npm run cf:build
+npm run preview
+npm run deploy
+npm run cf-typegen
 npm run typecheck
 npm run lint
 npm run test
@@ -36,7 +40,14 @@ npm run visual
 npm run design:css
 npm run import:dry
 npm run import
+npm run import:ssc-cgl
+npm run audit:ntpc
+npm run quiz:schedule
 ```
+
+Notes:
+- `npm run test` runs both `tests/unit` and `tests/integration` (`vitest.config.mts`).
+- On 8 GB build hosts, pass `NEXT_BUILD_CONCURRENCY=1` to `npm run build` / `npm run cf:build` (`next.config.ts`).
 
 ## First run
 
@@ -49,12 +60,11 @@ npm run design:css   # required before npm run parity / npm run visual
 `design:css` compiles Tailwind into `design/.compiled.css` (gitignored); the parity harness
 serves it in place of the mockups' Play CDN script so mockups render offline.
 
-Mockup fixtures (`tests/fixtures/home.json`, `attempt.json`, `result.json`) are committed and
-regenerated from the mockups with:
+Committed test fixtures live under `tests/fixtures/`:
+- `home.json`
+- `attempt.json`
+- `result.json`
+- `exam-hub.json`
+- `valid-dataset.json`
 
-```bash
-node --experimental-strip-types data/scripts/extract-fixtures.ts
-```
-
-Copy `.env.example` to `.env.local` and fill in values before running auth, database
-or import features.
+Copy `.env.example` to `.env.local` (preferred) or `.env` and fill in values before running auth, database, or import features. `.env.local` takes precedence over `.env` in `vitest.config.mts`, `data/scripts/import-dataset.ts`, and `@next/env` (`loadEnvConfig`). See `docs/DEPLOY.md` §1 for required variables and `TEST_*` test-only variables (never deploy `TEST_*` values).

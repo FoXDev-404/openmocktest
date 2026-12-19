@@ -34,7 +34,7 @@ The 15–17 December audit folder is a historical record. Its original issue reg
 
 | Finding | Remaining work |
 | --- | --- |
-| OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. DNS and Worker domain binding are separate from this local follow-up. |
+| OMT-002 · Custom domain | A read-only check returned a directory listing from both the apex and www. The Worker origin returned the app. **Deferred per owner decision:** DNS migration from Truehost to Cloudflare, Worker custom-domain binding, zone WAF/Cache Rules, and apex OAuth cutover remain deferred; the app stays on `*.workers.dev` for now. |
 | OMT-013, OMT-026 · Platform errors and CSP | The app has a branded error surface and response headers. Worker-generated resource errors and changes to the script policy remain deployment work. |
 
 The temporary OpenCode permission for the earlier push has been restored to the committed `deny` value. The follow-up leaves production data, deployment, and DNS untouched.
