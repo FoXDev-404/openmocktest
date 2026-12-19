@@ -1,5 +1,8 @@
 # Feature Parity & UI Fidelity Spec
 
+> [!IMPORTANT]
+> **Historical 4-mockup spec vs current app (19 December 2026):** The checklist below records the original four-mockup port (`design/*.html`). Since then, the app expanded to **17** `EXAM_HUBS` (splitting `rrb-ntpc` into Graduate and Undergraduate), **dedicated hubs + prerendered PYQ listing/detail/attempt routes** for `/rrb-ntpc-graduate/*`, `/rrb-ntpc-undergraduate/*`, `/ssc-cgl/*`, and `/ssc-gd/*`, the `/revision/` notebook, Student Portal Phases 1–5 (`/dashboard/{tests,progress,profile,reports/[attemptId]}/`), `/auth/callback/`, and `/instagram/`. Retired mockup items include Home `#daily-quiz` (standalone `/daily-quiz/` remains) and the legacy `Ntpc.tsx` hub (`design/parity-map.json` keeps `exam-hub` at `built: false`; `/rrb-ntpc/` and `/previous-year-question-papers/` 308-redirect to `/rrb-ntpc-graduate/*`). Always treat **`src/config/routes.ts`**, **`src/config/exams.ts`**, and **`docs/build/DEVIATIONS.md`** as authoritative for live routes and intentional deviations.
+
 Source of truth for "same UI, all features". Derived from the four mockups in `design/`. Every item below must exist in the app unless it is listed under **Mock-only (do not ship)**.
 
 ## 0. Mockup files (copy into the repo, read-only)
@@ -39,7 +42,7 @@ Conflicts resolved:
 - **Test URL:** hub uses `/ssc-gd/mock-test/full-practice-set-1/`; result's UTM links use `/ssc-gd/full-practice-set-1/`. Canonical = the hub form. The UTM links use it.
 - **The old `/attempt/[testSlug]` namespace is dropped.** The CBT page lives at the set URL, as the hub links it. `noindex` comes from page metadata (do not `Disallow` it in robots.txt, or the noindex can't be read).
 - DB mapping: `mock_tests.slug` = `ssc-gd-full-practice-set-1`. Path = `/{exam}/mock-test/{slug minus "ssc-gd-"}/`. PYQ tests use `previous-year-question-papers` instead of `mock-test`. One helper, `testPath(test)`, builds it.
-- **The 16 exam hubs differ between mockups.** Home lists: `ssc-gd, ssc-cgl, ssc-chsl, ssc-mts, rrb-ntpc, rrb-group-d, up-police, ibps-po` (featured) + `ssc-cpo, ssc-je, rrb-alp, bihar-police, upsssc-pet, delhi-police, sbi-clerk, rajasthan-cet`. The result footer lists a different 16 (`ssc-steno`, `up-police-constable`, `up-police-si`, `bssc-inter-level` instead of `ssc-je`, `up-police`, `delhi-police`, `rajasthan-cet`), and the hub footer links yet another set. **Default: use the home list** in `src/config/exams.ts`, and render every footer from that one config. Changing the list is then a one-file edit.
+- **The 16 exam hubs differ between mockups.** Home lists: `ssc-gd, ssc-cgl, ssc-chsl, ssc-mts, rrb-ntpc, rrb-group-d, up-police, ibps-po` (featured) + `ssc-cpo, ssc-je, rrb-alp, bihar-police, upsssc-pet, delhi-police, sbi-clerk, rajasthan-cet`. *(Current app: **17** hubs in `src/config/exams.ts` — `rrb-ntpc` is split into `rrb-ntpc-graduate` and `rrb-ntpc-undergraduate`.)* The result footer lists a different 16 (`ssc-steno`, `up-police-constable`, `up-police-si`, `bssc-inter-level` instead of `ssc-je`, `up-police`, `delhi-police`, `rajasthan-cet`), and the hub footer links yet another set. **Default: use the home list** in `src/config/exams.ts`, and render every footer from that one config. Changing the list is then a one-file edit.
 
 ## 2. Design tokens (copy from the mockups, don't invent)
 
@@ -123,7 +126,7 @@ Stage 2, full-screen live CBT overlay (`#cbt-overlay` -> `#cbt-runner-view`):
 - [x] Stage 3 carry-overs: Re-Attempt Test, More {Exam} Tests →.
 
 **Mock-only (do not ship):** the "3 verified score profiles" switcher (balanced / topper / …), the hard-coded `PROFILES` and chapter scores, `previewUrl` stubs.
-**Reuse as-is:** the 114-key EN/HI dictionary in the mockup goes straight into `src/lib/i18n.ts`. Do not re-translate.
+**Reuse as-is:** the original 114-key EN/HI dictionary from the mockup was seeded into `src/lib/i18n.ts` *(currently **151** keys each in `en`/`hi`, plus scoped tool/portal namespaces)*. Do not re-translate.
 
 ## 7. Pages with no mockup (build in the closest visual language)
 

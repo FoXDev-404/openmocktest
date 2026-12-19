@@ -19,7 +19,7 @@ Plan: `docs/build/BUILD_STEPS.md`. Progress: `docs/build/PROGRESS.md`. UI + feat
 1. **Port, don't redesign.** For every page, open its mockup in `design/` and convert it into React components: same DOM structure, same element order, same text, same **Tailwind class strings, unchanged**. Replace only the demo data with real data.
 2. **Tailwind CSS 3.4**, not v4. The mockups use the v3 Play CDN; v4 changes borders, rings, shadows and radii, which would change the look.
 3. Copy every `<style>` block and any `tailwind.config` from the mockups verbatim into `globals.css` / `tailwind.config.ts`.
-4. Every visible string comes from the mockup. Put them in `src/lib/i18n.ts`. The result mockup already has 114 EN/HI keys: reuse them, don't re-translate.
+4. Every visible string comes from the mockup. Put them in `src/lib/i18n.ts`. Reuse the result dictionary keys (`en`/`hi`: currently 151 keys each, plus scoped page/tool copy namespaces); don't re-translate.
 5. Keep the mockup's element `id`s on matching elements (the parity tests use them).
 6. Do **not** ship mock-only items (listed per page in `FEATURE_PARITY.md`): preview toast, demo profile switcher, "Demo Note", hard-coded sample data, `cdn.tailwindcss.com` script.
 7. Any change you make to a mockup's markup or classes goes in `docs/build/DEVIATIONS.md` with the reason. Unlogged deviations are bugs.
@@ -41,12 +41,12 @@ Plan: `docs/build/BUILD_STEPS.md`. Progress: `docs/build/PROGRESS.md`. UI + feat
 ## Product rules (never violate)
 1. **Guest-first.** Every mock, shift PYQ, subject drill, Daily Quiz and Typing Test works with zero login and zero OTP. Google sign-in is optional and only adds: saved history, guest-to-cloud sync, re-attempt comparison, all-time weak chapters, bookmarks with notes, auto-filled scorecard.
 2. **No OCR or ML in the app.** Datasets are prepared offline as JSON. No Python, PaddleOCR, Tesseract or inference code in this repo's runtime.
-3. **No answer-key leaks.** `GET /api/mocks/[slug]/paper` returns `PublicQuestion` (no `correct_index`, no `explanation`). `questions`, `mock_test_questions`, `daily_quizzes` have **no anon/authenticated RLS policies**. Only server code reads them. Exception: the 3 marketing questions in the home hero preview are static config (`src/config/hero-preview.ts`) and ship with answers by design.
+3. **No answer-key leaks.** `GET /api/mocks/[slug]/paper` returns `PublicQuestion` (no `correct_index`, no `explanation`, no raw `sourceExam`). All 5 server-only tables—`questions`, `mock_test_questions`, `daily_quizzes`, `score_histogram`, `guest_grade_receipts`—have **no anon/authenticated RLS policies or grants**. Only server code reads them. Exception: the 3 marketing questions in the home hero preview are static config (`src/config/hero-preview.ts`) and ship with answers by design.
 4. **Server-side grading only.** Never trust a client score. All grading uses the pure functions in `src/lib/grading.ts`, from raw selected option indices.
-5. **Free-tier DB budget (500 MB / 5 GB egress).** One compact row per attempt in `test_attempts` (`responses_json`, `chapter_summary_json`). Never one row per question. Public reads are edge-cached (ISR / `Cache-Control`).
+5. **Free-tier DB budget (500 MB / 5 GB egress).** One compact row per attempt in `test_attempts` (`responses_json`, `chapter_summary_json`). Never one row per question. Prerendered public pages are served via read-only `staticAssetsIncrementalCache` + `enableCacheInterception: true` (`open-next.config.ts`; HTML refreshes on deploy), while dynamic paper/catalog/quiz reads use `PUBLIC_PAPERS` KV + `Cache-Control`.
 6. **No client writes** to `test_attempts` or `user_chapter_stats`. RLS grants `SELECT` where `auth.uid() = user_id` only. All writes go through API routes. The service-role key lives only in `src/lib/supabase/admin.ts` (starts with `import 'server-only'`).
 7. **SEO and AdSense hygiene.**
-   - `robots: { index: false, follow: false }` via page metadata on: the CBT pages (`/[exam]/mock-test/[set]/`, `/[exam]/previous-year-question-papers/[paper]/`), `/result/*`, `/dashboard/*`, `/login/`. Do not `Disallow` these in robots.txt (the noindex must stay crawlable).
+   - `robots: { index: false, follow: false }` via page metadata on: canonical CBT attempt pages (`/rrb-ntpc-{graduate,undergraduate}/{mock-test,pyq}/[slug]/attempt/`, `/ssc-cgl/pyq/[slug]/attempt/`, `/ssc-gd/pyq/[slug]/attempt/`), generic CBT routes (`/[exam]/mock-test/[set]/`, `/[exam]/previous-year-question-papers/[paper]/`), `/result/*`, `/dashboard/*`, `/login/`. Do not `Disallow` these in robots.txt (the noindex must stay crawlable).
    - Every AdSense unit renders inside `<ClsSafeAdSlot />` (`min-h-[100px] my-8`). Global CSS: `ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }`.
    - No ad slots on CBT pages (accidental-click policy risk during a timed test).
 8. **Strict TypeScript.** No `any`, no `@ts-ignore`, no non-null `!` on external data.
@@ -65,8 +65,8 @@ Plan: `docs/build/BUILD_STEPS.md`. Progress: `docs/build/PROGRESS.md`. UI + feat
 - Timestamps in UTC; display in `Asia/Kolkata`.
 - No leftover `console.log`.
 
-## Commands (created in Step 1 / 1B)
-`npm run dev | build | cf:build | typecheck | lint | test | test:integration | test:e2e | parity | visual | design:css | import:dry | import`
+## Commands
+`npm run dev | build | start | cf:build | preview | deploy | cf-typegen | typecheck | lint | test | test:integration | test:e2e | parity | visual | design:css | import:dry | import | import:ssc-cgl | import:ssc-gd | audit:ntpc | quiz:schedule`
 
 ## Env var names (never commit values; keep `.env.example` current)
-`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL` (pooler, 6543), `ADMIN_IMPORT_SECRET`, `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_R2_PUBLIC_BASE_URL`, `TEST_DATABASE_URL` (tests only)
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL` (pooler, 6543), `ADMIN_IMPORT_SECRET`, `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_R2_PUBLIC_BASE_URL`, `NEXT_PUBLIC_SHOW_AD_PLACEHOLDER`, `NEXT_PUBLIC_ENABLE_UTM_INSPECTOR`, `NEXT_PUBLIC_ENABLE_BLUEPRINT_JSON`, `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` (local dev only), `TEST_DATABASE_URL`, `TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY`, `TEST_SUPABASE_SERVICE_ROLE_KEY` (tests only)

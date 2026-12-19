@@ -1,6 +1,6 @@
 # NTPC question quality review · 14 December 2026
 
-**Local follow-up.** The three findings below were corrected in commit `765cf81`. The divisibility question now has one valid listed answer in both languages, and the Hindi history question has a translated stem and options. Question IDs, positions and answer indices are preserved. The [current review queue](OPENMOCKTEST_QUESTION_ISSUES.json) is empty. These corrections have not been imported into the hosted catalog.
+**Production rollout complete (19 December 2026).** The three findings below were corrected in commit `765cf81` (plus invisible-character normalization in `f901782` across 19 Graduate / 18 Undergraduate papers). The divisibility question now has one valid listed answer in both languages, and the Hindi history question has a translated stem and options. Question IDs, positions and answer indices are preserved. The [current review queue](OPENMOCKTEST_QUESTION_ISSUES.json) is empty. Imported live into Supabase (`post-import-audit.json`: 3/3 `765cf81` fixes live, `ug-2025-08-20-shift-1-hi-q043` ASCII-adjacent joiners `false`) and refreshed in `PUBLIC_PAPERS` KV via the 280-key bulk put (`162` NTPC + `118` SSC GD) + single `/api/admin/revalidate/` call (Worker `17b93699-a6f8-4107-99a3-f4cde6b82a12`).
 
 ## Manual review queue
 

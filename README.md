@@ -41,6 +41,7 @@ npm run design:css
 npm run import:dry
 npm run import
 npm run import:ssc-cgl
+npm run import:ssc-gd
 npm run audit:ntpc
 npm run quiz:schedule
 ```

@@ -286,8 +286,8 @@ export type TestPathInput = {
  * - NTPC full / subject -> /rrb-ntpc-{graduate|undergraduate}/mock-test/{slug}/attempt/?lang=
  * - NTPC pyq_shift / pyq_subject -> /rrb-ntpc-{graduate|undergraduate}/pyq/{slug}/attempt/?lang=
  * - NTPC pyq_chapter -> /rrb-ntpc-{graduate|undergraduate}/chapter/{set}/
- * - SSC CGL pyq_shift -> /ssc-cgl/pyq/{slug}/attempt/?lang=
- * - SSC GD pyq_shift -> /ssc-gd/pyq/{slug}/attempt/?lang=
+ * - SSC CGL pyq_shift / pyq_subject -> /ssc-cgl/pyq/{slug}/attempt/?lang=
+ * - SSC GD pyq_shift / pyq_subject -> /ssc-gd/pyq/{slug}/attempt/?lang=
  * - Other exams -> /{exam}/mock-test/{set}/, /{exam}/pyq/{set}/, /{exam}/chapter/{set}/
  */
 export function testPath(test: TestPathInput): string {

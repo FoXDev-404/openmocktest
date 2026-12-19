@@ -1,4 +1,4 @@
-// The 16 exam hubs from design/home.html. Footers and the command palette read this file.
+// The 17 exam hubs (RRB NTPC split into Graduate and Undergraduate from the 16 in design/home.html). Footers and the command palette read this file.
 import type { ExamHub } from '@/types/domain';
 import { ROUTES } from './routes';
 

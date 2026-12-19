@@ -1,3 +1,6 @@
+> [!WARNING]
+> **SUPERSEDED (frozen 15 December 2026 snapshot, baseline `4e240b5`).** See [`docs/build/PROGRESS.md`](../build/PROGRESS.md) (`19 December 2026`, Worker `17b93699-a6f8-4107-99a3-f4cde6b82a12`) for current status. `0003_guest_grade_receipts` is live, `OPENMOCKTEST_QUESTION_ISSUES.json` is `[]`, visual baselines are approved, and `openmocktest.com`/`www` cutover (`INF-01` / `OMT-002`) is deferred per owner decision.
+
 # OpenMockTest Execution State · 15 December 2026
 
 Step 13 follow-up & RRB NTPC Graduate Hub — Local implementation & verification complete. Baseline `4e240b5`. **Release HELD (`BLOCKED` / `REQUIRES OWNER APPROVAL`).**

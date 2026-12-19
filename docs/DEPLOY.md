@@ -78,7 +78,7 @@ Headless Playwright cannot automate interactive Google OAuth consent screens. `t
 
 ### Database Migrations & Exact RLS / Policy Verification
 
-Apply the schema migrations in order using `DATABASE_URL` (`npx drizzle-kit migrate` reads `src/db/migrations/meta/_journal.json`, which registers all three entries, or run them in the Supabase SQL Editor). Verify live migration status read-only before rollout (Step 2):
+Apply the schema migrations in order using `DATABASE_URL` (`npx drizzle-kit migrate` reads `src/db/migrations/meta/_journal.json`, which registers all three entries, or run them in the Supabase SQL Editor). Verify live migration status read-only before rollout (Step 2). *(Production note, 19 Dec 2026: `drizzle.__drizzle_migrations` records only rows `1` and `2`, although `0003` [`guest_grade_receipts`] IS live — applied manually earlier. Never blindly run `drizzle-kit migrate` against production.)*
 1. `src/db/migrations/0001_init.sql` (15 tables, `private.handle_new_user()` signup trigger, `public.bump_score_bucket()`, `REVOKE ALL` + RLS policies)
 2. `src/db/migrations/0002_ntpc_language_and_precision.sql` (`mock_tests.language`, nullable translations, `numeric(12, 10)` negative marking precision)
 3. `src/db/migrations/0003_guest_grade_receipts.sql` (16th table: `guest_grade_receipts`, RLS enabled, `REVOKE ALL FROM anon, authenticated`, 0 policies, `guest_grade_receipts_age` index; operational notes in §6)
@@ -141,7 +141,7 @@ order by table_name, grantee, privilege_type;
 ### Current Temporary Setup (In-Repo `public/images/` Until R2 Billing Is Enabled)
 
 Cloudflare R2 previously returned API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account (re-verify current billing status in Step 5). Until R2 billing is enabled:
-- The **12 referenced PNG diagrams** across the 48 CEN 06/2025 RRB NTPC papers and the **12 diagrams** across the SSC CGL Tier 1 2025 shifts (24 PNGs total) are mirrored from the enriched datasets into `public/images/<folder>/qNNN.png` and served by Worker `ASSETS`.
+- **210 diagram assets** are mirrored into `public/images/<folder>/` and served by Worker `ASSETS`: **12 PNGs** for CEN 06/2025 RRB NTPC Graduate, **12 PNGs** for SSC CGL Tier 1 2025 (24 PNGs total), and **186 `.webp` files** for SSC GD Constable 2026 (2.88 MiB; UG has 0).
 - Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin (confirm the active setting before running imports so DB `image_url` values match hosted assets).
 
 ### Target Production Cloudflare R2 Setup (Once Billing Is Enabled)
@@ -232,7 +232,21 @@ npm run import:ssc-cgl -- --apply --skip-revalidate
 
 The importer upserts the `ssc-cgl` exam row (sort order after the current maximum), its four `exam_sections` (A reasoning, B gk, C maths, D english, 25 questions each), inserts only missing chapters from the 63-slug metadata list (existing chapter rows are never overwritten), upserts `mock_tests` by source slug (`ssc-cgl-YYYY-MM-DD-shift-N-(en|hi)`), upserts `questions` by `external_id`, and replaces `mock_test_questions` with sequential positions. Seven source shifts are incomplete (96, 88, 75, 99, 96, 98, 94 questions) and keep their actual counts; non-contiguous source question numbers are renumbered for display. The 12 diagrams are copied to `public/images/ssc-cgl-*/` and served by Worker `ASSETS` until R2 is enabled.
 
-Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`), covering `practice:v1-v3`, `exam-counts:v1-v3`, `catalog:v1-v3:<slug>`, `chapters:v1-v2:<slug>`, and the shared `rrb-ntpc` base slug. `POST /api/admin/revalidate/` accepts **exactly 2 tags per call**—one `'catalog'` tag and one `mock:<slug>` tag (`{"tags":["catalog","mock:<slug>"]}`, `src/app/api/admin/revalidate/route.ts`); sending multiple `mock:*` slugs fails with HTTP `400` (`INVALID_TAGS`). Because `invalidateCatalogKvCaches()` clears all catalog keys across all 17 `EXAM_HUBS` (plus `rrb-ntpc`) on every call, 162 sequential calls perform 162 paper puts and 15,552 KV deletes (`96 × 162`). Calling `revalidateTag()` inside the route **cannot** refresh prerendered HTML/ISR pages on Cloudflare Workers while `open-next.config.ts` uses read-only `staticAssetsIncrementalCache`; KV entries update immediately, while prerendered HTML updates only on a new build/deploy. *(Historical one-off note: when upgrading from a pre-v3 Worker that only cleared v1/v2 keys, one authenticated call with `{"tags":["catalog","mock:ssc-cgl-2025-09-12-shift-1-en"]}` clears stale v3 entries.)*
+Catalog invalidation uses `catalogKvKeysToInvalidate` (`src/lib/cache-keys.ts`), covering `practice:v1-v3`, `exam-counts:v1-v3`, `catalog:v1-v3:<slug>`, `chapters:v1-v2:<slug>`, and the shared `rrb-ntpc` base slug. `POST /api/admin/revalidate/` accepts **exactly 2 tags per call**—one `'catalog'` tag and one `mock:<slug>` tag (`{"tags":["catalog","mock:<slug>"]}`, `src/app/api/admin/revalidate/route.ts`); sending multiple `mock:*` slugs fails with HTTP `400` (`INVALID_TAGS`). Because `invalidateCatalogKvCaches()` clears all catalog keys across all 17 `EXAM_HUBS` (plus `rrb-ntpc`) on every call, 162 sequential calls perform 162 paper puts and 15,552 KV deletes (`96 × 162`). For large refreshes (such as the 280-key 19 Dec 2026 rollout: 162 NTPC + 118 SSC GD), prefer Option B: `wrangler kv bulk put --remote` with compact `JSON.stringify` payloads (no TTL, verbatim `"slug":"<slug>"`) followed by **one** `POST /api/admin/revalidate/` call (`281 puts + 96 deletes` instead of `26,880` deletes). Calling `revalidateTag()` inside the route **cannot** refresh prerendered HTML/ISR pages on Cloudflare Workers while `open-next.config.ts` uses read-only `staticAssetsIncrementalCache`; KV entries update immediately, while prerendered HTML updates only on a new build/deploy. *(Historical one-off note: when upgrading from a pre-v3 Worker that only cleared v1/v2 keys, one authenticated call with `{"tags":["catalog","mock:ssc-cgl-2025-09-12-shift-1-en"]}` clears stale v3 entries.)*
+
+### SSC GD Constable 2026 import (`npm run import:ssc-gd`)
+
+The SSC GD 2026 dataset lives at `data/SSC-GD-2026-OpenMockTest-Enriched-v4/` (118 JSON papers = 59 English/Hindi shift pairs, 8,360 single-language question rows: 3,780 EN + 4,580 HI, 186 `.webp` diagrams under `public/images/ssc-gd-2026-*/`, 68 canonical chapters). It is preview-by-default, advisory-locked, and idempotent:
+
+```bash
+# Preflight only (no DB writes, does not load .env*)
+npm run import:ssc-gd -- --dry-run
+
+# Apply transactionally to DB (skip live Worker revalidation when deploying right after)
+npm run import:ssc-gd -- --apply --skip-revalidate
+```
+
+The adapter (`src/lib/ssc-gd-adapter.ts`) maps `exam_slug: 'ssc-gd-2026'` → DB `exams.slug = 'ssc-gd'`, appends `-${language}` to `test_slug` / `set_slug` (fixing source slug collisions), stores `part_d_variant = null` on all rows (papers are asymmetric: 54 × 60Q/45m without Part D and 64 × 80Q/60m with single-variant Part D), escapes `&`/`<`/`>` + converts `\n` → `<br />` before `sanitizeRichText()`, maps `difficulty` `easy/medium/hard` → `1/2/3`, preserves the 9 official SSC answer-key discrepancies and 3 duplicate-option source items verbatim, and inserts only missing chapter slugs (`onConflictDoNothing`). Refresh the 118 `paper:v1:ssc-gd-*` KV keys after deploying (Option B bulk put + 1 revalidate).
 
 ---
 
@@ -244,7 +258,7 @@ After publishing the reviewed NTPC shift papers and verifying the chapter labels
 
 ### Hyperdrive & Worker Deploy
 
-The `PUBLIC_PAPERS` KV binding serves cached public payloads for published papers (162 NTPC + 92 SSC CGL), plus catalog (`catalog:v3:*`, `chapters:v2:*`, `exam-counts:v3`), practice (`practice:v3`), and daily-quiz (`daily-quiz:v1:<IST-date>`) entries. The authenticated `POST /api/admin/revalidate/` endpoint (strict single-slug contract: `{"tags":["catalog","mock:<slug>"]}`) refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public paper endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
+The `PUBLIC_PAPERS` KV binding serves cached public payloads for published papers (**162 NTPC + 92 SSC CGL + 118 SSC GD = 372**), plus catalog (`catalog:v3:*`, `chapters:v2:*`, `exam-counts:v3`), practice (`practice:v3`), and daily-quiz (`daily-quiz:v1:<IST-date>`) entries. The authenticated `POST /api/admin/revalidate/` endpoint (strict single-slug contract: `{"tags":["catalog","mock:<slug>"]}`) refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public paper endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
 
 `open-next.config.ts` configures read-only `staticAssetsIncrementalCache` with `enableCacheInterception: true` to stay inside the Workers Free 10 ms CPU budget. Consequently, `revalidate = 3600` and `revalidateTag()` **cannot** regenerate prerendered HTML/ISR routes at runtime—HTML content is frozen at build time and refreshes on the next Worker deploy, whereas `PUBLIC_PAPERS` KV updates live.
 
@@ -319,8 +333,8 @@ Because Worker isolates share no in-memory state (`AGENTS.md`), rate limiting an
    - Before enabling live AdSense (`NEXT_PUBLIC_ADSENSE_CLIENT`), also replace the placeholder slot IDs in `src/components/home/HomePage.tsx` (`home-top`, `home-bottom`) and `src/components/result/ResultAdSlot.tsx` / `ResultCoreView.tsx` (`1111111111`, `2222222222`) with real AdSense unit IDs.
 3. **CLS & policy guards (already enforced in code):**
    - Every `<ins className="adsbygoogle block">` renders inside `<ClsSafeAdSlot />` (`min-h-[100px] my-8`), and `src/app/globals.css` collapses unfilled slots (`ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }`).
-   - **Zero ad slots** appear on any CBT route (canonical `/rrb-ntpc-{graduate,undergraduate}/{mock-test,pyq}/[slug]/attempt/`, `/ssc-cgl/pyq/[slug]/attempt/`, `/rrb-ntpc-{graduate,undergraduate}/chapter/[chapterSlug]/`, and generic `/[examSlug]/mock-test/[setSlug]/`, `/[examSlug]/previous-year-question-papers/[paperSlug]/`).
-   - Canonical NTPC and SSC CGL attempt routes (`src/server/ntpc-pages.tsx`, `src/server/ssc-cgl-pages.tsx`), generic CBT routes, `/result/*`, `/dashboard/*`, and `/login/` emit `robots: { index: false, follow: false }`, are excluded from `src/app/sitemap.ts`, and remain crawlable in `src/app/robots.ts` (which disallows `/api/` only) so search engines can read the `noindex` directive.
+   - **Zero ad slots** appear on any CBT route (canonical `/rrb-ntpc-{graduate,undergraduate}/{mock-test,pyq}/[slug]/attempt/`, `/ssc-cgl/pyq/[slug]/attempt/`, `/ssc-gd/pyq/[slug]/attempt/`, `/rrb-ntpc-{graduate,undergraduate}/chapter/[chapterSlug]/`, and generic `/[examSlug]/mock-test/[setSlug]/`, `/[examSlug]/previous-year-question-papers/[paperSlug]/`).
+   - Canonical NTPC, SSC CGL, and SSC GD attempt routes (`src/server/ntpc-pages.tsx`, `src/server/ssc-cgl-pages.tsx`, `src/server/ssc-gd-pages.tsx`), generic CBT routes, `/result/*`, `/dashboard/*`, and `/login/` emit `robots: { index: false, follow: false }`, are excluded from `src/app/sitemap.ts`, and remain crawlable in `src/app/robots.ts` (which disallows `/api/` only) so search engines can read the `noindex` directive.
 
 ---
 
