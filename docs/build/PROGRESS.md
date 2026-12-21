@@ -1,5 +1,13 @@
 # Progress
 
+## Step 18 · Admin panel Phase 4 · Paper versions (local)
+
+- Migration 0007 captures published papers in private immutable snapshots. All three dataset importers capture changed publications in the import transaction. A conflicting import of a reviewed published snapshot rolls back. The uncached POST on the existing paper endpoint issues or resolves a server-bound attempt UID. The cached GET remains the public blueprint.
+- Guest and signed-in attempts use the pinned questions, option order, key and marking rules through resume, grading, delayed sync and owner report. Unpublishing stops new starts. Pre-migration scores without verifiable versions retain a summary only. Pre-migration in-progress attempts require a restart.
+- Local PostgreSQL verified RLS, grants, immutability, deduplication, import conflicts, a key and option-order correction, withdrawal and historical reports. Importing 48 NTPC papers with 4,800 questions twice left 48 NTPC versions. Typecheck, lint, Drizzle generate/check, 589 tests including nine integration tests and a fresh 103-page Next build exited 0.
+- Five CBT browser checks passed after rebuilding with the seeded catalog. One isolated auth sync browser test passed with local simulated Supabase Auth and separate PostgreSQL, including retry and reload. Real OAuth remains unverified. Parity and visual each passed three and skipped the existing exam hub, exit 0. See design/diffs and DEVIATIONS.md.
+- No hosted migration or deployment. See docs/DEPLOY.md for coordinated rollout, Cloudflare limits and storage monitoring. Next step covers exam, subject, chapter and syllabus management.
+
 ## Step 17 · Admin panel Phase 3 · 21 December 2026 (local)
 
 - Migration 0006 connects FAQ publication events to a server-only release queue. The supervised `faq:runner` claims one release, pins the approved snapshot, verifies prerendered HTML and JSON-LD and supports OpenNext deployment with public verification. The bilingual admin card shows progress and restricts retry and rollback to Admin and Super Admin.

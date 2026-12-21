@@ -13,7 +13,7 @@ test('a Hindi-only source paper remains in Hindi throughout CBT', async ({ page 
     },
   };
   await page.route(`**${API_ROUTES.mockPaper(paper.test.slug)}`, (route) =>
-    route.fulfill({ json: { ok: true, data: paper } }),
+    route.fulfill({ json: { ok: true, data: route.request().method() === 'POST' ? { paper: paper, clientAttemptUid: route.request().postDataJSON().resumeUid ?? crypto.randomUUID() } : paper } }),
   );
 
   await page.goto('/rrb-ntpc-graduate/pyq/cbt-1-16-march-2026-shift-1/attempt/?lang=hi');

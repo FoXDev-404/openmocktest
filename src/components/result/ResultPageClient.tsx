@@ -162,9 +162,10 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
     () => deriveFallbackTestSummary(testSlug, activeResult),
     [testSlug, activeResult],
   );
-  const resolvedTest = paperQuery.data?.test ?? fallbackTest;
+  const resolvedTest = activeResult?.summary?.test ?? paperQuery.data?.test ?? fallbackTest;
 
   const hasPartDVariants = useMemo(() => {
+    if (activeResult?.summary) return activeResult.partD !== null;
     if (paperQuery.data) {
       return paperQuery.data.questions.some((q) => q.partDVariant !== null);
     }
@@ -364,7 +365,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
   return (
     <ResultCoreView
       test={resolvedTest}
-      sections={paperQuery.data?.sections ?? []}
+      sections={activeResult?.summary?.sections ?? paperQuery.data?.sections ?? []}
       previews={paperQuery.data?.previews}
       result={activeResult}
       resultSource={resultSource}

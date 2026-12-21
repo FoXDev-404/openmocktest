@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { expect, test } from '@playwright/test';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '../../src/db/client';
 import {
   chapters,
@@ -122,7 +122,6 @@ test.describe('guest-to-google sync against isolated test Supabase + Postgres', 
     const setSlug = `set-${suffix}`;
     const testSlug = `${examSlug}-${setSlug}`;
     const chapterSlug = `e2e-sync-ch-${suffix}`;
-    const clientAttemptUid = randomUUID();
     const distDirPath = path.resolve(process.cwd(), ISOLATED_DIST_DIR);
     const tsconfigPath = path.resolve(process.cwd(), 'tsconfig.json');
     const tsconfigSnapshot = readFileSync(tsconfigPath);
@@ -250,6 +249,8 @@ test.describe('guest-to-google sync against isolated test Supabase + Postgres', 
         { testId: seededTestId, questionId: q2Id, sectionId: seededSectionId, position: 2 },
       ]);
 
+      await db.execute(sql`select public.capture_paper_versions(true)`);
+
       // Spawn isolated Next.js dev server wired strictly to TEST_SUPABASE_* and TEST_DATABASE_URL
       const nextBin = path.resolve(process.cwd(), 'node_modules/next/dist/bin/next');
       const childEnv: NodeJS.ProcessEnv = {
@@ -305,6 +306,9 @@ test.describe('guest-to-google sync against isolated test Supabase + Postgres', 
         [q1Id]: { sel: 0 as const, t: 11, m: false },
         [q2Id]: { sel: 1 as const, t: 9, m: false },
       };
+      const startRes = await request.post(ISOLATED_ORIGIN + API_ROUTES.mockPaper(testSlug), { data: {} });
+      expect(startRes.status()).toBe(200);
+      const { data: { clientAttemptUid } } = await startRes.json() as { data: { clientAttemptUid: string } };
       const gradeRes = await request.post(`${ISOLATED_ORIGIN}${API_ROUTES.attemptsGrade}`, {
         data: {
           testSlug,
@@ -490,7 +494,8 @@ test.describe('guest-to-google sync against isolated test Supabase + Postgres', 
             await db.delete(testAttempts).where(eq(testAttempts.testId, seededTestId));
             await db.delete(scoreHistogram).where(eq(scoreHistogram.testId, seededTestId));
             await db.delete(mockTestQuestions).where(eq(mockTestQuestions.testId, seededTestId));
-            await db.delete(mockTests).where(eq(mockTests.id, seededTestId));
+            // Keep the parent of the immutable test snapshot in the isolated test DB.
+            await db.update(mockTests).set({ isPublished: false }).where(eq(mockTests.id, seededTestId));
           }
           if (q1Id || q2Id) {
             for (const qId of [q1Id, q2Id].filter(Boolean)) {
@@ -504,7 +509,7 @@ test.describe('guest-to-google sync against isolated test Supabase + Postgres', 
             await db.delete(examSections).where(eq(examSections.id, seededSectionId));
           }
           if (seededExamId) {
-            await db.delete(exams).where(eq(exams.id, seededExamId));
+            await db.update(exams).set({ isActive: false }).where(eq(exams.id, seededExamId));
           }
         } finally {
           await db.$client.end();

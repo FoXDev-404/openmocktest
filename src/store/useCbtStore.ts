@@ -50,7 +50,7 @@ export type CbtStoreState = CbtPersistedData & {
   setLang: (lang: Lang) => void;
   setPartD: (partD: PartDChoice | null) => void;
   startTest: (paperHash: string, questionId: string | undefined, startIndex?: number) => void;
-  restartTest: (paperHash: string, firstQuestionId: string | undefined, startIndex?: number) => void;
+  restartTest: (paperHash: string, firstQuestionId: string | undefined, startIndex?: number, uid?: string) => void;
   resumeOverlay: (questionId: string | undefined) => void;
   exitOverlay: () => void;
   goToQuestion: (index: number, questionId: string | undefined) => void;
@@ -425,14 +425,14 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
             };
           }),
 
-        restartTest: (paperHash, firstQuestionId, startIndex = 0) =>
+        restartTest: (paperHash, firstQuestionId, startIndex = 0, uid) =>
           set((state) => ({
             ...initialPersistedState(),
             revision: state.revision + 1,
             actionRevision: state.actionRevision + 1,
             lang: state.lang,
             partD: state.partD,
-            clientAttemptUid: generateAttemptUid(),
+            clientAttemptUid: uid ?? generateAttemptUid(),
             stage: 'runner',
             currentIndex: startIndex,
             visited: firstQuestionId ? { [firstQuestionId]: true } : {},

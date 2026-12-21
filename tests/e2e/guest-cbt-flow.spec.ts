@@ -54,7 +54,7 @@ async function setupEmptyCatalogMocks(page: Page, routeTestSlug = 'ssc-gd-cbt-1-
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ ok: true, data: paper }),
+      body: JSON.stringify({ ok: true, data: route.request().method() === 'POST' ? { paper: paper, clientAttemptUid: route.request().postDataJSON().resumeUid ?? crypto.randomUUID() } : paper }),
     });
   });
 

@@ -215,10 +215,25 @@ export const faqReleases = pgTable('faq_releases', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [index('faq_release_state').on(table.state, table.id)]).enableRLS();
 
+export const paperVersions = pgTable('paper_versions', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  testId: uuid('test_id').notNull().references(() => mockTests.id),
+  revision: integer('revision').notNull(),
+  snapshot: jsonb('snapshot').$type<import('@/server/paper-versions').PaperSnapshot>().notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [unique('paper_revision').on(table.testId, table.revision)]).enableRLS();
+
+export const paperStarts = pgTable('paper_starts', {
+  clientAttemptUid: uuid('client_attempt_uid').primaryKey().defaultRandom(),
+  versionId: uuid('version_id').notNull().references(() => paperVersions.id),
+  startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
+
 export const testAttempts = pgTable('test_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
   testId: uuid('test_id').notNull().references(() => mockTests.id),
+  versionId: uuid('version_id').references(() => paperVersions.id),
   clientAttemptUid: uuid('client_attempt_uid').notNull(),
   lang: language('lang').notNull(),
   partD: partDChoice('part_d'),

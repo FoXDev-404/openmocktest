@@ -1,8 +1,8 @@
 import 'server-only';
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
-import { profiles } from '@/db/schema';
+import { profiles, mockTests, testAttempts } from '@/db/schema';
 import type { DbClient } from '@/db/client';
 import { ROUTES, reportPath } from '@/config/routes';
 import type {
@@ -15,7 +15,7 @@ import type {
 import { requireUser } from './auth';
 import { getUserAttemptById } from './attempts';
 import { withDb } from './http';
-import { loadPublishedPaperFromDb } from './papers';
+import { loadResultPreviews } from './papers';
 
 export type ReportProfile = {
   display_name: string | null;
@@ -54,8 +54,10 @@ export async function buildDashboardReport(
   return withDb(async (db) => {
     const attempt = await getUserAttemptById(userId, parsedId.data, db);
     if (!attempt.ok) return null;
-    const paper = await loadPublishedPaperFromDb(attempt.data.testSlug, db);
+    const paper = attempt.data.summary;
     if (!paper) return null;
+    const [test] = await db.select({ examId: mockTests.examId }).from(mockTests)
+      .where(eq(mockTests.slug, attempt.data.testSlug));
     const [profile] = await db
       .select({
         display_name: profiles.displayName,
@@ -75,18 +77,25 @@ export async function buildDashboardReport(
         result: attempt.data,
         test: paper.test,
         sections: paper.sections,
-        previews: paper.previews,
+        previews: test ? await loadResultPreviews(db, test.examId, attempt.data.testSlug) : undefined,
       },
     };
   }, dbOverride);
 }
 
-export async function loadDashboardReport(rawAttemptId: string): Promise<DashboardReportData> {
+export async function loadDashboardReport(rawAttemptId: string): Promise<DashboardReportData | { view: 'historical'; score: string; lang: Lang }> {
   const auth = await requireUser();
   if (!auth.ok) {
     redirect(ROUTES.login + '?next=' + encodeURIComponent(reportPath(rawAttemptId)));
   }
   const built = await buildDashboardReport(auth.user.id, rawAttemptId);
-  if (!built) notFound();
+  if (!built) {
+    if (!attemptIdSchema.safeParse(rawAttemptId).success) notFound();
+    const [legacy] = await withDb(db => db.select({ score: testAttempts.score, lang: testAttempts.lang })
+      .from(testAttempts).where(and(eq(testAttempts.id, rawAttemptId),
+        eq(testAttempts.userId, auth.user.id), isNull(testAttempts.versionId))));
+    if (!legacy) notFound();
+    return { view: 'historical', ...legacy };
+  }
   return { view: 'report', profile: built.profile, report: built.report };
 }

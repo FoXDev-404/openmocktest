@@ -157,7 +157,7 @@ owner, assigns ownership before removing the old membership and records both cha
 
 Headless Playwright cannot automate interactive Google OAuth consent screens. `tests/e2e/guest-to-google-sync.spec.ts` therefore targets the dedicated throwaway Supabase project **`foxdev.404`** (`tiouvvaipovjjjqyzhjv`, `https://tiouvvaipovjjjqyzhjv.supabase.co`):
 1. Enable **Email** provider (with password sign-in) **only** on `tiouvvaipovjjjqyzhjv`.
-2. Apply `0001_init.sql`, `0002_ntpc_language_and_precision.sql`, and `0003_guest_grade_receipts.sql` to `TEST_DATABASE_URL`.
+2. Apply migrations through `0007_paper_versions.sql` to the disposable test database. The sync test archives the test catalog parents because version history is immutable.
 3. Set `TEST_DATABASE_URL`, `TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY`, and `TEST_SUPABASE_SERVICE_ROLE_KEY` in `.env.local` (or `.env`; `.env.local` takes precedence) or CI secrets.
 4. The E2E spec explicitly asserts `TEST_SUPABASE_URL !== NEXT_PUBLIC_SUPABASE_URL` and `TEST_DATABASE_URL !== DATABASE_URL` before creating a confirmed test user via `admin.createUser({ email_confirm: true })`, signing in with `signInWithPassword`, verifying single-shot `omt:unsynced` cloud sync, and cleaning up all test records/users afterwards.
 
@@ -448,3 +448,11 @@ See §2 for migration ordering (`0001`–`0003`) and the 16-table / 5-zero-polic
 Each guest grade uses the paper UUID and random client attempt UUID to claim a score histogram update atomically. No answers, profile, IP or score are kept in receipts. The next grading calls prune at most 16 records older than 24 hours per request. This is a retry window, not permanent deduplication. Expired receipts can remain during inactivity. Monitor table and index sizes against the database budget. Keep rate limits on the grading endpoint.
 
 Roll back application code first. Leave the additive table intact until no deployed Worker uses it. Removing the table or production data requires a separate approved operation. For local builds use isolated database and Next cache directories, disable admin revalidation credentials and never deploy generated review bundles.
+
+## Step 18 · Paper version rollout
+
+Before production activation, finish or drain in-flight attempts from the old client and pause imports. Check migration history, take a backup and measure available storage against a staging copy. Apply 0007 once, after earlier migrations. It snapshots published papers, including their private keys, and leaves unverifiable older attempts unlinked. Existing guest results remain on the device. An unbound attempt cannot be synced or submitted against a replacement answer key. Old in-progress tests need a fresh start.
+
+Verify RLS and absence of client grants on paper_versions and paper_starts. Compare the number of distinct snapshotted test IDs against published tests. Monitor pg_total_relation_size for both tables within the 500 MB budget. Configure a Cloudflare rate limit for POST /api/mocks/*/paper/ before enabling the new client. A new start writes a permanent UUID binding so delayed guest sync remains possible. Resume requests only read it. Keep POST uncached. GET continues to serve the blueprint from KV.
+
+Deploy client and server together. All three importers call capture_paper_versions(true) inside the import transaction. Future reviewed publications must call capture_paper_versions() in the same transaction as live edits, before invalidating catalog caches. This captures shared-question changes across published papers. Unpublish by clearing is_published, retaining the test row. Do not delete versions, recycle slugs or apply corrections directly outside the publication transaction. Check guest resume, saved reports and correction scoring before reopening imports.

@@ -26,6 +26,7 @@ import {
   submitUserAttempt,
   syncUserAttempt,
 } from '@/server/attempts';
+import { openPaper } from '@/server/paper-versions';
 import { buildDashboardReport } from '@/server/dashboard-report';
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL?.trim();
@@ -66,7 +67,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       sql`select to_regclass('public.test_attempts')::text as "tableReg"`,
     );
     if (!tableReg) {
-      for (const file of ['0001_init.sql', '0002_ntpc_language_and_precision.sql', '0003_guest_grade_receipts.sql']) {
+      for (const file of ['0001_init.sql', '0002_ntpc_language_and_precision.sql', '0003_guest_grade_receipts.sql', '0007_paper_versions.sql']) {
         const migrationSql = await readFile(path.join(process.cwd(), 'src/db/migrations', file), 'utf8');
         for (const statement of migrationSql.split('--> statement-breakpoint')) {
           const trimmed = statement.trim();
@@ -204,6 +205,72 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       { testId, questionId: q1Id, sectionId: section.id, position: 1 },
       { testId, questionId: q2Id, sectionId: section.id, position: 2 },
     ]);
+    await db.execute(sql`select public.capture_paper_versions()`);
+  });
+
+  async function start() {
+    const opened = await openPaper(db, testSlug);
+    if (!opened) throw new Error('Expected a published version');
+    return opened.clientAttemptUid;
+  }
+
+  it('pins start, guest resume, submit, delayed sync and reports through correction and withdrawal', async () => {
+    const uid = await start();
+    const before = await openPaper(db, testSlug, uid);
+    expect(JSON.stringify(before)).not.toMatch(/correctIndex|explanation|sourceExam|snapshot|editorManaged/);
+    const [original] = await db.select().from(questions).where(eq(questions.id, q1Id));
+    if (!original) throw new Error('Missing fixture');
+    const payload = { testSlug, clientAttemptUid: uid, lang: 'en' as const, partD: null,
+      timeTakenSec: 12, responses: { [q1Id]: { sel: original.correctIndex, t: 12, m: false } } };
+    try {
+      await db.update(questions).set({ correctIndex: original.correctIndex === 0 ? 1 : 0,
+        optionsEn: original.optionsEn?.slice().reverse() }).where(eq(questions.id, q1Id));
+      await db.execute(sql`select public.capture_paper_versions()`);
+      expect(await openPaper(db, testSlug, uid)).toEqual(before);
+      await expect(db.transaction(async tx => {
+        await tx.update(questions).set({ correctIndex: original.correctIndex }).where(eq(questions.id, q1Id));
+        await tx.execute(sql`select public.capture_paper_versions(true)`);
+      })).rejects.toThrow();
+      const [unchanged] = await db.select().from(questions).where(eq(questions.id, q1Id));
+      expect(unchanged?.correctIndex).not.toBe(original.correctIndex);
+      const fresh = await submitUserAttempt(userId, { ...payload, clientAttemptUid: await start() }, db);
+      expect(fresh).toMatchObject({ ok: true, data: { wrong: 1 } });
+      await db.update(mockTests).set({ isPublished: false }).where(eq(mockTests.id, testId));
+      expect(await openPaper(db, testSlug)).toBeNull();
+      expect(await openPaper(db, testSlug, uid)).toEqual(before);
+      expect(await gradeGuestAttempt(payload, db)).toMatchObject({ ok: true, data: { correct: 1 } });
+      const synced = await syncUserAttempt(userId, { ...payload, submittedAt: new Date().toISOString() }, db);
+      if (!synced.ok || !fresh.ok) throw new Error('Expected saved attempts');
+      expect(await buildDashboardReport(userId, synced.data.attemptId, db))
+        .toMatchObject({ report: { result: { correct: 1 } } });
+      expect(await buildDashboardReport(userId, fresh.data.attemptId, db))
+        .toMatchObject({ report: { result: { wrong: 1 } } });
+      await db.update(testAttempts).set({ versionId: null }).where(eq(testAttempts.id, fresh.data.attemptId));
+      expect(await getUserAttemptById(userId, fresh.data.attemptId, db))
+        .toMatchObject({ ok: false, code: 'HISTORICAL_SCORE_ONLY' });
+      expect(await gradeGuestAttempt({ ...payload, clientAttemptUid: crypto.randomUUID() }, db))
+        .toMatchObject({ ok: false, status: 409 });
+    } finally {
+      await db.update(mockTests).set({ isPublished: true }).where(eq(mockTests.id, testId));
+      await db.update(questions).set({ correctIndex: original.correctIndex, optionsEn: original.optionsEn })
+        .where(eq(questions.id, q1Id));
+      await db.execute(sql`select public.capture_paper_versions()`);
+    }
+  });
+
+  it('keeps versions private, append-only and deduplicated', async () => {
+    const rows = await db.execute(sql`
+      select relrowsecurity as protected,
+        has_table_privilege('anon', oid, 'select') as anon,
+        has_table_privilege('authenticated', oid, 'select') as authenticated
+      from pg_class where oid in ('public.paper_versions'::regclass, 'public.paper_starts'::regclass)
+    `);
+    expect(rows).toHaveLength(2);
+    for (const row of rows) expect(row).toMatchObject({ protected: true, anon: false, authenticated: false });
+    const [capture] = await db.execute(sql`select public.capture_paper_versions() as created`);
+    expect(capture?.created).toBe(0);
+    await expect(db.execute(sql`update public.paper_versions set snapshot = snapshot where test_id = ${testId}`))
+      .rejects.toThrow();
   });
 
   beforeEach(async () => {
@@ -219,7 +286,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
 
   it('rejects mixed stale and current IDs before recording any score or statistics', async () => {
     const payload = {
-      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: crypto.randomUUID(),
+      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: await start(),
       timeTakenSec: 10,
       responses: {
         [q1Id]: { sel: 0 as const, t: 5, m: false },
@@ -240,7 +307,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
 
   it('counts concurrent guest retries once and distinct attempts separately', async () => {
     const payload = {
-      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: crypto.randomUUID(),
+      testSlug, lang: 'en' as const, partD: null, clientAttemptUid: await start(),
       timeTakenSec: 5, responses: { [q1Id]: { sel: 0 as const, t: 5, m: false } },
     };
     if (!testDatabaseUrl) throw new Error('Missing test database');
@@ -248,7 +315,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
     try {
       const results = await Promise.all([gradeGuestAttempt(payload, db), gradeGuestAttempt(payload, other)]);
       for (const result of results) expect(result).toMatchObject({ ok: true, data: { score: 2 } });
-      expect(await gradeGuestAttempt({ ...payload, clientAttemptUid: crypto.randomUUID() }, db)).toMatchObject({ ok: true });
+      expect(await gradeGuestAttempt({ ...payload, clientAttemptUid: await start() }, db)).toMatchObject({ ok: true });
       expect(await db.select().from(scoreHistogram).where(eq(scoreHistogram.testId, testId)))
         .toMatchObject([{ bucket: 2, count: 2 }]);
     } finally {
@@ -267,7 +334,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
           [q2Id]: { sel: 1, t: 10, m: false },
         },
         timeTakenSec: 22,
-        clientAttemptUid: '20000000-0000-4000-8000-000000000001',
+        clientAttemptUid: await start(),
       },
       db,
     );
@@ -290,7 +357,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
         [q2Id]: { sel: 2 as const, t: 9, m: false },
       },
       timeTakenSec: 17,
-      clientAttemptUid: '20000000-0000-4000-8000-000000000002',
+      clientAttemptUid: await start(),
     };
 
     const first = await submitUserAttempt(userId, payload, db);
@@ -339,7 +406,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
         [q1Id]: { sel: 0 as const, t: 10, m: false },
       },
       timeTakenSec: 10,
-      clientAttemptUid: '20000000-0000-4000-8000-000000000003',
+      clientAttemptUid: await start(),
       submittedAt: futureIso,
     };
 
@@ -377,7 +444,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
           [q2Id]: { sel: 1, t: 9, m: false },
         },
         timeTakenSec: 17,
-        clientAttemptUid: '20000000-0000-4000-8000-000000000009',
+        clientAttemptUid: await start(),
       },
       db,
     );

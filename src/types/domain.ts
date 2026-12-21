@@ -178,6 +178,7 @@ export type GradeResult = AttemptGrade & {
 };
 
 export type GradeResponse = GradeResult & {
+  summary?: Pick<PaperPayload, 'test' | 'sections'>;
   solutions: SolutionQuestion[];
   chapterLinks: Record<string, ChapterLink> | null;
 };

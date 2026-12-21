@@ -412,7 +412,10 @@ async function importPapers(
       await tx.insert(mockTestQuestions).values(links);
     }
 
-    if (!replaceNtpc) return [];
+    if (!replaceNtpc) {
+      await tx.execute(sql`select public.capture_paper_versions(true)`);
+      return [];
+    }
 
     const incomingTests = new Set(papers.map(({ dataset }) => dataset.test.slug));
     const shifts = await tx.select({ id: mockTests.id, slug: mockTests.slug }).from(mockTests)
@@ -439,6 +442,7 @@ async function importPapers(
       // Remaining question foreign keys protect bookmarks and other tests, including drills.
       await tx.delete(questions).where(inArray(questions.id, retiredQuestionIds));
     }
+    await tx.execute(sql`select public.capture_paper_versions(true)`);
     return retiredTests.map(({ slug }) => slug);
   });
 }

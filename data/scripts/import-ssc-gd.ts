@@ -392,6 +392,7 @@ async function importPapers(
       await tx.insert(mockTestQuestions).values(links);
     }
 
+    await tx.execute(sql`select public.capture_paper_versions(true)`);
     return {
       examId: exam.id,
       examCreated: exam.created,

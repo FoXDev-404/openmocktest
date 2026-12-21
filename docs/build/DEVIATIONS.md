@@ -409,3 +409,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - Strengthened the measured badge, CTA, and result text colors on their existing backgrounds. Corrected standalone tool and footer heading levels. Footer list links and graduate breadcrumbs have a 24 px minimum target.
 - The Contact page has no original mockup. It renders the whole report form on first paint, including when JavaScript is disabled. A client-only query observer applies URL prefills without replacing the form with a loading card.
+
+## Step 18 · Paper versions
+
+- Dashboard historical score view · no mockup. Uses existing site-card and navy typography with English/Hindi copy. A score without an original version cannot support a verified question review.
+- Existing CBT and result layouts are unchanged. Launch checks the current release, resume retrieves the original version, and failures reuse the existing unavailable card.

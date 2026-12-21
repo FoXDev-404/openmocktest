@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
@@ -50,6 +50,20 @@ async function fetchPaper(testSlug: string, signal: AbortSignal): Promise<PaperP
     (body?.ok === false ? body.error?.message : null) ?? 'The paper could not load. Please try again.',
     response.status >= 500 || response.status === 429 || response.ok,
   );
+}
+
+async function requestStart(slug: string, resumeUid?: string, signal?: AbortSignal) {
+  const response = await fetch(API_ROUTES.mockPaper(slug), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ resumeUid }),
+    signal: signal ?? AbortSignal.timeout(20000),
+  });
+  const body = await response.json() as
+    | { ok: true; data: { clientAttemptUid: string; paper: PaperPayload } }
+    | { ok: false; error: { message: string } };
+  if (!body.ok) throw new PaperLoadError(body.error.message, response.status >= 500);
+  return body.data;
 }
 
 export function CbtPageClient({
@@ -127,9 +141,16 @@ export function CbtPageClient({
     };
   }, []);
 
+  const queryClient = useQueryClient();
+  const launching = useRef(false);
+  const [launchFailed, setLaunchFailed] = useState(false);
+  const resumeUid = startedAt !== null && storedPaperHash?.startsWith('v:') ? clientAttemptUid : null;
   const paperQuery = useQuery({
-    queryKey: ['mock-paper', activeTestSlug],
-    queryFn: ({ signal }) => fetchPaper(activeTestSlug, signal),
+    enabled: hydrated,
+    queryKey: ['mock-paper', activeTestSlug, resumeUid],
+    queryFn: ({ signal }) => resumeUid
+      ? requestStart(activeTestSlug, resumeUid, signal).then(start => start.paper)
+      : fetchPaper(activeTestSlug, signal),
     retry: (failures, error) => failures < 2 && (!(error instanceof PaperLoadError) || error.retryable),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: stage !== 'runner',
@@ -137,7 +158,7 @@ export function CbtPageClient({
   });
   const paper = paperQuery.data;
   const paperLanguage = paper?.test.language;
-  const paperHash = useMemo(() => paper ? computePaperHash(paper) : null, [paper]);
+  const paperHash = useMemo(() => paper ? 'v:' + computePaperHash(paper) : null, [paper]);
   const hasVariants = paper ? paperHasPartDVariants(paper.questions) : false;
   const effectivePartD = hasVariants ? (partD ?? 'hindi') : null;
   const activeQuestions = useMemo(
@@ -155,19 +176,36 @@ export function CbtPageClient({
   const toggleLanguage = useCallback(() => {
     if (!paperLanguage) setLang(lang === 'en' ? 'hi' : 'en');
   }, [paperLanguage, setLang, lang]);
+  const launchFresh = useCallback(async (index = 0) => {
+    if (launching.current) return;
+    launching.current = true;
+    setLaunchFailed(false);
+    try {
+      const opened = await requestStart(activeTestSlug);
+      const { paper: fresh, clientAttemptUid: uid } = opened;
+      const choice = paperHasPartDVariants(fresh.questions) ? (partD ?? 'hindi') : null;
+      const list = filterQuestionsForPartD(fresh.questions, choice);
+      const position = list[index] ? index : 0;
+      queryClient.setQueryData(['mock-paper', activeTestSlug, uid], fresh);
+      setPartD(choice);
+      restartTest('v:' + computePaperHash(fresh), list[position]?.id, position, uid);
+    } catch {
+      setLaunchFailed(true);
+    } finally {
+      launching.current = false;
+    }
+  }, [activeTestSlug, partD, queryClient, restartTest, setPartD]);
+
   const handleLaunchCbt = useCallback((requestedIndex?: number) => {
     if (!paperHash) return;
-    if (hasVariants && !partD) setPartD(effectivePartD);
-    const canResume = startedAt !== null && storedPaperHash === paperHash;
-    const startIndex = requestedIndex ?? (canResume ? currentIndex : 0);
-    const target = activeQuestions[startIndex] ?? activeQuestions[0];
-    startTest(paperHash, target?.id, startIndex);
-  }, [activeQuestions, currentIndex, effectivePartD, hasVariants, paperHash, partD, setPartD, startTest, startedAt, storedPaperHash]);
-  const handleRestartFresh = useCallback(() => {
-    if (!paperHash) return;
-    if (hasVariants && !partD) setPartD(effectivePartD);
-    restartTest(paperHash, activeQuestions[0]?.id, 0);
-  }, [activeQuestions, effectivePartD, hasVariants, paperHash, partD, restartTest, setPartD]);
+    if (!hasInProgressAttempt) {
+      void launchFresh(requestedIndex);
+      return;
+    }
+    const startIndex = requestedIndex ?? currentIndex;
+    startTest(paperHash, activeQuestions[startIndex]?.id, startIndex);
+  }, [activeQuestions, currentIndex, hasInProgressAttempt, launchFresh, paperHash, startTest]);
+  const handleRestartFresh = useCallback(() => { void launchFresh(); }, [launchFresh]);
   useEffect(() => {
     if (paperLanguage && lang !== paperLanguage) {
       setLang(paperLanguage);
@@ -272,7 +310,7 @@ export function CbtPageClient({
     );
   }
 
-  if (!paper) {
+  if (!paper || launchFailed) {
     return pageChrome(
       <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
         <h1 className="font-display text-xl font-extrabold text-[var(--site-navy)]">
@@ -286,7 +324,7 @@ export function CbtPageClient({
         <div className="mt-5 flex justify-center gap-3">
           <button
             type="button"
-            onClick={() => void paperQuery.refetch()}
+            onClick={() => launchFailed ? void launchFresh() : void paperQuery.refetch()}
             className="rounded-xl bg-[var(--site-brand)] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600"
           >
             {copy.retry}

@@ -33,6 +33,9 @@ function r2ImagePatterns(): RemotePattern[] {
 
 function securityHeaders() {
   const unsafeEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+  const authUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+  const localAuth = process.env.NODE_ENV === 'development' && /^http:\/\/(localhost|127\.0\.0\.1):\d{1,5}\/?$/.test(authUrl)
+    ? ' ' + new URL(authUrl).origin : '';
   const csp = [
     "default-src 'self'",
     "base-uri 'self'",
@@ -43,7 +46,7 @@ function securityHeaders() {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://*.supabase.co https://*.supabase.in https://*.workers.dev https://pagead2.googlesyndication.com",
+    "connect-src 'self' https://*.supabase.co https://*.supabase.in https://*.workers.dev https://pagead2.googlesyndication.com" + localAuth,
     "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://accounts.google.com",
   ].join('; ');
 

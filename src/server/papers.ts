@@ -245,63 +245,71 @@ export async function loadPublishedPaperFromDb(
     const sectionRows = await sectionsQuery;
     const questionRows = await questionsQuery;
     const previews = await loadResultPreviews(db, testRow.examId, slug);
-    const sectionTopicMap = new Map<string, { en: string[]; hi: string[] }>();
-    for (const row of questionRows) {
-      let entry = sectionTopicMap.get(row.sectionCode);
-      if (!entry) {
-        entry = { en: [], hi: [] };
-        sectionTopicMap.set(row.sectionCode, entry);
-      }
-      if (row.chapterNameEn) {
-        const formattedEn = formatTopicTitleEn(row.chapterNameEn);
-        if (!entry.en.includes(formattedEn)) entry.en.push(formattedEn);
-      }
-      if (row.chapterNameHi && row.chapterNameHi !== row.chapterNameEn) {
-        if (!entry.hi.includes(row.chapterNameHi)) entry.hi.push(row.chapterNameHi);
-      }
-    }
-    const paperSections =
-      testRow.kind === 'pyq_chapter'
-        ? sectionRows.flatMap((section) => {
-            const count = questionRows.filter((question) => question.sectionCode === section.code).length;
-            return count
-              ? [
-                  {
-                    ...section,
-                    questionCount: count,
-                    topicsEn: formatTopicTitleEn(testRow.titleEn),
-                    topicsHi: formatIsoDatesHi(testRow.titleHi),
-                  },
-                ]
-              : [];
-          })
-        : sectionRows.map((section) => {
-            const derived = sectionTopicMap.get(section.code);
-            return {
-              ...section,
-              topicsEn: derived && derived.en.length > 0 ? derived.en.join(', ') : section.topicsEn,
-              topicsHi:
-                derived && derived.hi.length > 0
-                  ? derived.hi.join(', ')
-                  : section.topicsHi === section.topicsEn && derived && derived.en.length > 0
-                    ? derived.en.join(', ')
-                    : section.topicsHi,
-            };
-          });
-    const paperQuestions = testRow.kind === 'full' ? questionRows : questionRows.map((row) => {
-      const { chapterNameEn, chapterNameHi, ...question } = row;
-      const formattedEn = chapterNameEn ? formatTopicTitleEn(chapterNameEn) : null;
-      const nameHi = chapterNameHi === chapterNameEn ? null : chapterNameHi;
-      return formattedEn || nameHi
-        ? { ...question, topic: { nameEn: formattedEn, nameHi } }
-        : question;
-    });
-    return { ...buildPaperPayload(testRow, paperSections, paperQuestions), previews };
+    return { ...projectPaper(testRow, sectionRows, questionRows), previews };
   }, dbOverride);
 }
 
+export function projectPaper(
+  testRow: PaperTestRow,
+  sectionRows: PaperSectionRow[],
+  questionRows: (PaperQuestionRow & { chapterNameEn: string | null; chapterNameHi: string | null })[],
+) {
+  const sectionTopicMap = new Map<string, { en: string[]; hi: string[] }>();
+  for (const row of questionRows) {
+    let entry = sectionTopicMap.get(row.sectionCode);
+    if (!entry) {
+      entry = { en: [], hi: [] };
+      sectionTopicMap.set(row.sectionCode, entry);
+    }
+    if (row.chapterNameEn) {
+      const formattedEn = formatTopicTitleEn(row.chapterNameEn);
+      if (!entry.en.includes(formattedEn)) entry.en.push(formattedEn);
+    }
+    if (row.chapterNameHi && row.chapterNameHi !== row.chapterNameEn) {
+      if (!entry.hi.includes(row.chapterNameHi)) entry.hi.push(row.chapterNameHi);
+    }
+  }
+  const paperSections =
+    testRow.kind === 'pyq_chapter'
+      ? sectionRows.flatMap((section) => {
+          const count = questionRows.filter((question) => question.sectionCode === section.code).length;
+          return count
+            ? [
+                {
+                  ...section,
+                  questionCount: count,
+                  topicsEn: formatTopicTitleEn(testRow.titleEn),
+                  topicsHi: formatIsoDatesHi(testRow.titleHi),
+                },
+              ]
+            : [];
+        })
+      : sectionRows.map((section) => {
+          const derived = sectionTopicMap.get(section.code);
+          return {
+            ...section,
+            topicsEn: derived && derived.en.length > 0 ? derived.en.join(', ') : section.topicsEn,
+            topicsHi:
+              derived && derived.hi.length > 0
+                ? derived.hi.join(', ')
+                : section.topicsHi === section.topicsEn && derived && derived.en.length > 0
+                  ? derived.en.join(', ')
+                  : section.topicsHi,
+          };
+        });
+  const paperQuestions = testRow.kind === 'full' ? questionRows : questionRows.map((row) => {
+    const { chapterNameEn, chapterNameHi, ...question } = row;
+    const formattedEn = chapterNameEn ? formatTopicTitleEn(chapterNameEn) : null;
+    const nameHi = chapterNameHi === chapterNameEn ? null : chapterNameHi;
+    return formattedEn || nameHi
+      ? { ...question, topic: { nameEn: formattedEn, nameHi } }
+      : question;
+  });
+  return buildPaperPayload(testRow, paperSections, paperQuestions);
+}
+
 /** Small, public catalog suggestions cached with the paper and invalidated on import. */
-async function loadResultPreviews(db: DbClient, examId: string, currentSlug: string): Promise<ResultPreviews> {
+export async function loadResultPreviews(db: DbClient, examId: string, currentSlug: string): Promise<ResultPreviews> {
   const fields = {
     slug: mockTests.slug, setSlug: mockTests.setSlug, kind: mockTests.kind, titleEn: mockTests.titleEn,
     titleHi: mockTests.titleHi, totalQuestions: mockTests.totalQuestions,
@@ -332,120 +340,6 @@ export function getCachedPaperBySlug(slug: string): Promise<PaperPayload | null>
     ['mock-paper', slug],
     { revalidate: 3600, tags: ['catalog', `mock:${slug}`] },
   )();
-}
-
-export async function loadGradingPaperBySlug(
-  slug: string,
-  dbOverride?: DbClient,
-): Promise<GradingPaper | null> {
-  return withDb(async (db) => {
-    const [testRow] = await db
-      .select({
-        id: mockTests.id,
-        slug: mockTests.slug,
-        durationSec: mockTests.durationSec,
-        marksCorrect: mockTests.marksCorrect,
-        marksWrong: mockTests.marksWrong,
-        totalMarks: mockTests.totalMarks,
-        cutoffJson: mockTests.cutoffJson,
-        chapterLinksJson: mockTests.chapterLinksJson,
-      })
-      .from(mockTests)
-      .innerJoin(exams, eq(mockTests.examId, exams.id))
-      .where(and(eq(mockTests.slug, slug), eq(mockTests.isPublished, true), eq(exams.isActive, true)));
-
-    if (!testRow) return null;
-
-    const rows = await db
-      .select({
-        id: questions.id,
-        externalId: questions.externalId,
-        sectionCode: examSections.code,
-        textEn: questions.textEn,
-        textHi: questions.textHi,
-        optionsEn: questions.optionsEn,
-        optionsHi: questions.optionsHi,
-        passageEn: questions.passageEn,
-        passageHi: questions.passageHi,
-        imageUrl: questions.imageUrl,
-        partDVariant: questions.partDVariant,
-        sourceExam: questions.sourceExam,
-        correctIndex: questions.correctIndex,
-        explanationEn: questions.explanationEn,
-        explanationHi: questions.explanationHi,
-        links: questions.linksJson,
-        chapterId: chapters.id,
-        chapterSlug: chapters.slug,
-        chapterNameEn: chapters.nameEn,
-        chapterNameHi: chapters.nameHi,
-        chapterSortOrder: chapters.sortOrder,
-      })
-      .from(mockTestQuestions)
-      .innerJoin(questions, eq(mockTestQuestions.questionId, questions.id))
-      .innerJoin(examSections, eq(mockTestQuestions.sectionId, examSections.id))
-      .leftJoin(chapters, eq(questions.chapterId, chapters.id))
-      .where(and(eq(mockTestQuestions.testId, testRow.id), eq(questions.status, 'published')))
-      .orderBy(asc(mockTestQuestions.position));
-
-    const chapterMap = new Map<string, GradingPaperChapter & { sortOrder: number }>();
-    const questionList: GradingPaperQuestion[] = rows.map((row) => {
-      if (row.chapterId && row.chapterSlug && row.chapterNameEn && row.chapterNameHi) {
-        if (!chapterMap.has(row.chapterId)) {
-          chapterMap.set(row.chapterId, {
-            id: row.chapterId,
-            slug: row.chapterSlug,
-            nameEn: row.chapterNameEn,
-            nameHi: row.chapterNameHi,
-            sortOrder: row.chapterSortOrder ?? 0,
-          });
-        }
-      }
-      return {
-        id: row.id,
-        externalId: row.externalId,
-        sectionCode: row.sectionCode,
-        textEn: row.textEn,
-        textHi: row.textHi,
-        optionsEn: row.optionsEn,
-        optionsHi: row.optionsHi,
-        passageEn: row.passageEn,
-        passageHi: row.passageHi,
-        imageUrl: row.imageUrl,
-        partDVariant: row.partDVariant,
-        sourceExam: row.sourceExam,
-        correctIndex: row.correctIndex,
-        explanationEn: row.explanationEn,
-        explanationHi: row.explanationHi,
-        chapterId: row.chapterId,
-        chapterSlug: row.chapterSlug,
-        chapterNameEn: row.chapterNameEn,
-        chapterNameHi: row.chapterNameHi,
-        links: row.links,
-      };
-    });
-
-    const orderedChapters = [...chapterMap.values()]
-      .sort((a, b) => a.sortOrder - b.sortOrder || a.slug.localeCompare(b.slug))
-      .map(({ id, slug: chapterSlug, nameEn, nameHi }) => ({
-        id,
-        slug: chapterSlug,
-        nameEn,
-        nameHi,
-      }));
-
-    return {
-      testId: testRow.id,
-      testSlug: testRow.slug,
-      durationSec: testRow.durationSec,
-      marksCorrect: Number(testRow.marksCorrect),
-      marksWrong: Number(testRow.marksWrong),
-      totalMarks: Number(testRow.totalMarks),
-      cutoff: testRow.cutoffJson,
-      chapterLinks: testRow.chapterLinksJson,
-      chapters: orderedChapters,
-      questions: questionList,
-    };
-  }, dbOverride);
 }
 
 export type PublishedTestRouteInfo = {

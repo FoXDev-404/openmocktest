@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -235,6 +234,9 @@ test.describe('QA audit remediation & regression checks', () => {
     ];
 
     for (const c of cases) {
+      const start = await request.post('/api/mocks/' + slug + '/paper/', { data: {} });
+      expect(start.status()).toBe(200);
+      const { data: { clientAttemptUid } } = await start.json() as { data: { clientAttemptUid: string } };
       const res = await request.post('/api/attempts/grade/', {
         data: {
           testSlug: slug,
@@ -242,7 +244,7 @@ test.describe('QA audit remediation & regression checks', () => {
           partD: null,
           responses: buildCase(c.right, c.wrong),
           timeTakenSec: 120,
-          clientAttemptUid: randomUUID(),
+          clientAttemptUid,
         },
       });
       expect(res.status()).toBe(200);

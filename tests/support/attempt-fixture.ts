@@ -130,7 +130,7 @@ export async function mockAttemptPaperRoute(page: Page): Promise<void> {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ ok: true, data: payload }),
+      body: JSON.stringify({ ok: true, data: route.request().method() === 'POST' ? { paper: payload, clientAttemptUid: route.request().postDataJSON().resumeUid ?? crypto.randomUUID() } : payload }),
     });
   });
 }

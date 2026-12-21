@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { parseBody, withDb } from '@/server/http';
+import { openPaper } from '@/server/paper-versions';
 import { createHash } from 'node:crypto';
 import { datasetSlug } from '@/lib/validators/dataset';
 import { fail, NO_STORE_HEADERS, ok } from '@/server/http';
@@ -62,4 +65,18 @@ export async function GET(
   }
 
   return ok(paper, { headers });
+}
+
+export async function POST(request: Request, context: { params: Promise<{ slug: string }> }) {
+  const slug = datasetSlug.safeParse((await context.params).slug);
+  if (!slug.success) return fail(404, 'TEST_NOT_FOUND', 'Mock test not found.', NO_STORE_HEADERS);
+  const parsed = await parseBody(request, z.strictObject({ resumeUid: z.uuid().optional() }), NO_STORE_HEADERS);
+  if (!parsed.ok) return parsed.response;
+  try {
+    const start = await withDb(db => openPaper(db, slug.data, parsed.data.resumeUid));
+    return start ? ok(start, { headers: NO_STORE_HEADERS })
+      : fail(404, 'TEST_NOT_FOUND', 'Paper unavailable.', NO_STORE_HEADERS);
+  } catch {
+    return fail(503, 'PAPER_TEMPORARILY_UNAVAILABLE', 'The paper could not load. Please try again.', NO_STORE_HEADERS);
+  }
 }

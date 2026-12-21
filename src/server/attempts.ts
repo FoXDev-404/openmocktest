@@ -3,11 +3,12 @@ import 'server-only';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DbClient } from '@/db/client';
-import { mockTests, profiles, scoreHistogram, testAttempts, userChapterStats } from '@/db/schema';
+import { profiles, scoreHistogram, testAttempts, userChapterStats } from '@/db/schema';
 import { gradeAttempt, percentileFromHistogram } from '@/lib/grading';
 import { datasetSlug } from '@/lib/validators/dataset';
 import { withDb } from '@/server/http';
-import { loadGradingPaperBySlug, toPublicQuestion, type GradingPaper } from '@/server/papers';
+import { attemptPaper, reportPaper } from './paper-versions';
+import { toPublicQuestion, type GradingPaper } from '@/server/papers';
 import type {
   AttemptResponses,
   ChapterSummary,
@@ -235,7 +236,7 @@ async function insertAttemptIdempotently(
     submittedAt,
   }: {
     userId: string;
-    paper: GradingPaper;
+    paper: GradingPaper & { versionId: string };
     input: AttemptPayloadInput;
     built: BuiltAttemptGrade;
     attemptNo: number;
@@ -254,6 +255,7 @@ async function insertAttemptIdempotently(
     .values({
       userId,
       testId: paper.testId,
+      versionId: paper.versionId,
       clientAttemptUid: input.clientAttemptUid,
       lang: input.lang,
       partD: resolvedPartD,
@@ -333,9 +335,9 @@ export async function gradeGuestAttempt(
   dbOverride?: DbClient,
 ): Promise<ServiceResult<GradeResponse>> {
   return withDb(async (db) => {
-    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    const paper = await attemptPaper(db, input.testSlug, input.clientAttemptUid);
     if (!paper) {
-      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+      return { ok: false, status: 409, code: 'PAPER_CHANGED', message: 'This attempt has no verified paper version. Start a new attempt.' };
     }
 
     const initial = gradeAndBuild({
@@ -372,6 +374,7 @@ export async function gradeGuestAttempt(
       ok: true,
       data: {
         ...initial.data.response,
+        summary: paper.summary,
         percentile,
       },
     };
@@ -384,9 +387,9 @@ export async function submitUserAttempt(
   dbOverride?: DbClient,
 ): Promise<ServiceResult<SubmitAttemptResponse>> {
   return withDb(async (db) => {
-    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    const paper = await attemptPaper(db, input.testSlug, input.clientAttemptUid);
     if (!paper) {
-      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+      return { ok: false, status: 409, code: 'PAPER_CHANGED', message: 'This attempt has no verified paper version. Start a new attempt.' };
     }
 
     const built = gradeAndBuild({
@@ -440,6 +443,7 @@ export async function submitUserAttempt(
         ok: true,
         data: {
           ...built.data.response,
+          summary: paper.summary,
           percentile,
           attemptId: saved.id,
           attemptNo: saved.attemptNo,
@@ -456,9 +460,9 @@ export async function syncUserAttempt(
   dbOverride?: DbClient,
 ): Promise<ServiceResult<SyncAttemptResponse>> {
   return withDb(async (db) => {
-    const paper = await loadGradingPaperBySlug(input.testSlug, db);
+    const paper = await attemptPaper(db, input.testSlug, input.clientAttemptUid);
     if (!paper) {
-      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+      return { ok: false, status: 409, code: 'PAPER_CHANGED', message: 'This attempt has no verified paper version. Start a new attempt.' };
     }
 
     const built = gradeAndBuild({
@@ -522,7 +526,8 @@ export async function getUserAttemptById(
       .select({
         id: testAttempts.id,
         testId: testAttempts.testId,
-        testSlug: mockTests.slug,
+        versionId: testAttempts.versionId,
+        score: testAttempts.score,
         lang: testAttempts.lang,
         partD: testAttempts.partD,
         responsesJson: testAttempts.responsesJson,
@@ -531,16 +536,19 @@ export async function getUserAttemptById(
         submittedAt: testAttempts.submittedAt,
       })
       .from(testAttempts)
-      .innerJoin(mockTests, eq(testAttempts.testId, mockTests.id))
       .where(and(eq(testAttempts.id, attemptId), eq(testAttempts.userId, userId)));
 
     if (!attempt) {
       return { ok: false, status: 404, code: 'ATTEMPT_NOT_FOUND', message: 'Attempt not found.' };
     }
 
-    const paper = await loadGradingPaperBySlug(attempt.testSlug, db);
+    if (!attempt.versionId) {
+      return { ok: false, status: 409, code: 'HISTORICAL_SCORE_ONLY',
+        message: 'Saved score: ' + attempt.score + '. Original paper unavailable. Detailed review is disabled.' };
+    }
+    const paper = await reportPaper(db, attempt.testId, attempt.versionId);
     if (!paper) {
-      return { ok: false, status: 404, code: 'TEST_NOT_FOUND', message: 'Mock test not found.' };
+      return { ok: false, status: 409, code: 'PAPER_CHANGED', message: 'This attempt has no verified paper version. Start a new attempt.' };
     }
 
     const buckets = await readHistogram(db, attempt.testId);
@@ -558,6 +566,7 @@ export async function getUserAttemptById(
       ok: true,
       data: {
         ...built.data.response,
+        summary: paper.summary,
         attemptId: attempt.id,
         attemptNo: attempt.attemptNo,
         submittedAt: attempt.submittedAt.toISOString(),
