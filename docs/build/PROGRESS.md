@@ -1,5 +1,13 @@
 # Progress
 
+## Step 19 · Admin panel Phase 4 · Catalog management (local)
+
+- Added searchable bilingual exam, subject/section, syllabus and shared chapter editing at /admin/. Existing slugs and subject relationships stay fixed. Exams support activation and deactivation. Changes require review and publication or an audited Super Admin override. A changed live baseline or stale event blocks publication.
+- Migrations 0008 and 0009 protect append-only catalog history and queue site builds. Publication captures paper versions and invalidates dynamic caches. The existing runner batches publications, isolates build caches and checks the build marker. A local rehearsal processed four requests in one 103-page build.
+- Verified database grants, RLS and history protection. Drizzle generate/check, typecheck, lint, production build and 590 tests across 59 files exited 0. The full suite ran on fresh disposable PostgreSQL after a setup timeout under concurrent visual testing on the larger catalog. No test timeouts were increased.
+- Isolated staff browser workflow passed on desktop and mobile. Parity and visual exited 0 with three passes each and the existing exam-hub skip. Screenshots in design/diffs/admin/catalog-*.png. No mockup, see DEVIATIONS.md.
+- Hosted migrations and deployment remain pending. Config still controls public hubs and navigation. Next step is the question bank.
+
 ## Step 18 · Admin panel Phase 4 · Paper versions (local)
 
 - Migration 0007 captures published papers in private immutable snapshots. All three dataset importers capture changed publications in the import transaction. A conflicting import of a reviewed published snapshot rolls back. The uncached POST on the existing paper endpoint issues or resolves a server-bound attempt UID. The cached GET remains the public blueprint.

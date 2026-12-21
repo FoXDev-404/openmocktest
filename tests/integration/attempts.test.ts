@@ -1,5 +1,4 @@
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
+import { ensureAttemptSchema } from '../support/attempt-schema';
 import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -50,32 +49,7 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
     if (!testDatabaseUrl) throw new Error('TEST_DATABASE_URL is required.');
     db = createDb(testDatabaseUrl);
 
-    const [{ authUsersReg } = { authUsersReg: null }] = await db.execute<{
-      authUsersReg: string | null;
-    }>(sql`select to_regclass('auth.users')::text as "authUsersReg"`);
-    if (!authUsersReg) {
-      await db.execute(sql`create schema if not exists auth`);
-      await db.execute(sql`
-        create table auth.users (
-          id uuid primary key,
-          raw_user_meta_data jsonb
-        )
-      `);
-    }
-
-    const [{ tableReg } = { tableReg: null }] = await db.execute<{ tableReg: string | null }>(
-      sql`select to_regclass('public.test_attempts')::text as "tableReg"`,
-    );
-    if (!tableReg) {
-      for (const file of ['0001_init.sql', '0002_ntpc_language_and_precision.sql', '0003_guest_grade_receipts.sql', '0007_paper_versions.sql']) {
-        const migrationSql = await readFile(path.join(process.cwd(), 'src/db/migrations', file), 'utf8');
-        for (const statement of migrationSql.split('--> statement-breakpoint')) {
-          const trimmed = statement.trim();
-          if (trimmed) await db.execute(sql.raw(trimmed));
-        }
-      }
-    }
-
+    await ensureAttemptSchema(db);
     await db.execute(sql`
       insert into auth.users (id, raw_user_meta_data)
       values (${userId}::uuid, '{"full_name":"Test Aspirant"}'::jsonb),

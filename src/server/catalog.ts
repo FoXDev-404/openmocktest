@@ -131,7 +131,7 @@ const readExam = unstable_cache(
     }
     return result;
   },
-  ['exam-catalog'],
+  ['exam-catalog', process.env.CATALOG_BUILD_ID ?? ''],
   { tags: ['catalog'], revalidate: 3600 },
 );
 
@@ -212,7 +212,7 @@ const readChapterDirectories = unstable_cache(
     await writePublicKvJson(chaptersKvKey(slug), rows, 3600);
     return rows;
   },
-  ['exam-chapters'],
+  ['exam-chapters', process.env.CATALOG_BUILD_ID ?? ''],
   { tags: ['catalog'], revalidate: 3600 },
 );
 
@@ -298,7 +298,7 @@ const readExamPublishedCounts = unstable_cache(
     await writePublicKvJson('exam-counts:v3', result, 3600);
     return result;
   },
-  ['exam-published-counts-v3'],
+  ['exam-published-counts-v3', process.env.CATALOG_BUILD_ID ?? ''],
   { tags: ['catalog'], revalidate: 3600 },
 );
 

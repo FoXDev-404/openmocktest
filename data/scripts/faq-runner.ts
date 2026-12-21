@@ -4,7 +4,9 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { z } from 'zod';
 import { createDb, type DbClient } from '../../src/db/client';
-import { advanceRelease, buildSnapshot, claimRelease } from '../../src/db/faq-releases';
+import { advanceRelease, buildSnapshot, claimRelease, lockFaq } from '../../src/db/faq-releases';
+import { eq, inArray } from 'drizzle-orm';
+import { catalogBuilds, faqReleases } from '../../src/db/schema';
 import { verifyFaqHtml } from '../../src/lib/faq-verification';
 import { ROUTES } from '../../src/config/routes';
 
@@ -12,8 +14,10 @@ const args = process.argv.slice(2);
 const local = args.includes('--local');
 const watch = args.includes('--watch');
 
-function run(entry: string, command: string, id: number) {
-  const env: NodeJS.ProcessEnv = { ...process.env, FAQ_RELEASE_ID: String(id) };
+function run(entry: string, command: string, id: number | string) {
+  const env: NodeJS.ProcessEnv = { ...process.env, CATALOG_BUILD_ID: String(id) };
+  if (typeof id === 'number') env.FAQ_RELEASE_ID = String(id);
+  else delete env.FAQ_RELEASE_ID;
   for (const key of Object.keys(env)) {
     if (key.startsWith('TEST_') || (command === 'build' && key === 'CLOUDFLARE_API_TOKEN')) {
       delete env[key];
@@ -28,9 +32,53 @@ function run(entry: string, command: string, id: number) {
   });
 }
 
+// One build can include multiple approved edits. Changes committed after
+// this claim stay queued for the next build, including during deployment.
+async function processCatalog(db: DbClient, site: URL | null) {
+  const events = await db.transaction(async tx => {
+    await lockFaq(tx);
+    const [faq] = await tx.select().from(faqReleases)
+      .where(inArray(faqReleases.state, ['building', 'deploying', 'queued'])).limit(1);
+    const [active] = await tx.select().from(catalogBuilds).where(eq(catalogBuilds.state, 'building')).limit(1);
+    if (faq || active) return [];
+    return tx.update(catalogBuilds).set({ state: 'building', updatedAt: new Date() })
+      .where(eq(catalogBuilds.state, 'queued')).returning({ id: catalogBuilds.eventId });
+  });
+  const build = events[0]?.id;
+  if (!build) return false;
+  const cli = '@opennextjs/cloudflare/dist/cli/index.js';
+  let success = false;
+  try {
+    await run(local ? 'next/dist/bin/next' : cli, 'build', build);
+    const html = await readFile('.next/server/app/index.html', 'utf8');
+    const marker = 'name="catalog-build" content="' + build + '"';
+    if (!html.includes(marker)) throw new Error('Catalog build was not refreshed');
+    if (site) {
+      await run(cli, 'deploy', build);
+      for (let attempt = 0; attempt < 12; attempt++) {
+        if (attempt) await delay(5000);
+        const response = await fetch(site, {
+          cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(10000),
+        }).catch(() => null);
+        if (response?.ok && (await response.text()).includes(marker)) {
+          success = true;
+          break;
+        }
+      }
+      if (!success) throw new Error('Catalog deployment could not be verified');
+    }
+    success = true;
+    console.info('Verified catalog build for', events.length, 'publication(s)');
+    return true;
+  } finally {
+    await db.update(catalogBuilds).set({ state: success ? 'live' : 'failed', updatedAt: new Date() })
+      .where(inArray(catalogBuilds.eventId, events.map(event => event.id)));
+  }
+}
+
 async function processNext(db: DbClient, site: URL | null) {
   const id = await claimRelease(db);
-  if (!id) return false;
+  if (!id) return processCatalog(db, site);
   let failure: 'build' | 'deploy' | 'verify' = 'build';
   const cli = '@opennextjs/cloudflare/dist/cli/index.js';
   try {

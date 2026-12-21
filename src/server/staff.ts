@@ -2,7 +2,7 @@ import 'server-only';
 import { and, count, desc, eq, isNotNull, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { authUsers } from 'drizzle-orm/supabase';
-import { mockTests, profiles, staffActivity, staffMembers } from '@/db/schema';
+import { exams, mockTests, profiles, staffActivity, staffMembers } from '@/db/schema';
 import type { ChangeStatus, StaffChange } from '@/lib/staff';
 import { withDb } from './http';
 
@@ -22,7 +22,7 @@ export async function loadStaffPage(userId: string) {
     if (!viewer) return null;
 
     const [catalog = { published: 0, exams: 0 }] = await db.select({
-      published: count(), exams: sql<number>`count(distinct ${mockTests.examId})::int`,
+      published: count(), exams: sql<number>`(select count(*)::int from ${exams})`,
     }).from(mockTests).where(eq(mockTests.isPublished, true));
     if (viewer.role !== 'super_admin') return { viewer, catalog, team: null };
 

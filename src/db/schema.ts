@@ -190,6 +190,25 @@ export const staffActivity = pgTable('staff_activity', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [index('staff_activity_created').on(table.createdAt)]).enableRLS();
 
+export const catalogEvents = pgTable('catalog_events', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  targetId: uuid('target_id').notNull(),
+  sequence: integer('sequence').notNull(),
+  action: text('action', { enum: ['save', 'submit', 'return', 'approve', 'publish', 'direct'] }).notNull(),
+  authorId: uuid('author_id').notNull(),
+  actorId: uuid('actor_id').notNull(),
+  content: jsonb('content').$type<import('@/lib/catalog-admin').CatalogEntry>().notNull(),
+  baseline: text('baseline').notNull(),
+  reason: text('reason'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [unique('catalog_event_sequence').on(table.targetId, table.sequence)]).enableRLS();
+
+export const catalogBuilds = pgTable('catalog_builds', {
+  eventId: uuid('event_id').primaryKey().references(() => catalogEvents.id),
+  state: text('state', { enum: ['queued', 'building', 'live', 'failed'] }).default('queued').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}).enableRLS();
+
 export const faqEvents = pgTable('faq_events', {
   id: uuid('id').defaultRandom().primaryKey(),
   faqKey: text('faq_key').notNull(),

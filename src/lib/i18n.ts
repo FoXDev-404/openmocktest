@@ -2,6 +2,45 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const adminCatalogCopy = {
+  en: {
+    title: 'Exam management', exam: 'Exams', section: 'Subjects & syllabus', chapter: 'Chapters',
+    add: { exam: 'Add exam', section: 'Add subject', chapter: 'Add chapter' },
+    search: 'Search by name or slug', pending: 'Pending changes', empty: 'No matching records',
+    nameEn: 'English name', nameHi: 'Hindi name', slug: 'URL slug', sortOrder: 'Display order',
+    groupName: 'Exam group', defaultDurationSec: 'Duration in seconds', defaultMarksCorrect: 'Marks per correct answer',
+    defaultMarksWrong: 'Penalty per wrong answer', isActive: 'Active', inactive: 'Inactive', examId: 'Exam',
+    code: 'Section', subjectKey: 'Subject', questionCount: 'Questions', topicsEn: 'English syllabus', topicsHi: 'Hindi syllabus',
+    subjects: { reasoning: 'Reasoning', gk: 'General knowledge', maths: 'Mathematics', english: 'English', hindi: 'Hindi' },
+    groups: { SSC: 'SSC', Railways: 'Railways', Banking: 'Banking', Police: 'Police' },
+    live: 'Published', direct: 'Published without review', shared: 'Chapters are shared by all exams using this subject.',
+    notice: 'Publishing updates the catalog and queues a rebuild of static pages.',
+    build: 'Latest site build',
+    current: 'Current published values', conflict: 'This record changed. Copy your edits and reload before saving again.',
+    saved: 'Changes saved.', invalid: 'Check required fields, numbers and duplicate slugs or section codes.',
+    cache: 'Published. Cache refresh failed. Check the public catalog.', discard: 'Discard unsaved changes?',
+    needsExam: 'Publish an exam before adding its subjects.', choose: 'Select a record to see its details.',
+  },
+  hi: {
+    title: 'परीक्षा प्रबंधन', exam: 'परीक्षाएँ', section: 'विषय और पाठ्यक्रम', chapter: 'अध्याय',
+    add: { exam: 'परीक्षा जोड़ें', section: 'विषय जोड़ें', chapter: 'अध्याय जोड़ें' },
+    search: 'नाम या स्लग से खोजें', pending: 'लंबित बदलाव', empty: 'कोई रिकॉर्ड नहीं मिला',
+    nameEn: 'अंग्रेज़ी नाम', nameHi: 'हिंदी नाम', slug: 'URL स्लग', sortOrder: 'प्रदर्शन क्रम',
+    groupName: 'परीक्षा समूह', defaultDurationSec: 'समय सेकंड में', defaultMarksCorrect: 'प्रति सही उत्तर अंक',
+    defaultMarksWrong: 'प्रति गलत उत्तर कटौती', isActive: 'सक्रिय', inactive: 'निष्क्रिय', examId: 'परीक्षा',
+    code: 'खंड', subjectKey: 'विषय', questionCount: 'प्रश्न', topicsEn: 'अंग्रेज़ी पाठ्यक्रम', topicsHi: 'हिंदी पाठ्यक्रम',
+    subjects: { reasoning: 'तर्कशक्ति', gk: 'सामान्य ज्ञान', maths: 'गणित', english: 'अंग्रेज़ी', hindi: 'हिंदी' },
+    groups: { SSC: 'एसएससी', Railways: 'रेलवे', Banking: 'बैंकिंग', Police: 'पुलिस' },
+    live: 'प्रकाशित', direct: 'बिना समीक्षा के प्रकाशित', shared: 'इस विषय के अध्याय सभी संबंधित परीक्षाओं में साझा हैं।',
+    notice: 'प्रकाशन से सूची अपडेट होती है और स्थिर पेज दोबारा बनाने का अनुरोध भेजा जाता है।',
+    build: 'साइट की नवीनतम बिल्ड',
+    current: 'अभी प्रकाशित जानकारी', conflict: 'रिकॉर्ड बदल गया है। अपने बदलाव कॉपी करें और पेज फिर खोलें।',
+    saved: 'बदलाव सहेजे गए।', invalid: 'ज़रूरी फ़ील्ड, अंक और दोहराए गए स्लग या खंड जाँचें।',
+    cache: 'प्रकाशित हुआ। कैश अपडेट नहीं हुआ। सार्वजनिक सूची जाँचें।', discard: 'बिना सहेजे बदलाव हटाएँ?',
+    needsExam: 'विषय जोड़ने से पहले परीक्षा प्रकाशित करें।', choose: 'विवरण देखने के लिए रिकॉर्ड चुनें।',
+  },
+};
+
 export const faqReviewCopy = {
   en: {
     busy: 'A release is already in progress. Wait for it to finish.',

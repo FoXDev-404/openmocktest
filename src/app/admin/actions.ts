@@ -1,6 +1,8 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
+import { catalogCommand, type CatalogStatus } from '@/lib/catalog-admin';
+import { recordCatalogAction } from '@/server/catalog-admin';
 import { ROUTES } from '@/config/routes';
 import { changeSchema, type ChangeStatus } from '@/lib/staff';
 import { requireUser } from '@/server/auth';
@@ -8,6 +10,29 @@ import { changeStaff } from '@/server/staff';
 import { faqCommand, type FaqResult } from '@/lib/faq-review';
 import { recordFaqAction } from '@/server/faq-review';
 import { releaseCommand, releaseStatus, requestRelease } from '@/server/releases';
+
+export async function updateCatalog(input: unknown): Promise<CatalogStatus> {
+  const auth = await requireUser();
+  if (!auth.ok) return 'forbidden';
+  const parsed = catalogCommand.safeParse(input);
+  if (!parsed.success) return 'invalid';
+  try {
+    const result = await recordCatalogAction(auth.user.id, parsed.data);
+    if (result.status === 'saved') revalidatePath(ROUTES.admin);
+    if (result.invalidate) {
+      try {
+        revalidateTag('catalog');
+        const { invalidateCatalogPublication } = await import('@/server/public-paper-cache');
+        await invalidateCatalogPublication(result.invalidate.exams, result.invalidate.papers);
+      } catch {
+        return 'cache';
+      }
+    }
+    return result.status;
+  } catch {
+    return 'failed';
+  }
+}
 
 export async function getReleases() {
   const auth = await requireUser();

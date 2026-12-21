@@ -414,3 +414,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - Dashboard historical score view · no mockup. Uses existing site-card and navy typography with English/Hindi copy. A score without an original version cannot support a verified question review.
 - Existing CBT and result layouts are unchanged. Launch checks the current release, resume retrieves the original version, and failures reuse the existing unavailable card.
+
+## Step 19 · Admin catalog
+
+- No mockup. The editor uses the existing admin navigation, site-card, bilingual labels, navy text and review buttons. Record list and form stack on narrow screens. Published identifiers and subject associations are read-only to protect shared links. Existing CBT, result and homepage layouts stay unchanged.
+- The release runner adds a nonvisual catalog-build metadata marker to verify deployment. Local screenshots are in design/diffs/admin/catalog-1440.png and catalog-390.png.

@@ -5,6 +5,7 @@ import { loadStaffPage } from '@/server/staff';
 import { readFaqHistory } from '@/server/faq-review';
 import { allowedFaqActions } from '@/lib/faq-review';
 import { AdminPanel } from './AdminPanel';
+import { readCatalogAdmin } from '@/server/catalog-admin';
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -17,5 +18,6 @@ export default async function AdminPage() {
   const faq = history && {
     history, allowed: allowedFaqActions(data.viewer.role, auth.user.id, history[0]?.event),
   };
-  return <AdminPanel data={data} faq={faq} />;
+  const workspace = await readCatalogAdmin(data.viewer.role, auth.user.id);
+  return <AdminPanel data={data} faq={faq} workspace={workspace} />;
 }

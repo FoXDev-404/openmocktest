@@ -23,6 +23,15 @@ function paperKey(slug: string) {
   return `paper:v1:${slug}`;
 }
 
+export async function invalidateCatalogPublication(exams: string[], papers: string[]) {
+  const store = getPublicKvNamespace();
+  if (!store) return;
+  const keys = [...catalogKvKeysToInvalidate(exams), ...papers.map(paperKey)];
+  for (let i = 0; i < keys.length; i += 8) {
+    await Promise.all(keys.slice(i, i + 8).map(key => store.delete(key)));
+  }
+}
+
 export async function invalidateCatalogKvCaches(hubSlugs: readonly string[]): Promise<void> {
   const store = getPublicKvNamespace();
   if (!store) return;

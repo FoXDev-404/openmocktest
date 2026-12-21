@@ -40,6 +40,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  ...(process.env.CATALOG_BUILD_ID && { other: { 'catalog-build': process.env.CATALOG_BUILD_ID } }),
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'OpenMockTest.com — Free Government Exam Practice',

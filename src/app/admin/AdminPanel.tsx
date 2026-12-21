@@ -7,7 +7,9 @@ import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { faqReviewCopy, staffCopy } from '@/lib/i18n';
+import { adminCatalogCopy, faqReviewCopy, staffCopy } from '@/lib/i18n';
+import { CatalogEditor } from './CatalogEditor';
+import type { CatalogWorkspace } from '@/server/catalog-admin';
 import { FaqReview, type FaqWorkspace } from './FaqReview';
 import { teamRoles, type ChangeStatus, type StaffChange } from '@/lib/staff';
 import type { StaffPageData } from '@/server/staff';
@@ -113,12 +115,15 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
   );
 }
 
-export function AdminPanel({ data, faq }: { data: StaffPageData; faq: FaqWorkspace | null }) {
+export function AdminPanel({ data, faq, workspace }: {
+  data: StaffPageData; faq: FaqWorkspace | null; workspace: CatalogWorkspace | null;
+}) {
   const { viewer, team, catalog } = data;
   const [lang, setLang] = useState(viewer.lang);
   const c = staffCopy[lang];
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
+    ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
     ...(faq ? [{ href: '#faq-review', icon: MessageSquare, label: faqReviewCopy[lang].title }] : []),
     ...(team ? [{ href: '#team', icon: Users, label: c.team }, { href: '#activity', icon: History, label: c.history }] : []),
   ];
@@ -160,6 +165,7 @@ export function AdminPanel({ data, faq }: { data: StaffPageData; faq: FaqWorkspa
                 </div>
               ))}
             </dl>
+            {workspace && <CatalogEditor workspace={workspace} lang={lang} />}
             {faq && <FaqReview key={faq.history[0]?.event.id ?? 'initial'} workspace={faq} lang={lang} />}
             {team && <TeamAccess team={team} lang={lang} />}
           </div>

@@ -337,7 +337,7 @@ export async function loadResultPreviews(db: DbClient, examId: string, currentSl
 export function getCachedPaperBySlug(slug: string): Promise<PaperPayload | null> {
   return unstable_cache(
     () => loadPublishedPaperFromDb(slug),
-    ['mock-paper', slug],
+    ['mock-paper', slug, process.env.CATALOG_BUILD_ID ?? ''],
     { revalidate: 3600, tags: ['catalog', `mock:${slug}`] },
   )();
 }
@@ -394,7 +394,7 @@ async function fetchPublishedTestRouteInfo(
 
 const readPublishedTestRouteInfo = unstable_cache(
   async (slug: string) => fetchPublishedTestRouteInfo(slug),
-  ['published-test-route-info-v2'],
+  ['published-test-route-info-v2', process.env.CATALOG_BUILD_ID ?? ''],
   { tags: ['catalog'], revalidate: 3600 },
 );
 

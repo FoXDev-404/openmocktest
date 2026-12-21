@@ -1,0 +1,34 @@
+import { readFile } from 'node:fs/promises';
+import { sql } from 'drizzle-orm';
+import type { DbClient } from '@/db/client';
+
+// Both integration suites can be the first worker on an empty test database.
+export async function ensureAttemptSchema(db: DbClient) {
+  await db.transaction(async tx => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext('omt-integration-schema'))`);
+    const [auth] = await tx.execute(sql`select to_regclass('auth.users') as present`);
+    if (!auth?.present) {
+      await tx.execute(sql`create schema if not exists auth`);
+      await tx.execute(sql`create table auth.users (
+        id uuid primary key, raw_user_meta_data jsonb, raw_app_meta_data jsonb,
+        email_confirmed_at timestamptz, email text
+      )`);
+    }
+    for (const [table, files] of Object.entries({
+      test_attempts: ['0001_init', '0002_ntpc_language_and_precision', '0003_guest_grade_receipts'],
+      staff_members: ['0004_staff_access'],
+      paper_versions: ['0007_paper_versions'],
+      catalog_events: ['0008_catalog_review'],
+      catalog_builds: ['0009_catalog_builds'],
+    })) {
+      const [existing] = await tx.execute(sql`select to_regclass(${'public.' + table}) as present`);
+      if (existing?.present) continue;
+      for (const file of files) {
+        const migration = await readFile('src/db/migrations/' + file + '.sql', 'utf8');
+        for (const statement of migration.split('--> statement-breakpoint')) {
+          if (statement.trim()) await tx.execute(sql.raw(statement));
+        }
+      }
+    }
+  });
+}

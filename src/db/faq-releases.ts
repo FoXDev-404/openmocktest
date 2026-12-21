@@ -1,6 +1,6 @@
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import type { DbClient } from './client';
-import { faqEvents, faqReleases } from './schema';
+import { catalogBuilds, faqEvents, faqReleases } from './schema';
 import { faqKey } from '@/lib/faq-review';
 
 type Transaction = Parameters<Parameters<DbClient['transaction']>[0]>[0];
@@ -31,6 +31,8 @@ export async function buildSnapshot(db: DbClient, requested?: number) {
 export async function claimRelease(db: DbClient) {
   return db.transaction(async tx => {
     await lockFaq(tx);
+    const [active] = await tx.select().from(catalogBuilds).where(eq(catalogBuilds.state, 'building')).limit(1);
+    if (active) return null;
     const [next] = await tx.select().from(faqReleases)
       .where(inArray(faqReleases.state, ['building', 'deploying', 'queued']))
       .orderBy(faqReleases.id).limit(1);
