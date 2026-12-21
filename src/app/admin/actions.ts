@@ -7,6 +7,19 @@ import { requireUser } from '@/server/auth';
 import { changeStaff } from '@/server/staff';
 import { faqCommand, type FaqResult } from '@/lib/faq-review';
 import { recordFaqAction } from '@/server/faq-review';
+import { releaseCommand, releaseStatus, requestRelease } from '@/server/releases';
+
+export async function getReleases() {
+  const auth = await requireUser();
+  return auth.ok ? releaseStatus(auth.user.id) : null;
+}
+
+export async function manageRelease(input: unknown) {
+  const auth = await requireUser();
+  const command = releaseCommand.safeParse(input);
+  if (!auth.ok || !command.success) return false;
+  return requestRelease(auth.user.id, command.data);
+}
 
 export async function updateFaq(input: unknown): Promise<FaqResult> {
   const auth = await requireUser();

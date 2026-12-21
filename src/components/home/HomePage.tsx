@@ -13,8 +13,9 @@ import { HomeHeader } from '@/components/home/HomeHeader';
 import { PracticeTools } from '@/components/home/PracticeTools';
 import { SiteFooter } from '@/components/home/SiteFooter';
 import { WeeklyBanner } from '@/components/home/WeeklyBanner';
+import type { HomeFaq } from '@/config/home';
 
-export function HomePage() {
+export function HomePage({ faqs, releaseId }: { faqs: readonly HomeFaq[]; releaseId?: number }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -76,7 +77,7 @@ export function HomePage() {
 
         <HomeAdSlot slot="home-bottom" paddingClass="pb-6" />
 
-        <FaqSection />
+        <FaqSection faqs={faqs} releaseId={releaseId} />
       </main>
 
       <SiteFooter />

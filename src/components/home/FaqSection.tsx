@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { HOME_FAQS } from '@/config/home';
+import type { HomeFaq } from '@/config/home';
 
-export function FaqSection() {
+export function FaqSection({ faqs, releaseId }: { faqs: readonly HomeFaq[]; releaseId?: number }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -18,12 +18,13 @@ export function FaqSection() {
           </h2>
         </div>
 
-        <div className="space-y-3.5" id="faqAccordion">
-          {HOME_FAQS.map((faq, index) => {
+        <div className="space-y-3.5" id="faqAccordion" data-faq-release={releaseId}>
+          {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
-                key={faq.question}
+                key={index}
+                lang={faq.lang}
                 className="faq-item rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden"
                 data-open={isOpen ? 'true' : 'false'}
               >

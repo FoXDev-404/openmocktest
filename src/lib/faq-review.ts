@@ -18,7 +18,7 @@ export const faqCommand = z.discriminatedUnion('action', [
   command.extend({ action: z.enum(['submit', 'approve', 'publish', 'direct']) }),
 ]);
 export type FaqCommand = z.infer<typeof faqCommand>;
-export type FaqResult = 'saved' | 'conflict' | 'invalid' | 'forbidden' | 'failed';
+export type FaqResult = 'saved' | 'conflict' | 'invalid' | 'forbidden' | 'failed' | 'busy';
 
 export function allowedFaqActions(
   role: StaffRole, userId: string, current?: FaqEvent,

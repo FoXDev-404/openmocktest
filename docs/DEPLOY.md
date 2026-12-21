@@ -54,9 +54,47 @@ events for the first homepage FAQ (`home-free-tests`). A save creates a new vers
 Review decisions refer to that version. The latest 25 events are visible in the
 panel. The full history stays in the database.
 
-The `publish` and `direct` events record requests for the release process planned
-in Phase 3. They do not trigger a deployment in Phase 2. Only release the exact
-content from a selected request. A later draft can coexist with that request.
+### Automatic FAQ releases (migration 0006)
+
+Apply `src/db/migrations/0006_faq_releases.sql` once after 0005, before building
+the application. Expect 20 public tables. Verify RLS on `faq_releases`, no client
+grants and zero policies. The migration queues only the latest existing publish
+request. Check that request before enabling the runner. New publication requests
+and their queue entries commit in the same transaction.
+
+Run one supervised process on a dedicated build machine with a clean checkout of
+the approved source revision, `npm ci`, the default Next output directory and no
+concurrent deploys or builds. Run from the project root. Export the production
+build environment described in §4, including `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`
+for the actual HTTPS Worker origin and public auth settings. Provide
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` through the runner's secret
+store. Keep test variables and local env files off the runner. Leave
+`FAQ_RELEASE_ID` unset. The runner sets it for one build. Deployment credentials
+belong on the runner only. Use the same production Worker configured in wrangler.jsonc.
+
+- Start `npm run faq:runner -- --deploy --watch` for automatic processing every
+  15 seconds. Without `--watch`, one invocation handles at most one request.
+- The runner builds with OpenNext, verifies the FAQ HTML and JSON-LD, then
+  deploys and checks the public homepage for the exact release marker and content.
+  The public check retries up to 12 times. Ordinary builds reuse the last verified
+  content. A draft saved during a build is excluded from that release.
+- Only Admin and Super Admin can retry a failed request or restore the previous
+  verified FAQ. Rollback rebuilds the FAQ using the runner's current source.
+  The first rollback restores the original homepage FAQ. A failed build leaves
+  the previous deployment active. If deployment or verification is unconfirmed,
+  inspect the Worker and homepage before retrying or restoring the last verified
+  version. The previous Live label represents the last confirmed version.
+- If the runner is killed mid-release, stop it and confirm its child processes
+  have exited. Check Worker traffic and the homepage marker. After resolving any
+  active deployment, in a trusted SQL session mark the interrupted row failed
+  using its exact id and expected state as guards. Set `failure` to `build` for
+  building or `verify` for deploying, and update `updated_at`. Restart the runner
+  and use Retry. An in-flight row deliberately blocks another deployment.
+
+For an isolated rehearsal set `DATABASE_URL` and `TEST_DATABASE_URL` to the same
+disposable PostgreSQL database on 127.0.0.1. Run `npm run faq:runner -- --local`.
+This runs Next's production build and verifies the generated HTML. The rehearsal
+updates release status only in the disposable database and skips Cloudflare.
 
 ### Admin panel foundation (migration 0004)
 

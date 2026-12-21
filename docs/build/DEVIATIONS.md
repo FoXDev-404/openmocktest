@@ -3,6 +3,15 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 17 — FAQ release status and bilingual publication
+
+The admin FAQ card (no mockup) shows recent releases and offers role-gated retry
+and rollback. The homepage accordion keeps its original classes and IDs. A published
+translation appears immediately below its English question using the same row with
+`lang="hi"`. Both rows feed FAQPage structured data. The accordion carries
+`data-faq-release` for public verification. The original configuration has five
+rows and the translated edition has six.
+
 ## Step 16 — Homepage FAQ review (no mockup)
 
 The admin panel adds an FAQ link and a bilingual draft editor with a side-by-side

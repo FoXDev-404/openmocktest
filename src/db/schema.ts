@@ -203,6 +203,18 @@ export const faqEvents = pgTable('faq_events', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [unique('faq_event_sequence').on(table.faqKey, table.sequence)]).enableRLS();
 
+export const faqReleases = pgTable('faq_releases', {
+  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+  eventId: uuid('event_id').references(() => faqEvents.id),
+  actorId: uuid('actor_id').notNull(),
+  kind: text('kind', { enum: ['publish', 'retry', 'rollback'] }).notNull(),
+  state: text('state', { enum: ['queued', 'building', 'deploying', 'live', 'previous', 'failed'] })
+    .notNull().default('queued'),
+  failure: text('failure', { enum: ['build', 'deploy', 'verify'] }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [index('faq_release_state').on(table.state, table.id)]).enableRLS();
+
 export const testAttempts = pgTable('test_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),

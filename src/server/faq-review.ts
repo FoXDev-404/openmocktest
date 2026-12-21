@@ -1,8 +1,9 @@
 import 'server-only';
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
+import { lockFaq } from '@/db/faq-releases';
 import { authUsers } from 'drizzle-orm/supabase';
 import type { DbClient } from '@/db/client';
-import { faqEvents, profiles, staffMembers } from '@/db/schema';
+import { faqEvents, faqReleases, profiles, staffMembers } from '@/db/schema';
 import { allowedFaqActions, faqKey, type FaqCommand, type FaqResult } from '@/lib/faq-review';
 import { withDb } from './http';
 import { verifiedGoogle } from './staff';
@@ -27,23 +28,31 @@ export async function recordFaqAction(
     if (!member || member.role === 'question_manager') return 'forbidden';
 
     // Serialise even the first draft, when there is no row to lock yet.
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${faqKey}, 0))`);
+    await lockFaq(tx);
     const [current] = await tx.select().from(faqEvents)
       .where(eq(faqEvents.faqKey, faqKey)).orderBy(desc(faqEvents.sequence)).limit(1);
     if ((current?.id ?? null) !== command.expected) return 'conflict';
     const allowed = allowedFaqActions(member.role, actorId, current);
     if (!allowed.includes(command.action)) return 'forbidden';
+    if (command.action === 'publish' || command.action === 'direct') {
+      const [latest] = await tx.select().from(faqReleases).orderBy(desc(faqReleases.id)).limit(1);
+      if (latest && ['queued', 'building', 'deploying'].includes(latest.state)) return 'busy';
+    }
 
     const content = command.action === 'save' ? command.content : current?.content;
     if (!content) return 'invalid';
     const version = current?.version ?? 0;
-    await tx.insert(faqEvents).values({
+    const [event] = await tx.insert(faqEvents).values({
       faqKey, actorId, content, action: command.action,
       sequence: (current?.sequence ?? 0) + 1,
       version: command.action === 'save' ? version + 1 : version,
       authorId: command.action === 'save' ? actorId : current?.authorId ?? actorId,
       reason: command.action === 'return' ? command.reason : null,
-    });
+    }).returning({ id: faqEvents.id });
+    if (!event) throw new Error('FAQ event could not be recorded');
+    if (command.action === 'publish' || command.action === 'direct') {
+      await tx.insert(faqReleases).values({ eventId: event.id, actorId, kind: 'publish' });
+    }
     return 'saved';
   }), dbOverride);
 }

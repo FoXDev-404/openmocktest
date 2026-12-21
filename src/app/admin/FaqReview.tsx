@@ -7,6 +7,7 @@ import type { FaqCommand, FaqContent, FaqResult } from '@/lib/faq-review';
 import type { FaqHistory } from '@/server/faq-review';
 import type { Lang } from '@/types/domain';
 import { updateFaq } from './actions';
+import { ReleasePanel } from './ReleasePanel';
 
 export type FaqWorkspace = { history: FaqHistory; allowed: FaqCommand['action'][] };
 const fields = ['questionEn', 'answerEn', 'questionHi', 'answerHi'] as const;
@@ -74,7 +75,7 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
         </span>
       </div>
       {current?.reason && <p className="break-words text-sm font-semibold">{c.reason} · {current.reason}</p>}
-      {(current?.action === 'publish' || current?.action === 'direct') && <p className="text-sm">{c.pending}</p>}
+      <ReleasePanel lang={lang} />
       {allowed.includes('save') && (
         <div className="grid gap-3 sm:grid-cols-2">
           {fields.map(field => {

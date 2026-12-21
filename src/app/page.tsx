@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { HomePage } from '@/components/home/HomePage';
 import { HOME_FAQS } from '@/config/home';
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/config/site';
+import { homepageSnapshot } from '@/server/home-faq';
 
 export const metadata: Metadata = {
   alternates: {
@@ -27,23 +28,26 @@ const websiteJsonLd = {
   },
 };
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: HOME_FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question.replace(/^\d+\.\s*/, ''),
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
-export default function HomeRoute() {
+export default async function HomeRoute() {
+  const snapshot = await homepageSnapshot();
+  const content = snapshot?.content;
+  const faqs = content ? [
+    { question: content.questionEn, answer: content.answerEn },
+    { question: content.questionHi, answer: content.answerHi, lang: 'hi' as const },
+    ...HOME_FAQS.slice(1),
+  ] : HOME_FAQS;
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question.replace(/^\d+\.\s*/, ''),
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
   return (
     <>
-      <HomePage />
+      <HomePage faqs={faqs} releaseId={snapshot?.id} />
       <script type="application/ld+json">{JSON.stringify(websiteJsonLd).replaceAll('<', '\\u003c')}</script>
       <script type="application/ld+json">{JSON.stringify(faqJsonLd).replaceAll('<', '\\u003c')}</script>
     </>

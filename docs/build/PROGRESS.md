@@ -1,5 +1,13 @@
 # Progress
 
+## Step 17 · Admin panel Phase 3 · 21 December 2026 (local)
+
+- Migration 0006 connects FAQ publication events to a server-only release queue. The supervised `faq:runner` claims one release, pins the approved snapshot, verifies prerendered HTML and JSON-LD and supports OpenNext deployment with public verification. The bilingual admin card shows progress and restricts retry and rollback to Admin and Super Admin.
+- Disposable PostgreSQL checks covered RLS, grants and migration from existing publication requests. Local release 1 passed. A deliberate missing build tool in an isolated directory made rollback 2 exit 1 and preserved release 1. Retry 3 restored the five original FAQs, exit 0. Two browser tabs issued one request. Isolated Playwright also verified role controls, the six-row bilingual page and mobile layout. See `design/diffs/admin/release-*.png`.
+- A fresh disposable database applied 0001–0006. The review-to-publish browser flow queued version 3, saved draft 4 and blocked a second publication. The Next HTML and OpenNext homepage cache both matched version 3 in visible rows and structured data, excluding draft 4.
+- Drizzle check, typecheck, lint, 587 tests (58 files), local Next builds, Cloudflare build (55 pages with the test catalog), parity and visual exited 0. Parity and visual each passed three with the existing exam-hub skip. Maximum visual difference on the restored baseline was 1.42%.
+- Production activation requires hosted migrations 0004–0006, owner setup and a supervised runner with deployment credentials per `docs/DEPLOY.md`. Live deployment and public verification remain pending.
+
 ## Step 16 · Admin panel Phase 2 · 21 December 2026 (local)
 
 - Added English/Hindi drafts for the first homepage FAQ, side-by-side preview, review requests, returns with reasons, approvals and version-specific publishing requests. Super Admin bypass is recorded separately. Each change appends an event under a per-FAQ transaction lock. Stale requests are rejected and the editor keeps unsaved text.

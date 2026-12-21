@@ -1,6 +1,7 @@
 import { ROUTES, ntpcTrackPyqAttemptPath } from '@/config/routes';
 
 export type HomeFaq = {
+  lang?: 'hi' | 'en';
   question: string;
   answer: string;
 };
