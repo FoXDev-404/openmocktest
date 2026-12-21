@@ -1,5 +1,12 @@
 # Progress
 
+## Step 15 · Admin panel Phase 1 · 21 December 2026 (local)
+
+- Added bilingual `/admin/` with authenticated server-side membership checks, catalog counts, four assignable staff roles, Super Admin access controls and a 25-entry activity view. Staff membership is independent of student profile roles. Migration 0004 adds two server-only RLS tables. See `docs/DEPLOY.md` for owner setup.
+- Disposable PostgreSQL 18 applied 0001–0004. Client grant checks and owner deletion restriction passed. Drizzle check, typecheck, lint, 581 tests with one worker and production build (1,373 pages with local test data) exited 0.
+- Production parity and visual checks each exited 0 (three passed, existing exam-hub skip, maximum visual difference 1.38%). Local Playwright with isolated Auth passed guest redirect, student denial, all four team roles, activity logging and immediate revocation. Screenshots in `design/diffs/admin/` cover desktop/mobile, light/dark. No dedicated mockup.
+- Hosted migration, verified owner assignment, live OAuth verification and deployment pending. Phase 2 covers content drafts and review.
+
 ## Current State (19 December 2026 — Worker `17b93699-a6f8-4107-99a3-f4cde6b82a12`)
 
 | Area | Verified live value |

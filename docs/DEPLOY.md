@@ -45,6 +45,40 @@ Optional local Worker dev variable:
 
 ## 2. Supabase Setup
 
+### Admin panel foundation (migration 0004)
+
+The 16-table production snapshot below predates this change. Verify 0001–0003 against
+the actual schema before applying `src/db/migrations/0004_staff_access.sql` once in
+a transaction. The hosted migration journal may be missing 0003. After 0004 expect
+18 public tables, including two additional RLS-enabled tables with no client grants
+or policies, `staff_members` and `staff_activity`. The request-scoped database role
+needs to read the verified account fields in `auth.users`.
+
+The owner signs in with Google once. Verify the owner's email and UUID in Supabase
+Auth. In a trusted SQL session, bind that UUID as $1 to the following statement
+inside a transaction after taking `LOCK TABLE public.staff_members IN EXCLUSIVE MODE`.
+Commit only if one activity row was inserted. An empty result means no owner was added.
+
+```sql
+WITH owner AS (
+  INSERT INTO public.staff_members (user_id, role)
+  SELECT id, 'super_admin' FROM auth.users
+  WHERE id = $1::uuid AND email_confirmed_at IS NOT NULL
+    AND raw_app_meta_data ->> 'provider' = 'google'
+    AND NOT EXISTS (SELECT 1 FROM public.staff_members WHERE role = 'super_admin')
+  RETURNING user_id, role
+)
+INSERT INTO public.staff_activity (actor_id, target_id, next_role)
+SELECT user_id, user_id, role FROM owner
+RETURNING id;
+```
+
+Open `/admin/` with that account. Add other verified Google accounts by email.
+Only the owner can manage access. Profile roles and import credentials grant no
+panel access. Membership restricts account deletion until access is removed.
+Ownership transfer requires a trusted database transaction that verifies the new
+owner, assigns ownership before removing the old membership and records both changes.
+
 ### Production Auth (Google OAuth PKCE Only)
 
 > [!IMPORTANT]

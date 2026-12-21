@@ -171,6 +171,24 @@ export const profiles = pgTable('profiles', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const staffRole = pgEnum('staff_role', [
+  'super_admin', 'admin', 'content_editor', 'question_manager', 'reviewer',
+]);
+
+export const staffMembers = pgTable('staff_members', {
+  userId: uuid('user_id').primaryKey().references(() => profiles.id, { onDelete: 'restrict' }),
+  role: staffRole('role').notNull(),
+}).enableRLS();
+
+export const staffActivity = pgTable('staff_activity', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  actorId: uuid('actor_id').notNull(),
+  targetId: uuid('target_id').notNull(),
+  previousRole: staffRole('previous_role'),
+  nextRole: staffRole('next_role'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [index('staff_activity_created').on(table.createdAt)]).enableRLS();
+
 export const testAttempts = pgTable('test_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),

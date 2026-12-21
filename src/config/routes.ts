@@ -25,6 +25,7 @@ export const ROUTES = {
   revision: '/revision/',
   typingTool: '/typing-tool/',
   login: '/login/',
+  admin: '/admin/',
   dashboard: '/dashboard/',
   dashboardTests: '/dashboard/tests/',
   dashboardProgress: '/dashboard/progress/',

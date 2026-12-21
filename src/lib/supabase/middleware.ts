@@ -22,9 +22,11 @@ export async function updateSession(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const { pathname, search } = request.nextUrl;
-  const dashboard = pathname === ROUTES.dashboard.slice(0, -1) || pathname.startsWith(ROUTES.dashboard);
+  const protectedPage = [ROUTES.dashboard, ROUTES.admin].some(
+    path => pathname === path.slice(0, -1) || pathname.startsWith(path),
+  );
   let response: NextResponse;
-  if (dashboard && !user) {
+  if (protectedPage && !user) {
     const login = new URL(ROUTES.login, request.url);
     login.searchParams.set('next', pathname + search);
     response = NextResponse.redirect(login);

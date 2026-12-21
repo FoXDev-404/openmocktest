@@ -3,6 +3,13 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 15 — Admin panel foundation (no mockup)
+
+The protected `/admin/` page reuses the result header/footer, dashboard grid, card
+tokens, theme and sign-out controls. It adds a role summary, responsive section
+navigation and published catalog counts. Only the Super Admin sees the team form
+and the latest 25 role changes. English and Hindi labels live in `staffCopy`.
+
 ## Home header — Sign In replaces Start Free Mock (16 December 2026)
 
 | File / Target | Deviation | Reason |

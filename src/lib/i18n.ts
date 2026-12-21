@@ -2,6 +2,33 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const staffCopy = {
+  en: {
+    title: 'Admin panel', overview: 'Overview', team: 'Team access', history: 'Recent activity',
+    access: 'Your role', exams: 'Active exams', papers: 'Published tests', people: 'Team members',
+    email: 'Google account email', add: 'Add member', hint: 'Use the email of someone who has already signed in with Google.',
+    role: 'Role', save: 'Save', remove: 'Remove access', confirm: 'Remove team access for', deleted: 'Deleted account',
+    none: 'No access', empty: 'Role changes will appear here.', student: 'Student dashboard',
+    roles: { super_admin: 'Super Admin', admin: 'Admin', content_editor: 'Content Editor', question_manager: 'Question Manager', reviewer: 'Reviewer' },
+    saved: 'Team access updated.', missing: 'No verified Google account found for this email.',
+    conflict: 'Membership has changed or already exists. Check the current role.',
+    invalid: 'Check the email and choose a different role.', failed: 'Could not update access. Refresh and try again.',
+    forbidden: 'Only the Super Admin can manage team access.',
+  },
+  hi: {
+    title: 'एडमिन पैनल', overview: 'सारांश', team: 'टीम की अनुमतियाँ', history: 'हाल की गतिविधि',
+    access: 'आपकी भूमिका', exams: 'सक्रिय परीक्षाएँ', papers: 'प्रकाशित टेस्ट', people: 'टीम के सदस्य',
+    email: 'Google खाते का ईमेल', add: 'सदस्य जोड़ें', hint: 'उस व्यक्ति का ईमेल लिखें जिसने पहले Google से साइन इन किया है।',
+    role: 'भूमिका', save: 'सहेजें', remove: 'अनुमति हटाएँ', confirm: 'इस खाते की टीम अनुमति हटाएँ', deleted: 'हटाया गया खाता',
+    none: 'कोई अनुमति नहीं', empty: 'भूमिका में बदलाव यहाँ दिखेंगे।', student: 'विद्यार्थी डैशबोर्ड',
+    roles: { super_admin: 'सुपर एडमिन', admin: 'एडमिन', content_editor: 'सामग्री संपादक', question_manager: 'प्रश्न प्रबंधक', reviewer: 'समीक्षक' },
+    saved: 'टीम की अनुमतियाँ अपडेट हो गईं।', missing: 'इस ईमेल का सत्यापित Google खाता नहीं मिला।',
+    conflict: 'सदस्य पहले से मौजूद है या भूमिका बदल गई है। वर्तमान भूमिका जाँचें।',
+    invalid: 'ईमेल जाँचें और दूसरी भूमिका चुनें।', failed: 'अनुमति अपडेट नहीं हुई। पेज रीफ़्रेश करके फिर कोशिश करें।',
+    forbidden: 'केवल सुपर एडमिन टीम की अनुमतियाँ बदल सकते हैं।',
+  },
+} as const;
+
 export const en = {
   "brandTag": "100% Free • Hindi & English",
   "navHome": "Home",
