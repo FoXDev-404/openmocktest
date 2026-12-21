@@ -6,7 +6,7 @@ import { mockTests, profiles, staffActivity, staffMembers } from '@/db/schema';
 import type { ChangeStatus, StaffChange } from '@/lib/staff';
 import { withDb } from './http';
 
-const verifiedGoogle = and(
+export const verifiedGoogle = and(
   isNotNull(authUsers.emailConfirmedAt),
   sql`auth.users.raw_app_meta_data ->> 'provider' = 'google'`,
 );

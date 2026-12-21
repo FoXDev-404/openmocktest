@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
-import { BookOpen, ChevronRight, GraduationCap, History, LayoutDashboard, ShieldCheck, Users } from 'lucide-react';
+import { BookOpen, ChevronRight, GraduationCap, History, LayoutDashboard, MessageSquare, ShieldCheck, Users } from 'lucide-react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { staffCopy } from '@/lib/i18n';
+import { faqReviewCopy, staffCopy } from '@/lib/i18n';
+import { FaqReview, type FaqWorkspace } from './FaqReview';
 import { teamRoles, type ChangeStatus, type StaffChange } from '@/lib/staff';
 import type { StaffPageData } from '@/server/staff';
 import type { Lang } from '@/types/domain';
@@ -112,12 +113,13 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
   );
 }
 
-export function AdminPanel({ data }: { data: StaffPageData }) {
+export function AdminPanel({ data, faq }: { data: StaffPageData; faq: FaqWorkspace | null }) {
   const { viewer, team, catalog } = data;
   const [lang, setLang] = useState(viewer.lang);
   const c = staffCopy[lang];
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
+    ...(faq ? [{ href: '#faq-review', icon: MessageSquare, label: faqReviewCopy[lang].title }] : []),
     ...(team ? [{ href: '#team', icon: Users, label: c.team }, { href: '#activity', icon: History, label: c.history }] : []),
   ];
   const stats = [
@@ -158,6 +160,7 @@ export function AdminPanel({ data }: { data: StaffPageData }) {
                 </div>
               ))}
             </dl>
+            {faq && <FaqReview key={faq.history[0]?.event.id ?? 'initial'} workspace={faq} lang={lang} />}
             {team && <TeamAccess team={team} lang={lang} />}
           </div>
         </div>

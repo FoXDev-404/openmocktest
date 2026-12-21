@@ -5,6 +5,22 @@ import { ROUTES } from '@/config/routes';
 import { changeSchema, type ChangeStatus } from '@/lib/staff';
 import { requireUser } from '@/server/auth';
 import { changeStaff } from '@/server/staff';
+import { faqCommand, type FaqResult } from '@/lib/faq-review';
+import { recordFaqAction } from '@/server/faq-review';
+
+export async function updateFaq(input: unknown): Promise<FaqResult> {
+  const auth = await requireUser();
+  if (!auth.ok) return 'forbidden';
+  const parsed = faqCommand.safeParse(input);
+  if (!parsed.success) return 'invalid';
+  try {
+    const result = await recordFaqAction(auth.user.id, parsed.data);
+    if (result === 'saved') revalidatePath(ROUTES.admin);
+    return result;
+  } catch {
+    return 'failed';
+  }
+}
 
 export async function updateTeam(input: unknown): Promise<ChangeStatus> {
   const auth = await requireUser();

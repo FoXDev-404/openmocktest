@@ -3,6 +3,14 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 16 — Homepage FAQ review (no mockup)
+
+The admin panel adds an FAQ link and a bilingual draft editor with a side-by-side
+preview, stacked on mobile. The preview shows the expanded question and answer
+using the homepage FAQ card tokens. Role-specific actions, review feedback, queue
+status and the latest 25 events sit inside the admin card. The public accordion
+and its structured data still read the deployed homepage configuration.
+
 ## Step 15 — Admin panel foundation (no mockup)
 
 The protected `/admin/` page reuses the result header/footer, dashboard grid, card

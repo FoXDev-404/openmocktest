@@ -45,6 +45,19 @@ Optional local Worker dev variable:
 
 ## 2. Supabase Setup
 
+### Admin FAQ review (migration 0005)
+
+After 0004, apply `src/db/migrations/0005_faq_review.sql` in a transaction before
+deploying the review panel. Expect 19 public tables. Check that `faq_events` has
+RLS enabled, zero policies and zero anon/authenticated grants. The panel appends
+events for the first homepage FAQ (`home-free-tests`). A save creates a new version.
+Review decisions refer to that version. The latest 25 events are visible in the
+panel. The full history stays in the database.
+
+The `publish` and `direct` events record requests for the release process planned
+in Phase 3. They do not trigger a deployment in Phase 2. Only release the exact
+content from a selected request. A later draft can coexist with that request.
+
 ### Admin panel foundation (migration 0004)
 
 The 16-table production snapshot below predates this change. Verify 0001–0003 against

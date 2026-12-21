@@ -18,6 +18,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core';
 import { authUsers } from 'drizzle-orm/supabase';
+import type { FaqContent } from '@/lib/faq-review';
 import type { AttemptResponses, ChapterSummary, OptionIndex, QuestionLinks } from '@/types/domain';
 
 export const examGroup = pgEnum('exam_group', ['SSC', 'Railways', 'Police', 'Banking']);
@@ -188,6 +189,19 @@ export const staffActivity = pgTable('staff_activity', {
   nextRole: staffRole('next_role'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [index('staff_activity_created').on(table.createdAt)]).enableRLS();
+
+export const faqEvents = pgTable('faq_events', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  faqKey: text('faq_key').notNull(),
+  sequence: integer('sequence').notNull(),
+  version: integer('version').notNull(),
+  action: text('action', { enum: ['save', 'submit', 'return', 'approve', 'publish', 'direct'] }).notNull(),
+  actorId: uuid('actor_id').notNull(),
+  authorId: uuid('author_id').notNull(),
+  content: jsonb('content').$type<FaqContent>().notNull(),
+  reason: text('reason'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [unique('faq_event_sequence').on(table.faqKey, table.sequence)]).enableRLS();
 
 export const testAttempts = pgTable('test_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),

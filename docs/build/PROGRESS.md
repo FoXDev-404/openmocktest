@@ -1,5 +1,12 @@
 # Progress
 
+## Step 16 · Admin panel Phase 2 · 21 December 2026 (local)
+
+- Added English/Hindi drafts for the first homepage FAQ, side-by-side preview, review requests, returns with reasons, approvals and version-specific publishing requests. Super Admin bypass is recorded separately. Each change appends an event under a per-FAQ transaction lock. Stale requests are rejected and the editor keeps unsaved text.
+- Applied migration 0005 on disposable PostgreSQL 18 and verified RLS and client grant restrictions. Drizzle check, typecheck, lint, 585 tests in 57 files and production build (55 pages with the isolated test catalog) exited 0.
+- Isolated Playwright workflow passed twice, from the original FAQ and from a queued version. Verified role controls, concurrent editor conflict, approval reset, both publishing paths and public draft isolation. Screenshots in `design/diffs/admin/faq-{1440,390}.png`. Parity and visual exited 0 with three passes and the existing exam-hub skip each. Maximum visual difference 1.38%.
+- Requests remain queued locally. Phase 3 connects the release process, deployed FAQ and structured data. Production migrations 0004 and 0005, owner setup and live verification remain pending.
+
 ## Step 15 · Admin panel Phase 1 · 21 December 2026 (local)
 
 - Added bilingual `/admin/` with authenticated server-side membership checks, catalog counts, four assignable staff roles, Super Admin access controls and a 25-entry activity view. Staff membership is independent of student profile roles. Migration 0004 adds two server-only RLS tables. See `docs/DEPLOY.md` for owner setup.

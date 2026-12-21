@@ -2,6 +2,35 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const faqReviewCopy = {
+  en: {
+    title: 'Homepage FAQ', preview: 'Preview', history: 'Version history', original: 'Original FAQ',
+    questionEn: 'English question', questionHi: 'Hindi question', answerEn: 'English answer', answerHi: 'Hindi answer',
+    reason: 'Reason for changes', complete: 'Complete both languages before sending for review.',
+    saveFirst: 'Save your changes before continuing.', missing: 'Translation pending',
+    confirm: 'Queue this version for publishing without review?', pending: 'Publishing requires deployment. This version is not live yet.',
+    waiting: 'No draft has been saved yet.', version: 'Version',
+    actions: { save: 'Save draft', submit: 'Send for review', approve: 'Approve', return: 'Request changes', publish: 'Queue for publishing', direct: 'Queue without review' },
+    states: { save: 'Draft', submit: 'In review', approve: 'Approved', return: 'Changes requested', publish: 'Queued for publishing', direct: 'Queued by Super Admin without review' },
+    conflict: 'Someone updated this FAQ. Copy any unsaved text and reload to see the latest version.',
+    forbidden: 'You do not have permission for this action.', invalid: 'Check the fields and try again.',
+    failed: 'Could not confirm this change. Reload to check the history before retrying.',
+  },
+  hi: {
+    title: 'होमपेज के सवाल', preview: 'पूर्वावलोकन', history: 'संस्करणों का इतिहास', original: 'मूल सवाल',
+    questionEn: 'अंग्रेज़ी में सवाल', questionHi: 'हिंदी में सवाल', answerEn: 'अंग्रेज़ी में जवाब', answerHi: 'हिंदी में जवाब',
+    reason: 'बदलाव की वजह', complete: 'समीक्षा के लिए भेजने से पहले दोनों भाषाओं में जानकारी भरें।',
+    saveFirst: 'आगे बढ़ने से पहले बदलाव सहेजें।', missing: 'अनुवाद बाकी है',
+    confirm: 'इस संस्करण को बिना समीक्षा के प्रकाशन के लिए भेजें?', pending: 'प्रकाशन के लिए डिप्लॉय करना होगा। यह संस्करण अभी लाइव नहीं है।',
+    waiting: 'अभी कोई ड्राफ़्ट नहीं सहेजा गया है।', version: 'संस्करण',
+    actions: { save: 'ड्राफ़्ट सहेजें', submit: 'समीक्षा के लिए भेजें', approve: 'मंज़ूर करें', return: 'बदलाव माँगें', publish: 'प्रकाशन के लिए भेजें', direct: 'बिना समीक्षा के भेजें' },
+    states: { save: 'ड्राफ़्ट', submit: 'समीक्षा जारी है', approve: 'मंज़ूर', return: 'बदलाव माँगे गए', publish: 'प्रकाशन की कतार में', direct: 'सुपर एडमिन ने बिना समीक्षा के प्रकाशन के लिए भेजा' },
+    conflict: 'सवाल में बदलाव हुआ है। अपना लिखा हुआ पाठ कॉपी करके पेज फिर से खोलें।',
+    forbidden: 'आपको इस कार्रवाई की अनुमति नहीं है।', invalid: 'जानकारी जाँचकर फिर से कोशिश करें।',
+    failed: 'बदलाव की पुष्टि नहीं हुई। दोबारा कोशिश करने से पहले पेज रीफ़्रेश करके इतिहास देखें।',
+  },
+} as const;
+
 export const staffCopy = {
   en: {
     title: 'Admin panel', overview: 'Overview', team: 'Team access', history: 'Recent activity',
