@@ -318,6 +318,27 @@ export const faqReviewCopy = {
   },
 } as const;
 
+export const studentCopy = {
+  en: {
+    title: 'Student accounts', lookup: 'Search by name or exact email', search: 'Search', browse: 'Browse students',
+    empty: 'No students found.', unnamed: 'No display name', previous: 'Previous', next: 'Next', page: 'Page',
+    back: 'Back to students', joined: 'Joined', target: 'Target exam', name: 'Display name', lang: 'Preferred language',
+    en: 'English', hi: 'Hindi', save: 'Save changes', saved: 'Profile updated.', unchanged: 'No changes to save.',
+    stale: 'This profile changed. Reload before editing.', reload: 'Reload profile', error: 'Account unavailable. Try searching again.',
+    recent: 'Latest 10 saved attempts', score: 'Score', log: 'Latest 10 staff changes', unknown: 'Former account',
+    none: 'No activity yet.', pending: 'Working…', notice: 'Changes are recorded in the staff log.',
+  },
+  hi: {
+    title: 'विद्यार्थी खाते', lookup: 'नाम या पूरे ईमेल से खोजें', search: 'खोजें', browse: 'विद्यार्थी सूची देखें',
+    empty: 'कोई विद्यार्थी नहीं मिला।', unnamed: 'नाम दर्ज नहीं है', previous: 'पिछला', next: 'अगला', page: 'पेज',
+    back: 'विद्यार्थी सूची पर लौटें', joined: 'खाता बना', target: 'लक्षित परीक्षा', name: 'प्रदर्शित नाम', lang: 'पसंदीदा भाषा',
+    en: 'अंग्रेज़ी', hi: 'हिंदी', save: 'बदलाव सहेजें', saved: 'प्रोफ़ाइल अपडेट हुई।', unchanged: 'कोई बदलाव नहीं है।',
+    stale: 'प्रोफ़ाइल बदल गई है। बदलाव से पहले दोबारा लोड करें।', reload: 'प्रोफ़ाइल फिर लोड करें', error: 'खाता उपलब्ध नहीं है। फिर से खोजें।',
+    recent: 'पिछले 10 सहेजे गए प्रयास', score: 'अंक', log: 'टीम के पिछले 10 बदलाव', unknown: 'पुराना खाता',
+    none: 'अभी कोई गतिविधि नहीं है।', pending: 'प्रक्रिया जारी है…', notice: 'बदलाव टीम के रिकॉर्ड में दर्ज होंगे।',
+  },
+};
+
 export const analyticsCopy = {
   en: {
     title: 'Usage analytics', refresh: 'Refresh', loading: 'Loading usage…', failed: 'Could not load usage. Try again.',

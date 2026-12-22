@@ -6,6 +6,7 @@ import { recordCatalogAction } from '@/server/catalog-admin';
 import { ROUTES } from '@/config/routes';
 import { changeSchema, type ChangeStatus } from '@/lib/staff';
 import { readAnalytics } from '@/server/admin-analytics';
+import { studentAccounts, type AccountResult } from '@/server/student-accounts';
 import { requireUser } from '@/server/auth';
 import { changeStaff } from '@/server/staff';
 import { faqCommand, type FaqResult } from '@/lib/faq-review';
@@ -79,4 +80,10 @@ export async function loadAnalytics(days: unknown) {
   if (typeof days !== 'number') return null;
   const auth = await requireUser();
   return auth.ok ? readAnalytics(auth.user.id, days) : null;
+}
+
+export async function manageStudent(input: unknown): Promise<AccountResult> {
+  const auth = await requireUser();
+  if (!auth.ok) return { mode: 'error' };
+  return studentAccounts(auth.user.id, input);
 }

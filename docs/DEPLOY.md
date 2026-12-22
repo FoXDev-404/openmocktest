@@ -532,3 +532,9 @@ Apply migration 0010_question_reports.sql after 0009 and before deploying this r
 Guest submissions are limited to 500 characters of feedback. The application records the submitted context, staff notes and status, without collecting an account ID, email address or IP address from the reporter. Identical normalized reports within one IST day share an entry. Email drafts and clipboard copies remain independent.
 
 Question Managers and Super Admins can create a correction draft for a matched paper and question. Opening a draft does not edit the live paper. Save the correction, send it to a separate Reviewer, then publish the approved version through the Question Bank. If a draft already exists, open it and coordinate the changes. Review unmatched reports manually. Resolve or dismiss with a staff note and reopen when needed. Reviewers have read-only inbox access. Content Editors do not have access.
+
+## Student accounts
+
+Apply `0011_student_changes.sql` after 0010 before deploying the account panel. Keep RLS enabled and client roles without grants. Admin and Super Admin can search non-staff profiles by name or exact email and view the latest ten saved attempts and staff changes per student. Only Super Admin can correct display name and preferred language. Each correction records the actor, student, time and fields changed in the same transaction. Deleting a student profile cascades to its change records.
+
+Verify a correction with a test account and reload the student's dashboard. A competing profile edit must prompt a reload. For an application rollback retain the table and audit records.

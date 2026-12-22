@@ -10,6 +10,8 @@ import { ROUTES } from '@/config/routes';
 import { analyticsCopy, adminCatalogCopy, builderCopy, pageCopy, reportInboxCopy, typingEditorCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
 import { TypingEditor } from './TypingEditor';
 import { UsageAnalytics } from './UsageAnalytics';
+import { StudentAccounts } from './StudentAccounts';
+import { studentCopy } from '@/lib/i18n';
 import { QuizCalendar } from './QuizCalendar';
 import { PageBuilder } from './PageBuilder';
 import { PaperBuilder } from './PaperBuilder';
@@ -131,6 +133,7 @@ export function AdminPanel({ data, faq, workspace }: {
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
     ...(analytics ? [{ href: '#analytics', icon: BarChart3, label: analyticsCopy[lang].title }] : []),
+    ...(analytics ? [{ href: '#students', icon: GraduationCap, label: studentCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#question-reports', icon: MessageSquare, label: reportInboxCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#questions', icon: BookOpen, label: questionBankCopy[lang].title }] : []),
@@ -180,6 +183,7 @@ export function AdminPanel({ data, faq, workspace }: {
               ))}
             </dl>
             {analytics && <UsageAnalytics lang={lang} />}
+            {analytics && <StudentAccounts lang={lang} />}
             {workspace && <CatalogEditor workspace={workspace} lang={lang} />}
             {workspace && <QuestionBank workspace={workspace} lang={lang} />}
             {workspace && <PaperBuilder workspace={workspace} lang={lang} />}

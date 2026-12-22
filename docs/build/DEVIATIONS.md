@@ -3,6 +3,11 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 34 — Student accounts
+
+- No mockup. Reused admin cards, buttons and form styles for a searchable student list, profile, recent saved attempts and staff changes. The two activity lists stack on narrow screens. Only Super Admin sees the edit form.
+- Isolated browser fixtures appear in `design/diffs/admin/students-1440.png` and `design/diffs/admin/students-390.png`.
+
 ## Step 33 — Admin usage analytics
 
 - No mockup. The admin overview reuses dashboard card, button and table styles for student totals, a separate 24-hour guest receipt count and activity by exam. The daily chart adds metric and date-range buttons, a keyboard-accessible day slider, an expandable data table and a CSV download.

@@ -21,6 +21,7 @@ export async function ensureAttemptSchema(db: DbClient) {
       catalog_events: ['0008_catalog_review'],
       catalog_builds: ['0009_catalog_builds'],
       question_reports: ['0010_question_reports'],
+      student_changes: ['0011_student_changes'],
     })) {
       const [existing] = await tx.execute(sql`select to_regclass(${'public.' + table}) as present`);
       if (existing?.present) continue;

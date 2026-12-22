@@ -1,5 +1,11 @@
 # Progress
 
+## Step 34 · Admin panel Phase 8 · Student accounts and activity (local)
+
+- Admin and Super Admin can browse and search non-staff profiles and view recent saved scores and staff changes. Only Super Admin can correct display name and preferred language. Stale changes require a reload. Profile writes and private field-change records commit together.
+- Applied migration 0011 locally and confirmed RLS and no anon or authenticated table privileges. Typecheck, lint, Drizzle check, production build and 635 tests in 74 files passed with exit 0. Local Playwright verified read-only Admin, Super Admin edits, stale reload, editor exclusion and bilingual layouts with simulated authentication. This check and both dashboard tests passed with exit 0. Removed the temporary browser database.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md for screenshots and docs/DEPLOY.md for the pending hosted migration and deployment.
+
 ## Step 33 · Admin panel Phase 8 · Usage analytics (local)
 
 - Admin and Super Admin can view 7, 30 and 90 days of activity in IST, download daily counts and compare exams by attempts, distinct students and mean attempt accuracy. Student counts exclude current staff. Saved attempts include synced guest results. The separate rolling 24-hour receipt count can overlap with synced results and does not measure unique guests. Overview now counts only active exams.

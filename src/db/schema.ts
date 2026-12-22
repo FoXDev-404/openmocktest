@@ -172,6 +172,17 @@ export const profiles = pgTable('profiles', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const studentChanges = pgTable('student_changes', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  studentId: uuid('student_id').notNull().references(() => profiles.id, { onDelete: 'cascade' }),
+  actorId: uuid('actor_id').references(() => profiles.id, { onDelete: 'set null' }),
+  nameChanged: boolean('name_changed').notNull(),
+  languageChanged: boolean('language_changed').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [
+  index('student_changes_recent').on(table.studentId, table.createdAt.desc()),
+]).enableRLS();
+
 export const staffRole = pgEnum('staff_role', [
   'super_admin', 'admin', 'content_editor', 'question_manager', 'reviewer',
 ]);
