@@ -343,7 +343,7 @@ After publishing the reviewed NTPC shift papers and verifying the chapter labels
 
 ### Hyperdrive & Worker Deploy
 
-The `PUBLIC_PAPERS` KV binding serves cached public payloads for published papers (**162 NTPC + 92 SSC CGL + 118 SSC GD = 372**), plus catalog (`catalog:v3:*`, `chapters:v2:*`, `exam-counts:v3`), practice (`practice:v3`), and daily-quiz (`daily-quiz:v1:<IST-date>`) entries. The authenticated `POST /api/admin/revalidate/` endpoint (strict single-slug contract: `{"tags":["catalog","mock:<slug>"]}`) refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public paper endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
+The `PUBLIC_PAPERS` KV binding serves cached public payloads for published papers (**162 NTPC + 92 SSC CGL + 118 SSC GD = 372**), plus catalog (`catalog:v3:*`, `chapters:v2:*`, `exam-counts:v3`), practice (`practice:v4`), and daily-quiz (`daily-quiz:v1:<IST-date>`) entries. The authenticated `POST /api/admin/revalidate/` endpoint (strict single-slug contract: `{"tags":["catalog","mock:<slug>"]}`) refreshes a paper from Postgres after an import and deletes its KV entry when the paper is unpublished. Paper IDs, question order, grading keys, and private attempt data remain in Postgres. The public paper endpoint reports `X-Paper-Source: kv` on a KV hit and falls back to the published catalog on a miss.
 
 `open-next.config.ts` configures read-only `staticAssetsIncrementalCache` with `enableCacheInterception: true` to stay inside the Workers Free 10 ms CPU budget. Consequently, `revalidate = 3600` and `revalidateTag()` **cannot** regenerate prerendered HTML/ISR routes at runtime—HTML content is frozen at build time and refreshes on the next Worker deploy, whereas `PUBLIC_PAPERS` KV updates live.
 
@@ -375,7 +375,7 @@ Deploy sequence:
 | Route | Method | Backing / Cache | Notes |
 |---|---|---|---|
 | `/api/revision/` | `POST` | Postgres (`withDb`), `private, no-store` | Untimed recall prompt fetch and server-side single-question grading (`src/app/api/revision/route.ts`). |
-| `/api/practice/` | `GET` | KV `practice:v3` (300 s TTL) + DB fallback (`X-Practice-Source`) | Published exam counts and English typing passage (`src/app/api/practice/route.ts`). |
+| `/api/practice/` | `GET` | KV `practice:v4` (300 s TTL) + DB fallback (`X-Practice-Source`) | Published exam counts and active English and Hindi typing passages (`src/app/api/practice/route.ts`). |
 | `/api/diagnostic/` | `POST` | Stateless (`gradeAttempt`), `private, no-store` | 5-question NTPC readiness scorer (`src/app/api/diagnostic/route.ts`); legacy `Ntpc.tsx` UI widget was retired—confirm with owner whether to keep or remove the route. |
 
 ### Cloudflare Rate Limiting & Cache Rules (**Deferred — Custom Domain Zone Required**)
@@ -516,3 +516,11 @@ Use Daily Quiz calendar in the admin sidebar to schedule a date after today in I
 An Admin or Super Admin publishes the approved date. The server rechecks the source content and writes three independent questions and a single calendar entry in one transaction. There is no site rebuild. The date is locked and takes effect at midnight Asia/Kolkata. The public endpoint retains its existing fallback to the last scheduled quiz when there is a gap. The calendar excludes today from editing because a fallback response may already be cached.
 
 Pending calendar drafts reserve pairs for other calendar selections until their date passes or their picks change. The offline scheduler retains its existing review-file workflow and shares the publication lock. It does not reserve unpublished calendar drafts. Coordinate bulk runs with the calendar team. If a source or date changes, refresh and review a new selection. No migration, new binding or environment variable is required.
+
+## Step 31 — Typing passages
+
+Open Typing passages in the admin sidebar. A Content Editor or Super Admin selects English or Hindi, enters plain text up to 2,000 characters, sets a difficulty and submits the saved draft. A different Reviewer checks the text and can request changes. An Admin or Super Admin publishes the approved version. Each language has its own history. Loading a previous version into the editor requires saving and reviewing it again before it replaces the live text.
+
+Only published versions enter the public typing_passages table. Existing imported passages remain the fallback per language until first publication. An active run keeps its original ID and text. Keep old passage rows intact for scoring. The widget offers a language selector when both languages are available. Difficulty is editorial metadata and does not affect WPM or accuracy.
+
+Publishing refreshes the Next.js typing-passages tag and invalidates the practice KV keys. Downstream caches can take several minutes to refresh. If a cache warning appears, check /api/practice/ and use the existing catalog revalidation procedure. No new migration or environment variable is required.

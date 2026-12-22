@@ -1,5 +1,11 @@
 # Progress
 
+## Step 31 · Admin panel Phase 7 · Typing passages (local)
+
+- Added separate English and Hindi drafts, preview, difficulty, independent review and publication. Restoring a history entry loads a draft. Published rows retain their IDs for existing runs. The widget locks the language and passage during typing. Practice KV uses v4. No migration. See docs/DEPLOY.md.
+- Typecheck, lint, production build, Drizzle check and all 629 tests in 70 files exited 0. Verified server scoring against a prior passage ID and Hindi text. Six typing and practice browser tests passed, exit 0. The first local workflow run timed out locating a populated textarea. Selecting the textbox by accessible name verified a second English publication and draft restoration, exit 0. Used simulated staff authentication and a disposable database, since removed. No live OAuth, Cloudflare KV or deployment.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md and screenshots under `design/diffs/admin/typing-*.png`.
+
 ## Step 30 · Admin panel Phase 7 · Daily Quiz calendar (local)
 
 - Added an IST calendar with future date selection, published PYQ pairs, bilingual review, change requests and atomic scheduling. Question Managers or Super Admins draft, independent Reviewers approve and Admins or Super Admins publish. The CLI and calendar share candidate selection and a transaction lock. Scheduled questions are locked in the question bank. See docs/DEPLOY.md for offline coordination. No database migration.

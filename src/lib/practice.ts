@@ -4,6 +4,7 @@ export const TYPING_DURATIONS = [30, 60, 120, 300, 600] as const;
 export type PracticeData = {
   counts: Record<string, { mocks: number; pyqs: number; drills?: number; shifts?: number; uniqueDrills?: number }>;
   passage: { id: string; text: string } | null;
+  passageHi?: { id: string; text: string } | null;
 };
 const segmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('hi', { granularity: 'grapheme' })

@@ -1,0 +1,118 @@
+'use client';
+
+import { useState, useTransition } from 'react';
+import { adminCatalogCopy, faqReviewCopy, pageCopy, typingEditorCopy } from '@/lib/i18n';
+import { typingCharacters } from '@/lib/practice';
+import { passageFields, type PassageCommand, type PassageFields } from '@/lib/typing-editor';
+import type { Lang } from '@/types/domain';
+import { readPassage, writePassage } from './typing-actions';
+
+type Workspace = NonNullable<Awaited<ReturnType<typeof readPassage>>>;
+const button = 'min-h-11 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold hover:bg-blue-50 disabled:opacity-40';
+const blank: PassageFields = { text: '', difficulty: 1 };
+
+export function TypingEditor({ lang }: { lang: Lang }) {
+  const c = typingEditorCopy[lang], a = adminCatalogCopy[lang], r = faqReviewCopy[lang], p = pageCopy[lang];
+  const [workspace, setWorkspace] = useState<Workspace>();
+  const [value, setValue] = useState(blank);
+  const [reason, setReason] = useState('');
+  const [message, setMessage] = useState('');
+  const [busy, start] = useTransition();
+  const latest = workspace?.history[0];
+  const initial = latest?.passage ?? workspace?.live ?? blank;
+  const dirty = initial.text !== value.text || initial.difficulty !== value.difficulty;
+  const editable = workspace?.allowed.includes('save');
+  const parsed = passageFields.safeParse(value);
+  const text = parsed.data?.text ?? value.text.trim();
+
+  function accept(next: Workspace | null) {
+    setWorkspace(next ?? undefined);
+    setReason('');
+    const item = next?.history[0]?.passage ?? next?.live ?? blank;
+    setValue({ text: item.text, difficulty: item.difficulty === 2 || item.difficulty === 3 ? item.difficulty : 1 });
+    if (!next) setMessage(r.forbidden);
+  }
+  function open(language: Lang) {
+    if ((dirty || reason) && !window.confirm(a.discard)) return;
+    start(async () => {
+      setMessage('');
+      try { accept(await readPassage(language)); }
+      catch { setMessage(r.failed); }
+    });
+  }
+  function submit(action: PassageCommand['action']) {
+    if (!workspace) return;
+    start(async () => {
+      setMessage('');
+      try {
+        const extra = action === 'save' ? { passage: value } : action === 'return' ? { reason } : {};
+        const status = await writePassage({ action, expected: latest?.id ?? null, lang: workspace.lang, ...extra });
+        if (status === 'conflict' || status === 'forbidden' || status === 'invalid') {
+          setMessage(status === 'conflict' ? p.conflict : status === 'invalid' ? c.invalid : r.forbidden);
+          return;
+        }
+        setMessage(status === 'saved' ? a.saved : c[status]);
+        accept(await readPassage(workspace.lang));
+      } catch { setMessage(r.failed); }
+    });
+  }
+  return <section id="typing-editor" aria-busy={busy} className="site-card min-w-0 space-y-4 p-4 sm:p-6">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-xl font-extrabold">{c.title}</h2>
+      <button className={button} disabled={busy} onClick={() => open(workspace?.lang ?? 'en')}>
+        {workspace ? r.refresh : c.open}
+      </button>
+    </div>
+    <p className="text-sm text-slate-600">{c.hint}</p>
+    {workspace && <fieldset disabled={busy} className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
+        <label>{c.lang} <select className={button} value={workspace.lang}
+          onChange={event => open(event.target.value === 'hi' ? 'hi' : 'en')}>
+          <option value="en">{c.en}</option><option value="hi">{c.hi}</option>
+        </select></label>
+        <label>{c.difficulty} <select className={button} disabled={!editable} value={value.difficulty}
+          onChange={event => { setMessage(''); setValue({ ...value, difficulty: event.target.value === '3' ? 3 : event.target.value === '2' ? 2 : 1 }); }}>
+          {c.levels.map((level, i) => <option key={level} value={i + 1}>{level}</option>)}
+        </select></label>
+        <strong className="rounded-lg bg-slate-100 px-3 py-2">{latest ? r.version + ' ' + latest.sequence + ' · ' +
+          (latest.action === 'publish' ? a.live : r.states[latest.action]) : workspace.live ? a.live : r.waiting}</strong>
+      </div>
+      {latest?.reason && <p className="break-words">{r.reason} · {latest.reason}</p>}
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+        {editable && <label className="min-w-0 text-sm font-bold">{c.text}
+          <textarea lang={workspace.lang} className="site-field mt-2 block w-full p-4 text-base font-normal leading-7" rows={7}
+            maxLength={2000} value={value.text} onChange={event => { setMessage(''); setValue({ ...value, text: event.target.value }); }} />
+        </label>}
+        <div className="min-w-0 text-sm">
+          <h3 className="mb-2 font-bold">{r.preview}</h3>
+          <p lang={workspace.lang} className="whitespace-pre-wrap break-words rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-[15px] leading-[1.8]">{text || c.empty}</p>
+          <p className="mt-2 text-slate-600">{text ? text.split(/\s+/u).length : 0} {c.words} · {typingCharacters(text).length} {c.characters} · {value.text.length}/2000</p>
+        </div>
+        {!editable && <div className="min-w-0 text-sm">
+          <h3 className="mb-2 font-bold">{c.live}</h3>
+          <p lang={workspace.lang} className="whitespace-pre-wrap break-words rounded-2xl border p-4 leading-7">{workspace.live?.text ?? c.empty}</p>
+        </div>}
+      </div>
+      {editable && dirty && !parsed.success && <p role="alert" className="text-sm text-rose-700">{c.invalid}</p>}
+      {workspace.allowed.includes('return') && <label className="block text-sm font-bold">{r.reason}
+        <textarea className="mt-1 block w-full rounded-xl border p-3" maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+      </label>}
+      <div className="flex flex-wrap gap-2">
+        {workspace.allowed.map(action => <button key={action} className={button} onClick={() => submit(action)}
+          disabled={action === 'return' ? !reason.trim() : !parsed.success ||
+            (action === 'save' ? !dirty && latest?.action !== 'return' : dirty)}>{r.actions[action]}</button>)}
+      </div>
+      {workspace.history.length > 0 && <details>
+        <summary className="cursor-pointer text-sm font-bold">{r.history}</summary>
+        {workspace.history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-sm">
+          <span>{row.sequence} · {row.action === 'publish' ? a.live : r.states[row.action]} · {new Date(row.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
+          {editable && <button className={button} onClick={() => {
+            if (dirty && !window.confirm(a.discard)) return;
+            setValue(row.passage); setMessage('');
+          }}>{p.restore}</button>}
+        </div>)}
+      </details>}
+    </fieldset>}
+    <p role="status" className="text-sm font-bold">{message}</p>
+  </section>;
+}

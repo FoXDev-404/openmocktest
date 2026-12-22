@@ -1,12 +1,14 @@
-import { and, eq, asc, sql, lte } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { unstable_cache } from 'next/cache';
 import { hasDatabaseConfig } from '@/db';
-import { exams, mockTests, typingPassages } from '@/db/schema';
+import { exams, mockTests } from '@/db/schema';
 import { ok, fail, withDb, NO_STORE_HEADERS } from '@/server/http';
 import { readPublicKvJson, writePublicKvJson } from '@/server/public-paper-cache';
 import type { PracticeData } from '@/lib/practice';
 
-const PRACTICE_KV_KEY = 'practice:v3';
+import { livePassage } from '@/server/typing-editor';
+
+const PRACTICE_KV_KEY = 'practice:v4';
 
 const readPractice = unstable_cache(
   async (): Promise<PracticeData> =>
@@ -16,20 +18,9 @@ const readPractice = unstable_cache(
         .from(mockTests)
         .innerJoin(exams, eq(exams.id, mockTests.examId))
         .where(and(eq(exams.isActive, true), eq(mockTests.isPublished, true)));
-      const passageQuery = db
-        .select({ id: typingPassages.id, text: typingPassages.text })
-        .from(typingPassages)
-        .where(
-          and(
-            eq(typingPassages.lang, 'en'),
-            sql`length(trim(${typingPassages.text})) > 0`,
-            lte(sql`length(${typingPassages.text})`, 2000),
-          ),
-        )
-        .orderBy(asc(typingPassages.difficulty), asc(typingPassages.id))
-        .limit(1);
       const rows = await countsQuery;
-      const [passage] = await passageQuery;
+      const passage = await livePassage(db, 'en');
+      const passageHi = await livePassage(db, 'hi');
       const counts: PracticeData['counts'] = Object.create(null);
       const uniqueShifts = new Map<string, Set<string>>();
       const uniqueChapters = new Map<string, Set<string>>();
@@ -70,10 +61,10 @@ const readPractice = unstable_cache(
           entry.mocks += 1;
         }
       }
-      return { counts, passage: passage ?? null };
+      return { counts, passage, passageHi };
     }),
-  ['home-practice'],
-  { tags: ['catalog'], revalidate: 3600 },
+  ['home-practice-v4'],
+  { tags: ['catalog', 'typing-passages'], revalidate: 3600 },
 );
 
 export async function GET() {

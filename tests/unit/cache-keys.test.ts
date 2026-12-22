@@ -5,6 +5,7 @@ describe('catalog KV cache invalidation keys', () => {
   it('covers every current catalog cache version', () => {
     const keys = catalogKvKeysToInvalidate(['ssc-cgl']);
     expect(keys).toContain('practice:v3');
+    expect(keys).toContain('practice:v4');
     expect(keys).toContain('exam-counts:v3');
     expect(keys).toContain('catalog:v3:ssc-cgl');
     expect(keys).toContain('chapters:v2:ssc-cgl');

@@ -200,6 +200,27 @@ export const adminCatalogCopy = {
   },
 };
 
+export const typingEditorCopy = {
+  en: {
+    title: 'Typing passages', open: 'Open editor', lang: 'Passage language', en: 'English', hi: 'हिंदी',
+    text: 'Passage text', difficulty: 'Difficulty', levels: ['Easy', 'Standard', 'Advanced'],
+    hint: 'Publish one passage per language. A new version applies to new tests. Tests in progress keep their original text.',
+    live: 'Current passage', empty: 'No passage published yet.', words: 'words', characters: 'typing characters',
+    invalid: 'Enter plain text up to 2,000 characters. Remove markup, tabs and hidden controls.',
+    published: 'Published. Cached pages may take a few minutes to refresh.',
+    cache: 'Published, but the practice cache did not refresh. Check the typing tool.',
+  },
+  hi: {
+    title: 'टाइपिंग गद्यांश', open: 'एडिटर खोलें', lang: 'गद्यांश की भाषा', en: 'English', hi: 'हिंदी',
+    text: 'गद्यांश', difficulty: 'कठिनाई', levels: ['आसान', 'मध्यम', 'कठिन'],
+    hint: 'हर भाषा का एक गद्यांश प्रकाशित करें। नया संस्करण नए टेस्ट पर लागू होगा। चल रहे टेस्ट का पाठ वही रहेगा।',
+    live: 'वर्तमान गद्यांश', empty: 'अभी कोई गद्यांश प्रकाशित नहीं है।', words: 'शब्द', characters: 'टाइपिंग अक्षर',
+    invalid: '2,000 अक्षरों तक सादा पाठ लिखें। मार्कअप, टैब और छिपे हुए नियंत्रण हटाएँ।',
+    published: 'प्रकाशित। कैश अपडेट होने में कुछ मिनट लग सकते हैं।',
+    cache: 'प्रकाशित हुआ लेकिन कैश अपडेट नहीं हुआ। टाइपिंग टूल जाँचें।',
+  },
+} as const;
+
 export const quizCalendarCopy = {
   en: {
     title: 'Daily Quiz calendar', open: 'Open calendar', date: 'Quiz date (IST)', scheduled: 'Scheduled',

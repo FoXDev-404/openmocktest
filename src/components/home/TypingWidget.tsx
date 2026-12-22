@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { typingCharacters, typingCounts, TYPING_DURATION, TYPING_DURATIONS } from '@/lib/practice';
 import { typingResult } from '@/lib/grading';
 import { typingCopy as copy } from '@/lib/typing-copy';
-import { practiceCopy as c } from '@/lib/i18n';
+import { practiceCopy as c, typingEditorCopy } from '@/lib/i18n';
+import type { Lang } from '@/types/domain';
 import { usePractice, saveIfSignedIn } from './usePractice';
 import { ROUTES, API_ROUTES } from '@/config/routes';
 
@@ -21,7 +22,11 @@ export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
   const practice = usePractice();
   const [run, setRun] = useState(0);
   const [duration, setDuration] = useState<number>(TYPING_DURATION);
-  const passage = practice.data?.passage;
+  const [language, setLanguage] = useState<Lang>('en');
+  const [active, setActive] = useState<{ lang: Lang; passage: { id: string; text: string } } | null>(null);
+  const english = practice.data?.passage, hindi = practice.data?.passageHi;
+  const lang = active?.lang ?? (english && hindi ? language : hindi ? 'hi' : 'en');
+  const passage = active?.passage ?? (lang === 'hi' ? hindi : english);
   if (!passage)
     return (
       <div
@@ -74,16 +79,20 @@ export function TypingWidget({ standalone = false }: { standalone?: boolean }) {
       key={passage.id + '-' + run}
       passage={passage.text}
       id={passage.id}
+      lang={lang}
+      onLanguage={english && hindi ? setLanguage : undefined}
+      onStart={() => setActive({ lang, passage })}
       standalone={standalone}
       duration={duration}
       onDurationChange={setDuration}
-      restart={() => setRun((n) => n + 1)}
+      restart={() => { setActive(null); setRun((n) => n + 1); }}
       focus={run > 0}
     />
   );
 }
 
 function TypingRun({
+  lang, onLanguage, onStart,
   passage,
   id,
   standalone,
@@ -92,6 +101,9 @@ function TypingRun({
   duration,
   onDurationChange,
 }: {
+  lang: Lang;
+  onLanguage?: (language: Lang) => void;
+  onStart: () => void;
   passage: string;
   id: string;
   standalone: boolean;
@@ -175,6 +187,7 @@ function TypingRun({
     if (start.current === null) {
       if (!value) return;
       start.current = Date.now();
+      onStart();
       setStarted(true);
     }
     const ms = Math.max(0, Date.now() - start.current);
@@ -203,6 +216,14 @@ function TypingRun({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {onLanguage && <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <span>{typingEditorCopy.en.lang}</span>
+            <select id="typingLanguage" className="site-field min-h-[44px] px-3 text-sm font-semibold"
+              value={lang} disabled={started} onChange={event => onLanguage(event.target.value === 'hi' ? 'hi' : 'en')}>
+              <option value="en">{typingEditorCopy.en.en}</option>
+              <option value="hi">{typingEditorCopy.en.hi}</option>
+            </select>
+          </label>}
           {standalone && (
             <label className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
               <span>{copy.duration}</span>
@@ -273,6 +294,7 @@ function TypingRun({
         <div className="order-2 lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:row-span-2 flex flex-col gap-3.5">
           <div
             id="typingPassageDisplay"
+            lang={lang}
             onClick={() => inputRef.current?.focus()}
             className="whitespace-pre-wrap break-words p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-sm sm:text-[15px] leading-[1.8] text-slate-600 select-none cursor-text"
             aria-label="Typing test passage"
@@ -298,6 +320,7 @@ function TypingRun({
 
           <textarea
             id="typingInputArea"
+            lang={lang}
             ref={inputRef}
             rows={4}
             maxLength={2000}

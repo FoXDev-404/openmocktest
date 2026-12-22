@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 31 — Typing passages
+
+No mockup for the admin editor. It reuses the builder's form, review and history controls. Reviewers see the proposed passage beside the current one. On small screens the panels stack. On the public typing widget, a language selector appears beside the existing duration control only when both languages have passages. It locks during a run. The passage and input carry their language attribute. Original timer, input and results IDs are unchanged.
+
 ## Step 30 — Daily Quiz calendar
 
 No mockup for the admin calendar. The admin sidebar links to a dashboard card with a seven-column IST calendar. At narrow widths, cells keep day numbers and status colors while the selected date shows its full status above the grid. English and Hindi review panels stack on mobile. The public quiz keeps the existing home widget.
