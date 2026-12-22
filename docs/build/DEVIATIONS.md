@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 21 — Mock and PYQ builder
+
+No mockup. The bilingual builder uses the existing admin cards, form controls and question bank styles. Section and question arrows support keyboard and touch reordering. The compact student preview uses the CBT question renderer and numbered navigation inside the private editor. It omits the timer, submission and grading so preview answers stay local. Desktop and mobile captures are in `design/diffs/admin/paper-1440.png` and `paper-390.png`.
+
 ## Step 17 — FAQ release status and bilingual publication
 
 The admin FAQ card (no mockup) shows recent releases and offers role-gated retry

@@ -2,6 +2,41 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const builderCopy = {
+  en: {
+    title: 'Paper builder', create: 'New paper', back: 'All papers', search: 'Search titles and slugs', type: 'Paper type',
+    types: { full: 'Full mock', subject: 'Subject mock', pyq_shift: 'Shift PYQ', pyq_subject: 'Subject PYQ', pyq_chapter: 'Chapter PYQ' },
+    choose: 'Choose an exam', setup: 'Add subjects in Exam management first.', nameEn: 'English title', nameHi: 'Hindi title',
+    set: 'Set slug', language: 'Paper language', both: 'Bilingual', sourceLabel: 'Source or shift', arrange: 'Arrange sections',
+    candidates: 'Published questions', selected: 'Selected questions', add: 'Add', remove: 'Remove', up: 'Move up', down: 'Move down',
+    marks: 'Marks', preview: 'Student preview', edit: 'Back to builder', draft: 'Private draft', original: 'Existing paper',
+    saved: 'Draft saved. The public paper is unchanged.', ready: 'Paper checks passed', emptyList: 'No papers match this search.',
+    duplicate: 'This paper slug or set slug is already in use.', invalid: 'Check the titles, slugs, marks, sections and selected questions.',
+    conflict: 'This paper changed. Reopen it before making further edits.', missing: 'Remove unavailable questions or sections.',
+    subject: 'Match the question subject to the section.', counts: 'Match all section counts for full papers or select one section for drills.',
+    variant: 'Use equal Hindi and English groups in Part D of a bilingual paper.', source: 'Add the PYQ source or shift.',
+    chapter: 'Choose one chapter for a chapter PYQ.', empty: 'Select published questions to preview the paper.',
+    translation: 'A question is missing a required language.', score: 'Check the total marks.', switchExam: 'Changing exams clears the selected questions. Continue?',
+    private: 'Drafts are private. Preview answers are temporary and do not create an attempt.', part: 'Part D language', clear: 'Clear response',
+  },
+  hi: {
+    title: 'प्रश्नपत्र बनाएँ', create: 'नया प्रश्नपत्र', back: 'सभी प्रश्नपत्र', search: 'शीर्षक और स्लग खोजें', type: 'प्रश्नपत्र का प्रकार',
+    types: { full: 'पूर्ण मॉक', subject: 'विषय मॉक', pyq_shift: 'पाली PYQ', pyq_subject: 'विषय PYQ', pyq_chapter: 'अध्याय PYQ' },
+    choose: 'परीक्षा चुनें', setup: 'पहले परीक्षा प्रबंधन में विषय जोड़ें।', nameEn: 'अंग्रेज़ी शीर्षक', nameHi: 'हिंदी शीर्षक',
+    set: 'सेट स्लग', language: 'प्रश्नपत्र की भाषा', both: 'द्विभाषी', sourceLabel: 'स्रोत या पाली', arrange: 'खंडों का क्रम',
+    candidates: 'प्रकाशित प्रश्न', selected: 'चुने गए प्रश्न', add: 'जोड़ें', remove: 'हटाएँ', up: 'ऊपर ले जाएँ', down: 'नीचे ले जाएँ',
+    marks: 'अंक', preview: 'विद्यार्थी पूर्वावलोकन', edit: 'बिल्डर पर लौटें', draft: 'निजी ड्राफ़्ट', original: 'मौजूदा प्रश्नपत्र',
+    saved: 'ड्राफ़्ट सहेजा गया। सार्वजनिक प्रश्नपत्र नहीं बदला।', ready: 'प्रश्नपत्र की जाँच सफल रही', emptyList: 'कोई प्रश्नपत्र नहीं मिला।',
+    duplicate: 'प्रश्नपत्र या सेट का स्लग पहले से मौजूद है।', invalid: 'शीर्षक, स्लग, अंक, खंड और चुने गए प्रश्न जाँचें।',
+    conflict: 'प्रश्नपत्र बदल गया है। संपादन से पहले इसे दोबारा खोलें।', missing: 'अनुपलब्ध प्रश्न या खंड हटाएँ।',
+    subject: 'प्रश्न का विषय खंड से मिलाएँ।', counts: 'पूरे पेपर में सभी खंडों की प्रश्न संख्या मिलाएँ या अभ्यास के लिए एक खंड चुनें।',
+    variant: 'द्विभाषी पेपर के भाग D में हिंदी और अंग्रेज़ी के बराबर प्रश्न रखें।', source: 'PYQ का स्रोत या पाली दर्ज करें।',
+    chapter: 'अध्याय PYQ के लिए एक अध्याय चुनें।', empty: 'पूर्वावलोकन के लिए प्रकाशित प्रश्न चुनें।',
+    translation: 'प्रश्न का ज़रूरी अनुवाद नहीं है।', score: 'कुल अंक जाँचें।', switchExam: 'परीक्षा बदलने से चुने गए प्रश्न हट जाएँगे। जारी रखें?',
+    private: 'ड्राफ़्ट निजी हैं। पूर्वावलोकन के उत्तर अस्थायी हैं और प्रयास में दर्ज नहीं होते।', part: 'भाग D की भाषा', clear: 'उत्तर हटाएँ',
+  },
+};
+
 export const questionBankCopy = {
   en: {
     title: 'Question bank', search: 'Search text or external ID', add: 'Add question', upload: 'Import JSON',

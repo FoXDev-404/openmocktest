@@ -12,7 +12,7 @@ import { verifiedGoogle } from './staff';
 type Tx = Parameters<Parameters<DbClient['transaction']>[0]>[0];
 type Reader = Pick<DbClient, 'select' | 'execute'>;
 
-async function member(db: Reader, actor: string) {
+export async function member(db: Reader, actor: string) {
   const [staff] = await db.select({ role: staffMembers.role }).from(staffMembers)
     .innerJoin(authUsers, eq(staffMembers.userId, authUsers.id))
     .where(and(eq(staffMembers.userId, actor), verifiedGoogle)).for('share', { of: staffMembers });

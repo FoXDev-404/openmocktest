@@ -1,5 +1,12 @@
 # Progress
 
+## Step 21 · Admin panel Phase 4 · Mock and PYQ builder (local)
+
+- Question Managers and Super Admins can search published questions, arrange sections and questions, and save new or revised papers privately. Reviewers and publishers can inspect drafts. Version checks protect against stale edits and changed live paper links. Drafts reference question IDs in existing catalog events. No new migration.
+- Added bilingual readiness checks and a student preview with temporary answers, language selection and Part D variants. No grading, attempt writes or publication. Recheck the referenced questions before publishing in Step 22.
+- Typecheck, lint, Drizzle check, 606 tests across 63 files and the 103-page production build exited 0. Isolated Playwright with simulated staff authentication and local PostgreSQL exited 0 for reorder, save, reopen, access restrictions, mobile preview and an imported 100-question Graduate NTPC paper.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. No admin mockup, see DEVIATIONS.md. No hosted changes or live OAuth test. Step 22 covers paper review, publication and unpublication.
+
 ## Step 20 · Admin panel Phase 4 · Question Bank (local)
 
 - Added staff-only paginated text/ID search, chapter and workflow filters, bilingual editing, rich-text previews, linked paper visibility, change history, review and publication. Private question events reuse migration 0008 and linked paper rebuilds use 0009. Existing catalog workflows exclude question events. No additional schema migration.
