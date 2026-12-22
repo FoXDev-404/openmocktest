@@ -29,13 +29,41 @@ export type PaperSection = { id: string; code: string; subjectKey: SubjectKey; q
 export type PickedQuestion = PublicQuestion & { chapter: string | null; subject: SubjectKey | null };
 export type PaperIssue = 'missing' | 'subject' | 'language' | 'variant' | 'counts' | 'chapter' | 'source' | 'empty' | 'marks';
 
-export function paperStats(paper: PaperDraft, sections: PaperSection[], bank: ReadonlyMap<string, PickedQuestion>) {
+export type ImportedShift = {
+  language: 'en' | 'hi';
+  sourceLabel: string;
+  questions: { id: string; sectionCode: string; chapterSlug: string | null }[];
+};
+
+// Only an unchanged set of imported question/section pairs can use source counts.
+// Order is editable. Replacements and new papers use the exam's normal rules.
+export function matchShift(paper: PaperDraft, sections: PaperSection[], source?: ImportedShift | null) {
+  if (!source || paper.paperKind !== 'pyq_shift' || paper.language !== source.language ||
+      paper.sourceLabel !== source.sourceLabel || !source.questions.length) return null;
+  const original = new Map(source.questions.map(q => [q.id, q]));
+  const counts = new Map<string, number>();
+  const seen = new Set<string>();
+  for (const group of paper.sections) {
+    const section = sections.find(row => row.id === group.sectionId);
+    if (!section || counts.has(section.id)) return null;
+    for (const id of group.ids) {
+      if (seen.has(id) || original.get(id)?.sectionCode !== section.code) return null;
+      seen.add(id);
+    }
+    counts.set(section.id, group.ids.length);
+  }
+  return seen.size === source.questions.length ? { counts, original } : null;
+}
+
+export function paperStats(paper: PaperDraft, sections: PaperSection[], bank: ReadonlyMap<string, PickedQuestion>,
+  source?: ImportedShift | null) {
+  const shift = matchShift(paper, sections, source);
   const issues = new Set<PaperIssue>();
   const full = paper.paperKind === 'full' || paper.paperKind === 'pyq_shift';
   const chosen = paper.sections.filter(group => group.ids.length);
   if (!chosen.length) issues.add('empty');
   if (paper.paperKind.startsWith('pyq') && !paper.sourceLabel.trim()) issues.add('source');
-  if (full ? chosen.length !== sections.length : chosen.length !== 1) issues.add('counts');
+  if (full ? !shift && chosen.length !== sections.length : chosen.length !== 1) issues.add('counts');
   let total = 0;
   const chapters = new Set<string | null>();
   for (const group of chosen) {
@@ -49,7 +77,8 @@ export function paperStats(paper: PaperDraft, sections: PaperSection[], bank: Re
       if (q.partDVariant === 'hindi') hindi++;
       if (q.partDVariant === 'english') english++;
       if (q.partDVariant && section.code !== 'D') issues.add('variant');
-      if (q.subject && q.subject !== section.subjectKey &&
+      const importedChapter = shift?.original.get(id)?.chapterSlug;
+      if (q.subject && q.subject !== section.subjectKey && !(importedChapter && importedChapter === q.chapter) &&
           !(section.code === 'D' && q.partDVariant === q.subject)) issues.add('subject');
       const en = q.textEn && q.optionsEn?.length === 4;
       const hi = q.textHi && q.optionsHi?.length === 4;
@@ -60,7 +89,7 @@ export function paperStats(paper: PaperDraft, sections: PaperSection[], bank: Re
       issues.add('variant');
     }
     const count = group.ids.length - Math.min(english, hindi);
-    if (full && count !== section.questionCount) issues.add('counts');
+    if (full && count !== (shift?.counts.get(section.id) ?? section.questionCount)) issues.add('counts');
     total += count;
   }
   if (paper.paperKind === 'pyq_chapter' && (chapters.size !== 1 || chapters.has(null))) issues.add('chapter');

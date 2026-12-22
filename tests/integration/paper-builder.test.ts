@@ -62,6 +62,7 @@ it.skipIf(!url)('assembles ordered, private mock and shift drafts without touchi
     expect((await storePaperDraft(manager, input, db)).status).toBe('conflict');
     expect((await storePaperDraft(manager, { ...input, paper: { ...paper, id: randomUUID() } }, db)).status).toBe('duplicate');
     const draft = await loadPaperDraft(reviewer, paper.id, db);
+    expect(draft?.source).toBeNull();
     expect(draft?.items.map(row => row.id)).toEqual([second, first]);
     expect(JSON.stringify(draft)).not.toMatch(/correctIndex|explanation|sourceExam/);
     expect(await loadPaperDraft(editor, paper.id, db)).toBeNull();
@@ -87,6 +88,12 @@ it.skipIf(!url)('assembles ordered, private mock and shift drafts without touchi
         expect((await storePaperDraft(manager, { expected, baseline, paper: draft }, scoped)).status).toBe('saved');
       };
       expect((await act(publisher, 'publish')).status).toBe('forbidden');
+      await save({ ...paper, sections: [{ sectionId, ids: [first] }] });
+      const partial = await read();
+      expect((await reviewPaper(manager, { action: 'submit', id: paper.id, expected: partial.expected,
+        baseline: partial.baseline, stamp: partial.stamp, source: { language: 'en', sourceLabel: paper.sourceLabel,
+          questions: [{ id: first, sectionCode: 'A', chapterSlug: slug }] } }, scoped)).status).toBe('invalid');
+      expect((await act(manager, 'submit')).status).toBe('invalid');
       await save({ ...paper, sourceLabel: '' });
       expect((await act(manager, 'submit')).status).toBe('invalid');
       await save(paper);
@@ -106,6 +113,7 @@ it.skipIf(!url)('assembles ordered, private mock and shift drafts without touchi
       expect(await act(publisher, 'publish')).toEqual({ status: 'saved', invalidate: { exams: [slug], papers: [slug] } });
       const published = await read();
       expect(published.stale).toBe(false);
+      expect(published.source).toBeNull();
       expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, published.expected ?? ''))).toHaveLength(1);
       const start = await openPaper(scoped, slug);
       if (!start) throw new Error('New paper did not open');

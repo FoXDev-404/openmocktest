@@ -2,9 +2,9 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { and, asc, desc, eq, ilike, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import type { DbClient } from '@/db/client';
-import { catalogBuilds, catalogEvents, chapters, exams, examSections, mockTests, mockTestQuestions, questions } from '@/db/schema';
+import { catalogBuilds, catalogEvents, chapters, exams, examSections, mockTests, mockTestQuestions, paperVersions, questions } from '@/db/schema';
 import { allowedCatalogActions, type CatalogEvent, type CatalogRole, type CatalogStatus } from '@/lib/catalog-admin';
-import { paperReview, paperDraft, type PaperAction, paperStats, savePaper, type PaperDraft, type PickerFilter } from '@/lib/paper-builder';
+import { paperReview, paperDraft, type ImportedShift, type PaperAction, paperStats, savePaper, type PaperDraft, type PickerFilter } from '@/lib/paper-builder';
 import { withDb } from './http';
 import { member } from './question-bank';
 
@@ -82,6 +82,28 @@ async function lookup(db: Reader, id: string) {
   return { event, live, links, baseline };
 }
 
+// Read the last importer-created revision even after a withdrawal or an editor release.
+// Project only the fields needed to validate membership, never the grading snapshot.
+async function importedShift(db: Reader, paper: PaperDraft, examSlug?: string): Promise<ImportedShift | null> {
+  if (paper.paperKind !== 'pyq_shift' || (examSlug !== 'ssc-cgl' && examSlug !== 'ssc-gd')) return null;
+  const snapshot = paperVersions.snapshot;
+  const [row] = await db.select({
+    language: sql<string>`${snapshot} #>> '{metadata,language}'`,
+    sourceLabel: sql<string | null>`${snapshot} #>> '{metadata,sourceLabel}'`,
+    total: sql<number>`(${snapshot} #>> '{metadata,totalQuestions}')::integer`,
+    questions: sql<ImportedShift['questions']>`(select jsonb_agg(jsonb_build_object(
+      'id', q->>'id', 'sectionCode', q->>'sectionCode', 'chapterSlug', q->>'chapterSlug') order by ord)
+      from jsonb_array_elements(${snapshot}->'questions') with ordinality as rows(q, ord))`,
+  }).from(paperVersions).where(and(eq(paperVersions.testId, paper.id),
+    sql`${snapshot}->>'editorManaged' = 'false'`,
+    sql`${snapshot} #>> '{metadata,kind}' = 'pyq_shift'`,
+    sql`${snapshot} #>> '{metadata,examSlug}' = ${examSlug}`))
+    .orderBy(desc(paperVersions.revision)).limit(1);
+  if (!row?.sourceLabel || (row.language !== 'en' && row.language !== 'hi') ||
+      !row.questions?.length || row.total !== row.questions.length) return null;
+  return { language: row.language, sourceLabel: row.sourceLabel, questions: row.questions };
+}
+
 async function selected(db: Reader, paper: PaperDraft) {
   const sections = await db.select().from(examSections).where(eq(examSections.examId, paper.examId))
     .orderBy(asc(examSections.sortOrder), asc(examSections.id));
@@ -91,7 +113,9 @@ async function selected(db: Reader, paper: PaperDraft) {
     .leftJoin(chapters, eq(questions.chapterId, chapters.id))
     .where(and(inArray(questions.id, ids), eq(questions.status, 'published'))) : [];
   const [exam] = await db.select().from(exams).where(eq(exams.id, paper.examId));
+  const source = await importedShift(db, paper, exam?.slug);
   const digest = createHash('sha256').update(JSON.stringify([exam, sections]));
+  if (source) digest.update(JSON.stringify(source));
   const bank = new Map(rows.map(({ revision, ...row }) => [row.id, { revision, row }]));
   for (const id of ids) digest.update(bank.get(id)?.revision ?? 'missing');
   const stamp = digest.digest('hex');
@@ -99,7 +123,7 @@ async function selected(db: Reader, paper: PaperDraft) {
     const row = bank.get(id)?.row;
     return row ? [{ ...row, sectionCode: codes.get(group.sectionId) ?? '' }] : [];
   }));
-  return { sections, items, stamp, exam, stats: paperStats(paper, sections, new Map(items.map(row => [row.id, row]))) };
+  return { sections, items, stamp, exam, source, stats: paperStats(paper, sections, new Map(items.map(row => [row.id, row])), source) };
 }
 
 async function documentFor(db: Reader, id: string, actor: string, role: CatalogRole, fromLive = false) {
@@ -123,10 +147,10 @@ async function documentFor(db: Reader, id: string, actor: string, role: CatalogR
       sections: order.map(sectionId => ({ sectionId, ids: links.filter(row => row.sectionId === sectionId).map(row => row.questionId) })),
     };
   } else return null;
-  const { items, stamp, exam, stats, sections } = await selected(db, paper);
+  const { items, stamp, exam, stats, sections, source } = await selected(db, paper);
   const stale = !!event && !released(event) && event.baseline !== baseline;
   const changed = !released(event) && !!content?.reviewStamp && content.reviewStamp !== stamp;
-  const doc = { paper, expected: event?.id ?? null, sequence: event?.sequence ?? 0, baseline, items, stamp,
+  const doc = { paper, source, expected: event?.id ?? null, sequence: event?.sequence ?? 0, baseline, items, stamp,
     existing: !!live, published: !!live?.isPublished, stale, changed, withdrawal: !!content?.withdrawal,
     state: event?.action ?? null, reason: event?.reason ?? null, allowed: actions(role, actor, event, !!live?.isPublished, !!content?.withdrawal) };
   return { doc, event, live, exam, stats, sections };

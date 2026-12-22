@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paperDraft, paperStats, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
+import { matchShift, paperDraft, paperStats, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
 
 const section = { id: crypto.randomUUID(), code: 'D', subjectKey: 'hindi' as const, questionCount: 1 };
 const hindi: PickedQuestion = {
@@ -30,6 +30,33 @@ describe('paper assembly', () => {
     expect(paperStats(partial, [section], single).issues).toContain('language');
     expect(paperStats({ ...partial, language: 'hi', sourceLabel: 'Shift 1' }, [section], single).issues).toEqual([]);
     expect(paperStats(paper, [section], single).issues).toContain('missing');
+  });
+  it('preserves a shorter imported shift only while its question membership matches', () => {
+    const a = { ...section, code: 'A', subjectKey: 'reasoning' as const, questionCount: 3 };
+    const d = { ...section, id: crypto.randomUUID() };
+    const sections = [a, d];
+    const one = { ...english, sectionCode: 'A', subject: 'maths' as const, chapter: 'series', partDVariant: null };
+    const two = { ...one, id: crypto.randomUUID(), subject: 'reasoning' as const };
+    const items = new Map<string, PickedQuestion>([[one.id, one], [two.id, two]]);
+    const draft: PaperDraft = { ...paper, paperKind: 'pyq_shift', sourceLabel: 'Shift 1', language: 'en',
+      sections: [{ sectionId: a.id, ids: [two.id, one.id] }, { sectionId: d.id, ids: [] }] };
+    const source = { language: 'en' as const, sourceLabel: draft.sourceLabel,
+      questions: [one, two].map(q => ({ id: q.id, sectionCode: 'A', chapterSlug: q.chapter })) };
+    expect(paperStats(draft, sections, items, source)).toEqual({ total: 2, marks: 4, issues: [] });
+    expect(paperStats(draft, sections, items).issues).toEqual(expect.arrayContaining(['counts', 'subject']));
+    expect(matchShift(draft, sections, source)?.counts.get(d.id)).toBe(0);
+    for (const ids of [[one.id], [two.id, crypto.randomUUID()], [two.id, two.id]]) {
+      expect(paperStats({ ...draft, sections: [{ sectionId: a.id, ids }] }, sections, items, source).issues).toContain('counts');
+    }
+    expect(matchShift({ ...draft, sections: [{ sectionId: d.id, ids: [one.id, two.id] }] }, sections, source)).toBeNull();
+    expect(matchShift({ ...draft, language: 'hi' }, sections, source)).toBeNull();
+    expect(matchShift({ ...draft, sourceLabel: 'Other' }, sections, source)).toBeNull();
+    expect(matchShift({ ...draft, paperKind: 'full' }, sections, source)).toBeNull();
+    expect(paperDraft.safeParse({ ...draft, source }).success).toBe(false);
+    items.set(one.id, { ...one, chapter: 'another', textEn: null });
+    expect(paperStats(draft, sections, items, source).issues).toEqual(expect.arrayContaining(['subject', 'language']));
+    items.delete(one.id);
+    expect(paperStats(draft, sections, items, source).issues).toContain('missing');
   });
   it('rejects forged totals, duplicate membership, unsafe slugs and invalid scoring', () => {
     for (const invalid of [

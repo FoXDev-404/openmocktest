@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 23 — Imported SSC shift counts
+
+No mockup. Paper builder keeps the existing section controls and adds bilingual guidance about imported counts. Sections missing from the original shift display “Not in source” to distinguish them from unfinished sections. See `design/diffs/admin/shift-1440.png` and `shift-390.png`.
+
 ## Step 22 — Paper review and withdrawal
 
 No mockup. Paper builder reuses the admin review buttons, status panel and reason field. A withdrawal is explicitly labelled at each review stage, with confirmation before stopping new attempts. Local captures are in `design/diffs/admin/review-1440.png` and `review-390.png`.

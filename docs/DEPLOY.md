@@ -482,3 +482,9 @@ Use the Step 19 runner and migrations through 0009. In Paper builder, save the d
 To stop new attempts, open a published paper and select Request unpublish. A Reviewer approves the withdrawal before an Admin or Super Admin confirms Unpublish. The database keeps the row, question links, historical attempts and snapshots. To restore it, save a new draft and repeat publication. Dataset importers reject slugs already released through Paper builder, including withdrawn papers.
 
 Each release updates the database and queues a static rebuild together. Cache invalidation follows commit. Verify the configured public route after the runner deploys. If invalidation fails, clear the affected paper and catalog KV entries and verify the public catalog. Check that a withdrawn paper refuses a new start and an existing attempt can still resume.
+
+## Step 23 · Imported SSC shifts
+
+Paper builder reads the latest immutable importer revision for each SSC CGL and SSC GD shift. If its source label, language and question membership in each section match, review uses the source counts. Sections missing in the original are allowed. A question can retain its original subject placement when its chapter still matches the import. Reordering within a section preserves this match. Changing membership, language or the source label restores standard checks. New papers follow the normal exam pattern.
+
+No migration or reimport is needed. After upgrading, reopen pending SSC reviews and save and resubmit any drafts flagged as changed. The review fingerprint now includes the imported layout. Check a short shift in the builder and verify its original question and mark totals after release.

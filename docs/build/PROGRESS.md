@@ -1,5 +1,12 @@
 # Progress
 
+## Step 23 · Admin panel Phase 4 · Imported SSC shifts (local)
+
+- Resolved the short-shift limitation from Step 22. Existing SSC CGL and GD shifts can retain imported counts and original chapter placements when language, source label and question-to-section membership match the last importer snapshot. New and changed layouts keep standard checks. No migration. See docs/DEPLOY.md for pending reviews.
+- Both SSC import commands with --apply --skip-revalidate exited 0 on a disposable loopback database. A local audit verified all 210 papers, including 14 short CGL language editions and 54 short GD papers, with zero readiness issues and no private grading fields in builder responses.
+- Isolated Playwright with simulated staff sign-in withdrew and republished the 16 September 2025 CGL English shift 3 with 75 questions and 150 marks. Audit and browser tests exited 0. The disposable database was removed. No hosted changes.
+- Typecheck, lint, build and all 607 tests across 63 files exited 0. Parity and visual each exited 0 with three passes and the existing exam-hub skip. No admin mockup. See DEVIATIONS.md.
+
 ## Step 22 · Admin panel Phase 4 · Paper review and releases (local)
 
 - Added role-based submission, return with reason, approval, publication and reviewed withdrawal. Existing Super Admin direct publication requires confirmation. The server validates the current exam, section and question data against the reviewed revision. Edits reset approval. Releases use migrations through 0009, capture new paper snapshots on publication and queue static rebuilds. See docs/DEPLOY.md.

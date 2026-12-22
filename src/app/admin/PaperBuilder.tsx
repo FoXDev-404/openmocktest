@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, questionBankCopy } from '@/lib/i18n';
-import { paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
+import { matchShift, paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
 import { changePaper, getCandidates, getDraft, getPapers, saveDraft } from './paper-actions';
@@ -51,7 +51,9 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   const canSave = dirty || doc?.changed || doc?.state === 'return' || doc?.state === 'direct' ||
     (doc?.state === 'publish' && !doc.published);
   const matching = list?.filter(item => [item.slug, item.titleEn, item.titleHi].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
-  const stats = paper && paperStats(paper, sections.filter(row => row.examId === paper.examId), selected);
+  const examSections = sections.filter(row => row.examId === paper?.examId);
+  const shift = paper && matchShift(paper, examSections, doc?.source);
+  const stats = paper && paperStats(paper, examSections, selected, doc?.source);
   const ordered = paper?.sections.flatMap(group => group.ids.flatMap(id => selected.get(id) ?? [])) ?? [];
   const name = (row: { nameEn: string; nameHi: string }) => lang === 'hi' ? row.nameHi : row.nameEn;
 
@@ -79,7 +81,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   function open(id?: string) {
     setMessage(''); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
     if (!id) {
-      setDoc({ allowed: [], stamp: '', state: null, reason: null, withdrawal: false, published: false, changed: false, expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
+      setDoc({ source: null, allowed: [], stamp: '', state: null, reason: null, withdrawal: false, published: false, changed: false, expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
         paper: { kind: 'paper', id: crypto.randomUUID(), examId: '', paperKind: 'full', slug: '', setSlug: '',
           sourceLabel: '', titleEn: '', titleHi: '', durationSec: 0, marksCorrect: '', marksWrong: '', language: null, sections: [] } });
       return;
@@ -216,13 +218,15 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
       {!!paper.examId && !paper.sections.length && <p>{c.setup}</p>}
       {!!paper.sections.length && <>
         <h3 className="font-bold">{c.arrange}</h3>
+        {doc.source && <p className="text-sm text-slate-600">{shift ? c.imported : c.standard}</p>}
         <div className="grid gap-2 lg:grid-cols-2">
           {paper.sections.map((group, index) => {
             const section = sections.find(row => row.id === group.sectionId);
+            const target = shift?.counts.get(group.sectionId) ?? section?.questionCount;
             return <div key={group.sectionId} className="flex items-center gap-1">
               <button className={btn + ' min-w-0 flex-1 truncate text-left aria-pressed:bg-blue-50 aria-pressed:text-blue-800'}
                 aria-pressed={active === group.sectionId} onClick={() => { setActive(group.sectionId); setFilter(initialFilter); }}>
-                {section ? section.code + ' · ' + name(section) : c.missing} ({group.ids.length}/{section?.questionCount})
+                {section ? section.code + ' · ' + name(section) : c.missing} ({target === 0 ? c.absent : group.ids.length + '/' + target})
               </button>
               {workspace.editable && arrows(index, paper.sections.length, to => edit({ sections: move(paper.sections, index, to) }))}
             </div>;
