@@ -10,6 +10,16 @@ const card: PageCard = {
 
 describe('page layouts', () => {
   const page = initialLayout('home');
+  it('limits login to the two required panels and approved colors', () => {
+    const login = initialLayout('login');
+    login.blocks.reverse();
+    expect(layout.safeParse({ ...login, loginTheme: 'ocean' }).success).toBe(true);
+    for (const override of [{ blocks: login.blocks.slice(1) }, { blocks: [...login.blocks, card] },
+      { loginTheme: 'custom' }, { seo: { title: 'Title', description: 'Description' } }]) {
+      expect(layout.safeParse({ ...login, ...override }).success).toBe(false);
+    }
+    expect(layout.safeParse({ ...page, loginTheme: 'ocean' }).success).toBe(false);
+  });
   it('isolates configured exam hubs and keeps both built-ins mandatory', () => {
     for (const hub of EXAM_HUBS) {
       const current = initialLayout(hubPage(hub.id));

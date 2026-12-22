@@ -6,7 +6,7 @@ import { PageSettings } from './PageSettings';
 import { ImagePicker } from './ImagePicker';
 import { ContentCard } from '@/components/PageSections';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
-import { complete, destinations, initialLayout, pageName, hubNames, isHub, pageSlots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
+import { complete, destinations, initialLayout, pageName, hubNames, isDynamicPage, isHub, pageSlots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
 import type { Lang } from '@/types/domain';
 import { loadLayout, updateLayout } from './page-actions';
 
@@ -80,7 +80,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
         const data = await loadLayout(page);
         if (!data) return setMessage(r.failed);
         accept(data, page);
-        setMessage(action !== 'publish' ? a.saved : page === 'dashboard' ? c.live : c.queued);
+        setMessage(action !== 'publish' ? a.saved : isDynamicPage(page) ? c.live : c.queued);
       } catch { setMessage(r.failed); }
     });
   }
@@ -98,7 +98,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
       </select>
     </div>
     {workspace && <>
-      <p className="text-sm text-slate-600">{c.hint}</p>
+      <p className="text-sm text-slate-600">{page === 'login' ? c.loginHint : c.hint}</p>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <strong className="rounded-lg bg-slate-100 px-3 py-2">{latest ? r.version + ' ' + latest.sequence + ' · ' +
           (latest.action === 'publish' ? a.live : r.states[latest.action]) : c.original}</strong>
@@ -108,7 +108,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="min-w-0 space-y-2">
           <h3 className="font-bold">{c.outline}</h3>
-          {editable && <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add()}>
+          {editable && page !== 'login' && <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add()}>
             <Plus className="mr-1 inline" size={16} />{c.add}
           </button>}
           {blocks.map((block, i) => <div key={block.id} draggable={!!editable}
@@ -165,7 +165,16 @@ export function PageBuilder({ lang }: { lang: Lang }) {
             <button className={btn} onClick={() => setMobile(!mobile)}>{mobile ? c.wide : c.mobile}</button>
             <button className={btn} onClick={() => setLocale(locale === 'en' ? 'hi' : 'en')}>{pageCopy[locale].switchLang}</button>
           </div>
-          <div className={'mx-auto max-h-[65vh] space-y-2 overflow-y-auto ' + (mobile ? 'max-w-[360px]' : '')}>
+          {page === 'login' ? <div className={'mx-auto grid overflow-hidden rounded-xl border text-center text-sm font-bold ' +
+            (mobile ? 'max-w-[360px]' : blocks[0]?.id === 'loginAccess' ? 'grid-cols-[46%_54%]' : 'grid-cols-[54%_46%]')}>
+            {blocks.map(block => block.type === 'section' && <div key={block.id}
+              className={'grid min-h-32 place-items-center p-3 [overflow-wrap:anywhere] ' +
+                (block.id === 'loginAccess'
+                  ? (mobile ? 'order-first ' : '') + (value.loginTheme === 'ocean' ? 'bg-blue-50' : 'bg-white')
+                  : value.loginTheme === 'ocean' ? 'bg-blue-900 text-white' : 'bg-[var(--site-navy)] text-white')}>
+              {pageCopy[locale][block.id]}
+            </div>)}
+          </div> : <div className={'mx-auto max-h-[65vh] space-y-2 overflow-y-auto ' + (mobile ? 'max-w-[360px]' : '')}>
             {blocks.map(block => block.type === 'section' ?
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm font-bold text-slate-600" key={block.id}>
                 {pageCopy[locale][block.id]}
@@ -177,7 +186,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
                   <ContentCard card={block} lang={locale} preview />
                 </div>}
               </div>)}
-          </div>
+          </div>}
         </div>
       </div>
       {!valid && <p className="text-sm text-amber-900">{complete({ ...value, blocks: [] }) ? c.required : c.incomplete}</p>}

@@ -5,6 +5,7 @@ import { buildPageMetadata } from '@/config/site';
 import { t } from '@/lib/i18n';
 import { safeNext } from '@/lib/safe-next';
 import { serverClient } from '@/lib/supabase/server';
+import { publishedLayout } from '@/server/page-builder';
 import { LoginForm } from './LoginForm';
 import { signedInRedirectTarget } from './session-redirect';
 
@@ -25,5 +26,8 @@ export default async function LoginPage({ searchParams }: {
     return { user: data.user };
   });
   if (target) redirect(target);
-  return <LoginForm next={safeNext(params.next)} callbackFailed={params.error === 'oauth'} />;
+  // A failed CMS read must never prevent access to sign-in or guest navigation.
+  const layout = await publishedLayout('login').catch(() => undefined);
+  return <LoginForm accessFirst={layout?.blocks[0]?.id === 'loginAccess'} ocean={layout?.loginTheme === 'ocean'}
+    next={safeNext(params.next)} callbackFailed={params.error === 'oauth'} />;
 }

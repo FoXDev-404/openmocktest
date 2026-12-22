@@ -13,6 +13,13 @@ export function PageSettings({ value, lang, editable, change }: {
 }) {
   const c = pageCopy[lang];
   const { page, hero, seo } = value;
+  if (page === 'login') return <label className="block text-sm font-semibold">{c.loginTheme}
+    <select className={field} disabled={!editable} value={value.loginTheme ?? 'classic'}
+      onChange={event => change({ ...value, loginTheme: event.target.value === 'ocean' ? 'ocean' : 'classic' })}>
+      <option value="classic">{c.classic}</option>
+      <option value="ocean">{c.ocean}</option>
+    </select>
+  </label>;
   if (page === 'dashboard') return null;
   return <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border bg-slate-50 p-4 text-sm font-semibold">
     <label className="flex items-center gap-2">

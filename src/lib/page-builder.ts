@@ -5,12 +5,16 @@ import type { CatalogEvent, CatalogRole } from './catalog-admin';
 
 export const hubPage = (slug: string) => `hub:${slug}` as const;
 export const hubNames = new Map(EXAM_HUBS.map(hub => [hubPage(hub.id), hub.name]));
-export const pageName = z.enum(['home', 'dashboard', 'dailyQuiz', 'typingTool', ...hubNames.keys()]);
+export const pageName = z.enum(['home', 'dashboard', 'login', 'dailyQuiz', 'typingTool', ...hubNames.keys()]);
 export type PageName = z.infer<typeof pageName>;
 export function isHub(page: PageName): page is ReturnType<typeof hubPage> {
   return page.startsWith('hub:');
 }
+export function isDynamicPage(page: PageName) {
+  return page === 'dashboard' || page === 'login';
+}
 const slots = {
+  login: ['loginBenefits', 'loginAccess'],
   hub: ['hubPapers', 'hubInfo'],
   home: ['exams', 'benefits', 'tools', 'community'],
   dailyQuiz: ['quizWidget', 'guide'],
@@ -42,12 +46,14 @@ const card = z.strictObject({
 });
 export type PageCard = z.infer<typeof card>;
 export const layout = z.strictObject({
-  page: pageName, hero: hero.optional(), seo: seo.optional(),
+  page: pageName, loginTheme: z.enum(['classic', 'ocean']).optional(), hero: hero.optional(), seo: seo.optional(),
   blocks: z.array(z.discriminatedUnion('type', [
-    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool, ...slots.hub]) }), card,
+    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.login, ...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool, ...slots.hub]) }), card,
   ])).max(12),
-}).refine(({ page, blocks, seo, hero }) => {
-  if ((page !== 'home' && hero) || (page === 'dashboard' && seo)) return false;
+}).refine(({ page, blocks, seo, hero, loginTheme }) => {
+  if (page !== 'login' && loginTheme) return false;
+  if (page === 'login' && blocks.some(block => block.type !== 'section')) return false;
+  if ((page !== 'home' && hero) || (isDynamicPage(page) && seo)) return false;
   const ids = new Set(blocks.map(b => b.id));
   const allowed = new Set<Slot>(pageSlots(page));
   return blocks.length <= allowed.size + 8 && ids.size === blocks.length && pageSlots(page).every(id => ids.has(id)) &&

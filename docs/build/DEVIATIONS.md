@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 27 — Login layout
+
+No mockup for login or its editor. The default keeps the existing result header, footer, navy benefits panel and white sign-in panel. Desktop grid widths and order follow the reviewed layout. The optional Ocean blue palette uses blue-900 and blue-50. Mobile and keyboard navigation always reach sign-in first. The builder uses a labeled column preview to show order and colors without embedding interactive authentication controls.
+
 ## Step 26 — Exam hubs, homepage hero and SEO
 
 - Admin settings and previews have no mockup. They reuse the page builder's fields, panels and bilingual controls. Screenshots are in `design/diffs/admin/hub-editor-1440.png` and `hub-editor-390.png`.

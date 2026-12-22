@@ -28,11 +28,16 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
       }
       await tx.insert(staffMembers).values([{ userId: writer, role: 'content_editor' }, { userId: reviewer, role: 'reviewer' },
         { userId: admin, role: 'admin' }, { userId: manager, role: 'question_manager' }]);
-      for (const page of ['home','dashboard','dailyQuiz','typingTool','hub:ssc-cgl','hub:ssc-gd','hub:ssc-chsl'] as const) {
+      for (const page of ['home','dashboard','login','dailyQuiz','typingTool','hub:ssc-cgl','hub:ssc-gd','hub:ssc-chsl'] as const) {
         const previous = await publishedLayout(page, scoped);
         const value = initialLayout(page);
-        if (page !== 'dashboard') value.seo = { title: page, description: 'Description ' + page };
-        value.blocks.unshift(card);
+        if (page === 'login') {
+          value.blocks.reverse();
+          value.loginTheme = 'ocean';
+        } else {
+          if (page !== 'dashboard') value.seo = { title: page, description: 'Description ' + page };
+          value.blocks.unshift(card);
+        }
         const latest = async () => (await pageWorkspace(writer, page, scoped))?.history[0];
         const command = async (user: string, action: string, extra = {}) => recordPage(user, {
           action, page, expected: (await latest())?.id ?? null, ...extra,
@@ -43,10 +48,12 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
           expect(await command(writer, 'save', { layout: initialLayout('hub:ssc-cgl') })).toBe('invalid');
         }
         expect(await command(manager, 'save', { layout: value })).toBe('forbidden');
-        const missing = initialLayout(page);
-        missing.blocks.unshift({ ...card, image: { key: randomUUID(), en: 'Cover', hi: 'कवर' } });
-        expect(await command(writer, 'save', { layout: missing })).toBe('mediaMissing');
-        value.blocks[0] = { ...card, image: { key: 'site', en: 'Cover', hi: 'कवर' } };
+        if (page !== 'login') {
+          const missing = initialLayout(page);
+          missing.blocks.unshift({ ...card, image: { key: randomUUID(), en: 'Cover', hi: 'कवर' } });
+          expect(await command(writer, 'save', { layout: missing })).toBe('mediaMissing');
+          value.blocks[0] = { ...card, image: { key: 'site', en: 'Cover', hi: 'कवर' } };
+        }
         expect(await command(writer, 'save', { layout: value })).toBe('saved');
         expect(await recordPage(writer, { page, action: 'submit', expected: null }, scoped)).toBe('conflict');
         expect(await command(writer, 'submit')).toBe('saved');
@@ -65,7 +72,7 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
         expect(await command(admin, 'publish')).toBe('saved');
         const release = await latest();
         if (!release) throw new Error('Missing publication');
-        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'dashboard' ? 0 : 1);
+        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'dashboard' || page === 'login' ? 0 : 1);
         expect(await command(writer, 'save', { layout: initialLayout(page) })).toBe('saved');
         expect(await publishedLayout(page, scoped)).toEqual(value);
       }

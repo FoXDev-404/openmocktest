@@ -5,6 +5,9 @@ import type { Lang } from '@/types/domain';
 export const pageCopy = {
   en: {
     hubPapers: 'Practice papers', hubInfo: 'Exam guide', hubs: 'Exam hubs',
+    login: 'Login', loginBenefits: 'Sign-in benefits', loginAccess: 'Google sign-in and guest access',
+    loginHint: 'Drag to change desktop columns. Sign-in stays first on mobile. Account actions are fixed.',
+    loginTheme: 'Login colors', classic: 'Classic navy', ocean: 'Ocean blue',
     seo: 'Search & social preview', seoEnable: 'Customize search appearance', seoTitle: 'Page title', seoDescription: 'Meta description',
     hero: 'Homepage hero', heroEnable: 'Customize the hero', badge: 'Badge', highlight: 'Highlighted line',
     intro: 'Introduction', searchButton: 'Search button', incomplete: 'Complete all enabled hero and search fields before sending for review.',
@@ -31,6 +34,9 @@ export const pageCopy = {
   },
   hi: {
     hubPapers: 'अभ्यास प्रश्नपत्र', hubInfo: 'परीक्षा गाइड', hubs: 'परीक्षा हब',
+    login: 'लॉगिन', loginBenefits: 'साइन इन के फ़ायदे', loginAccess: 'Google साइन इन और गेस्ट प्रवेश',
+    loginHint: 'डेस्कटॉप पर क्रम बदलने के लिए खिसकाएँ। मोबाइल पर साइन इन पहले रहेगा। खाते के बटन तय हैं।',
+    loginTheme: 'लॉगिन के रंग', classic: 'नेवी', ocean: 'समुद्री नीला',
     seo: 'सर्च और सोशल पूर्वावलोकन', seoEnable: 'सर्च में दिखने वाली जानकारी बदलें', seoTitle: 'पेज शीर्षक', seoDescription: 'मेटा विवरण',
     hero: 'होमपेज का मुख्य भाग', heroEnable: 'मुख्य भाग बदलें', badge: 'बैज', highlight: 'हाइलाइट की गई पंक्ति',
     intro: 'परिचय', searchButton: 'खोज बटन', incomplete: 'समीक्षा के लिए भेजने से पहले मुख्य भाग और सर्च के सभी चुने हुए फ़ील्ड भरें।',

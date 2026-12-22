@@ -6,7 +6,7 @@ import { authUsers } from 'drizzle-orm/supabase';
 import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { catalogBuilds, catalogEvents, staffMembers } from '@/db/schema';
-import { complete, initialLayout, layout, pageActions, pageCommand, type PageName } from '@/lib/page-builder';
+import { complete, initialLayout, isDynamicPage, layout, pageActions, pageCommand, type PageName } from '@/lib/page-builder';
 import { withDb } from './http';
 import { verifiedGoogle } from './staff';
 
@@ -73,7 +73,7 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
       reason: cmd.action === 'return' ? cmd.reason : null,
     }).returning({ id: catalogEvents.id });
     if (!saved) throw new Error('Missing page revision');
-    if (cmd.action === 'publish' && cmd.page !== 'dashboard') await tx.insert(catalogBuilds).values({ eventId: saved.id });
+    if (cmd.action === 'publish' && !isDynamicPage(cmd.page)) await tx.insert(catalogBuilds).values({ eventId: saved.id });
     return 'saved' as const;
   }), override);
 }

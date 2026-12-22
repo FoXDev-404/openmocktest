@@ -58,7 +58,9 @@ function GoogleMark() {
   );
 }
 
-export function LoginForm({ next, callbackFailed }: { next: string; callbackFailed: boolean }) {
+export function LoginForm({ next, callbackFailed, accessFirst, ocean }: {
+  next: string; callbackFailed: boolean; accessFirst?: boolean; ocean?: boolean;
+}) {
   const [lang, setLang] = useState<Lang>('en');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(callbackFailed);
@@ -90,12 +92,14 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
       <ResultHeader lang={lang} onLanguageChange={setLang} signInHref="#sign-in" hideSignInCta />
       <main
         id="main-content"
-        className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)]"
+        className={'flex flex-1 flex-col lg:grid ' + (accessFirst
+          ? 'lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)]' : 'lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)]')}
       >
         <section
           id="sign-in"
           aria-labelledby="login-title"
-          className="flex items-center justify-center px-6 py-10 sm:px-8 lg:order-2 lg:px-10 lg:py-16"
+          className={'flex items-center justify-center px-6 py-10 sm:px-8 lg:px-10 lg:py-16 ' +
+            (accessFirst ? 'lg:order-1' : 'lg:order-2') + (ocean ? ' bg-blue-50' : '')}
         >
           <div className="w-full max-w-[25rem]">
             <h1
@@ -151,7 +155,8 @@ export function LoginForm({ next, callbackFailed }: { next: string; callbackFail
         <aside
           id="login-panel"
           aria-labelledby="login-panel-title"
-          className="flex items-center bg-[var(--site-navy)] px-6 py-10 text-white sm:px-8 lg:order-1 lg:px-10 lg:py-16 xl:px-16"
+          className={'flex items-center px-6 py-10 text-white sm:px-8 lg:px-10 lg:py-16 xl:px-16 ' +
+            (accessFirst ? 'lg:order-2' : 'lg:order-1') + (ocean ? ' bg-blue-900' : ' bg-[var(--site-navy)]')}
         >
           <div className="mx-auto w-full max-w-[38rem]">
             <p

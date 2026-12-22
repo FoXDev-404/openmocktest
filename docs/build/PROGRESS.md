@@ -1,5 +1,11 @@
 # Progress
 
+## Step 27 · Admin panel Phase 6 · Login layout (local)
+
+- Login is the 22nd builder choice. Editors can reorder desktop columns and choose Classic navy or Ocean blue. Mobile keeps access first. The schema rejects extra cards, SEO and changes to required panels. Signed-in redirects run before the layout read. A failed read falls back to the original form. No migration or static rebuild is needed for login revisions.
+- Typecheck, lint, build and all 621 Vitest tests in 66 files exited 0. A local Playwright workflow with simulated staff auth confirmed that approval alone did not change login and publishing applied the layout immediately. All seven login and CBT browser tests passed on the edited build, exit 0. Live OAuth and deployment remain untested. Removed the temporary database.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md and screenshots under `design/diffs/admin/login-*.png`.
+
 ## Step 26 · Admin panel Phase 5 · Exam hubs, hero and SEO (local)
 
 - The builder covers 17 independent exam hubs, the homepage, two practice pages and the student dashboard. Public pages support optional title and description overrides. The homepage supports bilingual hero copy. Restoring a revision restores its settings and section order. See DEVIATIONS.md and docs/DEPLOY.md.

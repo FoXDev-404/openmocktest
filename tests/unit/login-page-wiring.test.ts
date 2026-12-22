@@ -7,6 +7,9 @@ const { redirectSpy, getUserSpy } = vi.hoisted(() => ({
   getUserSpy: vi.fn(),
 }));
 
+const readLogin = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+vi.mock('@/server/page-builder', () => ({ publishedLayout: readLogin }));
+
 vi.mock('next/navigation', () => ({
   redirect: (target: string) => redirectSpy(target),
 }));
@@ -38,6 +41,12 @@ function session(user: { id: string } | null) {
 }
 
 describe('login page wiring', () => {
+  it('keeps guest navigation available when the layout cannot load', async () => {
+    session(null);
+    readLogin.mockRejectedValueOnce(new Error('Unavailable'));
+    expect((await requestLogin({ next: '/dashboard/' })).formProps?.next).toBe('/dashboard/');
+  });
+
   it('shows the form to a signed-out visitor', async () => {
     session(null);
     const result = await requestLogin({ next: '/dashboard/' });
