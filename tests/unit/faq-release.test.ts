@@ -5,7 +5,9 @@ import HomeRoute from '@/app/page';
 import { homepageSnapshot } from '@/server/home-faq';
 import { verifyFaqHtml } from '@/lib/faq-verification';
 import { FaqSection } from '@/components/home/FaqSection';
+import { initialLayout } from '@/lib/page-builder';
 
+vi.mock('@/server/page-builder', () => ({ publishedLayout: async () => initialLayout('home') }));
 vi.mock('@/server/home-faq', () => ({ homepageSnapshot: vi.fn() }));
 vi.mock('@/components/home/HomePage', () => ({
   HomePage: (props: Parameters<typeof FaqSection>[0]) => createElement(FaqSection, props),

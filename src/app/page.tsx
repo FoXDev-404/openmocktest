@@ -1,3 +1,4 @@
+import { publishedLayout } from '@/server/page-builder';
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/home/HomePage';
 import { HOME_FAQS } from '@/config/home';
@@ -30,6 +31,7 @@ const websiteJsonLd = {
 
 export default async function HomeRoute() {
   const snapshot = await homepageSnapshot();
+  const layout = await publishedLayout('home');
   const content = snapshot?.content;
   const faqs = content ? [
     { question: content.questionEn, answer: content.answerEn },
@@ -47,7 +49,7 @@ export default async function HomeRoute() {
   };
   return (
     <>
-      <HomePage faqs={faqs} releaseId={snapshot?.id} />
+      <HomePage layout={layout} faqs={faqs} releaseId={snapshot?.id} />
       <script type="application/ld+json">{JSON.stringify(websiteJsonLd).replaceAll('<', '\\u003c')}</script>
       <script type="application/ld+json">{JSON.stringify(faqJsonLd).replaceAll('<', '\\u003c')}</script>
     </>

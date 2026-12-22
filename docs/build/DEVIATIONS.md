@@ -3,6 +3,12 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 24 — Visual page builder
+
+No mockup for the editor or dashboard. The editor uses existing admin cards and controls. The preview renders bilingual content cards with the public component and names built-in sections, keeping student information out of the admin canvas. Desktop and mobile captures are in `design/diffs/admin/cms-1440.png` and `cms-390.png`.
+
+The initial homepage follows the unchanged home mockup order. Reviewed layouts may reorder the explorer, features, practice tools and community, with each ad attached to its existing preceding section. The hero, featured strip, navigation and FAQ stay in place. Added cards use site colors and a local language switch. Dashboard cards follow the student's language. Its welcome, sidebar and tools retain their original components.
+
 ## Step 23 — Imported SSC shift counts
 
 No mockup. Paper builder keeps the existing section controls and adds bilingual guidance about imported counts. Sections missing from the original shift display “Not in source” to distinguish them from unfinished sections. See `design/diffs/admin/shift-1440.png` and `shift-390.png`.

@@ -1,6 +1,8 @@
 'use client';
 
 import './study.css';
+import { PageSections } from '@/components/PageSections';
+import { initialLayout, type Layout } from '@/lib/page-builder';
 import { useEffect, useState } from 'react';
 import { BentoGrid } from '@/components/home/BentoGrid';
 import { CommandPalette } from '@/components/home/CommandPalette';
@@ -15,7 +17,7 @@ import { SiteFooter } from '@/components/home/SiteFooter';
 import { WeeklyBanner } from '@/components/home/WeeklyBanner';
 import type { HomeFaq } from '@/config/home';
 
-export function HomePage({ faqs, releaseId }: { faqs: readonly HomeFaq[]; releaseId?: number }) {
+export function HomePage({ faqs, releaseId, layout = initialLayout('home') }: { layout?: Layout; faqs: readonly HomeFaq[]; releaseId?: number }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -60,22 +62,18 @@ export function HomePage({ faqs, releaseId }: { faqs: readonly HomeFaq[]; releas
 
         <WeeklyBanner />
 
-        <ExamExplorer
-          query={query}
-          onQueryChange={setQuery}
-          category={category}
-          onCategoryChange={setCategory}
-        />
-
-        <HomeAdSlot slot="home-top" paddingClass="pb-8" />
-
-        <BentoGrid />
-
-        <PracticeTools />
-
-        <CommunitySection />
-
-        <HomeAdSlot slot="home-bottom" paddingClass="pb-6" />
+        <PageSections value={layout} sections={{
+          exams: <>
+            <ExamExplorer query={query} onQueryChange={setQuery} category={category} onCategoryChange={setCategory} />
+            <HomeAdSlot slot="home-top" paddingClass="pb-8" />
+          </>,
+          benefits: <BentoGrid />,
+          tools: <PracticeTools />,
+          community: <>
+            <CommunitySection />
+            <HomeAdSlot slot="home-bottom" paddingClass="pb-6" />
+          </>,
+        }} />
 
         <FaqSection faqs={faqs} releaseId={releaseId} />
       </main>

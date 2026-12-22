@@ -1,4 +1,5 @@
 'use client';
+import type { Layout } from '@/lib/page-builder';
 import { useEffect, useState } from 'react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
@@ -14,7 +15,7 @@ import { ProfileSettings } from './ProfileSettings';
 import { Progress } from './Progress';
 import { ReportView } from './ReportView';
 
-export function Dashboard({ data }: { data: DashboardData }) {
+export function Dashboard({ data, layout }: { data: DashboardData; layout?: Layout }) {
   const [override, setLang] = useState<Lang>();
   const lang = override ?? data.profile.preferred_lang ?? 'en';
   useEffect(() => {
@@ -37,7 +38,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
         <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-6 xl:gap-8 print:block">
           <DashboardSidebar lang={lang} userName={userName} view={data.view} />
           <div className="min-w-0 space-y-6">
-            {data.view === 'dashboard' && <Overview data={data} lang={lang} />}
+            {data.view === 'dashboard' && <Overview layout={layout} data={data} lang={lang} />}
             {data.view === 'tests' && (
               <>
                 <div>

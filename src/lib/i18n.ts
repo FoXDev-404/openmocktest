@@ -2,6 +2,37 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const pageCopy = {
+  en: {
+    title: 'Visual page builder', page: 'Page', home: 'Homepage', dashboard: 'Student dashboard', switchLang: 'हिंदी',
+    exams: 'Exam explorer', benefits: 'Platform features', tools: 'Daily quiz & typing', community: 'Community',
+    target: 'Target exam', stats: 'Study statistics', performance: 'Score trend & accuracy', practice: 'Practice & recent tests',
+    add: 'Add content block', block: 'Content block', duplicate: 'Duplicate', remove: 'Remove block', reset: 'Reset layout',
+    heading: 'Heading', body: 'Text', button: 'Button label', destination: 'Button destination', tone: 'Background',
+    white: 'White', blue: 'Light blue', navy: 'Navy', center: 'Center text', none: 'No button',
+    mockTests: 'Mock tests', dailyQuiz: 'Daily quiz', typingTool: 'Typing test', revision: 'Revision notebook',
+    outline: 'Page order', preview: 'Layout preview', mobile: 'Mobile', wide: 'Desktop', restore: 'Load as draft',
+    hint: 'Drag sections or use the arrows. Built-in sections show their names here and keep their live data.',
+    required: 'Add both headings, translate any text and label enabled buttons in both languages.',
+    queued: 'Homepage approved and queued for rebuild.', live: 'Published. Students will see this layout on their next visit.',
+    conflict: 'The page has a newer revision. Reload before editing again.', original: 'Default layout',
+  },
+  hi: {
+    title: 'विज़ुअल पेज बिल्डर', page: 'पेज', home: 'होमपेज', dashboard: 'विद्यार्थी डैशबोर्ड', switchLang: 'English',
+    exams: 'परीक्षा खोजें', benefits: 'प्लैटफ़ॉर्म की सुविधाएँ', tools: 'दैनिक क्विज़ और टाइपिंग', community: 'समुदाय',
+    target: 'लक्ष्य परीक्षा', stats: 'पढ़ाई के आँकड़े', performance: 'स्कोर और सटीकता', practice: 'अभ्यास और हाल के टेस्ट',
+    add: 'कंटेंट ब्लॉक जोड़ें', block: 'कंटेंट ब्लॉक', duplicate: 'कॉपी बनाएँ', remove: 'ब्लॉक हटाएँ', reset: 'मूल क्रम बहाल करें',
+    heading: 'शीर्षक', body: 'विवरण', button: 'बटन का नाम', destination: 'बटन का लिंक', tone: 'पृष्ठभूमि',
+    white: 'सफ़ेद', blue: 'हल्का नीला', navy: 'गहरा नीला', center: 'टेक्स्ट बीच में रखें', none: 'बिना बटन',
+    mockTests: 'मॉक टेस्ट', dailyQuiz: 'दैनिक क्विज़', typingTool: 'टाइपिंग टेस्ट', revision: 'रिवीज़न नोटबुक',
+    outline: 'पेज का क्रम', preview: 'लेआउट पूर्वावलोकन', mobile: 'मोबाइल', wide: 'डेस्कटॉप', restore: 'ड्राफ़्ट में खोलें',
+    hint: 'खंड खींचें या तीरों से क्रम बदलें। मौजूदा खंडों के नाम यहाँ दिखेंगे और पेज पर उनका असली डेटा रहेगा।',
+    required: 'दोनों भाषाओं में शीर्षक, दिए गए विवरण और चुने हुए बटन का नाम भरें।',
+    queued: 'होमपेज अपडेट करने का अनुरोध भेजा गया।', live: 'प्रकाशित हुआ। अगली बार डैशबोर्ड खोलने पर नया लेआउट दिखेगा।',
+    conflict: 'पेज का नया संस्करण है। बदलाव से पहले दोबारा लोड करें।', original: 'मूल लेआउट',
+  },
+};
+
 export const builderCopy = {
   en: {
     withdraw: 'Request unpublish', unpublish: 'Unpublish', withdrawn: 'Unpublished', removal: 'Unpublish request',

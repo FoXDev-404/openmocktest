@@ -1,0 +1,191 @@
+'use client';
+
+import { useEffect, useRef, useState, useTransition } from 'react';
+import { ArrowDown, ArrowUp, GripVertical, Plus } from 'lucide-react';
+import { ContentCard } from '@/components/PageSections';
+import { adminCatalogCopy, builderCopy, faqReviewCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
+import { complete, destinations, initialLayout, pageName, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
+import type { Lang } from '@/types/domain';
+import { loadLayout, updateLayout } from './page-actions';
+
+const btn = 'min-h-10 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold hover:bg-blue-50 disabled:opacity-40';
+const field = 'mt-1 block w-full min-w-0 rounded-xl border border-slate-300 bg-white p-2 text-sm font-normal';
+const blank = { title: '', body: '', button: '' };
+type Workspace = NonNullable<Awaited<ReturnType<typeof loadLayout>>>;
+
+export function PageBuilder({ lang }: { lang: Lang }) {
+  const c = pageCopy[lang], a = adminCatalogCopy[lang], r = faqReviewCopy[lang], b = builderCopy[lang];
+  const [page, setPage] = useState<PageName>('home');
+  const [workspace, setWorkspace] = useState<Workspace>();
+  const [value, setValue] = useState(initialLayout('home'));
+  const [selected, select] = useState('');
+  const [locale, setLocale] = useState<Lang>(lang);
+  const [mobile, setMobile] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [reason, setReason] = useState('');
+  const [loadError, setLoadError] = useState<'failed' | 'forbidden'>();
+  const [message, setMessage] = useState('');
+  const [busy, start] = useTransition();
+  const drag = useRef<number | null>(null);
+  const latest = workspace?.history[0];
+  const editable = workspace?.allowed.includes('save') && !busy;
+  const blocks = value.blocks;
+  const card = blocks.find((block): block is PageCard => block.type === 'card' && block.id === selected);
+  const valid = complete(value);
+
+  function accept(data: Workspace, name: PageName) {
+    setWorkspace(data); setValue(data.history[0]?.layout ?? initialLayout(name));
+    setDirty(false); select(''); setReason('');
+  }
+  useEffect(() => {
+    let live = true;
+    loadLayout(page).then(data => {
+      if (!live) return;
+      if (data) accept(data, page);
+      else setLoadError('forbidden');
+    }).catch(() => { if (live) setLoadError('failed'); });
+    return () => { live = false; };
+  }, [page]);
+
+  function edit(next: Layout['blocks']) {
+    if (!editable) return;
+    setValue({ page, blocks: next }); setDirty(true); setMessage('');
+  }
+  function move(index: number, to: number) {
+    const item = blocks[index];
+    if (!item || to < 0 || to >= blocks.length || index === to) return;
+    const next = blocks.slice();
+    next.splice(index, 1); next.splice(to, 0, item);
+    edit(next);
+  }
+  function add(original?: PageCard) {
+    const item: PageCard = { type: 'card', en: blank, hi: blank, destination: 'none', tone: 'blue',
+      centered: false, ...original, id: crypto.randomUUID() };
+    edit([item, ...blocks]); select(item.id);
+  }
+  function change(patch: Partial<PageCard>) {
+    edit(blocks.map(block => block.type === 'card' && block.id === selected ? { ...block, ...patch } : block));
+  }
+  function submit(action: PageCommand['action']) {
+    start(async () => {
+      try {
+        const result = await updateLayout({ page, expected: latest?.id ?? null, action,
+          ...(action === 'save' ? { layout: value } : action === 'return' ? { reason } : {}) });
+        if (result !== 'saved') return setMessage(result === 'conflict' ? c.conflict : r[result]);
+        const data = await loadLayout(page);
+        if (!data) return setMessage(r.failed);
+        accept(data, page);
+        setMessage(action !== 'publish' ? a.saved : page === 'home' ? c.queued : c.live);
+      } catch { setMessage(r.failed); }
+    });
+  }
+
+  return <section id="page-builder" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-xl font-extrabold">{c.title}</h2>
+      <select className={btn} aria-label={c.page} value={page} disabled={busy} onChange={e => {
+        const next = pageName.parse(e.target.value);
+        if (dirty && !window.confirm(a.discard)) return;
+        setWorkspace(undefined); setLoadError(undefined); setPage(next); setMessage(''); setDirty(false);
+      }}>{pageName.options.map(key => <option key={key} value={key}>{c[key]}</option>)}</select>
+    </div>
+    {workspace && <>
+      <p className="text-sm text-slate-600">{c.hint}</p>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <strong className="rounded-lg bg-slate-100 px-3 py-2">{latest ? r.version + ' ' + latest.sequence + ' · ' +
+          (latest.action === 'publish' ? a.live : r.states[latest.action]) : c.original}</strong>
+        {latest?.reason && <span className="[overflow-wrap:anywhere]">{r.reason} · {latest.reason}</span>}
+      </div>
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="min-w-0 space-y-2">
+          <h3 className="font-bold">{c.outline}</h3>
+          {editable && <button className={btn} disabled={blocks.length >= 12} onClick={() => add()}>
+            <Plus className="mr-1 inline" size={16} />{c.add}
+          </button>}
+          {blocks.map((block, i) => <div key={block.id} draggable={!!editable}
+            onDragStart={() => { drag.current = i; }} onDragEnd={() => { drag.current = null; }}
+            onDragOver={e => e.preventDefault()} onDrop={e => {
+              e.preventDefault();
+              if (drag.current !== null) move(drag.current, i);
+              drag.current = null;
+            }}
+            className={'flex min-w-0 items-center gap-1 rounded-xl border p-1 ' +
+              (selected === block.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200')}>
+            {editable && <GripVertical className="shrink-0 cursor-grab text-slate-400" size={15} />}
+            {block.type === 'section' ? <span className="flex-1 px-1 text-sm font-semibold">{c[block.id]}</span> :
+              <button className="min-h-10 min-w-0 flex-1 truncate px-1 text-left text-sm font-bold text-blue-700"
+                onClick={() => select(block.id)}>{block[locale].title || c.block}</button>}
+            {editable && <>
+              <button className={btn} aria-label={b.up} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp size={15} /></button>
+              <button className={btn} aria-label={b.down} disabled={i === blocks.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={15} /></button>
+            </>}
+          </div>)}
+          {card && <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border p-3 text-sm font-semibold">
+            <label className="block">{c.tone}<select className={field} value={card.tone}
+              onChange={e => change({ tone: tones.find(t => t === e.target.value) ?? 'white' })}>
+              {tones.map(t => <option key={t} value={t}>{c[t]}</option>)}</select></label>
+            <label className="block"><input type="checkbox" checked={card.centered} onChange={e => change({ centered: e.target.checked })} /> {c.center}</label>
+            <label className="block">{c.destination}<select className={field} value={card.destination}
+              onChange={e => change({ destination: destinations.find(d => d === e.target.value) ?? 'none' })}>
+              {destinations.map(d => <option key={d} value={d}>{c[d]}</option>)}</select></label>
+            {(['en','hi'] as const).map(l => <div className="space-y-2" key={l}>
+              <strong>{questionBankCopy[lang][l]}</strong>
+              {(['title','body','button'] as const).map(key => key === 'button' && card.destination === 'none' ? null :
+                <label key={key} className="block">{key === 'title' ? c.heading : c[key]} · {l.toUpperCase()}
+                  <textarea className={field} lang={l} rows={key === 'body' ? 3 : 1} value={card[l][key]}
+                    maxLength={key === 'body' ? 600 : key === 'title' ? 100 : 48}
+                    onFocus={() => setLocale(l)} onChange={e => change({ [l]: { ...card[l], [key]: e.target.value } })} />
+                </label>)}
+            </div>)}
+            {editable && <div className="flex flex-wrap gap-2">
+              <button className={btn} disabled={blocks.length >= 12} onClick={() => add(card)}>{c.duplicate}</button>
+              <button className={btn} onClick={() => { edit(blocks.filter(v => v.id !== selected)); select(''); }}>{c.remove}</button>
+            </div>}
+          </fieldset>}
+        </div>
+        <div className="min-w-0 space-y-3 rounded-2xl bg-slate-100 p-3 lg:sticky lg:top-24">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="mr-auto font-bold">{c.preview}</h3>
+            <button className={btn} onClick={() => setMobile(!mobile)}>{mobile ? c.wide : c.mobile}</button>
+            <button className={btn} onClick={() => setLocale(locale === 'en' ? 'hi' : 'en')}>{pageCopy[locale].switchLang}</button>
+          </div>
+          <div className={'mx-auto max-h-[65vh] space-y-2 overflow-y-auto ' + (mobile ? 'max-w-[360px]' : '')}>
+            {blocks.map(block => block.type === 'section' ?
+              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm font-bold text-slate-600" key={block.id}>
+                {pageCopy[locale][block.id]}
+              </div> : <div key={block.id} className={selected === block.id ? 'rounded-2xl border-2 border-blue-600' : ''}>
+                <div role="button" tabIndex={0} aria-label={block[locale].title || c.block} onClick={() => select(block.id)}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(block.id); } }}
+                  className="cursor-pointer rounded-2xl focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <ContentCard card={block} lang={locale} preview />
+                </div>
+              </div>)}
+          </div>
+        </div>
+      </div>
+      {!valid && <p className="text-sm text-amber-900">{c.required}</p>}
+      {workspace.allowed.includes('return') && <label className="block text-sm font-bold">{r.reason}
+        <textarea className={field} maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+      </label>}
+      <div className="flex flex-wrap gap-2">
+        {workspace.allowed.map(action => <button key={action} className={btn}
+          disabled={busy || (action === 'save' ? !dirty : dirty || !valid || (action === 'return' && !reason.trim()))}
+          onClick={() => submit(action)}>{r.actions[action]}</button>)}
+        {editable && <button className={btn} onClick={() => {
+          if (window.confirm(a.discard)) { edit(initialLayout(page).blocks); select(''); }
+        }}>{c.reset}</button>}
+      </div>
+      {!!workspace.history.length && <details>
+        <summary className="cursor-pointer text-sm font-bold">{r.history}</summary>
+        {workspace.history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-sm">
+          <span>{row.sequence} · {r.states[row.action]} · {new Date(row.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
+          {editable && <button className={btn} onClick={() => {
+            if (dirty && !window.confirm(a.discard)) return;
+            edit(row.layout.blocks); select('');
+          }}>{c.restore}</button>}
+        </div>)}
+      </details>}
+    </>}
+    <p role="status" className="text-sm font-bold">{loadError ? r[loadError] : message}</p>
+  </section>;
+}

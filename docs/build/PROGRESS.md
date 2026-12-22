@@ -1,5 +1,12 @@
 # Progress
 
+## Step 24 · Admin panel Phase 5 · Visual page builder (local)
+
+- Added homepage and Student Dashboard overview editing. Reorder four existing groups per page by dragging or using arrows. Add up to eight bilingual text and button cards, choose colors and alignment, preview, duplicate, remove and restore drafts from the last 15 events. Built-in sections appear by name in the editor and keep their live components on the site. Other public pages are outside this step.
+- Separate editor, reviewer and publisher permissions use the private catalog event history through migration 0009. Approved homepage publication queues a static rebuild. Dashboard publication takes effect on the next request. See docs/DEPLOY.md.
+- Typecheck, lint, Drizzle check, 611 tests in 65 files and default and edited production builds exited 0. Parity and visual each exited 0 with three passes and the existing exam-hub skip. No editor mockup. See DEVIATIONS.md.
+- Isolated Playwright verified role restrictions, both approvals and publications, dashboard navigation and the rebuilt homepage language switch, CTA and anchors. Both runs exited 0. Used simulated auth and dashboard API responses with local PostgreSQL. Restored the default build and removed the temporary database. No hosted deployment or live OAuth verification.
+
 ## Step 23 · Admin panel Phase 4 · Imported SSC shifts (local)
 
 - Resolved the short-shift limitation from Step 22. Existing SSC CGL and GD shifts can retain imported counts and original chapter placements when language, source label and question-to-section membership match the last importer snapshot. New and changed layouts keep standard checks. No migration. See docs/DEPLOY.md for pending reviews.

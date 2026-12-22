@@ -1,0 +1,73 @@
+import 'server-only';
+import { randomUUID } from 'node:crypto';
+import { and, desc, eq, sql } from 'drizzle-orm';
+import { authUsers } from 'drizzle-orm/supabase';
+import { hasDatabaseConfig } from '@/db';
+import type { DbClient } from '@/db/client';
+import { catalogBuilds, catalogEvents, staffMembers } from '@/db/schema';
+import { complete, initialLayout, layout, pageActions, pageCommand, type PageName } from '@/lib/page-builder';
+import { withDb } from './http';
+import { verifiedGoogle } from './staff';
+
+type Reader = Pick<DbClient, 'select'>;
+function pageFilter(page: PageName) {
+  return sql`${catalogEvents.content}->>'kind' = 'page' and ${catalogEvents.content} #>> '{layout,page}' = ${page}`;
+}
+async function staff(db: Reader, actor: string) {
+  const [row] = await db.select({ role: staffMembers.role }).from(staffMembers)
+    .innerJoin(authUsers, eq(staffMembers.userId, authUsers.id))
+    .where(and(eq(staffMembers.userId, actor), verifiedGoogle)).for('share', { of: staffMembers });
+  return row?.role === 'question_manager' ? undefined : row?.role;
+}
+export async function publishedLayout(page: PageName, override?: DbClient) {
+  if (!override && !hasDatabaseConfig()) return initialLayout(page);
+  return withDb(async db => {
+    const [row] = await db.select({ content: catalogEvents.content }).from(catalogEvents)
+      .where(and(pageFilter(page), eq(catalogEvents.action, 'publish')))
+      .orderBy(desc(catalogEvents.sequence)).limit(1);
+    if (row?.content.kind !== 'page') return initialLayout(page);
+    const parsed = layout.parse(row.content.layout);
+    if (!complete(parsed)) throw new Error('Incomplete public layout');
+    return parsed;
+  }, override);
+}
+
+export async function pageWorkspace(actor: string, page: PageName, override?: DbClient) {
+  return withDb(async db => {
+    const role = await staff(db, actor);
+    if (!role) return null;
+    const rows = await db.select().from(catalogEvents).where(pageFilter(page))
+      .orderBy(desc(catalogEvents.sequence)).limit(15);
+    const history = rows.flatMap(row => row.content.kind === 'page' ? [{
+      id: row.id, sequence: row.sequence, action: row.action, reason: row.reason,
+      layout: row.content.layout, at: row.createdAt.toISOString(),
+    }] : []);
+    return { history, allowed: pageActions(role, actor, rows[0]) };
+  }, override);
+}
+
+export async function recordPage(actor: string, input: unknown, override?: DbClient) {
+  const parsed = pageCommand.safeParse(input);
+  if (!parsed.success) return 'invalid' as const;
+  const cmd = parsed.data;
+  return withDb(db => db.transaction(async tx => {
+    const role = await staff(tx, actor);
+    if (!role) return 'forbidden' as const;
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
+    const [current] = await tx.select().from(catalogEvents).where(pageFilter(cmd.page))
+      .orderBy(desc(catalogEvents.sequence)).limit(1);
+    if ((current?.id ?? null) !== cmd.expected) return 'conflict' as const;
+    if (!pageActions(role, actor, current).includes(cmd.action)) return 'forbidden' as const;
+    const value = cmd.action === 'save' ? cmd.layout : current?.content.kind === 'page' ? current.content.layout : null;
+    if (!value || value.page !== cmd.page || (cmd.action !== 'save' && !complete(value))) return 'invalid' as const;
+    const [saved] = await tx.insert(catalogEvents).values({
+      actorId: actor, targetId: current?.targetId ?? randomUUID(), sequence: (current?.sequence ?? 0) + 1,
+      authorId: cmd.action === 'save' ? actor : current?.authorId ?? actor,
+      baseline: '', action: cmd.action, content: { kind: 'page', layout: value },
+      reason: cmd.action === 'return' ? cmd.reason : null,
+    }).returning({ id: catalogEvents.id });
+    if (!saved) throw new Error('Missing page revision');
+    if (cmd.action === 'publish' && cmd.page === 'home') await tx.insert(catalogBuilds).values({ eventId: saved.id });
+    return 'saved' as const;
+  }), override);
+}
