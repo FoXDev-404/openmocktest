@@ -1,5 +1,11 @@
 # Progress
 
+## Step 33 · Admin panel Phase 8 · Usage analytics (local)
+
+- Admin and Super Admin can view 7, 30 and 90 days of activity in IST, download daily counts and compare exams by attempts, distinct students and mean attempt accuracy. Student counts exclude current staff. Saved attempts include synced guest results. The separate rolling 24-hour receipt count can overlap with synced results and does not measure unique guests. Overview now counts only active exams.
+- Typecheck, lint, production build, Drizzle check and 634 tests in 73 files passed with exit 0. Local Playwright checks for analytics and both dashboard tests exited 0. With simulated authentication and an isolated database, the three ranges returned 14, 17 and 18 attempts. The 90-day CSV summed to 18. Verified refresh, keyboard navigation and staff visibility. Removed the temporary database.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. The mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md for desktop and mobile captures. No new migration. Deployment pending.
+
 ## Step 32 · Admin panel Phase 7 · Question reports and corrections (local)
 
 - Guest reports can be sent directly from Contact. Email and copy remain available. A private inbox supports status and issue filters, staff notes, dismissal, resolution and reopening. Verified questions can seed a correction in the Question Bank without replacing existing drafts. Linked corrections require a save and independent review. Unmatched reports require manual review.

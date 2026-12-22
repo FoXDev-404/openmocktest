@@ -5,6 +5,7 @@ import { catalogCommand, type CatalogStatus } from '@/lib/catalog-admin';
 import { recordCatalogAction } from '@/server/catalog-admin';
 import { ROUTES } from '@/config/routes';
 import { changeSchema, type ChangeStatus } from '@/lib/staff';
+import { readAnalytics } from '@/server/admin-analytics';
 import { requireUser } from '@/server/auth';
 import { changeStaff } from '@/server/staff';
 import { faqCommand, type FaqResult } from '@/lib/faq-review';
@@ -72,4 +73,10 @@ export async function updateTeam(input: unknown): Promise<ChangeStatus> {
   } catch {
     return 'failed';
   }
+}
+
+export async function loadAnalytics(days: unknown) {
+  if (typeof days !== 'number') return null;
+  const auth = await requireUser();
+  return auth.ok ? readAnalytics(auth.user.id, days) : null;
 }

@@ -22,7 +22,7 @@ export async function loadStaffPage(userId: string) {
     if (!viewer) return null;
 
     const [catalog = { published: 0, exams: 0 }] = await db.select({
-      published: count(), exams: sql<number>`(select count(*)::int from ${exams})`,
+      published: count(), exams: sql<number>`(select count(*)::int from ${exams} where ${exams.isActive})`,
     }).from(mockTests).where(eq(mockTests.isPublished, true));
     if (viewer.role !== 'super_admin') return { viewer, catalog, team: null };
 

@@ -318,6 +318,29 @@ export const faqReviewCopy = {
   },
 } as const;
 
+export const analyticsCopy = {
+  en: {
+    title: 'Usage analytics', refresh: 'Refresh', loading: 'Loading usage…', failed: 'Could not load usage. Try again.',
+    range: 'Date range', days: 'days', accounts: 'Student accounts', lifetime: 'All saved attempts',
+    guests: 'Guest grading receipts', hours: 'Last 24 hours', note: 'Each receipt represents a graded attempt. One guest can have several receipts, and synced attempts can appear in both counts.',
+    scope: 'Student counts exclude current staff. Saved attempts include guest results synced to accounts.',
+    today: 'Today is partial', updated: 'Updated', attempts: 'Saved attempts', students: 'Students with attempts',
+    registrations: 'New student accounts', trend: 'Daily activity', metric: 'Chart metric', daily: 'View daily counts',
+    exam: 'Exam', byExam: 'Activity by exam', accuracy: 'Mean accuracy', date: 'Date', csv: 'Download daily CSV',
+    empty: 'No saved attempts in this period.', none: 'No activity for this metric in this period.',
+  },
+  hi: {
+    title: 'उपयोग के आँकड़े', refresh: 'रीफ़्रेश करें', loading: 'आँकड़े लोड हो रहे हैं…', failed: 'आँकड़े लोड नहीं हुए। फिर कोशिश करें।',
+    range: 'अवधि', days: 'दिन', accounts: 'विद्यार्थी खाते', lifetime: 'कुल सहेजे गए प्रयास',
+    guests: 'गेस्ट ग्रेडिंग रसीदें', hours: 'पिछले 24 घंटे', note: 'रसीदों से जाँचे गए प्रयास गिने जाते हैं। एक व्यक्ति कई प्रयास कर सकता है। सिंक किए गए प्रयास सहेजे गए परिणामों में भी दिख सकते हैं।',
+    scope: 'विद्यार्थी गणना में मौजूदा टीम सदस्य शामिल नहीं हैं। सहेजे गए प्रयासों में खाते से सिंक किए गए गेस्ट परिणाम भी शामिल हैं।',
+    today: 'आज का दिन अभी पूरा नहीं हुआ है', updated: 'अपडेट', attempts: 'सहेजे गए प्रयास', students: 'प्रयास करने वाले विद्यार्थी',
+    registrations: 'नए विद्यार्थी खाते', trend: 'दैनिक गतिविधि', metric: 'चार्ट का माप', daily: 'दैनिक संख्या देखें',
+    exam: 'परीक्षा', byExam: 'परीक्षा के अनुसार गतिविधि', accuracy: 'औसत सटीकता', date: 'तारीख', csv: 'दैनिक CSV डाउनलोड करें',
+    empty: 'इस अवधि में कोई प्रयास सहेजा नहीं गया।', none: 'इस अवधि में इस माप की कोई गतिविधि नहीं है।',
+  },
+} as const;
+
 export const staffCopy = {
   en: {
     title: 'Admin panel', overview: 'Overview', team: 'Team access', history: 'Recent activity',

@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
-import { BookOpen, CalendarDays, Keyboard, ChevronRight, GraduationCap, History, LayoutDashboard, PanelsTopLeft, MessageSquare, ShieldCheck, Users } from 'lucide-react';
+import { BarChart3, BookOpen, CalendarDays, Keyboard, ChevronRight, GraduationCap, History, LayoutDashboard, PanelsTopLeft, MessageSquare, ShieldCheck, Users } from 'lucide-react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { adminCatalogCopy, builderCopy, pageCopy, reportInboxCopy, typingEditorCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
+import { analyticsCopy, adminCatalogCopy, builderCopy, pageCopy, reportInboxCopy, typingEditorCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
 import { TypingEditor } from './TypingEditor';
+import { UsageAnalytics } from './UsageAnalytics';
 import { QuizCalendar } from './QuizCalendar';
 import { PageBuilder } from './PageBuilder';
 import { PaperBuilder } from './PaperBuilder';
@@ -126,8 +127,10 @@ export function AdminPanel({ data, faq, workspace }: {
   const { viewer, team, catalog } = data;
   const [lang, setLang] = useState(viewer.lang);
   const c = staffCopy[lang];
+  const analytics = viewer.role === 'admin' || viewer.role === 'super_admin';
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
+    ...(analytics ? [{ href: '#analytics', icon: BarChart3, label: analyticsCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#question-reports', icon: MessageSquare, label: reportInboxCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#questions', icon: BookOpen, label: questionBankCopy[lang].title }] : []),
@@ -176,6 +179,7 @@ export function AdminPanel({ data, faq, workspace }: {
                 </div>
               ))}
             </dl>
+            {analytics && <UsageAnalytics lang={lang} />}
             {workspace && <CatalogEditor workspace={workspace} lang={lang} />}
             {workspace && <QuestionBank workspace={workspace} lang={lang} />}
             {workspace && <PaperBuilder workspace={workspace} lang={lang} />}

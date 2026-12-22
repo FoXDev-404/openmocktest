@@ -3,6 +3,11 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 33 — Admin usage analytics
+
+- No mockup. The admin overview reuses dashboard card, button and table styles for student totals, a separate 24-hour guest receipt count and activity by exam. The daily chart adds metric and date-range buttons, a keyboard-accessible day slider, an expandable data table and a CSV download.
+- Local browser captures use isolated fixtures in `design/diffs/admin/usage-1440.png` and `design/diffs/admin/usage-390.png`.
+
 ## Step 32 — Guest submissions and question reports
 
 No mockup for the Contact form or the admin inbox. The form keeps the preview, copy and email options. A separate submit button and storage notice let guests send reports directly. A disabled fieldset prevents edits while sending. The inbox uses dashboard cards, filters and notes with wrapping text on narrow screens. Verified links open the existing Question Bank editor.
