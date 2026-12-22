@@ -10,6 +10,18 @@ const card: PageCard = {
 
 describe('page layouts', () => {
   const page = initialLayout('home');
+  it('restricts each analysis page to its own required live sections', () => {
+    for (const page of ['result', 'report'] as const) {
+      const value = initialLayout(page);
+      value.blocks.reverse();
+      expect(layout.parse(value)).toEqual(value);
+      for (const override of [{ blocks: value.blocks.slice(1) }, { blocks: [...value.blocks, card] },
+        { blocks: initialLayout(page === 'result' ? 'report' : 'result').blocks },
+        { seo: { title: 'Title', description: 'Description' } }, { score: 100 }, { solutions: [] }]) {
+        expect(layout.safeParse({ ...value, ...override }).success).toBe(false);
+      }
+    }
+  });
   it('preserves profile tabs and prevents account content or styles leaking into other layouts', () => {
     const settings = initialLayout('profileSettings');
     settings.blocks.reverse();

@@ -1,3 +1,4 @@
+import { publishedLayout } from '@/server/page-builder';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ResultPageClient } from '@/components/result/ResultPageClient';
@@ -49,6 +50,7 @@ export default async function ResultPage({
 
   return (
     <ResultPageClient
+      layout={await publishedLayout('result').catch(() => undefined)}
       testSlug={parsedSlug.data}
       attemptId={rawAttempt && rawAttempt.trim() ? rawAttempt.trim() : null}
     />

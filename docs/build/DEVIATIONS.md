@@ -3,6 +3,12 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 29 — Result and detailed report layouts
+
+The result page retains the mockup's default order and IDs. Reviewed layouts may reorder chapter analysis, diagnostics with practice links and question review. The first ad stays above these sections and the second stays after the second section. The scorecard and social controls remain above the analysis.
+
+No mockup for the dashboard report or analysis editor. The report groups subject and time tables with their review and print controls so the two-column grid stays intact. Editors can move that group relative to chapters and diagnostics. Both pages reuse the optional compact spacing and blue card borders from Step 28. Builder previews show labeled sections without attempt data.
+
 ## Step 28 — Dashboard and profile layouts
 
 No mockup for the student dashboard, profile or their builder controls. Default layouts keep the existing cards, spacing and tab order. Editors can reduce top-level spacing from 1.5rem to 0.75rem and add a 4px blue left border to site cards. Profile and Settings share the published navigation order while retaining their own default tabs. The preview uses section labels in place of student data and shows the Profile tab as active.

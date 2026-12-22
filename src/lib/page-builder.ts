@@ -6,7 +6,7 @@ import type { CatalogEvent, CatalogRole } from './catalog-admin';
 
 export const hubPage = (slug: string) => `hub:${slug}` as const;
 export const hubNames = new Map(EXAM_HUBS.map(hub => [hubPage(hub.id), hub.name]));
-export const pageName = z.enum(['home', 'dashboard', 'profileSettings', 'login', 'dailyQuiz', 'typingTool', ...hubNames.keys()]);
+export const pageName = z.enum(['home', 'dashboard', 'profileSettings', 'result', 'report', 'login', 'dailyQuiz', 'typingTool', ...hubNames.keys()]);
 export type PageName = z.infer<typeof pageName>;
 export function isHub(page: PageName): page is ReturnType<typeof hubPage> {
   return page.startsWith('hub:');
@@ -15,9 +15,17 @@ export function isDynamicPage(page: PageName) {
   return isStudentPage(page) || page === 'login';
 }
 export function isStudentPage(page: PageName) {
-  return page === 'dashboard' || page === 'profileSettings';
+  return page === 'dashboard' || page === 'profileSettings' || isAnalysisPage(page);
+}
+export function isAnalysisPage(page: PageName) {
+  return page === 'result' || page === 'report';
+}
+export function allowsCards(page: PageName) {
+  return !isDynamicPage(page) || page === 'dashboard';
 }
 const slots = {
+  result: ['chapterTable', 'diagnostics', 'questionReview'],
+  report: ['reportSummary', 'chapterTable', 'diagnostics'],
   profileSettings: PROFILE_TABS,
   login: ['loginBenefits', 'loginAccess'],
   hub: ['hubPapers', 'hubInfo'],
@@ -54,12 +62,12 @@ export const layout = z.strictObject({
   studentStyle: z.strictObject({ compact: z.boolean(), accent: z.boolean() }).optional(),
   page: pageName, loginTheme: z.enum(['classic', 'ocean']).optional(), hero: hero.optional(), seo: seo.optional(),
   blocks: z.array(z.discriminatedUnion('type', [
-    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.profileSettings, ...slots.login, ...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool, ...slots.hub]) }), card,
+    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.result, ...slots.report, ...slots.profileSettings, ...slots.login, ...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool, ...slots.hub]) }), card,
   ])).max(12),
 }).refine(({ page, blocks, seo, hero, loginTheme, studentStyle }) => {
   if (!isStudentPage(page) && studentStyle) return false;
   if (page !== 'login' && loginTheme) return false;
-  if ((page === 'login' || page === 'profileSettings') && blocks.some(block => block.type !== 'section')) return false;
+  if (!allowsCards(page) && blocks.some(block => block.type !== 'section')) return false;
   if ((page !== 'home' && hero) || (isDynamicPage(page) && seo)) return false;
   const ids = new Set(blocks.map(b => b.id));
   const allowed = new Set<Slot>(pageSlots(page));

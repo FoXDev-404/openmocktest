@@ -1,4 +1,5 @@
 'use client';
+import type { Layout } from '@/lib/page-builder';
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -35,6 +36,7 @@ import type {
 } from '@/types/domain';
 
 type ResultPageClientProps = {
+  layout?: Layout;
   testSlug: string;
   attemptId: string | null;
 };
@@ -76,7 +78,7 @@ async function fetchSavedAttempt(attemptId: string): Promise<SubmitAttemptRespon
   return body.data;
 }
 
-export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps) {
+export function ResultPageClient({ testSlug, attemptId, layout }: ResultPageClientProps) {
   const [hydrated, setHydrated] = useState(false);
   const [localResult, setLocalResult] = useState<StoredResultPayload | null>(null);
   const [unsynced, setUnsynced] = useState<UnsyncedAttempt | null>(null);
@@ -364,6 +366,7 @@ export function ResultPageClient({ testSlug, attemptId }: ResultPageClientProps)
 
   return (
     <ResultCoreView
+      layout={layout}
       test={resolvedTest}
       sections={activeResult?.summary?.sections ?? paperQuery.data?.sections ?? []}
       previews={paperQuery.data?.previews}

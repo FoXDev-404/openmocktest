@@ -50,7 +50,7 @@ export function Dashboard({ data, layout }: { data: DashboardData; layout?: Layo
             )}
             {data.view === 'bookmarks' && <BookmarksView bookmarks={data.bookmarks} lang={lang} />}
             {data.view === 'progress' && <Progress data={data} lang={lang} />}
-            {data.view === 'report' && <ReportView data={data} lang={lang} />}
+            {data.view === 'report' && <ReportView layout={layout} data={data} lang={lang} />}
             {(data.view === 'profile' || data.view === 'settings') && (
               <ProfileSettings
                 layout={layout}

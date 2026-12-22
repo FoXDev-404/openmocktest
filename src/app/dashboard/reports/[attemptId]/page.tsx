@@ -1,3 +1,4 @@
+import { publishedLayout } from '@/server/page-builder';
 import { historicalScoreCopy } from '@/lib/i18n';
 import { Dashboard } from '@/components/dashboard/Dashboard';
 import { loadDashboardReport } from '@/server/dashboard-report';
@@ -18,5 +19,5 @@ export default async function Page({
       </main>
     );
   }
-  return <Dashboard data={data} />;
+  return <Dashboard data={data} layout={await publishedLayout('report').catch(() => undefined)} />;
 }

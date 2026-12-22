@@ -1,5 +1,11 @@
 # Progress
 
+## Step 29 · Admin panel Phase 6 · Result and detailed report (local)
+
+- Added separate result and report layouts for 25 builder choices. Both support mandatory live section reordering, compact spacing and blue card borders. Layouts cannot supply answers, scores, SEO or extra content. Review and publication use the dynamic page workflow. Historical score-only reports retain their original view.
+- Typecheck, lint, production build and 624 tests in 66 files exited 0. Local Playwright verified both publishing flows, a guest result fixture and a signed-in NTPC attempt submitted to the disposable database. The owner could use review and solutions tabs while a second account could not see the report. Five result, question report and CBT tests passed, exit 0, including CSV export and Hindi scorecard download. Authentication was simulated. Removed the temporary database. No hosted deployment.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md and screenshots under `design/diffs/admin/*29*.png`.
+
 ## Step 28 · Admin panel Phase 6 · Student dashboard and profile (local)
 
 - Added compact spacing and blue card borders to the dashboard and Profile & Settings. The latter is the 23rd builder choice. All four tabs are required and share a reviewed order across both routes. Route defaults, profile writes and account controls remain application-owned. Published changes apply on the next request. Failed CMS reads use default layouts.

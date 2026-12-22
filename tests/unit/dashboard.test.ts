@@ -1,3 +1,4 @@
+import { initialLayout } from '@/lib/page-builder';
 import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -792,6 +793,19 @@ describe('ReportView', () => {
 });
 
 describe('ReportResultTab', () => {
+  it('moves analysis groups while retaining the review and print controls', () => {
+    const layout = initialLayout('report');
+    layout.blocks.reverse();
+    const html = renderToStaticMarkup(createElement(ReportResultTab, {
+      layout, report: makeReportData().report, lang: 'en', onReview: noop, onToast: noop,
+    }));
+    const ids = ['top-chapters-list', 'chapterwise-section', 'report-performance-heading', 'report-time-heading'];
+    const positions = ids.map(id => html.indexOf('id="' + id + '"'));
+    expect(positions.every(position => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(html).toContain('data-report-action="review"');
+    expect(html).toContain('data-report-action="download"');
+  });
   it('renders four real KPI cards without a fake rank', () => {
     const html = renderResult(makeReportData());
     expect(html.match(/data-report-kpi=/g)).toHaveLength(4);

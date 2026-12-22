@@ -1,4 +1,6 @@
 'use client';
+import { PageSections } from '@/components/PageSections';
+import { initialLayout, studentClasses, type Layout } from '@/lib/page-builder';
 
 import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
@@ -25,6 +27,7 @@ import { ScorecardStudio, type StudioActions } from './ScorecardStudio';
 export type ResultSource = 'local' | 'cloud' | 'fixture';
 
 type ResultCoreViewProps = {
+  layout?: Layout;
   test: TestSummary;
   result: GradeResponse;
   sections: ExamPatternSection[];
@@ -69,6 +72,7 @@ function formatIstTimestamp(iso: string | null): string {
  * GuestSyncBanner, social loop + UTM inspector, AdSense Slot #1, and footer.
  */
 export function ResultCoreView({
+  layout = initialLayout('result'),
   test,
   sections,
   previews,
@@ -367,7 +371,7 @@ export function ResultCoreView({
         </div>
       </div>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <main className={'flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ' + studentClasses(layout.studentStyle)}>
         <GuestSyncBanner
           testSlug={test.slug}
           lang={lang}
@@ -1127,10 +1131,11 @@ export function ResultCoreView({
 
         {/* 4. CLS-SAFE ADSENSE SLOT #1 */}
         <ResultAdSlot lang={lang} />
-        <ChapterTable {...analysis} onToast={showToast} />
-        <ResultDiagnostics {...analysis} />
-        <ResultAdSlot lang={lang} slot="2222222222" label="Advertisement Slot 2" />
-        <QuestionReview solutions={result.solutions} lang={lang} test={test} authenticated={isAuthenticated} onToast={showToast} />
+        <PageSections value={layout} lang={lang} afterSecond={<ResultAdSlot lang={lang} slot="2222222222" label="Advertisement Slot 2" />} sections={{
+          chapterTable: <ChapterTable {...analysis} onToast={showToast} />,
+          diagnostics: <ResultDiagnostics {...analysis} />,
+          questionReview: <QuestionReview solutions={result.solutions} lang={lang} test={test} authenticated={isAuthenticated} onToast={showToast} />,
+        }} />
         <ScorecardStudio {...analysis} ref={studio} authenticated={isAuthenticated} caption={fbCaption}
           copyCaption={text => copyText(text, lang === 'hi' ? 'कैप्शन कॉपी हो गया।' : 'Caption copied.')} onToast={showToast} />
       </main>

@@ -1,4 +1,6 @@
 'use client';
+import { PageSections } from '@/components/PageSections';
+import { initialLayout, studentClasses, type Layout } from '@/lib/page-builder';
 import { CheckCircle2, Clock, Download, Medal, Search, Target, TrendingUp, Trophy } from 'lucide-react';
 import { ChapterTable, partLabel, type AnalysisProps } from '@/components/result/ChapterTable';
 import { ResultDiagnostics } from '@/components/result/ResultDiagnostics';
@@ -16,6 +18,7 @@ import type { DashboardReport } from '@/server/dashboard-report';
 import type { Lang, ScoreBand } from '@/types/domain';
 
 type Props = {
+  layout?: Layout;
   report: DashboardReport;
   lang: Lang;
   onReview: () => void;
@@ -49,7 +52,7 @@ function subjectName(
   return primary ?? partLabel(lang, subject.code);
 }
 
-export function ReportResultTab({ report, lang, onReview, onToast }: Props) {
+export function ReportResultTab({ layout = initialLayout('report'), report, lang, onReview, onToast }: Props) {
   const c = dashboardCopy[lang];
   const { result, test, sections, previews } = report;
   const totalMarks = result.totalMarks > 0 ? result.totalMarks : test.totalMarks;
@@ -67,103 +70,8 @@ export function ReportResultTab({ report, lang, onReview, onToast }: Props) {
   const analysis: AnalysisProps = { lang, test, result, sections, previews };
   const overallAccuracy = result.attempted > 0 ? result.accuracy : null;
 
-  return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {kpis.map((kpi) => {
-          if (kpi.key === 'score') {
-            return (
-              <div key="score" data-report-kpi="score" className="site-card print-break-avoid p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    {c.reportYourScore}
-                  </p>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
-                    <Trophy className="h-4 w-4" aria-hidden />
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-extrabold tabular-nums text-emerald-700">
-                  {formatMarkNumber(kpi.score)}
-                  <span className="text-sm font-semibold text-slate-600">
-                    {` / ${formatMarkNumber(kpi.totalMarks)}`}
-                  </span>
-                </p>
-              </div>
-            );
-          }
-          if (kpi.key === 'accuracy') {
-            const value = kpi.attempted > 0 ? formatReportPercent(kpi.accuracy) : '—';
-            return (
-              <div key="accuracy" data-report-kpi="accuracy" className="site-card print-break-avoid p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    {c.accuracyShort}
-                  </p>
-                  <span
-                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${accuracyPillClass(
-                      kpi.attempted > 0 ? kpi.accuracy : null,
-                    )}`}
-                  >
-                    <CheckCircle2 className="h-4 w-4" aria-hidden />
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-extrabold tabular-nums text-slate-900">{value}</p>
-              </div>
-            );
-          }
-          if (kpi.key === 'percentile') {
-            return (
-              <div key="percentile" data-report-kpi="percentile" className="site-card print-break-avoid p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    {c.reportPercentile}
-                  </p>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
-                    <TrendingUp className="h-4 w-4" aria-hidden />
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-extrabold tabular-nums text-[var(--site-navy)]">
-                  {`${kpi.percentile.toFixed(1)}%ile`}
-                </p>
-              </div>
-            );
-          }
-          if (kpi.key === 'time') {
-            return (
-              <div key="time" data-report-kpi="time" className="site-card print-break-avoid p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    {t(lang, 'kpiTime')}
-                  </p>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
-                    <Clock className="h-4 w-4" aria-hidden />
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-extrabold tabular-nums text-[var(--site-navy)]">
-                  {formatDuration(kpi.timeTakenSec)}
-                </p>
-              </div>
-            );
-          }
-          const BandIcon = BAND_ICON[kpi.band];
-          const tone = BAND_TONE[kpi.band];
-          return (
-            <div key="band" data-report-kpi="band" className="site-card print-break-avoid p-4">
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone.icon}`}
-                >
-                  <BandIcon className="h-5 w-5" aria-hidden />
-                </span>
-                <p className={`text-base font-extrabold leading-snug ${tone.text}`}>
-                  {c[reportBandKey(kpi.band)]}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
+  const summary = (
+    <>
       <div className="grid gap-6 xl:grid-cols-2">
         <section
           aria-labelledby="report-performance-heading"
@@ -300,9 +208,111 @@ export function ReportResultTab({ report, lang, onReview, onToast }: Props) {
           {c.reportDownloadPdf}
         </button>
       </div>
+    </>
+  );
 
-      <ChapterTable {...analysis} onToast={onToast} />
-      <ResultDiagnostics {...analysis} />
+  return (
+    <div className={studentClasses(layout.studentStyle)}>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {kpis.map((kpi) => {
+          if (kpi.key === 'score') {
+            return (
+              <div key="score" data-report-kpi="score" className="site-card print-break-avoid p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    {c.reportYourScore}
+                  </p>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+                    <Trophy className="h-4 w-4" aria-hidden />
+                  </span>
+                </div>
+                <p className="mt-2 text-2xl font-extrabold tabular-nums text-emerald-700">
+                  {formatMarkNumber(kpi.score)}
+                  <span className="text-sm font-semibold text-slate-600">
+                    {` / ${formatMarkNumber(kpi.totalMarks)}`}
+                  </span>
+                </p>
+              </div>
+            );
+          }
+          if (kpi.key === 'accuracy') {
+            const value = kpi.attempted > 0 ? formatReportPercent(kpi.accuracy) : '—';
+            return (
+              <div key="accuracy" data-report-kpi="accuracy" className="site-card print-break-avoid p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    {c.accuracyShort}
+                  </p>
+                  <span
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${accuracyPillClass(
+                      kpi.attempted > 0 ? kpi.accuracy : null,
+                    )}`}
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden />
+                  </span>
+                </div>
+                <p className="mt-2 text-2xl font-extrabold tabular-nums text-slate-900">{value}</p>
+              </div>
+            );
+          }
+          if (kpi.key === 'percentile') {
+            return (
+              <div key="percentile" data-report-kpi="percentile" className="site-card print-break-avoid p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    {c.reportPercentile}
+                  </p>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                    <TrendingUp className="h-4 w-4" aria-hidden />
+                  </span>
+                </div>
+                <p className="mt-2 text-2xl font-extrabold tabular-nums text-[var(--site-navy)]">
+                  {`${kpi.percentile.toFixed(1)}%ile`}
+                </p>
+              </div>
+            );
+          }
+          if (kpi.key === 'time') {
+            return (
+              <div key="time" data-report-kpi="time" className="site-card print-break-avoid p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    {t(lang, 'kpiTime')}
+                  </p>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                    <Clock className="h-4 w-4" aria-hidden />
+                  </span>
+                </div>
+                <p className="mt-2 text-2xl font-extrabold tabular-nums text-[var(--site-navy)]">
+                  {formatDuration(kpi.timeTakenSec)}
+                </p>
+              </div>
+            );
+          }
+          const BandIcon = BAND_ICON[kpi.band];
+          const tone = BAND_TONE[kpi.band];
+          return (
+            <div key="band" data-report-kpi="band" className="site-card print-break-avoid p-4">
+              <div className="flex items-center gap-3">
+                <span
+                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tone.icon}`}
+                >
+                  <BandIcon className="h-5 w-5" aria-hidden />
+                </span>
+                <p className={`text-base font-extrabold leading-snug ${tone.text}`}>
+                  {c[reportBandKey(kpi.band)]}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <PageSections value={layout} lang={lang} sections={{
+        reportSummary: summary,
+        chapterTable: <ChapterTable {...analysis} onToast={onToast} />,
+        diagnostics: <ResultDiagnostics {...analysis} />,
+      }} />
     </div>
   );
 }

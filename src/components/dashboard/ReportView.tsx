@@ -1,4 +1,5 @@
 'use client';
+import type { Layout } from '@/lib/page-builder';
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { QuestionReview } from '@/components/result/QuestionReview';
@@ -21,7 +22,7 @@ const TAB_COPY: Record<ReportTab, 'reportTabResult' | 'reportTabReview' | 'repor
   solutions: 'reportTabSolutions',
 };
 
-export function ReportView({ data, lang }: { data: DashboardReportData; lang: Lang }) {
+export function ReportView({ data, lang, layout }: { layout?: Layout; data: DashboardReportData; lang: Lang }) {
   const c = dashboardCopy[lang];
   const [tab, setTab] = useState<ReportTab>('result');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -92,6 +93,7 @@ export function ReportView({ data, lang }: { data: DashboardReportData; lang: La
       >
         {tab === 'result' && (
           <ReportResultTab
+            layout={layout}
             report={report}
             lang={lang}
             onReview={() => setTab('review')}

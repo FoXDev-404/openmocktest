@@ -37,11 +37,11 @@ export function ContentCard({ card, lang, preview = false }: { card: PageCard; l
   </section>;
 }
 
-export function PageSections({ value, lang, sections }: {
-  value: Layout; lang?: Lang; sections: Partial<Record<Slot, ReactNode>>;
+export function PageSections({ value, lang, sections, afterSecond }: {
+  value: Layout; lang?: Lang; afterSecond?: ReactNode; sections: Partial<Record<Slot, ReactNode>>;
 }) {
-  return value.blocks.map(block => {
-    if (block.type === 'section') return <Fragment key={block.id}>{sections[block.id]}</Fragment>;
+  return value.blocks.map((block, index) => {
+    if (block.type === 'section') return <Fragment key={block.id}>{sections[block.id]}{index === 1 ? afterSecond : null}</Fragment>;
     const card = <ContentCard card={block} lang={lang} />;
     return value.page === 'home' ? <div key={block.id} className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{card}</div> :
       value.page === 'dashboard' ? <Fragment key={block.id}>{card}</Fragment> :

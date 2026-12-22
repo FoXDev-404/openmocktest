@@ -28,11 +28,12 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
       }
       await tx.insert(staffMembers).values([{ userId: writer, role: 'content_editor' }, { userId: reviewer, role: 'reviewer' },
         { userId: admin, role: 'admin' }, { userId: manager, role: 'question_manager' }]);
-      for (const page of ['home','dashboard','profileSettings','login','dailyQuiz','typingTool','hub:ssc-cgl','hub:ssc-gd','hub:ssc-chsl'] as const) {
+      for (const page of ['home','dashboard','result','report','profileSettings','login','dailyQuiz','typingTool','hub:ssc-cgl','hub:ssc-gd','hub:ssc-chsl'] as const) {
         const previous = await publishedLayout(page, scoped);
         const value = initialLayout(page);
-        if (page === 'dashboard' || page === 'profileSettings') value.studentStyle = { compact: true, accent: true };
-        if (page === 'profileSettings') {
+        const sectionsOnly = page === 'profileSettings' || page === 'result' || page === 'report';
+        if (page === 'dashboard' || sectionsOnly) value.studentStyle = { compact: true, accent: true };
+        if (sectionsOnly) {
           value.blocks.reverse();
         } else if (page === 'login') {
           value.blocks.reverse();
@@ -51,7 +52,7 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
           expect(await command(writer, 'save', { layout: initialLayout('hub:ssc-cgl') })).toBe('invalid');
         }
         expect(await command(manager, 'save', { layout: value })).toBe('forbidden');
-        if (page !== 'login' && page !== 'profileSettings') {
+        if (page !== 'login' && !sectionsOnly) {
           const missing = initialLayout(page);
           missing.blocks.unshift({ ...card, image: { key: randomUUID(), en: 'Cover', hi: 'कवर' } });
           expect(await command(writer, 'save', { layout: missing })).toBe('mediaMissing');
@@ -75,7 +76,7 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
         expect(await command(admin, 'publish')).toBe('saved');
         const release = await latest();
         if (!release) throw new Error('Missing publication');
-        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'dashboard' || page === 'login' || page === 'profileSettings' ? 0 : 1);
+        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'dashboard' || page === 'login' || sectionsOnly ? 0 : 1);
         expect(await command(writer, 'save', { layout: initialLayout(page) })).toBe('saved');
         expect(await publishedLayout(page, scoped)).toEqual(value);
       }
