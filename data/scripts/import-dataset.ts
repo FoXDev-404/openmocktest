@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
+import { protectBankQuestions } from '../../src/db/question-import';
 import { and, eq, inArray, like, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '@/db/client';
 import {
@@ -241,6 +242,7 @@ async function importPapers(
   replaceNtpc: boolean,
 ): Promise<string[]> {
   return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     const [exam] = await tx.select({ id: exams.id })
       .from(exams)
       .where(eq(exams.slug, papers[0]?.dataset.exam_slug ?? 'rrb-ntpc'))
@@ -372,6 +374,7 @@ async function importPapers(
           updatedAt: timestamp,
         };
       });
+      await protectBankQuestions(tx, insertRows.map(row => row.externalId));
       const savedQuestions = await tx.insert(questions).values(insertRows).onConflictDoUpdate({
         target: questions.externalId,
         set: {
@@ -431,6 +434,7 @@ async function importPapers(
       .where(like(questions.externalId, `${NTPC_SHIFT_PREFIX}%`));
     const retiredQuestionIds = previousQuestions.filter(({ externalId }) => !incomingQuestions.has(externalId)).map(({ id }) => id);
     if (retiredQuestionIds.length) {
+      await protectBankQuestions(tx, previousQuestions.filter(q => !incomingQuestions.has(q.externalId)).map(q => q.externalId));
       const ids = sql.join(retiredQuestionIds.map((id) => sql`${id}`), sql`, `);
       const used = await tx.execute(sql`
         select 1 from ${testAttempts} where ${testAttempts.responsesJson} ?| array[${ids}]::text[]

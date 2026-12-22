@@ -7,7 +7,8 @@ import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { adminCatalogCopy, faqReviewCopy, staffCopy } from '@/lib/i18n';
+import { adminCatalogCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
+import { QuestionBank } from './QuestionBank';
 import { CatalogEditor } from './CatalogEditor';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import { FaqReview, type FaqWorkspace } from './FaqReview';
@@ -124,6 +125,7 @@ export function AdminPanel({ data, faq, workspace }: {
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
     ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
+    ...(workspace ? [{ href: '#questions', icon: BookOpen, label: questionBankCopy[lang].title }] : []),
     ...(faq ? [{ href: '#faq-review', icon: MessageSquare, label: faqReviewCopy[lang].title }] : []),
     ...(team ? [{ href: '#team', icon: Users, label: c.team }, { href: '#activity', icon: History, label: c.history }] : []),
   ];
@@ -166,6 +168,7 @@ export function AdminPanel({ data, faq, workspace }: {
               ))}
             </dl>
             {workspace && <CatalogEditor workspace={workspace} lang={lang} />}
+            {workspace && <QuestionBank workspace={workspace} lang={lang} />}
             {faq && <FaqReview key={faq.history[0]?.event.id ?? 'initial'} workspace={faq} lang={lang} />}
             {team && <TeamAccess team={team} lang={lang} />}
           </div>

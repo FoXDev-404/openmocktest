@@ -419,3 +419,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - No mockup. The editor uses the existing admin navigation, site-card, bilingual labels, navy text and review buttons. Record list and form stack on narrow screens. Published identifiers and subject associations are read-only to protect shared links. Existing CBT, result and homepage layouts stay unchanged.
 - The release runner adds a nonvisual catalog-build metadata marker to verify deployment. Local screenshots are in design/diffs/admin/catalog-1440.png and catalog-390.png.
+
+## Step 20 · Question Bank
+
+- No mockup. The bilingual admin section uses the existing site-card, navigation and review buttons. It adds paged search, a two-language editor, saved and live previews, review history and JSON validation. Columns stack on mobile. Screenshots saved as design/diffs/admin/bank-1440.png and bank-390.png.
+- Public paper, result and homepage markup is unchanged.

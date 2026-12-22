@@ -1,5 +1,13 @@
 # Progress
 
+## Step 20 · Admin panel Phase 4 · Question Bank (local)
+
+- Added staff-only paginated text/ID search, chapter and workflow filters, bilingual editing, rich-text previews, linked paper visibility, change history, review and publication. Private question events reuse migration 0008 and linked paper rebuilds use 0009. Existing catalog workflows exclude question events. No additional schema migration.
+- JSON validation supports normalized v1 files and standalone question arrays up to 250 rows and 64 KB. Preview is read-only. Duplicate external IDs and unknown chapters block the transaction. CLI imports reject questions with bank history. See docs/DEPLOY.md.
+- Typecheck, lint, Drizzle check, 602 tests in 61 files, a 103-page Next build and both import dry runs exited 0. Graduate and Undergraduate preflight covered 48 and 114 papers. Local Graduate reimport wrote 4,800 questions across 48 papers successfully.
+- Isolated Playwright verified the manager, reviewer, publisher and content editor permissions, bilingual preview, mobile layout and bulk draft import. A separate local correction on a linked test verified the Super Admin override, old and new grades, public projection and rebuild queue. Both exited 0. Parity and visual exited 0 with three passes and the existing exam-hub skip each. No mockup, see DEVIATIONS.md.
+- No hosted changes. Step 21 covers mock and PYQ assembly and preview.
+
 ## Step 19 · Admin panel Phase 4 · Catalog management (local)
 
 - Added searchable bilingual exam, subject/section, syllabus and shared chapter editing at /admin/. Existing slugs and subject relationships stay fixed. Exams support activation and deactivation. Changes require review and publication or an audited Super Admin override. A changed live baseline or stale event blocks publication.

@@ -2,6 +2,41 @@ import { ROUTES } from '@/config/routes';
 // Generated verbatim from design/result.html (114 EN/HI keys). Do not re-translate.
 import type { Lang } from '@/types/domain';
 
+export const questionBankCopy = {
+  en: {
+    title: 'Question bank', search: 'Search text or external ID', add: 'Add question', upload: 'Import JSON',
+    importHint: 'Choose a v1 dataset or an array of questions. Up to 250 new questions and 64 KB per batch. Chapters must already exist.',
+    check: 'Validate file', import: 'Create drafts', checked: 'Validated questions', imported: 'Drafts created',
+    duplicate: 'External ID already used. Open the existing record to edit it.', chapter: 'Check the chapter slug and required Hindi translation.',
+    linked: 'Preserve existing languages and the Part D variant for linked questions.',
+    large: 'This batch exceeds 64 KB. Split it into smaller files.', invalid: 'Check the fields and four options for each language.',
+    all: 'All statuses', any: 'All chapters', previous: 'Previous', next: 'Next', empty: 'No matching questions',
+    cancel: 'Back to questions', load: 'Loading questions…', external: 'External ID', topic: 'Chapter', key: 'Correct option',
+    question: 'Question', answer: 'Option', passage: 'Passage', explanation: 'Explanation', difficulty: 'Difficulty',
+    variant: 'Part D variant', none: 'None', image: 'Image URL', short: 'Short link', doubt: 'Doubt link',
+    exam: 'Source exam', date: 'Exam date', shift: 'Shift', more: 'Source, image and links', impact: 'Linked papers',
+    hint: 'Complete at least one language with four options. Use the same option order in both languages.',
+    preview: 'Saved preview', old: 'Current version', failure: 'Could not load this record. Refresh and try again.',
+    filter: 'Filter', published: 'Published', change: 'Edit', en: 'English', hi: 'Hindi',
+  },
+  hi: {
+    title: 'प्रश्न बैंक', search: 'प्रश्न या बाहरी आईडी खोजें', add: 'प्रश्न जोड़ें', upload: 'JSON आयात करें',
+    importHint: 'v1 डेटासेट या प्रश्नों की सूची चुनें। एक बार में अधिकतम 250 नए प्रश्न और 64 KB। अध्याय पहले से मौजूद होने चाहिए।',
+    check: 'फ़ाइल जाँचें', import: 'ड्राफ़्ट बनाएँ', checked: 'मान्य प्रश्न', imported: 'ड्राफ़्ट बनाए गए',
+    duplicate: 'बाहरी आईडी पहले से मौजूद है। बदलाव के लिए उसका रिकॉर्ड खोलें।', chapter: 'अध्याय का स्लग और ज़रूरी हिंदी अनुवाद जाँचें।',
+    linked: 'जुड़े प्रश्नों की मौजूदा भाषाएँ और भाग D का विकल्प बनाए रखें।',
+    large: 'फ़ाइल 64 KB से बड़ी है। इसे छोटी फ़ाइलों में बाँटें।', invalid: 'हर भाषा के फ़ील्ड और चार विकल्प जाँचें।',
+    all: 'सभी स्थितियाँ', any: 'सभी अध्याय', previous: 'पिछला', next: 'अगला', empty: 'कोई प्रश्न नहीं मिला',
+    cancel: 'प्रश्नों पर लौटें', load: 'प्रश्न लोड हो रहे हैं…', external: 'बाहरी आईडी', topic: 'अध्याय', key: 'सही विकल्प',
+    question: 'प्रश्न', answer: 'विकल्प', passage: 'गद्यांश', explanation: 'व्याख्या', difficulty: 'कठिनाई',
+    variant: 'भाग D का विकल्प', none: 'कोई नहीं', image: 'चित्र का URL', short: 'छोटा लिंक', doubt: 'सवाल का लिंक',
+    exam: 'स्रोत परीक्षा', date: 'परीक्षा की तारीख', shift: 'पाली', more: 'स्रोत, चित्र और लिंक', impact: 'जुड़े प्रश्नपत्र',
+    hint: 'कम से कम एक भाषा में चारों विकल्प भरें। दोनों भाषाओं में विकल्पों का क्रम समान रखें।',
+    preview: 'सहेजा गया पूर्वावलोकन', old: 'मौजूदा संस्करण', failure: 'रिकॉर्ड नहीं खुला। पेज फिर से लोड करें।',
+    filter: 'फ़िल्टर करें', published: 'प्रकाशित', change: 'संपादित करें', en: 'अंग्रेज़ी', hi: 'हिंदी',
+  },
+};
+
 export const adminCatalogCopy = {
   en: {
     title: 'Exam management', exam: 'Exams', section: 'Subjects & syllabus', chapter: 'Chapters',

@@ -27,7 +27,7 @@ function workspaceItem(role: CatalogRole, actor: string, live?: CatalogEntry, ev
   const pending = event && event.action !== 'publish' && event.action !== 'direct';
   return {
     live, event, baseline: fingerprint(live),
-    entry: pending ? event.content : live,
+    entry: pending && event.content.kind !== 'question' ? event.content : live,
     allowed: allowedCatalogActions(role, actor, event),
   };
 }
@@ -37,6 +37,7 @@ export async function readCatalogAdmin(role: CatalogRole, actor: string, dbOverr
   return withDb(async db => {
     const rows = await liveEntries(db);
     const latest = await db.selectDistinctOn([catalogEvents.targetId]).from(catalogEvents)
+      .where(sql`${catalogEvents.content}->>'kind' <> 'question'`)
       .orderBy(catalogEvents.targetId, desc(catalogEvents.sequence));
     const events = new Map(latest.map(event => [event.targetId, event]));
     const builds = await db.select().from(catalogBuilds).orderBy(desc(catalogBuilds.updatedAt)).limit(1);
@@ -102,6 +103,7 @@ export async function recordCatalogAction(actorId: string, command: CatalogComma
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     const [current] = await tx.select().from(catalogEvents).where(eq(catalogEvents.targetId, command.id))
       .orderBy(desc(catalogEvents.sequence)).limit(1);
+    if (current?.content.kind === 'question') return { status: 'invalid' };
     if ((current?.id ?? null) !== command.expected) return { status: 'conflict' };
     if (!allowedCatalogActions(staff.role, actorId, current).includes(command.action)) return { status: 'forbidden' };
     const content = command.action === 'save' ? command.content : current?.content;

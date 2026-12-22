@@ -40,7 +40,7 @@ const section = z.strictObject({
   ).optional(),
 });
 
-const question = z.strictObject({
+export const datasetQuestion = z.strictObject({
   external_id: label,
   section: code,
   chapter_slug: datasetSlug,
@@ -80,12 +80,12 @@ const dataset = z.strictObject({
     chapter_links: z.record(datasetSlug, chapterLink).nullish(),
     sections: z.array(section).min(1).max(4),
   }),
-  questions: z.array(question).min(1).max(32767),
+  questions: z.array(datasetQuestion).min(1).max(32767),
 });
 
 export type ImportDataset = z.infer<typeof dataset>;
 
-function r2Host(baseUrl: string | undefined): string | null {
+export function r2Host(baseUrl: string | undefined): string | null {
   if (!baseUrl) return null;
   try {
     const url = new URL(baseUrl);
