@@ -1,3 +1,5 @@
+import { publishedLayout } from '@/server/page-builder';
+import { PageSections } from '@/components/PageSections';
 import { HubHeader, HubFooter } from '@/components/hub/HubShell';
 import { DailyQuiz } from '@/components/home/DailyQuiz';
 import { PracticeGuide } from '@/components/home/PracticeGuide';
@@ -14,15 +16,18 @@ const pageInfo = {
 
 export const metadata = buildPageMetadata(pageInfo);
 
-export default function Page() {
+export default async function Page() {
+  const layout = await publishedLayout('dailyQuiz');
   return (
     <div className="site-page flex min-h-screen flex-col">
       <PageJsonLd {...pageInfo} />
       <HubHeader />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-6">
         <h1 className="sr-only">{practiceCopy.quizTitle}</h1>
-        <DailyQuiz standalone />
-        <PracticeGuide tool="dailyQuiz" />
+        <PageSections value={layout} sections={{
+          quizWidget: <DailyQuiz standalone />,
+          guide: <PracticeGuide tool="dailyQuiz" />,
+        }} />
       </main>
       <HubFooter />
     </div>

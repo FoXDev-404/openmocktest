@@ -13,7 +13,7 @@ type Reader = Pick<DbClient, 'select'>;
 function pageFilter(page: PageName) {
   return sql`${catalogEvents.content}->>'kind' = 'page' and ${catalogEvents.content} #>> '{layout,page}' = ${page}`;
 }
-async function staff(db: Reader, actor: string) {
+export async function layoutStaff(db: Reader, actor: string) {
   const [row] = await db.select({ role: staffMembers.role }).from(staffMembers)
     .innerJoin(authUsers, eq(staffMembers.userId, authUsers.id))
     .where(and(eq(staffMembers.userId, actor), verifiedGoogle)).for('share', { of: staffMembers });
@@ -34,7 +34,7 @@ export async function publishedLayout(page: PageName, override?: DbClient) {
 
 export async function pageWorkspace(actor: string, page: PageName, override?: DbClient) {
   return withDb(async db => {
-    const role = await staff(db, actor);
+    const role = await layoutStaff(db, actor);
     if (!role) return null;
     const rows = await db.select().from(catalogEvents).where(pageFilter(page))
       .orderBy(desc(catalogEvents.sequence)).limit(15);
@@ -51,7 +51,7 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
   if (!parsed.success) return 'invalid' as const;
   const cmd = parsed.data;
   return withDb(db => db.transaction(async tx => {
-    const role = await staff(tx, actor);
+    const role = await layoutStaff(tx, actor);
     if (!role) return 'forbidden' as const;
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     const [current] = await tx.select().from(catalogEvents).where(pageFilter(cmd.page))
@@ -60,6 +60,10 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
     if (!pageActions(role, actor, current).includes(cmd.action)) return 'forbidden' as const;
     const value = cmd.action === 'save' ? cmd.layout : current?.content.kind === 'page' ? current.content.layout : null;
     if (!value || value.page !== cmd.page || (cmd.action !== 'save' && !complete(value))) return 'invalid' as const;
+    if (cmd.action !== 'return' && value.blocks.some(block => block.type === 'card' && block.image && block.image.key !== 'site')) {
+      const { imagesAvailable } = await import('./page-media');
+      if (!await imagesAvailable(value)) return 'mediaMissing' as const;
+    }
     const [saved] = await tx.insert(catalogEvents).values({
       actorId: actor, targetId: current?.targetId ?? randomUUID(), sequence: (current?.sequence ?? 0) + 1,
       authorId: cmd.action === 'save' ? actor : current?.authorId ?? actor,
@@ -67,7 +71,7 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
       reason: cmd.action === 'return' ? cmd.reason : null,
     }).returning({ id: catalogEvents.id });
     if (!saved) throw new Error('Missing page revision');
-    if (cmd.action === 'publish' && cmd.page === 'home') await tx.insert(catalogBuilds).values({ eventId: saved.id });
+    if (cmd.action === 'publish' && cmd.page !== 'dashboard') await tx.insert(catalogBuilds).values({ eventId: saved.id });
     return 'saved' as const;
   }), override);
 }

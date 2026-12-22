@@ -1,5 +1,11 @@
 # Progress
 
+## Step 25 · Admin panel Phase 5 · Practice pages and CMS media (local)
+
+- Added Daily Quiz and Typing Test layouts to the review and static rebuild queue. Their widgets and guides are required. All four layouts support expandable Q&A, image cards and bilingual image descriptions. No migration. Image uploads and browsing require a Content Editor or Super Admin. See docs/DEPLOY.md for R2 configuration and public upload visibility.
+- Local Playwright verified image selection, removal, both review flows and rebuilt public pages in English and Hindi, including image loading, expandable answers and widget presence. Both runs exited 0. No quiz was scheduled on the disposable database. Chromium encoded the cover as a 35,510-byte WebP. The server removed the color profile and the browser decoded the result successfully. R2 was simulated in tests. Live OAuth, R2 and production deployment were not exercised.
+- Default and edited builds, typecheck, lint and Drizzle check exited 0. An SSC CGL collection test timed out alongside a build. Running the unchanged suite separately passed all 616 tests in 66 files, exit 0. Parity and visual each exited 0 with three passes and the existing exam-hub skip. No mockup. See DEVIATIONS.md. Restored default build and removed temporary database.
+
 ## Step 24 · Admin panel Phase 5 · Visual page builder (local)
 
 - Added homepage and Student Dashboard overview editing. Reorder four existing groups per page by dragging or using arrows. Add up to eight bilingual text and button cards, choose colors and alignment, preview, duplicate, remove and restore drafts from the last 15 events. Built-in sections appear by name in the editor and keep their live components on the site. Other public pages are outside this step.

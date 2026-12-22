@@ -28,7 +28,7 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
       }
       await tx.insert(staffMembers).values([{ userId: writer, role: 'content_editor' }, { userId: reviewer, role: 'reviewer' },
         { userId: admin, role: 'admin' }, { userId: manager, role: 'question_manager' }]);
-      for (const page of ['home','dashboard'] as const) {
+      for (const page of ['home','dashboard','dailyQuiz','typingTool'] as const) {
         const previous = await publishedLayout(page, scoped);
         const value = initialLayout(page);
         value.blocks.unshift(card);
@@ -38,6 +38,10 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
         }, scoped);
         expect(await pageWorkspace(manager, page, scoped)).toBeNull();
         expect(await command(manager, 'save', { layout: value })).toBe('forbidden');
+        const missing = initialLayout(page);
+        missing.blocks.unshift({ ...card, image: { key: randomUUID(), en: 'Cover', hi: 'कवर' } });
+        expect(await command(writer, 'save', { layout: missing })).toBe('mediaMissing');
+        value.blocks[0] = { ...card, image: { key: 'site', en: 'Cover', hi: 'कवर' } };
         expect(await command(writer, 'save', { layout: value })).toBe('saved');
         expect(await recordPage(writer, { page, action: 'submit', expected: null }, scoped)).toBe('conflict');
         expect(await command(writer, 'submit')).toBe('saved');
@@ -56,7 +60,7 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
         expect(await command(admin, 'publish')).toBe('saved');
         const release = await latest();
         if (!release) throw new Error('Missing publication');
-        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'home' ? 1 : 0);
+        expect(await tx.select().from(catalogBuilds).where(eq(catalogBuilds.eventId, release.id))).toHaveLength(page === 'dashboard' ? 0 : 1);
         expect(await command(writer, 'save', { layout: initialLayout(page) })).toBe('saved');
         expect(await publishedLayout(page, scoped)).toEqual(value);
       }

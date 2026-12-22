@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 25 — Practice pages, images and expandable answers
+
+No mockup for CMS media or standalone practice page layouts. The default Daily Quiz and Typing Test pages keep the home widgets and existing guides in their original order. The editor can reorder those two sections and insert reviewed bilingual cards. Optional images use the same rounded corners as the cards. Native disclosure controls let readers open and close answers with a keyboard. The editor and public layouts share the same renderer. See `design/diffs/admin/media-1440.png` and `media-390.png`.
+
 ## Step 24 — Visual page builder
 
 No mockup for the editor or dashboard. The editor uses existing admin cards and controls. The preview renders bilingual content cards with the public component and names built-in sections, keeping student information out of the admin canvas. Desktop and mobile captures are in `design/diffs/admin/cms-1440.png` and `cms-390.png`.

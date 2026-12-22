@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus } from 'lucide-react';
+import { ImagePicker } from './ImagePicker';
 import { ContentCard } from '@/components/PageSections';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
-import { complete, destinations, initialLayout, pageName, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
+import { complete, destinations, initialLayout, pageName, slots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
 import type { Lang } from '@/types/domain';
 import { loadLayout, updateLayout } from './page-actions';
 
@@ -71,11 +72,11 @@ export function PageBuilder({ lang }: { lang: Lang }) {
       try {
         const result = await updateLayout({ page, expected: latest?.id ?? null, action,
           ...(action === 'save' ? { layout: value } : action === 'return' ? { reason } : {}) });
-        if (result !== 'saved') return setMessage(result === 'conflict' ? c.conflict : r[result]);
+        if (result !== 'saved') return setMessage(result === 'conflict' || result === 'mediaMissing' ? c[result] : r[result]);
         const data = await loadLayout(page);
         if (!data) return setMessage(r.failed);
         accept(data, page);
-        setMessage(action !== 'publish' ? a.saved : page === 'home' ? c.queued : c.live);
+        setMessage(action !== 'publish' ? a.saved : page === 'dashboard' ? c.live : c.queued);
       } catch { setMessage(r.failed); }
     });
   }
@@ -99,7 +100,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="min-w-0 space-y-2">
           <h3 className="font-bold">{c.outline}</h3>
-          {editable && <button className={btn} disabled={blocks.length >= 12} onClick={() => add()}>
+          {editable && <button className={btn} disabled={blocks.length >= slots[page].length + 8} onClick={() => add()}>
             <Plus className="mr-1 inline" size={16} />{c.add}
           </button>}
           {blocks.map((block, i) => <div key={block.id} draggable={!!editable}
@@ -121,6 +122,9 @@ export function PageBuilder({ lang }: { lang: Lang }) {
             </>}
           </div>)}
           {card && <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border p-3 text-sm font-semibold">
+            <label className="block"><input type="checkbox" checked={!!card.expandable}
+              onChange={e => change({ expandable: e.target.checked })} /> {c.expandable}</label>
+            {editable && <ImagePicker key={card.id} lang={lang} image={card.image} onChange={image => change({ image })} />}
             <label className="block">{c.tone}<select className={field} value={card.tone}
               onChange={e => change({ tone: tones.find(t => t === e.target.value) ?? 'white' })}>
               {tones.map(t => <option key={t} value={t}>{c[t]}</option>)}</select></label>
@@ -130,15 +134,19 @@ export function PageBuilder({ lang }: { lang: Lang }) {
               {destinations.map(d => <option key={d} value={d}>{c[d]}</option>)}</select></label>
             {(['en','hi'] as const).map(l => <div className="space-y-2" key={l}>
               <strong>{questionBankCopy[lang][l]}</strong>
+              {card.image && <label className="block">{c.alt} · {l.toUpperCase()}
+                <input className={field} lang={l} maxLength={160} value={card.image[l]}
+                  onFocus={() => setLocale(l)} onChange={e => card.image && change({ image: { ...card.image, [l]: e.target.value } })} />
+              </label>}
               {(['title','body','button'] as const).map(key => key === 'button' && card.destination === 'none' ? null :
-                <label key={key} className="block">{key === 'title' ? c.heading : c[key]} · {l.toUpperCase()}
+                <label key={key} className="block">{key === 'title' ? (card.expandable ? c.question : c.heading) : key === 'body' && card.expandable ? c.answer : c[key]} · {l.toUpperCase()}
                   <textarea className={field} lang={l} rows={key === 'body' ? 3 : 1} value={card[l][key]}
                     maxLength={key === 'body' ? 600 : key === 'title' ? 100 : 48}
                     onFocus={() => setLocale(l)} onChange={e => change({ [l]: { ...card[l], [key]: e.target.value } })} />
                 </label>)}
             </div>)}
             {editable && <div className="flex flex-wrap gap-2">
-              <button className={btn} disabled={blocks.length >= 12} onClick={() => add(card)}>{c.duplicate}</button>
+              <button className={btn} disabled={blocks.length >= slots[page].length + 8} onClick={() => add(card)}>{c.duplicate}</button>
               <button className={btn} onClick={() => { edit(blocks.filter(v => v.id !== selected)); select(''); }}>{c.remove}</button>
             </div>}
           </fieldset>}
@@ -154,11 +162,12 @@ export function PageBuilder({ lang }: { lang: Lang }) {
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm font-bold text-slate-600" key={block.id}>
                 {pageCopy[locale][block.id]}
               </div> : <div key={block.id} className={selected === block.id ? 'rounded-2xl border-2 border-blue-600' : ''}>
+                {block.expandable ? <ContentCard card={block} lang={locale} preview /> :
                 <div role="button" tabIndex={0} aria-label={block[locale].title || c.block} onClick={() => select(block.id)}
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(block.id); } }}
                   className="cursor-pointer rounded-2xl focus-visible:ring-2 focus-visible:ring-blue-600">
                   <ContentCard card={block} lang={locale} preview />
-                </div>
+                </div>}
               </div>)}
           </div>
         </div>

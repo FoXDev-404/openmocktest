@@ -1,3 +1,5 @@
+import { publishedLayout } from '@/server/page-builder';
+import { PageSections } from '@/components/PageSections';
 import { HubHeader, HubFooter } from '@/components/hub/HubShell';
 import { TypingWidget } from '@/components/home/TypingWidget';
 import { PracticeGuide } from '@/components/home/PracticeGuide';
@@ -14,15 +16,18 @@ const pageInfo = {
 
 export const metadata = buildPageMetadata(pageInfo);
 
-export default function Page() {
+export default async function Page() {
+  const layout = await publishedLayout('typingTool');
   return (
     <div className="site-page flex min-h-screen flex-col">
       <PageJsonLd {...pageInfo} />
       <HubHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="sr-only">{practiceCopy.typingTitle}</h1>
-        <TypingWidget standalone />
-        <PracticeGuide tool="typing" />
+        <PageSections value={layout} sections={{
+          typingWidget: <TypingWidget standalone />,
+          guide: <PracticeGuide tool="typing" />,
+        }} />
       </main>
       <HubFooter />
     </div>
