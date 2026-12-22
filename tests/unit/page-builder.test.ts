@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { withPageSeo } from '@/lib/page-seo';
 import { EXAM_HUBS } from '@/config/exams';
-import { hubPage, pageName, complete, initialLayout, layout, pageActions, type PageCard } from '@/lib/page-builder';
+import { hubPage, pageName, profileTabs, complete, initialLayout, layout, pageActions, type PageCard } from '@/lib/page-builder';
 
 const card: PageCard = {
   type: 'card', id: crypto.randomUUID(), destination: 'dailyQuiz', centered: false, tone: 'blue',
@@ -10,6 +10,19 @@ const card: PageCard = {
 
 describe('page layouts', () => {
   const page = initialLayout('home');
+  it('preserves profile tabs and prevents account content or styles leaking into other layouts', () => {
+    const settings = initialLayout('profileSettings');
+    settings.blocks.reverse();
+    const studentStyle = { compact: true, accent: true };
+    expect(profileTabs(layout.parse({ ...settings, studentStyle }))).toEqual(['appearance', 'notifications', 'exam-preferences', 'profile']);
+    expect(layout.safeParse({ ...initialLayout('dashboard'), studentStyle }).success).toBe(true);
+    expect(layout.safeParse({ ...page, studentStyle }).success).toBe(false);
+    for (const override of [{ blocks: settings.blocks.slice(1) }, { blocks: [...settings.blocks, card] },
+      { blocks: initialLayout('dashboard').blocks }, { studentStyle: { ...studentStyle, role: 'admin' } },
+      { seo: { title: 'Title', description: 'Description' } }]) {
+      expect(layout.safeParse({ ...settings, ...override }).success).toBe(false);
+    }
+  });
   it('limits login to the two required panels and approved colors', () => {
     const login = initialLayout('login');
     login.blocks.reverse();

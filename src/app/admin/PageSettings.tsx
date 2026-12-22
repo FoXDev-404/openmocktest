@@ -1,7 +1,7 @@
 'use client';
 
 import { pageCopy, questionBankCopy } from '@/lib/i18n';
-import type { Layout } from '@/lib/page-builder';
+import { isStudentPage, type Layout } from '@/lib/page-builder';
 import type { Lang } from '@/types/domain';
 
 const field = 'mt-1 block w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-normal';
@@ -20,7 +20,16 @@ export function PageSettings({ value, lang, editable, change }: {
       <option value="ocean">{c.ocean}</option>
     </select>
   </label>;
-  if (page === 'dashboard') return null;
+  if (isStudentPage(page)) {
+    const style = value.studentStyle ?? { compact: false, accent: false };
+    return <fieldset disabled={!editable} className="flex flex-wrap gap-4 rounded-xl border bg-slate-50 p-4 text-sm font-semibold">
+      {(['compact', 'accent'] as const).map(key => <label key={key} className="flex items-center gap-2">
+        <input type="checkbox" checked={style[key]}
+          onChange={event => change({ ...value, studentStyle: { ...style, [key]: event.target.checked } })} />
+        {c[key]}
+      </label>)}
+    </fieldset>;
+  }
   return <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border bg-slate-50 p-4 text-sm font-semibold">
     <label className="flex items-center gap-2">
       <input type="checkbox" checked={!!seo} onChange={e => change({ ...value, seo: e.target.checked ? { title: '', description: '' } : undefined })} />

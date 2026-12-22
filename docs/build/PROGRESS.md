@@ -1,5 +1,11 @@
 # Progress
 
+## Step 28 · Admin panel Phase 6 · Student dashboard and profile (local)
+
+- Added compact spacing and blue card borders to the dashboard and Profile & Settings. The latter is the 23rd builder choice. All four tabs are required and share a reviewed order across both routes. Route defaults, profile writes and account controls remain application-owned. Published changes apply on the next request. Failed CMS reads use default layouts.
+- Typecheck, lint, production build and 622 Vitest tests in 66 files exited 0. A local Playwright review and publication test verified separate student names and email addresses across two isolated sessions at desktop and mobile sizes with simulated Supabase responses. Four dashboard and CBT browser tests passed, exit 0. Removed the disposable database. Live OAuth, hosted RLS and deployment were not tested.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md and screenshots under `design/diffs/admin/*28*.png`.
+
 ## Step 27 · Admin panel Phase 6 · Login layout (local)
 
 - Login is the 22nd builder choice. Editors can reorder desktop columns and choose Classic navy or Ocean blue. Mobile keeps access first. The schema rejects extra cards, SEO and changes to required panels. Signed-in redirects run before the layout read. A failed read falls back to the original form. No migration or static rebuild is needed for login revisions.

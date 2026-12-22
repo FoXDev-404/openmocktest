@@ -1,3 +1,4 @@
+import { publishedLayout } from '@/server/page-builder';
 import { Dashboard } from '@/components/dashboard/Dashboard';
 import { loadDashboard } from '@/server/dashboard-pages';
 
@@ -7,5 +8,5 @@ export default async function Page({
   searchParams: Promise<{ tab?: string | string[] }>;
 }) {
   const { tab } = await searchParams;
-  return <Dashboard data={await loadDashboard('profile', tab)} />;
+  return <Dashboard data={await loadDashboard('profile', tab)} layout={await publishedLayout('profileSettings').catch(() => undefined)} />;
 }

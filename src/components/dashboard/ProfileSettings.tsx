@@ -6,9 +6,9 @@ import { useSyncExternalStore, useState } from 'react';
 import { BellOff, CalendarDays, Monitor, Moon, Sun, Target } from 'lucide-react';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { EXAM_HUBS } from '@/config/exams';
+import { profileTabs, studentClasses, type Layout } from '@/lib/page-builder';
 import { dashboardCopy } from '@/lib/i18n';
 import {
-  PROFILE_TABS,
   formatMemberSince,
   profileInitial,
   profileTabHref,
@@ -91,6 +91,7 @@ function statusText(message: SaveMessage, lang: Lang): string {
 }
 
 export type ProfileSettingsProps = {
+  layout?: Layout;
   profile: ProfileSettingsProfile;
   tab: ProfileTab;
   attemptCount: number;
@@ -102,6 +103,7 @@ export type ProfileSettingsProps = {
 };
 
 export function ProfileSettings({
+  layout,
   profile,
   tab,
   attemptCount,
@@ -114,14 +116,14 @@ export function ProfileSettings({
   const c = dashboardCopy[lang];
   const profileHref = profileTabHref('profile', base, defaultTab);
   return (
-    <div className="space-y-6">
+    <div className={studentClasses(layout?.studentStyle)}>
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{c.profileSettingsTitle}</h1>
         <p className="mt-1 text-slate-600">{c.profileSettingsIntro}</p>
       </div>
       <nav aria-label={c.profileTabs} id="profile-tabs">
         <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1.5 sm:grid-cols-4">
-          {PROFILE_TABS.map((item) => {
+          {profileTabs(layout).map((item) => {
             const active = item === tab;
             return (
               <Link

@@ -53,6 +53,7 @@ export function Dashboard({ data, layout }: { data: DashboardData; layout?: Layo
             {data.view === 'report' && <ReportView data={data} lang={lang} />}
             {(data.view === 'profile' || data.view === 'settings') && (
               <ProfileSettings
+                layout={layout}
                 profile={data.profile}
                 tab={data.tab}
                 attemptCount={data.attemptCount}

@@ -2,5 +2,5 @@ import { publishedLayout } from '@/server/page-builder';
 import { Dashboard } from '@/components/dashboard/Dashboard';
 import { loadDashboard } from '@/server/dashboard-pages';
 export default async function Page() {
-  return <Dashboard data={await loadDashboard('dashboard')} layout={await publishedLayout('dashboard')} />;
+  return <Dashboard data={await loadDashboard('dashboard')} layout={await publishedLayout('dashboard').catch(() => undefined)} />;
 }
