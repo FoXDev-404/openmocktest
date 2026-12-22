@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
-import { protectBankQuestions } from '../../src/db/question-import';
+import { protectBankQuestions, protectManagedPapers } from '../../src/db/question-import';
 import { and, eq, inArray, like, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '@/db/client';
 import {
@@ -243,6 +243,7 @@ async function importPapers(
 ): Promise<string[]> {
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
+    await protectManagedPapers(tx, papers.map(paper => paper.dataset.test.slug));
     const [exam] = await tx.select({ id: exams.id })
       .from(exams)
       .where(eq(exams.slug, papers[0]?.dataset.exam_slug ?? 'rrb-ntpc'))

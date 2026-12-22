@@ -38,7 +38,7 @@ export type CatalogEvent = typeof catalogEvents.$inferSelect;
 export type CatalogRole = typeof staffRole.enumValues[number];
 export type CatalogStatus = 'saved' | 'invalid' | 'forbidden' | 'conflict' | 'failed' | 'cache';
 
-export function allowedCatalogActions(role: CatalogRole, actor: string, event?: CatalogEvent) {
+export function allowedCatalogActions(role: CatalogRole, actor: string, event?: Pick<CatalogEvent, 'action' | 'authorId'>) {
   const owner = role === 'super_admin';
   const editor = owner || role === 'question_manager';
   const actions: CatalogCommand['action'][] = editor ? ['save'] : [];

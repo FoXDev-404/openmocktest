@@ -3,10 +3,10 @@
 import { useEffect, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, questionBankCopy } from '@/lib/i18n';
-import { paperKinds, paperStats, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
+import { paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
-import { getCandidates, getDraft, getPapers, saveDraft } from './paper-actions';
+import { changePaper, getCandidates, getDraft, getPapers, saveDraft } from './paper-actions';
 import { PaperPreview } from './PaperPreview';
 
 type Document = NonNullable<Awaited<ReturnType<typeof getDraft>>>;
@@ -39,6 +39,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   const [filter, setFilter] = useState(initialFilter);
   const [candidates, setCandidates] = useState<Results>();
   const [busy, start] = useTransition();
+  const [reason, setReason] = useState('');
   const [dirty, setDirty] = useState(false);
   const [preview, setPreview] = useState(false);
   const [message, setMessage] = useState('');
@@ -47,6 +48,8 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   const selected = new Map(doc?.items.map(item => [item.id, item]));
   const subject = sections.find(row => row.id === active);
   const locked = !workspace.editable || busy || doc?.stale;
+  const canSave = dirty || doc?.changed || doc?.state === 'return' || doc?.state === 'direct' ||
+    (doc?.state === 'publish' && !doc.published);
   const matching = list?.filter(item => [item.slug, item.titleEn, item.titleHi].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
   const stats = paper && paperStats(paper, sections.filter(row => row.examId === paper.examId), selected);
   const ordered = paper?.sections.flatMap(group => group.ids.flatMap(id => selected.get(id) ?? [])) ?? [];
@@ -74,9 +77,9 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   }, [active, filter, paper?.language, workspace.editable, preview, bank.failure]);
 
   function open(id?: string) {
-    setMessage(''); setDirty(false); setFilter(initialFilter); setPreview(false);
+    setMessage(''); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
     if (!id) {
-      setDoc({ expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
+      setDoc({ allowed: [], stamp: '', state: null, reason: null, withdrawal: false, published: false, changed: false, expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
         paper: { kind: 'paper', id: crypto.randomUUID(), examId: '', paperKind: 'full', slug: '', setSlug: '',
           sourceLabel: '', titleEn: '', titleHi: '', durationSec: 0, marksCorrect: '', marksWrong: '', language: null, sections: [] } });
       return;
@@ -115,8 +118,36 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
       try {
         const result = await saveDraft({ paper: doc.paper, expected: doc.expected, baseline: doc.baseline });
         if (result.status !== 'saved') return setMessage(result.status === 'forbidden' ? review.forbidden : c[result.status]);
-        setDoc({ ...doc, expected: result.expected, sequence: result.sequence, items: result.items });
+        setDoc({ ...doc, ...result, changed: false, withdrawal: false, state: 'save', reason: null });
         setDirty(false); setMessage(c.saved);
+      } catch { setMessage(review.failed); }
+    });
+  }
+
+  function status(row: { action: Document['state']; published: boolean; withdrawal: boolean }) {
+    if (!row.action || row.action === 'publish' || row.action === 'direct') {
+      return row.published ? a.live : row.withdrawal ? c.withdrawn : c.original;
+    }
+    return (row.withdrawal ? c.removal + ' · ' : '') + review.states[row.action];
+  }
+  function transition(action: PaperAction) {
+    if (!doc || busy || dirty) return;
+    const release = action === 'publish' || action === 'direct';
+    if (action === 'direct' && !window.confirm(review.confirm)) return;
+    if (release && doc.withdrawal && !window.confirm(c.confirmWithdraw)) return;
+    start(async () => {
+      try {
+        const result = await changePaper({ action, id: doc.paper.id, expected: doc.expected,
+          baseline: doc.baseline, stamp: doc.stamp, ...(action === 'return' ? { reason } : {}) });
+        if (result !== 'saved' && result !== 'cache') {
+          setMessage(result === 'forbidden' || result === 'failed' ? review[result] : c[result]);
+          return;
+        }
+        const updated = await getDraft(doc.paper.id);
+        if (!updated) return setMessage(review.failed);
+        setDoc(updated); setReason(''); setActive(updated.paper.sections[0]?.sectionId ?? '');
+        setFilter(initialFilter);
+        setMessage(result === 'cache' ? c.cache : release ? c.queued : a.saved);
       } catch { setMessage(review.failed); }
     });
   }
@@ -141,7 +172,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
           className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl p-3 text-left text-sm hover:bg-slate-50">
           <span className="min-w-0 flex-1 basis-48 [overflow-wrap:anywhere]"><strong>{lang === 'hi' ? row.titleHi : row.titleEn}</strong>
             <span className="block text-xs text-slate-600">{c.types[row.paperKind]} · {row.slug}</span></span>
-          <span className="text-xs font-bold text-blue-700">{row.sequence ? c.draft + ' · ' + row.sequence : row.published ? bank.published : c.original}</span>
+          <span className="text-xs font-bold text-blue-700">{status(row)}</span>
         </button>)}
       </div>
       <div className="flex items-center justify-between text-sm">
@@ -149,6 +180,11 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
         <button disabled={!matching || matching.length <= (page + 1) * 6} className={btn} onClick={() => setPage(page + 1)}>{bank.next}</button>
       </div>
     </> : preview ? <PaperPreview lang={lang} paper={paper} items={ordered} close={() => setPreview(false)} /> : <>
+      <div className="space-y-1 rounded-xl bg-slate-50 p-3 text-sm">
+        <strong>{status({ ...doc, action: doc.state })}{doc.sequence > 0 && ' · ' + review.version + ' ' + doc.sequence}</strong>
+        {doc.reason && <p className="[overflow-wrap:anywhere]">{review.reason} · {doc.reason}</p>}
+        {doc.changed && <p className="text-amber-900">{c.changed}</p>}
+      </div>
       {doc.stale && <p className="text-sm text-amber-900">{c.conflict}</p>}
       <fieldset disabled={locked} className="grid min-w-0 gap-3 text-sm font-semibold sm:grid-cols-2">
         <label className="min-w-0">{a.examId}<select className={field} disabled={doc.existing} value={paper.examId}
@@ -246,8 +282,18 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
         {stats.issues.length ? stats.issues.map(issue => <p className="text-amber-900" key={issue}>
           {issue === 'language' ? c.translation : issue === 'marks' ? c.score : c[issue]}</p>) : <p className="text-emerald-800">{c.ready}</p>}
       </div>}
+      {doc.allowed.includes('return') && <label className="block text-sm font-semibold">{review.reason}
+        <textarea className={field} value={reason} maxLength={500} onChange={e => setReason(e.target.value)} />
+      </label>}
       <div className="flex flex-wrap gap-2">
-        {workspace.editable && <button className={primary} disabled={locked || !dirty || !paper.sections.length} onClick={save}>{review.actions.save}</button>}
+        {workspace.editable && <button className={primary} disabled={locked || !canSave || !paper.sections.length} onClick={save}>{review.actions.save}</button>}
+        {doc.allowed.map(action => <button key={action} className={btn}
+          disabled={busy || dirty || doc.stale || (action === 'return' ? !reason.trim() :
+            doc.changed || (action !== 'withdraw' && !doc.withdrawal && !!stats?.issues.length))}
+          onClick={() => transition(action)}>
+          {action === 'withdraw' ? c.withdraw : doc.withdrawal && action === 'publish'
+            ? c.unpublish : review.actions[action]}
+        </button>)}
         <button className={btn} disabled={busy || !ordered.length} onClick={() => setPreview(true)}>{c.preview}</button>
       </div>
     </>}

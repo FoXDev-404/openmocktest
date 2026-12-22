@@ -10,3 +10,14 @@ export async function protectBankQuestions(tx: Pick<DbClient, 'execute'>, ids: s
   `);
   if (conflict) throw new Error('Question Bank conflict: ' + conflict.external);
 }
+
+// Reimporting an unchanged snapshot could otherwise silently republish a withdrawn paper.
+export async function protectManagedPapers(tx: Pick<DbClient, 'execute'>, slugs: string[]) {
+  if (!slugs.length) return;
+  const [conflict] = await tx.execute(sql`
+    select content->>'slug' as slug from catalog_events
+    where content->>'kind' = 'paper' and action in ('publish', 'direct')
+      and content->>'slug' in ${slugs} limit 1
+  `);
+  if (conflict) throw new Error('Paper Builder conflict: ' + conflict.slug);
+}

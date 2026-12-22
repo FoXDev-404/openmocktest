@@ -474,3 +474,11 @@ In /admin/ open Question bank. Question Managers and Super Admins can add a draf
 The file picker accepts a normalized schema_version 1 dataset or a JSON array containing the question objects described in BUILD_STEPS.md Step 3. For arrays, section and source may be omitted. Supply an external_id, an existing chapter_slug, text and four options per supplied language, plus a zero-based correct_index from 0 through 3. Keep the same answer order across languages. Use the configured R2 host for image URLs. The bank extracts questions only. Section assignment belongs to the paper builder.
 
 Each batch is capped at 250 rows and 64 KB, including JSON encoding. Split larger uploads into arrays. Validate file checks data without writing. Create drafts revalidates and inserts the whole batch in one transaction. Duplicate IDs, unknown chapters and malformed rows block the batch. Edit existing IDs through the editor. CLI importers also reject IDs with bank history, including standalone drafts. Reconcile conflicting questions explicitly before repeating the import.
+
+## Step 22 · Paper releases
+
+Use the Step 19 runner and migrations through 0009. In Paper builder, save the draft and send it for review. A different Reviewer can approve or request changes with a reason. Admins and Super Admins publish approved papers. Super Admins can also confirm a direct publication. Saving an edit resets review. If a question or exam setting changes during review, check the new preview, save again and repeat review.
+
+To stop new attempts, open a published paper and select Request unpublish. A Reviewer approves the withdrawal before an Admin or Super Admin confirms Unpublish. The database keeps the row, question links, historical attempts and snapshots. To restore it, save a new draft and repeat publication. Dataset importers reject slugs already released through Paper builder, including withdrawn papers.
+
+Each release updates the database and queues a static rebuild together. Cache invalidation follows commit. Verify the configured public route after the runner deploys. If invalidation fails, clear the affected paper and catalog KV entries and verify the public catalog. Check that a withdrawn paper refuses a new start and an existing attempt can still resume.

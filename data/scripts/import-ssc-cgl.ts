@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { loadEnvConfig } from '@next/env';
-import { protectBankQuestions } from '../../src/db/question-import';
+import { protectBankQuestions, protectManagedPapers } from '../../src/db/question-import';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '@/db/client';
 import { chapters, examSections, exams, mockTestQuestions, mockTests, questions } from '@/db/schema';
@@ -280,6 +280,7 @@ async function importPapers(
 }> {
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
+    await protectManagedPapers(tx, papers.map(paper => paper.testSlug));
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:import-ssc-cgl'))`);
     const exam = await ensureExam(tx);
     const sectionIds = await ensureSections(tx, exam.id, papers);

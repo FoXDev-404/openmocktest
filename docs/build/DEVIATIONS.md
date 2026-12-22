@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 22 — Paper review and withdrawal
+
+No mockup. Paper builder reuses the admin review buttons, status panel and reason field. A withdrawal is explicitly labelled at each review stage, with confirmation before stopping new attempts. Local captures are in `design/diffs/admin/review-1440.png` and `review-390.png`.
+
 ## Step 21 — Mock and PYQ builder
 
 No mockup. The bilingual builder uses the existing admin cards, form controls and question bank styles. Section and question arrows support keyboard and touch reordering. The compact student preview uses the CBT question renderer and numbered navigation inside the private editor. It omits the timer, submission and grading so preview answers stay local. Desktop and mobile captures are in `design/diffs/admin/paper-1440.png` and `paper-390.png`.

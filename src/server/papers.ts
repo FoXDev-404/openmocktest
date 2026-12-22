@@ -305,7 +305,15 @@ export function projectPaper(
       ? { ...question, topic: { nameEn: formattedEn, nameHi } }
       : question;
   });
-  return buildPaperPayload(testRow, paperSections, paperQuestions);
+  // The builder can reorder sections or publish a single-subject drill.
+  const order = new Map([...sectionTopicMap.keys()].map((code, index) => [code, index]));
+  const included = paperSections.filter(section => order.has(section.code))
+    .sort((a, b) => (order.get(a.code) ?? 0) - (order.get(b.code) ?? 0))
+    .map((section, index) => ({
+      ...section, sortOrder: index + 1,
+      questionCount: questionRows.filter(q => q.sectionCode === section.code && q.partDVariant !== 'english').length,
+    }));
+  return buildPaperPayload(testRow, included, paperQuestions);
 }
 
 /** Small, public catalog suggestions cached with the paper and invalidated on import. */

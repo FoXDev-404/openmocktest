@@ -1,5 +1,12 @@
 # Progress
 
+## Step 22 · Admin panel Phase 4 · Paper review and releases (local)
+
+- Added role-based submission, return with reason, approval, publication and reviewed withdrawal. Existing Super Admin direct publication requires confirmation. The server validates the current exam, section and question data against the reviewed revision. Edits reset approval. Releases use migrations through 0009, capture new paper snapshots on publication and queue static rebuilds. See docs/DEPLOY.md.
+- Public sections follow the selected question order and counts. Withdrawal stops new attempts and keeps prior versions. All three CLI importers guard released paper slugs. Existing full-shift validation can block republishing incomplete source shifts until section counts match.
+- Typecheck, lint, Drizzle check, Next build, 606 tests in 63 files and three importer dry runs exited 0. Transactional tests covered changed answer keys, rejected requests, release queueing, withdrawal, republishing and version-bound resume.
+- Local Playwright verified manager, reviewer and publisher flows with simulated auth, including confirmation and mobile layout. Exit 0. Parity and visual each exited 0 with three passes and the existing exam-hub skip. No mockup, see DEVIATIONS.md. No hosted release, live OAuth or Cloudflare cache verification.
+
 ## Step 21 · Admin panel Phase 4 · Mock and PYQ builder (local)
 
 - Question Managers and Super Admins can search published questions, arrange sections and questions, and save new or revised papers privately. Reviewers and publishers can inspect drafts. Version checks protect against stale edits and changed live paper links. Drafts reference question IDs in existing catalog events. No new migration.

@@ -4,6 +4,10 @@ import type { Lang } from '@/types/domain';
 
 export const builderCopy = {
   en: {
+    withdraw: 'Request unpublish', unpublish: 'Unpublish', withdrawn: 'Unpublished', removal: 'Unpublish request',
+    confirmWithdraw: 'Stop new attempts for this paper? Existing attempts and results will be preserved.',
+    changed: 'Questions or exam settings changed during review. Save a new draft and send it for review again.',
+    queued: 'Catalog updated. A site rebuild is queued.', cache: 'Catalog updated. Cache refresh failed. Check the public paper.',
     title: 'Paper builder', create: 'New paper', back: 'All papers', search: 'Search titles and slugs', type: 'Paper type',
     types: { full: 'Full mock', subject: 'Subject mock', pyq_shift: 'Shift PYQ', pyq_subject: 'Subject PYQ', pyq_chapter: 'Chapter PYQ' },
     choose: 'Choose an exam', setup: 'Add subjects in Exam management first.', nameEn: 'English title', nameHi: 'Hindi title',
@@ -20,6 +24,10 @@ export const builderCopy = {
     private: 'Drafts are private. Preview answers are temporary and do not create an attempt.', part: 'Part D language', clear: 'Clear response',
   },
   hi: {
+    withdraw: 'हटाने का अनुरोध करें', unpublish: 'प्रकाशन हटाएँ', withdrawn: 'प्रकाशन हटाया गया', removal: 'प्रकाशन हटाने का अनुरोध',
+    confirmWithdraw: 'इस प्रश्नपत्र पर नए प्रयास रोकें? पुराने प्रयास और परिणाम सुरक्षित रहेंगे।',
+    changed: 'समीक्षा के दौरान प्रश्न या परीक्षा की सेटिंग बदली है। नया ड्राफ़्ट सहेजकर फिर से समीक्षा के लिए भेजें।',
+    queued: 'सूची अपडेट हुई। साइट दोबारा बनाने का अनुरोध भेजा गया।', cache: 'सूची अपडेट हुई। कैश अपडेट नहीं हुआ। सार्वजनिक प्रश्नपत्र जाँचें।',
     title: 'प्रश्नपत्र बनाएँ', create: 'नया प्रश्नपत्र', back: 'सभी प्रश्नपत्र', search: 'शीर्षक और स्लग खोजें', type: 'प्रश्नपत्र का प्रकार',
     types: { full: 'पूर्ण मॉक', subject: 'विषय मॉक', pyq_shift: 'पाली PYQ', pyq_subject: 'विषय PYQ', pyq_chapter: 'अध्याय PYQ' },
     choose: 'परीक्षा चुनें', setup: 'पहले परीक्षा प्रबंधन में विषय जोड़ें।', nameEn: 'अंग्रेज़ी शीर्षक', nameHi: 'हिंदी शीर्षक',

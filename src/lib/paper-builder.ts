@@ -68,3 +68,13 @@ export function paperStats(paper: PaperDraft, sections: PaperSection[], bank: Re
   if (marks > 9999.99 || !Number.isFinite(marks)) issues.add('marks');
   return { total, marks, issues: [...issues] };
 }
+
+export type PaperEventContent = PaperDraft & { withdrawal?: true; reviewStamp?: string };
+const reviewBase = z.strictObject({
+  id: z.uuid(), expected: z.uuid().nullable(), baseline: z.string().max(64), stamp: z.string().length(64),
+});
+export const paperReview = z.discriminatedUnion('action', [
+  reviewBase.extend({ action: z.enum(['submit', 'approve', 'publish', 'direct', 'withdraw']) }),
+  reviewBase.extend({ action: z.literal('return'), reason: z.string().trim().min(1).max(500) }),
+]);
+export type PaperAction = z.infer<typeof paperReview>['action'];

@@ -197,7 +197,7 @@ export const catalogEvents = pgTable('catalog_events', {
   action: text('action', { enum: ['save', 'submit', 'return', 'approve', 'publish', 'direct'] }).notNull(),
   authorId: uuid('author_id').notNull(),
   actorId: uuid('actor_id').notNull(),
-  content: jsonb('content').$type<import('@/lib/catalog-admin').CatalogEntry | import('@/lib/question-bank').QuestionContent | import('@/lib/paper-builder').PaperDraft>().notNull(),
+  content: jsonb('content').$type<import('@/lib/catalog-admin').CatalogEntry | import('@/lib/question-bank').QuestionContent | import('@/lib/paper-builder').PaperEventContent>().notNull(),
   baseline: text('baseline').notNull(),
   reason: text('reason'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
