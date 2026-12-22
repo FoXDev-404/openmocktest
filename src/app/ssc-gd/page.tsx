@@ -1,11 +1,15 @@
+import { withPageSeo } from '@/lib/page-seo';
+import { publishedLayout } from '@/server/page-builder';
 import { buildSscGdHubMetadata, SscGdHubPageView } from '@/server/ssc-gd-pages';
 
 export const revalidate = 3600;
 
-export function generateMetadata() {
-  return buildSscGdHubMetadata();
+const page = 'hub:ssc-gd';
+
+export async function generateMetadata() {
+  return withPageSeo(buildSscGdHubMetadata(), (await publishedLayout(page)).seo);
 }
 
-export default function SscGdHubPage() {
-  return <SscGdHubPageView />;
+export default async function SscGdHubPage() {
+  return <SscGdHubPageView layout={await publishedLayout(page)} />;
 }

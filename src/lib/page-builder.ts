@@ -1,16 +1,35 @@
+import { EXAM_HUBS } from '@/config/exams';
 import { cardImage } from './page-media';
 import { z } from 'zod';
 import type { CatalogEvent, CatalogRole } from './catalog-admin';
 
-export const pageName = z.enum(['home', 'dashboard', 'dailyQuiz', 'typingTool']);
+export const hubPage = (slug: string) => `hub:${slug}` as const;
+export const hubNames = new Map(EXAM_HUBS.map(hub => [hubPage(hub.id), hub.name]));
+export const pageName = z.enum(['home', 'dashboard', 'dailyQuiz', 'typingTool', ...hubNames.keys()]);
 export type PageName = z.infer<typeof pageName>;
-export const slots = {
+export function isHub(page: PageName): page is ReturnType<typeof hubPage> {
+  return page.startsWith('hub:');
+}
+const slots = {
+  hub: ['hubPapers', 'hubInfo'],
   home: ['exams', 'benefits', 'tools', 'community'],
   dailyQuiz: ['quizWidget', 'guide'],
   typingTool: ['typingWidget', 'guide'],
   dashboard: ['target', 'stats', 'performance', 'practice'],
 } as const;
-export type Slot = typeof slots[PageName][number];
+export type Slot = typeof slots[keyof typeof slots][number];
+export function pageSlots(page: PageName): readonly Slot[] {
+  return isHub(page) ? slots.hub : slots[page];
+}
+const heroText = z.strictObject({
+  badge: z.string().trim().max(80), heading: z.string().trim().max(80),
+  highlight: z.string().trim().max(60), intro: z.string().trim().max(300),
+  searchButton: z.string().trim().max(24),
+});
+const hero = z.strictObject({ en: heroText, hi: heroText });
+const seo = z.strictObject({ title: z.string().trim().max(90), description: z.string().trim().max(200) });
+export type HeroCopy = z.infer<typeof hero>;
+export type PageSeo = z.infer<typeof seo>;
 export const destinations = ['none', 'mockTests', 'dailyQuiz', 'typingTool', 'revision', 'dashboard'] as const;
 export const tones = ['white', 'blue', 'navy'] as const;
 const translation = z.strictObject({
@@ -23,22 +42,25 @@ const card = z.strictObject({
 });
 export type PageCard = z.infer<typeof card>;
 export const layout = z.strictObject({
-  page: pageName,
+  page: pageName, hero: hero.optional(), seo: seo.optional(),
   blocks: z.array(z.discriminatedUnion('type', [
-    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool]) }), card,
+    z.strictObject({ type: z.literal('section'), id: z.enum([...slots.home, ...slots.dashboard, ...slots.dailyQuiz, ...slots.typingTool, ...slots.hub]) }), card,
   ])).max(12),
-}).refine(({ page, blocks }) => {
+}).refine(({ page, blocks, seo, hero }) => {
+  if ((page !== 'home' && hero) || (page === 'dashboard' && seo)) return false;
   const ids = new Set(blocks.map(b => b.id));
-  const allowed = new Set<Slot>(slots[page]);
-  return blocks.length <= allowed.size + 8 && ids.size === blocks.length && slots[page].every(id => ids.has(id)) &&
+  const allowed = new Set<Slot>(pageSlots(page));
+  return blocks.length <= allowed.size + 8 && ids.size === blocks.length && pageSlots(page).every(id => ids.has(id)) &&
     blocks.every(block => block.type === 'card' || allowed.has(block.id));
 });
 export type Layout = z.infer<typeof layout>;
 export type PageContent = { kind: 'page'; layout: Layout };
 export function initialLayout(page: PageName): Layout {
-  return { page, blocks: slots[page].map(id => ({ type: 'section', id })) };
+  return { page, blocks: pageSlots(page).map(id => ({ type: 'section', id })) };
 }
 export function complete(value: Layout) {
+  if (value.seo && (!value.seo.title.trim() || !value.seo.description.trim())) return false;
+  if (value.hero && Object.values(value.hero).some(copy => Object.values(copy).some(field => !field.trim()))) return false;
   return value.blocks.every(b => {
     if (b.type === 'section') return true;
     if (b.image && (!b.image.en.trim() || !b.image.hi.trim())) return false;

@@ -1,5 +1,11 @@
 # Progress
 
+## Step 26 · Admin panel Phase 5 · Exam hubs, hero and SEO (local)
+
+- The builder covers 17 independent exam hubs, the homepage, two practice pages and the student dashboard. Public pages support optional title and description overrides. The homepage supports bilingual hero copy. Restoring a revision restores its settings and section order. See DEVIATIONS.md and docs/DEPLOY.md.
+- Local Playwright runs for the admin workflow and published pages exited 0 with simulated staff authentication. Checked 21 choices, review and publishing on the homepage, RRB NTPC Graduate and SSC CHSL, then verified custom blocks, metadata, canonical URLs, structured data, mobile Hindi copy and search after rebuilding. No live OAuth or deployment.
+- Typecheck, lint, Drizzle check, edited and default production builds and all 619 tests in 66 files exited 0. Parity and visual each exited 0 with three passes and the existing exam-hub skip. The mobile result streak region differed by 1.13% within tolerance. Restored the default build, removed the temporary database and stopped local PostgreSQL.
+
 ## Step 25 · Admin panel Phase 5 · Practice pages and CMS media (local)
 
 - Added Daily Quiz and Typing Test layouts to the review and static rebuild queue. Their widgets and guides are required. All four layouts support expandable Q&A, image cards and bilingual image descriptions. No migration. Image uploads and browsing require a Content Editor or Super Admin. See docs/DEPLOY.md for R2 configuration and public upload visibility.

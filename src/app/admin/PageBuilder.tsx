@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus } from 'lucide-react';
+import { PageSettings } from './PageSettings';
 import { ImagePicker } from './ImagePicker';
 import { ContentCard } from '@/components/PageSections';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
-import { complete, destinations, initialLayout, pageName, slots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
+import { complete, destinations, initialLayout, pageName, hubNames, isHub, pageSlots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
 import type { Lang } from '@/types/domain';
 import { loadLayout, updateLayout } from './page-actions';
 
@@ -48,9 +49,12 @@ export function PageBuilder({ lang }: { lang: Lang }) {
     return () => { live = false; };
   }, [page]);
 
-  function edit(next: Layout['blocks']) {
+  function update(next: Layout) {
     if (!editable) return;
-    setValue({ page, blocks: next }); setDirty(true); setMessage('');
+    setValue(next); setDirty(true); setMessage('');
+  }
+  function edit(blocks: Layout['blocks']) {
+    update({ ...value, blocks });
   }
   function move(index: number, to: number) {
     const item = blocks[index];
@@ -84,11 +88,14 @@ export function PageBuilder({ lang }: { lang: Lang }) {
   return <section id="page-builder" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
-      <select className={btn} aria-label={c.page} value={page} disabled={busy} onChange={e => {
+      <select className={btn + ' max-w-full'} aria-label={c.page} value={page} disabled={busy} onChange={e => {
         const next = pageName.parse(e.target.value);
         if (dirty && !window.confirm(a.discard)) return;
         setWorkspace(undefined); setLoadError(undefined); setPage(next); setMessage(''); setDirty(false);
-      }}>{pageName.options.map(key => <option key={key} value={key}>{c[key]}</option>)}</select>
+      }}>
+        {pageName.options.map(key => isHub(key) ? null : <option key={key} value={key}>{c[key]}</option>)}
+        <optgroup label={c.hubs}>{Array.from(hubNames, ([key, name]) => <option key={key} value={key}>{name}</option>)}</optgroup>
+      </select>
     </div>
     {workspace && <>
       <p className="text-sm text-slate-600">{c.hint}</p>
@@ -97,10 +104,11 @@ export function PageBuilder({ lang }: { lang: Lang }) {
           (latest.action === 'publish' ? a.live : r.states[latest.action]) : c.original}</strong>
         {latest?.reason && <span className="[overflow-wrap:anywhere]">{r.reason} · {latest.reason}</span>}
       </div>
+      <PageSettings value={value} lang={lang} editable={!!editable} change={update} />
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="min-w-0 space-y-2">
           <h3 className="font-bold">{c.outline}</h3>
-          {editable && <button className={btn} disabled={blocks.length >= slots[page].length + 8} onClick={() => add()}>
+          {editable && <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add()}>
             <Plus className="mr-1 inline" size={16} />{c.add}
           </button>}
           {blocks.map((block, i) => <div key={block.id} draggable={!!editable}
@@ -146,7 +154,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
                 </label>)}
             </div>)}
             {editable && <div className="flex flex-wrap gap-2">
-              <button className={btn} disabled={blocks.length >= slots[page].length + 8} onClick={() => add(card)}>{c.duplicate}</button>
+              <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add(card)}>{c.duplicate}</button>
               <button className={btn} onClick={() => { edit(blocks.filter(v => v.id !== selected)); select(''); }}>{c.remove}</button>
             </div>}
           </fieldset>}
@@ -172,7 +180,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      {!valid && <p className="text-sm text-amber-900">{c.required}</p>}
+      {!valid && <p className="text-sm text-amber-900">{complete({ ...value, blocks: [] }) ? c.required : c.incomplete}</p>}
       {workspace.allowed.includes('return') && <label className="block text-sm font-bold">{r.reason}
         <textarea className={field} maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
       </label>}
@@ -181,7 +189,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
           disabled={busy || (action === 'save' ? !dirty : dirty || !valid || (action === 'return' && !reason.trim()))}
           onClick={() => submit(action)}>{r.actions[action]}</button>)}
         {editable && <button className={btn} onClick={() => {
-          if (window.confirm(a.discard)) { edit(initialLayout(page).blocks); select(''); }
+          if (window.confirm(a.discard)) { update(initialLayout(page)); select(''); }
         }}>{c.reset}</button>}
       </div>
       {!!workspace.history.length && <details>
@@ -190,7 +198,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
           <span>{row.sequence} · {r.states[row.action]} · {new Date(row.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
           {editable && <button className={btn} onClick={() => {
             if (dirty && !window.confirm(a.discard)) return;
-            edit(row.layout.blocks); select('');
+            update(row.layout); select('');
           }}>{c.restore}</button>}
         </div>)}
       </details>}

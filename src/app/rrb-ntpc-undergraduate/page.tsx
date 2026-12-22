@@ -1,11 +1,15 @@
+import { withPageSeo } from '@/lib/page-seo';
+import { publishedLayout } from '@/server/page-builder';
 import { buildNtpcHubMetadata, NtpcTrackHubPageView } from '@/server/ntpc-pages';
 
 export const revalidate = 3600;
 
-export function generateMetadata() {
-  return buildNtpcHubMetadata('undergraduate');
+const page = 'hub:rrb-ntpc-undergraduate';
+
+export async function generateMetadata() {
+  return withPageSeo(buildNtpcHubMetadata('undergraduate'), (await publishedLayout(page)).seo);
 }
 
-export default function RrbNtpcUndergraduateHubPage() {
-  return <NtpcTrackHubPageView track="undergraduate" />;
+export default async function RrbNtpcUndergraduateHubPage() {
+  return <NtpcTrackHubPageView layout={await publishedLayout(page)} track="undergraduate" />;
 }

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import type { HeroCopy } from '@/lib/page-builder';
+import { pageCopy } from '@/lib/i18n';
 import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
 import { ArrowUpRight, BookOpen, History, Keyboard, NotebookPen, Search } from 'lucide-react';
 import { EXAM_HUBS } from '@/config/exams';
@@ -9,6 +11,7 @@ import { homeStudyCopy as c, readHomeActivity, type Activity } from '@/lib/home-
 import { usePractice } from './usePractice';
 
 type HeroProps = {
+  copy?: HeroCopy;
   query: string;
   onQueryChange: (value: string) => void;
   onSearchGo: () => void;
@@ -17,7 +20,9 @@ type HeroProps = {
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroProps) {
+export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: HeroProps) {
+  const [locale, setLocale] = useState<'en' | 'hi'>('en');
+  const text = copy?.[locale];
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>([null, null, null]);
   const [secondsLeft, setSecondsLeft] = useState(59 * 60 + 48);
@@ -91,14 +96,16 @@ export function Hero({ query, onQueryChange, onSearchGo, onChipSearch }: HeroPro
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="study-layout">
           <div className="study-lead">
-            <p className="study-kicker">{c.label}</p>
-            <h1 className="font-display">Practice Like Exam Day.{' '}<span>Zero Paywalls.</span></h1>
-            <p className="study-summary">{c.intro}</p>
+            {text && <button type="button" className="float-right ml-2 rounded-lg border border-current px-2 py-1 text-xs font-bold"
+              onClick={() => setLocale(locale === 'en' ? 'hi' : 'en')}>{pageCopy[locale].switchLang}</button>}
+            <p lang={text && locale} className={text ? 'study-kicker [overflow-wrap:anywhere]' : 'study-kicker'}>{text?.badge ?? c.label}</p>
+            <h1 lang={text && locale} className={text ? 'font-display [overflow-wrap:anywhere]' : 'font-display'}>{text?.heading ?? 'Practice Like Exam Day.'}{' '}<span>{text?.highlight ?? 'Zero Paywalls.'}</span></h1>
+            <p lang={text && locale} className={text ? 'study-summary [overflow-wrap:anywhere]' : 'study-summary'}>{text?.intro ?? c.intro}</p>
             <form className="study-search" role="search" onSubmit={event => { event.preventDefault(); onSearchGo(); }}>
               <Search size={20} aria-hidden />
               <input id="heroSearchInput" type="search" placeholder="Search SSC GD, RRB NTPC, UP Police..."
                 autoComplete="off" aria-label={c.search} value={query} onChange={event => onQueryChange(event.target.value)} />
-              <button id="heroSearchGoBtn" type="submit">Find Mocks</button>
+              <button id="heroSearchGoBtn" className={text ? 'max-w-[45%] !whitespace-normal [overflow-wrap:anywhere]' : undefined} lang={text && locale} type="submit">{text?.searchButton ?? 'Find Mocks'}</button>
             </form>
             <div className="study-shortcuts" aria-label={c.shortcuts}>
               {['RRB NTPC','SSC CGL','SSC GD','UP Police'].map(name => (

@@ -1,3 +1,5 @@
+import type { Layout, PageSeo } from '@/lib/page-builder';
+import { HubSections } from '@/components/PageSections';
 import { notFound } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
 import {
@@ -46,10 +48,10 @@ export async function examMetadata(slug: string, view: View) {
     robots: { index: shouldIndex, follow: true },
   };
 }
-function Schema({ slug, name }: { slug: string; name: string }) {
+function Schema({ slug, name, seo }: { slug: string; name: string; seo?: PageSeo }) {
   const url = new URL(examHubPath(slug), SITE_URL);
   const graph = [
-    { '@type': 'WebPage', name, url: url.href },
+    { '@type': 'WebPage', name: seo?.title ?? name, description: seo?.description, url: url.href },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -64,14 +66,14 @@ function Schema({ slug, name }: { slug: string; name: string }) {
     </script>
   );
 }
-export async function ExamPage({ slug, view }: { slug: string; view: View }) {
+export async function ExamPage({ slug, view, layout }: { slug: string; view: View; layout?: Layout }) {
   const hub = EXAM_HUBS.find((h) => h.id === slug);
   if (!hub) notFound();
   const catalog = await getExam(slug);
   const chapters = view === 'pyq' ? await getChapterDirectories(slug) : [];
   const tests = catalog?.tests ?? [];
   const name = catalog?.exam.nameEn ?? hub.name;
-  const schema = view === 'hub' ? <Schema slug={slug} name={name} /> : null;
+  const schema = view === 'hub' ? <Schema slug={slug} name={name} seo={layout?.seo} /> : null;
   const first = tests.find(
     (t) => t.isFree && (view === 'hub' || (view === 'mock') === !t.kind.startsWith('pyq')),
   );
@@ -142,6 +144,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
           </div>
         </section>
         <div className={shell}>
+          <HubSections layout={layout} papers={
           <div id="papers" className={view === 'hub' ? 'grid gap-6 lg:grid-cols-2' : 'space-y-6'}>
             {groups.map((kind) => {
               const pyq = kind.startsWith('pyq'),
@@ -239,7 +242,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
               );
             })}
           </div>
-          {view === 'hub' && catalog && catalog.sections.length > 0 && (
+          } guide={view === 'hub' && catalog && catalog.sections.length > 0 && (
             <section className={card}>
               <h2 className={title}>{c.pattern}</h2>
               <table className="site-table w-full text-left">
@@ -259,7 +262,7 @@ export async function ExamPage({ slug, view }: { slug: string; view: View }) {
                 </tbody>
               </table>
             </section>
-          )}
+          )} />
         </div>
       </main>
       <HubFooter />

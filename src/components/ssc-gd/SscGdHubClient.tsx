@@ -1,5 +1,8 @@
 'use client';
 
+import { HubSections } from '@/components/PageSections';
+import type { Layout } from '@/lib/page-builder';
+
 import {
   ArrowRight,
   BookOpen,
@@ -36,11 +39,12 @@ import type { Lang } from '@/types/domain';
 import { SscGdPaperRow } from './SscGdPaperRow';
 
 type Props = {
+  layout?: Layout;
   shifts: SscGdShiftItem[];
   sections: SscGdSectionSummary[];
 };
 
-export function SscGdHubClient({ shifts, sections }: Props) {
+export function SscGdHubClient({ shifts, sections, layout }: Props) {
   const syllabusGroups = useMemo(() => sscGdSyllabusGroups(), []);
   const [lang, setLang] = useState<Lang>('en');
   const [completeness, setCompleteness] = useState<SscGdCompletenessFilter>('all');
@@ -184,7 +188,7 @@ export function SscGdHubClient({ shifts, sections }: Props) {
           </div>
         </nav>
 
-        {/* Practice Two-Column Section */}
+        <HubSections layout={layout} lang={lang} papers={<>
         <section id="practice-papers" className="grad-section">
           <div>
             <h2 className="grad-section-title">{c.practiceHeading}</h2>
@@ -361,7 +365,7 @@ export function SscGdHubClient({ shifts, sections }: Props) {
           </div>
         </section>
 
-        {/* Reference Band: Overview, Pattern, Syllabus */}
+        </>} guide={<>
         <section className="grad-section grad-ref-grid">
           <article id="exam-overview" className="grad-card p-5 scroll-mt-32">
             <div className="flex items-start gap-2.5">
@@ -645,6 +649,7 @@ export function SscGdHubClient({ shifts, sections }: Props) {
           </article>
         </section>
 
+        </>} />
         {/* FAQs */}
         <section id="faqs" className="grad-section grad-card p-5 scroll-mt-32">
           <div className="flex items-center gap-2.5">

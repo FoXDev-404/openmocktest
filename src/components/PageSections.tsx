@@ -48,3 +48,10 @@ export function PageSections({ value, lang, sections }: {
         <div key={block.id} className="my-6">{card}</div>;
   });
 }
+
+export function HubSections({ layout, lang, papers, guide }: {
+  layout?: Layout; lang?: Lang; papers: ReactNode; guide: ReactNode;
+}) {
+  if (!layout) return <>{papers}{guide}</>;
+  return <PageSections value={layout} lang={lang} sections={{ hubPapers: papers, hubInfo: guide }} />;
+}

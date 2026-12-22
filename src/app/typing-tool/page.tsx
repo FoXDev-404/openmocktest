@@ -1,3 +1,4 @@
+import { withPageSeo } from '@/lib/page-seo';
 import { publishedLayout } from '@/server/page-builder';
 import { PageSections } from '@/components/PageSections';
 import { HubHeader, HubFooter } from '@/components/hub/HubShell';
@@ -14,13 +15,15 @@ const pageInfo = {
   path: ROUTES.typingTool,
 };
 
-export const metadata = buildPageMetadata(pageInfo);
+export async function generateMetadata() {
+  return withPageSeo(buildPageMetadata(pageInfo), (await publishedLayout('typingTool')).seo);
+}
 
 export default async function Page() {
   const layout = await publishedLayout('typingTool');
   return (
     <div className="site-page flex min-h-screen flex-col">
-      <PageJsonLd {...pageInfo} />
+      <PageJsonLd {...pageInfo} {...layout.seo} />
       <HubHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="sr-only">{practiceCopy.typingTitle}</h1>

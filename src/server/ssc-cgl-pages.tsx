@@ -1,3 +1,4 @@
+import type { Layout } from '@/lib/page-builder';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { CbtPageClient } from '@/components/cbt/CbtPageClient';
@@ -30,7 +31,7 @@ export function buildSscCglHubMetadata(): Metadata {
   });
 }
 
-export async function SscCglHubPageView() {
+export async function SscCglHubPageView({ layout }: { layout?: Layout } = {}) {
   const data = await loadSscCglHubData();
   const canonical = ROUTES.sscCgl;
   const pageUrl = new URL(canonical, SITE_URL);
@@ -38,7 +39,7 @@ export async function SscCglHubPageView() {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', name: `${c.heroTitle} Hub`, url: pageUrl.href },
+      { '@type': 'WebPage', name: layout?.seo?.title ?? `${c.heroTitle} Hub`, description: layout?.seo?.description, url: pageUrl.href },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -68,7 +69,7 @@ export async function SscCglHubPageView() {
       <script type="application/ld+json">
         {JSON.stringify(schema).replaceAll('<', '\\u003c')}
       </script>
-      <SscCglHubClient shifts={data.shifts} sections={data.sections} />
+      <SscCglHubClient layout={layout} shifts={data.shifts} sections={data.sections} />
     </>
   );
 }

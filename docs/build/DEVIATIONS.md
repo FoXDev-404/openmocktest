@@ -3,6 +3,12 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 26 — Exam hubs, homepage hero and SEO
+
+- Admin settings and previews have no mockup. They reuse the page builder's fields, panels and bilingual controls. Screenshots are in `design/diffs/admin/hub-editor-1440.png` and `hub-editor-390.png`.
+- A custom homepage hero adds a language button, language attributes and wrapping for editorial text. The search button width is capped to leave space for input. Default copy keeps the original layout. See `design/diffs/admin/hero-390.png`.
+- Published hub layouts can reorder the existing practice and guide groups and insert CMS blocks. Navigation, section IDs and original group styling stay intact. An empty catalog can omit guide content. There is no mockup for custom arrangements.
+
 ## Step 25 — Practice pages, images and expandable answers
 
 No mockup for CMS media or standalone practice page layouts. The default Daily Quiz and Typing Test pages keep the home widgets and existing guides in their original order. The editor can reorder those two sections and insert reviewed bilingual cards. Optional images use the same rounded corners as the cards. Native disclosure controls let readers open and close answers with a keyboard. The editor and public layouts share the same renderer. See `design/diffs/admin/media-1440.png` and `media-390.png`.

@@ -1,3 +1,4 @@
+import { withPageSeo } from '@/lib/page-seo';
 import { publishedLayout } from '@/server/page-builder';
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/home/HomePage';
@@ -5,7 +6,7 @@ import { HOME_FAQS } from '@/config/home';
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/config/site';
 import { homepageSnapshot } from '@/server/home-faq';
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   alternates: {
     canonical: '/',
   },
@@ -14,6 +15,10 @@ export const metadata: Metadata = {
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'OpenMockTest.com' }],
   },
 };
+
+export async function generateMetadata() {
+  return withPageSeo(baseMetadata, (await publishedLayout('home')).seo);
+}
 
 const websiteJsonLd = {
   '@context': 'https://schema.org',
@@ -32,6 +37,7 @@ const websiteJsonLd = {
 export default async function HomeRoute() {
   const snapshot = await homepageSnapshot();
   const layout = await publishedLayout('home');
+  const site = layout.seo ? { ...websiteJsonLd, description: layout.seo.description, alternateName: layout.seo.title } : websiteJsonLd;
   const content = snapshot?.content;
   const faqs = content ? [
     { question: content.questionEn, answer: content.answerEn },
@@ -50,7 +56,7 @@ export default async function HomeRoute() {
   return (
     <>
       <HomePage layout={layout} faqs={faqs} releaseId={snapshot?.id} />
-      <script type="application/ld+json">{JSON.stringify(websiteJsonLd).replaceAll('<', '\\u003c')}</script>
+      <script type="application/ld+json">{JSON.stringify(site).replaceAll('<', '\\u003c')}</script>
       <script type="application/ld+json">{JSON.stringify(faqJsonLd).replaceAll('<', '\\u003c')}</script>
     </>
   );

@@ -1,0 +1,63 @@
+'use client';
+
+import { pageCopy, questionBankCopy } from '@/lib/i18n';
+import type { Layout } from '@/lib/page-builder';
+import type { Lang } from '@/types/domain';
+
+const field = 'mt-1 block w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-normal';
+const blank = { badge: '', heading: '', highlight: '', intro: '', searchButton: '' };
+const limits = { badge: 80, heading: 80, highlight: 60, intro: 300, searchButton: 24 };
+
+export function PageSettings({ value, lang, editable, change }: {
+  value: Layout; lang: Lang; editable: boolean; change: (next: Layout) => void;
+}) {
+  const c = pageCopy[lang];
+  const { page, hero, seo } = value;
+  if (page === 'dashboard') return null;
+  return <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border bg-slate-50 p-4 text-sm font-semibold">
+    <label className="flex items-center gap-2">
+      <input type="checkbox" checked={!!seo} onChange={e => change({ ...value, seo: e.target.checked ? { title: '', description: '' } : undefined })} />
+      {c.seoEnable}
+    </label>
+    {seo && <div className="grid min-w-0 gap-3 lg:grid-cols-2">
+      <div className="space-y-3">
+        <label className="block">{c.seoTitle}
+          <input className={field} maxLength={90} value={seo.title}
+            onChange={e => change({ ...value, seo: { ...seo, title: e.target.value } })} />
+        </label>
+        <label className="block">{c.seoDescription}
+          <textarea className={field} rows={3} maxLength={200} value={seo.description}
+            onChange={e => change({ ...value, seo: { ...seo, description: e.target.value } })} />
+        </label>
+      </div>
+      <div className="min-w-0 rounded-xl bg-white p-4 [overflow-wrap:anywhere]">
+        <p className="text-xs text-slate-600">{c.seo}</p>
+        <p className="mt-3 text-lg text-blue-800">{seo.title}</p>
+        <p className="mt-1 font-normal text-slate-600">{seo.description}</p>
+      </div>
+    </div>}
+    {page === 'home' && <label className="flex items-center gap-2">
+      <input type="checkbox" checked={!!hero}
+        onChange={e => change({ ...value, hero: e.target.checked ? { en: blank, hi: blank } : undefined })} />
+      {c.heroEnable}
+    </label>}
+    {hero && <div className="grid gap-4 sm:grid-cols-2">
+      {(['en', 'hi'] as const).map(l => <div className="min-w-0 space-y-2" key={l}>
+        <strong>{c.hero} · {questionBankCopy[lang][l]}</strong>
+        {(['badge','heading','highlight','intro','searchButton'] as const).map(key =>
+          <label key={key} className="block">{c[key]} · {l.toUpperCase()}
+            <textarea lang={l} rows={key === 'intro' ? 3 : 1} maxLength={limits[key]} className={field}
+              value={hero[l][key]} onChange={e => change({ ...value, hero: {
+                ...hero, [l]: { ...hero[l], [key]: e.target.value },
+              } })} />
+          </label>)}
+        <div lang={l} className="space-y-2 rounded-xl bg-white p-4 [overflow-wrap:anywhere]">
+          <p className="text-xs uppercase text-blue-700">{hero[l].badge}</p>
+          <p className="text-2xl font-extrabold">{hero[l].heading} <span className="text-blue-700">{hero[l].highlight}</span></p>
+          <p className="font-normal text-slate-600">{hero[l].intro}</p>
+          <span className="inline-block max-w-full rounded-lg bg-blue-700 px-3 py-2 text-white">{hero[l].searchButton}</span>
+        </div>
+      </div>)}
+    </div>}
+  </fieldset>;
+}

@@ -1,3 +1,4 @@
+import type { Layout } from '@/lib/page-builder';
 import type { Metadata } from 'next';
 import {
   notFound,
@@ -47,7 +48,7 @@ export function buildNtpcHubMetadata(track: NtpcTrack): Metadata {
   });
 }
 
-export async function NtpcTrackHubPageView({ track }: { track: NtpcTrack }) {
+export async function NtpcTrackHubPageView({ track, layout }: { track: NtpcTrack; layout?: Layout }) {
   const data = await loadTrackCatalogData(track);
   const canonical = ntpcTrackHubPath(track);
   const pageUrl = new URL(canonical, SITE_URL);
@@ -55,7 +56,7 @@ export async function NtpcTrackHubPageView({ track }: { track: NtpcTrack }) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', name: `${c.heroTitle} Hub`, url: pageUrl.href },
+      { '@type': 'WebPage', name: layout?.seo?.title ?? `${c.heroTitle} Hub`, description: layout?.seo?.description, url: pageUrl.href },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -79,7 +80,7 @@ export async function NtpcTrackHubPageView({ track }: { track: NtpcTrack }) {
       <script type="application/ld+json">
         {JSON.stringify(schema).replaceAll('<', '\\u003c')}
       </script>
-      <GraduateHubClient
+      <GraduateHubClient layout={layout}
         track={track}
         shifts={data.shifts}
         mocks={data.mocks}

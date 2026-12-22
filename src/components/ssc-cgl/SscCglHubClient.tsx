@@ -1,5 +1,8 @@
 'use client';
 
+import { HubSections } from '@/components/PageSections';
+import type { Layout } from '@/lib/page-builder';
+
 import {
   ArrowRight,
   BookOpen,
@@ -36,11 +39,12 @@ import { GraduatePageChrome } from '@/components/graduate/GraduatePageChrome';
 import { SscCglPaperRow } from './SscCglPaperRow';
 
 type Props = {
+  layout?: Layout;
   shifts: SscCglShiftItem[];
   sections: SscCglSectionSummary[];
 };
 
-export function SscCglHubClient({ shifts, sections }: Props) {
+export function SscCglHubClient({ shifts, sections, layout }: Props) {
   const syllabusGroups = useMemo(() => sscCglSyllabusGroups(), []);
   const [lang, setLang] = useState<Lang>('en');
   const [completeness, setCompleteness] = useState<SscCglCompletenessFilter>('all');
@@ -183,7 +187,7 @@ export function SscCglHubClient({ shifts, sections }: Props) {
           </div>
         </nav>
 
-        {/* Practice Two-Column Section */}
+        <HubSections layout={layout} lang={lang} papers={<>
         <section id="practice-papers" className="grad-section">
           <div>
             <h2 className="grad-section-title">{c.practiceHeading}</h2>
@@ -352,7 +356,7 @@ export function SscCglHubClient({ shifts, sections }: Props) {
           </div>
         </section>
 
-        {/* Reference Band: Overview, Pattern, Syllabus */}
+        </>} guide={<>
         <section className="grad-section grad-ref-grid">
           {/* Column 1: About Exam Overview */}
           <article id="exam-overview" className="grad-card p-5 scroll-mt-32">
@@ -634,6 +638,7 @@ export function SscCglHubClient({ shifts, sections }: Props) {
           </article>
         </section>
 
+        </>} />
         {/* FAQs */}
         <section id="faqs" className="grad-section grad-card p-5 scroll-mt-32">
           <div className="flex items-center gap-2.5">

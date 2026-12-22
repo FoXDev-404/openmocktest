@@ -54,6 +54,7 @@ export function HomePage({ faqs, releaseId, layout = initialLayout('home') }: { 
 
       <main id="top" className="study-home">
         <Hero
+          copy={layout.hero}
           query={query}
           onQueryChange={setQuery}
           onSearchGo={() => handleChipSearch(query)}

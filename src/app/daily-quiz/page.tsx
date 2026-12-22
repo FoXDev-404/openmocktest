@@ -1,3 +1,4 @@
+import { withPageSeo } from '@/lib/page-seo';
 import { publishedLayout } from '@/server/page-builder';
 import { PageSections } from '@/components/PageSections';
 import { HubHeader, HubFooter } from '@/components/hub/HubShell';
@@ -14,13 +15,15 @@ const pageInfo = {
   path: ROUTES.dailyQuiz,
 };
 
-export const metadata = buildPageMetadata(pageInfo);
+export async function generateMetadata() {
+  return withPageSeo(buildPageMetadata(pageInfo), (await publishedLayout('dailyQuiz')).seo);
+}
 
 export default async function Page() {
   const layout = await publishedLayout('dailyQuiz');
   return (
     <div className="site-page flex min-h-screen flex-col">
-      <PageJsonLd {...pageInfo} />
+      <PageJsonLd {...pageInfo} {...layout.seo} />
       <HubHeader />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-12 sm:px-6">
         <h1 className="sr-only">{practiceCopy.quizTitle}</h1>

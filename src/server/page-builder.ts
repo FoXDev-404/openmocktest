@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { randomUUID } from 'node:crypto';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { authUsers } from 'drizzle-orm/supabase';
@@ -19,7 +20,8 @@ export async function layoutStaff(db: Reader, actor: string) {
     .where(and(eq(staffMembers.userId, actor), verifiedGoogle)).for('share', { of: staffMembers });
   return row?.role === 'question_manager' ? undefined : row?.role;
 }
-export async function publishedLayout(page: PageName, override?: DbClient) {
+// Metadata and page content must use the same release within one render.
+export const publishedLayout = cache(async function publishedLayout(page: PageName, override?: DbClient) {
   if (!override && !hasDatabaseConfig()) return initialLayout(page);
   return withDb(async db => {
     const [row] = await db.select({ content: catalogEvents.content }).from(catalogEvents)
@@ -30,7 +32,7 @@ export async function publishedLayout(page: PageName, override?: DbClient) {
     if (!complete(parsed)) throw new Error('Incomplete public layout');
     return parsed;
   }, override);
-}
+});
 
 export async function pageWorkspace(actor: string, page: PageName, override?: DbClient) {
   return withDb(async db => {

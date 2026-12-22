@@ -502,3 +502,9 @@ Daily Quiz and Typing Test use the same review queue and static rebuild runner a
 For uploads, add an entry with binding `CMS_IMAGES` and bucket name `openmocktest-images` to the Worker’s `r2_buckets` array when that bucket is available. Use the image bucket’s public HTTPS origin for `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` at build time and runtime. This setting is shared with question images. Verify existing diagrams and the public `cms/` path before switching the origin. Redeploy the app after adding the binding. No database migration is needed.
 
 Only Content Editors and Super Admins can browse and upload. The browser accepts PNG, JPEG and WebP files up to 8 MB, flattens transparency onto white and converts to WebP up to 1600 pixels per side and 60 KiB. Use a browser with WebP encoding. Select the uploaded thumbnail to attach it. Uploading writes a public object immediately, so use only material cleared for public access. Review controls placement on the page. Removing an image from a card preserves the object for older revisions. Avoid deleting referenced objects or overwriting their UUID keys.
+
+## Step 26 — Exam hub and homepage publishing
+
+The page builder has independent revisions for all 17 configured exam hubs. The homepage, Daily Quiz, Typing Test and hubs can override their search title and description. Enter the full title including any desired branding. The overrides also update social previews. Canonical URLs and indexing rules remain under application control. The student dashboard has no SEO fields.
+
+To replace the homepage hero, complete both English and Hindi fields. Disable either customization to restore its defaults, then save and submit for review. Publishing an approved revision uses the existing static rebuild queue. Check the deployed page after the build finishes. No new environment variables or migrations are required.

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { complete, initialLayout, layout, pageActions, type PageCard } from '@/lib/page-builder';
+import { withPageSeo } from '@/lib/page-seo';
+import { EXAM_HUBS } from '@/config/exams';
+import { hubPage, pageName, complete, initialLayout, layout, pageActions, type PageCard } from '@/lib/page-builder';
 
 const card: PageCard = {
   type: 'card', id: crypto.randomUUID(), destination: 'dailyQuiz', centered: false, tone: 'blue',
@@ -8,6 +10,34 @@ const card: PageCard = {
 
 describe('page layouts', () => {
   const page = initialLayout('home');
+  it('isolates configured exam hubs and keeps both built-ins mandatory', () => {
+    for (const hub of EXAM_HUBS) {
+      const current = initialLayout(hubPage(hub.id));
+      expect(layout.parse(current)).toEqual(current);
+      expect(layout.safeParse({ ...current, blocks: current.blocks.slice(1) }).success).toBe(false);
+      expect(layout.safeParse({ ...current, blocks: page.blocks }).success).toBe(false);
+    }
+    expect(pageName.safeParse('hub:unknown').success).toBe(false);
+    expect(pageName.safeParse('hub:ssc-gd/attempt/').success).toBe(false);
+  });
+  it('requires a complete bilingual homepage hero and protects private metadata', () => {
+    const en = { badge: 'Free', heading: 'Practice', highlight: 'Today', intro: 'Start here', searchButton: 'Find' };
+    const hi = { badge: 'मुफ़्त', heading: 'अभ्यास', highlight: 'आज', intro: 'यहाँ शुरू करें', searchButton: 'खोजें' };
+    expect(complete(layout.parse({ ...page, hero: { en, hi } }))).toBe(true);
+    expect(complete(layout.parse({ ...page, hero: { en, hi: { ...hi, heading: '  ' } } }))).toBe(false);
+    expect(layout.safeParse({ ...initialLayout('dailyQuiz'), hero: { en, hi } }).success).toBe(false);
+    expect(layout.safeParse({ ...initialLayout('dashboard'), seo: { title: 'Title', description: 'Desc' } }).success).toBe(false);
+    expect(layout.safeParse({ ...page, seo: { title: 'Title', description: 'Desc', canonical: '/other/' } }).success).toBe(false);
+    expect(complete(layout.parse({ ...page, seo: { title: 'Title', description: '' } }))).toBe(false);
+  });
+  it('applies reviewed titles and descriptions without changing canonical, robots or images', () => {
+    const base = { alternates: { canonical: '/ssc-gd/' }, robots: { index: false, follow: true },
+      openGraph: { url: '/ssc-gd/', images: ['/cover.png'] } };
+    const seo = { title: 'Reviewed title', description: 'Reviewed description' };
+    expect(withPageSeo(base)).toBe(base);
+    expect(withPageSeo(base, seo)).toMatchObject({ ...base, title: { absolute: seo.title }, description: seo.description,
+      openGraph: { ...base.openGraph, ...seo }, twitter: seo });
+  });
   it('preserves built-ins exactly once and isolates dashboard sections', () => {
     expect(layout.parse({ ...page, blocks: [card, ...[...page.blocks].reverse()] }).blocks[0]).toEqual(card);
     for (const blocks of [page.blocks.slice(1), [...page.blocks, ...page.blocks], initialLayout('dashboard').blocks,

@@ -28,15 +28,20 @@ it.skipIf(!url)('keeps layouts private through review and queues only static rel
       }
       await tx.insert(staffMembers).values([{ userId: writer, role: 'content_editor' }, { userId: reviewer, role: 'reviewer' },
         { userId: admin, role: 'admin' }, { userId: manager, role: 'question_manager' }]);
-      for (const page of ['home','dashboard','dailyQuiz','typingTool'] as const) {
+      for (const page of ['home','dashboard','dailyQuiz','typingTool','hub:ssc-cgl','hub:ssc-gd','hub:ssc-chsl'] as const) {
         const previous = await publishedLayout(page, scoped);
         const value = initialLayout(page);
+        if (page !== 'dashboard') value.seo = { title: page, description: 'Description ' + page };
         value.blocks.unshift(card);
         const latest = async () => (await pageWorkspace(writer, page, scoped))?.history[0];
         const command = async (user: string, action: string, extra = {}) => recordPage(user, {
           action, page, expected: (await latest())?.id ?? null, ...extra,
         }, scoped);
         expect(await pageWorkspace(manager, page, scoped)).toBeNull();
+        if (page === 'hub:ssc-gd') {
+          expect(previous).toEqual(initialLayout(page));
+          expect(await command(writer, 'save', { layout: initialLayout('hub:ssc-cgl') })).toBe('invalid');
+        }
         expect(await command(manager, 'save', { layout: value })).toBe('forbidden');
         const missing = initialLayout(page);
         missing.blocks.unshift({ ...card, image: { key: randomUUID(), en: 'Cover', hi: 'कवर' } });

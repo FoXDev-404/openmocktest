@@ -4,6 +4,10 @@ import type { Lang } from '@/types/domain';
 
 export const pageCopy = {
   en: {
+    hubPapers: 'Practice papers', hubInfo: 'Exam guide', hubs: 'Exam hubs',
+    seo: 'Search & social preview', seoEnable: 'Customize search appearance', seoTitle: 'Page title', seoDescription: 'Meta description',
+    hero: 'Homepage hero', heroEnable: 'Customize the hero', badge: 'Badge', highlight: 'Highlighted line',
+    intro: 'Introduction', searchButton: 'Search button', incomplete: 'Complete all enabled hero and search fields before sending for review.',
     quizWidget: 'Daily quiz widget', typingWidget: 'Typing practice', guide: 'Practice guide',
     expandable: 'Expandable Q&A', question: 'Question', answer: 'Answer', alt: 'Image description',
     library: 'Choose image', close: 'Close library', siteImage: 'OpenMockTest cover', asset: 'Library image',
@@ -26,6 +30,10 @@ export const pageCopy = {
     conflict: 'The page has a newer revision. Reload before editing again.', original: 'Default layout',
   },
   hi: {
+    hubPapers: 'अभ्यास प्रश्नपत्र', hubInfo: 'परीक्षा गाइड', hubs: 'परीक्षा हब',
+    seo: 'सर्च और सोशल पूर्वावलोकन', seoEnable: 'सर्च में दिखने वाली जानकारी बदलें', seoTitle: 'पेज शीर्षक', seoDescription: 'मेटा विवरण',
+    hero: 'होमपेज का मुख्य भाग', heroEnable: 'मुख्य भाग बदलें', badge: 'बैज', highlight: 'हाइलाइट की गई पंक्ति',
+    intro: 'परिचय', searchButton: 'खोज बटन', incomplete: 'समीक्षा के लिए भेजने से पहले मुख्य भाग और सर्च के सभी चुने हुए फ़ील्ड भरें।',
     quizWidget: 'दैनिक क्विज़ विजेट', typingWidget: 'टाइपिंग अभ्यास', guide: 'अभ्यास गाइड',
     expandable: 'खुलने वाला प्रश्नोत्तर', question: 'प्रश्न', answer: 'उत्तर', alt: 'चित्र का विवरण',
     library: 'चित्र चुनें', close: 'लाइब्रेरी बंद करें', siteImage: 'OpenMockTest कवर', asset: 'लाइब्रेरी का चित्र',
