@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
-import { BookOpen, ChevronRight, GraduationCap, History, LayoutDashboard, PanelsTopLeft, MessageSquare, ShieldCheck, Users } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronRight, GraduationCap, History, LayoutDashboard, PanelsTopLeft, MessageSquare, ShieldCheck, Users } from 'lucide-react';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { adminCatalogCopy, builderCopy, pageCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
+import { adminCatalogCopy, builderCopy, pageCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
+import { QuizCalendar } from './QuizCalendar';
 import { PageBuilder } from './PageBuilder';
 import { PaperBuilder } from './PaperBuilder';
 import { QuestionBank } from './QuestionBank';
@@ -129,6 +130,7 @@ export function AdminPanel({ data, faq, workspace }: {
     ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#questions', icon: BookOpen, label: questionBankCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#paper-builder', icon: BookOpen, label: builderCopy[lang].title }] : []),
+    ...(workspace ? [{ href: '#quiz-calendar', icon: CalendarDays, label: quizCalendarCopy[lang].title }] : []),
     ...(faq ? [{ href: '#page-builder', icon: PanelsTopLeft, label: pageCopy[lang].title }] : []),
     ...(faq ? [{ href: '#faq-review', icon: MessageSquare, label: faqReviewCopy[lang].title }] : []),
     ...(team ? [{ href: '#team', icon: Users, label: c.team }, { href: '#activity', icon: History, label: c.history }] : []),
@@ -174,6 +176,7 @@ export function AdminPanel({ data, faq, workspace }: {
             {workspace && <CatalogEditor workspace={workspace} lang={lang} />}
             {workspace && <QuestionBank workspace={workspace} lang={lang} />}
             {workspace && <PaperBuilder workspace={workspace} lang={lang} />}
+            {workspace && <QuizCalendar lang={lang} />}
             {faq && <PageBuilder lang={lang} />}
             {faq && <FaqReview key={faq.history[0]?.event.id ?? 'initial'} workspace={faq} lang={lang} />}
             {team && <TeamAccess team={team} lang={lang} />}

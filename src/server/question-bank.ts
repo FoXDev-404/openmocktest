@@ -134,6 +134,9 @@ export async function recordQuestion(actor: string, cmd: BankCommand, override?:
     const publish = cmd.action === 'direct' || cmd.action === 'publish';
     if (publish) await tx.execute(sql`lock table questions, mock_test_questions in share row exclusive mode`);
     const { event, live, baseline } = await lookup(tx, cmd.id);
+    if (live && (await tx.execute(sql`select 1 from daily_quizzes where ${cmd.id}::uuid = any(question_ids) limit 1`)).length) {
+      return { status: 'linked' };
+    }
     if (event && event.content.kind !== 'question') return { status: 'invalid' };
     if ((event?.id ?? null) !== cmd.expected || baseline !== cmd.baseline ||
         (cmd.action !== 'save' && event?.baseline !== baseline)) return { status: 'conflict' };

@@ -508,3 +508,11 @@ Only Content Editors and Super Admins can browse and upload. The browser accepts
 The page builder has independent revisions for all 17 configured exam hubs. The homepage, Daily Quiz, Typing Test and hubs can override their search title and description. Enter the full title including any desired branding. The overrides also update social previews. Canonical URLs and indexing rules remain under application control. The student dashboard has no SEO fields.
 
 To replace the homepage hero, complete both English and Hindi fields. Disable either customization to restore its defaults, then save and submit for review. Publishing an approved revision uses the existing static rebuild queue. Check the deployed page after the build finishes. No new environment variables or migrations are required.
+
+## Step 30 — Daily Quiz calendar
+
+Use Daily Quiz calendar in the admin sidebar to schedule a date after today in India. Open the calendar and choose the date. Question Managers and Super Admins can select one published PYQ pair each for general knowledge, reasoning and maths. The menu offers up to eight new pairs per subject at a time. Save the draft and send it for review. A separate Reviewer must compare both languages, all four choices, keys and explanations. Matching positions and answer indices do not prove that the translations agree. Request changes with a reason if any pair is unsuitable.
+
+An Admin or Super Admin publishes the approved date. The server rechecks the source content and writes three independent questions and a single calendar entry in one transaction. There is no site rebuild. The date is locked and takes effect at midnight Asia/Kolkata. The public endpoint retains its existing fallback to the last scheduled quiz when there is a gap. The calendar excludes today from editing because a fallback response may already be cached.
+
+Pending calendar drafts reserve pairs for other calendar selections until their date passes or their picks change. The offline scheduler retains its existing review-file workflow and shares the publication lock. It does not reserve unpublished calendar drafts. Coordinate bulk runs with the calendar team. If a source or date changes, refresh and review a new selection. No migration, new binding or environment variable is required.

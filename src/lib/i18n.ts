@@ -132,7 +132,7 @@ export const questionBankCopy = {
     importHint: 'Choose a v1 dataset or an array of questions. Up to 250 new questions and 64 KB per batch. Chapters must already exist.',
     check: 'Validate file', import: 'Create drafts', checked: 'Validated questions', imported: 'Drafts created',
     duplicate: 'External ID already used. Open the existing record to edit it.', chapter: 'Check the chapter slug and required Hindi translation.',
-    linked: 'Preserve existing languages and the Part D variant for linked questions.',
+    linked: 'Scheduled quiz questions are locked. For linked papers, preserve languages and the Part D variant.',
     large: 'This batch exceeds 64 KB. Split it into smaller files.', invalid: 'Check the fields and four options for each language.',
     all: 'All statuses', any: 'All chapters', previous: 'Previous', next: 'Next', empty: 'No matching questions',
     cancel: 'Back to questions', load: 'Loading questions…', external: 'External ID', topic: 'Chapter', key: 'Correct option',
@@ -148,7 +148,7 @@ export const questionBankCopy = {
     importHint: 'v1 डेटासेट या प्रश्नों की सूची चुनें। एक बार में अधिकतम 250 नए प्रश्न और 64 KB। अध्याय पहले से मौजूद होने चाहिए।',
     check: 'फ़ाइल जाँचें', import: 'ड्राफ़्ट बनाएँ', checked: 'मान्य प्रश्न', imported: 'ड्राफ़्ट बनाए गए',
     duplicate: 'बाहरी आईडी पहले से मौजूद है। बदलाव के लिए उसका रिकॉर्ड खोलें।', chapter: 'अध्याय का स्लग और ज़रूरी हिंदी अनुवाद जाँचें।',
-    linked: 'जुड़े प्रश्नों की मौजूदा भाषाएँ और भाग D का विकल्प बनाए रखें।',
+    linked: 'निर्धारित क्विज़ के प्रश्न बंद हैं। जुड़े प्रश्नपत्रों की भाषाएँ और भाग D का विकल्प बनाए रखें।',
     large: 'फ़ाइल 64 KB से बड़ी है। इसे छोटी फ़ाइलों में बाँटें।', invalid: 'हर भाषा के फ़ील्ड और चार विकल्प जाँचें।',
     all: 'सभी स्थितियाँ', any: 'सभी अध्याय', previous: 'पिछला', next: 'अगला', empty: 'कोई प्रश्न नहीं मिला',
     cancel: 'प्रश्नों पर लौटें', load: 'प्रश्न लोड हो रहे हैं…', external: 'बाहरी आईडी', topic: 'अध्याय', key: 'सही विकल्प',
@@ -199,6 +199,29 @@ export const adminCatalogCopy = {
     needsExam: 'विषय जोड़ने से पहले परीक्षा प्रकाशित करें।', choose: 'विवरण देखने के लिए रिकॉर्ड चुनें।',
   },
 };
+
+export const quizCalendarCopy = {
+  en: {
+    title: 'Daily Quiz calendar', open: 'Open calendar', date: 'Quiz date (IST)', scheduled: 'Scheduled',
+    empty: 'Open', past: 'Closed', today: 'Today', hint: 'Schedule from tomorrow. Each quiz opens at midnight IST. Published dates are locked.',
+    preview: 'Compare the English and Hindi questions, answer choices and explanations before approval.',
+    gk: 'General knowledge', reasoning: 'Reasoning', maths: 'Maths', answer: 'Correct answer',
+    previous: 'Previous set', next: 'More questions', select: 'Choose a pair', none: 'No eligible pairs available.',
+    conflict: 'The date or a question changed. Refresh and review the selections again.',
+    saved: 'Calendar updated.', refresh: 'Refresh', reviewed: 'I checked all three pairs in both languages.',
+    weekdays: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  },
+  hi: {
+    title: 'दैनिक क्विज़ कैलेंडर', open: 'कैलेंडर खोलें', date: 'क्विज़ की तारीख (IST)', scheduled: 'निर्धारित',
+    empty: 'खाली', past: 'बंद', today: 'आज', hint: 'कल से क्विज़ तय करें। हर क्विज़ भारतीय समय के अनुसार रात 12 बजे खुलती है। प्रकाशित तारीख नहीं बदल सकती।',
+    preview: 'मंज़ूरी से पहले अंग्रेज़ी और हिंदी के प्रश्न, विकल्प और व्याख्या मिलाएँ।',
+    gk: 'सामान्य ज्ञान', reasoning: 'तर्कशक्ति', maths: 'गणित', answer: 'सही उत्तर',
+    previous: 'पिछला सेट', next: 'और प्रश्न', select: 'प्रश्न जोड़ी चुनें', none: 'कोई योग्य प्रश्न जोड़ी उपलब्ध नहीं है।',
+    conflict: 'तारीख या प्रश्न बदल गया है। रीफ़्रेश करके फिर से जाँचें।',
+    saved: 'कैलेंडर अपडेट हुआ।', refresh: 'रीफ़्रेश करें', reviewed: 'मैंने तीनों प्रश्न जोड़ियाँ दोनों भाषाओं में जाँची हैं।',
+    weekdays: ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],
+  },
+} as const;
 
 export const faqReviewCopy = {
   en: {

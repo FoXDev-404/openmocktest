@@ -1,5 +1,11 @@
 # Progress
 
+## Step 30 · Admin panel Phase 7 · Daily Quiz calendar (local)
+
+- Added an IST calendar with future date selection, published PYQ pairs, bilingual review, change requests and atomic scheduling. Question Managers or Super Admins draft, independent Reviewers approve and Admins or Super Admins publish. The CLI and calendar share candidate selection and a transaction lock. Scheduled questions are locked in the question bank. See docs/DEPLOY.md for offline coordination. No database migration.
+- Typecheck, lint, production build, Drizzle check, CLI preview and all 627 tests in 68 files exited 0. Integration coverage includes midnight IST, private future answers, candidate reservations, changed source content and repeat publication. The local browser workflow with simulated staff authentication scheduled a three-question quiz on the disposable database. The guest endpoint withheld the future quiz. Four practice browser tests passed, exit 0. Removed the temporary database. No live quiz or hosted deployment.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. No mockup for admin. See DEVIATIONS.md and screenshots under `design/diffs/admin/quiz-calendar-*.png`.
+
 ## Step 29 · Admin panel Phase 6 · Result and detailed report (local)
 
 - Added separate result and report layouts for 25 builder choices. Both support mandatory live section reordering, compact spacing and blue card borders. Layouts cannot supply answers, scores, SEO or extra content. Review and publication use the dynamic page workflow. Historical score-only reports retain their original view.

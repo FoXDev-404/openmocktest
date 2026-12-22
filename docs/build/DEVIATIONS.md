@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 30 — Daily Quiz calendar
+
+No mockup for the admin calendar. The admin sidebar links to a dashboard card with a seven-column IST calendar. At narrow widths, cells keep day numbers and status colors while the selected date shows its full status above the grid. English and Hindi review panels stack on mobile. The public quiz keeps the existing home widget.
+
 ## Step 29 — Result and detailed report layouts
 
 The result page retains the mockup's default order and IDs. Reviewed layouts may reorder chapter analysis, diagnostics with practice links and question review. The first ad stays above these sections and the second stays after the second section. The scorecard and social controls remain above the analysis.
