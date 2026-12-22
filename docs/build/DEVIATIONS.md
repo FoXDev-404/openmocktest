@@ -3,6 +3,10 @@
 Every change from a mockup's markup or classes is logged here with a reason.
 Unlogged deviations are bugs.
 
+## Step 32 — Guest submissions and question reports
+
+No mockup for the Contact form or the admin inbox. The form keeps the preview, copy and email options. A separate submit button and storage notice let guests send reports directly. A disabled fieldset prevents edits while sending. The inbox uses dashboard cards, filters and notes with wrapping text on narrow screens. Verified links open the existing Question Bank editor.
+
 ## Step 31 — Typing passages
 
 No mockup for the admin editor. It reuses the builder's form, review and history controls. Reviewers see the proposed passage beside the current one. On small screens the panels stack. On the public typing widget, a language selector appears beside the existing duration control only when both languages have passages. It locks during a run. The passage and input carry their language attribute. Original timer, input and results IDs are unchanged.

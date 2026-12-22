@@ -1,3 +1,4 @@
+import { API_ROUTES, ROUTES } from '../../src/config/routes';
 import { expect, test } from '@playwright/test';
 
 test('contact fields are rendered before browser JavaScript runs', async ({ browser, baseURL }) => {
@@ -38,4 +39,27 @@ test('guest report preview detaches stale IDs and works without clipboard access
   await expect(form.getByRole('status')).toContainText('between 1 and 9999');
   await expect(preview).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('a guest can retry a report without sending stale question IDs', async ({ page }) => {
+  const payloads: unknown[] = [];
+  await page.route('**' + API_ROUTES.questionReports, async route => {
+    payloads.push(route.request().postDataJSON());
+    if (payloads.length === 1) return route.fulfill({ status: 503, json: { ok: false } });
+    await route.fulfill({ status: 202, json: { ok: true, data: { received: true } } });
+  });
+  await page.goto(ROUTES.contact + '?exam=ssc-gd&paper=practice&q=4&qid=c161b5a4-9870-42e0-a682-0dbfe2ae9c53&source=old');
+  const form = page.locator('#question-report-form');
+  await expect(form.getByLabel('Question Number')).toHaveValue('4');
+  await form.getByLabel('Question Number').fill('5');
+  const send = form.getByRole('button', { name: 'Submit report' });
+  await send.click();
+  await expect(form.getByRole('status')).toContainText('Try again');
+  await send.click();
+  await expect(form.getByRole('status')).toContainText('Report received');
+  await expect(send).toBeDisabled();
+  expect(payloads).toHaveLength(2);
+  expect(payloads[1]).toMatchObject({ questionNo: '5' });
+  expect(payloads[1]).not.toHaveProperty('id');
+  expect(payloads[1]).not.toHaveProperty('source');
 });

@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
+import { ReportInbox } from './ReportInbox';
 import { FileUp, Plus } from 'lucide-react';
 import { RichText } from '@/components/RichText';
-import { adminCatalogCopy, faqReviewCopy, questionBankCopy } from '@/lib/i18n';
+import { adminCatalogCopy, faqReviewCopy, questionBankCopy, reportInboxCopy } from '@/lib/i18n';
 import type { BankFilter } from '@/lib/question-bank';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
@@ -126,7 +127,12 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
     });
   }
 
-  return <section id="questions" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
+  return <>
+  <ReportInbox lang={lang} blocked={busy || dirty || mode === 'import'} open={id => {
+    open(id);
+    document.getElementById('questions')?.scrollIntoView({ block: 'start' });
+  }} />
+  <section id="questions" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
       {mode === 'list' ? workspace.editable && <div className="flex flex-wrap gap-2">
@@ -204,6 +210,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
         });
       }}>
       {detail && <>
+        {detail.needsEdit && <p className="rounded-xl bg-blue-50 p-3 text-blue-800">{reportInboxCopy[lang].edit}</p>}
         <details open={!workspace.editable}><summary className="cursor-pointer text-blue-700">{c.preview}</summary>
           <Preview question={detail.question} lang={lang} /></details>
         {detail.original && <details><summary className="cursor-pointer text-blue-700">{c.old}</summary>
@@ -256,5 +263,6 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
       </div>}
     </form>}
     <p role="status" className="break-words text-sm font-semibold">{message}</p>
-  </section>;
+  </section>
+  </>;
 }

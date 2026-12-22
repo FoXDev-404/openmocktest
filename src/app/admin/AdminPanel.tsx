@@ -7,7 +7,7 @@ import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
 import { ROUTES } from '@/config/routes';
-import { adminCatalogCopy, builderCopy, pageCopy, typingEditorCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
+import { adminCatalogCopy, builderCopy, pageCopy, reportInboxCopy, typingEditorCopy, quizCalendarCopy, faqReviewCopy, staffCopy, questionBankCopy } from '@/lib/i18n';
 import { TypingEditor } from './TypingEditor';
 import { QuizCalendar } from './QuizCalendar';
 import { PageBuilder } from './PageBuilder';
@@ -129,6 +129,7 @@ export function AdminPanel({ data, faq, workspace }: {
   const nav = [
     { href: '#overview', icon: LayoutDashboard, label: c.overview },
     ...(workspace ? [{ href: '#catalog', icon: GraduationCap, label: adminCatalogCopy[lang].title }] : []),
+    ...(workspace ? [{ href: '#question-reports', icon: MessageSquare, label: reportInboxCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#questions', icon: BookOpen, label: questionBankCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#paper-builder', icon: BookOpen, label: builderCopy[lang].title }] : []),
     ...(workspace ? [{ href: '#quiz-calendar', icon: CalendarDays, label: quizCalendarCopy[lang].title }] : []),

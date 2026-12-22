@@ -190,6 +190,23 @@ export const staffActivity = pgTable('staff_activity', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, table => [index('staff_activity_created').on(table.createdAt)]).enableRLS();
 
+export const questionReports = pgTable('question_reports', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  fingerprint: text('fingerprint').notNull().unique(),
+  report: jsonb('report').$type<import('@/lib/question-report').ReportInput>().notNull(),
+  questionId: uuid('question_id'),
+  state: text('state', { enum: ['new', 'reviewing', 'correction', 'resolved', 'dismissed'] }).notNull().default('new'),
+  revision: integer('revision').notNull().default(0),
+  note: text('note'),
+  actorId: uuid('actor_id'),
+  draftId: uuid('draft_id'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, table => [
+  index('question_reports_queue').on(table.state, table.createdAt),
+  check('question_reports_state', sql`${table.state} in ('new','reviewing','correction','resolved','dismissed')`),
+]).enableRLS();
+
 export const catalogEvents = pgTable('catalog_events', {
   id: uuid('id').defaultRandom().primaryKey(),
   targetId: uuid('target_id').notNull(),

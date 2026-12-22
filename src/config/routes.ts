@@ -56,6 +56,7 @@ export const API_ROUTES = {
   profile: '/api/profile/',
   typingScore: '/api/typing/score/',
   dailyQuiz: '/api/daily-quiz/',
+  questionReports: '/api/question-reports/',
   dailyQuizCheck: '/api/daily-quiz/check/',
   dailyQuizRecord: '/api/daily-quiz/record/',
 } as const;

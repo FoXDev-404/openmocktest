@@ -524,3 +524,11 @@ Open Typing passages in the admin sidebar. A Content Editor or Super Admin selec
 Only published versions enter the public typing_passages table. Existing imported passages remain the fallback per language until first publication. An active run keeps its original ID and text. Keep old passage rows intact for scoring. The widget offers a language selector when both languages are available. Difficulty is editorial metadata and does not affect WPM or accuracy.
 
 Publishing refreshes the Next.js typing-passages tag and invalidates the practice KV keys. Downstream caches can take several minutes to refresh. If a cache warning appears, check /api/practice/ and use the existing catalog revalidation procedure. No new migration or environment variable is required.
+
+## Step 32 — Question reports
+
+Apply migration 0010_question_reports.sql after 0009 and before deploying this release. It adds a private table with RLS and no anon or authenticated grants. Do not expose it through client policies. Enable a Cloudflare rate limiting rule for POST /api/question-reports with and without the trailing slash. Start with 10 requests per minute per source IP and adjust for shared networks. Monitor table growth and review retention practices for free-text feedback.
+
+Guest submissions are limited to 500 characters of feedback. The application records the submitted context, staff notes and status, without collecting an account ID, email address or IP address from the reporter. Identical normalized reports within one IST day share an entry. Email drafts and clipboard copies remain independent.
+
+Question Managers and Super Admins can create a correction draft for a matched paper and question. Opening a draft does not edit the live paper. Save the correction, send it to a separate Reviewer, then publish the approved version through the Question Bank. If a draft already exists, open it and coordinate the changes. Review unmatched reports manually. Resolve or dismiss with a staff note and reopen when needed. Reviewers have read-only inbox access. Content Editors do not have access.

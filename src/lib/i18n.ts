@@ -200,6 +200,37 @@ export const adminCatalogCopy = {
   },
 };
 
+export const contactReportCopy = {
+  hint: 'Submit here for staff review or prepare an email instead. We store submitted reports, including the details you enter. Leave out personal information.',
+  send: 'Submit report', sending: 'Submitting…', received: 'Report received. Thank you for helping us check this question.',
+  failed: 'Could not confirm your report. Try again or use the email option.',
+};
+
+export const reportInboxCopy = {
+  en: {
+    title: 'Question reports', load: 'Open inbox', state: 'Status', issue: 'Issue type', all: 'All',
+    new: 'New', reviewing: 'In review', correction: 'Correction draft', resolved: 'Resolved', dismissed: 'Dismissed',
+    open: 'Open question', manual: 'Manual review · No verified question link', start: 'Start review',
+    create: 'Create correction draft', resolve: 'Resolve', dismiss: 'Dismiss', reopen: 'Reopen',
+    note: 'Staff note', required: 'Add a note to resolve or dismiss a report.', empty: 'No matching reports.',
+    previous: 'Previous', next: 'Next', saved: 'Report updated.', conflict: 'This report changed. Refresh the inbox.',
+    pending: 'This question already has a draft. Open it to review the existing changes.',
+    unmatched: 'Check the question in the bank. A correction draft could not be created.',
+    edit: 'Check the report and save your correction before sending it for independent review.',
+  },
+  hi: {
+    title: 'प्रश्न रिपोर्ट', load: 'इनबॉक्स खोलें', state: 'स्थिति', issue: 'समस्या का प्रकार', all: 'सभी',
+    new: 'नई', reviewing: 'समीक्षा जारी', correction: 'सुधार का ड्राफ़्ट', resolved: 'हल हुई', dismissed: 'खारिज',
+    open: 'प्रश्न खोलें', manual: 'मैन्युअल जाँच · प्रश्न का लिंक सत्यापित नहीं है', start: 'समीक्षा शुरू करें',
+    create: 'सुधार का ड्राफ़्ट बनाएँ', resolve: 'हल करें', dismiss: 'खारिज करें', reopen: 'फिर खोलें',
+    note: 'टीम का नोट', required: 'रिपोर्ट हल या खारिज करने के लिए नोट लिखें।', empty: 'कोई रिपोर्ट नहीं मिली।',
+    previous: 'पिछला', next: 'अगला', saved: 'रिपोर्ट अपडेट हुई।', conflict: 'रिपोर्ट बदल गई है। इनबॉक्स रीफ़्रेश करें।',
+    pending: 'इस प्रश्न का ड्राफ़्ट पहले से है। बदलाव देखने के लिए प्रश्न खोलें।',
+    unmatched: 'प्रश्न बैंक में जाँचें। सुधार का ड्राफ़्ट नहीं बन सका।',
+    edit: 'रिपोर्ट जाँचें और स्वतंत्र समीक्षा के लिए भेजने से पहले सुधार सहेजें।',
+  },
+} as const;
+
 export const typingEditorCopy = {
   en: {
     title: 'Typing passages', open: 'Open editor', lang: 'Passage language', en: 'English', hi: 'हिंदी',

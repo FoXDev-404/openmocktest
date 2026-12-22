@@ -62,8 +62,15 @@ function fromLive({ row: q, chapter }: NonNullable<Awaited<ReturnType<typeof loo
     options: { en: q.optionsEn, hi: q.optionsHi }, explanation: { en: q.explanationEn, hi: q.explanationHi },
     passage: { en: q.passageEn, hi: q.passageHi }, correct_index: q.correctIndex,
     image_url: q.imageUrl, difficulty: q.difficulty, part_d_variant: q.partDVariant, links: q.linksJson,
-    source: { exam: q.sourceExam, date: q.sourceDate, shift: q.sourceShift },
+    source: q.sourceExam || q.sourceDate || q.sourceShift ? { exam: q.sourceExam, date: q.sourceDate, shift: q.sourceShift } : null,
   };
+}
+
+function correctionActions(role: Parameters<typeof allowedCatalogActions>[0], actor: string, event: Awaited<ReturnType<typeof lookup>>['event']) {
+  const actions = allowedCatalogActions(role, actor, event);
+  const link = event?.content.kind === 'question' ? event.content : null;
+  if (!link?.reportId) return actions;
+  return actions.filter(action => action !== 'direct' && !(action === 'submit' && link.needsEdit));
 }
 
 export async function questionDetail(actor: string, id: string, override?: DbClient) {
@@ -81,8 +88,8 @@ export async function questionDetail(actor: string, id: string, override?: DbCli
       .from(catalogEvents).where(eq(catalogEvents.targetId, id)).orderBy(desc(catalogEvents.sequence)).limit(15);
     const papers = await db.select({ slug: mockTests.slug }).from(mockTestQuestions)
       .innerJoin(mockTests, eq(mockTests.id, mockTestQuestions.testId)).where(eq(mockTestQuestions.questionId, id));
-    return { id, question, original, history, baseline, expected: event?.id ?? null,
-      papers: papers.map(row => row.slug), allowed: allowedCatalogActions(role, actor, event) };
+    return { id, question, original, history, baseline, needsEdit: event?.content.kind === 'question' && !!event.content.needsEdit, expected: event?.id ?? null,
+      papers: papers.map(row => row.slug), allowed: correctionActions(role, actor, event) };
   }, override);
 }
 
@@ -140,7 +147,7 @@ export async function recordQuestion(actor: string, cmd: BankCommand, override?:
     if (event && event.content.kind !== 'question') return { status: 'invalid' };
     if ((event?.id ?? null) !== cmd.expected || baseline !== cmd.baseline ||
         (cmd.action !== 'save' && event?.baseline !== baseline)) return { status: 'conflict' };
-    if (!allowedCatalogActions(role, actor, event).includes(cmd.action)) return { status: 'forbidden' };
+    if (!correctionActions(role, actor, event).includes(cmd.action)) return { status: 'forbidden' };
     const previous = event?.content.kind === 'question' ? event.content.question : undefined;
     const q = cmd.action === 'save' ? cmd.question : previous;
     if (!q) return { status: 'invalid' };
@@ -154,7 +161,8 @@ export async function recordQuestion(actor: string, cmd: BankCommand, override?:
       .innerJoin(exams, eq(exams.id, mockTests.examId)).where(eq(mockTestQuestions.questionId, cmd.id));
     if (live && affected.length && (live.row.partDVariant !== (q.part_d_variant ?? null) ||
         (live.row.textEn && !q.text.en) || (live.row.textHi && !q.text.hi))) return { status: 'linked' };
-    const content: QuestionContent = { kind: 'question', id: cmd.id, question: q };
+    const reportId = event?.content.kind === 'question' && event.action !== 'publish' ? event.content.reportId : undefined;
+    const content: QuestionContent = { kind: 'question', id: cmd.id, question: q, ...(reportId ? { reportId } : {}) };
     const [saved] = await tx.insert(catalogEvents).values({
       targetId: cmd.id, actorId: actor, action: cmd.action, sequence: (event?.sequence ?? 0) + 1,
       authorId: cmd.action === 'save' ? actor : event?.authorId ?? actor, baseline, content,

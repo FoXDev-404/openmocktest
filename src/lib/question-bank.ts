@@ -21,7 +21,7 @@ export const bankQuestion = datasetQuestion.extend({
   }
 });
 export type BankQuestion = z.infer<typeof bankQuestion>;
-export type QuestionContent = { kind: 'question'; id: string; question: BankQuestion };
+export type QuestionContent = { kind: 'question'; id: string; question: BankQuestion; reportId?: string; needsEdit?: boolean };
 export const bankFilter = z.strictObject({
   query: z.string().trim().max(250), chapter: z.string().max(250),
   state: z.enum(['all', 'save', 'submit', 'approve', 'return', 'published']),

@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { API_ROUTES } from '@/config/routes';
+import { contactReportCopy as copy } from '@/lib/i18n';
 import { EXAM_HUBS } from '@/config/exams';
 
 import {
@@ -23,6 +25,8 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   const [issueType, setIssueType] = useState<string>(ISSUE_TYPES[0]);
   const [details, setDetails] = useState('');
   const [status, setStatus] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState('');
   const [opened, setOpened] = useState('');
   const report = buildQuestionReport({ exam, paper, questionNo, lang, issueType, details }, context);
   const duplicate = !!report && report.summary === opened;
@@ -38,6 +42,24 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
     } catch {
       setStatus('Clipboard unavailable. Select the report text below and copy it manually.');
     }
+  }
+
+  async function submitReport(event: FormEvent) {
+    event.preventDefault();
+    if (!report) return setStatus(validation);
+    if (sending || sent === report.summary) return;
+    setSending(true);
+    setStatus('');
+    try {
+      const response = await fetch(API_ROUTES.questionReports, {
+        method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(report.input),
+      });
+      if (!response.ok || !(await response.json()).ok) throw new Error();
+      setSent(report.summary);
+      setStatus(copy.received);
+    } catch { setStatus(copy.failed); }
+    finally { setSending(false); }
   }
 
   function handleSubmit(event: FormEvent) {
@@ -69,130 +91,135 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
 
       <form
         id="question-report-form"
-        onSubmit={handleSubmit}
+        onSubmit={submitReport}
         onChange={() => setStatus('')}
         className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
       >
-        <div>
-          <h2 className="font-display text-lg font-bold text-slate-900">
-            Report a Question or Answer-Key Error
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-            This form prepares a draft on your device. We receive it only when you send the email. Leave out personal details.
-          </p>
-        </div>
+        <fieldset disabled={sending} className="min-w-0 space-y-4">
+          <div>
+            <h2 className="font-display text-lg font-bold text-slate-900">
+              Report a Question or Answer-Key Error
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              {copy.hint}
+            </p>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>Exam</span>
-            <select
-              value={exam}
-              onChange={(e) => setExam(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Exam</span>
+              <select
+                value={exam}
+                onChange={(e) => setExam(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              >
+                {EXAM_HUBS.map((hub) => (
+                  <option key={hub.id} value={hub.id}>
+                    {hub.name}
+                  </option>
+                ))}
+                <option value="daily-quiz">Daily Quiz</option>
+                <option value="other">Other / Site Issue</option>
+              </select>
+            </label>
+
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Paper / Shift Slug or Title</span>
+              <input
+                type="text"
+                maxLength={250}
+                required={exam !== 'other'}
+                value={paper}
+                onChange={(e) => setPaper(e.target.value)}
+                placeholder="e.g. 16 Mar 2026 Shift 1"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              />
+            </label>
+
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Question Number</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={4}
+                required={exam !== 'other'}
+                value={questionNo}
+                onChange={(e) => setQuestionNo(e.target.value)}
+                placeholder="e.g. 14"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              />
+            </label>
+
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Paper Language</span>
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              >
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिंदी)</option>
+              </select>
+            </label>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>Issue Type</span>
+              <select
+                value={issueType}
+                onChange={(e) => setIssueType(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              >
+                {ISSUE_TYPES.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+              <span>What looks wrong / Expected correction</span>
+              <textarea
+                rows={2}
+                required={exam === 'other'}
+                maxLength={500}
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                placeholder="Share why the current option or translation seems wrong..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              />
+            </label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit" disabled={!!report && sent === report.summary}
+              className="site-button disabled:opacity-60 px-5 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-bold text-white"
             >
-              {EXAM_HUBS.map((hub) => (
-                <option key={hub.id} value={hub.id}>
-                  {hub.name}
-                </option>
-              ))}
-              <option value="daily-quiz">Daily Quiz</option>
-              <option value="other">Other / Site Issue</option>
-            </select>
-          </label>
-
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>Paper / Shift Slug or Title</span>
-            <input
-              type="text"
-              maxLength={250}
-              required={exam !== 'other'}
-              value={paper}
-              onChange={(e) => setPaper(e.target.value)}
-              placeholder="e.g. 16 Mar 2026 Shift 1"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-            />
-          </label>
-
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>Question Number</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              maxLength={4}
-              required={exam !== 'other'}
-              value={questionNo}
-              onChange={(e) => setQuestionNo(e.target.value)}
-              placeholder="e.g. 14"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-            />
-          </label>
-
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>Paper Language</span>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              {sending ? copy.sending : copy.send}
+            </button>
+            <button type="button" onClick={handleSubmit} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold">
+              Prepare Email ({SUPPORT_EMAIL}) &rarr;
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleCopy()}
+              className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
             >
-              <option value="en">English</option>
-              <option value="hi">Hindi (हिंदी)</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>Issue Type</span>
-            <select
-              value={issueType}
-              onChange={(e) => setIssueType(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+              Copy Report Summary
+            </button>
+            <a
+              href={report && report.href.length <= 2000 ? report.href : '#question-report-form'}
+              onClick={handleSubmit}
+              className="inline-flex items-center max-sm:min-h-[44px] text-xs font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
             >
-              {ISSUE_TYPES.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
+              Open mailto link directly
+            </a>
+          </div>
 
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
-            <span>What looks wrong / Expected correction</span>
-            <textarea
-              rows={2}
-              required={exam === 'other'}
-              maxLength={500}
-              value={details}
-              onChange={(e) => setDetails(e.target.value)}
-              placeholder="Share why the current option or translation seems wrong..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-            />
-          </label>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            className="site-button px-5 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-bold text-white"
-          >
-            Prepare Email ({SUPPORT_EMAIL}) &rarr;
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleCopy()}
-            className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
-          >
-            Copy Report Summary
-          </button>
-          <a
-            href={report && report.href.length <= 2000 ? report.href : '#question-report-form'}
-            onClick={handleSubmit}
-            className="inline-flex items-center max-sm:min-h-[44px] text-xs font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
-          >
-            Open mailto link directly
-          </a>
-        </div>
-
+        </fieldset>
         <p role="status" className="text-xs font-medium text-slate-700">{status}</p>
         {report && (
           <label className="block space-y-1 text-xs font-semibold text-slate-700">

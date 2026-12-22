@@ -1,5 +1,11 @@
 # Progress
 
+## Step 32 · Admin panel Phase 7 · Question reports and corrections (local)
+
+- Guest reports can be sent directly from Contact. Email and copy remain available. A private inbox supports status and issue filters, staff notes, dismissal, resolution and reopening. Verified questions can seed a correction in the Question Bank without replacing existing drafts. Linked corrections require a save and independent review. Unmatched reports require manual review.
+- Migration 0010 was applied to disposable local databases. Typecheck, lint, build, Drizzle check and 631 tests in 71 files passed, exit 0. Browser checks verified guest submission, duplicate suppression, malformed and oversized requests, staff roles and an NTPC correction through review, publication and resolution. Six contact, CBT and result browser tests passed, exit 0. Staff authentication was simulated. Removed the temporary database.
+- Parity and visual each exited 0 with three passes and the existing exam-hub skip. Mobile result streak difference remained 1.13% within tolerance. See DEVIATIONS.md and design/diffs/admin/{guest-report-390,report-inbox-390,report-inbox-1440}.png. Hosted migration, Cloudflare rate limiting and deployment are pending. See docs/DEPLOY.md.
+
 ## Step 31 · Admin panel Phase 7 · Typing passages (local)
 
 - Added separate English and Hindi drafts, preview, difficulty, independent review and publication. Restoring a history entry loads a draft. Published rows retain their IDs for existing runs. The widget locks the language and passage during typing. Practice KV uses v4. No migration. See docs/DEPLOY.md.

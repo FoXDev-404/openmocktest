@@ -35,6 +35,25 @@ const questionNumber = z.string().regex(/^[1-9]\d{0,3}$/);
 const validExam = (slug: string) =>
   slug === 'daily-quiz' || slug === 'other' || EXAM_HUBS.some((hub) => hub.id === slug);
 
+export const reportInput = z.strictObject({
+  exam: z.string().max(100).refine(validExam), paper: paperName, questionNo: z.union([questionNumber, z.literal('')]),
+  lang: z.enum(['en', 'hi']), issueType: z.enum(issueTypes),
+  details: z.string().max(500).regex(/^[^\p{Cs}\u0000]*$/u).transform(v => v.trim().replace(/\s+/gu, ' ')),
+  id: z.uuid().optional(), source: sourceId.optional(),
+}).refine(v => v.exam === 'other' ? !!v.details : !!v.paper && !!v.questionNo);
+export type ReportInput = z.infer<typeof reportInput>;
+export const reportStates = ['new', 'reviewing', 'correction', 'resolved', 'dismissed'] as const;
+export const inboxQuery = z.strictObject({
+  state: z.enum(['all', ...reportStates]), page: z.int().min(0).max(100000),
+  issue: z.enum(['all', ...issueTypes]),
+});
+export const reportAction = z.strictObject({
+  id: z.uuid(), revision: z.int().min(0), action: z.enum(['reviewing', 'correction', 'resolved', 'dismissed', 'reopen']),
+  note: z.string().trim().max(500),
+}).refine(v => !['resolved', 'dismissed'].includes(v.action) || !!v.note);
+export type ReportAction = z.infer<typeof reportAction>;
+export const reportPageSize = 10;
+
 export function reportContext(params: Pick<URLSearchParams, 'get'>) {
   const rawExam = params.get('exam') ?? 'rrb-ntpc';
   const rawPaper = params.get('paper') ?? '';
@@ -84,5 +103,5 @@ export function buildQuestionReport(fields: Fields, context: ReturnType<typeof r
   const subject = '[OpenMockTest Correction] ' + examName + (questionNo ? ' Q' + questionNo : '') + ' — ' + issueType;
   const href = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(subject) +
     '&body=' + encodeURIComponent(lines.join('\r\n'));
-  return { summary, href };
+  return { summary, href, input: { exam, paper, questionNo, lang, details, issueType, ...(original ? { id: context.id, source: context.source } : {}) } };
 }
