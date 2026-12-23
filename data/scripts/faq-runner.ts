@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -14,23 +14,21 @@ const args = process.argv.slice(2);
 const local = args.includes('--local');
 const watch = args.includes('--watch');
 
-function run(entry: string, command: string, id: number | string) {
-  if (command === 'deploy') {
-    const check = spawnSync(process.execPath, ['--import', 'tsx', resolve('data/scripts/check-worker.ts')], {
-      stdio: 'inherit', windowsHide: true,
-    });
-    if (check.status !== 0) throw new Error('Worker preflight failed');
-  }
+function run(entry: string, command: 'build' | 'deploy', id: number | string) {
   const env: NodeJS.ProcessEnv = { ...process.env, CATALOG_BUILD_ID: String(id) };
   if (typeof id === 'number') env.FAQ_RELEASE_ID = String(id);
   else delete env.FAQ_RELEASE_ID;
   for (const key of Object.keys(env)) {
-    if (key.startsWith('TEST_') || (command === 'build' && key === 'CLOUDFLARE_API_TOKEN')) {
+    if (key.startsWith('TEST_') || key === 'CLOUDFLARE_API_TOKEN' ||
+        key === 'SUPABASE_SERVICE_ROLE_KEY' || key === 'ADMIN_IMPORT_SECRET') {
       delete env[key];
     }
   }
   return new Promise<void>((done, reject) => {
-    const child = spawn(process.execPath, [resolve('node_modules', entry), command], {
+    const args = command === 'deploy'
+      ? ['--import', 'tsx', resolve('data/scripts/publish-worker.ts')]
+      : [resolve('node_modules', entry), command];
+    const child = spawn(process.execPath, args, {
       env, stdio: 'inherit', windowsHide: true,
     });
     child.once('error', reject);
@@ -130,7 +128,7 @@ async function main() {
     throw new Error('Local rehearsal requires matching disposable loopback database URLs');
   }
   const site = local ? null : new URL(ROUTES.home, z.url().parse(process.env.NEXT_PUBLIC_SITE_URL));
-  if (site && (site.protocol !== 'https:' || !process.env.CLOUDFLARE_API_TOKEN ||
+  if (site && (site.protocol !== 'https:' ||
     !process.env.CLOUDFLARE_ACCOUNT_ID || process.env.TEST_DATABASE_URL)) {
     throw new Error('Use an isolated production runner with HTTPS and Cloudflare credentials');
   }

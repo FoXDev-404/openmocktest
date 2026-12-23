@@ -630,3 +630,13 @@ The command applies missing 0010 and 0011 tables, checks RLS and private table a
 ### Hosted release boundary
 
 This drill does not deploy a Worker, back up R2 or verify hosted recovery. Before rollout, confirm hosted migration history and a recoverable backup, record the current Worker version, and verify the deployment runner and bindings. After deployment verify public HTML markers, login and a guest attempt. If verification fails, pause publishing and return to the last compatible Worker. Preserve new attempts, paper versions and audit rows. FAQ rollback rebuilds just that content with the current source. Treat database recovery as a separate operation requiring reconciliation of writes since the backup.
+
+## Step 41 — Free production Worker and CMS release runner
+
+The production Worker is `openmocktest` at `https://openmocktest.rajpal010304.workers.dev`. Step 41 deployed version `0031cef9-adfa-40ad-b487-29474490cde7` at 100% using the existing Wrangler OAuth login. Cloudflare returned zero account subscriptions. No payment method was entered and this release made no billing, custom-domain or R2 changes.
+
+On Windows, the task `OpenMockTest Free CMS Release Runner` starts `data/scripts/start-release-runner.ps1` at the current user's logon. It launches `data/scripts/release-watch.ts` hidden from the repository root. The launcher avoids a duplicate watcher already running for this checkout. The current watcher stays active while the Windows user session, PC and network remain available; another login starts it again. Logs are written to `%LOCALAPPDATA%\OpenMockTest\Logs\cms-release-runner.log`.
+
+The watcher validates the configured production site, Supabase project, transaction pooler and Cloudflare account. Before it starts the release child, it confirms exactly one verified Google Super Admin and no queued, building or deploying FAQ/catalog releases. The child removes `TEST_*`, `CLOUDFLARE_API_TOKEN`, `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_IMPORT_SECRET`; Wrangler uses the existing per-user OAuth login. Approved FAQ and catalog releases continue through the existing review, publish, build, deploy and public-check workflow. `npm run release:watch:check` performs the same identity and queue checks without starting the watcher.
+
+R2 remains disabled, so new CMS image uploads are unavailable. Existing bundled diagrams and the cover image remain served by the Worker. A guest request to `/admin/` redirects to Google login. The production OAuth handoff was checked, but a signed-in production session has not been exercised.

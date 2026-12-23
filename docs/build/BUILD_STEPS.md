@@ -473,3 +473,21 @@ npm run test && npm run typecheck && npm run lint && npm run build && npm run pa
 ```bash
 npm run test && npm run test:integration && npm run test:e2e && npm run parity && npm run visual && npm run build && npm run cf:build
 ```
+
+---
+
+## STEP 41: Free production deployment and CMS release runner
+**Prereqs:** Steps 38–40. Keep Supabase data and staff memberships intact. Use the existing Cloudflare Workers Free account and `workers.dev` route; do not enable R2 or change billing.
+
+**Build**
+- Deploy the validated Worker artifact to the existing production Worker. Verify it reaches 100% and check the homepage, admin login redirect, guest dashboard redirect, contact page, PYQ detail and attempt routes, robots, sitemap and bundled images.
+- Use the existing Wrangler OAuth session. The CMS release runner uses the configured production Supabase database and Worker identity, and removes test, service-role and import-secret environment variables from the release child process.
+- Install a current-user Windows logon task that starts a hidden local release watcher. Its preflight checks the exact production site, Cloudflare account, production pooler, one verified Super Admin and empty release queues. It then watches for reviewed FAQ and catalog releases and deploys from this PC.
+- Record that the PC and user session need to stay available for automatic releases. Keep CMS image uploads disabled while R2 is unavailable. No schema or UI changes.
+
+**Verify**
+```bash
+npm run release:watch:check && npm run typecheck && npm run lint && npm run test -- tests/unit/release-runner-config.test.ts --maxWorkers=1
+```
+
+Confirm the deployed Worker is at 100%, public smoke routes respond, the Windows logon launcher exits successfully, and the hidden watcher is active. Run the full test suite as a separate check and record any test database failures without widening timeouts or changing test rules.

@@ -1,5 +1,13 @@
 # Progress
 
+## Step 41 · Free production deployment and CMS release runner
+
+- Deployed Worker `0031cef9-adfa-40ad-b487-29474490cde7` at 100% on the existing `workers.dev` route. The Cloudflare account returned zero subscriptions. No billing changes, card entry, custom domain changes or R2 activation. The validated package included the full current catalog and 210 bundled diagrams.
+- Live checks returned 200 for homepage, login page, contact, PYQ detail and attempt routes, robots, sitemap and PNG/WebP images. `/admin/` redirects guests to login and `/dashboard/` redirects guests to login. The Google OAuth handoff targets the production callback and returns to `/admin/`; a signed-in production session was not exercised.
+- Added a read-only production preflight and a current-user Windows logon launcher for the CMS release watcher. The preflight confirmed the exact Worker and database, one verified Super Admin and empty FAQ/catalog queues. The logon task exited 0; the hidden watcher and its release child are active. Logs are under `%LOCALAPPDATA%\OpenMockTest\Logs\cms-release-runner.log`.
+- `release:watch:check`, typecheck, lint and the focused runner unit test passed with exit 0. The full suite exited 1 twice: 19 failures and 628 passes across 78 files. Failures were in 11 integration files against the separate configured test Supabase project, including 5-second timeouts and a cleanup/rollback assertion. The test project ref differs from production. No timeout or test rule was changed.
+- No UI mockup changes or schema migrations. CMS image uploads remain disabled until R2 is available. Signed-in live admin access and full integration-suite verification remain open.
+
 ## Step 40 · Free Worker configuration and deployment checks
 
 - Confirmed the existing workers.dev address is enabled. Kept R2 and CMS file uploads disabled. No billing changes, custom domain changes or deployment. The connector could not read account subscriptions. Confirm the plan before publishing.
@@ -169,7 +177,7 @@
 - Production parity and visual checks each exited 0 (three passed, existing exam-hub skip, maximum visual difference 1.38%). Local Playwright with isolated Auth passed guest redirect, student denial, all four team roles, activity logging and immediate revocation. Screenshots in `design/diffs/admin/` cover desktop/mobile, light/dark. No dedicated mockup.
 - Hosted migration, verified owner assignment, live OAuth verification and deployment pending. Phase 2 covers content drafts and review.
 
-## Current State (19 December 2026 — Worker `17b93699-a6f8-4107-99a3-f4cde6b82a12`)
+## Historical snapshot (19 December 2026; superseded by Steps 38–41)
 
 | Area | Verified live value |
 |---|---|
