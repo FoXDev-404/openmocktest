@@ -1,8 +1,21 @@
 # Production Deployment Guide
 
+## Step 38 — Hosted public schema through 0011
+
+On 23 December 2026 Supabase recorded migration `20261223071630` (`openmocktest_public_admin_0004_through_0011`). The approved scope was public application tables only. No Auth changes, staff assignment, runner start or Worker deployment took place. A managed recovery point including Auth remains unverified.
+
+**Do not replay 0003–0011.** The hosted Drizzle journal still lists 0001 and 0002. The guest receipt schema for 0003 was verified separately. Supabase records 0004 through 0011 together as one migration. Keep automatic Drizzle migration disabled until those histories are reconciled. The Step 36 rollout order and Step 37 snapshot procedure describe the previous baseline. The snapshot command deliberately rejects a 26-table database. Arrange fresh backup coverage for the new schema before further imports or schema changes.
+
+The production change ran as a single atomic block with a short lock timeout. A forced late verification failure on a local restore rolled the entire block back. The normal run then passed locally and on the hosted project. The release preflight and postflight SQL files remain usable for read-only verification.
+
+- 26 public tables with RLS, 11 existing SELECT policies, no grant mismatches and no missing immutability triggers.
+- 1,318 published papers and 1,318 initial versions containing 37,316 question links. No missing snapshots. All 16 original table data digests matched the application backup before and after migration.
+- Database size measured 119,166,643 bytes, including 27,402,240 bytes for paper versions. Recheck actual size before bulk imports.
+- No verified owner, staff memberships or queued jobs. Verify the intended Google account before bootstrap. Keep publishing paused until the owner and release runner are ready. The currently deployed Worker is unchanged.
+
 ## Step 37 — Public data backup and migration preparation
 
-**Keep production on hold.** On 23 December 2026 the 0003 application data was backed up and restored in an isolated local database. The Supabase backup inventory remains unverified. Confirm a current provider recovery point covering Auth and other managed state before rollout. Refresh the application snapshot after any intervening imports or writes.
+On 23 December 2026 the 0003 application data was backed up and restored in an isolated local database. The export covers the pre-migration public tables only.
 
 ### Snapshot procedure for the 0003 baseline
 
@@ -19,7 +32,7 @@ Questions (48.9 MB), links (6.9 MB) and first snapshots (27.3 MB) together avera
 
 ## Step 36 — Release decision on 23 December 2026
 
-**Hold the admin release.** The OpenMockTest database still needs migrations 0004 through 0011. Confirm a recoverable hosted backup before writing. The available Supabase connector did not expose a backup inventory. The local restore in Step 35 covers test data only.
+Historical pre-migration audit. Step 38 supersedes the migration status below. The available Supabase connector did not expose a backup inventory. The local restore in Step 35 covers test data only.
 
 ### Read-only findings
 
@@ -199,7 +212,7 @@ Headless Playwright cannot automate interactive Google OAuth consent screens. `t
 
 ### Database Migrations & Exact RLS / Policy Verification
 
-The following three migrations describe the historical baseline. The repository journal now extends through 0011. Follow the Step 36 rollout order for the existing hosted database. Do not run `drizzle-kit migrate` against the unreconciled journal.
+The following three migrations describe the historical baseline. The repository journal now extends through 0011. See Step 38 for the existing hosted database. Do not run `drizzle-kit migrate` against the unreconciled journal.
 1. `src/db/migrations/0001_init.sql` (15 tables, `private.handle_new_user()` signup trigger, `public.bump_score_bucket()`, `REVOKE ALL` + RLS policies)
 2. `src/db/migrations/0002_ntpc_language_and_precision.sql` (`mock_tests.language`, nullable translations, `numeric(12, 10)` negative marking precision)
 3. `src/db/migrations/0003_guest_grade_receipts.sql` (16th table: `guest_grade_receipts`, RLS enabled, `REVOKE ALL FROM anon, authenticated`, 0 policies, `guest_grade_receipts_age` index; operational notes in §6)

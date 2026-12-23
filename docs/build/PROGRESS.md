@@ -1,5 +1,11 @@
 # Progress
 
+## Step 38 · Production public database migration
+
+- With explicit approval, applied 0004–0011 in one guarded block. Supabase recorded 20261223071630. All 16 original data digests matched the Step 37 export both before and after. Hosted postflight confirmed 26 tables, 11 policies, 1,318 paper versions, 37,316 links and zero missing snapshots. No Auth changes or staff assignments.
+- Local forced-failure rollback and successful migration rehearsal, backup comparison, Drizzle check and 10 focused tests exited 0. Six public HTTP checks returned 200. Removed the temporary local cluster. No UI or Worker changes.
+- See docs/DEPLOY.md for the split migration history. Managed backup coverage remains unverified. The old export supports 0003 only. Verified owner count is zero. Bootstrap and release runner activation remain pending.
+
 ## Step 37 · Public data backup and migration preparation
 
 - Exported all 16 hosted public tables in one read-only transaction on 23 December 2026 at 07:05 UTC. Kept the 14,476,052-byte compressed snapshot and manifest outside Git under the local user's restricted backup directory. All 16 restored table digests matched. A damaged manifest on a separate test copy was rejected and the restore transaction rolled back.
