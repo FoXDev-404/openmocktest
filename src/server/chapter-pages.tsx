@@ -4,15 +4,16 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { CbtPageClient } from '@/components/cbt/CbtPageClient';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { EXAM_HUBS, SITE_NAV } from '@/config/exams';
+import { EXAM_HUBS } from '@/config/exams';
 import {
+  ROUTES,
   chapterPyqPath,
   examHubPath,
   examPyqsPath,
   testPath,
 } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
-import { BRAND_TAGLINE, t } from '@/lib/i18n';
+import { BRAND_TAGLINE } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import { getChapterDirectories, getExam, resolveChapterSlugAlias } from '@/server/catalog';
 
@@ -104,21 +105,18 @@ export async function ChapterDrillPageView({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader tagline={BRAND_TAGLINE}>
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-          {SITE_NAV.map(({ href, label }) => (
-            <Link key={href} href={href} prefetch={false} className="site-header-nav-link">
-              {t('en', label)}
-            </Link>
-          ))}
-        </nav>
-        <Link
-          className="site-header-cta hidden sm:inline-flex items-center px-4 py-2 text-xs font-bold whitespace-nowrap"
-          href={examPyqsPath(examSlug)}
-        >
-          All PYQ Papers →
-        </Link>
-      </SiteHeader>
+      <SiteHeader
+        tagline={BRAND_TAGLINE}
+        activeNavHref={ROUTES.rrbNtpcGraduatePyq}
+        action={
+          <Link
+            className="site-header-cta hidden xl:inline-flex items-center rounded-xl px-3.5 py-1.5 text-xs font-bold whitespace-nowrap"
+            href={examPyqsPath(examSlug)}
+          >
+            All PYQ Papers →
+          </Link>
+        }
+      />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
         <nav aria-label="Breadcrumb" className="text-xs font-semibold text-slate-500">
           <Link href="/" className="hover:text-blue-700">Home</Link>

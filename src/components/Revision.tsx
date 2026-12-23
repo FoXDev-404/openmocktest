@@ -177,7 +177,7 @@ export function Revision() {
   }
 
   return <div className="rev-page" lang={lang}>
-    <ResultHeader hideSignInCta signInHref={ROUTES.login} activeNavHref={ROUTES.revision} lang={lang} onLanguageChange={setLang}/>
+    <ResultHeader signInHref={`${ROUTES.login}?next=${encodeURIComponent(ROUTES.revision)}`} activeNavHref={ROUTES.revision} lang={lang} onLanguageChange={setLang}/>
     <main className="rev-wrap">
       <div className="rev-heading">
         <div><p className="rev-meta"><BookOpenCheck size={17} aria-hidden="true"/> {c.device}</p>

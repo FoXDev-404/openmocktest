@@ -18,7 +18,7 @@ import {
   testPath,
 } from '@/config/routes';
 import { deriveFallbackTestSummary } from '@/lib/result-fallback';
-import { browserClient } from '@/lib/supabase/client';
+import { useAuthUser } from '@/hooks/useAuthUser';
 import {
   loadResultFromStorage,
   loadUnsyncedAttempt,
@@ -84,9 +84,7 @@ export function ResultPageClient({ testSlug, attemptId, layout }: ResultPageClie
   const [unsynced, setUnsynced] = useState<UnsyncedAttempt | null>(null);
   const [lang, setLang] = useState<Lang>('en');
   const [langInitialized, setLangInitialized] = useState(false);
-  const [userName, setUserName] = useState<string | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authLoaded, setAuthLoaded] = useState(false);
+  const { userName, isAuthenticated, authLoaded } = useAuthUser();
   const [partDBusy, setPartDBusy] = useState(false);
 
   useEffect(() => {
@@ -95,38 +93,6 @@ export function ResultPageClient({ testSlug, attemptId, layout }: ResultPageClie
     setLocalResult(local);
     setUnsynced(local && !attemptId && !('attemptId' in local) ? loadUnsyncedAttempt(testSlug) : null);
   }, [testSlug, attemptId]);
-
-  useEffect(() => {
-    let active = true;
-    async function loadUser() {
-      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-        if (active) setAuthLoaded(true);
-        return;
-      }
-      try {
-        const {
-          data: { user },
-        } = await browserClient().auth.getUser();
-        if (!active) return;
-        if (user) {
-          setIsAuthenticated(true);
-          const display =
-            typeof user.user_metadata?.full_name === 'string' && user.user_metadata.full_name.trim()
-              ? user.user_metadata.full_name.trim()
-              : user.email ?? null;
-          setUserName(display);
-        }
-      } catch {
-        // Guest fallback remains active if Supabase auth check fails.
-      } finally {
-        if (active) setAuthLoaded(true);
-      }
-    }
-    void loadUser();
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const paperQuery = useQuery({
     queryKey: ['mock-paper', testSlug],

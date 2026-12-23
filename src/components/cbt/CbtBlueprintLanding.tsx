@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import { SITE_NAV } from '@/config/exams';
 import { ROUTES, examHubPath } from '@/config/routes';
 import {
   buildSectionBreakdownRows,
@@ -253,27 +252,75 @@ export function CbtBlueprintLanding({
       <SiteHeader
         brandHref={ROUTES.home}
         tagline={hi ? 'निःशुल्क • बिना ओटीपी CBT' : 'Zero-OTP Free CBT'}
+        lang={lang}
+        onLanguageChange={(nextLang) => {
+          if (nextLang !== lang) onToggleLang();
+        }}
+        activeNavHref={
+          test.kind.startsWith('pyq') ? ROUTES.rrbNtpcGraduatePyq : ROUTES.mockTests
+        }
+        action={
+          <button
+            type="button"
+            data-launch-cbt
+            onClick={() => onLaunchCbt()}
+            className="site-header-cta hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition"
+          >
+            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
+            <span aria-hidden="true">→</span>
+          </button>
+        }
+        mobileAction={
+          <button
+            type="button"
+            data-launch-cbt
+            onClick={() => onLaunchCbt()}
+            className="site-header-cta flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold transition"
+          >
+            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
+            <span aria-hidden="true">→</span>
+          </button>
+        }
+        mobileSubNav={
+          <>
+            <a href="#blueprint-overview" className="site-header-nav-link is-block">
+              {hi ? 'ब्लूप्रिंट' : 'Blueprint'}
+            </a>
+            <a href="#chapter-breakdown" className="site-header-nav-link is-block">
+              {hi ? 'अनुभाग विवरण' : 'Section Breakdown'}
+            </a>
+            <a href="#instructions" className="site-header-nav-link is-block">
+              {hi ? 'निर्देश' : 'Instructions'}
+            </a>
+            <a href="#faqs" className="site-header-nav-link is-block">
+              {hi ? 'सामान्य प्रश्न' : 'FAQs'}
+            </a>
+          </>
+        }
         below={
           <div className="site-header-panel border-t">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 text-xs text-slate-300 sm:px-6 lg:px-8">
-              <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
-                <Link href={ROUTES.home} prefetch={false} className="hover:text-white transition">
+              <nav
+                aria-label={hi ? 'ब्रेडक्रंब' : 'Breadcrumb'}
+                className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 leading-snug"
+              >
+                <Link href={ROUTES.home} prefetch={false} className="shrink-0 hover:text-white transition">
                   {hi ? 'होम' : 'Home'}
                 </Link>
-                <span className="text-slate-600">›</span>
+                <span className="shrink-0 text-slate-500" aria-hidden="true">›</span>
                 <Link
                   href={examHubPath(test.examSlug, test.slug)}
                   prefetch={false}
-                  className="hover:text-white transition"
+                  className="shrink-0 hover:text-white transition"
                 >
                   {examName}
                 </Link>
-                <span className="text-slate-600">›</span>
-                <span className="font-semibold text-blue-200" aria-current="page">
+                <span className="shrink-0 text-slate-500" aria-hidden="true">›</span>
+                <span className="min-w-0 break-words font-semibold text-blue-200" aria-current="page">
                   {testTitle}
                 </span>
-              </div>
-              <nav className="hidden md:flex items-center gap-3 text-[11px] font-semibold" aria-label={hi ? 'परीक्षा अनुभाग लिंक' : 'Test Page Sections'}>
+              </nav>
+              <nav className="hidden md:flex shrink-0 items-center gap-3 text-[11px] font-semibold" aria-label={hi ? 'परीक्षा अनुभाग लिंक' : 'Test Page Sections'}>
                 <a href="#blueprint-overview" className="text-slate-300 hover:text-white transition">
                   {hi ? 'ब्लूप्रिंट' : 'Blueprint'}
                 </a>
@@ -290,25 +337,7 @@ export function CbtBlueprintLanding({
             </div>
           </div>
         }
-      >
-        <nav className="hidden lg:flex items-center gap-1" aria-label={hi ? 'मुख्य नेविगेशन' : 'Main navigation'}>
-          {SITE_NAV.map(({ href, label }) => (
-            <Link key={href} href={href} prefetch={false} className="site-header-nav-link">
-              {t(lang, label)}
-            </Link>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          data-launch-cbt
-          onClick={() => onLaunchCbt()}
-          className="site-header-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition"
-        >
-          <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
-          <span aria-hidden="true">→</span>
-        </button>
-      </SiteHeader>
+      />
 
       <main id="main-content">
         {/* 2. GLASSMORPHIC HERO & TEST SUMMARY CARD */}
