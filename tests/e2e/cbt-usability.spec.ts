@@ -93,3 +93,72 @@ test('a shift paper shows a localized question chapter in the metadata row', asy
   await page.locator('#cbt-save-next').click();
   await expect(chip).toBeHidden();
 });
+
+test('mobile 390x844 pins Previous and Save & Next inside viewport and opens palette as overlay', async ({ page }) => {
+  const paper = buildAttemptPaperPayload('en');
+  paper.test.kind = 'pyq_shift';
+  paper.test.slug = 'rrb-ntpc-graduate-2026-03-27-shift-3-en';
+  paper.test.setSlug = 'graduate-2026-03-27-shift-3-en';
+  paper.test.titleEn = 'RRB NTPC Graduate CBT-1 | 27 Mar 2026 | Shift 1 | English';
+  const first = paper.questions[0];
+  if (!first) throw new Error('Expected a fixture question');
+  first.topic = { nameEn: 'Letter Analogy', nameHi: 'अक्षर सादृश्यता' };
+  first.textEn =
+    '<p>Which of the following letter-clusters should replace #<br />and % so that the pattern and relationship followed<br />between the letter-cluster pair on the left side of :: is<br />the same as that on the right side of :: ?<br /># : NSO :: SXT : %</p>';
+  first.optionsEn = [
+    '<p># = PUQ , % = QVR</p>',
+    '<p># = PUR , % = QVS</p>',
+    '<p># = PUQ , % = QWS</p>',
+    '<p># = PUQ , % = QVS</p>',
+  ];
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/api/mocks/**/paper/', (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        data:
+          route.request().method() === 'POST'
+            ? {
+                paper,
+                clientAttemptUid:
+                  route.request().postDataJSON().resumeUid ?? crypto.randomUUID(),
+              }
+            : paper,
+      },
+    }),
+  );
+
+  await page.goto('/ssc-gd/mock-test/cbt-1-mock-test-01/');
+  await page.locator('[data-launch-cbt]:visible').first().click();
+  await expect(page.locator('#cbt-q-text')).toBeVisible();
+
+  // Single <br /> inside <p> is reflowed while keeping the break before the analogy line
+  const renderedHtml = await page.locator('#cbt-q-text .question-prose').innerHTML();
+  expect(renderedHtml).toContain('replace # and % so that');
+  expect(renderedHtml).toContain('right side of :: ?<br># : NSO :: SXT : %');
+
+  // Previous and Save & Next fit inside 390x844 without scrolling
+  const prevBox = await page.locator('#cbt-prev').boundingBox();
+  const saveNextBox = await page.locator('#cbt-save-next').boundingBox();
+  expect(prevBox).not.toBeNull();
+  expect(saveNextBox).not.toBeNull();
+  expect(prevBox!.y).toBeGreaterThanOrEqual(0);
+  expect(prevBox!.y + prevBox!.height).toBeLessThanOrEqual(844);
+  expect(saveNextBox!.y).toBeGreaterThanOrEqual(0);
+  expect(saveNextBox!.y + saveNextBox!.height).toBeLessThanOrEqual(844);
+
+  // Mobile palette is hidden initially, opens as an overlay sheet, and closes on question click
+  await expect(page.locator('#cbt-palette')).toBeHidden();
+  await page.getByRole('button', { name: 'Question Palette', exact: true }).click();
+  await expect(page.locator('#cbt-palette')).toBeVisible();
+
+  const asidePosition = await page
+    .locator('#cbt-runner-view > aside')
+    .evaluate((el) => getComputedStyle(el).position);
+  expect(asidePosition).toBe('absolute');
+
+  await page.locator('#cbt-palette button').nth(1).click();
+  await expect(page.locator('#cbt-palette')).toBeHidden();
+  await expect(page.locator('#cbt-q-num')).toHaveText(`Q2 / ${paper.questions.length}`);
+});
