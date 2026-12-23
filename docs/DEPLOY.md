@@ -1,5 +1,15 @@
 # Production Deployment Guide
 
+## Step 40 — Free deployment configuration
+
+Keep the existing Worker at `https://openmocktest.rajpal010304.workers.dev` with `workers_dev` enabled. Do not add billing, paid subscriptions, a new zone, a domain purchase or R2 checkout. The connected account allows Worker checks but does not expose subscription details to this connection. Confirm the Free plan in the dashboard before a live release. The local checks measure package limits and cannot certify runtime CPU, daily requests, database usage or account charges.
+
+1. Keep the website origin in the build environment aligned with wrangler.jsonc and the Supabase redirect allowlist. Preserve the existing Hyperdrive, KV, static asset, image and self-reference bindings. Do not put secrets in wrangler.jsonc.
+2. Keep diagrams under `public/images/`. The current absolute diagram URLs use the Worker origin. Preserve that origin when importing new data. New bundled diagrams require a build and deploy. Leave `CMS_IMAGES` unbound. CMS file uploads stay disabled. The R2 procedures below are historical options outside this configuration.
+3. Run `npm run cf:build` and then `npm run cf:check`. Each manual build uses a fresh catalog cache key. The check validates the canonical origin, build marker, asset build ID, PYQ detail and attempt routes in all four catalogs, and bundled diagram contents. It copies OpenNext's static cache into the asset directory and runs Wrangler in dry-run mode. Neither command publishes the Worker.
+4. Compare the reported shift counts with expected publications. The initial counts were 24 NTPC Graduate, 57 NTPC Undergraduate, 46 SSC CGL and 59 SSC GD. Review [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) before changing the checks. The file budget includes cached pages. Keep Worker traffic within the Free request and CPU limits.
+5. For a separately authorized release use the checked package with `npx opennextjs-cloudflare deploy`, or use `npm run deploy` for a fresh checked build. The supervised FAQ and catalog runner also checks the package before deploying. After release verify the public catalog marker, guest CBT and Google admin login.
+
 ## Step 39 — Initial owner assigned
 
 The hosted project has one verified Google Super Admin and one matching initial staff activity record. Do not repeat bootstrap. Auth credentials and profile roles were unchanged. The current Worker returned 404 for an unauthenticated request to `/admin/`. Verify the signed-in owner's panel and guest login redirect after deploying the admin build.
@@ -284,13 +294,13 @@ order by table_name, grantee, privilege_type;
 
 ## 3. Image Hosting & Dataset Import
 
-### Current Temporary Setup (In-Repo `public/images/` Until R2 Billing Is Enabled)
+### Current setup with bundled diagrams
 
-Cloudflare R2 previously returned API error `10042` (*"Please enable R2 through the Cloudflare Dashboard"*) on the deployment account (re-verify current billing status in Step 5). Until R2 billing is enabled:
+Cloudflare R2 is intentionally disabled for this deployment.
 - **210 diagram assets** are mirrored into `public/images/<folder>/` and served by Worker `ASSETS`: **12 PNGs** for CEN 06/2025 RRB NTPC Graduate, **12 PNGs** for SSC CGL Tier 1 2025 (24 PNGs total), and **186 `.webp` files** for SSC GD Constable 2026 (2.88 MiB; UG has 0).
 - Leave `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` unset to store same-origin `/images/` URLs for bundled diagrams. When it is set, the importer resolves the same keys against that HTTPS origin (confirm the active setting before running imports so DB `image_url` values match hosted assets).
 
-### Target Production Cloudflare R2 Setup (Once Billing Is Enabled)
+### Historical R2 option (excluded from the free deployment)
 
 1. Enable R2 in the Cloudflare Dashboard and create two buckets:
    - `openmocktest-images` (publicly readable question diagrams)
@@ -424,11 +434,10 @@ Deploy sequence:
    # Optional fallback if running without Hyperdrive:
    npx wrangler secret put DATABASE_URL
    ```
-3. Build and deploy:
+3. Prepare and check the bundle. Use the separate release instructions in Step 40 for publication.
    ```bash
    npm run cf:build
-   npx wrangler deploy --dry-run
-   npx wrangler deploy
+   npm run cf:check
    ```
 
 ### Additional Tool & Public API Routes

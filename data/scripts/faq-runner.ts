@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -15,6 +15,12 @@ const local = args.includes('--local');
 const watch = args.includes('--watch');
 
 function run(entry: string, command: string, id: number | string) {
+  if (command === 'deploy') {
+    const check = spawnSync(process.execPath, ['--import', 'tsx', resolve('data/scripts/check-worker.ts')], {
+      stdio: 'inherit', windowsHide: true,
+    });
+    if (check.status !== 0) throw new Error('Worker preflight failed');
+  }
   const env: NodeJS.ProcessEnv = { ...process.env, CATALOG_BUILD_ID: String(id) };
   if (typeof id === 'number') env.FAQ_RELEASE_ID = String(id);
   else delete env.FAQ_RELEASE_ID;

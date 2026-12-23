@@ -2,6 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "openmocktest",
+	"workers_dev": true,
 	"placement": {
 		"region": "aws:ap-south-1"
 	},
@@ -41,8 +42,4 @@
 			"id": "e17fcfd1ce9f47af95c2a257eb9908fb"
 		}
 	]
-	// Add the R2 incremental cache binding once the bucket exists:
-	// "r2_buckets": [
-	//   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "openmocktest-cache" }
-	// ]
 }

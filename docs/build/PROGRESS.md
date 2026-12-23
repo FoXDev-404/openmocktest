@@ -1,5 +1,11 @@
 # Progress
 
+## Step 40 · Free Worker configuration and deployment checks
+
+- Confirmed the existing workers.dev address is enabled. Kept R2 and CMS file uploads disabled. No billing changes, custom domain changes or deployment. The connector could not read account subscriptions. Confirm the plan before publishing.
+- The first build reused a partial rehearsal catalog. Manual Cloudflare builds now use a fresh catalog cache key. Added pre-deploy checks to the manual and supervised paths. The final build generated 1,387 pages and included 186 paired PYQ detail and attempt routes. All 210 diagrams matched. Static cache included, 2,909 files, largest 542,732 bytes. Wrangler reported a 15,287.93 KiB uncompressed upload.
+- Cloudflare build, cf:check with Wrangler dry run, typecheck, lint and 646 tests in 77 files exited 0. No UI changes. See docs/DEPLOY.md for the free configuration and pending live checks.
+
 ## Step 39 · Super Admin setup and permission verification
 
 - Confirmed the requested account matched one verified Google identity and profile. Inserted the first membership and audit record atomically. A separate hosted read confirmed one Super Admin and one matching event. Auth and profile roles were untouched.
