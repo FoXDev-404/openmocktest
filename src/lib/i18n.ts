@@ -170,7 +170,7 @@ export const adminCatalogCopy = {
     groupName: 'Exam group', defaultDurationSec: 'Duration in seconds', defaultMarksCorrect: 'Marks per correct answer',
     defaultMarksWrong: 'Penalty per wrong answer', isActive: 'Active', inactive: 'Inactive', examId: 'Exam',
     code: 'Section', subjectKey: 'Subject', questionCount: 'Questions', topicsEn: 'English syllabus', topicsHi: 'Hindi syllabus',
-    subjects: { reasoning: 'Reasoning', gk: 'General knowledge', maths: 'Mathematics', english: 'English', hindi: 'Hindi' },
+    subjects: { reasoning: 'Reasoning', gk: 'General knowledge', maths: 'Mathematics', english: 'English', hindi: 'Hindi', science: 'General Science' },
     groups: { SSC: 'SSC', Railways: 'Railways', Banking: 'Banking', Police: 'Police' },
     live: 'Published', direct: 'Published without review', shared: 'Chapters are shared by all exams using this subject.',
     notice: 'Publishing updates the catalog and queues a rebuild of static pages.',
@@ -188,7 +188,7 @@ export const adminCatalogCopy = {
     groupName: 'परीक्षा समूह', defaultDurationSec: 'समय सेकंड में', defaultMarksCorrect: 'प्रति सही उत्तर अंक',
     defaultMarksWrong: 'प्रति गलत उत्तर कटौती', isActive: 'सक्रिय', inactive: 'निष्क्रिय', examId: 'परीक्षा',
     code: 'खंड', subjectKey: 'विषय', questionCount: 'प्रश्न', topicsEn: 'अंग्रेज़ी पाठ्यक्रम', topicsHi: 'हिंदी पाठ्यक्रम',
-    subjects: { reasoning: 'तर्कशक्ति', gk: 'सामान्य ज्ञान', maths: 'गणित', english: 'अंग्रेज़ी', hindi: 'हिंदी' },
+    subjects: { reasoning: 'तर्कशक्ति', gk: 'सामान्य ज्ञान', maths: 'गणित', english: 'अंग्रेज़ी', hindi: 'हिंदी', science: 'सामान्य विज्ञान' },
     groups: { SSC: 'एसएससी', Railways: 'रेलवे', Banking: 'बैंकिंग', Police: 'पुलिस' },
     live: 'प्रकाशित', direct: 'बिना समीक्षा के प्रकाशित', shared: 'इस विषय के अध्याय सभी संबंधित परीक्षाओं में साझा हैं।',
     notice: 'प्रकाशन से सूची अपडेट होती है और स्थिर पेज दोबारा बनाने का अनुरोध भेजा जाता है।',
@@ -1639,6 +1639,11 @@ const cbtHindi: typeof cbtEnglish = {
 };
 
 export const cbtCopy: Record<Lang, typeof cbtEnglish> = { en: cbtEnglish, hi: cbtHindi };
+
+export const rrbGroupDSubjectCopy = {
+  en: { science: 'General Science' },
+  hi: { science: 'सामान्य विज्ञान' },
+} as const;
 
 export const practiceTargetCopy = {
   en: {

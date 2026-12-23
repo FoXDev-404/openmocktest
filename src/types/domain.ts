@@ -18,7 +18,7 @@ export type ExamCategory = 'ssc' | 'railways' | 'police' | 'banking';
 
 export type ExamGroup = 'SSC' | 'Railways' | 'Police' | 'Banking';
 
-export type SubjectKey = 'reasoning' | 'gk' | 'maths' | 'english' | 'hindi';
+export type SubjectKey = 'reasoning' | 'gk' | 'maths' | 'english' | 'hindi' | 'science';
 
 export type Category = 'UR' | 'OBC' | 'EWS' | 'SC' | 'ST';
 

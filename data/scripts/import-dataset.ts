@@ -15,6 +15,13 @@ import {
   testAttempts,
 } from '@/db/schema';
 import { adaptNtpcPaper, type AdaptedNtpcPaper } from '@/lib/dataset-adapter';
+import {
+  adaptRrbGroupDPaper,
+  RRB_GROUP_D_DB_EXAM_SLUG,
+  RRB_GROUP_D_SECTION_QUESTION_COUNTS,
+  RRB_GROUP_D_SOURCE_LABEL,
+  type AdaptedGroupDPaper,
+} from '@/lib/rrb-group-d-adapter';
 import { validateDataset } from '@/lib/validators/dataset';
 import type { SubjectKey } from '@/types/domain';
 
@@ -28,6 +35,8 @@ type CliOptions = {
   replaceNtpc: boolean;
   inputPath: string;
 };
+
+type AdaptedImportPaper = AdaptedNtpcPaper | AdaptedGroupDPaper;
 
 function parseArgs(args: string[]): CliOptions {
   const dryRun = args.includes('--dry-run');
@@ -88,7 +97,7 @@ function checkImagePath(root: string, imageKey: string): void {
   }
 }
 
-function validateNtpcReplacement(papers: readonly AdaptedNtpcPaper[], imageCount: number) {
+function validateNtpcReplacement(papers: readonly AdaptedImportPaper[], imageCount: number) {
   const shiftLanguages = new Map<string, Set<string>>();
   for (const { dataset, language } of papers) {
     const slug = dataset.test.slug;
@@ -108,7 +117,7 @@ function validateNtpcReplacement(papers: readonly AdaptedNtpcPaper[], imageCount
   }
 }
 
-function validateCollection(papers: readonly AdaptedNtpcPaper[]): {
+function validateCollection(papers: readonly AdaptedImportPaper[]): {
   questionCount: number;
   imageKeys: Set<string>;
 } {
@@ -140,7 +149,7 @@ function validateCollection(papers: readonly AdaptedNtpcPaper[]): {
 }
 
 async function loadPapers(root: string | null, files: readonly string[], imageBaseUrl?: string) {
-  const papers: AdaptedNtpcPaper[] = [];
+  const papers: AdaptedImportPaper[] = [];
   for (const file of files) {
     let input: unknown;
     try {
@@ -152,10 +161,14 @@ async function loadPapers(root: string | null, files: readonly string[], imageBa
     const sourcePaper = input !== null
       && typeof input === 'object'
       && 'test_slug' in input;
-    let adapted: AdaptedNtpcPaper;
+    let adapted: AdaptedImportPaper;
     if (sourcePaper) {
       if (!root) throw new Error(`${relative(process.cwd(), file)} is a native paper; its dataset root is required to verify image files.`);
-      adapted = adaptNtpcPaper(input, imageBaseUrl);
+      const sourceExam = input !== null && typeof input === 'object' && 'exam_slug' in input
+        && typeof input.exam_slug === 'string' ? input.exam_slug : '';
+      adapted = sourceExam.startsWith('rrb-group-d-')
+        ? adaptRrbGroupDPaper(input, imageBaseUrl)
+        : adaptNtpcPaper(input, imageBaseUrl);
     } else {
       const normalized = validateDataset(input, imageBaseUrl);
       if (!normalized.success) {
@@ -186,10 +199,13 @@ async function loadPapers(root: string | null, files: readonly string[], imageBa
 async function ensureSections(
   tx: Parameters<Parameters<DbClient['transaction']>[0]>[0],
   examId: string,
-  paper: AdaptedNtpcPaper,
+  paper: AdaptedImportPaper,
 ): Promise<Map<string, string>> {
   const ids = new Map<string, string>();
   for (const [sortOrder, section] of paper.dataset.test.sections.entries()) {
+    const questionCount = paper.dataset.exam_slug === RRB_GROUP_D_DB_EXAM_SLUG
+      ? RRB_GROUP_D_SECTION_QUESTION_COUNTS[section.code]
+      : section.count;
     const found = await tx.select({
       id: examSections.id,
       subjectKey: examSections.subjectKey,
@@ -198,11 +214,11 @@ async function ensureSections(
       eq(examSections.code, section.code),
     ));
     if (found.length > 1) {
-      throw new Error(`Multiple existing exam sections use code ${section.code} for RRB NTPC.`);
+      throw new Error(`Multiple existing exam sections use code ${section.code} for ${paper.dataset.exam_slug}.`);
     }
     const [existing] = found;
     if (existing && existing.subjectKey !== section.subject_key) {
-      throw new Error(`Existing RRB NTPC section ${section.code} has subject ${existing.subjectKey}, expected ${section.subject_key}.`);
+      throw new Error(`Existing ${paper.dataset.exam_slug} section ${section.code} has subject ${existing.subjectKey}, expected ${section.subject_key}.`);
     }
     if (existing) {
       ids.set(section.code, existing.id);
@@ -213,7 +229,7 @@ async function ensureSections(
         nameHi: section.name_hi,
         topicsEn: section.topics_en,
         topicsHi: section.topics_hi,
-        questionCount: section.count,
+        questionCount,
         sortOrder,
       }).where(eq(examSections.id, existing.id));
     } else {
@@ -225,7 +241,7 @@ async function ensureSections(
         nameHi: section.name_hi,
         topicsEn: section.topics_en,
         topicsHi: section.topics_hi,
-        questionCount: section.count,
+        questionCount,
         sortOrder,
       }).returning({ id: examSections.id });
       if (!created) throw new Error(`Could not create exam section ${section.code}.`);
@@ -237,20 +253,44 @@ async function ensureSections(
 
 async function importPapers(
   db: ReturnType<typeof createDb>,
-  papers: readonly AdaptedNtpcPaper[],
+  papers: readonly AdaptedImportPaper[],
   publish: boolean,
   replaceNtpc: boolean,
-): Promise<string[]> {
+): Promise<{ retiredSlugs: string[]; publicDataChanged: boolean }> {
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     await protectManagedPapers(tx, papers.map(paper => paper.dataset.test.slug));
-    const [exam] = await tx.select({ id: exams.id })
+    const examSlug = papers[0]?.dataset.exam_slug ?? 'rrb-ntpc';
+    let [exam] = await tx.select({ id: exams.id, isActive: exams.isActive })
       .from(exams)
-      .where(eq(exams.slug, papers[0]?.dataset.exam_slug ?? 'rrb-ntpc'))
+      .where(eq(exams.slug, examSlug))
       .for('update');
-    if (!exam) throw new Error('RRB NTPC exam row is missing; create the catalog entry before importing.');
+    if (!exam && examSlug === RRB_GROUP_D_DB_EXAM_SLUG) {
+      const [order] = await tx.select({ sortOrder: sql<number>`coalesce(max(${exams.sortOrder}), 0)` }).from(exams);
+      const [created] = await tx.insert(exams).values({
+        slug: RRB_GROUP_D_DB_EXAM_SLUG,
+        nameEn: 'RRB Group D',
+        nameHi: 'आरआरबी ग्रुप डी',
+        groupName: 'Railways',
+        defaultDurationSec: 5400,
+        defaultMarksCorrect: '1.00',
+        defaultMarksWrong: '0.33',
+        isActive: false,
+        sortOrder: Number(order?.sortOrder ?? 0) + 1,
+      }).onConflictDoNothing({ target: exams.slug }).returning({ id: exams.id, isActive: exams.isActive });
+      if (created) exam = created;
+      else {
+        const [concurrent] = await tx.select({ id: exams.id, isActive: exams.isActive }).from(exams)
+          .where(eq(exams.slug, examSlug)).for('update');
+        if (concurrent) exam = concurrent;
+      }
+    }
+    if (!exam) throw new Error(`${examSlug} exam row is missing; add its catalog entry before importing.`);
+    const publicDataChanged = exam.isActive;
 
-    const sectionIds = await ensureSections(tx, exam.id, papers[0]!);
+    const firstPaper = papers[0];
+    if (!firstPaper) throw new Error('The import collection is empty.');
+    const sectionIds = await ensureSections(tx, exam.id, firstPaper);
     const allChapters = new Map<string, { subjectKey: SubjectKey; nameEn: string; nameHi: string }>();
     for (const paper of papers) {
       for (const chapter of paper.dataset.chapters) {
@@ -318,7 +358,9 @@ async function importPapers(
         cutoffJson: dataset.test.cutoff ?? null,
         youtubeUrl: dataset.test.youtube_url ?? null,
         chapterLinksJson: dataset.test.chapter_links ?? null,
-        sourceLabel: paper.sourceLabel ?? 'RRB NTPC Graduate CBT-1 (CEN 06/2025)',
+        sourceLabel: paper.sourceLabel ?? (dataset.exam_slug === RRB_GROUP_D_DB_EXAM_SLUG
+          ? RRB_GROUP_D_SOURCE_LABEL
+          : 'RRB NTPC Graduate CBT-1 (CEN 06/2025)'),
       };
       const testUpdate = {
         ...testValues,
@@ -418,7 +460,7 @@ async function importPapers(
 
     if (!replaceNtpc) {
       await tx.execute(sql`select public.capture_paper_versions(true)`);
-      return [];
+      return { retiredSlugs: [], publicDataChanged };
     }
 
     const incomingTests = new Set(papers.map(({ dataset }) => dataset.test.slug));
@@ -448,7 +490,7 @@ async function importPapers(
       await tx.delete(questions).where(inArray(questions.id, retiredQuestionIds));
     }
     await tx.execute(sql`select public.capture_paper_versions(true)`);
-    return retiredTests.map(({ slug }) => slug);
+    return { retiredSlugs: retiredTests.map(({ slug }) => slug), publicDataChanged };
   });
 }
 
@@ -483,13 +525,17 @@ async function main() {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required for a real import.');
   const db = createDb(databaseUrl);
-  let retiredSlugs: string[];
+  let result: { retiredSlugs: string[]; publicDataChanged: boolean };
   try {
-    retiredSlugs = await importPapers(db, papers, options.publish, options.replaceNtpc);
+    result = await importPapers(db, papers, options.publish, options.replaceNtpc);
   } finally {
     await db.$client.end();
   }
   console.info(`Imported ${papers.length} papers transactionally${options.publish ? ' and published them' : ' as drafts'}.`);
+  if (!result.publicDataChanged) {
+    console.info('Inactive exam draft import: no public data changed; cache revalidation skipped.');
+    return;
+  }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const host = new URL(databaseUrl).hostname;
@@ -504,7 +550,7 @@ async function main() {
     return;
   }
   const revalidateUrl = new URL('/api/admin/revalidate/', siteUrl);
-  const slugs = [...papers.map(({ dataset }) => dataset.test.slug), ...retiredSlugs];
+  const slugs = [...papers.map(({ dataset }) => dataset.test.slug), ...result.retiredSlugs];
   const failedSlugs: string[] = [];
   for (let offset = 0; offset < slugs.length; offset += 3) {
     await Promise.all(slugs.slice(offset, offset + 3).map(async (slug) => {

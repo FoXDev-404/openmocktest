@@ -1,5 +1,13 @@
 # Progress
 
+## Step 42 · RRB Group D v16 audited draft import · 23 December 2026
+
+- Audited `RRB-Group-D-v16-FINAL-All-Years-20261223T120640Z-1-001.zip` (SHA-256 `1E8BDC2763F23E74BBB52743CDA45C9F3DE708F071A94A9CA1F64B12AF21E90D`). A private pre-import snapshot of all 26 public tables was verified outside the repository (27,514,255 compressed bytes). Source preflight found 477 papers, 45,660 questions and 2,968 unique referenced WebP assets; all references resolved and destination asset hashes matched. Source counts are retained per paper (33–100); language totals are 158 EN and 319 HI. The archive's outer image-count summary did not match the actual package; the referenced files did.
+- Added the native Group D adapter and bilingual 73-chapter catalog, namespaced Section A science chapters, and added `science` to the shared subject enum and validators. Applied only additive public-schema migration `0012_add-science-subject.sql`; Supabase recorded version `20261223125748`. Auth and existing tables were not changed.
+- Imported the exam inactive with 477 PYQ papers and all 45,660 questions as drafts. Production audit: 45,660 links; 73 referenced chapters; no invalid answer indices, language-shape errors, paper position/count mismatches or wrong-mark mismatches; all 2,968 image URLs use the configured Worker origin. The five answer-bearing tables retain RLS with zero anon/authenticated policies or SELECT grants. Database size after import: 232,453,811 bytes.
+- Bundled all 2,968 WebP assets in the Worker static package. `cf:build` generated 1,387 pages; `cf:check` passed with 6,740 files, 3,178 image assets and maximum file size 542,732 bytes. Worker version `319e84b4-0cf5-40c0-ae9c-b15559b81c0e` is at 100%. A full live HEAD sweep ended with 2,968/2,968 image URLs returning 200 `image/webp` (five transient network failures passed on retry). Live smoke: homepage and Group D hub 200, guest `/admin/` 307 to login, draft paper API 404 without answer fields.
+- Gates: import preflight, `npx drizzle-kit check`, typecheck, lint and focused Group D adapter tests exited 0; parity 3 passed / 1 existing skip; visual 3 passed / 1 existing skip with all measured differences below 2%. Production database postflight and live route smoke exited 0. No CMS publish or activation was performed; content review is still required before papers become public.
+
 ## Step 41 · Free production deployment and CMS release runner
 
 - Deployed Worker `0031cef9-adfa-40ad-b487-29474490cde7` at 100% on the existing `workers.dev` route. The Cloudflare account returned zero subscriptions. No billing changes, card entry, custom domain changes or R2 activation. The validated package included the full current catalog and 210 bundled diagrams.

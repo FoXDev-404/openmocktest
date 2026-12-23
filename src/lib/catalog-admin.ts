@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { catalogEvents, staffRole } from '@/db/schema';
 
-export const subjects = ['reasoning', 'gk', 'maths', 'english', 'hindi'] as const;
+export const subjects = ['reasoning', 'gk', 'maths', 'english', 'hindi', 'science'] as const;
 export const groups = ['SSC', 'Railways', 'Police', 'Banking'] as const;
 export const codes = ['A', 'B', 'C', 'D'] as const;
 export const kinds = ['exam', 'section', 'chapter'] as const;

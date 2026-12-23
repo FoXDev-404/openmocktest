@@ -1,0 +1,1 @@
+ALTER TYPE "public"."subject_key" ADD VALUE 'science';

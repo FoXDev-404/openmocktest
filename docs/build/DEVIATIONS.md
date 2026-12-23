@@ -488,3 +488,8 @@ Final Step 13 verification (`PLAYWRIGHT_PRODUCTION=1`, `npm run parity` 4/4 exit
 
 - No mockup. The bilingual admin section uses the existing site-card, navigation and review buttons. It adds paged search, a two-language editor, saved and live previews, review history and JSON validation. Columns stack on mobile. Screenshots saved as design/diffs/admin/bank-1440.png and bank-390.png.
 - Public paper, result and homepage markup is unchanged.
+
+## Step 42 · RRB Group D data-driven General Science subject
+
+- Added the bilingual General Science subject label for Group D Section A and namespaced its science chapter slugs to avoid collisions with shared General Knowledge chapters. The existing CBT section row and its Tailwind classes remain unchanged; this dataset step adds no page structure, element IDs or visual mockup edits. Existing parity and visual checks pass with the established exam-hub skip.
+- The archive's outer image-count summary did not match its actual files. The import used the individual image references, verified all 2,968 referenced WebP files and their destination hashes, then verified all 2,968 live Worker image URLs.

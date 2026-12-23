@@ -11,7 +11,7 @@ import {
   formatMarkNumber,
   type SectionBreakdownRow,
 } from '@/lib/cbt';
-import { cbtCopy, questionSourceCopy, t } from '@/lib/i18n';
+import { cbtCopy, questionSourceCopy, rrbGroupDSubjectCopy, t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
@@ -55,8 +55,9 @@ function subjectBadgeClass(subjectKey: SectionBreakdownRow['subjectKey']): strin
   return 'bg-blue-100 text-blue-800';
 }
 
-function subjectBadgeLabel(subjectKey: SectionBreakdownRow['subjectKey'], hi: boolean): string {
-  if (!hi) return subjectKey;
+function subjectBadgeLabel(subjectKey: SectionBreakdownRow['subjectKey'], lang: Lang): string {
+  if (subjectKey === 'science') return rrbGroupDSubjectCopy[lang].science;
+  if (lang === 'en') return subjectKey;
   if (subjectKey === 'gk') return 'सामान्य ज्ञान';
   if (subjectKey === 'maths') return 'गणित';
   if (subjectKey === 'reasoning') return 'तर्कशक्ति';
@@ -871,7 +872,7 @@ export function CbtBlueprintLanding({
                             <span
                               className={`mt-1 inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${subjectBadgeClass(row.subjectKey)}`}
                             >
-                              {subjectBadgeLabel(row.subjectKey, hi)}
+                              {subjectBadgeLabel(row.subjectKey, lang)}
                             </span>
                             {isOpen && (
                               <div
@@ -976,7 +977,7 @@ export function CbtBlueprintLanding({
                         <span
                           className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${subjectBadgeClass(row.subjectKey)}`}
                         >
-                          {subjectBadgeLabel(row.subjectKey, hi)}
+                          {subjectBadgeLabel(row.subjectKey, lang)}
                         </span>
                         <h3 className="mt-1 font-display text-sm font-bold text-slate-900">
                           {hi ? `भाग ${row.code}. ${row.name}` : `Part ${row.code}. ${row.name}`}

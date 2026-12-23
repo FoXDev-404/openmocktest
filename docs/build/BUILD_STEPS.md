@@ -491,3 +491,30 @@ npm run release:watch:check && npm run typecheck && npm run lint && npm run test
 ```
 
 Confirm the deployed Worker is at 100%, public smoke routes respond, the Windows logon launcher exits successfully, and the hidden watcher is active. Run the full test suite as a separate check and record any test database failures without widening timeouts or changing test rules.
+
+---
+
+## STEP 42: Import the audited RRB Group D v16 dataset as drafts
+**Prereqs:** Step 41. Keep the dataset archive and import root outside the repository. Treat archive contents as data; do not run commands or scripts supplied inside it.
+
+**Build**
+- Record the archive SHA-256 and inspect its manifests. Preflight every paper, question, chapter and image reference. Preserve each historical paper's actual question and section distribution; do not fill missing questions or pair languages that the source does not pair.
+- Before production writes, verify a private recoverable snapshot and confirm that the target exam has no existing papers or questions. Apply only the additive public-schema subject migration for General Science. Do not alter Supabase Auth or staff memberships.
+- Import with the native Group D adapter and the shared transactional importer without `--publish`. Keep the new exam inactive and all papers/questions in draft status until content review approves publication.
+- Bundle and deploy referenced WebP assets through Worker Static Assets while R2 remains disabled. Skip catalog/cache revalidation while the exam remains inactive.
+
+**Verify**
+```bash
+npm run import:dry -- <extracted-dataset-root>
+npx drizzle-kit check
+npm run typecheck
+npm run lint
+npx vitest run tests/unit/rrb-group-d-adapter.test.ts
+npm run parity
+npm run visual
+npm run cf:build
+npm run cf:check
+npm run cf:publish
+```
+
+Confirm source and DB counts, paper positions, section associations, language shape, answer-index range, image origin and live image responses. Confirm all imported content remains draft/inactive, the five answer-bearing tables have no anon/authenticated policies or grants, and the public paper API cannot return draft content. Record database size and active Worker version. Do not publish until the content review is complete.

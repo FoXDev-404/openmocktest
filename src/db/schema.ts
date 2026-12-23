@@ -23,7 +23,7 @@ import type { AttemptResponses, ChapterSummary, OptionIndex, QuestionLinks } fro
 
 export const examGroup = pgEnum('exam_group', ['SSC', 'Railways', 'Police', 'Banking']);
 export const sectionCode = pgEnum('section_code', ['A', 'B', 'C', 'D']);
-export const subjectKey = pgEnum('subject_key', ['reasoning', 'gk', 'maths', 'english', 'hindi']);
+export const subjectKey = pgEnum('subject_key', ['reasoning', 'gk', 'maths', 'english', 'hindi', 'science']);
 export const mockTestKind = pgEnum('mock_test_kind', [
   'full', 'subject', 'pyq_shift', 'pyq_subject', 'pyq_chapter',
 ]);
