@@ -37,30 +37,92 @@ test('dashboard with isolated Supabase responses', async ({ page, context, baseU
     created_at: '2023-11-16T10:00:00Z',
     role: 'user',
   };
+  const mockAttempts = [80, 67].map((score, i) => ({
+    id: String(i),
+    test_id: 'a',
+    score,
+    accuracy: score,
+    correct: 64,
+    wrong: 8,
+    unattempted: 8,
+    attempt_no: 2 - i,
+    submitted_at: '2026-03-' + (17 - i) + 'T00:00:00Z',
+    delta: i === 0 ? 13 : null,
+    exam_slug: 'ssc-gd',
+    mock_tests: {
+      slug: 'sample',
+      title_en: 'Practice test',
+      title_hi: 'अभ्यास परीक्षा',
+      total_marks: 100,
+      exam_id: 'exam-1',
+      kind: 'full',
+    },
+  }));
   const responses: Record<string, unknown> = {
     '/auth/v1/user': user,
     '/rest/v1/profiles': profile,
-    '/rest/v1/test_attempts': [80, 67].map((score, i) => ({
-      id: String(i),
-      test_id: 'a',
-      score,
-      accuracy: score,
-      correct: 64,
-      wrong: 8,
-      unattempted: 8,
-      submitted_at: '2026-03-' + (17 - i) + 'T00:00:00Z',
-      chapter_summary_json: [{ sectionCode: 'A', attempted: 10, right: 8 }],
-      time_taken_sec: 3000,
-      responses_json: { q1: { t: 45 }, q2: { t: 20 } },
-      mock_tests: {
-        slug: 'sample',
-        title_en: 'Practice test',
-        title_hi: 'अभ्यास परीक्षा',
-        total_marks: 100,
-        exam_id: 'exam-1',
-        kind: 'full',
+    '/rest/v1/rpc/dashboard_summary': {
+      count: 2,
+      accuracy: 74,
+      avgAccuracyRecent10: 73.5,
+      avgAccuracyAll: 73.5,
+      bestAccuracyInt: 80,
+      bestAccuracy: 80,
+      questionsPractised: 20,
+      thisWeek: 0,
+      streak: 0,
+      bestStreak: 2,
+      improvement: 13,
+      targetExamAttempted: 0,
+      subjects: [
+        {
+          code: 'A',
+          nameEn: 'General Awareness',
+          nameHi: 'सामान्य जागरूकता',
+          right: 16,
+          attempted: 20,
+          accuracy: 80,
+        },
+      ],
+      trend: mockAttempts
+        .slice()
+        .reverse()
+        .map((row) => ({
+          id: row.id,
+          accuracy: row.accuracy,
+          titleEn: row.mock_tests.title_en,
+          titleHi: row.mock_tests.title_hi,
+          submittedAt: row.submitted_at,
+        })),
+    },
+    '/rest/v1/rpc/dashboard_attempt_history': {
+      items: mockAttempts,
+      hasNext: false,
+      hasPrev: false,
+    },
+    '/rest/v1/rpc/dashboard_time_analysis': {
+      summary: {
+        totalTimeSec: 6000,
+        avgPerTestSec: 3000,
+        avgPerQuestionSec: 32.5,
+        totalQuestions: 4,
       },
-    })),
+      pace: [
+        { key: 'under30', count: 2 },
+        { key: 'thirtyToSixty', count: 2 },
+        { key: 'sixtyToNinety', count: 0 },
+        { key: 'overNinety', count: 0 },
+      ],
+      perAttempt: mockAttempts.map((row) => ({
+        id: row.id,
+        titleEn: row.mock_tests.title_en,
+        titleHi: row.mock_tests.title_hi,
+        submittedAt: row.submitted_at,
+        timeTakenSec: 3000,
+        questionCount: 2,
+        avgSecPerQuestion: 32.5,
+      })),
+    },
     '/rest/v1/user_bookmarks': [],
     '/rest/v1/user_chapter_stats': [
       {

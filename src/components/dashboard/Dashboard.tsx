@@ -45,7 +45,12 @@ export function Dashboard({ data, layout }: { data: DashboardData; layout?: Layo
                   <h1 className="text-2xl font-extrabold text-slate-900">{c.myTests}</h1>
                   <p className="mt-1 text-slate-600">{c.myTestsIntro}</p>
                 </div>
-                <AttemptsTable attempts={data.attempts} lang={lang} title={null} />
+                <AttemptsTable
+                  attempts={data.attempts}
+                  lang={lang}
+                  title={null}
+                  pagination={data.pagination}
+                />
               </>
             )}
             {data.view === 'bookmarks' && <BookmarksView bookmarks={data.bookmarks} lang={lang} />}

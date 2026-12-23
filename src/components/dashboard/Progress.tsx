@@ -13,6 +13,7 @@ import {
   type TimeAttempt,
   type TimeSummary,
 } from '@/lib/dashboard-progress';
+import type { HistoryPagination } from '@/lib/dashboard-cursor';
 import type { ClientAttempt } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
 import { AttemptsTable } from './AttemptsTable';
@@ -35,7 +36,7 @@ export type ProgressViewData =
       subjects: readonly ProgressSubject[];
       chapters: readonly ProgressChapterRow[];
     }
-  | { tab: 'test-history'; attempts: readonly ClientAttempt[] }
+  | { tab: 'test-history'; attempts: readonly ClientAttempt[]; pagination?: HistoryPagination }
   | {
       tab: 'time-analysis';
       summary: TimeSummary;
@@ -92,7 +93,14 @@ export function Progress({ data, lang }: { data: ProgressViewData; lang: Lang })
       {data.tab === 'subject-wise' && (
         <ProgressSubjects subjects={data.subjects} chapters={data.chapters} lang={lang} />
       )}
-      {data.tab === 'test-history' && <AttemptsTable attempts={data.attempts} lang={lang} title={null} />}
+      {data.tab === 'test-history' && (
+        <AttemptsTable
+          attempts={data.attempts}
+          lang={lang}
+          title={null}
+          pagination={data.pagination}
+        />
+      )}
       {data.tab === 'time-analysis' && (
         <ProgressTimeAnalysis
           summary={data.summary}

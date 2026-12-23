@@ -297,6 +297,12 @@ export const testAttempts = pgTable('test_attempts', {
 }, (table) => [
   unique('test_attempts_user_client_attempt_uid_unique').on(table.userId, table.clientAttemptUid),
   index('test_attempts_user_submitted_at_idx').on(table.userId, table.submittedAt.desc()),
+  index('test_attempts_user_submitted_attempt_id_idx').on(
+    table.userId,
+    table.submittedAt.desc(),
+    table.attemptNo.desc(),
+    table.id,
+  ),
   index('test_attempts_user_test_idx').on(table.userId, table.testId),
 ]);
 
