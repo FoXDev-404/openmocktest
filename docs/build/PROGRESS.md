@@ -1,5 +1,11 @@
 # Progress
 
+## Step 37 · Public data backup and migration preparation
+
+- Exported all 16 hosted public tables in one read-only transaction on 23 December 2026 at 07:05 UTC. Kept the 14,476,052-byte compressed snapshot and manifest outside Git under the local user's restricted backup directory. All 16 restored table digests matched. A damaged manifest on a separate test copy was rejected and the restore transaction rolled back.
+- Local PostgreSQL 18 replayed 0004–0011 with 1,318 published tests, 33,847 questions and 37,316 links. All published tests received snapshots. Paper versions used 27,328,512 bytes. See docs/DEPLOY.md for storage estimates and restore instructions. Removed the temporary cluster and credentials.
+- Snapshot backup and verify, typecheck, lint and 643 tests in 75 files exited 0. The separate empty test database needed a local auth.uid() function before the full suite passed. No UI changes. No hosted writes. A full managed backup including Supabase Auth remains unverified. Obtain recovery evidence and refresh the snapshot before production changes.
+
 ## Step 36 · Admin panel Phase 8 · Production readiness audit
 
 - Release on hold. The hosted database has 16 tables through 0003 and Drizzle records only 0001 and 0002. Verified both hashes and the guest receipt schema. No hosted changes. See docs/DEPLOY.md for backup, migration, owner, Worker and domain checks. R2 remains disabled. All 210 hosted diagram paths matched bundled assets.

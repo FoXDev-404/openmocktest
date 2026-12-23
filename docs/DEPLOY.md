@@ -1,5 +1,22 @@
 # Production Deployment Guide
 
+## Step 37 — Public data backup and migration preparation
+
+**Keep production on hold.** On 23 December 2026 the 0003 application data was backed up and restored in an isolated local database. The Supabase backup inventory remains unverified. Confirm a current provider recovery point covering Auth and other managed state before rollout. Refresh the application snapshot after any intervening imports or writes.
+
+### Snapshot procedure for the 0003 baseline
+
+1. Confirm the target project and run the Step 36 preflight. Use the same revision of migrations 0001–0011 for export and rehearsal. The script expects the original 16 public tables and rejects a changed table set. It uses the project URL and transaction pooler from the local environment.
+2. Choose a new absolute directory inside private, access-controlled storage outside the checkout. Run `npm run release:snapshot -- backup "$snapshot"`. The command streams PostgreSQL COPY text from one read-only repeatable-read transaction, compresses one file per table and writes the SHA-256 manifest last. An incomplete directory is unusable. Never commit or share the files. They contain profile data and answer keys. Compression provides no encryption.
+3. Use a dedicated password-protected PostgreSQL instance on 127.0.0.1 with roles anon, authenticated and service_role. Create a new empty database named with the `omt_rehearsal_` prefix. Set both database URLs in an isolated shell to its direct loopback URL with explicit port, as required by the rehearsal guard. Run `npm run release:snapshot -- verify "$snapshot"` from the repository root. The local operator must be able to create schemas and triggers.
+4. Verification creates local Auth foreign-key records from profile IDs, restores 0001–0003 tables, compares every table digest, then applies 0004–0011 and runs both SQL checks. Failure rolls back the transaction. Success retains the disposable copy for inspection. Stop and remove the isolated cluster and its temporary credentials after use. Never point an app or runner at this copy. Auth credentials, OAuth identities, sessions, provider configuration, migration journals and image files are outside this export.
+
+### Dataset capacity
+
+The local PostgreSQL 18 rehearsal restored 33,847 questions and 37,316 links across 1,318 published papers. Migration 0007 took 3.1 seconds locally. The database grew from 66.1 MB to 93.9 MB. Paper versions alone occupied 27.3 MB. Hosted PostgreSQL 17 timing and storage can differ. Using the previous hosted size of 91.4 MB plus local migration growth gives a rough 119 MB starting estimate after rollout.
+
+Questions (48.9 MB), links (6.9 MB) and first snapshots (27.3 MB) together averaged about 25 MB per 10,000 unique questions at this mix. Average compressed snapshot payloads were 14,700 bytes for RRB NTPC including drills, 33,580 for SSC GD and 56,524 for SSC CGL. Reuse, bilingual passages and question lengths change these figures. Each new revision retains earlier versions. Before a large batch, measure a representative staging import and snapshot, include room for attempts and future corrections, and compare actual database size with the 500 MB project budget. Track egress separately.
+
 ## Step 36 — Release decision on 23 December 2026
 
 **Hold the admin release.** The OpenMockTest database still needs migrations 0004 through 0011. Confirm a recoverable hosted backup before writing. The available Supabase connector did not expose a backup inventory. The local restore in Step 35 covers test data only.
