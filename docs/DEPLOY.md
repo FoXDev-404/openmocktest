@@ -1,5 +1,24 @@
 # Production Deployment Guide
 
+## Step 36 — Release decision on 23 December 2026
+
+**Hold the admin release.** The OpenMockTest database still needs migrations 0004 through 0011. Confirm a recoverable hosted backup before writing. The available Supabase connector did not expose a backup inventory. The local restore in Step 35 covers test data only.
+
+### Read-only findings
+
+- The production Drizzle journal contains entries 1 and 2. Both hashes matched the repository. The separate Supabase migration list was empty. The guest receipt table already matches 0003, including the primary and foreign keys, receipt timestamp default, age index, RLS and client restrictions. Replaying 0003 would try to create an existing table.
+- The database used 91,412,147 bytes. All 16 existing public tables had RLS enabled. The 11 SELECT policies matched the matrix below. No unexpected client grants were found. All 1,318 published tests had at least one published question joined to a section, satisfying the empty-paper check in 0007. Snapshot storage and migration runtime at this scale remain unmeasured.
+- Worker `openmocktest` was serving version `17b93699-a6f8-4107-99a3-f4cde6b82a12` at 100 percent. Recheck the version immediately before deployment. Hyperdrive and PUBLIC_PAPERS identifiers and the site origin matched wrangler.jsonc. Supabase and import secret bindings were present. Values were not inspected.
+- The configured origin and homepage canonical were `https://openmocktest.rajpal010304.workers.dev`. No Workers custom domain was listed for this service. Confirm the intended origin and OAuth redirects before switching domains. The homepage, login, robots, sitemap and one PNG and WebP each returned HTTP 200.
+- Cloudflare reported R2 disabled (10042). All 210 distinct diagram URLs used the Worker origin and matched files in public/images. Keep these assets in the build. R2 uploads remain unavailable.
+
+### Rollout order
+
+1. Pause imports, publishing and the runner. Record the current Worker version, backup identifier, recovery time and source counts. Restore to isolated staging first. Run [release-preflight.sql](../data/scripts/release-preflight.sql) with an operator role on the target and staging. Compare the Drizzle journal separately with `select id, hash, created_at from drizzle.__drizzle_migrations order by id`. Stop on unexpected schema drift, grant mismatches, disabled RLS, extra policies or empty papers.
+2. Use the verified manual baseline through 0003. Apply only the reviewed 0004–0011 SQL files in numeric order, each in a transaction. Check storage, time and snapshot coverage after 0007 before continuing. If the 500 MB budget cannot accommodate the snapshots and growth, stop. Record files and hashes in the release log. Manual SQL does not update the Drizzle journal. Keep automatic migration disabled until the histories are reconciled.
+3. Rerun preflight. Expect 26 tables, 11 SELECT policies with the same predicates, all schema flags except the optional journal true, and no missing or unlisted tables. Run [release-postflight.sql](../data/scripts/release-postflight.sql). Require zero missing snapshots, no missing guards and no client access to the snapshot function. Compare legacy attempts to the pre-migration count before allowing new writes. Bootstrap the verified owner as described below. Confirm at least one verified owner and review every outstanding FAQ and catalog job before starting the runner.
+4. Verify the staging Worker build, bindings, rate limits, Google sign-in, guest grading, admin access and a supervised publish and rollback. Repeat the approved procedure on production only after staging and backup checks pass. Do not promote the local test build. Follow the Step 35 recovery procedure if verification fails.
+
 Deployment and operations reference for **OpenMockTest.com** on **Next.js 15 + OpenNext (`@opennextjs/cloudflare`) + Cloudflare Workers + Supabase Postgres/Auth**.
 
 ---
@@ -163,7 +182,7 @@ Headless Playwright cannot automate interactive Google OAuth consent screens. `t
 
 ### Database Migrations & Exact RLS / Policy Verification
 
-Apply the schema migrations in order using `DATABASE_URL` (`npx drizzle-kit migrate` reads `src/db/migrations/meta/_journal.json`, which registers all three entries, or run them in the Supabase SQL Editor). Verify live migration status read-only before rollout (Step 2). *(Production note, 19 Dec 2026: `drizzle.__drizzle_migrations` records only rows `1` and `2`, although `0003` [`guest_grade_receipts`] IS live — applied manually earlier. Never blindly run `drizzle-kit migrate` against production.)*
+The following three migrations describe the historical baseline. The repository journal now extends through 0011. Follow the Step 36 rollout order for the existing hosted database. Do not run `drizzle-kit migrate` against the unreconciled journal.
 1. `src/db/migrations/0001_init.sql` (15 tables, `private.handle_new_user()` signup trigger, `public.bump_score_bucket()`, `REVOKE ALL` + RLS policies)
 2. `src/db/migrations/0002_ntpc_language_and_precision.sql` (`mock_tests.language`, nullable translations, `numeric(12, 10)` negative marking precision)
 3. `src/db/migrations/0003_guest_grade_receipts.sql` (16th table: `guest_grade_receipts`, RLS enabled, `REVOKE ALL FROM anon, authenticated`, 0 policies, `guest_grade_receipts_age` index; operational notes in §6)

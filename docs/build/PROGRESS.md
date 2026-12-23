@@ -1,5 +1,10 @@
 # Progress
 
+## Step 36 · Admin panel Phase 8 · Production readiness audit
+
+- Release on hold. The hosted database has 16 tables through 0003 and Drizzle records only 0001 and 0002. Verified both hashes and the guest receipt schema. No hosted changes. See docs/DEPLOY.md for backup, migration, owner, Worker and domain checks. R2 remains disabled. All 210 hosted diagram paths matched bundled assets.
+- Hosted read-only preflight found no empty papers among 1,318 published tests. Both SQL scripts passed on a disposable clone through 0011 with 26 tables and 49 published tests, exit 0. Drizzle check and 10 focused tests exited 0. Six public Worker GET checks returned 200. No UI changes. Hosted restore, full-scale migration timing, staging deployment and real OAuth remain unverified.
+
 ## Step 35 · Admin panel Phase 8 · Backup, restore and release rehearsal (local)
 
 - Restored a stopped PostgreSQL 18 test cluster to a separate loopback port. All 2,369 file hashes matched before startup. Applied 0010 and 0011 to the disposable database clone. The recovered build retried as FAQ release 2, rollback release 3 restored the original FAQ, and the catalog build verified 14 publications. The original and rehearsal databases each had 49 published papers, 67 versions and 4,803 questions.
