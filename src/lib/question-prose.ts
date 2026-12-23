@@ -14,7 +14,7 @@ const HINDI_MONTHS = [
 ] as const;
 
 const STRUCTURED_LINE_START =
-  /^(?:<(?:p|\/p|ul|ol|li|table|pre|div|br)\b|\([A-D0-9IVXivx]+\)|[IVX]{1,4}[.)]\s|[1-9]\d*[.)]\s|[a-d]\)\s|[•\-*]\s|(?:Statements?|Conclusions?|Assertion|Reason|Note|Instructions?|Directions?|Option|Step|कथन|निष्कर्ष|नोट|निर्देश)\s*[:\-–=]|=)/i;
+  /^(?:<(?:p|\/p|ul|ol|li|table|pre|div|br)\b|\([A-D0-9IVXivx]+\)|[IVX]{1,4}[.)]\s|[1-9]\d*[.)]\s|[a-d]\)\s|[•\-*]\s|(?:Statements?|Conclusions?|Assertion|Reason|Note|Instructions?|Directions?|Option|Step|कथन|निष्कर्ष|नोट|निर्देश)\s*[:\-–=]|=|[^\s<]+\s*:\s*[^\s<]+\s*::)/i;
 
 const SENTENCE_OR_LIST_END = /[.?!:।=;]$/;
 
@@ -219,6 +219,12 @@ export function reflowQuestionProse(html: string): string {
   const cleaned = cleanQuestionTypography(html);
   if (/<(?:table|pre|ol|ul|li)\b/i.test(cleaned)) return cleaned;
   const dehyphenated = unwrapHyphenLineBreaks(cleaned);
-  if (/<p\b/i.test(dehyphenated)) return dehyphenated;
+  if (/<p\b/i.test(dehyphenated)) {
+    return dehyphenated.replace(
+      /(<p\b[^>]*>)([\s\S]*?)(<\/p>)/gi,
+      (_match, open: string, inner: string, close: string) =>
+        `${open}${joinSingleLineBreaks(inner)}${close}`,
+    );
+  }
   return joinSingleLineBreaks(dehyphenated);
 }

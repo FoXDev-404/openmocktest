@@ -74,8 +74,10 @@ describe('NTPC dataset adapter', () => {
     const validated = validateDataset(adaptNtpcPaper(source).dataset);
     expect(validated.success).toBe(true);
     const q = validated.data?.questions[0];
-    expect(reflowQuestionProse(q?.text.en ?? '')).toBe('<p>Compare T&lt;M and A&gt;B<br />then choose one.</p>');
-    expect(reflowQuestionProse(q?.options.en?.[0] ?? '')).toBe('<p>Answer one<br />or answer two</p>');
+    expect(q?.text.en).toBe('<p>Compare T&lt;M and A&gt;B<br />then choose one.</p>');
+    expect(q?.options.en?.[0]).toBe('<p>Answer one<br />or answer two</p>');
+    expect(reflowQuestionProse(q?.text.en ?? '')).toBe('<p>Compare T&lt;M and A&gt;B then choose one.</p>');
+    expect(reflowQuestionProse(q?.options.en?.[0] ?? '')).toBe('<p>Answer one or answer two</p>');
     expect(q?.explanation?.en).toContain('Incorrect: &lt;img src=x onerror=alert(1)&gt;');
   });
 

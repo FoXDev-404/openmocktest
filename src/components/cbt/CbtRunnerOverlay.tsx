@@ -182,6 +182,18 @@ export function CbtRunnerOverlay({
   }, []);
 
   useEffect(() => {
+    if (!isOpen || !paletteOpen || confirmation !== null) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setPaletteOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, paletteOpen, confirmation]);
+
+  useEffect(() => {
     return () => {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -484,13 +496,17 @@ export function CbtRunnerOverlay({
           {timerAnnouncement}
         </span>
 
-        <div className="cbt-toolbar grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 site-on-navy px-3 py-2 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-4">
+        <div className="cbt-toolbar grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 site-on-navy px-3 py-1.5 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-3 lg:px-4 lg:py-2">
           <div className="max-[359px]:col-span-2"><BrandLockup size="compact" /></div>
-          <div id="cbt-live-title" className="min-w-0 break-words font-display text-xs font-bold leading-snug max-[359px]:col-span-2 sm:text-sm">
+          <div
+            id="cbt-live-title"
+            title={paper.test.kind === 'pyq_shift' ? testTitle : `${examName} — ${testTitle}`}
+            className="min-w-0 truncate font-display text-xs font-bold leading-snug max-[359px]:col-span-2 sm:text-sm lg:whitespace-normal lg:break-words"
+          >
             {paper.test.kind === 'pyq_shift' ? testTitle : `${examName} — ${testTitle}`}
           </div>
 
-          <div id="cbt-header-controls" className="col-span-2 flex flex-wrap items-center gap-1.5 max-[359px]:grid max-[359px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] max-[359px]:gap-1 sm:gap-2 lg:col-span-1">
+          <div id="cbt-header-controls" className="col-span-2 flex flex-wrap items-center justify-between gap-1.5 max-[359px]:grid max-[359px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] max-[359px]:gap-1 sm:gap-2 lg:col-span-1 lg:justify-end">
             <button
               id="cbt-lang-btn"
               type="button"
@@ -546,12 +562,12 @@ export function CbtRunnerOverlay({
         <div
           id="cbt-runner-view"
           ref={runnerScrollRef}
-          className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-hidden"
+          className="relative flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain lg:flex-row"
         >
           {/* Left: Subject Tabs + Question Area */}
-          <div className="flex min-w-0 shrink-0 flex-col bg-white lg:flex-1 lg:overflow-hidden lg:border-r lg:border-slate-200">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white lg:border-r lg:border-slate-200">
             {/* Subject Tabs */}
-            <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 sm:hidden">
+            <div className="shrink-0 border-b border-slate-200 bg-slate-50 px-3 py-1.5 sm:hidden">
               <select
                 aria-label={copy.section}
                 className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[var(--site-navy)]"
@@ -566,7 +582,7 @@ export function CbtRunnerOverlay({
                 ))}
               </select>
             </div>
-            <div className="hidden flex-wrap items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5 sm:flex">
+            <div className="hidden shrink-0 flex-wrap items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2 sm:flex">
               {sectionTabs.map(({ section, firstIndex, label }) => {
                 const active = currentQuestion?.sectionCode === section.code;
                 return (
@@ -588,8 +604,8 @@ export function CbtRunnerOverlay({
             </div>
 
             {/* Question Metadata Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-slate-100 px-3 py-1.5 text-xs sm:px-5 sm:py-2.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span
                   id="cbt-q-num"
                   className="rounded-md bg-blue-50 px-2 py-0.5 font-bold text-blue-700 tabular"
@@ -631,13 +647,12 @@ export function CbtRunnerOverlay({
               </div>
               <button
                 type="button"
-                className="min-h-[44px] rounded-lg border border-slate-300 px-2 font-bold text-blue-800 lg:hidden"
+                className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 font-bold text-blue-800 lg:hidden"
                 aria-controls="cbt-mobile-palette-content"
                 aria-expanded={paletteOpen}
                 onClick={() => {
                   setPaletteOpen(true);
                   requestAnimationFrame(() => {
-                    paletteToggleRef.current?.scrollIntoView({ block: 'start' });
                     paletteToggleRef.current?.focus({ preventScroll: true });
                   });
                 }}
@@ -647,7 +662,7 @@ export function CbtRunnerOverlay({
             </div>
 
             {/* Question Body */}
-            <div ref={questionScrollRef} className="flex-1 overflow-y-auto break-words px-4 py-4 thin-scroll sm:px-5">
+            <div ref={questionScrollRef} className="min-h-0 flex-1 overflow-y-auto break-words px-3.5 py-3 thin-scroll sm:px-5 sm:py-4">
               <div
                 id="cbt-q-subtopic"
                 hidden={!passageHtml}
@@ -660,7 +675,7 @@ export function CbtRunnerOverlay({
                 id="cbt-q-text"
                 ref={questionHeadingRef}
                 tabIndex={-1}
-                className="text-base font-semibold leading-relaxed text-slate-900 outline-none rounded-sm"
+                className="text-[15px] font-semibold leading-snug text-slate-900 outline-none rounded-sm sm:text-base sm:leading-relaxed"
               >
                 <QuestionSource lang={lang} provenance={currentQuestion?.provenance} />
                 <RichText html={questionHtml} questionProse />
@@ -681,7 +696,7 @@ export function CbtRunnerOverlay({
                 id="cbt-options"
                 role="radiogroup"
                 aria-label={`${copy.options} · ${copy.question} ${safeIndex + 1}`}
-                className="mt-5 space-y-2.5 max-w-2xl"
+                className="mt-3.5 space-y-2 max-w-2xl sm:mt-5 sm:space-y-2.5"
               >
                 {optionsHtml.map((optHtml, idx) => {
                   const optionIndex = idx as OptionIndex;
@@ -697,7 +712,7 @@ export function CbtRunnerOverlay({
                         currentQuestion && onSelectOption(currentQuestion.id, optionIndex)
                       }
                       onKeyDown={(event) => handleOptionKeyDown(event, idx)}
-                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition ${
+                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs sm:px-4 sm:py-3 sm:text-sm font-medium transition ${
                         selected
                           ? 'border-[var(--site-navy)] bg-blue-50/80 text-[var(--site-navy)] font-semibold'
                           : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -720,13 +735,13 @@ export function CbtRunnerOverlay({
             </div>
 
             {/* Bottom Action Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3">
-              <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 flex-col gap-2 border-t border-slate-200 bg-slate-50 px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5 sm:py-3">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 <button
                   id="cbt-mark-next"
                   type="button"
                   onClick={handleMarkAndNext}
-                  className="min-h-[44px] rounded-xl border border-violet-300 bg-violet-50 px-3.5 py-2 text-xs font-bold text-violet-800 hover:bg-violet-100"
+                  className="min-h-[44px] min-w-0 rounded-xl border border-violet-300 bg-violet-50 px-2.5 py-1.5 text-xs font-bold leading-tight text-violet-800 hover:bg-violet-100 sm:px-3.5 sm:py-2"
                 >
                   {copy.reviewNext}
                 </button>
@@ -734,18 +749,18 @@ export function CbtRunnerOverlay({
                   id="cbt-clear"
                   type="button"
                   onClick={() => currentQuestion && onClearResponse(currentQuestion.id)}
-                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  className="min-h-[44px] min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold leading-tight text-slate-700 hover:bg-slate-100 sm:px-3.5 sm:py-2"
                 >
                   {copy.clear}
                 </button>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2 sm:flex-wrap">
                 <button
                   id="cbt-prev"
                   type="button"
                   disabled={safeIndex <= 0}
                   onClick={handlePrev}
-                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                  className="min-h-[44px] shrink-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40"
                 >
                   ← {copy.previous}
                 </button>
@@ -753,7 +768,7 @@ export function CbtRunnerOverlay({
                   id="cbt-save-next"
                   type="button"
                   onClick={handleSaveAndNext}
-                  className="min-h-[44px] site-button px-5 py-2 text-xs font-bold transition"
+                  className="min-h-[44px] flex-1 site-button px-4 py-2 text-xs font-bold transition sm:flex-none sm:px-5"
                 >
                   {safeIndex < totalQuestions - 1 ? `${copy.saveNext} →` : copy.saveSubmit}
                 </button>
@@ -762,19 +777,24 @@ export function CbtRunnerOverlay({
           </div>
 
           {/* Right: Candidate & 5-State Question Palette */}
-          <aside className="w-full shrink-0 lg:w-80 flex flex-col justify-between bg-slate-50 p-4 lg:overflow-y-auto border-t lg:border-t-0 border-slate-200 thin-scroll">
+          <aside
+            className={`${
+              paletteOpen ? 'absolute inset-0 z-30 flex' : 'hidden'
+            } w-full flex-col justify-between overflow-y-auto bg-slate-50 p-4 thin-scroll lg:static lg:inset-auto lg:z-auto lg:flex lg:w-80 lg:shrink-0`}
+          >
             <button
               id="cbt-palette-toggle"
               ref={paletteToggleRef}
               type="button"
-              className="site-button-secondary mb-2 w-full px-3 text-sm font-bold lg:hidden"
+              className="site-button-secondary mb-2 flex w-full items-center justify-between px-3 text-sm font-bold lg:hidden"
               aria-controls="cbt-mobile-palette-content"
               aria-expanded={paletteOpen}
               onClick={() => setPaletteOpen((open) => !open)}
             >
-              {copy.palette} · {counts.totalAnswered}/{totalQuestions}
+              <span>{copy.palette} · {counts.totalAnswered}/{totalQuestions}</span>
+              <span aria-hidden="true">✕</span>
             </button>
-            <div id="cbt-mobile-palette-content" className={paletteOpen ? 'lg:flex lg:flex-col lg:justify-between lg:flex-1' : 'hidden lg:flex lg:flex-col lg:justify-between lg:flex-1'}>
+            <div id="cbt-mobile-palette-content" className={paletteOpen ? 'flex flex-1 flex-col justify-between' : 'hidden lg:flex lg:flex-col lg:justify-between lg:flex-1'}>
             <div>
               {/* Candidate Strip */}
               <div className="flex items-center gap-3 site-card p-3">
@@ -862,7 +882,10 @@ export function CbtRunnerOverlay({
                     <button
                       key={question.id}
                       type="button"
-                      onClick={() => onGoToQuestion(idx, question.id)}
+                      onClick={() => {
+                        onGoToQuestion(idx, question.id);
+                        setPaletteOpen(false);
+                      }}
                       aria-label={`${copy.question} ${idx + 1}, ${copy[status].toLowerCase()}`}
                       aria-current={idx === safeIndex ? 'step' : undefined}
                       className={paletteButtonClass(status, idx === safeIndex)}
