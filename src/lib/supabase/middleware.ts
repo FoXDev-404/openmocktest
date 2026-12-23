@@ -2,6 +2,7 @@ import { createServerClient, type SetAllCookies } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { ROUTES } from '@/config/routes';
 import { publicAuthConfig } from './config';
+import { getVerifiedClaimsUser } from './jwks';
 
 export async function updateSession(request: NextRequest) {
   const { url, key } = publicAuthConfig();
@@ -20,7 +21,7 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getVerifiedClaimsUser(supabase, { url, key });
   const { pathname, search } = request.nextUrl;
   const protectedPage = [ROUTES.dashboard, ROUTES.admin].some(
     path => pathname === path.slice(0, -1) || pathname.startsWith(path),

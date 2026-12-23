@@ -5,7 +5,7 @@ import { fail, ok, parseBody, PRIVATE_NO_STORE_HEADERS } from '@/server/http';
 import { profilePatchSchema, updateProfileFields } from '@/server/user-data';
 
 export async function DELETE(request: Request) {
-  const auth = await requireUser();
+  const auth = await requireUser({ live: true });
   if (!auth.ok) return auth.response;
   const headers = PRIVATE_NO_STORE_HEADERS;
   if (request.headers.get('origin') !== new URL(request.url).origin) {

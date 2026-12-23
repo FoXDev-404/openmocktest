@@ -455,6 +455,7 @@ describe('Step 6 API route handlers', () => {
       expect((await remove({ confirm: true })).status).toBe(502);
       expect(signOut).not.toHaveBeenCalled();
       expect((await remove({ confirm: true })).status).toBe(200);
+      expect(mocks.requireUser).toHaveBeenCalledWith({ live: true });
       expect(mocks.deleteUser).toHaveBeenCalledWith('self');
       expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
     });

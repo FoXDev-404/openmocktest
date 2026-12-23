@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-const { redirectSpy, getUserSpy } = vi.hoisted(() => ({
+const { redirectSpy, getClaimsSpy, getUserSpy } = vi.hoisted(() => ({
   redirectSpy: vi.fn((target: string): never => {
     throw new Error(`NEXT_REDIRECT:${target}`);
   }),
+  getClaimsSpy: vi.fn(),
   getUserSpy: vi.fn(),
 }));
 
@@ -15,7 +16,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('@/lib/supabase/server', () => ({
-  serverClient: async () => ({ auth: { getUser: getUserSpy } }),
+  serverClient: async () => ({ auth: { getClaims: getClaimsSpy, getUser: getUserSpy } }),
 }));
 
 import LoginPage from '../../src/app/login/page';
@@ -37,7 +38,9 @@ async function requestLogin(searchParams: Params) {
 }
 
 function session(user: { id: string } | null) {
-  getUserSpy.mockResolvedValue({ data: { user }, error: null });
+  getClaimsSpy.mockResolvedValue(
+    user ? { data: { claims: { sub: user.id } }, error: null } : { data: null, error: null },
+  );
 }
 
 describe('login page wiring', () => {
@@ -84,9 +87,10 @@ describe('login page wiring', () => {
   });
 
   it('still renders the form when the session lookup throws', async () => {
-    getUserSpy.mockRejectedValue(new Error('auth unavailable'));
+    getClaimsSpy.mockRejectedValueOnce(new Error('auth unavailable'));
     const result = await requestLogin({ next: '/dashboard/' });
     expect(result.redirectTo).toBeNull();
     expect(result.formProps?.next).toBe('/dashboard/');
+    expect(getUserSpy).not.toHaveBeenCalled();
   });
 });
