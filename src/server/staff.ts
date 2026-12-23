@@ -1,15 +1,13 @@
 import 'server-only';
-import { and, count, desc, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, count, desc, eq, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { authUsers } from 'drizzle-orm/supabase';
 import { exams, mockTests, profiles, staffActivity, staffMembers } from '@/db/schema';
 import type { ChangeStatus, StaffChange } from '@/lib/staff';
 import { withDb } from './http';
 
-export const verifiedGoogle = and(
-  isNotNull(authUsers.emailConfirmedAt),
-  sql`auth.users.raw_app_meta_data ->> 'provider' = 'google'`,
-);
+import { verifiedGoogle } from '@/db/verified-google';
+export { verifiedGoogle };
 
 export async function loadStaffPage(userId: string) {
   return withDb(async db => {

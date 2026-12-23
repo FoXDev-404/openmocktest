@@ -1,5 +1,11 @@
 # Progress
 
+## Step 35 · Admin panel Phase 8 · Backup, restore and release rehearsal (local)
+
+- Restored a stopped PostgreSQL 18 test cluster to a separate loopback port. All 2,369 file hashes matched before startup. Applied 0010 and 0011 to the disposable database clone. The recovered build retried as FAQ release 2, rollback release 3 restored the original FAQ, and the catalog build verified 14 publications. The original and rehearsal databases each had 49 published papers, 67 versions and 4,803 questions.
+- `npm run release:rehearse -- --recover-building` exited 0 across three production builds. Typecheck, lint, Drizzle check and 643 tests in 75 files passed, exit 0. After session resume two browser checks failed with the restored database offline. Restarting it and rerunning the unchanged login, dashboard, guest CBT, report and result suites passed all 13 checks, exit 0. Removed the temporary cluster copy and archive.
+- No UI changes. See docs/DEPLOY.md for prerequisites and recovery steps. This exercised local Next builds, simulated authentication and PostgreSQL recovery. Hosted Supabase backups and migrations, R2 and Cloudflare deployment and Worker rollback remain unverified.
+
 ## Step 34 · Admin panel Phase 8 · Student accounts and activity (local)
 
 - Admin and Super Admin can browse and search non-staff profiles and view recent saved scores and staff changes. Only Super Admin can correct display name and preferred language. Stale changes require a reload. Profile writes and private field-change records commit together.

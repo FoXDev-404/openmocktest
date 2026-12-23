@@ -538,3 +538,25 @@ Question Managers and Super Admins can create a correction draft for a matched p
 Apply `0011_student_changes.sql` after 0010 before deploying the account panel. Keep RLS enabled and client roles without grants. Admin and Super Admin can search non-staff profiles by name or exact email and view the latest ten saved attempts and staff changes per student. Only Super Admin can correct display name and preferred language. Each correction records the actor, student, time and fields changed in the same transaction. Deleting a student profile cascades to its change records.
 
 Verify a correction with a test account and reload the student's dashboard. A competing profile edit must prompt a reload. For an application rollback retain the table and audit records.
+
+## Step 35 — Isolated release rehearsal
+
+Use a dedicated checkout and a disposable local PostgreSQL cluster containing test data only. The rehearsal writes to its database and replaces the local Next build. Keep the runner, dev server and all writers stopped. Never point this drill at a hosted service or a production replica.
+
+### Back up and prove recovery
+
+1. Record the PostgreSQL major version and source row counts. Check for external tablespaces and relocated WAL. The cold-copy procedure below requires a self-contained local data directory. Use matching PostgreSQL binaries.
+2. Stop the test cluster cleanly with `pg_ctl -D "$source" -m fast stop`. Confirm shutdown. Outside the repository, create a private archive with `tar -cf "$archive" -C "$source" .`. Extract with `tar -xf "$archive" -C "$restore"` into a new empty directory. Compare relative paths and SHA-256 hashes for every source file before starting the copy. Stop on a mismatch.
+3. Start only the restored copy with `pg_ctl -D "$restore" -l "$log" -o "-h 127.0.0.1 -p 51589" start` using a free local port. Check the recovery log and compare counts. From a separate maintenance database on this restored cluster, run `CREATE DATABASE omt_rehearsal_35 TEMPLATE postgres` if the test data is in postgres. Keep the original archive unchanged for retries.
+
+### Exercise release and rollback
+
+Use a clone with migrations through 0009, published paper snapshots, queued catalog work and a queued or failed FAQ publication whose content differs from the current homepage. Its actor must still be a verified Google Admin or Super Admin. No other active releases may be present. Set both `DATABASE_URL` and `TEST_DATABASE_URL` to the same direct loopback URL using 127.0.0.1, an explicit port and a database named `omt_rehearsal_35`. Use local public site and test auth settings. Remove deployment credentials.
+
+Run `npm run release:rehearse`. Only for a restored snapshot of a stopped FAQ build, use `npm run release:rehearse -- --recover-building` to record the interrupted build as failed before retrying. Never recover a deploying release this way. Check actual deployment status first.
+
+The command applies missing 0010 and 0011 tables, checks RLS and private table access, then runs three local production builds. It verifies the FAQ publication, rejects duplicate rollback, compares the restored FAQ with the prior snapshot or built-in baseline, and verifies the catalog rebuild. It checks the homepage HTML, FAQ structured data and selected row counts. A failed check exits nonzero. Investigate and start from a fresh clone before rerunning. Run browser smoke tests on the final build. Stop the restored instance and remove disposable copies after verification.
+
+### Hosted release boundary
+
+This drill does not deploy a Worker, back up R2 or verify hosted recovery. Before rollout, confirm hosted migration history and a recoverable backup, record the current Worker version, and verify the deployment runner and bindings. After deployment verify public HTML markers, login and a guest attempt. If verification fails, pause publishing and return to the last compatible Worker. Preserve new attempts, paper versions and audit rows. FAQ rollback rebuilds just that content with the current source. Treat database recovery as a separate operation requiring reconciliation of writes since the backup.

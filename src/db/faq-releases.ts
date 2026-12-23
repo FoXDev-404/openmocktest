@@ -1,6 +1,8 @@
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { authUsers } from 'drizzle-orm/supabase';
+import { verifiedGoogle } from './verified-google';
 import type { DbClient } from './client';
-import { catalogBuilds, faqEvents, faqReleases } from './schema';
+import { catalogBuilds, faqEvents, faqReleases, staffMembers } from './schema';
 import { faqKey } from '@/lib/faq-review';
 
 type Transaction = Parameters<Parameters<DbClient['transaction']>[0]>[0];
@@ -59,5 +61,31 @@ export async function advanceRelease(db: DbClient, id: number, step: 'deploying'
     const changed = await tx.update(faqReleases).set({ ...values, updatedAt: now })
       .where(and(eq(faqReleases.id, id), eq(faqReleases.state, expected))).returning({ id: faqReleases.id });
     if (!changed.length) throw new Error('Release state changed');
+  });
+}
+
+export function queueRelease(db: DbClient, userId: string, command: { expected: number; kind: 'retry' | 'rollback' }) {
+  return db.transaction(async tx => {
+    const [staff] = await tx.select({ id: staffMembers.userId }).from(staffMembers)
+      .innerJoin(authUsers, eq(authUsers.id, staffMembers.userId))
+      .where(and(eq(staffMembers.userId, userId), verifiedGoogle,
+        inArray(staffMembers.role, ['admin', 'super_admin'])))
+      .for('share', { of: staffMembers });
+    if (!staff) return false;
+    await lockFaq(tx);
+    const [latest] = await tx.select().from(faqReleases).orderBy(desc(faqReleases.id)).limit(1);
+    if (!latest || latest.id !== command.expected) return false;
+    let eventId = latest.eventId;
+    if (command.kind === 'retry') {
+      if (latest.state !== 'failed') return false;
+    } else {
+      if (latest.state !== 'live' && latest.state !== 'failed') return false;
+      const [target] = await tx.select().from(faqReleases)
+        .where(eq(faqReleases.state, latest.state === 'live' ? 'previous' : 'live'))
+        .orderBy(desc(faqReleases.id)).limit(1);
+      eventId = target?.eventId ?? null;
+    }
+    await tx.insert(faqReleases).values({ eventId, kind: command.kind, actorId: userId });
+    return true;
   });
 }
