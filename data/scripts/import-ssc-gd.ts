@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { loadEnvConfig } from '@next/env';
+import { revalidatePublicCaches } from './revalidate-public-caches';
 import { protectBankQuestions, protectManagedPapers } from '../../src/db/question-import';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { createDb, type DbClient } from '@/db/client';
@@ -407,34 +408,6 @@ async function importPapers(
   });
 }
 
-async function revalidateRemote(siteUrl: string, adminSecret: string, slugs: readonly string[]): Promise<void> {
-  const revalidateUrl = new URL('/api/admin/revalidate/', siteUrl);
-  const failedSlugs: string[] = [];
-  for (let offset = 0; offset < slugs.length; offset += 3) {
-    await Promise.all(slugs.slice(offset, offset + 3).map(async (slug) => {
-      try {
-        const response = await fetch(revalidateUrl, {
-          method: 'POST',
-          redirect: 'error',
-          signal: AbortSignal.timeout(20_000),
-          headers: {
-            'content-type': 'application/json',
-            'x-admin-secret': adminSecret,
-          },
-          body: JSON.stringify({ tags: ['catalog', `mock:${slug}`] }),
-        });
-        if (!response.ok) failedSlugs.push(`${slug} (HTTP ${response.status})`);
-      } catch {
-        failedSlugs.push(`${slug} (request failed)`);
-      }
-    }));
-  }
-  if (failedSlugs.length) {
-    throw new Error(`Database import committed. Retry cache revalidation for: ${failedSlugs.join(', ')}`);
-  }
-  console.info(`Revalidated catalog caches and refreshed ${slugs.length} paper caches.`);
-}
-
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   // Load .env files only for real applies so dry-run preflight stays secret-free.
@@ -494,7 +467,7 @@ async function main() {
     console.warn('Set NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET to revalidate the imported catalog and paper caches.');
     return;
   }
-  await revalidateRemote(siteUrl, adminSecret, papers.map((paper) => paper.testSlug));
+  await revalidatePublicCaches(siteUrl, adminSecret, papers.map((paper) => paper.testSlug));
 }
 
 main().catch((error: unknown) => {

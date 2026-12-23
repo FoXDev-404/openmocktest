@@ -1,5 +1,12 @@
 # Progress
 
+## Step 43 · Direct Super Admin publication of RRB Group D v16 · 23 December 2026
+
+- The owner delegated direct release after being told production has one verified Google Super Admin and no separate Reviewer. The importer published 477 papers and 45,660 questions, activated only `rrb-group-d`, captured 477 paper versions, and recorded the CMS `save` plus Super Admin `direct` events transactionally. No Auth or staff membership changed. The pre-release status snapshot is outside Git (SHA-256 `d9bfbc4f81a32e3a25d22bb322c5fd443a46ad4545feb93cd47f5a209013a07d`).
+- The initial cache request got HTTP 400 from the old Worker after the database transaction committed. The updated authenticated endpoint was deployed by the release watcher; cache-only revalidation then invalidated the catalog once and refreshed all 477 papers without another DB write. Worker `17bdebc9-2d75-4e5d-923d-a1d51c71958c` is at 100%, and the watcher marked one catalog build live.
+- Production audit: 477 published papers, 45,660 published questions, 477 versions, one direct event, one live build, and database size 260,183,731 bytes. The five answer-bearing tables have zero anon/authenticated RLS policies and SELECT grants. The Group D hub, PYQ list and representative CBT page returned 200; the paper API returned 93 questions from KV with no answer key, explanation or raw `sourceExam` fields.
+- Live HEAD sweep: all 2,968 images returned `200 image/webp`; three transient connection failures passed on retry. `release:watch:check`, `npm run typecheck`, `npm run lint`, `npx drizzle-kit check`, `npx vitest run tests/unit/api-routes.test.ts` (14/14), dataset preflight/cache-only revalidation and `git diff --check` exited 0. Shared cache revalidation now serves the generic, SSC CGL and SSC GD importers. No UI changes or schema migration in this step.
+
 ## Step 42 · RRB Group D v16 audited draft import · 23 December 2026
 
 - Audited `RRB-Group-D-v16-FINAL-All-Years-20261223T120640Z-1-001.zip` (SHA-256 `1E8BDC2763F23E74BBB52743CDA45C9F3DE708F071A94A9CA1F64B12AF21E90D`). A private pre-import snapshot of all 26 public tables was verified outside the repository (27,514,255 compressed bytes). Source preflight found 477 papers, 45,660 questions and 2,968 unique referenced WebP assets; all references resolved and destination asset hashes matched. Source counts are retained per paper (33–100); language totals are 158 EN and 319 HI. The archive's outer image-count summary did not match the actual package; the referenced files did.

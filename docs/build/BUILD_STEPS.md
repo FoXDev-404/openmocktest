@@ -518,3 +518,24 @@ npm run cf:publish
 ```
 
 Confirm source and DB counts, paper positions, section associations, language shape, answer-index range, image origin and live image responses. Confirm all imported content remains draft/inactive, the five answer-bearing tables have no anon/authenticated policies or grants, and the public paper API cannot return draft content. Record database size and active Worker version. Do not publish until the content review is complete.
+
+---
+
+## STEP 43: Direct Super Admin publication of RRB Group D v16
+**Prereqs:** Step 42. The owner delegated the release path after being told no separate Reviewer is assigned. Use the existing Super Admin `direct` Catalog action for exam activation; record that the dataset was owner-released without a separate Reviewer approval.
+
+**Build**
+- Run the production release-runner preflight and verify the exact database, one verified Google Super Admin and empty release queues. Save an outside-repository pre-publish snapshot of the Group D exam/paper/question states.
+- Publish the already audited source transactionally with `npm run import -- <extracted-dataset-root> --publish --activate-group-d`. The guarded flag is valid only for the complete v16 collection, verifies the single Google Super Admin, seeds initial paper-version snapshots, records the CMS `save` + Super Admin `direct` catalog events, and activates only the `rrb-group-d` exam in the same transaction. Do not alter Auth or staff memberships.
+- Let the existing release watcher build and deploy the catalog after the queued `direct` event. Once the Worker endpoint is live, invalidate the catalog once, then revalidate each Group D paper cache key separately. This stays within the Cloudflare Free KV daily write/delete allowances.
+- If the database transaction already committed but cache revalidation needs a retry, use `npm run import -- <extracted-dataset-root> --revalidate-only`; this performs source preflight and cache calls without another database write.
+
+**Verify**
+```bash
+npm run release:watch:check
+npm run typecheck
+npm run lint
+npx drizzle-kit check
+```
+
+Confirm all 477 papers and 45,660 questions are published, the exam is active, 477 initial paper versions exist, the activation event is logged as `direct`, and no FAQ/catalog release remains queued or failed. Check public paper APIs return answer-free `PublicQuestion` payloads, the Group D hub/PYQ/CBT pages return 200, the Worker is at 100%, and all 2,968 bundled images remain available. Record that a separate Reviewer approval was bypassed under the owner's delegated direct-release instruction.

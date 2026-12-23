@@ -546,23 +546,33 @@ describe('Step 6 API route handlers', () => {
         new Request('http://localhost/api/admin/revalidate/', {
           method: 'POST',
           headers: { 'x-admin-secret': 'super-secret-value' },
-          body: JSON.stringify({ tags: ['catalog'] }),
+          body: JSON.stringify({ tags: [] }),
         }),
       );
       expect(badTags.status).toBe(400);
+
+      const catalogOnly = await adminRevalidatePost(
+        new Request('http://localhost/api/admin/revalidate/', {
+          method: 'POST',
+          headers: { 'x-admin-secret': 'super-secret-value' },
+          body: JSON.stringify({ tags: ['catalog'] }),
+        }),
+      );
+      expect(catalogOnly.status).toBe(200);
+      expect(mocks.invalidateCatalogKvCaches).toHaveBeenCalledExactlyOnceWith(expect.any(Array));
+      expect(mocks.revalidateTag).toHaveBeenCalledExactlyOnceWith('catalog');
 
       const okRevalidate = await adminRevalidatePost(
         new Request('http://localhost/api/admin/revalidate/', {
           method: 'POST',
           headers: { 'x-admin-secret': 'super-secret-value' },
-          body: JSON.stringify({ tags: ['catalog', 'mock:ssc-gd-full-practice-set-1'] }),
+          body: JSON.stringify({ tags: ['mock:ssc-gd-full-practice-set-1'] }),
         }),
       );
       expect(okRevalidate.status).toBe(200);
       expect(mocks.refreshPublicPaper).toHaveBeenCalledExactlyOnceWith('ssc-gd-full-practice-set-1');
       expect(mocks.invalidateCatalogKvCaches).toHaveBeenCalledTimes(1);
       expect(mocks.revalidateTag).toHaveBeenCalledTimes(2);
-      expect(mocks.revalidateTag).toHaveBeenCalledWith('catalog');
       expect(mocks.revalidateTag).toHaveBeenCalledWith('mock:ssc-gd-full-practice-set-1');
     });
   });

@@ -8,7 +8,10 @@ import { invalidateCatalogKvCaches, refreshPublicPaper } from '@/server/public-p
 const tags = z.array(z.union([
   z.literal('catalog'),
   z.string().max(255).regex(/^mock:[a-z0-9]+(?:-[a-z0-9]+)*$/),
-])).length(2).refine((values) => values.filter((tag) => tag === 'catalog').length === 1);
+])).min(1).max(2)
+  .refine((values) => new Set(values).size === values.length)
+  .refine((values) => values.filter((tag) => tag === 'catalog').length <= 1)
+  .refine((values) => values.filter((tag) => tag.startsWith('mock:')).length <= 1);
 const payload = z.strictObject({ tags });
 
 function digest(value: string) {
@@ -27,7 +30,7 @@ export async function POST(request: Request) {
   if (!result.ok) return fail(result.status, result.code, result.message);
 
   const parsed = payload.safeParse(result.body);
-  if (!parsed.success) return fail(400, 'INVALID_TAGS', 'Expected the catalog and mock:<slug> tags.');
+  if (!parsed.success) return fail(400, 'INVALID_TAGS', 'Expected catalog and/or one mock:<slug> tag.');
 
   try {
     const paperTag = parsed.data.tags.find((tag) => tag.startsWith('mock:'));

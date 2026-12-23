@@ -1,10 +1,14 @@
 import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { protectBankQuestions, protectManagedPapers } from '../../src/db/question-import';
 import { and, eq, inArray, like, sql } from 'drizzle-orm';
+import { authUsers } from 'drizzle-orm/supabase';
 import { createDb, type DbClient } from '@/db/client';
 import {
+  catalogBuilds,
+  catalogEvents,
   chapters,
   dailyQuizzes,
   examSections,
@@ -12,8 +16,12 @@ import {
   mockTestQuestions,
   mockTests,
   questions,
+  staffMembers,
   testAttempts,
 } from '@/db/schema';
+import { verifiedGoogle } from '@/db/verified-google';
+import { revalidatePublicCaches } from './revalidate-public-caches';
+import type { CatalogEntry } from '@/lib/catalog-admin';
 import { adaptNtpcPaper, type AdaptedNtpcPaper } from '@/lib/dataset-adapter';
 import {
   adaptRrbGroupDPaper,
@@ -32,20 +40,56 @@ const NTPC_SHIFT_PREFIX = 'rrb-ntpc-graduate-2026-';
 type CliOptions = {
   dryRun: boolean;
   publish: boolean;
+  activateGroupD: boolean;
   replaceNtpc: boolean;
+  revalidateOnly: boolean;
   inputPath: string;
 };
 
 type AdaptedImportPaper = AdaptedNtpcPaper | AdaptedGroupDPaper;
+type ImportTransaction = Parameters<Parameters<DbClient['transaction']>[0]>[0];
+
+async function recordGroupDDirectActivation(tx: ImportTransaction, exam: typeof exams.$inferSelect) {
+  if (exam.isActive) return;
+  const [existingEvent] = await tx.select({ id: catalogEvents.id }).from(catalogEvents)
+    .where(and(eq(catalogEvents.targetId, exam.id), sql`${catalogEvents.content}->>'kind'='exam'`)).limit(1);
+  if (existingEvent) throw new Error('RRB Group D already has a catalog review event; refusing a second direct release.');
+  const owners = await tx.select({ userId: staffMembers.userId }).from(staffMembers)
+    .innerJoin(authUsers, eq(authUsers.id, staffMembers.userId))
+    .where(and(eq(staffMembers.role, 'super_admin'), verifiedGoogle));
+  const owner = owners[0];
+  if (owners.length !== 1 || !owner) throw new Error('Expected exactly one verified Google Super Admin for the direct release.');
+
+  const current: CatalogEntry = { kind: 'exam', ...exam };
+  const content: CatalogEntry = { ...current, isActive: true };
+  const baseline = createHash('sha256').update(JSON.stringify(current)).digest('hex');
+  const events = await tx.insert(catalogEvents).values([
+    { targetId: exam.id, sequence: 1, actorId: owner.userId, authorId: owner.userId,
+      action: 'save', content, baseline },
+    { targetId: exam.id, sequence: 2, actorId: owner.userId, authorId: owner.userId,
+      action: 'direct', content, baseline },
+  ]).returning({ id: catalogEvents.id, action: catalogEvents.action });
+  const directEvent = events.find(event => event.action === 'direct');
+  if (!directEvent) throw new Error('Super Admin direct release event was not stored.');
+  await tx.update(exams).set({ isActive: true }).where(eq(exams.id, exam.id));
+  await tx.insert(catalogBuilds).values({ eventId: directEvent.id });
+}
 
 function parseArgs(args: string[]): CliOptions {
   const dryRun = args.includes('--dry-run');
   const publish = args.includes('--publish');
+  const activateGroupD = args.includes('--activate-group-d');
   const replaceNtpc = args.includes('--replace-ntpc');
+  const revalidateOnly = args.includes('--revalidate-only');
   const inputPath = args.find((arg) => !arg.startsWith('-')) ?? DEFAULT_DATASET;
   if (dryRun && publish) throw new Error('--dry-run and --publish cannot be used together.');
+  if (revalidateOnly && (dryRun || publish || activateGroupD || replaceNtpc)) {
+    throw new Error('--revalidate-only cannot be combined with import or publish options.');
+  }
+  if (activateGroupD && !publish) throw new Error('--activate-group-d requires --publish.');
+  if (activateGroupD && replaceNtpc) throw new Error('--activate-group-d cannot be combined with --replace-ntpc.');
   if (replaceNtpc && !dryRun && !publish) throw new Error('--replace-ntpc requires --publish or --dry-run.');
-  return { dryRun, publish, replaceNtpc, inputPath };
+  return { dryRun, publish, activateGroupD, replaceNtpc, revalidateOnly, inputPath };
 }
 
 async function findDatasetRoot(startPath: string): Promise<string | null> {
@@ -255,14 +299,14 @@ async function importPapers(
   db: ReturnType<typeof createDb>,
   papers: readonly AdaptedImportPaper[],
   publish: boolean,
+  activateGroupD: boolean,
   replaceNtpc: boolean,
 ): Promise<{ retiredSlugs: string[]; publicDataChanged: boolean }> {
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     await protectManagedPapers(tx, papers.map(paper => paper.dataset.test.slug));
     const examSlug = papers[0]?.dataset.exam_slug ?? 'rrb-ntpc';
-    let [exam] = await tx.select({ id: exams.id, isActive: exams.isActive })
-      .from(exams)
+    let [exam] = await tx.select().from(exams)
       .where(eq(exams.slug, examSlug))
       .for('update');
     if (!exam && examSlug === RRB_GROUP_D_DB_EXAM_SLUG) {
@@ -277,16 +321,19 @@ async function importPapers(
         defaultMarksWrong: '0.33',
         isActive: false,
         sortOrder: Number(order?.sortOrder ?? 0) + 1,
-      }).onConflictDoNothing({ target: exams.slug }).returning({ id: exams.id, isActive: exams.isActive });
+      }).onConflictDoNothing({ target: exams.slug }).returning();
       if (created) exam = created;
       else {
-        const [concurrent] = await tx.select({ id: exams.id, isActive: exams.isActive }).from(exams)
+        const [concurrent] = await tx.select().from(exams)
           .where(eq(exams.slug, examSlug)).for('update');
         if (concurrent) exam = concurrent;
       }
     }
     if (!exam) throw new Error(`${examSlug} exam row is missing; add its catalog entry before importing.`);
-    const publicDataChanged = exam.isActive;
+    if (activateGroupD && examSlug !== RRB_GROUP_D_DB_EXAM_SLUG) {
+      throw new Error('--activate-group-d can only be used with the RRB Group D source.');
+    }
+    const publicDataChanged = exam.isActive || activateGroupD;
 
     const firstPaper = papers[0];
     if (!firstPaper) throw new Error('The import collection is empty.');
@@ -460,6 +507,7 @@ async function importPapers(
 
     if (!replaceNtpc) {
       await tx.execute(sql`select public.capture_paper_versions(true)`);
+      if (activateGroupD) await recordGroupDDirectActivation(tx, exam);
       return { retiredSlugs: [], publicDataChanged };
     }
 
@@ -505,6 +553,10 @@ async function main() {
   const imageBaseUrl = process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL;
   const papers = await loadPapers(root, files, imageBaseUrl);
   const collection = validateCollection(papers);
+  if (options.activateGroupD && (papers.length !== 477 || collection.questionCount !== 45660 ||
+      papers.some(paper => paper.dataset.exam_slug !== RRB_GROUP_D_DB_EXAM_SLUG))) {
+    throw new Error('--activate-group-d requires the complete audited v16 collection (477 papers, 45,660 questions).');
+  }
   if (options.replaceNtpc) validateNtpcReplacement(papers, collection.imageKeys.size);
 
   console.info(`Preflight passed: ${papers.length} papers, ${collection.questionCount} questions, ${collection.imageKeys.size} unique image assets.`);
@@ -522,12 +574,22 @@ async function main() {
     return;
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const adminSecret = process.env.ADMIN_IMPORT_SECRET;
+  if (options.revalidateOnly) {
+    if (!siteUrl || !adminSecret) {
+      throw new Error('NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET are required for cache revalidation.');
+    }
+    await revalidatePublicCaches(siteUrl, adminSecret, papers.map(({ dataset }) => dataset.test.slug));
+    return;
+  }
+
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required for a real import.');
   const db = createDb(databaseUrl);
   let result: { retiredSlugs: string[]; publicDataChanged: boolean };
   try {
-    result = await importPapers(db, papers, options.publish, options.replaceNtpc);
+    result = await importPapers(db, papers, options.publish, options.activateGroupD, options.replaceNtpc);
   } finally {
     await db.$client.end();
   }
@@ -537,44 +599,18 @@ async function main() {
     return;
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const host = new URL(databaseUrl).hostname;
   if (['localhost', '[::1]', '0.0.0.0'].includes(host) || /^127\./.test(host) ||
       databaseUrl === process.env.TEST_DATABASE_URL) {
     console.info('Local or test database. Skipping cache revalidation.');
     return;
   }
-  const adminSecret = process.env.ADMIN_IMPORT_SECRET;
   if (!siteUrl || !adminSecret) {
     console.warn('Set NEXT_PUBLIC_SITE_URL and ADMIN_IMPORT_SECRET to revalidate the imported catalog and paper caches.');
     return;
   }
-  const revalidateUrl = new URL('/api/admin/revalidate/', siteUrl);
   const slugs = [...papers.map(({ dataset }) => dataset.test.slug), ...result.retiredSlugs];
-  const failedSlugs: string[] = [];
-  for (let offset = 0; offset < slugs.length; offset += 3) {
-    await Promise.all(slugs.slice(offset, offset + 3).map(async (slug) => {
-      try {
-        const response = await fetch(revalidateUrl, {
-          method: 'POST',
-          redirect: 'error',
-          signal: AbortSignal.timeout(20_000),
-          headers: {
-            'content-type': 'application/json',
-            'x-admin-secret': adminSecret,
-          },
-          body: JSON.stringify({ tags: ['catalog', `mock:${slug}`] }),
-        });
-        if (!response.ok) failedSlugs.push(`${slug} (HTTP ${response.status})`);
-      } catch {
-        failedSlugs.push(`${slug} (request failed)`);
-      }
-    }));
-  }
-  if (failedSlugs.length) {
-    throw new Error(`Database import committed. Retry cache revalidation for: ${failedSlugs.join(', ')}`);
-  }
-  console.info(`Revalidated cache tags for ${slugs.length} papers.`);
+  await revalidatePublicCaches(siteUrl, adminSecret, slugs);
 }
 
 main().catch((error: unknown) => {

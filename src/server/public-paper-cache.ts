@@ -36,7 +36,7 @@ export async function invalidateCatalogKvCaches(hubSlugs: readonly string[]): Pr
   const store = getPublicKvNamespace();
   if (!store) return;
   const keys = catalogKvKeysToInvalidate(hubSlugs);
-  await Promise.allSettled(keys.map((key) => store.delete(key)));
+  await Promise.all(keys.map((key) => store.delete(key)));
 }
 
 export async function readPublicPaper(slug: string): Promise<PaperPayload | null> {
