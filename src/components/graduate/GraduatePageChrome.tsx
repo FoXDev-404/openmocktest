@@ -44,7 +44,6 @@ export function GraduatePageChrome({
         onLanguageChange={onLanguageChange}
         signInHref={signInHref}
         activeNavHref={activeNavHref}
-        hideSignInCta
       />
       <main className="grad-main">{children}</main>
       <ResultFooter lang={lang} examCategory={footerExamCategory} />

@@ -374,12 +374,12 @@ test.describe('QA audit remediation & regression checks', () => {
   }) => {
     test.slow();
 
-    // 1. Mobile 360x800: Graduate hub mobile drawer (SITE_NAV only, sign-in CTA hidden, 0 overflow)
+    // 1. Mobile 360x800: Graduate hub mobile drawer (SITE_NAV + Sign In CTA, 0 overflow)
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/rrb-ntpc-graduate/');
     await page.locator('#mobile-menu-btn').click();
     await expect(page.locator('#mobile-menu')).toBeVisible();
-    await expect(page.locator('#mobile-menu a')).toHaveCount(SITE_NAV.length);
+    await expect(page.locator('#mobile-menu a')).toHaveCount(SITE_NAV.length + 1);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

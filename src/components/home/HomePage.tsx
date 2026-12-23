@@ -5,7 +5,6 @@ import { PageSections } from '@/components/PageSections';
 import { initialLayout, type Layout } from '@/lib/page-builder';
 import { useEffect, useState } from 'react';
 import { BentoGrid } from '@/components/home/BentoGrid';
-import { CommandPalette } from '@/components/home/CommandPalette';
 import { CommunitySection } from '@/components/home/CommunitySection';
 import { ExamExplorer, type CategoryFilter } from '@/components/home/ExamExplorer';
 import { FaqSection } from '@/components/home/FaqSection';
@@ -20,22 +19,10 @@ import type { HomeFaq } from '@/config/home';
 export function HomePage({ faqs, releaseId, layout = initialLayout('home') }: { layout?: Layout; faqs: readonly HomeFaq[]; releaseId?: number }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     const initialQuery = new URLSearchParams(window.location.search).get('q');
     if (initialQuery) setQuery(initialQuery);
-  }, []);
-
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setPaletteOpen((open) => !open);
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   function scrollToExams() {
@@ -50,7 +37,7 @@ export function HomePage({ faqs, releaseId, layout = initialLayout('home') }: { 
 
   return (
     <>
-      <HomeHeader onOpenPalette={() => setPaletteOpen(true)} />
+      <HomeHeader />
 
       <main id="top" className="study-home">
         <Hero
@@ -80,8 +67,6 @@ export function HomePage({ faqs, releaseId, layout = initialLayout('home') }: { 
       </main>
 
       <SiteFooter />
-
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>
   );
 }

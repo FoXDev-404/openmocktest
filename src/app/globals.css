@@ -316,6 +316,7 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
   .print-chapters #chapterwise-result-table { min-width: 0; }
 }
 
+@layer components {
 .site-header {
   background: var(--site-navy-glass);
   border-bottom-width: 1px;
@@ -350,8 +351,8 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
   align-items: center;
   gap: 0.375rem;
   white-space: nowrap;
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  border-radius: 9999px;
+  padding: 0.4375rem 0.875rem;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -361,7 +362,7 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
 
 @media (min-width: 1024px) and (max-width: 1151px) {
   .site-header-nav-link:not(.is-block) {
-    padding: 0.4375rem 0.3125rem;
+    padding: 0.4375rem 0.5rem;
     font-size: 0.8125rem;
   }
 }
@@ -374,12 +375,14 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
 .site-header-nav-link.is-active {
   color: #fff;
   background-color: rgba(255, 255, 255, 0.15);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .site-header-nav-link.is-block {
   display: flex;
   width: 100%;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
 }
 
 .site-header-search {
@@ -471,6 +474,7 @@ section[aria-label="Diagnostics and Next Steps"] h3 {
   background-color: var(--site-brand);
   color: #fff;
   box-shadow: 0 1px 2px rgba(2, 6, 23, 0.2);
+}
 }
 
 .site-footer {
