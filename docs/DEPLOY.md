@@ -1,5 +1,9 @@
 # Production Deployment Guide
 
+## Step 39 — Initial owner assigned
+
+The hosted project has one verified Google Super Admin and one matching initial staff activity record. Do not repeat bootstrap. Auth credentials and profile roles were unchanged. The current Worker returned 404 for an unauthenticated request to `/admin/`. Verify the signed-in owner's panel and guest login redirect after deploying the admin build.
+
 ## Step 38 — Hosted public schema through 0011
 
 On 23 December 2026 Supabase recorded migration `20261223071630` (`openmocktest_public_admin_0004_through_0011`). The approved scope was public application tables only. No Auth changes, staff assignment, runner start or Worker deployment took place. A managed recovery point including Auth remains unverified.
@@ -11,7 +15,7 @@ The production change ran as a single atomic block with a short lock timeout. A 
 - 26 public tables with RLS, 11 existing SELECT policies, no grant mismatches and no missing immutability triggers.
 - 1,318 published papers and 1,318 initial versions containing 37,316 question links. No missing snapshots. All 16 original table data digests matched the application backup before and after migration.
 - Database size measured 119,166,643 bytes, including 27,402,240 bytes for paper versions. Recheck actual size before bulk imports.
-- No verified owner, staff memberships or queued jobs. Verify the intended Google account before bootstrap. Keep publishing paused until the owner and release runner are ready. The currently deployed Worker is unchanged.
+- At migration time there were no staff memberships or queued jobs. Step 39 records the subsequent bootstrap. Keep publishing paused until the release runner is ready.
 
 ## Step 37 — Public data backup and migration preparation
 
@@ -154,18 +158,26 @@ a transaction. The hosted migration journal may be missing 0003. After 0004 expe
 or policies, `staff_members` and `staff_activity`. The request-scoped database role
 needs to read the verified account fields in `auth.users`.
 
-The owner signs in with Google once. Verify the owner's email and UUID in Supabase
-Auth. In a trusted SQL session, bind that UUID as $1 to the following statement
-inside a transaction after taking `LOCK TABLE public.staff_members IN EXCLUSIVE MODE`.
-Commit only if one activity row was inserted. An empty result means no owner was added.
+The owner signs in with Google once. Confirm the intended email with the owner
+and match it to exactly one verified Google identity and profile in Supabase Auth.
+Never infer ownership from the number of users. In a trusted SQL session, bind
+the verified UUID as $1 and the confirmed email as $2 to the statement below.
+Run it inside a transaction after taking `LOCK TABLE public.staff_members IN EXCLUSIVE MODE`.
+Commit only after checking exactly one membership and one corresponding initial
+activity entry. Roll back on any mismatch. Keep account identifiers out of Git.
 
 ```sql
 WITH owner AS (
   INSERT INTO public.staff_members (user_id, role)
-  SELECT id, 'super_admin' FROM auth.users
-  WHERE id = $1::uuid AND email_confirmed_at IS NOT NULL
-    AND raw_app_meta_data ->> 'provider' = 'google'
-    AND NOT EXISTS (SELECT 1 FROM public.staff_members WHERE role = 'super_admin')
+  SELECT u.id, 'super_admin' FROM auth.users u
+  JOIN public.profiles p ON p.id = u.id
+  WHERE u.id = $1::uuid AND lower(u.email) = lower($2::text)
+    AND u.email_confirmed_at IS NOT NULL AND u.deleted_at IS NULL
+    AND (u.banned_until IS NULL OR u.banned_until <= now())
+    AND u.raw_app_meta_data ->> 'provider' = 'google'
+    AND EXISTS (SELECT 1 FROM auth.identities i WHERE i.user_id = u.id AND i.provider = 'google')
+    AND NOT EXISTS (SELECT 1 FROM public.staff_members)
+    AND NOT EXISTS (SELECT 1 FROM public.staff_activity)
   RETURNING user_id, role
 )
 INSERT INTO public.staff_activity (actor_id, target_id, next_role)

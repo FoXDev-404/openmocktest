@@ -1,5 +1,11 @@
 # Progress
 
+## Step 39 · Super Admin setup and permission verification
+
+- Confirmed the requested account matched one verified Google identity and profile. Inserted the first membership and audit record atomically. A separate hosted read confirmed one Super Admin and one matching event. Auth and profile roles were untouched.
+- Typecheck, lint, eight focused tests, the local bootstrap rejection and rollback check, and 644 tests across 76 files exited 0. Added team permission, revocation, self-removal and audit coverage. No UI changes.
+- The live Worker returned HTTP 404 for a guest request to the admin route. Signed-in production panel verification remains pending the admin deployment.
+
 ## Step 38 · Production public database migration
 
 - With explicit approval, applied 0004–0011 in one guarded block. Supabase recorded 20261223071630. All 16 original data digests matched the Step 37 export both before and after. Hosted postflight confirmed 26 tables, 11 policies, 1,318 paper versions, 37,316 links and zero missing snapshots. No Auth changes or staff assignments.
