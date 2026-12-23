@@ -4,8 +4,7 @@ import { ROUTES } from '@/config/routes';
 import { buildPageMetadata } from '@/config/site';
 import { t } from '@/lib/i18n';
 import { safeNext } from '@/lib/safe-next';
-import { getVerifiedClaimsUser } from '@/lib/supabase/jwks';
-import { serverClient } from '@/lib/supabase/server';
+import { getVerifiedRequestUser } from '@/server/auth';
 import { publishedLayout } from '@/server/page-builder';
 import { LoginForm } from './LoginForm';
 import { signedInRedirectTarget } from './session-redirect';
@@ -22,8 +21,7 @@ export default async function LoginPage({ searchParams }: {
 }) {
   const params = await searchParams;
   const target = await signedInRedirectTarget(params.next, async () => {
-    const supabase = await serverClient();
-    const user = await getVerifiedClaimsUser(supabase);
+    const user = await getVerifiedRequestUser();
     return { user };
   });
   if (target) redirect(target);

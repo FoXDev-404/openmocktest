@@ -1,6 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
 import type { JWK } from '@supabase/supabase-js';
-import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getCachedJwks,
@@ -8,7 +7,6 @@ import {
   JWKS_TTL_MS,
   resetJwksCache,
 } from '@/lib/supabase/jwks';
-import { updateSession } from '@/lib/supabase/middleware';
 
 const SUPABASE_URL = 'https://localtest.supabase.co';
 const SUPABASE_KEY = 'anon-test-key';
@@ -148,7 +146,7 @@ describe('Local ES256 session verification with Web Crypto and cached JWKS', () 
     else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = originalKey;
   });
 
-  it('verifies a valid ES256 session locally in middleware and downstream with 0 Supabase Auth calls once JWKS is cached', async () => {
+  it('verifies a valid ES256 session locally with 0 Supabase Auth calls once JWKS is cached', async () => {
     const { privateKey, publicJwk } = await generateEs256KeyPair();
     const nowSec = Math.floor(Date.now() / 1000);
     const expSec = nowSec + 3600;
@@ -183,31 +181,21 @@ describe('Local ES256 session verification with Web Crypto and cached JWKS', () 
     requestedUrls.length = 0;
 
     const cookieValue = makeSessionCookieValue(accessToken, 'refresh-token-1', expSec);
-    const request = new NextRequest('https://openmocktest.com/dashboard/', {
-      headers: { cookie: `${STORAGE_KEY}=${cookieValue}` },
-    });
-
-    const middlewareResponse = await updateSession(request);
-    expect(middlewareResponse.status).toBe(200);
-    expect(middlewareResponse.headers.get('x-middleware-next')).toBe('1');
-    expect(middlewareResponse.headers.get('cache-control')).toBe('private, no-store');
-
-    // Downstream server client verification (same behavior as requireUser)
-    const downstreamClient = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
+    const client = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
       cookies: {
         getAll: () => [{ name: STORAGE_KEY, value: cookieValue }],
         setAll: () => {},
       },
     });
-    const getUserSpy = vi.spyOn(downstreamClient.auth, 'getUser');
-    const verified = await getVerifiedClaimsUser(downstreamClient);
+    const getUserSpy = vi.spyOn(client.auth, 'getUser');
+    const verified = await getVerifiedClaimsUser(client);
 
     expect(verified).toEqual({ id: 'user-es256', email: 'student@openmocktest.com' });
     expect(getUserSpy).not.toHaveBeenCalled();
     expect(requestedUrls).toEqual([]);
   });
 
-  it('rejects a tampered ES256 JWT with 307 redirect in middleware and null downstream', async () => {
+  it('rejects a tampered ES256 JWT as null', async () => {
     const { privateKey, publicJwk } = await generateEs256KeyPair();
     const nowSec = Math.floor(Date.now() / 1000);
     const expSec = nowSec + 3600;
@@ -250,26 +238,16 @@ describe('Local ES256 session verification with Web Crypto and cached JWKS', () 
     });
 
     const cookieValue = makeSessionCookieValue(tamperedJwt, 'refresh-token-1', expSec);
-    const request = new NextRequest('https://openmocktest.com/dashboard/', {
-      headers: { cookie: `${STORAGE_KEY}=${cookieValue}` },
-    });
-
-    const response = await updateSession(request);
-    expect(response.status).toBe(307);
-    expect(response.headers.get('location')).toBe(
-      'https://openmocktest.com/login/?next=%2Fdashboard%2F',
-    );
-
-    const downstreamClient = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
+    const client = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
       cookies: {
         getAll: () => [{ name: STORAGE_KEY, value: cookieValue }],
         setAll: () => {},
       },
     });
-    expect(await getVerifiedClaimsUser(downstreamClient)).toBeNull();
+    expect(await getVerifiedClaimsUser(client)).toBeNull();
   });
 
-  it('refreshes an expired access token in middleware and verifies the refreshed token locally downstream with 0 extra calls', async () => {
+  it('refreshes an expired access token and verifies the refreshed token locally with 0 extra calls', async () => {
     const { privateKey, publicJwk } = await generateEs256KeyPair();
     const nowSec = Math.floor(Date.now() / 1000);
     const expiredSec = nowSec - 60;
@@ -326,18 +304,22 @@ describe('Local ES256 session verification with Web Crypto and cached JWKS', () 
 
     await getCachedJwks();
     const expiredCookie = makeSessionCookieValue(expiredToken, 'refresh-token-1', expiredSec);
-    const request = new NextRequest('https://openmocktest.com/dashboard/', {
-      headers: { cookie: `${STORAGE_KEY}=${expiredCookie}` },
+    const refreshedCookies: Array<{ name: string; value: string }> = [];
+    const client = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
+      cookies: {
+        getAll: () => [{ name: STORAGE_KEY, value: expiredCookie }],
+        setAll: (cookies) => {
+          for (const cookie of cookies) {
+            refreshedCookies.push({ name: cookie.name, value: cookie.value });
+          }
+        },
+      },
     });
 
-    const response = await updateSession(request);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('x-middleware-next')).toBe('1');
+    const firstVerified = await getVerifiedClaimsUser(client);
+    expect(firstVerified).toEqual({ id: 'user-es256', email: 'student@openmocktest.com' });
     expect(authCalls).toHaveLength(1);
     expect(authCalls[0]).toContain('/auth/v1/token?grant_type=refresh_token');
-
-    // Collect refreshed cookies written by middleware and pass them to the downstream handler
-    const refreshedCookies = response.cookies.getAll().map(c => ({ name: c.name, value: c.value }));
     expect(refreshedCookies.length).toBeGreaterThan(0);
 
     const downstreamClient = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -348,7 +330,6 @@ describe('Local ES256 session verification with Web Crypto and cached JWKS', () 
     });
     const verified = await getVerifiedClaimsUser(downstreamClient);
     expect(verified).toEqual({ id: 'user-es256', email: 'student@openmocktest.com' });
-    // Still only the 1 refresh call from middleware — 0 downstream Auth calls
     expect(authCalls).toHaveLength(1);
   });
 });

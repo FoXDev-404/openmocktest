@@ -3,9 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
-const { exchangeCodeForSessionMock, getClaimsMock, getUserMock, createServerClientMock } = vi.hoisted(() => ({
+const { exchangeCodeForSessionMock, getUserMock, createServerClientMock } = vi.hoisted(() => ({
   exchangeCodeForSessionMock: vi.fn(),
-  getClaimsMock: vi.fn(),
   getUserMock: vi.fn(),
   createServerClientMock: vi.fn(),
 }));
@@ -21,7 +20,11 @@ vi.mock('@supabase/ssr', () => ({
 }));
 
 import { GET as authCallbackGet } from '@/app/auth/callback/route';
-import { resetJwksCache } from '@/lib/supabase/jwks';
+import {
+  INTERNAL_AUTH_HEADER,
+  signInternalAuthHeader,
+  verifyInternalAuthHeader,
+} from '@/lib/supabase/internal-auth-header';
 import { updateSession } from '@/lib/supabase/middleware';
 
 describe('GET /auth/callback', () => {
@@ -85,26 +88,19 @@ describe('GET /auth/callback', () => {
 describe('updateSession middleware helper', () => {
   const originalUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const originalKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const cachedJwks = { keys: [{ kty: 'EC', kid: 'kid-1', key_ops: ['verify'] }] };
+  const originalSecret = process.env.INTERNAL_AUTH_HEADER_SECRET;
 
   beforeEach(() => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon-key';
-    resetJwksCache();
-    getClaimsMock.mockReset();
+    process.env.INTERNAL_AUTH_HEADER_SECRET = 'middleware-test-hmac-secret-value';
     getUserMock.mockReset();
     createServerClientMock.mockReset();
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify(cachedJwks), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      }),
-    );
     createServerClientMock.mockImplementation((_url, _key, options) => {
       options.cookies.setAll([{ name: 'sb-refreshed', value: 'token', options: { path: '/' } }], {
         'X-Supabase-Test': '1',
       });
-      return { auth: { getClaims: getClaimsMock, getUser: getUserMock } };
+      return { auth: { getUser: getUserMock } };
     });
   });
 
@@ -114,10 +110,12 @@ describe('updateSession middleware helper', () => {
     else process.env.NEXT_PUBLIC_SUPABASE_URL = originalUrl;
     if (originalKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = originalKey;
+    if (originalSecret === undefined) delete process.env.INTERNAL_AUTH_HEADER_SECRET;
+    else process.env.INTERNAL_AUTH_HEADER_SECRET = originalSecret;
   });
 
   it('redirects unauthenticated /dashboard/* requests to /login/?next=... with private no-store', async () => {
-    getClaimsMock.mockResolvedValue({ data: null, error: null });
+    getUserMock.mockResolvedValue({ data: { user: null }, error: null });
 
     const response = await updateSession(
       new NextRequest('https://openmocktest.com/dashboard/settings/?tab=profile'),
@@ -129,25 +127,56 @@ describe('updateSession middleware helper', () => {
     );
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.cookies.get('sb-refreshed')?.value).toBe('token');
-    expect(getClaimsMock).toHaveBeenCalledWith(undefined, { jwks: cachedJwks });
-    expect(getUserMock).not.toHaveBeenCalled();
+    expect(getUserMock).toHaveBeenCalledTimes(1);
   });
 
-  it('allows authenticated /dashboard/* requests and forwards refreshed cookies', async () => {
-    getClaimsMock.mockResolvedValue({
-      data: { claims: { sub: 'user-1', email: 'student@example.com' } },
+  it('strips a client-forged internal auth header on unauthenticated protected page and API requests', async () => {
+    getUserMock.mockResolvedValue({ data: { user: null }, error: null });
+    const forgedToken = await signInternalAuthHeader({ id: 'admin-1', email: 'admin@example.com' });
+    if (!forgedToken) throw new Error('Expected forged token.');
+
+    const dashboardResponse = await updateSession(
+      new NextRequest('https://openmocktest.com/dashboard/', {
+        headers: { [INTERNAL_AUTH_HEADER]: forgedToken },
+      }),
+    );
+    expect(dashboardResponse.status).toBe(307);
+    expect(dashboardResponse.headers.get(`x-middleware-request-${INTERNAL_AUTH_HEADER}`)).toBeNull();
+
+    const apiResponse = await updateSession(
+      new NextRequest('https://openmocktest.com/api/profile', {
+        headers: { [INTERNAL_AUTH_HEADER]: forgedToken },
+      }),
+    );
+    expect(apiResponse.status).toBe(200);
+    expect(apiResponse.headers.get('x-middleware-next')).toBe('1');
+    expect(apiResponse.headers.get(`x-middleware-request-${INTERNAL_AUTH_HEADER}`)).toBeNull();
+  });
+
+  it('allows authenticated /dashboard/* requests, attaches a valid signed header, and replaces any forged header', async () => {
+    getUserMock.mockResolvedValue({
+      data: { user: { id: 'user-1', email: 'student@example.com' } },
       error: null,
     });
 
     const response = await updateSession(
-      new NextRequest('https://openmocktest.com/dashboard/'),
+      new NextRequest('https://openmocktest.com/dashboard/', {
+        headers: { [INTERNAL_AUTH_HEADER]: 'forged.header' },
+      }),
     );
 
     expect(response.status).toBe(200);
     expect(response.headers.get('x-middleware-next')).toBe('1');
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.cookies.get('sb-refreshed')?.value).toBe('token');
-    expect(getClaimsMock).toHaveBeenCalledWith(undefined, { jwks: cachedJwks });
-    expect(getUserMock).not.toHaveBeenCalled();
+    expect(getUserMock).toHaveBeenCalledTimes(1);
+
+    const forwardedHeader = response.headers.get(`x-middleware-request-${INTERNAL_AUTH_HEADER}`);
+    expect(forwardedHeader).toBeTruthy();
+    expect(forwardedHeader).not.toBe('forged.header');
+    expect(await verifyInternalAuthHeader(forwardedHeader)).toEqual({
+      id: 'user-1',
+      email: 'student@example.com',
+    });
   });
 });

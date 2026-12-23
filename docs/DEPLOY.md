@@ -81,6 +81,7 @@ Copy `.env.example` to `.env.local` (preferred) or `.env` for local developmentâ
 | `SUPABASE_SERVICE_ROLE_KEY` | Server Secret only | Production Supabase service-role key. Referenced **only** in `src/lib/supabase/admin.ts` (`import 'server-only'`) for `DELETE /api/profile/` (`auth.admin.deleteUser`). Store as a Cloudflare Worker secret. |
 | `DATABASE_URL` | Server / CLI Secret | Supavisor transaction pooler URL (`port 6543`, used with `postgres.js` `prepare: false, max: 1`). Required for Drizzle migrations, `npm run import`, and local Next.js runs; Workers runtime prefers the `HYPERDRIVE` binding when present (`src/db/index.ts`). |
 | `ADMIN_IMPORT_SECRET` | Server / CLI Secret | Shared secret validated in constant time (`x-admin-secret`) by `POST /api/admin/revalidate/`. Expects a strict 2-tag JSON payload: `{"tags":["catalog","mock:<slug>"]}` (one `'catalog'` tag and one `mock:<slug>` tag per call). Store as a Cloudflare Worker secret. |
+| `INTERNAL_AUTH_HEADER_SECRET` | Server Secret only | Dedicated HMAC-SHA256 secret used by middleware (`src/lib/supabase/middleware.ts`) to sign the short-lived `x-omt-verified-user` internal request header and by `src/server/auth.ts` to verify it without repeating `supabase.auth.getUser()`. Store as a Cloudflare Worker secret; never expose via `NEXT_PUBLIC_*`. |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | Build + Client | Google AdSense publisher ID (`ca-pub-...`). When unset, AdSense `<Script>` is omitted and Home/Result omit placeholder bands unless `NEXT_PUBLIC_SHOW_AD_PLACEHOLDER=1`. |
 | `NEXT_PUBLIC_HUB_AD_SLOT_1` | Unused (legacy) | **Unused in `src/`.** Left over from the retired legacy `/rrb-ntpc/` hub (which now 308-redirects to `/rrb-ntpc-graduate/`). Keep unset unless re-introduced. |
 | `NEXT_PUBLIC_HUB_AD_SLOT_2` | Unused (legacy) | **Unused in `src/`.** Left over from the retired legacy `/rrb-ntpc/` hub (which now 308-redirects to `/rrb-ntpc-graduate/`). Keep unset unless re-introduced. |
@@ -431,6 +432,7 @@ Deploy sequence:
    ```bash
    npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
    npx wrangler secret put ADMIN_IMPORT_SECRET
+   npx wrangler secret put INTERNAL_AUTH_HEADER_SECRET
    # Optional fallback if running without Hyperdrive:
    npx wrangler secret put DATABASE_URL
    ```
