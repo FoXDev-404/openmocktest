@@ -1,3 +1,6 @@
+'use client';
+
+import { memo, useMemo } from 'react';
 import { cleanQuestionTypography, reflowQuestionProse } from '@/lib/question-prose';
 
 type RichTextProps = {
@@ -10,14 +13,19 @@ type RichTextProps = {
  * The only component allowed to use dangerouslySetInnerHTML.
  * HTML must already be sanitized at import time by src/lib/sanitize.ts.
  */
-export function RichText({ html, className, questionProse }: RichTextProps) {
+export const RichText = memo(function RichText({ html, className, questionProse }: RichTextProps) {
+  const transformedHtml = useMemo(() => {
+    if (!html) return '';
+    return questionProse ? reflowQuestionProse(html) : cleanQuestionTypography(html);
+  }, [html, questionProse]);
+
   if (!html) return null;
   return (
     <div
       className={questionProse ? `question-prose ${className ?? ''}` : className}
       dangerouslySetInnerHTML={{
-        __html: questionProse ? reflowQuestionProse(html) : cleanQuestionTypography(html),
+        __html: transformedHtml,
       }}
     />
   );
-}
+});

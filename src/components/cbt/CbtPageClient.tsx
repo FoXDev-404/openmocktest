@@ -80,27 +80,13 @@ export function CbtPageClient({
   const stage = useStore(store, (state) => state.stage);
   const lang = useStore(store, (state) => state.lang);
   const partD = useStore(store, (state) => state.partD);
-  const currentIndex = useStore(store, (state) => state.currentIndex);
-  const responses = useStore(store, (state) => state.responses);
-  const visited = useStore(store, (state) => state.visited);
   const startedAt = useStore(store, (state) => state.startedAt);
   const storedPaperHash = useStore(store, (state) => state.paperHash);
-  const submitting = useStore(store, (state) => state.submitting);
-  const saveStatus = useStore(store, (state) => state.saveStatus);
 
   const setLang = useStore(store, (state) => state.setLang);
   const setPartD = useStore(store, (state) => state.setPartD);
   const startTest = useStore(store, (state) => state.startTest);
   const restartTest = useStore(store, (state) => state.restartTest);
-  const exitOverlay = useStore(store, (state) => state.exitOverlay);
-  const goToQuestion = useStore(store, (state) => state.goToQuestion);
-  const selectOption = useStore(store, (state) => state.selectOption);
-  const clearResponse = useStore(store, (state) => state.clearResponse);
-  const markAndAdvance = useStore(store, (state) => state.markAndAdvance);
-  const saveAndAdvance = useStore(store, (state) => state.saveAndAdvance);
-  const addQuestionSeconds = useStore(store, (state) => state.addQuestionSeconds);
-  const setSubmitting = useStore(store, (state) => state.setSubmitting);
-  const resetAttempt = useStore(store, (state) => state.resetAttempt);
 
   const [hydrated, setHydrated] = useState(false);
   const [previousResult, setPreviousResult] = useState<StoredResultPayload | null>(null);
@@ -202,9 +188,9 @@ export function CbtPageClient({
       void launchFresh(requestedIndex);
       return;
     }
-    const startIndex = requestedIndex ?? currentIndex;
+    const startIndex = requestedIndex ?? store.getState().currentIndex;
     startTest(paperHash, activeQuestions[startIndex]?.id, startIndex);
-  }, [activeQuestions, currentIndex, hasInProgressAttempt, launchFresh, paperHash, startTest]);
+  }, [activeQuestions, hasInProgressAttempt, launchFresh, paperHash, startTest, store]);
   const handleRestartFresh = useCallback(() => { void launchFresh(); }, [launchFresh]);
   useEffect(() => {
     if (paperLanguage && lang !== paperLanguage) {
@@ -365,30 +351,18 @@ export function CbtPageClient({
       </div>
 
       <CbtRunnerOverlay
+        store={store}
+        hydrated={hydrated}
         paper={paper}
         activeQuestions={activeQuestions}
         stage={activeStage}
         lang={effectiveLang}
         partD={effectivePartD}
-        currentIndex={hydrated && activeQuestions[currentIndex] ? currentIndex : 0}
-        responses={hydrated ? responses : {}}
-        visited={hydrated ? visited : {}}
         startedAt={hydrated ? startedAt : null}
         clientAttemptUid={clientAttemptUid}
-        submitting={submitting}
-        saveStatus={saveStatus}
         candidateName={candidateName}
         isAuthenticated={isAuthenticated}
         onToggleLang={toggleLanguage}
-        onGoToQuestion={goToQuestion}
-        onSelectOption={selectOption}
-        onClearResponse={clearResponse}
-        onMarkAndAdvance={markAndAdvance}
-        onSaveAndAdvance={saveAndAdvance}
-        onAddQuestionSeconds={addQuestionSeconds}
-        onExit={exitOverlay}
-        onSetSubmitting={setSubmitting}
-        onResetAttempt={resetAttempt}
       />
     </>
   );
