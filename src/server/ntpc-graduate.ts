@@ -1,6 +1,8 @@
 import 'server-only';
 
+import { cache } from 'react';
 import {
+  buildNtpcPaperPreview,
   parseTrackMocks,
   parseTrackShifts,
   pickPaperTestForLang,
@@ -9,6 +11,7 @@ import {
   resolveGraduatePyqSlug,
   type GraduateMockItem,
   type GraduateShiftItem,
+  type NtpcPaperPreview,
   type NtpcTrack,
 } from '@/lib/ntpc-graduate';
 import { getChapterDirectories, getExam, type ChapterDirectoryEntry } from '@/server/catalog';
@@ -25,14 +28,27 @@ export type GraduateCatalogBundle = {
   featuredChapters: ChapterDirectoryEntry[];
 };
 
+export type GraduateDetailMeta =
+  | {
+      track: NtpcTrack;
+      kind: 'pyq';
+      item: GraduateShiftItem;
+      requestedLang: Lang | null;
+    }
+  | {
+      track: NtpcTrack;
+      kind: 'mock';
+      item: GraduateMockItem;
+      requestedLang: Lang | null;
+    };
+
 export type GraduateDetailBundle =
   | {
       track: NtpcTrack;
       kind: 'pyq';
       item: GraduateShiftItem;
       requestedLang: Lang | null;
-      enPaper: PaperPayload | null;
-      hiPaper: PaperPayload | null;
+      initialPreview: NtpcPaperPreview | null;
       relatedShifts: GraduateShiftItem[];
       relatedMocks: GraduateMockItem[];
       featuredChapters: ChapterDirectoryEntry[];
@@ -42,14 +58,15 @@ export type GraduateDetailBundle =
       kind: 'mock';
       item: GraduateMockItem;
       requestedLang: Lang | null;
-      enPaper: PaperPayload | null;
-      hiPaper: PaperPayload | null;
+      initialPreview: NtpcPaperPreview | null;
       relatedShifts: GraduateShiftItem[];
       relatedMocks: GraduateMockItem[];
       featuredChapters: ChapterDirectoryEntry[];
     };
 
-export async function loadTrackCatalogData(track: NtpcTrack): Promise<GraduateCatalogBundle> {
+export const loadTrackCatalogData = cache(async function loadTrackCatalogData(
+  track: NtpcTrack,
+): Promise<GraduateCatalogBundle> {
   // Run sequential queries over max:1 Supavisor connections.
   const catalog = await getExam('rrb-ntpc');
   const chapters = await getChapterDirectories('rrb-ntpc');
@@ -91,7 +108,7 @@ export async function loadTrackCatalogData(track: NtpcTrack): Promise<GraduateCa
     chapters,
     featuredChapters: picked.slice(0, 6),
   };
-}
+});
 
 export async function loadGraduateCatalogData(): Promise<GraduateCatalogBundle> {
   return loadTrackCatalogData('graduate');
@@ -107,6 +124,34 @@ async function loadPublicPaperCached(slug: string): Promise<PaperPayload | null>
   }
 }
 
+export async function resolveTrackPaperDetailMeta(
+  track: NtpcTrack,
+  kind: 'pyq' | 'mock',
+  rawSlug: string,
+): Promise<GraduateDetailMeta | null> {
+  const bundle = await loadTrackCatalogData(track);
+
+  if (kind === 'pyq') {
+    const resolved = resolveGraduatePyqSlug(bundle.shifts, rawSlug);
+    if (!resolved) return null;
+    return {
+      track,
+      kind: 'pyq',
+      item: resolved.item,
+      requestedLang: resolved.requestedLang,
+    };
+  }
+
+  const resolved = resolveGraduateMockSlug(bundle.mocks, rawSlug);
+  if (!resolved) return null;
+  return {
+    track,
+    kind: 'mock',
+    item: resolved.item,
+    requestedLang: resolved.requestedLang,
+  };
+}
+
 export async function loadTrackPaperDetailData(
   track: NtpcTrack,
   kind: 'pyq' | 'mock',
@@ -117,17 +162,15 @@ export async function loadTrackPaperDetailData(
   if (kind === 'pyq') {
     const resolved = resolveGraduatePyqSlug(bundle.shifts, rawSlug);
     if (!resolved) return null;
-    const enSlug = resolved.item.enTest?.slug ?? null;
-    const hiSlug = resolved.item.hiTest?.slug ?? null;
-    const enPaper = enSlug ? await loadPublicPaperCached(enSlug) : null;
-    const hiPaper = hiSlug ? await loadPublicPaperCached(hiSlug) : null;
+    const picked = pickPaperTestForLang(resolved.item, resolved.requestedLang ?? 'en');
+    const paper = picked.test ? await loadPublicPaperCached(picked.test.slug) : null;
+    const initialPreview = paper ? buildNtpcPaperPreview(paper, picked.resolvedLang) : null;
     return {
       track,
       kind: 'pyq',
       item: resolved.item,
       requestedLang: resolved.requestedLang,
-      enPaper,
-      hiPaper,
+      initialPreview,
       relatedShifts: pickRelatedShifts(bundle.shifts, resolved.item.baseSlug, 6),
       relatedMocks: bundle.mocks.slice(0, 4),
       featuredChapters: bundle.featuredChapters,
@@ -136,18 +179,16 @@ export async function loadTrackPaperDetailData(
 
   const resolved = resolveGraduateMockSlug(bundle.mocks, rawSlug);
   if (!resolved) return null;
-  const enSlug = resolved.item.enTest?.slug ?? resolved.item.bilingualTest?.slug ?? null;
-  const hiSlug = resolved.item.hiTest?.slug ?? null;
-  const enPaper = enSlug ? await loadPublicPaperCached(enSlug) : null;
-  const hiPaper = hiSlug ? await loadPublicPaperCached(hiSlug) : null;
+  const picked = pickPaperTestForLang(resolved.item, resolved.requestedLang ?? 'en');
+  const paper = picked.test ? await loadPublicPaperCached(picked.test.slug) : null;
+  const initialPreview = paper ? buildNtpcPaperPreview(paper, picked.resolvedLang) : null;
 
   return {
     track,
     kind: 'mock',
     item: resolved.item,
     requestedLang: resolved.requestedLang,
-    enPaper,
-    hiPaper,
+    initialPreview,
     relatedShifts: bundle.shifts.slice(0, 6),
     relatedMocks: bundle.mocks
       .filter((mock) => mock.baseSlug !== resolved.item.baseSlug)
