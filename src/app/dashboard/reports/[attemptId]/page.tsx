@@ -9,7 +9,10 @@ export default async function Page({
   params: Promise<{ attemptId: string }>;
 }) {
   const { attemptId } = await params;
-  const data = await loadDashboardReport(attemptId);
+  const [data, layout] = await Promise.all([
+    loadDashboardReport(attemptId),
+    publishedLayout('report').catch(() => undefined),
+  ]);
   if (data.view === 'historical') {
     const copy = historicalScoreCopy[data.lang];
     return (
@@ -19,5 +22,5 @@ export default async function Page({
       </main>
     );
   }
-  return <Dashboard data={data} layout={await publishedLayout('report').catch(() => undefined)} />;
+  return <Dashboard data={data} layout={layout} />;
 }

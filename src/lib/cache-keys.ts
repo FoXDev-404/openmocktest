@@ -2,6 +2,11 @@ export const PRACTICE_KEYS = ['practice:v1', 'practice:v2', 'practice:v3', 'prac
 const EXAM_COUNT_KEYS = ['exam-counts:v1', 'exam-counts:v2', 'exam-counts:v3'] as const;
 const CATALOG_VERSIONS = ['v1', 'v2', 'v3'] as const;
 const CHAPTER_VERSIONS = ['v1', 'v2'] as const;
+const PAGE_LAYOUT_KV_VERSION = 'v1';
+
+export function pageLayoutKvKey(page: string): string {
+  return `page-layout:${PAGE_LAYOUT_KV_VERSION}:${page}`;
+}
 
 /**
  * Every KV key that can hold exam catalog data for the given hub slugs.

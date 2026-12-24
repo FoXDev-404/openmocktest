@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { catalogKvKeysToInvalidate } from '@/lib/cache-keys';
+import { catalogKvKeysToInvalidate, pageLayoutKvKey } from '@/lib/cache-keys';
+
+describe('page layout KV cache keys', () => {
+  it('versions page layout keys by page name', () => {
+    expect(pageLayoutKvKey('dashboard')).toBe('page-layout:v1:dashboard');
+    expect(pageLayoutKvKey('hub:ssc-cgl')).toBe('page-layout:v1:hub:ssc-cgl');
+  });
+});
 
 describe('catalog KV cache invalidation keys', () => {
   it('covers every current catalog cache version', () => {

@@ -8,5 +8,9 @@ export default async function Page({
   searchParams: Promise<{ tab?: string | string[] }>;
 }) {
   const { tab } = await searchParams;
-  return <Dashboard data={await loadDashboard('profile', tab)} layout={await publishedLayout('profileSettings').catch(() => undefined)} />;
+  const [data, layout] = await Promise.all([
+    loadDashboard('profile', tab),
+    publishedLayout('profileSettings').catch(() => undefined),
+  ]);
+  return <Dashboard data={data} layout={layout} />;
 }

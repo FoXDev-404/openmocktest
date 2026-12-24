@@ -6,9 +6,25 @@ import { authUsers } from 'drizzle-orm/supabase';
 import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { catalogBuilds, catalogEvents, staffMembers } from '@/db/schema';
-import { complete, initialLayout, isDynamicPage, layout, pageActions, pageCommand, type PageName } from '@/lib/page-builder';
+import { pageLayoutKvKey } from '@/lib/cache-keys';
+import { complete, initialLayout, isDynamicPage, layout, pageActions, pageCommand, type Layout, type PageName } from '@/lib/page-builder';
 import { withDb } from './http';
+import { deletePublicKvKey, readPublicKvJson, writePublicKvJson } from './kv';
 import { verifiedGoogle } from './staff';
+
+const PAGE_LAYOUT_KV_TTL_SECONDS = 3600;
+
+type CachedPageLayout = { kind: 'default' } | { kind: 'layout'; layout: unknown };
+
+function parseCachedLayout(page: PageName, cached: unknown): Layout | null {
+  if (!cached || typeof cached !== 'object') return null;
+  const entry = cached as Partial<CachedPageLayout>;
+  if (entry.kind === 'default') return initialLayout(page);
+  if (entry.kind !== 'layout') return null;
+  const parsed = layout.safeParse(entry.layout);
+  if (!parsed.success || parsed.data.page !== page || !complete(parsed.data)) return null;
+  return parsed.data;
+}
 
 type Reader = Pick<DbClient, 'select'>;
 function pageFilter(page: PageName) {
@@ -22,16 +38,29 @@ export async function layoutStaff(db: Reader, actor: string) {
 }
 // Metadata and page content must use the same release within one render.
 export const publishedLayout = cache(async function publishedLayout(page: PageName, override?: DbClient) {
-  if (!override && !hasDatabaseConfig()) return initialLayout(page);
-  return withDb(async db => {
+  const kvKey = pageLayoutKvKey(page);
+  if (!override) {
+    const cached = parseCachedLayout(page, await readPublicKvJson<CachedPageLayout>(kvKey));
+    if (cached) return cached;
+    if (!hasDatabaseConfig()) return initialLayout(page);
+  }
+  const resolved = await withDb(async db => {
     const [row] = await db.select({ content: catalogEvents.content }).from(catalogEvents)
       .where(and(pageFilter(page), eq(catalogEvents.action, 'publish')))
       .orderBy(desc(catalogEvents.sequence)).limit(1);
-    if (row?.content.kind !== 'page') return initialLayout(page);
+    if (row?.content.kind !== 'page') return null;
     const parsed = layout.parse(row.content.layout);
     if (!complete(parsed)) throw new Error('Incomplete public layout');
     return parsed;
   }, override);
+  if (!override) {
+    await writePublicKvJson(
+      kvKey,
+      resolved ? { kind: 'layout', layout: resolved } : { kind: 'default' },
+      PAGE_LAYOUT_KV_TTL_SECONDS,
+    );
+  }
+  return resolved ?? initialLayout(page);
 });
 
 export async function pageWorkspace(actor: string, page: PageName, override?: DbClient) {
@@ -52,7 +81,7 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
   const parsed = pageCommand.safeParse(input);
   if (!parsed.success) return 'invalid' as const;
   const cmd = parsed.data;
-  return withDb(db => db.transaction(async tx => {
+  const status = await withDb(db => db.transaction(async tx => {
     const role = await layoutStaff(tx, actor);
     if (!role) return 'forbidden' as const;
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
@@ -76,4 +105,8 @@ export async function recordPage(actor: string, input: unknown, override?: DbCli
     if (cmd.action === 'publish' && !isDynamicPage(cmd.page)) await tx.insert(catalogBuilds).values({ eventId: saved.id });
     return 'saved' as const;
   }), override);
+  if (status === 'saved' && cmd.action === 'publish' && !override) {
+    await deletePublicKvKey(pageLayoutKvKey(cmd.page));
+  }
+  return status;
 }
