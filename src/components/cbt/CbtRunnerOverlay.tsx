@@ -7,6 +7,7 @@ import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import { BrandLockup } from '@/components/BrandLockup';
 import { CbtSubmitModal } from '@/components/cbt/CbtSubmitModal';
+import { CbtPaletteMarker, cbtPaletteSurfaceClass } from '@/components/status/StatusIndicators';
 import { questionReportHref } from '@/lib/question-report';
 import { API_ROUTES, resultPath } from '@/config/routes';
 import {
@@ -16,7 +17,6 @@ import {
   paletteCounts,
   paletteState,
   remainingSeconds,
-  type PaletteStatus,
 } from '@/lib/cbt';
 import { cbtCopy, t } from '@/lib/i18n';
 import { formatTopicTitleEn } from '@/lib/question-prose';
@@ -225,22 +225,6 @@ function initialsFromName(name: string | null): string {
   if (parts.length === 1) return first.slice(0, 2).toUpperCase();
   const last = parts[parts.length - 1] ?? '';
   return `${first[0] ?? ''}${last[0] ?? ''}`.toUpperCase() || 'OM';
-}
-
-function paletteButtonClass(status: PaletteStatus, isCurrent: boolean): string {
-  let cls = 'border border-slate-300 bg-white text-slate-600';
-  if (status === 'answered_marked') {
-    cls = 'bg-violet-600 text-white ring-2 ring-emerald-400';
-  } else if (status === 'marked') {
-    cls = 'bg-violet-600 text-white';
-  } else if (status === 'answered') {
-    cls = 'bg-emerald-500 text-white';
-  } else if (status === 'not_answered') {
-    cls = 'bg-rose-500 text-white';
-  }
-  return `min-h-[44px] rounded-lg text-xs font-bold ${cls}${
-    isCurrent ? ' outline outline-2 outline-offset-1 outline-amber-500' : ''
-  }`;
 }
 
 export function CbtRunnerOverlay({
@@ -908,49 +892,24 @@ export function CbtRunnerOverlay({
               {/* 5-State Legend */}
               <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px] font-semibold text-slate-700 tabular">
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
-                  <span
-                    id="leg-ans"
-                    className="flex h-5 w-5 items-center justify-center rounded bg-emerald-500 text-white font-bold"
-                  >
-                    {counts.answered}
-                  </span>
-                  {copy.answered}
+                  <CbtPaletteMarker id="leg-ans" status="answered" value={counts.answered} size="legend" />
+                  <span>{copy.answered}</span>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
-                  <span
-                    id="leg-notans"
-                    className="flex h-5 w-5 items-center justify-center rounded bg-rose-500 text-white font-bold"
-                  >
-                    {counts.notAnswered}
-                  </span>
-                  {copy.not_answered}
+                  <CbtPaletteMarker id="leg-notans" status="not_answered" value={counts.notAnswered} size="legend" />
+                  <span>{copy.not_answered}</span>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
-                  <span
-                    id="leg-notvis"
-                    className="flex h-5 w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 text-slate-700 font-bold"
-                  >
-                    {counts.notVisited}
-                  </span>
-                  {copy.not_visited}
+                  <CbtPaletteMarker id="leg-notvis" status="not_visited" value={counts.notVisited} size="legend" />
+                  <span>{copy.not_visited}</span>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
-                  <span
-                    id="leg-mark"
-                    className="flex h-5 w-5 items-center justify-center rounded bg-violet-600 text-white font-bold"
-                  >
-                    {counts.marked}
-                  </span>
-                  {copy.marked}
+                  <CbtPaletteMarker id="leg-mark" status="marked" value={counts.marked} size="legend" />
+                  <span>{copy.marked}</span>
                 </div>
                 <div className="col-span-2 flex items-center gap-1.5 rounded-lg bg-white p-1.5 border border-slate-200">
-                  <span
-                    id="leg-ansmark"
-                    className="flex h-5 w-5 items-center justify-center rounded bg-violet-600 text-white font-bold ring-2 ring-emerald-400"
-                  >
-                    {counts.answeredMarked}
-                  </span>
-                  {copy.answered_marked}
+                  <CbtPaletteMarker id="leg-ansmark" status="answered_marked" value={counts.answeredMarked} size="legend" />
+                  <span>{copy.answered_marked}</span>
                 </div>
               </div>
 
@@ -974,9 +933,10 @@ export function CbtRunnerOverlay({
                       }}
                       aria-label={`${copy.question} ${idx + 1}, ${copy[status].toLowerCase()}`}
                       aria-current={idx === safeIndex ? 'step' : undefined}
-                      className={paletteButtonClass(status, idx === safeIndex)}
+                      data-palette-status={status}
+                      className={cbtPaletteSurfaceClass(status, idx === safeIndex)}
                     >
-                      {idx + 1}
+                      <CbtPaletteMarker status={status} value={idx + 1} size="tile" />
                     </button>
                   );
                 })}
