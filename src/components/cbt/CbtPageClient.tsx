@@ -59,11 +59,15 @@ async function requestStart(slug: string, resumeUid?: string, signal?: AbortSign
     body: JSON.stringify({ resumeUid }),
     signal: signal ?? AbortSignal.timeout(20000),
   });
-  const body = await response.json() as
+  const body = (await response.json().catch(() => null)) as
     | { ok: true; data: { clientAttemptUid: string; paper: PaperPayload } }
-    | { ok: false; error: { message: string } };
-  if (!body.ok) throw new PaperLoadError(body.error.message, response.status >= 500);
-  return body.data;
+    | { ok: false; error: { message: string } }
+    | null;
+  if (response.ok && body?.ok && body.data?.paper) return body.data;
+  throw new PaperLoadError(
+    (body?.ok === false ? body.error?.message : null) ?? '',
+    response.status >= 500 || response.status === 429,
+  );
 }
 
 export function CbtPageClient({
@@ -129,7 +133,11 @@ export function CbtPageClient({
 
   const queryClient = useQueryClient();
   const launching = useRef(false);
-  const [launchFailed, setLaunchFailed] = useState(false);
+  const [isLaunching, setIsLaunching] = useState(false);
+  const [launchError, setLaunchError] = useState<string | null>(null);
+  const dismissLaunchError = useCallback(() => {
+    setLaunchError(null);
+  }, []);
   const resumeUid = startedAt !== null && storedPaperHash?.startsWith('v:') ? clientAttemptUid : null;
   const paperQuery = useQuery({
     enabled: hydrated,
@@ -165,7 +173,8 @@ export function CbtPageClient({
   const launchFresh = useCallback(async (index = 0) => {
     if (launching.current) return;
     launching.current = true;
-    setLaunchFailed(false);
+    setIsLaunching(true);
+    setLaunchError(null);
     try {
       const opened = await requestStart(activeTestSlug);
       const { paper: fresh, clientAttemptUid: uid } = opened;
@@ -175,10 +184,11 @@ export function CbtPageClient({
       queryClient.setQueryData(['mock-paper', activeTestSlug, uid], fresh);
       setPartD(choice);
       restartTest('v:' + computePaperHash(fresh), list[position]?.id, position, uid);
-    } catch {
-      setLaunchFailed(true);
+    } catch (error) {
+      setLaunchError(error instanceof PaperLoadError ? error.message.trim() : '');
     } finally {
       launching.current = false;
+      setIsLaunching(false);
     }
   }, [activeTestSlug, partD, queryClient, restartTest, setPartD]);
 
@@ -296,7 +306,7 @@ export function CbtPageClient({
     );
   }
 
-  if (!paper || launchFailed) {
+  if (!paper) {
     return pageChrome(
       <div className="w-full max-w-md site-card p-6 text-center shadow-sm">
         <h1 className="font-display text-xl font-extrabold text-[var(--site-navy)]">
@@ -310,7 +320,7 @@ export function CbtPageClient({
         <div className="mt-5 flex justify-center gap-3">
           <button
             type="button"
-            onClick={() => launchFailed ? void launchFresh() : void paperQuery.refetch()}
+            onClick={() => void paperQuery.refetch()}
             className="rounded-xl bg-[var(--site-brand)] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600"
           >
             {copy.retry}
@@ -329,6 +339,12 @@ export function CbtPageClient({
 
   const effectiveLang = paper.test.language ?? (hydrated ? lang : initialLang);
   const activeStage = hydrated && !paperMismatch ? stage : 'blueprint';
+  const displayedLaunchError =
+    launchError === null
+      ? null
+      : effectiveLang === 'en' && launchError.length > 0
+        ? launchError
+        : cbtCopy[effectiveLang].launchError;
 
   return (
     <>
@@ -343,6 +359,9 @@ export function CbtPageClient({
           inProgressExpired={inProgressExpired}
           paperMismatch={paperMismatch}
           previousResult={hydrated ? previousResult : null}
+          isLaunching={isLaunching}
+          launchError={displayedLaunchError}
+          onDismissLaunchError={dismissLaunchError}
           onToggleLang={toggleLanguage}
           onChangePartD={setPartD}
           onLaunchCbt={handleLaunchCbt}
