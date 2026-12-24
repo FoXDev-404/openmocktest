@@ -28,3 +28,13 @@ export async function writePublicKvJson(key: string, value: unknown, ttlSeconds?
     // Cache writes are best-effort; Postgres stays authoritative.
   }
 }
+
+export async function deletePublicKvKey(key: string): Promise<void> {
+  try {
+    const store = getPublicKvNamespace();
+    if (!store) return;
+    await store.delete(key);
+  } catch {
+    // Cache invalidation is best-effort; Postgres stays authoritative.
+  }
+}

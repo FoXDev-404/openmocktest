@@ -229,7 +229,12 @@ export const catalogEvents = pgTable('catalog_events', {
   baseline: text('baseline').notNull(),
   reason: text('reason'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-}, table => [unique('catalog_event_sequence').on(table.targetId, table.sequence)]).enableRLS();
+}, table => [
+  unique('catalog_event_sequence').on(table.targetId, table.sequence),
+  index('catalog_events_published_page_layout_idx')
+    .on(sql`(${table.content} #>> '{layout,page}')`, table.sequence.desc())
+    .where(sql`${table.content}->>'kind' = 'page' and ${table.action} = 'publish'`),
+]).enableRLS();
 
 export const catalogBuilds = pgTable('catalog_builds', {
   eventId: uuid('event_id').primaryKey().references(() => catalogEvents.id),

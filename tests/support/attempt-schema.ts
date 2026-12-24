@@ -41,5 +41,14 @@ export async function ensureAttemptSchema(db: DbClient) {
         if (statement.trim()) await tx.execute(sql.raw(statement));
       }
     }
+    const [layoutIdx] = await tx.execute(
+      sql`select to_regclass('public.catalog_events_published_page_layout_idx') as present`,
+    );
+    if (!layoutIdx?.present) {
+      const migration = await readFile('src/db/migrations/0015_catalog_events_published_page_layout_idx.sql', 'utf8');
+      for (const statement of migration.split('--> statement-breakpoint')) {
+        if (statement.trim()) await tx.execute(sql.raw(statement));
+      }
+    }
   });
 }

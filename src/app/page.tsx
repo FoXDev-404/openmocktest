@@ -35,8 +35,10 @@ const websiteJsonLd = {
 };
 
 export default async function HomeRoute() {
-  const snapshot = await homepageSnapshot();
-  const layout = await publishedLayout('home');
+  const [snapshot, layout] = await Promise.all([
+    homepageSnapshot(),
+    publishedLayout('home'),
+  ]);
   const site = layout.seo ? { ...websiteJsonLd, description: layout.seo.description, alternateName: layout.seo.title } : websiteJsonLd;
   const content = snapshot?.content;
   const faqs = content ? [
