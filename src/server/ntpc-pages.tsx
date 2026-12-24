@@ -24,6 +24,7 @@ import {
   loadTrackCatalogData,
   loadTrackPaperDetailData,
   resolveTrackAttemptTarget,
+  resolveTrackPaperDetailMeta,
 } from '@/server/ntpc-graduate';
 import type { Lang } from '@/types/domain';
 
@@ -162,7 +163,7 @@ export async function buildNtpcDetailMetadata(
   slug: string,
 ): Promise<Metadata> {
   const c = getNtpcHubCopy(track, 'en');
-  const detail = await loadTrackPaperDetailData(track, kind, slug);
+  const detail = await resolveTrackPaperDetailMeta(track, kind, slug);
   if (!detail) {
     return buildPageMetadata({
       title: kind === 'pyq' ? `${c.heroTitle} Previous Year Paper` : `${c.heroTitle} Mock Test`,
@@ -196,16 +197,19 @@ export async function NtpcTrackDetailPageView({
   kind: 'pyq' | 'mock';
   slug: string;
 }) {
-  const detail = await loadTrackPaperDetailData(track, kind, slug);
-  if (!detail) notFound();
+  const meta = await resolveTrackPaperDetailMeta(track, kind, slug);
+  if (!meta) notFound();
 
   const canonical =
     kind === 'pyq'
-      ? ntpcTrackPyqDetailPath(track, detail.item.baseSlug)
-      : ntpcTrackMockDetailPath(track, detail.item.baseSlug);
-  if (normalizeSlugParam(slug) !== detail.item.baseSlug) {
+      ? ntpcTrackPyqDetailPath(track, meta.item.baseSlug)
+      : ntpcTrackMockDetailPath(track, meta.item.baseSlug);
+  if (normalizeSlugParam(slug) !== meta.item.baseSlug) {
     permanentRedirect(canonical);
   }
+
+  const detail = await loadTrackPaperDetailData(track, kind, meta.item.baseSlug);
+  if (!detail) notFound();
 
   const c = getNtpcHubCopy(track, 'en');
   const pageUrl = new URL(canonical, SITE_URL);
@@ -250,8 +254,7 @@ export async function NtpcTrackDetailPageView({
         kind={kind}
         item={detail.item}
         requestedLang={detail.requestedLang}
-        enPaper={detail.enPaper}
-        hiPaper={detail.hiPaper}
+        initialPreview={detail.initialPreview}
         relatedShifts={detail.relatedShifts}
         relatedMocks={detail.relatedMocks}
       />

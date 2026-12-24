@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -8,14 +9,17 @@ import {
   Clock,
   FileText,
   Info,
+  Loader2,
+  RotateCcw,
   Search,
   ShieldCheck,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import {
+  API_ROUTES,
   ROUTES,
   ntpcTrackChapterPath,
   ntpcTrackHubPath,
@@ -28,6 +32,7 @@ import {
 import { formatMarkNumber } from '@/lib/cbt';
 import { questionSourceCopy } from '@/lib/i18n';
 import {
+  DETAIL_PREVIEW_QUESTION_LIMIT,
   availableLanguages,
   computePublicSectionBreakdown,
   formatMarksRule,
@@ -35,6 +40,7 @@ import {
   resolveDirectLaunchHref,
   type GraduateMockItem,
   type GraduateShiftItem,
+  type NtpcPaperPreview,
   type NtpcTrack,
 } from '@/lib/ntpc-graduate';
 import { readPaperProgress, unattempted, type PaperProgress } from '@/lib/pyq-progress';
@@ -42,42 +48,103 @@ import type { CatalogTest } from '@/server/catalog';
 import type { Lang, PaperPayload } from '@/types/domain';
 import { GraduatePageChrome } from './GraduatePageChrome';
 
+type ApiPaperEnvelope =
+  | { ok: true; data: PaperPayload }
+  | { ok: false; error: { code?: string; message?: string } };
+
 type Props = {
   track?: NtpcTrack;
   kind: 'pyq' | 'mock';
   item: GraduateShiftItem | GraduateMockItem;
   requestedLang: Lang | null;
-  enPaper: PaperPayload | null;
-  hiPaper: PaperPayload | null;
+  initialPreview: NtpcPaperPreview | null;
   relatedShifts: GraduateShiftItem[];
   relatedMocks: GraduateMockItem[];
 };
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
+export function needsFullPaperFetch(params: {
+  activeTestSlug: string | null;
+  hasLoadedPaper: boolean;
+  hasError: boolean;
+  lang: Lang;
+  initialPreview: NtpcPaperPreview | null;
+  visibleCount: number;
+  sectionFilter: string;
+  query: string;
+}): boolean {
+  const {
+    activeTestSlug,
+    hasLoadedPaper,
+    hasError,
+    lang,
+    initialPreview,
+    visibleCount,
+    sectionFilter,
+    query,
+  } = params;
+  if (!activeTestSlug || hasLoadedPaper || hasError) return false;
+  if (!initialPreview || initialPreview.language !== lang) return true;
+  if (initialPreview.questions.length >= initialPreview.totalQuestions) return false;
+  return (
+    visibleCount > DETAIL_PREVIEW_QUESTION_LIMIT ||
+    sectionFilter !== 'all' ||
+    query.trim().length > 0
+  );
+}
+
+export async function fetchPublicPaper(
+  testSlug: string,
+  signal?: AbortSignal,
+): Promise<PaperPayload> {
+  const response = await fetch(API_ROUTES.mockPaper(testSlug), {
+    headers: { accept: 'application/json' },
+    signal,
+  });
+  const body = (await response.json().catch(() => null)) as ApiPaperEnvelope | null;
+  if (
+    response.ok &&
+    body?.ok &&
+    body.data?.test &&
+    Array.isArray(body.data.questions) &&
+    Array.isArray(body.data.sections)
+  ) {
+    return body.data;
+  }
+  throw new Error(
+    (body?.ok === false ? body.error?.message : null) ??
+      'Could not load the full paper. Please try again.',
+  );
+}
+
 export function GraduatePaperDetailClient({
   track = 'graduate',
   kind,
   item,
   requestedLang,
-  enPaper,
-  hiPaper,
+  initialPreview,
   relatedShifts,
   relatedMocks,
 }: Props) {
   const langs = availableLanguages(item);
-  const initialLang: Lang =
+  const defaultLang: Lang =
     requestedLang && ((requestedLang === 'en' && langs.en) || (requestedLang === 'hi' && langs.hi))
       ? requestedLang
       : langs.en
         ? 'en'
         : 'hi';
+  const initialLang: Lang = initialPreview?.language ?? defaultLang;
 
   const [lang, setLang] = useState<Lang>(initialLang);
   const [sectionFilter, setSectionFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(20);
+  const [visibleCount, setVisibleCount] = useState(DETAIL_PREVIEW_QUESTION_LIMIT);
   const [progress, setProgress] = useState<PaperProgress>(unattempted);
+  const [loadedPapers, setLoadedPapers] = useState<Record<string, PaperPayload>>({});
+  const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const [errorBySlug, setErrorBySlug] = useState<Record<string, string>>({});
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const c = getNtpcHubCopy(track, lang);
   const d = c.detail;
@@ -85,11 +152,85 @@ export function GraduatePaperDetailClient({
   const pyqListHref = ntpcTrackPyqListPath(track);
   const mockListHref = ntpcTrackMockListPath(track);
 
-  const activePaper = (lang === 'hi' ? hiPaper ?? enPaper : enPaper ?? hiPaper) ?? null;
   const activeTest: CatalogTest | null =
     lang === 'hi'
       ? (item.hiTest ?? (item as GraduateMockItem).bilingualTest ?? item.enTest)
       : (item.enTest ?? (item as GraduateMockItem).bilingualTest ?? item.hiTest);
+  const activeTestSlug = activeTest?.slug ?? null;
+  const activeFullPaper = activeTestSlug ? (loadedPapers[activeTestSlug] ?? null) : null;
+  const isUsingInitialPreview = Boolean(
+    !activeFullPaper && initialPreview && initialPreview.language === lang,
+  );
+
+  const clearErrorForSlug = useCallback((slug: string | null) => {
+    if (!slug) return;
+    setErrorBySlug((prev) => {
+      if (!(slug in prev)) return prev;
+      const next = { ...prev };
+      delete next[slug];
+      return next;
+    });
+  }, []);
+
+  const handleRetry = useCallback(() => {
+    clearErrorForSlug(activeTestSlug);
+    setRetryNonce((prev) => prev + 1);
+  }, [activeTestSlug, clearErrorForSlug]);
+
+  const handleLanguageChange = useCallback(
+    (nextLang: Lang) => {
+      setLang(nextLang);
+      const nextTest: CatalogTest | null =
+        nextLang === 'hi'
+          ? (item.hiTest ?? (item as GraduateMockItem).bilingualTest ?? item.enTest)
+          : (item.enTest ?? (item as GraduateMockItem).bilingualTest ?? item.hiTest);
+      clearErrorForSlug(nextTest?.slug ?? null);
+    },
+    [item, clearErrorForSlug],
+  );
+
+  const shouldFetchFullPaper = needsFullPaperFetch({
+    activeTestSlug,
+    hasLoadedPaper: Boolean(activeFullPaper),
+    hasError: Boolean(activeTestSlug && errorBySlug[activeTestSlug]),
+    lang,
+    initialPreview,
+    visibleCount,
+    sectionFilter,
+    query,
+  });
+
+  useEffect(() => {
+    if (!shouldFetchFullPaper || !activeTestSlug) return;
+    const controller = new AbortController();
+    setLoadingSlug(activeTestSlug);
+
+    void fetchPublicPaper(activeTestSlug, controller.signal)
+      .then((paper) => {
+        if (controller.signal.aborted) return;
+        setLoadedPapers((prev) => ({ ...prev, [activeTestSlug]: paper }));
+        setErrorBySlug((prev) => {
+          if (!(activeTestSlug in prev)) return prev;
+          const next = { ...prev };
+          delete next[activeTestSlug];
+          return next;
+        });
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        const message = err instanceof Error && err.message ? err.message : d.loadPaperError;
+        setErrorBySlug((prev) => ({ ...prev, [activeTestSlug]: message }));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoadingSlug((prev) => (prev === activeTestSlug ? null : prev));
+        }
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [shouldFetchFullPaper, activeTestSlug, retryNonce, d.loadPaperError]);
 
   useEffect(() => {
     if (!activeTest) {
@@ -103,15 +244,21 @@ export function GraduatePaperDetailClient({
     }
   }, [activeTest]);
 
-  const sections = useMemo(
-    () => (activePaper ? computePublicSectionBreakdown(activePaper, lang) : []),
-    [activePaper, lang],
-  );
+  const sections = useMemo(() => {
+    if (activeFullPaper) return computePublicSectionBreakdown(activeFullPaper, lang);
+    if (isUsingInitialPreview && initialPreview) return initialPreview.sections;
+    return [];
+  }, [activeFullPaper, isUsingInitialPreview, initialPreview, lang]);
+
+  const sourceQuestions = useMemo(() => {
+    if (activeFullPaper) return activeFullPaper.questions;
+    if (isUsingInitialPreview && initialPreview) return initialPreview.questions;
+    return [];
+  }, [activeFullPaper, isUsingInitialPreview, initialPreview]);
 
   const filteredQuestions = useMemo(() => {
-    if (!activePaper) return [];
     const qLower = query.trim().toLowerCase();
-    return activePaper.questions
+    return sourceQuestions
       .map((question, idx) => ({ question, number: idx + 1 }))
       .filter(({ question }) => {
         if (sectionFilter !== 'all' && question.sectionCode !== sectionFilter) return false;
@@ -124,17 +271,32 @@ export function GraduatePaperDetailClient({
             : question.topic?.nameEn ?? question.topic?.nameHi) ?? '';
         return `${promptText} ${chapterText}`.toLowerCase().includes(qLower);
       });
-  }, [activePaper, sectionFilter, query, lang]);
+  }, [sourceQuestions, sectionFilter, query, lang]);
+
+  const isUnfilteredPreview =
+    isUsingInitialPreview && sectionFilter === 'all' && query.trim().length === 0;
+  const totalMatchingCount = isUnfilteredPreview
+    ? (initialPreview?.totalQuestions ?? filteredQuestions.length)
+    : filteredQuestions.length;
+  const remainingCount = Math.max(0, totalMatchingCount - visibleCount);
+  const isLoadingPaper = Boolean(activeTestSlug && loadingSlug === activeTestSlug);
+  const activeError = activeTestSlug ? (errorBySlug[activeTestSlug] ?? null) : null;
 
   const title = lang === 'hi' ? item.titleHi : item.titleEn;
   const directHref = resolveDirectLaunchHref(item, lang) ?? hubHref;
-  const marksPositive = activePaper?.test.marksCorrect ?? 1;
-  const marksNegative = activePaper?.test.marksWrong ?? 0.3333333333;
+  const marksPositive =
+    activeFullPaper?.test.marksCorrect ??
+    initialPreview?.marksCorrect ??
+    (activeTest ? Number(activeTest.marksCorrect) : 1);
+  const marksNegative =
+    activeFullPaper?.test.marksWrong ??
+    initialPreview?.marksWrong ??
+    (activeTest ? Number(activeTest.marksWrong) : 0.3333333333);
 
   return (
     <GraduatePageChrome
       lang={lang}
-      onLanguageChange={setLang}
+      onLanguageChange={handleLanguageChange}
       track={track}
       activeNavHref={kind === 'pyq' ? ROUTES.rrbNtpcGraduatePyq : ROUTES.mockTests}
     >
@@ -202,7 +364,7 @@ export function GraduatePaperDetailClient({
                     className="grad-lang-opt"
                     aria-pressed={lang === 'en'}
                     disabled={!langs.en}
-                    onClick={() => setLang('en')}
+                    onClick={() => handleLanguageChange('en')}
                   >
                     {c.langEn}
                   </button>
@@ -211,7 +373,7 @@ export function GraduatePaperDetailClient({
                     className="grad-lang-opt"
                     aria-pressed={lang === 'hi'}
                     disabled={!langs.hi}
-                    onClick={() => setLang('hi')}
+                    onClick={() => handleLanguageChange('hi')}
                   >
                     {c.langHi}
                   </button>
@@ -355,7 +517,7 @@ export function GraduatePaperDetailClient({
                 id="detail-questions-heading"
                 className="font-display text-lg font-extrabold text-[var(--study-ink)]"
               >
-                {d.questionsHeading} ({filteredQuestions.length})
+                {d.questionsHeading} ({totalMatchingCount})
               </h2>
             </div>
 
@@ -381,7 +543,8 @@ export function GraduatePaperDetailClient({
                       aria-pressed={sectionFilter === sec.code}
                       onClick={() => {
                         setSectionFilter(sec.code);
-                        setVisibleCount(20);
+                        setVisibleCount(DETAIL_PREVIEW_QUESTION_LIMIT);
+                        clearErrorForSlug(activeTestSlug);
                       }}
                     >
                       {sec.name} ({sec.questionCount})
@@ -403,13 +566,45 @@ export function GraduatePaperDetailClient({
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
-                    setVisibleCount(20);
+                    setVisibleCount(DETAIL_PREVIEW_QUESTION_LIMIT);
+                    clearErrorForSlug(activeTestSlug);
                   }}
                   className="grad-select grad-search-input"
                 />
               </div>
             </div>
           </div>
+
+          {isLoadingPaper ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-4 flex items-center gap-2 rounded-xl border border-[var(--study-line)] bg-[var(--study-bg)] px-4 py-3 text-sm font-semibold text-[var(--study-muted)]"
+            >
+              <Loader2 size={16} aria-hidden="true" className="animate-spin text-[var(--study-link)]" />
+              <span>{d.loadingFullPaper}</span>
+            </div>
+          ) : null}
+
+          {activeError ? (
+            <div
+              role="alert"
+              className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+            >
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <AlertCircle size={16} aria-hidden="true" className="flex-none" />
+                <span>{activeError}</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-current px-3 py-1 text-xs font-bold hover:opacity-80"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>{d.retryLoad}</span>
+              </button>
+            </div>
+          ) : null}
 
           {filteredQuestions.length > 0 ? (
             <div className="mt-4 space-y-3.5">
@@ -487,21 +682,27 @@ export function GraduatePaperDetailClient({
                 );
               })}
 
-              {filteredQuestions.length > visibleCount ? (
+              {remainingCount > 0 ? (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + 25)}
+                  disabled={isLoadingPaper}
+                  onClick={() => {
+                    clearErrorForSlug(activeTestSlug);
+                    setVisibleCount((prev) => prev + 25);
+                  }}
                   className="grad-outline-btn"
                 >
-                  {d.loadMore} ({filteredQuestions.length - visibleCount} remaining)
+                  {isLoadingPaper
+                    ? d.loadingFullPaper
+                    : `${d.loadMore} (${remainingCount} remaining)`}
                 </button>
               ) : null}
             </div>
-          ) : (
+          ) : !isLoadingPaper && !activeError ? (
             <p className="mt-4 text-sm text-[var(--study-muted)]">
               No questions matched your current filter.
             </p>
-          )}
+          ) : null}
         </section>
 
         {/* Related Shifts & Mock Tests */}

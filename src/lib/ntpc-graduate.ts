@@ -13,7 +13,7 @@ import {
   type NtpcTrack,
 } from '@/lib/ntpc-slugs';
 import type { CatalogTest } from '@/server/catalog';
-import type { Lang, PaperPayload, SubjectKey } from '@/types/domain';
+import type { Lang, PaperPayload, PublicQuestion, SubjectKey } from '@/types/domain';
 
 export type { NtpcStage, NtpcTrack };
 export type GraduateStage = NtpcStage;
@@ -67,6 +67,18 @@ export type PublicSectionSummary = {
   maxMarks: number;
   sharePercent: number;
   chapters: Array<{ name: string; slug: string | null }>;
+};
+
+export const DETAIL_PREVIEW_QUESTION_LIMIT = 20;
+
+export type NtpcPaperPreview = {
+  testSlug: string;
+  language: Lang;
+  totalQuestions: number;
+  marksCorrect: number;
+  marksWrong: number;
+  sections: PublicSectionSummary[];
+  questions: PublicQuestion[];
 };
 
 const GRADUATE_SHIFT_SLUG =
@@ -517,6 +529,22 @@ export function computePublicSectionBreakdown(
     .filter((row) => row.questionCount > 0);
 }
 
+export function buildNtpcPaperPreview(
+  paper: PaperPayload,
+  lang: Lang,
+  limit = DETAIL_PREVIEW_QUESTION_LIMIT,
+): NtpcPaperPreview {
+  return {
+    testSlug: paper.test.slug,
+    language: lang,
+    totalQuestions: paper.questions.length || paper.test.totalQuestions,
+    marksCorrect: paper.test.marksCorrect,
+    marksWrong: paper.test.marksWrong,
+    sections: computePublicSectionBreakdown(paper, lang),
+    questions: paper.questions.slice(0, Math.max(0, limit)),
+  };
+}
+
 export function pickRelatedShifts<T extends { baseSlug: string }>(
   shifts: readonly T[],
   currentBaseSlug: string,
@@ -750,6 +778,9 @@ export const graduateHubCopy = {
       allSections: 'All Sections',
       searchQuestions: 'Filter preview questions or chapters...',
       loadMore: 'Load More Questions',
+      loadingFullPaper: 'Loading full paper...',
+      loadPaperError: 'Could not load the full paper. Please try again.',
+      retryLoad: 'Retry',
       patternBoxTitle: 'Subject-Wise Distribution',
       patternCols: ['Section', 'Questions', 'Max Marks', 'Weightage'],
       relatedTitle: 'Related RRB NTPC Graduate Shifts',
@@ -917,6 +948,9 @@ export const graduateHubCopy = {
       allSections: 'सभी अनुभाग',
       searchQuestions: 'प्रश्न या अध्याय खोजें...',
       loadMore: 'और प्रश्न दिखाएँ',
+      loadingFullPaper: 'पूरा प्रश्न पत्र लोड हो रहा है...',
+      loadPaperError: 'पूरा प्रश्न पत्र लोड नहीं हो सका। कृपया पुनः प्रयास करें।',
+      retryLoad: 'पुनः प्रयास करें',
       patternBoxTitle: 'विषय-वार प्रश्न विभाजन',
       patternCols: ['अनुभाग', 'प्रश्न', 'अधिकतम अंक', 'प्रतिशत'],
       relatedTitle: 'अन्य RRB NTPC Graduate शिफ्ट पेपर',
@@ -1027,6 +1061,9 @@ export type NtpcHubLocaleCopy = {
     allSections: string;
     searchQuestions: string;
     loadMore: string;
+    loadingFullPaper: string;
+    loadPaperError: string;
+    retryLoad: string;
     patternBoxTitle: string;
     patternCols: readonly [string, string, string, string];
     relatedTitle: string;
