@@ -50,5 +50,14 @@ export async function ensureAttemptSchema(db: DbClient) {
         if (statement.trim()) await tx.execute(sql.raw(statement));
       }
     }
+    const [mtqIdx] = await tx.execute(
+      sql`select to_regclass('public.mock_test_questions_question_test_idx') as present`,
+    );
+    if (!mtqIdx?.present) {
+      const migration = await readFile('src/db/migrations/0016_mock_test_questions_question_test_idx.sql', 'utf8');
+      for (const statement of migration.split('--> statement-breakpoint')) {
+        if (statement.trim()) await tx.execute(sql.raw(statement));
+      }
+    }
   });
 }
