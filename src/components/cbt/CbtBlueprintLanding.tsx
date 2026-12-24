@@ -1,5 +1,6 @@
 'use client';
 
+import { AlertTriangle, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -26,6 +27,9 @@ type CbtBlueprintLandingProps = {
   inProgressExpired?: boolean;
   paperMismatch: boolean;
   previousResult: StoredResultPayload | null;
+  isLaunching?: boolean;
+  launchError?: string | null;
+  onDismissLaunchError?: () => void;
   onToggleLang: () => void;
   onChangePartD: (variant: PartDChoice) => void;
   onLaunchCbt: (startIndex?: number) => void;
@@ -80,6 +84,9 @@ export function CbtBlueprintLanding({
   inProgressExpired = false,
   paperMismatch,
   previousResult,
+  isLaunching = false,
+  launchError = null,
+  onDismissLaunchError,
   onToggleLang,
   onChangePartD,
   onLaunchCbt,
@@ -264,22 +271,44 @@ export function CbtBlueprintLanding({
           <button
             type="button"
             data-launch-cbt
+            disabled={isLaunching}
+            aria-busy={isLaunching}
             onClick={() => onLaunchCbt()}
-            className="site-header-cta hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition"
+            className="site-header-cta hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-75"
           >
-            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
-            <span aria-hidden="true">→</span>
+            {isLaunching ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                <span>{copy.startingCbt}</span>
+              </>
+            ) : (
+              <>
+                <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
+                <span aria-hidden="true">→</span>
+              </>
+            )}
           </button>
         }
         mobileAction={
           <button
             type="button"
             data-launch-cbt
+            disabled={isLaunching}
+            aria-busy={isLaunching}
             onClick={() => onLaunchCbt()}
-            className="site-header-cta flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold transition"
+            className="site-header-cta flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-75"
           >
-            <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
-            <span aria-hidden="true">→</span>
+            {isLaunching ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                <span>{copy.startingCbt}</span>
+              </>
+            ) : (
+              <>
+                <span>{hasInProgressAttempt ? copy.resume : copy.startFree}</span>{' '}
+                <span aria-hidden="true">→</span>
+              </>
+            )}
           </button>
         }
         mobileSubNav={
@@ -499,10 +528,19 @@ export function CbtBlueprintLanding({
                         </p>
                         <button
                           type="button"
+                          disabled={isLaunching}
+                          aria-busy={isLaunching}
                           onClick={onRestartFresh}
-                          className="mt-2.5 rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-amber-400"
+                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-75"
                         >
-                          {copy.restart}
+                          {isLaunching ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                              <span>{copy.startingCbt}</span>
+                            </>
+                          ) : (
+                            copy.restart
+                          )}
                         </button>
                       </div>
                     ) : hasInProgressAttempt ? (
@@ -596,19 +634,70 @@ export function CbtBlueprintLanding({
                     </div>
                   )}
 
+                  {launchError ? (
+                    <div
+                      role="alert"
+                      data-launch-error-alert
+                      className="mt-4 flex items-start gap-3 rounded-xl border border-rose-500/40 bg-rose-950/60 p-3.5"
+                    >
+                      <AlertTriangle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold text-rose-200">
+                          {copy.launchFailedTitle}
+                        </div>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-rose-200/85">
+                          {launchError}
+                        </p>
+                        <div className="mt-2.5 flex items-center gap-3">
+                          <button
+                            type="button"
+                            disabled={isLaunching}
+                            aria-busy={isLaunching}
+                            onClick={() => onLaunchCbt()}
+                            className="rounded-md border border-rose-400/30 bg-rose-500/20 px-2.5 py-1 text-[11px] font-semibold text-rose-100 transition hover:bg-rose-500/30 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {copy.retry}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isLaunching}
+                            onClick={() => onDismissLaunchError?.()}
+                            className="text-[11px] font-medium text-rose-300/85 transition hover:text-rose-100 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {copy.dismiss}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+
                   <div className="mt-5 space-y-2.5">
                     <button
                       type="button"
                       data-launch-cbt
+                      disabled={isLaunching}
+                      aria-busy={isLaunching}
                       onClick={() => onLaunchCbt()}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-500"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-500 disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:translate-y-0"
                     >
-                      <span>
-                        {hasInProgressAttempt
-                          ? copy.resumeLive
-                          : `${copy.startLive} (${totalQs} ${copy.questionCount})`}
-                      </span>
-                      <span aria-hidden="true">→</span>
+                      {isLaunching ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                          <span>{copy.startingCbt}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>
+                            {hasInProgressAttempt
+                              ? copy.resumeLive
+                              : `${copy.startLive} (${totalQs} ${copy.questionCount})`}
+                          </span>
+                          <span aria-hidden="true">→</span>
+                        </>
+                      )}
                     </button>
                     <a
                       href="#chapter-breakdown"
@@ -909,10 +998,19 @@ export function CbtBlueprintLanding({
                                 </div>
                                 <button
                                   type="button"
+                                  disabled={isLaunching}
+                                  aria-busy={isLaunching}
                                   onClick={() => onLaunchCbt(row.firstQuestionIndex)}
-                                  className="shrink-0 rounded-xl bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
+                                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--site-navy)] px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-75"
                                 >
-                                  {hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} →`}
+                                  {isLaunching ? (
+                                    <>
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                                      <span>{copy.startingCbt}</span>
+                                    </>
+                                  ) : (
+                                    hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} →`
+                                  )}
                                 </button>
                               </div>
                             )}
@@ -1019,10 +1117,19 @@ export function CbtBlueprintLanding({
                     </div>
                     <button
                       type="button"
+                      disabled={isLaunching}
+                      aria-busy={isLaunching}
                       onClick={() => onLaunchCbt(row.firstQuestionIndex)}
-                      className="mt-3 min-h-[44px] w-full rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white"
+                      className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--site-navy)] py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-75"
                     >
-                      {hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} in CBT →`}
+                      {isLaunching ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                          <span>{copy.startingCbt}</span>
+                        </>
+                      ) : (
+                        hi ? `प्रश्न ${row.firstQuestionIndex + 1} से शुरू करें →` : `Start at Q${row.firstQuestionIndex + 1} in CBT →`
+                      )}
                     </button>
                   </div>
                 ))
@@ -1060,10 +1167,19 @@ export function CbtBlueprintLanding({
               <button
                 type="button"
                 data-launch-cbt
+                disabled={isLaunching}
+                aria-busy={isLaunching}
                 onClick={() => onLaunchCbt()}
-                className="rounded-xl bg-[var(--site-navy)] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--site-navy)] px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-75"
               >
-                {hi ? 'CBT इंटरफ़ेस शुरू करें →' : 'Launch CBT Interface →'}
+                {isLaunching ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    <span>{copy.startingCbt}</span>
+                  </>
+                ) : (
+                  hi ? 'CBT इंटरफ़ेस शुरू करें →' : 'Launch CBT Interface →'
+                )}
               </button>
             </div>
 
@@ -1176,11 +1292,22 @@ export function CbtBlueprintLanding({
         <button
           type="button"
           data-launch-cbt
+          disabled={isLaunching}
+          aria-busy={isLaunching}
           onClick={() => onLaunchCbt()}
-          className="site-header-cta flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold"
+          className="site-header-cta flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-75"
         >
-          <span>{hasInProgressAttempt ? copy.resumeCbt : `${copy.startFreeCbt} (${totalQs} ${copy.questionCount})`}</span>
-          <span aria-hidden="true">→</span>
+          {isLaunching ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              <span>{copy.startingCbt}</span>
+            </>
+          ) : (
+            <>
+              <span>{hasInProgressAttempt ? copy.resumeCbt : `${copy.startFreeCbt} (${totalQs} ${copy.questionCount})`}</span>
+              <span aria-hidden="true">→</span>
+            </>
+          )}
         </button>
       </div>
 

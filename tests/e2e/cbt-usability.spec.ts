@@ -162,3 +162,145 @@ test('mobile 390x844 pins Previous and Save & Next inside viewport and opens pal
   await expect(page.locator('#cbt-palette')).toBeHidden();
   await expect(page.locator('#cbt-q-num')).toHaveText(`Q2 / ${paper.questions.length}`);
 });
+
+test('blueprint shows pending state on delayed POST, inline alert on failure, preserves selection, and recovers on retry', async ({ page }) => {
+  const paper = buildAttemptPaperPayload();
+  const baseQ = paper.questions[0];
+  if (!baseQ) throw new Error('Expected a fixture question');
+  paper.questions.push(
+    { ...baseQ, id: '00000000-0000-4000-8000-000000009001', externalId: 'partd-hi', partDVariant: 'hindi' },
+    { ...baseQ, id: '00000000-0000-4000-8000-000000009002', externalId: 'partd-en', partDVariant: 'english' },
+  );
+
+  let postAttempt = 0;
+  const postGate: { release: (() => void) | null } = { release: null };
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route('**/api/mocks/**/paper/', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ json: { ok: true, data: paper } });
+      return;
+    }
+
+    postAttempt += 1;
+    const currentAttempt = postAttempt;
+    await new Promise<void>((resolve) => {
+      postGate.release = resolve;
+    });
+
+    if (currentAttempt <= 2) {
+      await route.fulfill({
+        status: 503,
+        json: {
+          ok: false,
+          error: {
+            code: 'SERVICE_UNAVAILABLE',
+            message: 'Connection timed out while starting your attempt. Your exam setup is still ready.',
+          },
+        },
+      });
+      return;
+    }
+
+    await route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          paper,
+          clientAttemptUid: route.request().postDataJSON().resumeUid ?? crypto.randomUUID(),
+        },
+      },
+    });
+  });
+
+  await page.goto('/ssc-gd/mock-test/cbt-1-mock-test-01/');
+  const partDEnglish = page.getByRole('group', { name: 'Part D language choice' }).getByRole('button', { name: 'English' });
+  await partDEnglish.click();
+  await expect(partDEnglish).toHaveAttribute('aria-pressed', 'true');
+
+  const visibleStartButtons = page.locator('[data-launch-cbt]:visible');
+  await visibleStartButtons.first().click();
+
+  // Pending state while POST is in flight
+  await expect.poll(() => postAttempt).toBe(1);
+  const startCount = await visibleStartButtons.count();
+  expect(startCount).toBeGreaterThanOrEqual(2);
+  for (let i = 0; i < startCount; i += 1) {
+    await expect(visibleStartButtons.nth(i)).toBeDisabled();
+    await expect(visibleStartButtons.nth(i)).toHaveAttribute('aria-busy', 'true');
+    await expect(visibleStartButtons.nth(i)).toContainText('Starting CBT…');
+  }
+
+  // Fail first POST -> blueprint stays mounted with inline alert and preserved Part D selection
+  postGate.release?.();
+  const alert = page.locator('[data-launch-error-alert]');
+  await expect(alert).toBeVisible();
+  await expect(alert).toHaveAttribute('role', 'alert');
+  await expect(alert).toContainText('Could not start CBT');
+  await expect(alert).toContainText('Connection timed out while starting your attempt.');
+  await expect(page.getByRole('heading', { name: 'Mock Test Unavailable' })).toHaveCount(0);
+  await expect(partDEnglish).toHaveAttribute('aria-pressed', 'true');
+  await expect(visibleStartButtons.first()).toBeEnabled();
+
+  // Dismiss hides the inline alert
+  await alert.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(alert).toHaveCount(0);
+
+  // Trigger a second failure, then retry inline to recover
+  await visibleStartButtons.first().click();
+  await expect.poll(() => postAttempt).toBe(2);
+  postGate.release?.();
+  await expect(alert).toBeVisible();
+
+  await alert.getByRole('button', { name: 'Retry' }).click();
+  await expect.poll(() => postAttempt).toBe(3);
+  await expect(alert).toHaveCount(0);
+  await expect(visibleStartButtons.first()).toBeDisabled();
+  await expect(visibleStartButtons.first()).toContainText('Starting CBT…');
+
+  postGate.release?.();
+  await expect(page.locator('#cbt-overlay')).toBeVisible();
+});
+
+test('?start=1 auto-launch shows pending blueprint feedback while POST is in flight', async ({ page }) => {
+  const paper = buildAttemptPaperPayload('en');
+  paper.test.kind = 'pyq_shift';
+  paper.test.slug = 'rrb-ntpc-graduate-2026-03-27-shift-3-en';
+  paper.test.setSlug = 'graduate-2026-03-27-shift-3-en';
+
+  let postStarted = false;
+  const postGate: { release: (() => void) | null } = { release: null };
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route('**/api/mocks/**/paper/', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ json: { ok: true, data: paper } });
+      return;
+    }
+
+    postStarted = true;
+    await new Promise<void>((resolve) => {
+      postGate.release = resolve;
+    });
+    await route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          paper,
+          clientAttemptUid: route.request().postDataJSON().resumeUid ?? crypto.randomUUID(),
+        },
+      },
+    });
+  });
+
+  await page.goto('/ssc-gd/mock-test/cbt-1-mock-test-01/?start=1');
+  await expect.poll(() => postStarted).toBe(true);
+
+  const visibleStartButtons = page.locator('[data-launch-cbt]:visible');
+  await expect(visibleStartButtons.first()).toBeDisabled();
+  await expect(visibleStartButtons.first()).toHaveAttribute('aria-busy', 'true');
+  await expect(visibleStartButtons.first()).toContainText('Starting CBT…');
+
+  postGate.release?.();
+  await expect(page.locator('#cbt-overlay')).toBeVisible();
+});
