@@ -811,7 +811,7 @@ export function CbtRunnerOverlay({
                   id="cbt-mark-next"
                   type="button"
                   onClick={handleMarkAndNext}
-                  className="min-h-[44px] min-w-0 rounded-xl border border-violet-300 bg-violet-50 px-2.5 py-1.5 text-xs font-bold leading-tight text-violet-800 hover:bg-violet-100 sm:px-3.5 sm:py-2"
+                  className="min-h-[44px] min-w-0 rounded-xl border border-site-review-border bg-site-review-surface px-2.5 py-1.5 text-xs font-bold leading-tight text-site-review-text hover:bg-site-review-surface-hover sm:px-3.5 sm:py-2"
                 >
                   {copy.reviewNext}
                 </button>

@@ -2,7 +2,7 @@ import { catalogCopy } from '@/lib/i18n';
 
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-slate-50" role="status" aria-live="polite" aria-busy="true">
+    <div className="min-h-screen bg-site-canvas" role="status" aria-live="polite" aria-busy="true">
       <div className="site-header h-16 w-full" />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <span className="sr-only">{catalogCopy.loading}</span>
@@ -16,8 +16,8 @@ export default function Loading() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="site-card h-64 animate-pulse bg-white/80" />
-          <div className="site-card h-64 animate-pulse bg-white/80" />
+          <div className="site-card h-64 animate-pulse bg-site-surface-translucent" />
+          <div className="site-card h-64 animate-pulse bg-site-surface-translucent" />
         </div>
       </main>
     </div>
