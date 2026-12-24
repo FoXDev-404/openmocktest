@@ -56,7 +56,7 @@ export function ReportSolutionsTab({ report, lang }: Props) {
                   {t(lang, 'correctAnswer')}
                 </p>
                 <div className="mt-1 flex items-start gap-2 text-sm text-slate-800">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-emerald-600 text-[11px] font-extrabold text-white">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-[var(--status-success-bg)] text-[11px] font-extrabold text-white">
                     {LETTERS[q.correctIndex] ?? ''}
                   </span>
                   <RichText

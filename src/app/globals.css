@@ -17,7 +17,15 @@
   --site-ink: #0f172a;
   --site-muted: #475569;
   --site-border: #cbd5e1;
+  --site-control-border: #64748b;
   --site-subtle-border: #e2e8f0;
+  --status-success-bg: #047857;
+  --status-success-bg-hover: #065f46;
+  --status-success-text: #047857;
+  --status-success-fill: #047857;
+  --status-danger-bg: #be123c;
+  --status-danger-text: #be123c;
+  --chart-bar-muted: #3b82f6;
   --site-radius: 0.75rem;
   --site-card-radius: 1rem;
   --site-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
@@ -573,9 +581,9 @@ main:focus {
 }
 .site-button { background: var(--site-brand); color: white; }
 .site-button:hover:not(:disabled) { background: var(--site-brand-hover); }
-.site-button-secondary { border: 1px solid var(--site-border); background: var(--site-surface); color: var(--site-ink); }
+.site-button-secondary { border: 1px solid var(--site-control-border); background: var(--site-surface); color: var(--site-ink); }
 .site-button-secondary:hover:not(:disabled) { background: var(--site-canvas); }
-.site-field { border: 1px solid var(--site-border); border-radius: var(--site-radius); background: var(--site-surface); color: var(--site-ink); }
+.site-field { border: 1px solid var(--site-control-border); border-radius: var(--site-radius); background: var(--site-surface); color: var(--site-ink); }
 .site-link { color: var(--site-brand); }
 .site-link:hover { text-decoration: underline; }
 .site-table th { color: var(--site-ink); }
@@ -603,4 +611,13 @@ main:focus {
 
 @media (orientation: landscape) and (max-height: 500px) {
   .cbt-toolbar { padding-block: 0.25rem; }
+}
+
+@media (forced-colors: active) {
+  .site-button,
+  .site-button-secondary,
+  .site-field,
+  .study-search {
+    border: 1px solid ButtonBorder;
+  }
 }

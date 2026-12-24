@@ -269,7 +269,7 @@ function TypingRun({
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-center">
             <div className="text-[11px] font-medium text-slate-600 uppercase tracking-wide">Accuracy</div>
-            <div className="font-mono font-bold tabular-nums text-2xl text-emerald-600 mt-1">
+            <div className="font-mono font-bold tabular-nums text-2xl text-[var(--status-success-text)] mt-1">
               <span id="typingAccuracy">{metrics.accuracy}</span>
               <span className="text-xs font-medium text-slate-600">%</span>
             </div>
@@ -305,8 +305,8 @@ function TypingRun({
               if (typedCharacter !== undefined) {
                 spanClass =
                   typedCharacter === character
-                    ? 'text-emerald-600 font-semibold'
-                    : 'text-rose-600 bg-rose-100 rounded-sm font-semibold';
+                    ? 'text-[var(--status-success-text)] font-semibold'
+                    : 'text-[var(--status-danger-text)] bg-rose-100 rounded-sm font-semibold';
               } else if (index === typed.length && !finished) {
                 spanClass = 'char-current';
               }
@@ -367,14 +367,14 @@ function TypingRun({
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-800">{benchmark.label}</span>
                     <span
-                      className={`font-mono font-semibold ${met ? 'text-emerald-600' : 'text-slate-600'}`}
+                      className={`font-mono font-semibold ${met ? 'text-[var(--status-success-text)]' : 'text-slate-600'}`}
                     >
                       {metrics.wpm} / {benchmark.targetWpm} WPM
                     </span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-150 ${met ? 'bg-emerald-500' : 'bg-blue-600'}`}
+                      className={`h-full rounded-full transition-all duration-150 ${met ? 'bg-[var(--status-success-fill)]' : 'bg-blue-600'}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>

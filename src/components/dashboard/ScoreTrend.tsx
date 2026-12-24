@@ -95,7 +95,7 @@ export function ScoreTrend({ attempts, lang }: { attempts: readonly ClientAttemp
                           className={
                             newest
                               ? 'h-full w-full rounded-t-md bg-blue-600'
-                              : 'h-full w-full rounded-t-md bg-blue-200'
+                              : 'h-full w-full rounded-t-md bg-[var(--chart-bar-muted)]'
                           }
                         />
                       </div>
