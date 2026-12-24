@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { CbtPaletteMarker } from '@/components/status/StatusIndicators';
 import { ROUTES, examHubPath } from '@/config/routes';
 import {
   buildSectionBreakdownRows,
@@ -719,33 +720,23 @@ export function CbtBlueprintLanding({
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-700">
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-emerald-500 font-bold text-white">
-                    1
-                  </span>
+                  <CbtPaletteMarker status="answered" value={1} size="legend" />
                   <span>{copy.answered}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-rose-500 font-bold text-white">
-                    2
-                  </span>
+                  <CbtPaletteMarker status="not_answered" value={2} size="legend" />
                   <span>{copy.not_answered}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-slate-300 bg-white font-bold text-slate-700">
-                    3
-                  </span>
+                  <CbtPaletteMarker status="not_visited" value={3} size="legend" />
                   <span>{copy.not_visited}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-violet-600 font-bold text-white">
-                    4
-                  </span>
+                  <CbtPaletteMarker status="marked" value={4} size="legend" />
                   <span>{copy.marked}</span>
                 </div>
                 <div className="col-span-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-violet-600 font-bold text-white ring-2 ring-emerald-400">
-                    5
-                  </span>
+                  <CbtPaletteMarker status="answered_marked" value={5} size="legend" />
                   <span>{hi ? 'उत्तर दिया और समीक्षा के लिए चिह्नित (मूल्यांकित)' : 'Answered & Marked for Review (evaluated)'}</span>
                 </div>
               </div>

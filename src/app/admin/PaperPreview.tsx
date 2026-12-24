@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { RichText } from '@/components/RichText';
+import { PaperPreviewStatusTile } from '@/components/status/StatusIndicators';
 import { filterQuestionsForPartD, paperHasPartDVariants } from '@/lib/cbt';
 import { adminCatalogCopy, builderCopy, questionBankCopy } from '@/lib/i18n';
 import type { PaperDraft, PickedQuestion } from '@/lib/paper-builder';
@@ -43,9 +44,17 @@ export function PaperPreview({ paper, items, lang, close }: {
     </div>
     {!row ? <p>{c.empty}</p> : <>
       <div className="flex max-h-28 flex-wrap gap-1 overflow-auto">
-        {list.map((item, i) => <button key={item.id} onClick={() => jump(i)} aria-current={i === index ? 'step' : undefined}
-          className={'min-h-9 min-w-9 rounded-lg border text-sm font-bold ' + (i === index ? 'bg-blue-700 text-white'
-            : answers[item.id] === undefined ? 'bg-white' : 'bg-emerald-100 text-emerald-900')}>{i + 1}</button>)}
+        {list.map((item, i) => (
+          <PaperPreviewStatusTile
+            key={item.id}
+            questionNumber={i + 1}
+            questionLabel={bank.question}
+            answered={answers[item.id] !== undefined}
+            current={i === index}
+            lang={lang}
+            onClick={() => jump(i)}
+          />
+        ))}
       </div>
       <p className="font-bold">{row.sectionCode} · {bank.question} {index + 1} / {list.length}</p>
       <div lang={hi ? 'hi' : 'en'} className="space-y-3 [overflow-wrap:anywhere]">

@@ -1707,3 +1707,27 @@ export const historicalScoreCopy = {
   en: { title: 'Saved score', detail: 'The original paper version is unavailable, so a question-by-question review cannot be verified.' },
   hi: { title: 'सहेजे गए अंक', detail: 'प्रश्नपत्र का मूल संस्करण उपलब्ध नहीं है, इसलिए हर प्रश्न की समीक्षा सत्यापित नहीं की जा सकती।' },
 };
+
+export const statusIndicatorCopy = {
+  en: {
+    correct: 'Correct',
+    incorrect: 'Incorrect',
+    spotOn: 'Spot on (+2 Marks)!',
+    incorrectFeedback: 'Incorrect.',
+    correctAnswerOption: 'Correct answer: Option',
+    explanation: 'Explanation:',
+    answered: 'Answered',
+    unanswered: 'Not answered',
+  },
+  hi: {
+    correct: 'सही',
+    incorrect: 'गलत',
+    spotOn: 'बिल्कुल सही (+2 अंक)!',
+    incorrectFeedback: 'गलत उत्तर।',
+    correctAnswerOption: 'सही उत्तर: विकल्प',
+    explanation: 'व्याख्या:',
+    answered: 'उत्तर दिया',
+    unanswered: 'उत्तर नहीं दिया',
+  },
+} as const;
+

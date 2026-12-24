@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
-import { accessibilityCopy, practiceCopy as c } from '@/lib/i18n';
+import { CheckCircle2, XCircle } from 'lucide-react';
+import { accessibilityCopy, practiceCopy as c, statusIndicatorCopy } from '@/lib/i18n';
 import { RichText } from '@/components/RichText';
+import { AnswerStatusBadge, LiveStatusRegion } from '@/components/status/StatusIndicators';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
 import type { DailyQuizPayload, DailyQuizRecordResult, DailyQuizCheckResult } from '@/types/domain';
@@ -144,6 +146,13 @@ function QuizAttempt({
   const explanation = hi
     ? result?.explanationHi ?? result?.explanationEn
     : result?.explanationEn ?? result?.explanationHi;
+  const statusLang = hi ? 'hi' : 'en';
+  const statusCopy = statusIndicatorCopy[statusLang];
+  const isCorrectAnswer = answered && selected === result?.correctIndex;
+  const correctLetter =
+    result && result.correctIndex >= 0 && result.correctIndex < OPTION_LETTERS.length
+      ? OPTION_LETTERS[result.correctIndex]
+      : '';
 
   async function choose(questionId: string, optionIndex: number) {
     if (answered || busy) return;
@@ -327,15 +336,17 @@ function QuizAttempt({
               : question.optionsEn ?? question.optionsHi ?? []
             )?.map(
               (option, optionIndex) => {
+                const isOptionCorrect = answered && optionIndex === result?.correctIndex;
+                const isOptionIncorrect = answered && optionIndex === selected && !isOptionCorrect;
                 let classes =
                   'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
                 if (answered) {
-                  if (optionIndex === result?.correctIndex) {
+                  if (isOptionCorrect) {
                     classes =
                       'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
-                  } else if (optionIndex === selected) {
+                  } else if (isOptionIncorrect) {
                     classes =
-                      'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
+                      'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-dashed border-rose-400 bg-rose-50 text-rose-950 text-sm font-semibold flex items-center gap-3';
                   } else {
                     classes =
                       'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 text-sm font-medium flex items-center gap-3';
@@ -352,38 +363,52 @@ function QuizAttempt({
                     <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0">
                       {OPTION_LETTERS[optionIndex]}
                     </span>{' '}
-                    <RichText html={option} questionProse />
+                    <RichText html={option} questionProse className="min-w-0 flex-1" />
+                    {isOptionCorrect ? (
+                      <AnswerStatusBadge status="correct" lang={statusLang} className="ml-auto" />
+                    ) : isOptionIncorrect ? (
+                      <AnswerStatusBadge status="incorrect" lang={statusLang} className="ml-auto" />
+                    ) : null}
                   </button>
                 );
               },
             )}
           </div>
 
-          <div
+          <LiveStatusRegion
             id="dailyQFeedback"
-            className={
-              answered && (result.isCorrect || explanation)
-                ? selected === result?.correctIndex
-                  ? 'mt-4 p-3 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'mt-4 p-3 rounded-xl text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900'
-                : 'hidden mt-4 p-3 rounded-xl text-xs leading-relaxed border'
-            }
+            active={answered}
+            tone={isCorrectAnswer ? 'success' : 'warning'}
           >
-            {answered && (result.isCorrect || explanation) ? (
-              <>
-                <strong>
-                  {selected === result?.correctIndex
-                    ? hi
-                      ? 'बिल्कुल सही (+2 अंक)!'
-                      : 'Spot on (+2 Marks)!'
-                    : hi
-                      ? 'व्याख्या:'
-                      : 'Explanation:'}
-                </strong>{' '}
-                {explanation && <RichText questionProse html={explanation} className="inline" />}
-              </>
-            ) : null}
-          </div>
+            <div className="flex items-start gap-2">
+              {isCorrectAnswer ? (
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+              ) : (
+                <XCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
+              )}
+              <div className="min-w-0 flex-1">
+                {isCorrectAnswer ? (
+                  <>
+                    <strong>{statusCopy.spotOn}</strong>{' '}
+                    {explanation && <RichText questionProse html={explanation} className="inline" />}
+                  </>
+                ) : (
+                  <>
+                    <strong>
+                      {statusCopy.incorrectFeedback}{' '}
+                      {correctLetter ? `${statusCopy.correctAnswerOption} ${correctLetter}.` : ''}
+                    </strong>{' '}
+                    {explanation ? (
+                      <>
+                        <strong>{statusCopy.explanation}</strong>{' '}
+                        <RichText questionProse html={explanation} className="inline" />
+                      </>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            </div>
+          </LiveStatusRegion>
         </div>
 
         {/* Quiz Final Result View */}

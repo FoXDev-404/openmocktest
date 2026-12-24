@@ -2,6 +2,11 @@
 
 import { useState, useTransition } from 'react';
 import { RichText } from '@/components/RichText';
+import {
+  CalendarStatusCue,
+  calendarDaySurfaceClass,
+  type CalendarDayStatus,
+} from '@/components/status/StatusIndicators';
 import { DAILY_QUIZ_SUBJECTS } from '@/lib/daily-quiz-schedule';
 import { adminCatalogCopy, faqReviewCopy, quizCalendarCopy } from '@/lib/i18n';
 import { batchSize, type QuizAction } from '@/lib/quiz-calendar';
@@ -55,6 +60,10 @@ export function QuizCalendar({ lang }: { lang: Lang }) {
   }
   const label = ({ day, action }: Calendar['days'][number]) => action === 'publish' ? c.scheduled :
     day <= (data?.today ?? '') ? c.past : action ? r.states[action] : c.empty;
+  const dayStatus = ({ day, action }: Calendar['days'][number]): CalendarDayStatus =>
+    action === 'publish' ? 'scheduled' :
+    day <= (data?.today ?? '') ? 'past' :
+    action ? 'pending' : 'empty';
   const active = data?.days.find(row => row.day === data.date);
   return <section id="quiz-calendar" className="site-card min-w-0 space-y-4 p-4 sm:p-6" aria-busy={busy}>
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -70,17 +79,18 @@ export function QuizCalendar({ lang }: { lang: Lang }) {
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-xs">
         {c.weekdays.map(day => <strong key={day} className="py-2">{day}</strong>)}
-        {data.days.map((row, i) => <button key={row.day} aria-label={row.day + ' ' + label(row)}
-          style={i ? undefined : { gridColumnStart: new Date(row.day).getUTCDay() + 1 }}
-          aria-pressed={row.day === data.date} aria-current={row.day === data.today ? 'date' : undefined}
-          onClick={() => load(row.day)}
-          className={'min-h-11 min-w-0 rounded-lg border p-1 font-semibold ' +
-            (row.day === data.date ? 'border-blue-700 bg-blue-700 text-white' :
-              row.action === 'publish' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' :
-              row.action && row.day > data.today ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-slate-200')}>
-          {Number(row.day.slice(-2))}
-          <span className="hidden break-words lg:block">{row.day === data.today ? c.today : label(row)}</span>
-        </button>)}
+        {data.days.map((row, i) => {
+          const status = dayStatus(row);
+          const dayLabel = row.day === data.today ? c.today : label(row);
+          return <button key={row.day} type="button" aria-label={row.day + ' ' + label(row)}
+            style={i ? undefined : { gridColumnStart: new Date(row.day).getUTCDay() + 1 }}
+            aria-pressed={row.day === data.date} aria-current={row.day === data.today ? 'date' : undefined}
+            onClick={() => load(row.day)}
+            className={calendarDaySurfaceClass(status, row.day === data.date)}>
+            <span>{Number(row.day.slice(-2))}</span>
+            <CalendarStatusCue status={status} label={dayLabel} />
+          </button>;
+        })}
       </div>
       {data.reason && <p className="break-words text-sm">{r.reason} · {data.reason}</p>}
       {data.stale && <p role="alert" className="text-amber-900">{c.conflict}</p>}
