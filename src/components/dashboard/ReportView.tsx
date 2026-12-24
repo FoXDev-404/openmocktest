@@ -1,6 +1,6 @@
 'use client';
 import type { Layout } from '@/lib/page-builder';
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { QuestionReview } from '@/components/result/QuestionReview';
 import {
@@ -26,7 +26,23 @@ export function ReportView({ data, lang, layout }: { layout?: Layout; data: Dash
   const c = dashboardCopy[lang];
   const [tab, setTab] = useState<ReportTab>('result');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const report = data.report;
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = REPORT_TABS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    const nextTab = REPORT_TABS[nextIndex];
+    if (!nextTab) return;
+    event.preventDefault();
+    setTab(nextTab);
+    tabRefs.current[nextIndex]?.focus();
+  }
 
   function showToast(message: string) {
     setToastMessage(message);
@@ -60,11 +76,14 @@ export function ReportView({ data, lang, layout }: { layout?: Layout; data: Dash
 
       <div className="no-print overflow-x-auto border-b border-slate-200">
         <div role="tablist" aria-label={c.reportTabs} className="flex min-w-max">
-          {REPORT_TABS.map((item) => {
+          {REPORT_TABS.map((item, index) => {
             const active = item === tab;
             return (
               <button
                 key={item}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
                 type="button"
                 role="tab"
                 id={`report-tab-${item}`}
@@ -72,6 +91,7 @@ export function ReportView({ data, lang, layout }: { layout?: Layout; data: Dash
                 aria-controls={`report-panel-${item}`}
                 tabIndex={active ? 0 : -1}
                 onClick={() => setTab(item)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={
                   active
                     ? 'inline-flex min-h-[44px] items-center border-b-2 border-blue-600 px-4 text-sm font-bold text-[var(--site-brand)]'

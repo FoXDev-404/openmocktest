@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
-import { useSyncExternalStore, useState } from 'react';
+import type { FormEvent, KeyboardEvent } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { BellOff, CalendarDays, Monitor, Moon, Sun, Target } from 'lucide-react';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { EXAM_HUBS } from '@/config/exams';
@@ -424,11 +424,35 @@ const appearanceOptions: {
 
 export function AppearancePanel({ lang, profileHref }: { lang: Lang; profileHref: string }) {
   const c = dashboardCopy[lang];
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const preference = useSyncExternalStore(
     subscribeAppearance,
     () => parseThemePreference(document.documentElement.dataset.preference),
     () => 'system',
   );
+  const activeIndex = appearanceOptions.findIndex((option) => option.value === preference);
+  const focusableIndex = activeIndex >= 0 ? activeIndex : 0;
+
+  function handleOptionKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = appearanceOptions.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      nextIndex = (index + 1) % count;
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+    if (nextIndex === null) return;
+    const nextOption = appearanceOptions[nextIndex];
+    if (!nextOption) return;
+    event.preventDefault();
+    setThemePreference(nextOption.value);
+    optionRefs.current[nextIndex]?.focus();
+  }
+
   return (
     <section aria-labelledby="appearance-heading" className="site-card p-6">
       <h2 id="appearance-heading" className="text-lg font-extrabold text-slate-900">
@@ -436,17 +460,22 @@ export function AppearancePanel({ lang, profileHref }: { lang: Lang; profileHref
       </h2>
       <p className="mt-1 text-sm text-slate-600">{c.appearanceIntro}</p>
       <div role="radiogroup" aria-label={c.appearanceTheme} className="mt-5 grid gap-3 sm:grid-cols-3">
-        {appearanceOptions.map((option) => {
+        {appearanceOptions.map((option, index) => {
           const active = option.value === preference;
           const Icon = option.icon;
           return (
             <button
               key={option.value}
+              ref={(element) => {
+                optionRefs.current[index] = element;
+              }}
               id={`appearance-theme-${option.value}`}
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={index === focusableIndex ? 0 : -1}
               onClick={() => setThemePreference(option.value)}
+              onKeyDown={(event) => handleOptionKeyDown(event, index)}
               className={
                 active
                   ? 'flex min-h-[44px] items-center gap-3 rounded-2xl border-2 border-blue-600 bg-blue-50 px-4 py-3 text-left text-sm font-bold text-blue-800'

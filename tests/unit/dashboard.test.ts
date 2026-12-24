@@ -534,6 +534,9 @@ describe('ProfileSettings', () => {
     expect(html).toContain('id="appearance-theme-dark"');
     expect(html.match(/role="radio"/g)).toHaveLength(3);
     expect(html).toMatch(/id="appearance-theme-system"[^>]*aria-checked="true"|aria-checked="true"[^>]*id="appearance-theme-system"/);
+    expect(html).toMatch(/id="appearance-theme-system"[^>]*tabIndex="0"|id="appearance-theme-system"[^>]*tabindex="0"/);
+    expect(html).toMatch(/id="appearance-theme-light"[^>]*tabIndex="-1"|id="appearance-theme-light"[^>]*tabindex="-1"/);
+    expect(html).toMatch(/id="appearance-theme-dark"[^>]*tabIndex="-1"|id="appearance-theme-dark"[^>]*tabindex="-1"/);
     expect(html).toContain('Change your preferred language in the Profile tab.');
     expect(html).toContain('href="/dashboard/profile"');
   });
@@ -756,8 +759,11 @@ describe('ReportView', () => {
     expect(html).toContain('aria-label="Report sections"');
     expect(html.match(/role="tab" id="report-tab-/g)).toHaveLength(3);
     expect(html).toMatch(/id="report-tab-result"[^>]*aria-selected="true"/);
+    expect(html).toMatch(/id="report-tab-result"[^>]*tabindex="0"/);
     expect(html).toMatch(/id="report-tab-review"[^>]*aria-selected="false"/);
+    expect(html).toMatch(/id="report-tab-review"[^>]*tabindex="-1"/);
     expect(html).toMatch(/id="report-tab-solutions"[^>]*aria-selected="false"/);
+    expect(html).toMatch(/id="report-tab-solutions"[^>]*tabindex="-1"/);
     expect(html).toContain('aria-controls="report-panel-result"');
     expect(html).toContain('role="tabpanel"');
     expect(html).toContain('id="report-panel-result"');
