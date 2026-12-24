@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { API_ROUTES } from '@/config/routes';
 import { contactReportCopy as copy } from '@/lib/i18n';
@@ -9,6 +9,60 @@ import { EXAM_HUBS } from '@/config/exams';
 import {
   buildQuestionReport, issueTypes as ISSUE_TYPES, reportContext, supportEmail as SUPPORT_EMAIL,
 } from '@/lib/question-report';
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || '';
+const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+interface TurnstileRenderOptions {
+  sitekey: string;
+  size?: 'invisible' | 'normal' | 'compact' | 'flexible';
+  execution?: 'render' | 'execute';
+  callback?: (token: string) => void;
+  'error-callback'?: () => void;
+  'expired-callback'?: () => void;
+}
+
+interface TurnstileApi {
+  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
+  execute: (widgetId: string) => void;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+let turnstileScriptPromise: Promise<TurnstileApi | null> | null = null;
+
+function loadTurnstileApi(): Promise<TurnstileApi | null> {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+
+  turnstileScriptPromise = new Promise((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[src="${TURNSTILE_SCRIPT_SRC}"]`,
+    );
+    const finish = () => resolve(window.turnstile ?? null);
+    if (existing) {
+      existing.addEventListener('load', finish, { once: true });
+      existing.addEventListener('error', () => resolve(null), { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SCRIPT_SRC;
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', finish, { once: true });
+    script.addEventListener('error', () => resolve(null), { once: true });
+    document.head.appendChild(script);
+  });
+
+  return turnstileScriptPromise;
+}
 
 function ReportQuery({ onQuery }: { onQuery: (query: string) => void }) {
   const params = useSearchParams();
@@ -28,11 +82,70 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState('');
   const [opened, setOpened] = useState('');
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+  const turnstileResolveRef = useRef<((token: string | null) => void) | null>(null);
   const report = buildQuestionReport({ exam, paper, questionNo, lang, issueType, details }, context);
   const duplicate = !!report && report.summary === opened;
   const validation = exam === 'other'
     ? 'Describe the issue and use a positive question number if provided.'
     : 'Enter the paper and a question number between 1 and 9999.';
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
+    let active = true;
+    void loadTurnstileApi().then((api) => {
+      if (!active || !api || !turnstileContainerRef.current) return;
+      turnstileWidgetIdRef.current = api.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        size: 'invisible',
+        execution: 'execute',
+        callback: (token) => {
+          turnstileResolveRef.current?.(token);
+          turnstileResolveRef.current = null;
+        },
+        'error-callback': () => {
+          turnstileResolveRef.current?.(null);
+          turnstileResolveRef.current = null;
+        },
+        'expired-callback': () => {
+          turnstileResolveRef.current?.(null);
+          turnstileResolveRef.current = null;
+        },
+      });
+    });
+    return () => {
+      active = false;
+      turnstileResolveRef.current?.(null);
+      turnstileResolveRef.current = null;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, []);
+
+  async function requestTurnstileToken(): Promise<string | null> {
+    if (!TURNSTILE_SITE_KEY) return null;
+    const api = await loadTurnstileApi();
+    const widgetId = turnstileWidgetIdRef.current;
+    if (!api || !widgetId) return null;
+
+    return new Promise((resolve) => {
+      const timeout = window.setTimeout(() => {
+        if (turnstileResolveRef.current) {
+          turnstileResolveRef.current = null;
+          resolve(null);
+        }
+      }, 10_000);
+      turnstileResolveRef.current = (token) => {
+        window.clearTimeout(timeout);
+        resolve(token);
+      };
+      api.reset(widgetId);
+      api.execute(widgetId);
+    });
+  }
 
   async function handleCopy() {
     if (!report) return setStatus(validation);
@@ -51,15 +164,35 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
     setSending(true);
     setStatus('');
     try {
+      const turnstileToken = TURNSTILE_SITE_KEY ? await requestTurnstileToken() : null;
+      if (TURNSTILE_SITE_KEY && !turnstileToken) {
+        setStatus(copy.verificationFailed);
+        return;
+      }
       const response = await fetch(API_ROUTES.questionReports, {
         method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(report.input),
+        body: JSON.stringify(
+          turnstileToken ? { ...report.input, turnstileToken } : report.input,
+        ),
       });
+      if (response.status === 429) {
+        setStatus(copy.rateLimited);
+        return;
+      }
+      if (response.status === 403) {
+        setStatus(copy.verificationFailed);
+        return;
+      }
       if (!response.ok || !(await response.json()).ok) throw new Error();
       setSent(report.summary);
       setStatus(copy.received);
     } catch { setStatus(copy.failed); }
-    finally { setSending(false); }
+    finally {
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
+      setSending(false);
+    }
   }
 
   function handleSubmit(event: FormEvent) {
@@ -220,6 +353,9 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
           </div>
 
         </fieldset>
+        {TURNSTILE_SITE_KEY && (
+          <div ref={turnstileContainerRef} aria-hidden="true" className="hidden" />
+        )}
         <p role="status" className="text-xs font-medium text-slate-700">{status}</p>
         {report && (
           <label className="block space-y-1 text-xs font-semibold text-slate-700">

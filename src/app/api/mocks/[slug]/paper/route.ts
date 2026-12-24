@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { parseBody, withDb } from '@/server/http';
 import { openPaper } from '@/server/paper-versions';
+import { enforceRateLimit, RATE_LIMIT_POLICIES } from '@/server/rate-limit';
 import { createHash } from 'node:crypto';
 import { datasetSlug } from '@/lib/validators/dataset';
 import { fail, NO_STORE_HEADERS, ok } from '@/server/http';
@@ -68,6 +69,9 @@ export async function GET(
 }
 
 export async function POST(request: Request, context: { params: Promise<{ slug: string }> }) {
+  const rate = await enforceRateLimit(request, RATE_LIMIT_POLICIES.paperStart);
+  if (!rate.ok) return rate.response;
+
   const slug = datasetSlug.safeParse((await context.params).slug);
   if (!slug.success) return fail(404, 'TEST_NOT_FOUND', 'Mock test not found.', NO_STORE_HEADERS);
   const parsed = await parseBody(request, z.strictObject({ resumeUid: z.uuid().optional() }), NO_STORE_HEADERS);

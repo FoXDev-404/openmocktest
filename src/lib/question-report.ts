@@ -35,13 +35,35 @@ const questionNumber = z.string().regex(/^[1-9]\d{0,3}$/);
 const validExam = (slug: string) =>
   slug === 'daily-quiz' || slug === 'other' || EXAM_HUBS.some((hub) => hub.id === slug);
 
-export const reportInput = z.strictObject({
+const reportInputBase = z.strictObject({
   exam: z.string().max(100).refine(validExam), paper: paperName, questionNo: z.union([questionNumber, z.literal('')]),
   lang: z.enum(['en', 'hi']), issueType: z.enum(issueTypes),
   details: z.string().max(500).regex(/^[^\p{Cs}\u0000]*$/u).transform(v => v.trim().replace(/\s+/gu, ' ')),
   id: z.uuid().optional(), source: sourceId.optional(),
-}).refine(v => v.exam === 'other' ? !!v.details : !!v.paper && !!v.questionNo);
+});
+
+const hasRequiredReportTarget = (v: { exam: string; paper: string; questionNo: string; details: string }) =>
+  v.exam === 'other' ? !!v.details : !!v.paper && !!v.questionNo;
+
+export const reportInput = reportInputBase.refine(hasRequiredReportTarget);
 export type ReportInput = z.infer<typeof reportInput>;
+
+export const reportSubmissionInput = reportInputBase
+  .extend({ turnstileToken: z.string().trim().min(1).max(2048).optional() })
+  .refine(hasRequiredReportTarget);
+export type ReportSubmissionInput = z.infer<typeof reportSubmissionInput>;
+
+/**
+ * Derive a rate-limit target key for a report, explicitly excluding `details`
+ * so one-character edits in free text cannot bypass per-IP + target throttling.
+ */
+export function reportTargetKey(
+  input: Pick<ReportInput, 'exam' | 'paper' | 'questionNo' | 'id'>,
+): string {
+  if (input.id) return `id:${input.id.toLowerCase()}`;
+  const paper = input.paper.trim().toLowerCase().slice(0, 120);
+  return `${input.exam}:${paper}:${input.questionNo || 'general'}`;
+}
 export const reportStates = ['new', 'reviewing', 'correction', 'resolved', 'dismissed'] as const;
 export const inboxQuery = z.strictObject({
   state: z.enum(['all', ...reportStates]), page: z.int().min(0).max(100000),

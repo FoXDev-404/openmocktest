@@ -274,7 +274,9 @@ export const paperStarts = pgTable('paper_starts', {
   clientAttemptUid: uuid('client_attempt_uid').primaryKey().defaultRandom(),
   versionId: uuid('version_id').notNull().references(() => paperVersions.id),
   startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
-}).enableRLS();
+}, (table) => [
+  index('paper_starts_started_at_idx').on(table.startedAt),
+]).enableRLS();
 
 export const testAttempts = pgTable('test_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -304,6 +306,7 @@ export const testAttempts = pgTable('test_attempts', {
     table.id,
   ),
   index('test_attempts_user_test_idx').on(table.userId, table.testId),
+  index('test_attempts_client_attempt_uid_idx').on(table.clientAttemptUid),
 ]);
 
 export const userChapterStats = pgTable('user_chapter_stats', {
@@ -353,3 +356,13 @@ export const guestGradeReceipts = pgTable('guest_grade_receipts', {
   primaryKey({ columns: [table.testId, table.clientAttemptUid] }),
   index('guest_grade_receipts_age').on(table.receivedAt),
 ]);
+
+export const guestHistogramQuotas = pgTable('guest_histogram_quotas', {
+  testId: uuid('test_id').notNull().references(() => mockTests.id, { onDelete: 'cascade' }),
+  clientKeyHash: text('client_key_hash').notNull(),
+  quotaDay: date('quota_day').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  primaryKey({ name: 'guest_histogram_quotas_pkey', columns: [table.testId, table.clientKeyHash, table.quotaDay] }),
+  index('guest_histogram_quotas_age').on(table.createdAt),
+]).enableRLS();
