@@ -51,18 +51,18 @@ export function ReportSolutionsTab({ report, lang }: Props) {
                   <span className="text-xs font-semibold text-slate-600">{chapter}</span>
                 ) : null}
               </div>
-              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              <div className="mt-3 rounded-xl border border-site-success-border bg-site-success-surface p-3">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-site-success-text">
                   {t(lang, 'correctAnswer')}
                 </p>
-                <div className="mt-1 flex items-start gap-2 text-sm text-slate-800">
+                <div className="mt-1 flex items-start gap-2 text-sm text-site-ink">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-[var(--status-success-bg)] text-[11px] font-extrabold text-white">
                     {LETTERS[q.correctIndex] ?? ''}
                   </span>
                   <RichText
                     html={correctOption}
                     questionProse
-                    className="min-w-0 font-semibold text-emerald-950"
+                    className="min-w-0 font-semibold text-site-success-ink"
                   />
                 </div>
               </div>

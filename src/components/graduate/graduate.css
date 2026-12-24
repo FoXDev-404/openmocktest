@@ -5,8 +5,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--study-bg);
-  color: var(--study-ink);
+  background-color: var(--site-canvas);
+  color: var(--site-ink);
 }
 
 html[data-theme="dark"] .grad-page {
@@ -33,7 +33,7 @@ html[data-theme="dark"] .grad-page {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.8125rem;
-  color: var(--study-muted);
+  color: var(--site-muted);
   padding: 0.875rem 0 0.625rem;
 }
 
@@ -42,24 +42,24 @@ html[data-theme="dark"] .grad-page {
   align-items: center;
   min-width: 24px;
   min-height: 24px;
-  color: var(--study-muted);
+  color: var(--site-muted);
   font-weight: 500;
   text-decoration: none;
 }
 
 .grad-breadcrumb a:hover {
-  color: var(--study-link);
+  color: var(--site-link);
   text-decoration: underline;
 }
 
 .grad-breadcrumb [aria-current="page"] {
-  color: var(--study-ink);
+  color: var(--site-ink);
   font-weight: 600;
 }
 
 .grad-card {
-  background-color: var(--study-card);
-  border: 1px solid var(--study-line);
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.875rem;
   box-shadow: var(--site-shadow);
   min-width: 0;
@@ -84,9 +84,9 @@ html[data-theme="dark"] .grad-page {
   width: 3.75rem;
   height: 3.75rem;
   border-radius: 0.875rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   background-color: var(--grad-pill-bg);
-  color: var(--study-link);
+  color: var(--site-link);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@ html[data-theme="dark"] .grad-page {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--study-link);
+  color: var(--site-link);
 }
 
 .grad-hero-title {
@@ -107,7 +107,7 @@ html[data-theme="dark"] .grad-page {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .grad-check-strip {
@@ -123,7 +123,7 @@ html[data-theme="dark"] .grad-page {
   gap: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .grad-check-item svg {
@@ -132,14 +132,14 @@ html[data-theme="dark"] .grad-page {
 }
 
 .grad-highlights-panel {
-  border-top: 1px solid var(--study-line);
+  border-top: 1px solid var(--site-subtle-border);
   padding-top: 1rem;
 }
 
 @media (min-width: 1024px) {
   .grad-highlights-panel {
     border-top: 0;
-    border-left: 1px solid var(--study-line);
+    border-left: 1px solid var(--site-subtle-border);
     padding-top: 0;
     padding-left: 1.75rem;
   }
@@ -151,7 +151,7 @@ html[data-theme="dark"] .grad-page {
   gap: 0.625rem;
   padding-block: 0.425rem;
   font-size: 0.8125rem;
-  border-bottom: 1px dashed var(--study-line);
+  border-bottom: 1px dashed var(--site-subtle-border);
 }
 
 .grad-kv-row:last-child {
@@ -163,8 +163,8 @@ html[data-theme="dark"] .grad-page {
   top: var(--site-header-height);
   z-index: 30;
   margin-top: 1rem;
-  background-color: var(--study-card);
-  border: 1px solid var(--study-line);
+  background-color: var(--site-surface);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.75rem;
   box-shadow: var(--site-shadow);
 }
@@ -190,7 +190,7 @@ html[data-theme="dark"] .grad-page {
   border-radius: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--study-muted);
+  color: var(--site-muted);
   white-space: nowrap;
   text-decoration: none;
   border-bottom: 2px solid transparent;
@@ -204,12 +204,12 @@ html[data-theme="dark"] .grad-page {
 }
 
 .grad-anchor-link:hover {
-  color: var(--study-ink);
+  color: var(--site-ink);
   background-color: var(--grad-tint);
 }
 
 .grad-anchor-link[aria-current="true"] {
-  color: var(--study-link);
+  color: var(--site-link);
   background-color: var(--grad-pill-bg);
   font-weight: 700;
 }
@@ -224,7 +224,7 @@ html[data-theme="dark"] .grad-page {
   font-size: clamp(1.25rem, 2.2vw, 1.5625rem);
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .grad-practice-grid {
@@ -261,7 +261,7 @@ html[data-theme="dark"] .grad-page {
   padding: 0.25rem;
   border-radius: 0.625rem;
   background-color: var(--grad-tint);
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
 }
 
 .grad-seg-btn {
@@ -270,7 +270,7 @@ html[data-theme="dark"] .grad-page {
   border-radius: 0.45rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--study-muted);
+  color: var(--site-muted);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -292,7 +292,7 @@ html[data-theme="dark"] .grad-page {
   background-color: var(--grad-tint);
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .grad-paper-row {
@@ -300,15 +300,15 @@ html[data-theme="dark"] .grad-page {
   flex-direction: column;
   gap: 0.75rem;
   padding: 0.875rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.75rem;
-  background-color: var(--study-card);
+  background-color: var(--site-surface);
   transition: border-color 0.15s ease;
   min-width: 0;
 }
 
 .grad-paper-row:hover {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
 }
 
 @media (min-width: 640px) {
@@ -323,13 +323,13 @@ html[data-theme="dark"] .grad-page {
   display: inline-block;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--study-ink);
+  color: var(--site-ink);
   text-decoration: none;
   line-height: 1.35;
 }
 
 .grad-paper-title:hover {
-  color: var(--study-link);
+  color: var(--site-link);
   text-decoration: underline;
 }
 
@@ -344,10 +344,10 @@ html[data-theme="dark"] .grad-page {
 .grad-lang-seg {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.5rem;
   padding: 0.1875rem;
-  background-color: var(--study-bg);
+  background-color: var(--site-canvas);
 }
 
 .grad-lang-opt {
@@ -356,13 +356,13 @@ html[data-theme="dark"] .grad-page {
   border-radius: 0.375rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--study-muted);
+  color: var(--site-muted);
   white-space: nowrap;
 }
 
 .grad-lang-opt[aria-pressed="true"] {
-  background-color: var(--study-card);
-  color: var(--study-ink);
+  background-color: var(--site-surface);
+  color: var(--site-ink);
   box-shadow: 0 1px 2px rgb(15 37 68 / 12%);
 }
 
@@ -419,9 +419,9 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   margin-top: 1rem;
   padding: 0.5rem 1rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background-color: var(--study-bg);
-  color: var(--study-link);
+  border: 1px solid var(--site-subtle-border);
+  background-color: var(--site-canvas);
+  color: var(--site-link);
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
@@ -429,7 +429,7 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
 }
 
 .grad-outline-btn:hover {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
   background-color: var(--grad-pill-bg);
 }
 
@@ -468,14 +468,14 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
 .grad-table th,
 .grad-table td {
   padding: 0.55rem 0.625rem;
-  border-bottom: 1px solid var(--study-line);
+  border-bottom: 1px solid var(--site-subtle-border);
   text-align: left;
   vertical-align: top;
 }
 
 .grad-table th {
   font-weight: 700;
-  color: var(--study-ink);
+  color: var(--site-ink);
   background-color: var(--grad-tint);
 }
 
@@ -500,8 +500,8 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   min-width: 0;
   padding: 0.625rem 0.75rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background-color: var(--study-bg);
+  border: 1px solid var(--site-subtle-border);
+  background-color: var(--site-canvas);
   text-align: left;
   display: flex;
   align-items: center;
@@ -512,9 +512,9 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 999px;
-  border: 1px solid var(--study-line);
-  background-color: var(--study-card);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background-color: var(--site-surface);
+  color: var(--site-ink);
   font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
   font-weight: 800;
@@ -525,7 +525,7 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
 }
 
 .grad-step-box[data-emphasis="true"] {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
   background-color: var(--grad-pill-bg);
 }
 
@@ -540,9 +540,9 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   min-height: 2.5rem;
   padding: 0.45rem 0.75rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background-color: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background-color: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -582,20 +582,20 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   min-width: 0;
   min-height: 2.75rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.75rem;
-  background-color: var(--study-bg);
+  background-color: var(--site-canvas);
 }
 
 .grad-filter-box:focus-within {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
 }
 
 .grad-filter-label {
   flex: none;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--study-muted);
+  color: var(--site-muted);
   white-space: nowrap;
 }
 
@@ -607,7 +607,7 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   padding: 0.25rem 0;
   border: 0;
   background-color: transparent;
-  color: var(--study-ink);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -620,7 +620,7 @@ html[data-theme="dark"] .grad-filter-select {
 }
 
 .grad-filter-select:focus-visible {
-  outline: 2px solid var(--study-link);
+  outline: 2px solid var(--site-link);
   outline-offset: 2px;
   border-radius: 0.375rem;
 }
@@ -631,10 +631,10 @@ html[data-theme="dark"] .grad-filter-select {
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.625rem;
-  background-color: var(--study-card);
-  color: var(--study-link);
+  background-color: var(--site-surface);
+  color: var(--site-link);
   font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
@@ -643,7 +643,7 @@ html[data-theme="dark"] .grad-filter-select {
 }
 
 .grad-reset-btn:hover {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
   background-color: var(--grad-pill-bg);
 }
 
@@ -664,9 +664,9 @@ html[data-theme="dark"] .grad-filter-select {
 
 .grad-pyq-table thead th {
   padding: 0.875rem 1.25rem;
-  border-bottom: 1px solid var(--study-line);
+  border-bottom: 1px solid var(--site-subtle-border);
   background-color: var(--grad-tint);
-  color: var(--study-ink);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 800;
   text-align: left;
@@ -676,8 +676,8 @@ html[data-theme="dark"] .grad-filter-select {
 .grad-pyq-table tbody th,
 .grad-pyq-table tbody td {
   padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--study-line);
-  color: var(--study-ink);
+  border-bottom: 1px solid var(--site-subtle-border);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 500;
   text-align: left;
@@ -697,7 +697,7 @@ html[data-theme="dark"] .grad-filter-select {
 .grad-pyq-paper-link {
   display: inline-block;
   max-width: 100%;
-  color: var(--study-ink);
+  color: var(--site-ink);
   font-weight: 700;
   line-height: 1.35;
   text-decoration: none;
@@ -705,7 +705,7 @@ html[data-theme="dark"] .grad-filter-select {
 }
 
 .grad-pyq-paper-link:hover {
-  color: var(--study-link);
+  color: var(--site-link);
   text-decoration: underline;
 }
 
@@ -724,9 +724,9 @@ html[data-theme="dark"] .grad-filter-select {
 }
 
 .grad-pyq-table .grad-launch-btn {
-  border: 1px solid var(--study-link);
+  border: 1px solid var(--site-link);
   background-color: transparent;
-  color: var(--study-link);
+  color: var(--site-link);
 }
 
 .grad-pyq-table .grad-launch-btn:hover {
@@ -740,7 +740,7 @@ html[data-theme="dark"] .grad-filter-select {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.875rem 1.25rem;
-  border-top: 1px solid var(--study-line);
+  border-top: 1px solid var(--site-subtle-border);
 }
 
 .grad-pagination {
@@ -757,10 +757,10 @@ html[data-theme="dark"] .grad-filter-select {
   min-width: 2.25rem;
   min-height: 2.25rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 0.5rem;
-  background-color: var(--study-card);
-  color: var(--study-ink);
+  background-color: var(--site-surface);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -769,8 +769,8 @@ html[data-theme="dark"] .grad-filter-select {
 }
 
 .grad-page-btn:hover:not(:disabled) {
-  border-color: var(--study-link);
-  color: var(--study-link);
+  border-color: var(--site-link);
+  color: var(--site-link);
 }
 
 .grad-page-btn[aria-current="page"] {
@@ -789,7 +789,7 @@ html[data-theme="dark"] .grad-filter-select {
   align-items: center;
   justify-content: center;
   min-width: 1.5rem;
-  color: var(--study-muted);
+  color: var(--site-muted);
   font-weight: 700;
 }
 
@@ -837,9 +837,9 @@ html[data-theme="dark"] .grad-filter-select {
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.875rem;
-    border: 1px solid var(--study-line);
+    border: 1px solid var(--site-subtle-border);
     border-radius: 0.75rem;
-    background-color: var(--study-card);
+    background-color: var(--site-surface);
   }
 
   .grad-pyq-table tbody tr.grad-pyq-row + tr.grad-pyq-row {
@@ -865,7 +865,7 @@ html[data-theme="dark"] .grad-filter-select {
     content: attr(data-label);
     flex: none;
     padding-top: 0.125rem;
-    color: var(--study-muted);
+    color: var(--site-muted);
     font-size: 0.75rem;
     font-weight: 700;
     text-align: left;

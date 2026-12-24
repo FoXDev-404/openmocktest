@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
@@ -16,6 +17,35 @@ const config: Config = {
         mono: ['var(--font-mono)', 'monospace'],
       },
       colors: {
+        site: {
+          canvas: 'var(--site-canvas)',
+          surface: 'var(--site-surface)',
+          'surface-translucent': 'var(--site-surface-translucent)',
+          'surface-hover': 'var(--site-surface-hover)',
+          ink: 'var(--site-ink)',
+          muted: 'var(--site-muted)',
+          link: 'var(--site-link)',
+          border: 'var(--site-border)',
+          'subtle-border': 'var(--site-subtle-border)',
+          'control-border': 'var(--site-control-border)',
+          'success-surface': 'var(--site-success-surface)',
+          'success-surface-hover': 'var(--site-success-surface-hover)',
+          'success-border': 'var(--site-success-border)',
+          'success-text': 'var(--site-success-text)',
+          'success-ink': 'var(--site-success-ink)',
+          'danger-surface': 'var(--site-danger-surface)',
+          'danger-surface-hover': 'var(--site-danger-surface-hover)',
+          'danger-border': 'var(--site-danger-border)',
+          'danger-text': 'var(--site-danger-text)',
+          'review-surface': 'var(--site-review-surface)',
+          'review-surface-hover': 'var(--site-review-surface-hover)',
+          'review-border': 'var(--site-review-border)',
+          'review-text': 'var(--site-review-text)',
+          'info-surface': 'var(--site-info-surface)',
+          'info-surface-hover': 'var(--site-info-surface-hover)',
+          'info-border': 'var(--site-info-border)',
+          'info-text': 'var(--site-info-text)',
+        },
         navy: {
           700: '#16345E',
           800: '#0F2544',

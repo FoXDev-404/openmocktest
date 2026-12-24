@@ -2,8 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--study-bg);
-  color: var(--study-ink);
+  background: var(--site-canvas);
+  color: var(--site-ink);
 }
 
 .rev-wrap {
@@ -28,7 +28,7 @@
   font-size: clamp(1.625rem, 3vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--study-ink);
+  color: var(--site-ink);
   outline: none;
 }
 
@@ -36,9 +36,9 @@
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-card);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-surface);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -49,7 +49,7 @@
   gap: 0.45rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--study-muted);
+  color: var(--site-muted);
   margin-bottom: 0.25rem;
 }
 
@@ -57,7 +57,7 @@
   max-width: 48rem;
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: var(--study-muted);
+  color: var(--site-muted);
   margin-bottom: 1.5rem;
 }
 
@@ -74,8 +74,8 @@
 }
 
 .rev-sheet {
-  background: var(--study-card);
-  border: 1px solid var(--study-line);
+  background: var(--site-surface);
+  border: 1px solid var(--site-subtle-border);
   border-radius: 1rem;
   padding: clamp(1rem, 2.2vw, 1.5rem);
   box-shadow: var(--site-shadow);
@@ -86,7 +86,7 @@
   font-family: var(--font-display), var(--font-devanagari), system-ui, sans-serif;
   font-size: 1.1875rem;
   font-weight: 800;
-  color: var(--study-ink);
+  color: var(--site-ink);
   margin: 0.5rem 0;
 }
 
@@ -114,9 +114,9 @@
   min-height: 2.75rem;
   padding: 0.375rem 0.75rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 700;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -153,9 +153,9 @@
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.875rem;
 }
 
@@ -171,9 +171,9 @@
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -185,7 +185,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.875rem 0;
-  border-top: 1px solid var(--study-line);
+  border-top: 1px solid var(--site-subtle-border);
 }
 
 .rev-row > div:first-child {
@@ -197,12 +197,12 @@
   display: block;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .rev-row p {
   font-size: 0.8125rem;
-  color: var(--study-muted);
+  color: var(--site-muted);
   margin-top: 0.1875rem;
   overflow-wrap: anywhere;
 }
@@ -221,7 +221,7 @@
   min-height: 2.75rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--study-link);
+  color: var(--site-link);
 }
 
 .rev-row a:hover {
@@ -242,17 +242,17 @@
   gap: 0.35rem;
   padding: 0.5rem 0.875rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .rev-row button:hover {
-  border-color: var(--study-link);
-  color: var(--study-link);
+  border-color: var(--site-link);
+  color: var(--site-link);
 }
 
 .rev-more {
@@ -261,9 +261,9 @@
   width: 100%;
   padding: 0.5rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -278,12 +278,12 @@
 .rev-stats div {
   padding: 0.75rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
   text-align: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .rev-stats strong {
@@ -291,7 +291,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 1.375rem;
   font-weight: 800;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 aside.rev-sheet label {
@@ -301,7 +301,7 @@ aside.rev-sheet label {
   gap: 0.75rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--study-ink);
+  color: var(--site-ink);
   margin-bottom: 1rem;
 }
 
@@ -309,9 +309,9 @@ aside.rev-sheet select {
   min-height: 2.75rem;
   padding: 0.375rem 0.75rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   font-weight: 700;
 }
 
@@ -319,7 +319,7 @@ aside.rev-sheet p {
   margin-top: 0.875rem;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .rev-primary {
@@ -352,7 +352,7 @@ aside.rev-sheet p {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.6;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .rev-options {
@@ -369,9 +369,9 @@ aside.rev-sheet p {
   min-height: 2.75rem;
   padding: 0.75rem 0.875rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
+  color: var(--site-ink);
   text-align: left;
   font-size: 0.9375rem;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -385,36 +385,36 @@ aside.rev-sheet p {
   width: 1.625rem;
   height: 1.625rem;
   border-radius: 0.4rem;
-  background: var(--study-card);
-  border: 1px solid var(--study-line);
+  background: var(--site-surface);
+  border: 1px solid var(--site-subtle-border);
   font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
 }
 
 .rev-options button[aria-pressed="true"] {
   border-color: var(--site-brand);
-  background: color-mix(in srgb, var(--study-link) 12%, var(--study-card));
+  background: color-mix(in srgb, var(--site-link) 12%, var(--site-surface));
 }
 
 .rev-options button[data-state="correct"] {
   border-color: #10b981;
-  background: color-mix(in srgb, #10b981 14%, var(--study-card));
+  background: color-mix(in srgb, #10b981 14%, var(--site-surface));
 }
 
 .rev-options button[data-state="incorrect"] {
   border-color: #e11d48;
-  background: color-mix(in srgb, #e11d48 14%, var(--study-card));
+  background: color-mix(in srgb, #e11d48 14%, var(--site-surface));
 }
 
 .rev-feedback {
   margin-top: 1rem;
   padding: 0.875rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-bg);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-canvas);
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .rev-feedback strong {
@@ -426,7 +426,7 @@ aside.rev-sheet p {
 .rev-feedback p {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .rev-actions {
@@ -437,16 +437,16 @@ aside.rev-sheet p {
   gap: 0.625rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--study-line);
+  border-top: 1px solid var(--site-subtle-border);
 }
 
 .rev-actions button:not(.rev-primary) {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-card);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-surface);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 700;
 }

@@ -132,8 +132,8 @@ export function ProfileSettings({
                 aria-current={active ? 'page' : undefined}
                 className={
                   active
-                    ? 'flex min-h-[44px] items-center justify-center rounded-xl border-b-[3px] border-blue-600 bg-white px-3 py-2 text-center text-sm font-bold text-blue-700 shadow-sm'
-                    : 'flex min-h-[44px] items-center justify-center rounded-xl border-b-[3px] border-transparent px-3 py-2 text-center text-sm font-semibold text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                    ? 'flex min-h-[44px] items-center justify-center rounded-xl border-b-[3px] border-site-link bg-site-surface px-3 py-2 text-center text-sm font-bold text-site-link shadow-sm'
+                    : 'flex min-h-[44px] items-center justify-center rounded-xl border-b-[3px] border-transparent px-3 py-2 text-center text-sm font-semibold text-site-muted hover:bg-site-surface-hover hover:text-site-ink'
                 }
               >
                 {c[TAB_COPY[item]]}

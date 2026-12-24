@@ -178,7 +178,7 @@ export function BookmarkDialog({
               type="button"
               disabled={busy}
               onClick={() => void removeBookmark()}
-              className="min-h-[44px] rounded-xl border border-rose-200 px-4 text-sm font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+              className="min-h-[44px] rounded-xl border border-site-danger-border px-4 text-sm font-bold text-site-danger-text hover:bg-site-danger-surface-hover disabled:opacity-50"
             >
               {c.removeBookmark}
             </button>

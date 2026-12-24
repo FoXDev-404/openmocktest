@@ -14,11 +14,31 @@
   --site-navy: #0f2544;
   --site-canvas: #f8fafc;
   --site-surface: #ffffff;
+  --site-surface-translucent: rgba(255, 255, 255, 0.8);
+  --site-surface-hover: rgba(255, 255, 255, 0.7);
   --site-ink: #0f172a;
   --site-muted: #475569;
+  --site-link: #1d4ed8;
   --site-border: #cbd5e1;
   --site-control-border: #64748b;
   --site-subtle-border: #e2e8f0;
+  --site-success-surface: rgba(236, 253, 245, 0.6);
+  --site-success-surface-hover: #d1fae5;
+  --site-success-border: #a7f3d0;
+  --site-success-text: #047857;
+  --site-success-ink: #022c22;
+  --site-danger-surface: #fff1f2;
+  --site-danger-surface-hover: #fff1f2;
+  --site-danger-border: #fecdd3;
+  --site-danger-text: #be123c;
+  --site-review-surface: #f5f3ff;
+  --site-review-surface-hover: #ede9fe;
+  --site-review-border: #c4b5fd;
+  --site-review-text: #5b21b6;
+  --site-info-surface: #eff6ff;
+  --site-info-surface-hover: #dbeafe;
+  --site-info-border: #bfdbfe;
+  --site-info-text: #1d4ed8;
   --status-success-bg: #047857;
   --status-success-bg-hover: #065f46;
   --status-success-text: #047857;
@@ -175,12 +195,6 @@ h1, h2, h3, h4, .font-display {
 /* ==========================================================================
    design/result.html — scorecard, printing, AdSense safe zone
    ========================================================================== */
-body {
-  font-family: var(--font-inter), var(--font-devanagari), system-ui, -apple-system, sans-serif;
-  background-color: #F8FAFC;
-  color: #0F172A;
-  overflow-x: hidden;
-}
 
 /* AdSense Safe-Zone Collapse Rule */
 ins.adsbygoogle[data-ad-status="unfilled"] {

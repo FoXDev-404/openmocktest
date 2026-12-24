@@ -1,11 +1,11 @@
 .study-home {
-  background: var(--study-bg);
-  color: var(--study-ink);
+  background: var(--site-canvas);
+  color: var(--site-ink);
 }
 
 .study-intro {
-  background: linear-gradient(180deg, var(--study-card) 0%, var(--study-bg) 100%);
-  border-bottom: 1px solid var(--study-line);
+  background: linear-gradient(180deg, var(--site-surface) 0%, var(--site-canvas) 100%);
+  border-bottom: 1px solid var(--site-subtle-border);
   padding: clamp(1.75rem, 3.5vw, 3rem) 0 clamp(4.25rem, 5.5vw, 5.25rem);
 }
 
@@ -31,7 +31,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--study-link);
+  color: var(--site-link);
   margin-bottom: 0.75rem;
 }
 
@@ -40,11 +40,11 @@
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  color: var(--study-ink);
+  color: var(--site-ink);
 }
 
 .study-lead h1 span {
-  color: var(--study-link);
+  color: var(--site-link);
 }
 
 .study-summary {
@@ -52,7 +52,7 @@
   max-width: 38rem;
   font-size: clamp(0.95rem, 1.4vw, 1.0625rem);
   line-height: 1.6;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .study-search {
@@ -61,7 +61,7 @@
   align-items: center;
   gap: 0.5rem;
   max-width: 36rem;
-  background: var(--study-card);
+  background: var(--site-surface);
   border: 1.5px solid var(--site-control-border);
   border-radius: 0.875rem;
   padding: 0.375rem 0.375rem 0.375rem 0.875rem;
@@ -69,12 +69,12 @@
 }
 
 .study-search:focus-within {
-  border-color: var(--study-link);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--study-link) 18%, transparent);
+  border-color: var(--site-link);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-link) 18%, transparent);
 }
 
 .study-search svg {
-  color: var(--study-muted);
+  color: var(--site-muted);
   flex: none;
 }
 
@@ -83,14 +83,14 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--study-ink);
+  color: var(--site-ink);
   font-size: 0.9375rem;
   padding: 0.5rem 0.25rem;
   outline: none;
 }
 
 .study-home .study-search input::placeholder {
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .study-search button {
@@ -121,17 +121,17 @@
   min-height: 2.75rem;
   padding: 0.375rem 0.875rem;
   border-radius: 0.625rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-card);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-surface);
+  color: var(--site-ink);
   font-size: 0.8125rem;
   font-weight: 600;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .study-shortcuts .hero-chip:hover {
-  border-color: var(--study-link);
-  color: var(--study-link);
+  border-color: var(--site-link);
+  color: var(--site-link);
 }
 
 .study-activity {
@@ -152,28 +152,28 @@
   min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
+  border: 1px solid var(--site-subtle-border);
   border-left: 3px solid var(--site-brand);
-  background: var(--study-card);
-  color: var(--study-ink);
+  background: var(--site-surface);
+  color: var(--site-ink);
   transition: border-color 0.15s ease;
 }
 
 .study-activity a:hover {
-  border-color: var(--study-link);
+  border-color: var(--site-link);
 }
 
 .study-activity strong {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--study-link);
+  color: var(--site-link);
 }
 
 .study-activity span {
   grid-column: 1;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--study-ink);
+  color: var(--site-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -182,7 +182,7 @@
 .study-activity svg {
   grid-column: 2;
   grid-row: 1 / span 2;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .study-tasks {
@@ -206,22 +206,22 @@
   min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--study-line);
-  background: var(--study-card);
-  color: var(--study-ink);
+  border: 1px solid var(--site-subtle-border);
+  background: var(--site-surface);
+  color: var(--site-ink);
   font-size: 0.875rem;
   font-weight: 700;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .study-tasks a:hover {
-  border-color: var(--study-link);
-  color: var(--study-link);
+  border-color: var(--site-link);
+  color: var(--site-link);
 }
 
 .study-tasks a > svg:last-child {
   margin-inline-start: auto;
-  color: var(--study-muted);
+  color: var(--site-muted);
   flex: none;
 }
 
@@ -230,7 +230,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--study-muted);
+  color: var(--site-muted);
 }
 
 .study-preview {
