@@ -1,8 +1,21 @@
 import 'server-only';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import type { DbClient } from '@/db/client';
 import { exams, mockTests, paperStarts, paperVersions } from '@/db/schema';
 import { projectPaper, type GradingPaper, type PaperSectionRow, type PaperTestRow } from './papers';
+
+export const PAPER_STARTS_PRUNE_BATCH = 16;
+
+export async function pruneExpiredPaperStarts(
+  db: Pick<DbClient, 'execute'>,
+  batchLimit = PAPER_STARTS_PRUNE_BATCH,
+): Promise<number> {
+  const safeLimit = Math.max(1, Math.min(500, Math.trunc(batchLimit)));
+  const [row] = await db.execute<{ pruned: number }>(
+    sql`select public.prune_expired_paper_starts(${safeLimit}::integer) as pruned`,
+  );
+  return Number(row?.pruned ?? 0);
+}
 
 export type PaperSnapshot = GradingPaper & {
   metadata: Omit<PaperTestRow, 'startsAt'> & { startsAt: string | null };
@@ -41,6 +54,7 @@ export async function openPaper(db: DbClient, slug: string, resumeUid?: string) 
       .where(and(eq(mockTests.slug, slug), eq(mockTests.isPublished, true), eq(exams.isActive, true)))
       .orderBy(desc(paperVersions.revision)).limit(1);
     if (!row || row.snapshot.testSlug !== slug) return null;
+    await pruneExpiredPaperStarts(tx);
     const [start] = await tx.insert(paperStarts).values({ versionId: row.versionId })
       .returning({ clientAttemptUid: paperStarts.clientAttemptUid });
     if (!start) throw new Error('Paper start failed');

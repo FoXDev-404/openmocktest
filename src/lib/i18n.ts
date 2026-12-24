@@ -204,6 +204,8 @@ export const contactReportCopy = {
   hint: 'Submit here for staff review or prepare an email instead. We store submitted reports, including the details you enter. Leave out personal information.',
   send: 'Submit report', sending: 'Submitting…', received: 'Report received. Thank you for helping us check this question.',
   failed: 'Could not confirm your report. Try again or use the email option.',
+  rateLimited: 'Too many reports sent in a short time. Please wait a minute or use the email option.',
+  verificationFailed: 'Could not verify this submission. Please try again or use the email option.',
 };
 
 export const reportInboxCopy = {

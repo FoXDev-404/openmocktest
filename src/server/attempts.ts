@@ -330,9 +330,17 @@ async function insertAttemptIdempotently(
   };
 }
 
+export interface GradeGuestOptions {
+  /** Salted SHA-256 hash of the client IP (never a raw IP address). */
+  clientKeyHash?: string;
+  /** When false, skips score_histogram mutations while still grading and recording guest receipt. */
+  allowHistogramBump?: boolean;
+}
+
 export async function gradeGuestAttempt(
   input: AttemptPayloadInput,
   dbOverride?: DbClient,
+  options?: GradeGuestOptions,
 ): Promise<ServiceResult<GradeResponse>> {
   return withDb(async (db) => {
     const paper = await attemptPaper(db, input.testSlug, input.clientAttemptUid);
@@ -350,23 +358,70 @@ export async function gradeGuestAttempt(
     });
     if (!initial.ok) return initial;
 
+    const allowHistogramBump = options?.allowHistogramBump ?? true;
+    const clientKeyHash = options?.clientKeyHash;
+
     // Claim and count atomically, including concurrent retries from another tab.
-    // Prune a bounded batch without storing guest identity, answers or scores.
-    await db.execute(sql`
-      with expired as (
-        delete from public.guest_grade_receipts
-        where (test_id, client_attempt_uid) in (
-          select test_id, client_attempt_uid from public.guest_grade_receipts
-          where received_at < now() - interval '24 hours'
-          order by received_at limit 16 for update skip locked
+    // Prune a bounded batch without storing raw guest IP, answers, or scores.
+    if (!allowHistogramBump) {
+      await db.execute(sql`
+        with expired as (
+          delete from public.guest_grade_receipts
+          where (test_id, client_attempt_uid) in (
+            select test_id, client_attempt_uid from public.guest_grade_receipts
+            where received_at < now() - interval '24 hours'
+            order by received_at limit 16 for update skip locked
+          )
         )
-      ), claimed as (
         insert into public.guest_grade_receipts(test_id, client_attempt_uid)
         values (${paper.testId}::uuid, ${input.clientAttemptUid}::uuid)
-        on conflict do nothing returning test_id
-      )
-      select public.bump_score_bucket(test_id, ${initial.data.bucket}::integer) from claimed
-    `);
+        on conflict do nothing
+      `);
+    } else if (clientKeyHash) {
+      await db.execute(sql`
+        with expired_receipts as (
+          delete from public.guest_grade_receipts
+          where (test_id, client_attempt_uid) in (
+            select test_id, client_attempt_uid from public.guest_grade_receipts
+            where received_at < now() - interval '24 hours'
+            order by received_at limit 16 for update skip locked
+          )
+        ), expired_quotas as (
+          delete from public.guest_histogram_quotas
+          where (test_id, client_key_hash, quota_day) in (
+            select test_id, client_key_hash, quota_day from public.guest_histogram_quotas
+            where created_at < now() - interval '48 hours'
+            order by created_at limit 16 for update skip locked
+          )
+        ), claimed as (
+          insert into public.guest_grade_receipts(test_id, client_attempt_uid)
+          values (${paper.testId}::uuid, ${input.clientAttemptUid}::uuid)
+          on conflict do nothing returning test_id
+        ), quota_claimed as (
+          insert into public.guest_histogram_quotas(test_id, client_key_hash, quota_day)
+          select c.test_id, ${clientKeyHash}::text, (now() at time zone 'Asia/Kolkata')::date
+          from claimed c
+          on conflict do nothing returning test_id
+        )
+        select public.bump_score_bucket(test_id, ${initial.data.bucket}::integer) from quota_claimed
+      `);
+    } else {
+      await db.execute(sql`
+        with expired as (
+          delete from public.guest_grade_receipts
+          where (test_id, client_attempt_uid) in (
+            select test_id, client_attempt_uid from public.guest_grade_receipts
+            where received_at < now() - interval '24 hours'
+            order by received_at limit 16 for update skip locked
+          )
+        ), claimed as (
+          insert into public.guest_grade_receipts(test_id, client_attempt_uid)
+          values (${paper.testId}::uuid, ${input.clientAttemptUid}::uuid)
+          on conflict do nothing returning test_id
+        )
+        select public.bump_score_bucket(test_id, ${initial.data.bucket}::integer) from claimed
+      `);
+    }
     const buckets = await readHistogram(db, paper.testId);
     const percentile = percentileFromHistogram(buckets, initial.data.bucket);
 
