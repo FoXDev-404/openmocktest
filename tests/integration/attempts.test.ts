@@ -482,4 +482,211 @@ describe.skipIf(!testDatabaseUrl)('attempt grading, submit, and sync integration
       else process.env.DATABASE_URL = previousDbUrl;
     }
   });
+
+  it('batches multi-chapter stats into one upsert, accumulates across attempts, and skips on replay', async () => {
+    const [exam] = await db.select({ id: exams.id }).from(exams).where(eq(exams.slug, 'ssc-gd-int'));
+    if (!exam) throw new Error('Expected seeded exam.');
+    const [section] = await db
+      .select({ id: examSections.id })
+      .from(examSections)
+      .where(eq(examSections.examId, exam.id));
+    if (!section) throw new Error('Expected seeded section.');
+
+    const batchSlug = 'ssc-gd-multi-chapter-batch-set';
+    const [batchPaper] = await db
+      .insert(mockTests)
+      .values({
+        examId: exam.id,
+        slug: batchSlug,
+        setSlug: 'multi-chapter-batch-set',
+        titleEn: 'Multi-Chapter Batch Set',
+        titleHi: 'मल्टी-चैप्टर बैच सेट',
+        kind: 'full',
+        durationSec: 600,
+        totalQuestions: 3,
+        totalMarks: '6.00',
+        marksCorrect: '2.00',
+        marksWrong: '0.25',
+        isPublished: true,
+        publishedAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: mockTests.slug,
+        set: { isPublished: true },
+      })
+      .returning({ id: mockTests.id });
+    if (!batchPaper) throw new Error('Failed to seed multi-chapter test.');
+
+    const chapterRows = await db
+      .insert(chapters)
+      .values([
+        { slug: 'int-batch-ch-1', subjectKey: 'reasoning', nameEn: 'Batch Ch 1', nameHi: 'अध्याय 1', sortOrder: 11 },
+        { slug: 'int-batch-ch-2', subjectKey: 'reasoning', nameEn: 'Batch Ch 2', nameHi: 'अध्याय 2', sortOrder: 12 },
+        { slug: 'int-batch-ch-3', subjectKey: 'reasoning', nameEn: 'Batch Ch 3', nameHi: 'अध्याय 3', sortOrder: 13 },
+      ])
+      .onConflictDoUpdate({
+        target: chapters.slug,
+        set: { subjectKey: 'reasoning' },
+      })
+      .returning({ id: chapters.id, slug: chapters.slug });
+
+    const bySlug = new Map(chapterRows.map((row) => [row.slug, row.id]));
+    const bCh1 = bySlug.get('int-batch-ch-1');
+    const bCh2 = bySlug.get('int-batch-ch-2');
+    const bCh3 = bySlug.get('int-batch-ch-3');
+    if (!bCh1 || !bCh2 || !bCh3) throw new Error('Failed to seed batch chapters.');
+
+    const insertedBatchQs = await db
+      .insert(questions)
+      .values([
+        {
+          externalId: 'int-batch-q-1',
+          chapterId: bCh1,
+          textEn: 'Batch Q1',
+          optionsEn: ['A', 'B', 'C', 'D'],
+          correctIndex: 0,
+          status: 'published',
+        },
+        {
+          externalId: 'int-batch-q-2',
+          chapterId: bCh2,
+          textEn: 'Batch Q2',
+          optionsEn: ['A', 'B', 'C', 'D'],
+          correctIndex: 1,
+          status: 'published',
+        },
+        {
+          externalId: 'int-batch-q-3',
+          chapterId: bCh3,
+          textEn: 'Batch Q3',
+          optionsEn: ['A', 'B', 'C', 'D'],
+          correctIndex: 2,
+          status: 'published',
+        },
+      ])
+      .onConflictDoUpdate({
+        target: questions.externalId,
+        set: { status: 'published' },
+      })
+      .returning({ id: questions.id, externalId: questions.externalId });
+
+    const qMap = new Map(insertedBatchQs.map((q) => [q.externalId, q.id]));
+    const bQ1 = qMap.get('int-batch-q-1');
+    const bQ2 = qMap.get('int-batch-q-2');
+    const bQ3 = qMap.get('int-batch-q-3');
+    if (!bQ1 || !bQ2 || !bQ3) throw new Error('Failed to seed batch questions.');
+
+    await db.delete(mockTestQuestions).where(eq(mockTestQuestions.testId, batchPaper.id));
+    await db.insert(mockTestQuestions).values([
+      { testId: batchPaper.id, questionId: bQ1, sectionId: section.id, position: 1 },
+      { testId: batchPaper.id, questionId: bQ2, sectionId: section.id, position: 2 },
+      { testId: batchPaper.id, questionId: bQ3, sectionId: section.id, position: 3 },
+    ]);
+    await db.execute(sql`select public.capture_paper_versions()`);
+
+    let chapterStatsInserts = 0;
+    const instrumentTx = <T extends object>(target: T): T =>
+      new Proxy(target, {
+        get(obj, prop, receiver) {
+          if (prop === 'insert') {
+            return (table: unknown) => {
+              if (table === userChapterStats) chapterStatsInserts += 1;
+              return (obj as unknown as DbClient).insert(table as never);
+            };
+          }
+          if (prop === 'transaction') {
+            return (fn: (tx: DbClient) => Promise<unknown>, config?: unknown) =>
+              (obj as unknown as DbClient).transaction(
+                (tx) => fn(instrumentTx(tx as unknown as DbClient)),
+                config as never,
+              );
+          }
+          const value = Reflect.get(obj, prop, receiver);
+          return typeof value === 'function' ? value.bind(obj) : value;
+        },
+      });
+    const instrumentedDb = instrumentTx(db);
+
+    const openBatch = async () => {
+      const opened = await openPaper(db, batchSlug);
+      if (!opened) throw new Error('Expected published batch paper.');
+      return opened.clientAttemptUid;
+    };
+
+    const uid1 = await openBatch();
+    const firstPayload = {
+      testSlug: batchSlug,
+      lang: 'en' as const,
+      partD: null,
+      responses: {
+        [bQ1]: { sel: 0 as const, t: 5, m: false },
+        [bQ2]: { sel: 0 as const, t: 5, m: false },
+      },
+      timeTakenSec: 10,
+      clientAttemptUid: uid1,
+    };
+
+    const first = await submitUserAttempt(userId, firstPayload, instrumentedDb);
+    expect(first.ok).toBe(true);
+    expect(chapterStatsInserts).toBe(1);
+
+    // Replay same clientAttemptUid -> 0 chapter stats queries and unchanged rows.
+    chapterStatsInserts = 0;
+    const replay = await submitUserAttempt(userId, firstPayload, instrumentedDb);
+    expect(replay.ok).toBe(true);
+    expect(chapterStatsInserts).toBe(0);
+
+    // Second submission -> 1 chapter stats query and accumulated counts across all 3 chapters.
+    chapterStatsInserts = 0;
+    const second = await submitUserAttempt(
+      userId,
+      {
+        testSlug: batchSlug,
+        lang: 'en' as const,
+        partD: null,
+        responses: {
+          [bQ1]: { sel: 0 as const, t: 4, m: false },
+          [bQ2]: { sel: 1 as const, t: 4, m: false },
+          [bQ3]: { sel: 2 as const, t: 4, m: false },
+        },
+        timeTakenSec: 12,
+        clientAttemptUid: await openBatch(),
+      },
+      instrumentedDb,
+    );
+    expect(second.ok).toBe(true);
+    expect(chapterStatsInserts).toBe(1);
+
+    const statRows = await db
+      .select()
+      .from(userChapterStats)
+      .where(eq(userChapterStats.userId, userId));
+    const statByChapter = new Map(statRows.map((row) => [row.chapterId, row]));
+    expect(statByChapter.get(bCh1)).toMatchObject({ attempted: 2, correct: 2, wrong: 0, unattempted: 0 });
+    expect(statByChapter.get(bCh2)).toMatchObject({ attempted: 2, correct: 1, wrong: 1, unattempted: 0 });
+    expect(statByChapter.get(bCh3)).toMatchObject({ attempted: 1, correct: 1, wrong: 0, unattempted: 1 });
+
+    // Sync also uses 1 chapter stats query on a new attempt and 0 on replay.
+    chapterStatsInserts = 0;
+    const syncUid = await openBatch();
+    const syncPayload = {
+      testSlug: batchSlug,
+      lang: 'hi' as const,
+      partD: null,
+      responses: {
+        [bQ3]: { sel: 2 as const, t: 6, m: false },
+      },
+      timeTakenSec: 6,
+      clientAttemptUid: syncUid,
+      submittedAt: new Date().toISOString(),
+    };
+    const synced = await syncUserAttempt(userId, syncPayload, instrumentedDb);
+    expect(synced).toMatchObject({ ok: true, data: { synced: true } });
+    expect(chapterStatsInserts).toBe(1);
+
+    chapterStatsInserts = 0;
+    const syncedReplay = await syncUserAttempt(userId, syncPayload, instrumentedDb);
+    expect(syncedReplay).toMatchObject({ ok: true, data: { synced: false } });
+    expect(chapterStatsInserts).toBe(0);
+  });
 });
