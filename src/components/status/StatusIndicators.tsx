@@ -33,19 +33,19 @@ export const CBT_PALETTE_VISUALS: Readonly<Record<PaletteStatus, CbtPaletteVisua
   answered: {
     icon: Check,
     iconName: 'check',
-    surfaceClass: 'border border-emerald-800 bg-emerald-600 text-white',
+    surfaceClass: 'border border-emerald-800 bg-[var(--status-success-bg)] text-white',
     shapeClass: 'rounded-lg',
   },
   not_answered: {
     icon: X,
     iconName: 'x',
-    surfaceClass: 'border-2 border-dashed border-rose-950/60 bg-rose-600 text-white',
+    surfaceClass: 'border-2 border-dashed border-rose-950/60 bg-[var(--status-danger-bg)] text-white',
     shapeClass: 'rounded-lg',
   },
   not_visited: {
     icon: Circle,
     iconName: 'circle',
-    surfaceClass: 'border border-dotted border-slate-400 bg-white text-slate-700',
+    surfaceClass: 'border border-dotted border-[var(--site-control-border)] bg-white text-slate-700',
     shapeClass: 'rounded-lg',
   },
   marked: {

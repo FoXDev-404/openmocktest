@@ -111,7 +111,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
               <select
                 value={exam}
                 onChange={(e) => setExam(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               >
                 {EXAM_HUBS.map((hub) => (
                   <option key={hub.id} value={hub.id}>
@@ -132,7 +132,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
                 value={paper}
                 onChange={(e) => setPaper(e.target.value)}
                 placeholder="e.g. 16 Mar 2026 Shift 1"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               />
             </label>
 
@@ -146,7 +146,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
                 value={questionNo}
                 onChange={(e) => setQuestionNo(e.target.value)}
                 placeholder="e.g. 14"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               />
             </label>
 
@@ -155,7 +155,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               >
                 <option value="en">English</option>
                 <option value="hi">Hindi (हिंदी)</option>
@@ -169,7 +169,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
               <select
                 value={issueType}
                 onChange={(e) => setIssueType(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               >
                 {ISSUE_TYPES.map((item) => (
                   <option key={item} value={item}>
@@ -188,7 +188,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Share why the current option or translation seems wrong..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
               />
             </label>
           </div>
@@ -200,13 +200,13 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
             >
               {sending ? copy.sending : copy.send}
             </button>
-            <button type="button" onClick={handleSubmit} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold">
+            <button type="button" onClick={handleSubmit} className="rounded-xl border border-[var(--site-control-border)] px-4 py-2.5 text-sm font-semibold">
               Prepare Email ({SUPPORT_EMAIL}) &rarr;
             </button>
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
+              className="rounded-xl border border-[var(--site-control-border)] bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
             >
               Copy Report Summary
             </button>

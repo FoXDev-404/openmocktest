@@ -145,7 +145,7 @@ export function ProgressOverview({
               aria-valuenow={coverage.percent}
               className="h-2.5 overflow-hidden rounded-full bg-slate-100"
             >
-              <div className="h-full rounded-full bg-emerald-500" style={{ width: `${percentWidth}%` }} />
+              <div className="h-full rounded-full bg-[var(--status-success-fill)]" style={{ width: `${percentWidth}%` }} />
             </div>
           </>
         ) : (

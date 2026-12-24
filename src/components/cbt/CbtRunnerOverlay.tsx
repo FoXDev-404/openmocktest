@@ -612,7 +612,7 @@ export function CbtRunnerOverlay({
               id="cbt-open-submit"
               type="button"
               onClick={(event) => openConfirmation('submit', event.currentTarget)}
-              className="min-h-[44px] whitespace-nowrap rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500 max-[359px]:px-2"
+              className="min-h-[44px] whitespace-nowrap rounded-lg bg-[var(--status-success-bg)] px-3 text-xs font-bold text-white hover:bg-[var(--status-success-bg-hover)] max-[359px]:px-2"
             >
               {copy.submit}
             </button>
@@ -703,8 +703,8 @@ export function CbtRunnerOverlay({
                   getQuestionSeconds={getQuestionSeconds}
                   subscribeQuestionSeconds={subscribeQuestionSeconds}
                 />
-                <span className="text-emerald-600">{`+${marksRight}`}</span>
-                <span className="text-rose-600">{`-${marksWrong}`}</span>
+                <span className="text-[var(--status-success-text)]">{`+${marksRight}`}</span>
+                <span className="text-[var(--status-danger-text)]">{`-${marksWrong}`}</span>
                 <a
                   id="cbt-report-btn"
                   href={reportHref}
@@ -947,7 +947,7 @@ export function CbtRunnerOverlay({
               id="cbt-submit-side"
               type="button"
               onClick={(event) => openConfirmation('submit', event.currentTarget)}
-              className="mt-5 w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition"
+              className="mt-5 w-full rounded-xl bg-[var(--status-success-bg)] py-2.5 text-xs font-bold text-white hover:bg-[var(--status-success-bg-hover)] transition"
             >
               {copy.submitAnalysis}
             </button>

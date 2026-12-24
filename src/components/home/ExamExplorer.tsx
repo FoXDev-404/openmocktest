@@ -111,7 +111,7 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
               type="text"
               placeholder={`Filter ${EXAM_HUBS.length} exams...`}
               autoComplete="off"
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder-slate-500 outline-none shadow-sm transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-[var(--site-control-border)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder-slate-500 outline-none shadow-sm transition-all"
               aria-label="Filter exam hubs"
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}

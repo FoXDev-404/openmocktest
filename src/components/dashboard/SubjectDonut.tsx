@@ -1,14 +1,14 @@
 'use client';
+import { SUBJECT_DONUT_PALETTE } from '@/lib/contrast-tokens';
 import { dashboardCopy } from '@/lib/i18n';
 import { localizedSubjectName, type ProgressSubject } from '@/lib/dashboard-progress';
 import type { Lang } from '@/types/domain';
 
-const PALETTE = ['#2563eb', '#8b5cf6', '#16a34a', '#60a5fa', '#f59e0b'] as const;
 const RADIUS = 54;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 function colorAt(index: number): string {
-  return PALETTE[index % PALETTE.length] ?? PALETTE[0];
+  return SUBJECT_DONUT_PALETTE[index % SUBJECT_DONUT_PALETTE.length] ?? SUBJECT_DONUT_PALETTE[0];
 }
 
 export function SubjectDonut({

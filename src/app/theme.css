@@ -62,7 +62,15 @@
     --site-ink: var(--study-ink);
     --site-muted: var(--study-muted);
     --site-border: #4c617b;
+    --site-control-border: #6b809a;
     --site-subtle-border: var(--study-line);
+    --status-success-bg: #047857;
+    --status-success-bg-hover: #065f46;
+    --status-success-text: #6ee7bd;
+    --status-success-fill: #34d399;
+    --status-danger-bg: #be123c;
+    --status-danger-text: #fda4b5;
+    --chart-bar-muted: #60a5fa;
     --site-navy-glass: rgba(9, 20, 36, .97);
     --site-navy-panel: #121f31;
     --site-shadow: 0 1px 4px rgb(0 0 0 / 15%);
@@ -73,7 +81,7 @@
   html[data-theme="dark"] :is(select, input, textarea) {
     background-color: var(--study-card);
     color: var(--study-ink);
-    border-color: var(--site-border);
+    border-color: var(--site-control-border);
   }
   html[data-theme="dark"] ::placeholder { color: #a5b5cd; }
   html[data-theme="dark"] ::selection { background: #214c89; color: white; }

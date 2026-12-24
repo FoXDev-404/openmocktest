@@ -311,7 +311,7 @@ function ReviewCard({
       >
         <div className="flex items-center gap-2">
           <span
-            className={`w-5 h-5 rounded flex items-center justify-center text-[11px] font-extrabold ${isCorrect ? 'bg-[#10B981] text-white' : isUserWrong ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+            className={`w-5 h-5 rounded flex items-center justify-center text-[11px] font-extrabold ${isCorrect ? 'bg-[var(--status-success-bg)] text-white' : isUserWrong ? 'bg-[var(--status-danger-bg)] text-white' : 'bg-slate-100 text-slate-600'}`}
           >
             {letters[idx]}
           </span>
