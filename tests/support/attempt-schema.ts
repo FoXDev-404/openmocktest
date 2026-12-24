@@ -32,5 +32,14 @@ export async function ensureAttemptSchema(db: DbClient) {
         }
       }
     }
+    const [rpc] = await tx.execute(
+      sql`select to_regprocedure('public.dashboard_summary(text,timestamp with time zone)') as present`,
+    );
+    if (!rpc?.present) {
+      const migration = await readFile('src/db/migrations/0013_dashboard_rpcs.sql', 'utf8');
+      for (const statement of migration.split('--> statement-breakpoint')) {
+        if (statement.trim()) await tx.execute(sql.raw(statement));
+      }
+    }
   });
 }

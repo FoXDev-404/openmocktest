@@ -6,21 +6,17 @@ import { examSections, mockTestQuestions, mockTests, questions } from '@/db/sche
 import { EXAM_HUBS } from '@/config/exams';
 import { ROUTES, reportPath, testPath } from '@/config/routes';
 import type { DashboardReportData } from './dashboard-report';
-import { compareAttempts, rankChapters } from '@/lib/dashboard';
+import { rankChapters } from '@/lib/dashboard';
 import {
-  averageAccuracy,
-  baseTestSlug,
-  bestStreak,
-  coveragePercent,
-  istDate,
-  publicExamSlug,
-  studyStreak,
-  subjectAccuracy,
-} from '@/lib/dashboard-metrics';
+  buildHistoryPageHref,
+  resolveHistoryCursor,
+  type HistoryPagination,
+  type RawCursorParams,
+} from '@/lib/dashboard-cursor';
+import { istDate } from '@/lib/dashboard-metrics';
 import {
-  accuracyImprovement,
+  PACE_BUCKET_KEYS,
   overallAccuracy,
-  paceBuckets,
   progressTabHref,
   resolveProgressTab,
   type PaceBucket,
@@ -49,7 +45,9 @@ import { getExamPublishedCounts } from './catalog';
 import { loadDashboardCatalog } from './dashboard-catalog';
 import { withDb } from './http';
 
-const attempt = z.object({
+const HISTORY_PAGE_SIZE = 20;
+
+const historyAttemptSchema = z.object({
   id: z.string(),
   test_id: z.string(),
   score: z.number(),
@@ -57,14 +55,10 @@ const attempt = z.object({
   correct: z.number(),
   wrong: z.number(),
   unattempted: z.number(),
+  attempt_no: z.number().int(),
   submitted_at: z.string(),
-  chapter_summary_json: z.array(
-    z.object({
-      sectionCode: z.string(),
-      attempted: z.number(),
-      right: z.number(),
-    }),
-  ),
+  delta: z.number().nullable(),
+  exam_slug: z.string().nullable().optional(),
   mock_tests: z.object({
     slug: z.string(),
     title_en: z.string(),
@@ -74,7 +68,74 @@ const attempt = z.object({
     kind: z.enum(['full', 'subject', 'pyq_shift', 'pyq_subject', 'pyq_chapter']),
   }),
 });
-type AttemptRow = z.infer<typeof attempt>;
+type HistoryAttemptRow = z.infer<typeof historyAttemptSchema>;
+
+const attemptHistoryRpcSchema = z.object({
+  items: z.array(historyAttemptSchema),
+  hasNext: z.boolean(),
+  hasPrev: z.boolean(),
+});
+
+const summarySubjectSchema = z.object({
+  code: z.string(),
+  nameEn: z.string().nullable(),
+  nameHi: z.string().nullable(),
+  right: z.number().int(),
+  attempted: z.number().int(),
+  accuracy: z.number(),
+});
+
+const summaryTrendSchema = z.object({
+  id: z.string(),
+  accuracy: z.number(),
+  titleEn: z.string(),
+  titleHi: z.string(),
+  submittedAt: z.string(),
+});
+
+const dashboardSummaryRpcSchema = z.object({
+  count: z.number().int(),
+  accuracy: z.number().int().nullable(),
+  avgAccuracyRecent10: z.number().nullable(),
+  avgAccuracyAll: z.number().nullable(),
+  bestAccuracyInt: z.number().int().nullable(),
+  bestAccuracy: z.number().nullable(),
+  questionsPractised: z.number().int(),
+  thisWeek: z.number().int(),
+  streak: z.number().int(),
+  bestStreak: z.number().int(),
+  improvement: z.number().nullable(),
+  targetExamAttempted: z.number().int(),
+  subjects: z.array(summarySubjectSchema),
+  trend: z.array(summaryTrendSchema),
+});
+
+const timeAnalysisRpcSchema = z.object({
+  summary: z.object({
+    totalTimeSec: z.number(),
+    avgPerTestSec: z.number().nullable(),
+    avgPerQuestionSec: z.number().nullable(),
+    totalQuestions: z.number().int(),
+  }),
+  pace: z.array(
+    z.object({
+      key: z.enum(PACE_BUCKET_KEYS),
+      count: z.number().int(),
+    }),
+  ),
+  perAttempt: z.array(
+    z.object({
+      id: z.string(),
+      titleEn: z.string(),
+      titleHi: z.string(),
+      submittedAt: z.string(),
+      timeTakenSec: z.number(),
+      questionCount: z.number().int(),
+      avgSecPerQuestion: z.number().nullable(),
+    }),
+  ),
+});
+
 const chapter = z.object({
   chapter_id: z.string(),
   attempted: z.number(),
@@ -84,13 +145,6 @@ const chapter = z.object({
   chapters: z.object({ name_en: z.string(), name_hi: z.string() }),
 });
 const bookmark = z.object({ question_id: z.string(), note: z.string().nullable() });
-const timeAttempt = z.object({
-  id: z.string(),
-  time_taken_sec: z.number(),
-  responses_json: z.record(z.string(), z.object({ t: z.number() })),
-  submitted_at: z.string(),
-  mock_tests: z.object({ title_en: z.string(), title_hi: z.string() }),
-});
 const profileRowSchema = z.object({
   display_name: z.string().nullable(),
   state: z.string().nullable(),
@@ -102,7 +156,6 @@ const profileRowSchema = z.object({
   role: z.enum(['user', 'admin']),
 });
 type ProfileRow = ProfileSettingsProfile;
-type DashboardCatalogData = Awaited<ReturnType<typeof loadDashboardCatalog>>;
 
 export const DASHBOARD_VIEW_ROUTES = {
   dashboard: ROUTES.dashboard,
@@ -114,19 +167,19 @@ export const DASHBOARD_VIEW_ROUTES = {
 } as const;
 export type DashboardView = keyof typeof DASHBOARD_VIEW_ROUTES;
 
-export type ClientAttempt = Omit<AttemptRow, 'chapter_summary_json'> & {
+export type ClientAttempt = Omit<HistoryAttemptRow, 'attempt_no' | 'exam_slug'> & {
   delta: number | null;
   resultHref: string;
   retakeHref: string | null;
 };
 
-function toClientAttempt(row: AttemptRow & { delta: number | null }, examSlug: string | undefined): ClientAttempt {
+function toClientAttempt(row: HistoryAttemptRow, fallbackExamSlug: string | undefined): ClientAttempt {
   const fallbackSlug = row.mock_tests.slug.includes('rrb-ntpc-undergraduate')
     ? 'rrb-ntpc-undergraduate'
     : row.mock_tests.slug.includes('rrb-ntpc-graduate')
       ? 'rrb-ntpc-graduate'
       : '';
-  const resolvedExamSlug = examSlug || fallbackSlug;
+  const resolvedExamSlug = row.exam_slug || fallbackExamSlug || fallbackSlug;
   return {
     id: row.id,
     test_id: row.test_id,
@@ -145,83 +198,54 @@ function toClientAttempt(row: AttemptRow & { delta: number | null }, examSlug: s
   };
 }
 
-function sectionLabels(rows: readonly AttemptRow[], catalog: DashboardCatalogData) {
-  const perExamSection = new Map<string, { code: string; nameEn: string; nameHi: string; attempted: number }>();
-  for (const row of rows) {
-    for (const entry of row.chapter_summary_json) {
-      const label = catalog.sectionsByExam.get(row.mock_tests.exam_id)?.get(entry.sectionCode);
-      if (!label) continue;
-      const key = `${row.mock_tests.exam_id}:${entry.sectionCode}`;
-      const current = perExamSection.get(key);
-      if (current) current.attempted += entry.attempted;
-      else perExamSection.set(key, { code: entry.sectionCode, ...label, attempted: entry.attempted });
-    }
-  }
-  // One row per section code; when two exams define the same code differently,
-  // the exam with the most practised questions supplies the label.
-  const bestByCode = new Map<string, { nameEn: string; nameHi: string; attempted: number }>();
-  for (const entry of perExamSection.values()) {
-    const current = bestByCode.get(entry.code);
-    if (!current || entry.attempted > current.attempted) bestByCode.set(entry.code, entry);
-  }
-  return bestByCode;
-}
-
-function subjectRows(rows: readonly AttemptRow[], catalog: DashboardCatalogData): ProgressSubject[] {
-  const labels = sectionLabels(rows, catalog);
-  return subjectAccuracy(
-    rows.flatMap((row) =>
-      row.chapter_summary_json.map((entry) => ({
-        sectionCode: entry.sectionCode,
-        right: entry.right,
-        attempted: entry.attempted,
-      })),
-    ),
-  )
-    .sort((a, b) => a.sectionCode.localeCompare(b.sectionCode) || b.attempted - a.attempted)
-    .map((row) => {
-      const label = labels.get(row.sectionCode);
-      return {
-        code: row.sectionCode,
-        nameEn: label?.nameEn ?? null,
-        nameHi: label?.nameHi ?? null,
-        right: row.right,
-        attempted: row.attempted,
-        accuracy: row.accuracy,
-      };
-    });
-}
-
-async function coverageFor(
-  rows: readonly AttemptRow[],
-  catalog: DashboardCatalogData,
-  profile: ProfileRow,
-): Promise<{ targetExam: ProgressTargetExam | null; coverage: ProgressCoverage | null }> {
+function resolveTargetExam(profile: ProfileRow): ProgressTargetExam | null {
   const hub = profile.target_exam_slug
     ? EXAM_HUBS.find((exam) => exam.id === profile.target_exam_slug)
     : undefined;
-  const targetExam = hub ? { slug: hub.id, name: hub.name } : null;
-  let coverage: ProgressCoverage | null = null;
-  if (targetExam) {
-    const counts = (await getExamPublishedCounts())[targetExam.slug];
-    const published = (counts?.mocks ?? 0) + (counts?.shifts ?? 0);
-    const attemptedSlugs = rows
-      .filter(
-        (row) =>
-          publicExamSlug(catalog.examSlugById.get(row.mock_tests.exam_id) ?? '', row.mock_tests.slug) ===
-          targetExam.slug,
-      )
-      .map((row) => row.mock_tests.slug);
-    const percent = coveragePercent(attemptedSlugs, published);
-    if (percent !== null) {
-      coverage = {
-        attempted: new Set(attemptedSlugs.map(baseTestSlug)).size,
-        published,
-        percent,
-      };
-    }
-  }
-  return { targetExam, coverage };
+  return hub ? { slug: hub.id, name: hub.name } : null;
+}
+
+async function resolveCoverage(
+  targetExam: ProgressTargetExam | null,
+  attempted: number,
+): Promise<ProgressCoverage | null> {
+  if (!targetExam) return null;
+  const counts = (await getExamPublishedCounts())[targetExam.slug];
+  const published = (counts?.mocks ?? 0) + (counts?.shifts ?? 0);
+  if (published <= 0) return null;
+  return {
+    attempted,
+    published,
+    percent: Math.round((100 * attempted) / published),
+  };
+}
+
+function buildPagination(
+  baseHref: string,
+  items: readonly HistoryAttemptRow[],
+  hasPrev: boolean,
+  hasNext: boolean,
+): HistoryPagination {
+  const first = items[0];
+  const last = items[items.length - 1];
+  return {
+    prevHref:
+      hasPrev && first
+        ? buildHistoryPageHref(baseHref, 'before', {
+            submittedAt: first.submitted_at,
+            attemptNo: first.attempt_no,
+            id: first.id,
+          })
+        : null,
+    nextHref:
+      hasNext && last
+        ? buildHistoryPageHref(baseHref, 'after', {
+            submittedAt: last.submitted_at,
+            attemptNo: last.attempt_no,
+            id: last.id,
+          })
+        : null,
+  };
 }
 
 async function readRows<T>(
@@ -238,7 +262,11 @@ async function readRows<T>(
   }
 }
 
-export async function loadDashboard(view: DashboardView, rawTab?: string | string[]) {
+export async function loadDashboard(
+  view: DashboardView,
+  rawTab?: string | string[],
+  rawCursor?: RawCursorParams,
+) {
   const auth = await requireUser();
   const viewHref =
     view === 'progress'
@@ -263,19 +291,35 @@ export async function loadDashboard(view: DashboardView, rawTab?: string | strin
     .single();
   if (error) throw new Error('Profile unavailable');
   const profile = profileRowSchema.parse(data);
-  const readAttempts = () =>
-    readRows(attempt, (start, end) =>
-      supabase
-        .from('test_attempts')
-        .select(
-          'id,test_id,score,accuracy,correct,wrong,unattempted,submitted_at,chapter_summary_json,mock_tests!inner(slug,title_en,title_hi,total_marks,exam_id,kind)',
-        )
-        .eq('user_id', user.id)
-        .order('submitted_at', { ascending: false })
-        .order('attempt_no', { ascending: false })
-        .order('id')
-        .range(start, end),
-    );
+
+  const readSummary = async (targetExamSlug: string | null, nowIso: string) => {
+    const { data: rpcData, error: rpcError } = await supabase.rpc('dashboard_summary', {
+      p_target_exam_slug: targetExamSlug,
+      p_now: nowIso,
+    });
+    if (rpcError) throw new Error('Dashboard summary query failed');
+    return dashboardSummaryRpcSchema.parse(rpcData);
+  };
+
+  const readAttemptHistory = async (cursorParams?: RawCursorParams) => {
+    const resolved = resolveHistoryCursor(cursorParams);
+    const { data: rpcData, error: rpcError } = await supabase.rpc('dashboard_attempt_history', {
+      p_limit: HISTORY_PAGE_SIZE,
+      p_direction: resolved?.direction ?? 'after',
+      p_cursor_submitted_at: resolved?.cursor.submittedAt ?? null,
+      p_cursor_attempt_no: resolved?.cursor.attemptNo ?? null,
+      p_cursor_id: resolved?.cursor.id ?? null,
+    });
+    if (rpcError) throw new Error('Dashboard history query failed');
+    return attemptHistoryRpcSchema.parse(rpcData);
+  };
+
+  const mapHistoryAttempts = async (items: readonly HistoryAttemptRow[]) => {
+    const needsCatalog = items.some((row) => !row.exam_slug);
+    const catalog = needsCatalog ? await loadDashboardCatalog() : null;
+    return items.map((row) => toClientAttempt(row, catalog?.examSlugById.get(row.mock_tests.exam_id)));
+  };
+
   switch (view) {
     case 'profile':
     case 'settings': {
@@ -289,88 +333,69 @@ export async function loadDashboard(view: DashboardView, rawTab?: string | strin
       return { view, profile, tab, attemptCount: count ?? 0, email: user.email ?? null } as const;
     }
     case 'tests': {
-      const rows = await readAttempts();
-      const catalog = await loadDashboardCatalog();
+      const history = await readAttemptHistory(rawCursor);
+      const attempts = await mapHistoryAttempts(history.items);
       return {
         view,
         profile,
-        attempts: compareAttempts(rows).map((row) =>
-          toClientAttempt(row, catalog.examSlugById.get(row.mock_tests.exam_id)),
-        ),
+        attempts,
+        pagination: buildPagination(ROUTES.dashboardTests, history.items, history.hasPrev, history.hasNext),
       } as const;
     }
     case 'dashboard': {
-      const rows = await readAttempts();
-      const catalog = await loadDashboardCatalog();
-      const now = new Date().toISOString();
-      const days = rows.map((row) => istDate(row.submitted_at));
-      const cutoff = Date.now() - 7 * 86_400_000;
-      const subjects = subjectRows(rows, catalog);
-      const { targetExam, coverage } = await coverageFor(rows, catalog, profile);
+      const now = new Date();
+      const nowIso = now.toISOString();
+      const targetExam = resolveTargetExam(profile);
+      const [summary, history] = await Promise.all([
+        readSummary(targetExam?.slug ?? null, nowIso),
+        readAttemptHistory(),
+      ]);
+      const [coverage, attempts] = await Promise.all([
+        resolveCoverage(targetExam, summary.targetExamAttempted),
+        mapHistoryAttempts(history.items),
+      ]);
+      const subjects: ProgressSubject[] = summary.subjects;
+      const format = (locale: string) =>
+        new Intl.DateTimeFormat(locale, {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          timeZone: 'Asia/Kolkata',
+        }).format(now);
 
       return {
         view,
         profile,
-        count: rows.length,
-        today: (() => {
-          const today = new Date();
-          const format = (locale: string) =>
-            new Intl.DateTimeFormat(locale, {
-              weekday: 'short',
-              day: 'numeric',
-              month: 'short',
-              timeZone: 'Asia/Kolkata',
-            }).format(today);
-          return { iso: istDate(today.toISOString()), labelEn: format('en-IN'), labelHi: format('hi-IN') };
-        })(),
-        accuracy: rows.length
-          ? Math.round(rows.reduce((sum, row) => sum + row.accuracy, 0) / rows.length)
-          : null,
-        questionsPractised: rows.reduce(
-          (sum, row) => sum + row.chapter_summary_json.reduce((inner, entry) => inner + entry.attempted, 0),
-          0,
-        ),
-        avgAccuracy: averageAccuracy(
-          rows.map((row) => row.accuracy),
-          10,
-        ),
-        bestAccuracy: rows.length ? Math.round(Math.max(...rows.map((row) => row.accuracy))) : null,
-        streak: studyStreak(days, now),
-        bestStreak: bestStreak(days),
-        thisWeek: rows.filter((row) => new Date(row.submitted_at).getTime() >= cutoff).length,
+        count: summary.count,
+        today: { iso: istDate(nowIso), labelEn: format('en-IN'), labelHi: format('hi-IN') },
+        accuracy: summary.accuracy,
+        questionsPractised: summary.questionsPractised,
+        avgAccuracy: summary.avgAccuracyRecent10,
+        bestAccuracy: summary.bestAccuracyInt,
+        streak: summary.streak,
+        bestStreak: summary.bestStreak,
+        thisWeek: summary.thisWeek,
         subjects,
         coverage,
         targetExam,
-        attempts: compareAttempts(rows)
-          .slice(0, 20)
-          .map((row) => toClientAttempt(row, catalog.examSlugById.get(row.mock_tests.exam_id))),
+        attempts,
       } as const;
     }
     case 'progress': {
       const tab = resolveProgressTab(rawTab);
       switch (tab) {
         case 'overview': {
-          const rows = await readAttempts();
-          const catalog = await loadDashboardCatalog();
-          const accuracies = rows.map((row) => row.accuracy);
-          const subjects = subjectRows(rows, catalog);
-          const { targetExam, coverage } = await coverageFor(rows, catalog, profile);
+          const targetExam = resolveTargetExam(profile);
+          const summary = await readSummary(targetExam?.slug ?? null, new Date().toISOString());
+          const coverage = await resolveCoverage(targetExam, summary.targetExamAttempted);
+          const subjects: ProgressSubject[] = summary.subjects;
           const metrics: ProgressMetrics = {
-            count: rows.length,
-            avgAccuracy: averageAccuracy(accuracies, accuracies.length),
-            bestAccuracy: accuracies.length ? Math.round(Math.max(...accuracies) * 10) / 10 : null,
-            improvement: accuracyImprovement(rows.slice().reverse().map((row) => row.accuracy)),
+            count: summary.count,
+            avgAccuracy: summary.avgAccuracyAll,
+            bestAccuracy: summary.bestAccuracy,
+            improvement: summary.improvement,
           };
-          const trend: ProgressTrendPoint[] = rows
-            .slice(0, 10)
-            .reverse()
-            .map((row) => ({
-              id: row.id,
-              accuracy: row.accuracy,
-              titleEn: row.mock_tests.title_en,
-              titleHi: row.mock_tests.title_hi,
-              submittedAt: row.submitted_at,
-            }));
+          const trend: ProgressTrendPoint[] = summary.trend;
           return {
             view,
             profile,
@@ -384,73 +409,49 @@ export async function loadDashboard(view: DashboardView, rawTab?: string | strin
           } as const;
         }
         case 'subject-wise': {
-          const rows = await readAttempts();
-          const catalog = await loadDashboardCatalog();
-          const chapterRows = await readRows(chapter, (start, end) =>
-            supabase
-              .from('user_chapter_stats')
-              .select('chapter_id,attempted,correct,wrong,unattempted,chapters!inner(name_en,name_hi)')
-              .eq('user_id', user.id)
-              .gte('attempted', 5)
-              .order('chapter_id')
-              .range(start, end),
-          );
+          const [summary, chapterRows] = await Promise.all([
+            readSummary(null, new Date().toISOString()),
+            readRows(chapter, (start, end) =>
+              supabase
+                .from('user_chapter_stats')
+                .select('chapter_id,attempted,correct,wrong,unattempted,chapters!inner(name_en,name_hi)')
+                .eq('user_id', user.id)
+                .gte('attempted', 5)
+                .order('chapter_id')
+                .range(start, end),
+            ),
+          ]);
           return {
             view,
             profile,
             tab,
-            subjects: subjectRows(rows, catalog),
+            subjects: summary.subjects,
             chapters: rankChapters(chapterRows),
           } as const;
         }
         case 'test-history': {
-          const rows = await readAttempts();
-          const catalog = await loadDashboardCatalog();
+          const history = await readAttemptHistory(rawCursor);
+          const attempts = await mapHistoryAttempts(history.items);
           return {
             view,
             profile,
             tab,
-            attempts: compareAttempts(rows).map((row) =>
-              toClientAttempt(row, catalog.examSlugById.get(row.mock_tests.exam_id)),
+            attempts,
+            pagination: buildPagination(
+              progressTabHref('test-history'),
+              history.items,
+              history.hasPrev,
+              history.hasNext,
             ),
           } as const;
         }
         case 'time-analysis': {
-          const rows = await readRows(timeAttempt, (start, end) =>
-            supabase
-              .from('test_attempts')
-              .select('id,time_taken_sec,responses_json,submitted_at,mock_tests!inner(title_en,title_hi)')
-              .eq('user_id', user.id)
-              .order('submitted_at', { ascending: false })
-              .order('attempt_no', { ascending: false })
-              .order('id')
-              .range(start, end),
-          );
-          const times = rows.flatMap((row) => Object.values(row.responses_json).map((entry) => entry.t));
-          const totalTimeSec = rows.reduce((sum, row) => sum + row.time_taken_sec, 0);
-          const summary: TimeSummary = {
-            totalTimeSec,
-            avgPerTestSec: rows.length ? totalTimeSec / rows.length : null,
-            avgPerQuestionSec: times.length
-              ? times.reduce((sum, value) => sum + value, 0) / times.length
-              : null,
-            totalQuestions: times.length,
-          };
-          const perAttempt: TimeAttempt[] = rows.slice(0, 10).map((row) => {
-            const entries = Object.values(row.responses_json);
-            return {
-              id: row.id,
-              titleEn: row.mock_tests.title_en,
-              titleHi: row.mock_tests.title_hi,
-              submittedAt: row.submitted_at,
-              timeTakenSec: row.time_taken_sec,
-              questionCount: entries.length,
-              avgSecPerQuestion: entries.length
-                ? entries.reduce((sum, entry) => sum + entry.t, 0) / entries.length
-                : null,
-            };
-          });
-          const pace: PaceBucket[] = paceBuckets(times);
+          const { data: rpcData, error: rpcError } = await supabase.rpc('dashboard_time_analysis');
+          if (rpcError) throw new Error('Dashboard time analysis query failed');
+          const parsed = timeAnalysisRpcSchema.parse(rpcData);
+          const summary: TimeSummary = parsed.summary;
+          const perAttempt: TimeAttempt[] = parsed.perAttempt;
+          const pace: PaceBucket[] = parsed.pace;
           return { view, profile, tab, summary, perAttempt, pace } as const;
         }
       }

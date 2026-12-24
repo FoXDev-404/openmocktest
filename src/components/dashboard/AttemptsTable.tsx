@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import type { HistoryPagination } from '@/lib/dashboard-cursor';
 import { dashboardCopy } from '@/lib/i18n';
 import type { ClientAttempt } from '@/server/dashboard-pages';
 import type { Lang } from '@/types/domain';
@@ -10,9 +11,10 @@ type Props = {
   lang: Lang;
   viewAllHref?: string;
   title?: string | null;
+  pagination?: HistoryPagination;
 };
 
-export function AttemptsTable({ attempts, lang, viewAllHref, title }: Props) {
+export function AttemptsTable({ attempts, lang, viewAllHref, title, pagination }: Props) {
   const c = dashboardCopy[lang];
   const dateFormat = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     dateStyle: 'medium',
@@ -122,6 +124,47 @@ export function AttemptsTable({ attempts, lang, viewAllHref, title }: Props) {
           </li>
         ))}
       </ul>
+      {pagination && (pagination.prevHref || pagination.nextHref) && (
+        <nav
+          aria-label={c.testHistory}
+          className="flex items-center justify-between gap-3 border-t border-slate-100 px-5 py-3"
+        >
+          {pagination.prevHref ? (
+            <Link
+              href={pagination.prevHref}
+              className="site-button-secondary inline-flex min-h-[44px] items-center gap-1.5 px-3 text-sm font-bold"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              {c.previousPage}
+            </Link>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-sm font-bold text-slate-400"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              {c.previousPage}
+            </span>
+          )}
+          {pagination.nextHref ? (
+            <Link
+              href={pagination.nextHref}
+              className="site-button-secondary inline-flex min-h-[44px] items-center gap-1.5 px-3 text-sm font-bold"
+            >
+              {c.nextPage}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-sm font-bold text-slate-400"
+            >
+              {c.nextPage}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </span>
+          )}
+        </nav>
+      )}
     </section>
   );
 }

@@ -4,8 +4,12 @@ import { loadDashboard } from '@/server/dashboard-pages';
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string | string[] }>;
+  searchParams: Promise<{
+    tab?: string | string[];
+    after?: string | string[];
+    before?: string | string[];
+  }>;
 }) {
-  const { tab } = await searchParams;
-  return <Dashboard data={await loadDashboard('progress', tab)} />;
+  const { tab, after, before } = await searchParams;
+  return <Dashboard data={await loadDashboard('progress', tab, { after, before })} />;
 }
