@@ -133,3 +133,100 @@ test('an incorrect answer is checked before advancing and a network failure is r
   await expect(page.locator('#dailyQFeedback')).toContainText(home.dailyQuestions[0]?.explanation ?? '');
   await expect(first).toBeDisabled();
 });
+
+test('delayed dailyQuizCheck shows checking state while disabling options', async ({ page }) => {
+  await seedPractice(page);
+  let releaseCheck: () => void = () => {};
+  const checkReleased = new Promise<void>((resolve) => {
+    releaseCheck = resolve;
+  });
+  await page.route('**' + API_ROUTES.dailyQuizCheck, async (route) => {
+    const { questionId, selected } = route.request().postDataJSON();
+    await checkReleased;
+    await route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          questionId,
+          selected,
+          isCorrect: false,
+          correctIndex: 1,
+          explanationEn: home.dailyQuestions[0]?.explanation ?? null,
+          explanationHi: null,
+        },
+      },
+    });
+  });
+
+  await page.goto(ROUTES.dailyQuiz);
+  const options = page.locator('#dailyQOptions button');
+  const first = options.first();
+  await first.click();
+
+  await expect(page.locator('#dailyQOptions')).toHaveAttribute('aria-busy', 'true');
+  await expect(first).toContainText('Checking…');
+  await expect(first).toHaveClass(/border-blue-500/);
+  for (let i = 0; i < 4; i++) {
+    await expect(options.nth(i)).toBeDisabled();
+  }
+
+  releaseCheck();
+  await expect(page.locator('#dailyQOptions')).toHaveAttribute('aria-busy', 'false');
+  await expect(first).not.toContainText('Checking…');
+  await expect(page.locator('#dailyQFeedback')).toBeVisible();
+});
+
+test('wrong answer with null explanations renders feedback with correct option letter', async ({ page }) => {
+  await seedPractice(page);
+  await page.route('**' + API_ROUTES.dailyQuizCheck, (route) => {
+    const { questionId, selected } = route.request().postDataJSON();
+    return route.fulfill({
+      json: {
+        ok: true,
+        data: {
+          questionId,
+          selected,
+          isCorrect: false,
+          correctIndex: 1,
+          explanationEn: null,
+          explanationHi: null,
+        },
+      },
+    });
+  });
+
+  await page.goto(ROUTES.dailyQuiz);
+  await page.locator('#dailyQOptions button').first().click();
+
+  const feedback = page.locator('#dailyQFeedback');
+  await expect(feedback).toBeVisible();
+  await expect(feedback).toHaveAttribute('role', 'status');
+  await expect(feedback).toContainText('Incorrect.');
+  await expect(feedback).toContainText('Correct answer: Option B.');
+});
+
+test('failed dailyQuiz fetch renders a 44px Retry button that refetches on click', async ({ page }) => {
+  await seedPractice(page);
+  let shouldFail = true;
+  let attempts = 0;
+  await page.route('**' + API_ROUTES.dailyQuiz, (route) => {
+    attempts += 1;
+    if (shouldFail) {
+      return route.fulfill({ status: 500, json: { ok: false, error: { code: 'ERR', message: 'boom' } } });
+    }
+    return route.fallback();
+  });
+
+  await page.goto(ROUTES.dailyQuiz);
+  const retryBtn = page.locator('#daily-quiz').getByRole('button', { name: 'Try again' });
+  await expect(retryBtn).toBeVisible();
+  const box = await retryBtn.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  const attemptsBeforeClick = attempts;
+  shouldFail = false;
+  await retryBtn.click();
+  await expect(page.locator('#dailyQCounter')).toHaveText('Question 1 of 3');
+  expect(attempts).toBeGreaterThan(attemptsBeforeClick);
+});
