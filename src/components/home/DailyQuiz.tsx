@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import { accessibilityCopy, practiceCopy as c, statusIndicatorCopy } from '@/lib/i18n';
 import { RichText } from '@/components/RichText';
 import { AnswerStatusBadge, LiveStatusRegion } from '@/components/status/StatusIndicators';
@@ -78,7 +78,11 @@ export function DailyQuiz({ standalone = false }: { standalone?: boolean }) {
             </div>
           )}
           {!quiz.isFetching && (
-            <button type="button" className="font-bold text-blue-700" onClick={() => void quiz.refetch()}>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-blue-200 bg-white hover:bg-blue-50 text-blue-700 text-sm font-bold transition-colors"
+              onClick={() => void quiz.refetch()}
+            >
               {c.retry}
             </button>
           )}
@@ -122,6 +126,7 @@ function QuizAttempt({
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<DailyQuizCheckResult[]>([]);
   const [busy, setBusy] = useState(false);
+  const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
   const [message, setMessage] = useState('');
   const Heading = standalone ? 'h2' : 'h3';
@@ -148,7 +153,7 @@ function QuizAttempt({
     : result?.explanationEn ?? result?.explanationHi;
   const statusLang = hi ? 'hi' : 'en';
   const statusCopy = statusIndicatorCopy[statusLang];
-  const isCorrectAnswer = answered && selected === result?.correctIndex;
+  const isCorrectAnswer = answered && Boolean(result?.isCorrect);
   const correctLetter =
     result && result.correctIndex >= 0 && result.correctIndex < OPTION_LETTERS.length
       ? OPTION_LETTERS[result.correctIndex]
@@ -157,6 +162,7 @@ function QuizAttempt({
   async function choose(questionId: string, optionIndex: number) {
     if (answered || busy) return;
     setBusy(true);
+    setPendingIndex(optionIndex);
     setMessage('');
     try {
       const check = await requestData<DailyQuizCheckResult>(API_ROUTES.dailyQuizCheck, {
@@ -170,6 +176,7 @@ function QuizAttempt({
       if (error instanceof Error && error.message === '404') reload();
     } finally {
       setBusy(false);
+      setPendingIndex(null);
     }
   }
   async function next() {
@@ -330,17 +337,21 @@ function QuizAttempt({
             />
           </div>
 
-          <div id="dailyQOptions" className="space-y-2.5">
+          <div id="dailyQOptions" className="space-y-2.5" aria-busy={busy}>
             {(hindi
               ? question.optionsHi ?? question.optionsEn
               : question.optionsEn ?? question.optionsHi ?? []
             )?.map(
               (option, optionIndex) => {
+                const isOptionPending = busy && pendingIndex === optionIndex;
                 const isOptionCorrect = answered && optionIndex === result?.correctIndex;
                 const isOptionIncorrect = answered && optionIndex === selected && !isOptionCorrect;
                 let classes =
                   'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-sm text-slate-800 font-medium flex items-center gap-3 transition-all';
-                if (answered) {
+                if (isOptionPending) {
+                  classes =
+                    'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-blue-500 bg-blue-50/70 text-slate-900 text-sm font-semibold flex items-center gap-3 transition-all';
+                } else if (answered) {
                   if (isOptionCorrect) {
                     classes =
                       'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 text-sm font-semibold flex items-center gap-3';
@@ -352,6 +363,9 @@ function QuizAttempt({
                       'w-full text-left px-3.5 py-2.5 max-sm:min-h-[44px] rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 text-sm font-medium flex items-center gap-3';
                   }
                 }
+                const letterBadgeClass = isOptionPending
+                  ? 'w-6 h-6 rounded-lg bg-blue-100 border border-blue-200 text-blue-700 font-mono text-xs font-bold flex items-center justify-center shrink-0'
+                  : 'w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0';
                 return (
                   <button
                     key={optionIndex}
@@ -360,11 +374,16 @@ function QuizAttempt({
                     disabled={answered || busy}
                     onClick={() => choose(question.id, optionIndex)}
                   >
-                    <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className={letterBadgeClass}>
                       {OPTION_LETTERS[optionIndex]}
                     </span>{' '}
                     <RichText html={option} questionProse className="min-w-0 flex-1" />
-                    {isOptionCorrect ? (
+                    {isOptionPending ? (
+                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-blue-700">
+                        <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-blue-600 shrink-0" />
+                        <span>{hi ? 'जाँच रहा है…' : 'Checking…'}</span>
+                      </span>
+                    ) : isOptionCorrect ? (
                       <AnswerStatusBadge status="correct" lang={statusLang} className="ml-auto" />
                     ) : isOptionIncorrect ? (
                       <AnswerStatusBadge status="incorrect" lang={statusLang} className="ml-auto" />
