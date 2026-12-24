@@ -67,9 +67,22 @@ export type CbtStoreState = CbtPersistedData & {
     nextQuestionId: string | undefined,
   ) => void;
   addQuestionSeconds: (questionId: string, deltaSec: number) => void;
+  getQuestionSeconds: (questionId: string) => number;
+  subscribeQuestionSeconds: (listener: () => void) => () => void;
+  flushPendingQuestionSeconds: () => AttemptResponses;
   setSubmitting: (submitting: boolean) => void;
   resetAttempt: () => void;
 };
+
+export type SnapshotRevisionMeta = {
+  clientAttemptUid: string;
+  revision: number;
+  actionRevision: number;
+  startedAt: number | null;
+};
+
+const TIMER_FLUSH_INTERVAL_MS = 15_000;
+const MAX_QUESTION_SECONDS = 86_400;
 
 const safeLocalStorage = {
   getItem(name: string): string | null {
@@ -140,13 +153,14 @@ export function parseSnapshot(raw: string | null): CbtPersistedData | null {
 export function writeAttemptStorageWithStatus(
   name: string,
   value: string,
+  incomingMeta?: SnapshotRevisionMeta,
 ): 'written' | 'skipped' | 'error' {
   if (!name.startsWith('omt:attempt:')) {
     return safeLocalStorage.setItem(name, value) ? 'written' : 'error';
   }
   const existing = readStoredAttemptState(name);
   if (existing) {
-    const incoming = parseSnapshot(value);
+    const incoming = incomingMeta ?? parseSnapshot(value);
     if (!incoming) return 'skipped';
     if (existing.clientAttemptUid !== incoming.clientAttemptUid) {
       if (existing.startedAt !== null && incoming.startedAt === null) return 'skipped';
@@ -304,6 +318,47 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
   const storageKey = attemptStorageKey(testSlug);
   let storeRef: StoreApi<CbtStoreState> | null = null;
   let suppressPersist = false;
+  const pendingQuestionSeconds = new Map<string, number>();
+  const timerListeners = new Set<() => void>();
+  let flushTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastPersistedAt = Date.now();
+
+  const notifyTimerListeners = () => {
+    for (const listener of timerListeners) {
+      listener();
+    }
+  };
+
+  const clearFlushTimer = () => {
+    if (flushTimer !== null) {
+      clearTimeout(flushTimer);
+      flushTimer = null;
+    }
+  };
+
+  const clearPendingQuestionSeconds = () => {
+    clearFlushTimer();
+    if (pendingQuestionSeconds.size > 0) {
+      pendingQuestionSeconds.clear();
+    }
+  };
+
+  const consumePendingIntoResponses = (responses: AttemptResponses): AttemptResponses => {
+    clearFlushTimer();
+    if (pendingQuestionSeconds.size === 0) return responses;
+    const merged: AttemptResponses = { ...responses };
+    for (const [qId, delta] of pendingQuestionSeconds) {
+      if (delta <= 0) continue;
+      const prev = merged[qId];
+      merged[qId] = {
+        sel: prev?.sel ?? null,
+        t: Math.min(MAX_QUESTION_SECONDS, (prev?.t ?? 0) + delta),
+        m: prev?.m ?? false,
+      };
+    }
+    pendingQuestionSeconds.clear();
+    return merged;
+  };
 
   const storeStorage = {
     getItem: (name: string) => {
@@ -312,7 +367,19 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
     },
     setItem: (name: string, value: string) => {
       if (suppressPersist) return;
-      const status = writeAttemptStorageWithStatus(name, value);
+      const current = storeRef?.getState();
+      const incomingMeta: SnapshotRevisionMeta | undefined = current
+        ? {
+            clientAttemptUid: current.clientAttemptUid,
+            revision: current.revision,
+            actionRevision: current.actionRevision,
+            startedAt: current.startedAt,
+          }
+        : undefined;
+      const status = writeAttemptStorageWithStatus(name, value, incomingMeta);
+      if (status === 'written') {
+        lastPersistedAt = Date.now();
+      }
       if (!storeRef) return;
       if (status === 'error') {
         if (storeRef.getState().saveStatus !== 'error') {
@@ -335,28 +402,72 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
     removeItem: (name: string) => safeLocalStorage.removeItem(name),
   };
 
+  const flushPendingNow = (): AttemptResponses => {
+    clearFlushTimer();
+    if (!storeRef) return {};
+    if (pendingQuestionSeconds.size === 0) {
+      return storeRef.getState().responses;
+    }
+    storeRef.setState((state) => {
+      const merged = consumePendingIntoResponses(state.responses);
+      if (merged === state.responses) return state;
+      return {
+        revision: state.revision + 1,
+        responses: merged,
+      };
+    });
+    return storeRef.getState().responses;
+  };
+
+  const schedulePendingFlush = () => {
+    const now = Date.now();
+    const elapsed = now - lastPersistedAt;
+    if (elapsed >= TIMER_FLUSH_INTERVAL_MS) {
+      flushPendingNow();
+      return;
+    }
+    if (flushTimer !== null) return;
+    const delay = Math.max(1, TIMER_FLUSH_INTERVAL_MS - elapsed);
+    flushTimer = setTimeout(() => {
+      flushTimer = null;
+      flushPendingNow();
+    }, delay);
+    if (typeof flushTimer === 'object' && flushTimer !== null && 'unref' in flushTimer && typeof flushTimer.unref === 'function') {
+      flushTimer.unref();
+    }
+  };
+
   const store = createStore<CbtStoreState>()(
     persist(
-      (set) => ({
+      (set, get) => ({
         ...initialPersistedState(),
         submitting: false,
         saveStatus: 'saved',
 
         setLang: (lang) =>
-          set((state) => ({
-            lang,
-            revision: state.revision + 1,
-            actionRevision: state.actionRevision + 1,
-          })),
+          set((state) => {
+            const nextResponses = consumePendingIntoResponses(state.responses);
+            return {
+              lang,
+              revision: state.revision + 1,
+              actionRevision: state.actionRevision + 1,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
+            };
+          }),
 
         setPartD: (partD) =>
-          set((state) => ({
-            partD,
-            revision: state.revision + 1,
-            actionRevision: state.actionRevision + 1,
-          })),
+          set((state) => {
+            const nextResponses = consumePendingIntoResponses(state.responses);
+            return {
+              partD,
+              revision: state.revision + 1,
+              actionRevision: state.actionRevision + 1,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
+            };
+          }),
 
-        startTest: (paperHash, questionId, startIndex = 0) =>
+        startTest: (paperHash, questionId, startIndex = 0) => {
+          let resetTimers = false;
           set((state) => {
             const stored = readStoredAttemptState(storageKey);
             const hasStoredActiveAttempt =
@@ -369,6 +480,8 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
                 storedActionRev > state.actionRevision);
 
             if (shouldAdoptStored && stored) {
+              clearPendingQuestionSeconds();
+              resetTimers = true;
               const adoptedResponses = stored.responses ?? {};
               const adoptedVisited = { ...(stored.visited ?? {}) };
               if (questionId) adoptedVisited[questionId] = true;
@@ -402,6 +515,8 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
             if (questionId) visited[questionId] = true;
 
             if (isFresh) {
+              clearPendingQuestionSeconds();
+              resetTimers = true;
               return {
                 clientAttemptUid: generateAttemptUid(),
                 revision: state.revision + 1,
@@ -416,16 +531,21 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
               };
             }
 
+            const nextResponses = consumePendingIntoResponses(state.responses);
             return {
               revision: state.revision + 1,
               actionRevision: state.actionRevision + 1,
               stage: 'runner',
               currentIndex: startIndex,
               visited,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
             };
-          }),
+          });
+          if (resetTimers) notifyTimerListeners();
+        },
 
-        restartTest: (paperHash, firstQuestionId, startIndex = 0, uid) =>
+        restartTest: (paperHash, firstQuestionId, startIndex = 0, uid) => {
+          clearPendingQuestionSeconds();
           set((state) => ({
             ...initialPersistedState(),
             revision: state.revision + 1,
@@ -440,40 +560,55 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
             paperHash,
             submitting: false,
             saveStatus: 'saved',
-          })),
+          }));
+          notifyTimerListeners();
+        },
 
         resumeOverlay: (questionId) =>
-          set((state) => ({
-            revision: state.revision + 1,
-            actionRevision: state.actionRevision + 1,
-            stage: 'runner',
-            visited: questionId ? { ...state.visited, [questionId]: true } : state.visited,
-          })),
+          set((state) => {
+            const nextResponses = consumePendingIntoResponses(state.responses);
+            return {
+              revision: state.revision + 1,
+              actionRevision: state.actionRevision + 1,
+              stage: 'runner',
+              visited: questionId ? { ...state.visited, [questionId]: true } : state.visited,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
+            };
+          }),
 
         exitOverlay: () =>
-          set((state) => ({
-            stage: 'blueprint',
-            revision: state.revision + 1,
-            actionRevision: state.actionRevision + 1,
-          })),
+          set((state) => {
+            const nextResponses = consumePendingIntoResponses(state.responses);
+            return {
+              stage: 'blueprint',
+              revision: state.revision + 1,
+              actionRevision: state.actionRevision + 1,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
+            };
+          }),
 
         goToQuestion: (index, questionId) =>
-          set((state) => ({
-            revision: state.revision + 1,
-            actionRevision: state.actionRevision + 1,
-            currentIndex: index,
-            visited: questionId ? { ...state.visited, [questionId]: true } : state.visited,
-          })),
+          set((state) => {
+            const nextResponses = consumePendingIntoResponses(state.responses);
+            return {
+              revision: state.revision + 1,
+              actionRevision: state.actionRevision + 1,
+              currentIndex: index,
+              visited: questionId ? { ...state.visited, [questionId]: true } : state.visited,
+              ...(nextResponses !== state.responses ? { responses: nextResponses } : {}),
+            };
+          }),
 
         selectOption: (questionId, option) =>
           set((state) => {
-            const prev = state.responses[questionId];
+            const baseResponses = consumePendingIntoResponses(state.responses);
+            const prev = baseResponses[questionId];
             return {
               revision: state.revision + 1,
               actionRevision: state.actionRevision + 1,
               visited: { ...state.visited, [questionId]: true },
               responses: {
-                ...state.responses,
+                ...baseResponses,
                 [questionId]: { sel: option, t: prev?.t ?? 0, m: prev?.m ?? false },
               },
             };
@@ -481,13 +616,14 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
 
         clearResponse: (questionId) =>
           set((state) => {
-            const prev = state.responses[questionId];
+            const baseResponses = consumePendingIntoResponses(state.responses);
+            const prev = baseResponses[questionId];
             return {
               revision: state.revision + 1,
               actionRevision: state.actionRevision + 1,
               visited: { ...state.visited, [questionId]: true },
               responses: {
-                ...state.responses,
+                ...baseResponses,
                 [questionId]: { sel: null, t: prev?.t ?? 0, m: false },
               },
             };
@@ -495,7 +631,8 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
 
         markAndAdvance: (questionId, nextIndex, nextQuestionId) =>
           set((state) => {
-            const prev = state.responses[questionId];
+            const baseResponses = consumePendingIntoResponses(state.responses);
+            const prev = baseResponses[questionId];
             const nextVisited = { ...state.visited, [questionId]: true };
             if (nextQuestionId) nextVisited[nextQuestionId] = true;
             return {
@@ -504,7 +641,7 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
               currentIndex: nextIndex,
               visited: nextVisited,
               responses: {
-                ...state.responses,
+                ...baseResponses,
                 [questionId]: { sel: prev?.sel ?? null, t: prev?.t ?? 0, m: true },
               },
             };
@@ -512,7 +649,8 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
 
         saveAndAdvance: (questionId, nextIndex, nextQuestionId) =>
           set((state) => {
-            const prev = state.responses[questionId];
+            const baseResponses = consumePendingIntoResponses(state.responses);
+            const prev = baseResponses[questionId];
             const nextVisited = { ...state.visited, [questionId]: true };
             if (nextQuestionId) nextVisited[nextQuestionId] = true;
             return {
@@ -521,33 +659,42 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
               currentIndex: nextIndex,
               visited: nextVisited,
               responses: {
-                ...state.responses,
+                ...baseResponses,
                 [questionId]: { sel: prev?.sel ?? null, t: prev?.t ?? 0, m: false },
               },
             };
           }),
 
-        addQuestionSeconds: (questionId, deltaSec) =>
-          set((state) => {
-            const clampedDelta = Math.max(0, Math.min(30, Math.round(deltaSec)));
-            if (clampedDelta <= 0) return state;
-            const prev = state.responses[questionId];
-            return {
-              revision: state.revision + 1,
-              responses: {
-                ...state.responses,
-                [questionId]: {
-                  sel: prev?.sel ?? null,
-                  t: (prev?.t ?? 0) + clampedDelta,
-                  m: prev?.m ?? false,
-                },
-              },
-            };
-          }),
+        addQuestionSeconds: (questionId, deltaSec) => {
+          const clampedDelta = Math.max(0, Math.min(30, Math.round(deltaSec)));
+          if (clampedDelta <= 0) return;
+          pendingQuestionSeconds.set(
+            questionId,
+            (pendingQuestionSeconds.get(questionId) ?? 0) + clampedDelta,
+          );
+          notifyTimerListeners();
+          schedulePendingFlush();
+        },
+
+        getQuestionSeconds: (questionId) =>
+          Math.min(
+            MAX_QUESTION_SECONDS,
+            (get().responses[questionId]?.t ?? 0) + (pendingQuestionSeconds.get(questionId) ?? 0),
+          ),
+
+        subscribeQuestionSeconds: (listener) => {
+          timerListeners.add(listener);
+          return () => {
+            timerListeners.delete(listener);
+          };
+        },
+
+        flushPendingQuestionSeconds: () => flushPendingNow(),
 
         setSubmitting: (submitting) => set({ submitting }),
 
         resetAttempt: () => {
+          clearPendingQuestionSeconds();
           safeLocalStorage.removeItem(storageKey);
           set((state) => ({
             ...initialPersistedState(),
@@ -556,11 +703,15 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
             submitting: false,
             saveStatus: 'saved',
           }));
+          notifyTimerListeners();
         },
       }),
       {
         name: storageKey,
         storage: createJSONStorage(() => storeStorage),
+        onRehydrateStorage: () => () => {
+          notifyTimerListeners();
+        },
         partialize: (state): CbtPersistedData => ({
           clientAttemptUid: state.clientAttemptUid,
           revision: state.revision,
@@ -584,6 +735,7 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
       const current = store.getState();
       if (raw === null) {
         if (current.startedAt !== null && !current.submitting) {
+          clearPendingQuestionSeconds();
           suppressPersist = true;
           try {
             store.setState({
@@ -596,16 +748,21 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
           } finally {
             suppressPersist = false;
           }
+          notifyTimerListeners();
         }
         return;
       }
       const incoming = parseSnapshot(raw);
       if (!incoming) return;
+      if (pendingQuestionSeconds.size > 0) {
+        flushPendingNow();
+      }
+      const latest = store.getState();
       if (
-        (incoming.clientAttemptUid !== current.clientAttemptUid &&
-          (incoming.startedAt !== null || current.startedAt !== null)) ||
-        incoming.actionRevision > current.actionRevision ||
-        (incoming.actionRevision === current.actionRevision && incoming.revision > current.revision)
+        (incoming.clientAttemptUid !== latest.clientAttemptUid &&
+          (incoming.startedAt !== null || latest.startedAt !== null)) ||
+        incoming.actionRevision > latest.actionRevision ||
+        (incoming.actionRevision === latest.actionRevision && incoming.revision > latest.revision)
       ) {
         void store.persist.rehydrate();
       }
@@ -626,10 +783,15 @@ export function getCbtStore(testSlug: string): StoreApi<CbtStoreState> {
       }
     };
     window.addEventListener('focus', syncOnReturn);
+    window.addEventListener('pagehide', () => {
+      flushPendingNow();
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncOnReturn();
+      } else if (document.visibilityState === 'hidden') {
+        flushPendingNow();
       }
     });
   }

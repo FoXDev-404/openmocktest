@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useStore, type StoreApi } from 'zustand';
 import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import { BrandLockup } from '@/components/BrandLockup';
@@ -23,8 +24,8 @@ import {
   clearAttemptStorage,
   saveResultToStorage,
   saveUnsyncedAttempt,
-  type CbtSaveStatus,
   type CbtStage,
+  type CbtStoreState,
 } from '@/store/useCbtStore';
 import type {
   AttemptResponses,
@@ -38,38 +39,18 @@ import type {
 } from '@/types/domain';
 
 type CbtRunnerOverlayProps = {
+  store: StoreApi<CbtStoreState>;
+  hydrated?: boolean;
   paper: PaperPayload;
   activeQuestions: readonly PublicQuestion[];
   stage: CbtStage;
   lang: Lang;
   partD: PartDChoice | null;
-  currentIndex: number;
-  responses: AttemptResponses;
-  visited: Record<string, boolean>;
   startedAt: number | null;
   clientAttemptUid: string;
-  submitting: boolean;
-  saveStatus?: CbtSaveStatus;
   candidateName: string | null;
   isAuthenticated: boolean;
   onToggleLang: () => void;
-  onGoToQuestion: (index: number, questionId: string | undefined) => void;
-  onSelectOption: (questionId: string, option: OptionIndex) => void;
-  onClearResponse: (questionId: string) => void;
-  onMarkAndAdvance: (
-    questionId: string,
-    nextIndex: number,
-    nextQuestionId: string | undefined,
-  ) => void;
-  onSaveAndAdvance: (
-    questionId: string,
-    nextIndex: number,
-    nextQuestionId: string | undefined,
-  ) => void;
-  onAddQuestionSeconds: (questionId: string, deltaSec: number) => void;
-  onExit: () => void;
-  onSetSubmitting: (submitting: boolean) => void;
-  onResetAttempt: () => void;
 };
 
 type ApiSubmitEnvelope =
@@ -77,6 +58,165 @@ type ApiSubmitEnvelope =
   | { ok: false; error: { code: string; message: string } };
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+const EMPTY_RESPONSES: AttemptResponses = {};
+const EMPTY_VISITED: Record<string, boolean> = {};
+
+type CbtCountdownTimerProps = {
+  isOpen: boolean;
+  startedAt: number | null;
+  durationSec: number;
+  lang: Lang;
+  remainingCopy: string;
+  currentQuestionId: string | undefined;
+  submitting: boolean;
+  onAddQuestionSeconds: (questionId: string, deltaSec: number) => void;
+  onTimeout: () => void;
+};
+
+const CbtCountdownTimer = memo(function CbtCountdownTimer({
+  isOpen,
+  startedAt,
+  durationSec,
+  lang,
+  remainingCopy,
+  currentQuestionId,
+  submitting,
+  onAddQuestionSeconds,
+  onTimeout,
+}: CbtCountdownTimerProps) {
+  const [secondsLeft, setSecondsLeft] = useState(() =>
+    remainingSeconds(startedAt, durationSec, Date.now()),
+  );
+  const [timerAnnouncement, setTimerAnnouncement] = useState('');
+
+  const prevSecondsRef = useRef<number>(secondsLeft);
+  const announcedMilestonesRef = useRef<Set<number>>(new Set());
+  const autoSubmittedRef = useRef(false);
+  const currentQuestionIdRef = useRef<string | undefined>(currentQuestionId);
+  const submittingRef = useRef(submitting);
+  const onTimeoutRef = useRef(onTimeout);
+
+  currentQuestionIdRef.current = currentQuestionId;
+  submittingRef.current = submitting;
+  onTimeoutRef.current = onTimeout;
+
+  useEffect(() => {
+    autoSubmittedRef.current = false;
+    announcedMilestonesRef.current.clear();
+    setTimerAnnouncement('');
+    const initial = remainingSeconds(startedAt, durationSec, Date.now());
+    setSecondsLeft(initial);
+    prevSecondsRef.current = initial;
+  }, [startedAt, durationSec]);
+
+  useEffect(() => {
+    if (!isOpen || startedAt === null) return;
+
+    function tick() {
+      const next = remainingSeconds(startedAt, durationSec, Date.now());
+      const prev = prevSecondsRef.current;
+      setSecondsLeft(next);
+
+      for (const milestone of [600, 300, 60] as const) {
+        if (
+          !announcedMilestonesRef.current.has(milestone) &&
+          next <= milestone &&
+          next > 0 &&
+          (prev > milestone || next === milestone)
+        ) {
+          announcedMilestonesRef.current.add(milestone);
+          const minutes = milestone / 60;
+          setTimerAnnouncement(
+            minutes === 1 && lang === 'en' ? '1 minute remaining' : `${minutes} ${remainingCopy}`,
+          );
+        }
+      }
+
+      prevSecondsRef.current = next;
+
+      if (
+        !submittingRef.current &&
+        document.visibilityState === 'visible' &&
+        next > 0 &&
+        next < prev &&
+        currentQuestionIdRef.current
+      ) {
+        onAddQuestionSeconds(currentQuestionIdRef.current, prev - next);
+      }
+
+      if (next <= 0 && !autoSubmittedRef.current) {
+        autoSubmittedRef.current = true;
+        onTimeoutRef.current();
+      }
+    }
+
+    const immediate = remainingSeconds(startedAt, durationSec, Date.now());
+    setSecondsLeft(immediate);
+    prevSecondsRef.current = immediate;
+    if (immediate <= 0 && !autoSubmittedRef.current) {
+      autoSubmittedRef.current = true;
+      onTimeoutRef.current();
+      return;
+    }
+
+    const intervalId = window.setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [isOpen, startedAt, durationSec, onAddQuestionSeconds, remainingCopy, lang]);
+
+  const isCriticalTime = isOpen && secondsLeft <= 120;
+
+  return (
+    <div
+      className={
+        isCriticalTime
+          ? 'rounded-lg bg-rose-500/20 px-3 py-1.5 text-xs font-extrabold text-rose-300 tabular'
+          : 'rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-extrabold text-amber-300 tabular'
+      }
+    >
+      <span className="sr-only" role="status" aria-live="polite">
+        {timerAnnouncement}
+      </span>
+      <span className="whitespace-nowrap">
+        ⏱ <span id="cbt-countdown">{formatCountdown(secondsLeft)}</span>
+      </span>
+    </div>
+  );
+});
+
+type CbtQuestionStopwatchProps = {
+  questionId: string | undefined;
+  hydrated: boolean;
+  label: string;
+  getQuestionSeconds: (questionId: string) => number;
+  subscribeQuestionSeconds: (listener: () => void) => () => void;
+};
+
+const CbtQuestionStopwatch = memo(function CbtQuestionStopwatch({
+  questionId,
+  hydrated,
+  label,
+  getQuestionSeconds,
+  subscribeQuestionSeconds,
+}: CbtQuestionStopwatchProps) {
+  const seconds = useSyncExternalStore(
+    subscribeQuestionSeconds,
+    () => (hydrated && questionId ? getQuestionSeconds(questionId) : 0),
+    () => 0,
+  );
+
+  return (
+    <span>
+      {label}:{' '}
+      <strong id="cbt-q-stopwatch" className="text-slate-900">
+        {formatQuestionStopwatch(seconds)}
+      </strong>
+    </span>
+  );
+});
 function initialsFromName(name: string | null): string {
   if (!name) return 'OM';
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -104,32 +244,48 @@ function paletteButtonClass(status: PaletteStatus, isCurrent: boolean): string {
 }
 
 export function CbtRunnerOverlay({
+  store,
+  hydrated = true,
   paper,
   activeQuestions,
   stage,
   lang,
   partD,
-  currentIndex,
-  responses,
-  visited,
   startedAt,
   clientAttemptUid,
-  submitting,
-  saveStatus = 'saved',
   candidateName,
   isAuthenticated,
-    onToggleLang,
-    onGoToQuestion,
-    onSelectOption,
-    onClearResponse,
-    onMarkAndAdvance,
-    onSaveAndAdvance,
-    onAddQuestionSeconds,
-    onExit,
-    onSetSubmitting,
-    onResetAttempt,
-  }: CbtRunnerOverlayProps) {
-  void onResetAttempt; // Used cleanly in unmount cleanup below via prop binding
+  onToggleLang,
+}: CbtRunnerOverlayProps) {
+  const rawCurrentIndex = useStore(store, (state) => state.currentIndex);
+  const rawVisited = useStore(store, (state) => state.visited);
+  const submitting = useStore(store, (state) => state.submitting);
+  const saveStatus = useStore(store, (state) => state.saveStatus);
+  const actionRevision = useStore(store, (state) => state.actionRevision);
+  const storeClientAttemptUid = useStore(store, (state) => state.clientAttemptUid);
+
+  const onGoToQuestion = useStore(store, (state) => state.goToQuestion);
+  const onSelectOption = useStore(store, (state) => state.selectOption);
+  const onClearResponse = useStore(store, (state) => state.clearResponse);
+  const onMarkAndAdvance = useStore(store, (state) => state.markAndAdvance);
+  const onSaveAndAdvance = useStore(store, (state) => state.saveAndAdvance);
+  const onAddQuestionSeconds = useStore(store, (state) => state.addQuestionSeconds);
+  const getQuestionSeconds = useStore(store, (state) => state.getQuestionSeconds);
+  const subscribeQuestionSeconds = useStore(store, (state) => state.subscribeQuestionSeconds);
+  const flushPendingQuestionSeconds = useStore(store, (state) => state.flushPendingQuestionSeconds);
+  const onExit = useStore(store, (state) => state.exitOverlay);
+  const onSetSubmitting = useStore(store, (state) => state.setSubmitting);
+  const onResetAttempt = useStore(store, (state) => state.resetAttempt);
+
+  const responses = useMemo(() => {
+    if (!hydrated) return EMPTY_RESPONSES;
+    void actionRevision;
+    void storeClientAttemptUid;
+    return store.getState().responses;
+  }, [hydrated, store, actionRevision, storeClientAttemptUid]);
+  const visited = hydrated ? rawVisited : EMPTY_VISITED;
+  const currentIndex = hydrated && activeQuestions[rawCurrentIndex] ? rawCurrentIndex : 0;
+
   const router = useRouter();
   const isOpen = stage === 'runner';
   const copy = cbtCopy[lang];
@@ -153,22 +309,13 @@ export function CbtRunnerOverlay({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(() =>
-    remainingSeconds(startedAt, paper.test.durationSec, Date.now()),
-  );
-  const [timerAnnouncement, setTimerAnnouncement] = useState('');
 
   const submitLockRef = useRef(false);
-  const autoSubmittedRef = useRef(false);
   const hasSubmittedRef = useRef(false);
   const [timedOutSubmitting, setTimedOutSubmitting] = useState(false);
-  const prevSecondsRef = useRef<number>(secondsLeft);
-  const announcedMilestonesRef = useRef<Set<number>>(new Set());
   const toastTimerRef = useRef<number | null>(null);
-  const currentQuestionIdRef = useRef<string | undefined>(currentQuestion?.id);
   const submittingRef = useRef(submitting);
 
-  currentQuestionIdRef.current = currentQuestion?.id;
   submittingRef.current = submitting;
 
   const showToast = useCallback((message: string) => {
@@ -211,14 +358,8 @@ export function CbtRunnerOverlay({
   }, [isOpen]);
 
   useEffect(() => {
-    autoSubmittedRef.current = false;
     hasSubmittedRef.current = false;
     setTimedOutSubmitting(false);
-    announcedMilestonesRef.current.clear();
-    setTimerAnnouncement('');
-    const initial = remainingSeconds(startedAt, paper.test.durationSec, Date.now());
-    setSecondsLeft(initial);
-    prevSecondsRef.current = initial;
   }, [startedAt, paper.test.durationSec]);
 
   useEffect(() => {
@@ -236,9 +377,10 @@ export function CbtRunnerOverlay({
     setSubmitError(null);
 
     try {
+      const latestResponses = flushPendingQuestionSeconds();
       const filteredResponses: AttemptResponses = {};
       for (const question of activeQuestions) {
-        const entry = responses[question.id];
+        const entry = latestResponses[question.id];
         if (entry) {
           filteredResponses[question.id] = {
             sel: entry.sel,
@@ -310,13 +452,13 @@ export function CbtRunnerOverlay({
   }, [
     activeQuestions,
     clientAttemptUid,
+    flushPendingQuestionSeconds,
     isAuthenticated,
     lang,
     onSetSubmitting,
     paper.test.durationSec,
     paper.test.slug,
     partD,
-    responses,
     router,
     startedAt,
   ]);
@@ -324,63 +466,10 @@ export function CbtRunnerOverlay({
   const confirmSubmitRef = useRef(handleConfirmSubmit);
   confirmSubmitRef.current = handleConfirmSubmit;
 
-  useEffect(() => {
-    if (!isOpen || startedAt === null) return;
-
-    function tick() {
-      const next = remainingSeconds(startedAt, paper.test.durationSec, Date.now());
-      const prev = prevSecondsRef.current;
-      setSecondsLeft(next);
-
-      for (const milestone of [600, 300, 60] as const) {
-        if (
-          !announcedMilestonesRef.current.has(milestone) &&
-          next <= milestone &&
-          next > 0 &&
-          (prev > milestone || next === milestone)
-        ) {
-          announcedMilestonesRef.current.add(milestone);
-          const minutes = milestone / 60;
-          setTimerAnnouncement(minutes === 1 && lang === 'en' ? '1 minute remaining' : `${minutes} ${copy.remaining}`);
-        }
-      }
-
-      prevSecondsRef.current = next;
-
-      if (
-        !submittingRef.current &&
-        document.visibilityState === 'visible' &&
-        next > 0 &&
-        next < prev &&
-        currentQuestionIdRef.current
-      ) {
-        onAddQuestionSeconds(currentQuestionIdRef.current, prev - next);
-      }
-
-      if (next <= 0 && !autoSubmittedRef.current) {
-        autoSubmittedRef.current = true;
-        setTimedOutSubmitting(true);
-        void confirmSubmitRef.current();
-      }
-    }
-
-    const immediate = remainingSeconds(startedAt, paper.test.durationSec, Date.now());
-    setSecondsLeft(immediate);
-    prevSecondsRef.current = immediate;
-    if (immediate <= 0 && !autoSubmittedRef.current) {
-      autoSubmittedRef.current = true;
-      setTimedOutSubmitting(true);
-      void confirmSubmitRef.current();
-      return;
-    }
-
-    const intervalId = window.setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
-    return () => {
-      window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', tick);
-    };
-  }, [isOpen, startedAt, paper.test.durationSec, onAddQuestionSeconds, copy.remaining, lang]);
+  const handleTimeout = useCallback(() => {
+    setTimedOutSubmitting(true);
+    void confirmSubmitRef.current();
+  }, []);
 
   const sectionTabs = useMemo(() => {
     return paper.sections
@@ -399,11 +488,9 @@ export function CbtRunnerOverlay({
   );
 
   const currentResponse = currentQuestion ? responses[currentQuestion.id] : undefined;
-  const qTimeSeconds = currentResponse?.t ?? 0;
 
   const marksRight = formatMarkNumber(paper.test.marksCorrect);
   const marksWrong = formatMarkNumber(paper.test.marksWrong);
-  const isCriticalTime = isOpen && secondsLeft <= 120;
   const testTitle =
     lang === 'hi' && paper.test.titleHi ? paper.test.titleHi : paper.test.titleEn;
   const examName =
@@ -492,10 +579,6 @@ export function CbtRunnerOverlay({
         aria-labelledby="cbt-live-title"
         className={`cbt-screen fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} flex-col bg-slate-100`}
       >
-        <span className="sr-only" role="status" aria-live="polite">
-          {timerAnnouncement}
-        </span>
-
         <div className="cbt-toolbar grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 site-on-navy px-3 py-1.5 shadow-md lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-3 lg:px-4 lg:py-2">
           <div className="max-[359px]:col-span-2"><BrandLockup size="compact" /></div>
           <div
@@ -530,15 +613,17 @@ export function CbtRunnerOverlay({
                     ? 'EN / हिंदी'
                     : 'हिंदी / EN'}
             </button>
-            <div
-              className={
-                isCriticalTime
-                  ? 'rounded-lg bg-rose-500/20 px-3 py-1.5 text-xs font-extrabold text-rose-300 tabular'
-                  : 'rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-extrabold text-amber-300 tabular'
-              }
-            >
-              <span className="whitespace-nowrap">⏱ <span id="cbt-countdown">{formatCountdown(secondsLeft)}</span></span>
-            </div>
+            <CbtCountdownTimer
+              isOpen={isOpen}
+              startedAt={startedAt}
+              durationSec={paper.test.durationSec}
+              lang={lang}
+              remainingCopy={copy.remaining}
+              currentQuestionId={currentQuestion?.id}
+              submitting={submitting}
+              onAddQuestionSeconds={onAddQuestionSeconds}
+              onTimeout={handleTimeout}
+            />
             <button
               id="cbt-open-submit"
               type="button"
@@ -627,12 +712,13 @@ export function CbtRunnerOverlay({
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600 tabular">
-                <span>
-                  {copy.questionTimer}:{' '}
-                  <strong id="cbt-q-stopwatch" className="text-slate-900">
-                    {formatQuestionStopwatch(qTimeSeconds)}
-                  </strong>
-                </span>
+                <CbtQuestionStopwatch
+                  questionId={currentQuestion?.id}
+                  hydrated={hydrated}
+                  label={copy.questionTimer}
+                  getQuestionSeconds={getQuestionSeconds}
+                  subscribeQuestionSeconds={subscribeQuestionSeconds}
+                />
                 <span className="text-emerald-600">{`+${marksRight}`}</span>
                 <span className="text-rose-600">{`-${marksWrong}`}</span>
                 <a
