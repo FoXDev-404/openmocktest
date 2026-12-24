@@ -175,16 +175,36 @@ async function bumpScoreBucket(db: SqlExecutor, testId: string, bucket: number):
   await db.execute(sql`select public.bump_score_bucket(${testId}::uuid, ${bucket}::integer)`);
 }
 
-async function upsertChapterStats(
+export async function upsertChapterStats(
   db: SqlExecutor,
   userId: string,
   summaries: readonly ChapterSummary[],
   now: Date,
 ): Promise<void> {
+  if (summaries.length === 0) return;
+
+  const merged = new Map<
+    string,
+    {
+      userId: string;
+      chapterId: string;
+      attempted: number;
+      correct: number;
+      wrong: number;
+      unattempted: number;
+      updatedAt: Date;
+    }
+  >();
+
   for (const chapter of summaries) {
-    await db
-      .insert(userChapterStats)
-      .values({
+    const existing = merged.get(chapter.chapterId);
+    if (existing) {
+      existing.attempted += chapter.attempted;
+      existing.correct += chapter.right;
+      existing.wrong += chapter.wrong;
+      existing.unattempted += chapter.unattempted;
+    } else {
+      merged.set(chapter.chapterId, {
         userId,
         chapterId: chapter.chapterId,
         attempted: chapter.attempted,
@@ -192,18 +212,25 @@ async function upsertChapterStats(
         wrong: chapter.wrong,
         unattempted: chapter.unattempted,
         updatedAt: now,
-      })
-      .onConflictDoUpdate({
-        target: [userChapterStats.userId, userChapterStats.chapterId],
-        set: {
-          attempted: sql`${userChapterStats.attempted} + ${chapter.attempted}`,
-          correct: sql`${userChapterStats.correct} + ${chapter.right}`,
-          wrong: sql`${userChapterStats.wrong} + ${chapter.wrong}`,
-          unattempted: sql`${userChapterStats.unattempted} + ${chapter.unattempted}`,
-          updatedAt: now,
-        },
       });
+    }
   }
+
+  const rows = Array.from(merged.values());
+
+  await db
+    .insert(userChapterStats)
+    .values(rows)
+    .onConflictDoUpdate({
+      target: [userChapterStats.userId, userChapterStats.chapterId],
+      set: {
+        attempted: sql`${userChapterStats.attempted} + excluded.attempted`,
+        correct: sql`${userChapterStats.correct} + excluded.correct`,
+        wrong: sql`${userChapterStats.wrong} + excluded.wrong`,
+        unattempted: sql`${userChapterStats.unattempted} + excluded.unattempted`,
+        updatedAt: sql`excluded.updated_at`,
+      },
+    });
 }
 
 async function lockProfileAndNextAttemptNo(
