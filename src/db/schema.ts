@@ -140,6 +140,7 @@ export const mockTestQuestions = pgTable('mock_test_questions', {
 }, (table) => [
   primaryKey({ columns: [table.testId, table.questionId] }),
   unique('mock_test_questions_test_position_unique').on(table.testId, table.position),
+  index('mock_test_questions_question_test_idx').on(table.questionId, table.testId),
 ]);
 
 export const dailyQuizzes = pgTable('daily_quizzes', {
