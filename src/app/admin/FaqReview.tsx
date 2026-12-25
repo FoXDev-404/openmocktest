@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback } from '@/components/FormFeedback';
 import { HOME_FAQS } from '@/config/home';
 import { faqReviewCopy } from '@/lib/i18n';
 import type { FaqCommand, FaqContent, FaqResult } from '@/lib/faq-review';
@@ -45,13 +47,14 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
   const [reason, setReason] = useState('');
   const [error, setError] = useState<Exclude<FaqResult, 'saved'>>();
   const [pending, start] = useTransition();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const c = faqReviewCopy[lang];
   const dirty = fields.some(field => content[field] !== initial[field]);
   const complete = fields.every(field => content[field].trim());
   const format = date(lang);
 
-  function act(action: FaqCommand['action']) {
-    if (action === 'direct' && !window.confirm(c.confirm)) return;
+  async function act(action: FaqCommand['action']) {
+    if (action === 'direct' && !(await confirm({ message: c.confirm, tone: 'danger' }))) return;
     const expected = current?.id ?? null;
     const command: FaqCommand = action === 'save' ? { action, expected, content }
       : action === 'return' ? { action, expected, reason } : { action, expected };
@@ -105,11 +108,11 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
       {allowed.includes('save') && (!complete || dirty) && (
         <p className="text-sm text-slate-600">{complete ? c.saveFirst : c.complete}</p>
       )}
-      {error && <p role="alert" className="text-sm font-bold text-rose-700">{c[error]}</p>}
+      {error && <FormFeedback tone="error" message={c[error]} className="font-bold" />}
       {allowed.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {allowed.map(action => (
-            <button key={action} type="button" onClick={() => act(action)}
+            <button key={action} type="button" onClick={() => void act(action)}
               disabled={pending || (action === 'save' ? Boolean(current) && !dirty : dirty) || (action === 'return' && !reason.trim())}
               className={action === 'direct' || action === 'return'
                 ? 'min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-bold disabled:opacity-50'
@@ -133,6 +136,7 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
           ))}
         </details>
       )}
+      {confirmDialog}
     </section>
   );
 }

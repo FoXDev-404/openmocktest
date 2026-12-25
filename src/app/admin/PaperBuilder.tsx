@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { adminCatalogCopy, builderCopy, faqReviewCopy, questionBankCopy } from '@/lib/i18n';
 import { matchShift, paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
@@ -42,7 +44,8 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   const [reason, setReason] = useState('');
   const [dirty, setDirty] = useState(false);
   const [preview, setPreview] = useState(false);
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const paper = doc?.paper;
   const current = paper?.sections.find(group => group.sectionId === active);
   const selected = new Map(doc?.items.map(item => [item.id, item]));
@@ -63,8 +66,8 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
     getPapers().then(rows => {
       if (!alive) return;
       if (rows) setList(rows);
-      else setMessage(bank.failure);
-    }).catch(() => { if (alive) setMessage(bank.failure); });
+      else setFeedback({ tone: 'error', message: bank.failure });
+    }).catch(() => { if (alive) setFeedback({ tone: 'error', message: bank.failure }); });
     return () => { alive = false; };
   }, [paper, bank.failure]);
 
@@ -74,12 +77,12 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
     setCandidates(undefined);
     getCandidates({ ...filter, language: paper?.language, sectionId: active }).then(data => {
       if (alive) setCandidates(data ?? { more: false, rows: [] });
-    }).catch(() => { if (alive) setMessage(bank.failure); });
+    }).catch(() => { if (alive) setFeedback({ tone: 'error', message: bank.failure }); });
     return () => { alive = false; };
   }, [active, filter, paper?.language, workspace.editable, preview, bank.failure]);
 
   function open(id?: string) {
-    setMessage(''); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
+    setFeedback(null); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
     if (!id) {
       setDoc({ source: null, allowed: [], stamp: '', state: null, reason: null, withdrawal: false, published: false, changed: false, expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
         paper: { kind: 'paper', id: crypto.randomUUID(), examId: '', paperKind: 'full', slug: '', setSlug: '',
@@ -88,18 +91,19 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
     }
     start(async () => {
       const data = await getDraft(id).catch(() => null);
-      if (!data) return setMessage(bank.failure);
+      if (!data) return setFeedback({ tone: 'error', message: bank.failure });
       setDoc(data); setActive(data.paper.sections[0]?.sectionId ?? '');
     });
   }
   function edit(changes: Partial<PaperDraft>, items = doc?.items ?? []) {
     if (!doc || locked) return;
     setDoc({ ...doc, items, paper: { ...doc.paper, ...changes } });
-    setMessage(''); setDirty(true);
+    setFeedback(null); setDirty(true);
   }
-  function chooseExam(id: string) {
+  async function chooseExam(id: string) {
     const exam = exams.find(row => row.id === id);
-    if (!exam || (ordered.length && !window.confirm(c.switchExam))) return;
+    if (!exam) return;
+    if (ordered.length && !(await confirm({ message: c.switchExam, tone: 'danger' }))) return;
     const groups = sections.filter(row => row.examId === id).map(row => ({ sectionId: row.id, ids: [] as string[] }));
     setActive(groups[0]?.sectionId ?? ''); setFilter(initialFilter);
     edit({ examId: id, durationSec: exam.defaultDurationSec, marksCorrect: exam.defaultMarksCorrect,
@@ -119,10 +123,16 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
     start(async () => {
       try {
         const result = await saveDraft({ paper: doc.paper, expected: doc.expected, baseline: doc.baseline });
-        if (result.status !== 'saved') return setMessage(result.status === 'forbidden' ? review.forbidden : c[result.status]);
+        if (result.status !== 'saved') {
+          setFeedback({
+            tone: 'error',
+            message: result.status === 'forbidden' ? review.forbidden : c[result.status],
+          });
+          return;
+        }
         setDoc({ ...doc, ...result, changed: false, withdrawal: false, state: 'save', reason: null });
-        setDirty(false); setMessage(c.saved);
-      } catch { setMessage(review.failed); }
+        setDirty(false); setFeedback({ tone: 'success', message: c.saved });
+      } catch { setFeedback({ tone: 'error', message: review.failed }); }
     });
   }
 
@@ -132,34 +142,40 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
     }
     return (row.withdrawal ? c.removal + ' · ' : '') + review.states[row.action];
   }
-  function transition(action: PaperAction) {
+  async function transition(action: PaperAction) {
     if (!doc || busy || dirty) return;
     const release = action === 'publish' || action === 'direct';
-    if (action === 'direct' && !window.confirm(review.confirm)) return;
-    if (release && doc.withdrawal && !window.confirm(c.confirmWithdraw)) return;
+    if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
+    if (release && doc.withdrawal && !(await confirm({ message: c.confirmWithdraw, tone: 'danger' }))) return;
     start(async () => {
       try {
         const result = await changePaper({ action, id: doc.paper.id, expected: doc.expected,
           baseline: doc.baseline, stamp: doc.stamp, ...(action === 'return' ? { reason } : {}) });
         if (result !== 'saved' && result !== 'cache') {
-          setMessage(result === 'forbidden' || result === 'failed' ? review[result] : c[result]);
+          setFeedback({
+            tone: 'error',
+            message: result === 'forbidden' || result === 'failed' ? review[result] : c[result],
+          });
           return;
         }
         const updated = await getDraft(doc.paper.id);
-        if (!updated) return setMessage(review.failed);
+        if (!updated) return setFeedback({ tone: 'error', message: review.failed });
         setDoc(updated); setReason(''); setActive(updated.paper.sections[0]?.sectionId ?? '');
         setFilter(initialFilter);
-        setMessage(result === 'cache' ? c.cache : release ? c.queued : a.saved);
-      } catch { setMessage(review.failed); }
+        setFeedback({
+          tone: result === 'cache' ? 'error' : 'success',
+          message: result === 'cache' ? c.cache : release ? c.queued : a.saved,
+        });
+      } catch { setFeedback({ tone: 'error', message: review.failed }); }
     });
   }
 
   return <section id="paper-builder" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
-      {doc ? <button disabled={busy} className={btn} onClick={() => {
-        if (dirty && !window.confirm(a.discard)) return;
-        setActive(''); setDoc(undefined); setList(undefined); setPreview(false); setMessage(''); setPage(0); setSearch('');
+      {doc ? <button disabled={busy} className={btn} onClick={async () => {
+        if (dirty && !(await confirm({ message: a.discard, tone: 'danger' }))) return;
+        setActive(''); setDoc(undefined); setList(undefined); setPreview(false); setFeedback(null); setPage(0); setSearch('');
       }}>{c.back}</button> : workspace.editable &&
         <button disabled={busy} className={primary} onClick={() => open()}><Plus size={16} className="mr-1 inline" />{c.create}</button>}
     </div>
@@ -168,7 +184,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
       <input aria-label={c.search} className={field} type="search" placeholder={c.search} value={search}
         onChange={e => { setSearch(e.target.value); setPage(0); }} />
       <div className="divide-y divide-slate-100">
-        {!matching && !message && <p>{bank.load}</p>}
+        {!matching && !feedback?.message && <p>{bank.load}</p>}
         {matching?.length === 0 && <p>{c.emptyList}</p>}
         {matching?.slice(page * 6, page * 6 + 6).map(row => <button key={row.id} disabled={busy} onClick={() => open(row.id)}
           className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl p-3 text-left text-sm hover:bg-slate-50">
@@ -190,7 +206,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
       {doc.stale && <p className="text-sm text-amber-900">{c.conflict}</p>}
       <fieldset disabled={locked} className="grid min-w-0 gap-3 text-sm font-semibold sm:grid-cols-2">
         <label className="min-w-0">{a.examId}<select className={field} disabled={doc.existing} value={paper.examId}
-          onChange={e => chooseExam(e.target.value)}><option value="" disabled>{c.choose}</option>
+          onChange={e => void chooseExam(e.target.value)}><option value="" disabled>{c.choose}</option>
           {exams.map(exam => <option key={exam.id} value={exam.id}>{name(exam)}</option>)}</select></label>
         <label>{c.type}<select className={field} disabled={doc.existing} value={paper.paperKind}
           onChange={e => edit({ paperKind: paperKinds.find(k => k === e.target.value) ?? 'full' })}>
@@ -294,13 +310,14 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
         {doc.allowed.map(action => <button key={action} className={btn}
           disabled={busy || dirty || doc.stale || (action === 'return' ? !reason.trim() :
             doc.changed || (action !== 'withdraw' && !doc.withdrawal && !!stats?.issues.length))}
-          onClick={() => transition(action)}>
+          onClick={() => void transition(action)}>
           {action === 'withdraw' ? c.withdraw : doc.withdrawal && action === 'publish'
             ? c.unpublish : review.actions[action]}
         </button>)}
         <button className={btn} disabled={busy || !ordered.length} onClick={() => setPreview(true)}>{c.preview}</button>
       </div>
     </>}
-    <p role="status" className="text-sm font-semibold">{message}</p>
+    <FormFeedback tone={feedback?.tone} message={feedback?.message} />
+    {confirmDialog}
   </section>;
 }

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { FormFeedback } from '@/components/FormFeedback';
 import { RichText } from '@/components/RichText';
 import { API_ROUTES } from '@/config/routes';
 import {
@@ -190,14 +191,11 @@ export function BookmarkDialog({
             >
               {c.close}
             </button>
-            <span role="status" className="text-sm font-semibold text-emerald-700">
-              {message === 'saved' ? c.saved : ''}
-            </span>
-            {message === 'error' && (
-              <span role="alert" className="text-sm font-semibold text-rose-700">
-                {c.error}
-              </span>
-            )}
+            <FormFeedback
+              as="span"
+              tone={message === 'saved' ? 'success' : message === 'error' ? 'error' : undefined}
+              message={message === 'saved' ? c.saved : message === 'error' ? c.error : ''}
+            />
           </div>
         </form>
       </div>

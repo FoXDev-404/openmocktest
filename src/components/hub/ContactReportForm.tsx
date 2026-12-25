@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { API_ROUTES } from '@/config/routes';
 import { contactReportCopy as copy } from '@/lib/i18n';
 import { EXAM_HUBS } from '@/config/exams';
@@ -78,7 +79,8 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   const [lang, setLang] = useState(context.lang);
   const [issueType, setIssueType] = useState<string>(ISSUE_TYPES[0]);
   const [details, setDetails] = useState('');
-  const [status, setStatus] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
+  const [showValidation, setShowValidation] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState('');
   const [opened, setOpened] = useState('');
@@ -90,6 +92,25 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   const validation = exam === 'other'
     ? 'Describe the issue and use a positive question number if provided.'
     : 'Enter the paper and a question number between 1 and 9999.';
+  const trimmedQuestionNo = questionNo.trim();
+  const validQuestionNo = /^[1-9]\d{0,3}$/.test(trimmedQuestionNo);
+  const paperInvalid = showValidation && exam !== 'other' && !paper.trim();
+  const questionNoInvalid =
+    showValidation &&
+    (exam !== 'other' ? !validQuestionNo : trimmedQuestionNo.length > 0 && !validQuestionNo);
+  const detailsInvalid = showValidation && exam === 'other' && !details.trim();
+  const fieldClass = (invalid: boolean) =>
+    `w-full rounded-xl border px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none ${
+      invalid
+        ? 'border-rose-300 bg-white focus:border-rose-400'
+        : 'border-[var(--site-control-border)] bg-slate-50 focus:border-blue-500 focus:bg-white'
+    }`;
+  const textareaClass = (invalid: boolean) =>
+    `w-full rounded-xl border px-3 py-2 text-sm text-slate-900 outline-none ${
+      invalid
+        ? 'border-rose-300 bg-white focus:border-rose-400'
+        : 'border-[var(--site-control-border)] bg-slate-50 focus:border-blue-500 focus:bg-white'
+    }`;
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY) return;
@@ -148,25 +169,41 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   }
 
   async function handleCopy() {
-    if (!report) return setStatus(validation);
+    if (!report) {
+      setShowValidation(true);
+      setFeedback({ tone: 'error', message: validation });
+      return;
+    }
+    setShowValidation(false);
     try {
       await navigator.clipboard.writeText(report.summary);
-      setStatus('Copied. Paste the report into your email to ' + SUPPORT_EMAIL + '.');
+      setFeedback({
+        tone: 'success',
+        message: 'Copied. Paste the report into your email to ' + SUPPORT_EMAIL + '.',
+      });
     } catch {
-      setStatus('Clipboard unavailable. Select the report text below and copy it manually.');
+      setFeedback({
+        tone: 'error',
+        message: 'Clipboard unavailable. Select the report text below and copy it manually.',
+      });
     }
   }
 
   async function submitReport(event: FormEvent) {
     event.preventDefault();
-    if (!report) return setStatus(validation);
+    if (!report) {
+      setShowValidation(true);
+      setFeedback({ tone: 'error', message: validation });
+      return;
+    }
+    setShowValidation(false);
     if (sending || sent === report.summary) return;
     setSending(true);
-    setStatus('');
+    setFeedback(null);
     try {
       const turnstileToken = TURNSTILE_SITE_KEY ? await requestTurnstileToken() : null;
       if (TURNSTILE_SITE_KEY && !turnstileToken) {
-        setStatus(copy.verificationFailed);
+        setFeedback({ tone: 'error', message: copy.verificationFailed });
         return;
       }
       const response = await fetch(API_ROUTES.questionReports, {
@@ -176,17 +213,17 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
         ),
       });
       if (response.status === 429) {
-        setStatus(copy.rateLimited);
+        setFeedback({ tone: 'error', message: copy.rateLimited });
         return;
       }
       if (response.status === 403) {
-        setStatus(copy.verificationFailed);
+        setFeedback({ tone: 'error', message: copy.verificationFailed });
         return;
       }
       if (!response.ok || !(await response.json()).ok) throw new Error();
       setSent(report.summary);
-      setStatus(copy.received);
-    } catch { setStatus(copy.failed); }
+      setFeedback({ tone: 'success', message: copy.received });
+    } catch { setFeedback({ tone: 'error', message: copy.failed }); }
     finally {
       if (turnstileWidgetIdRef.current && window.turnstile) {
         window.turnstile.reset(turnstileWidgetIdRef.current);
@@ -197,11 +234,31 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (!report) return setStatus(validation);
-    if (duplicate) return setStatus('You already requested this draft. Check your email app or copy the report below.');
-    if (report.href.length > 2000) return setStatus('This draft may be too long for your email app. Copy the report below or shorten the details.');
+    if (!report) {
+      setShowValidation(true);
+      setFeedback({ tone: 'error', message: validation });
+      return;
+    }
+    setShowValidation(false);
+    if (duplicate) {
+      setFeedback({
+        tone: 'error',
+        message: 'You already requested this draft. Check your email app or copy the report below.',
+      });
+      return;
+    }
+    if (report.href.length > 2000) {
+      setFeedback({
+        tone: 'error',
+        message: 'This draft may be too long for your email app. Copy the report below or shorten the details.',
+      });
+      return;
+    }
     setOpened(report.summary);
-    setStatus('Send the draft in your email app to finish. If it did not open, copy the report below.');
+    setFeedback({
+      tone: 'success',
+      message: 'Send the draft in your email app to finish. If it did not open, copy the report below.',
+    });
     window.location.href = report.href;
   }
 
@@ -224,8 +281,12 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
 
       <form
         id="question-report-form"
+        noValidate
         onSubmit={submitReport}
-        onChange={() => setStatus('')}
+        onChange={() => {
+          setFeedback(null);
+          setShowValidation(false);
+        }}
         className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
       >
         <fieldset disabled={sending} className="min-w-0 space-y-4">
@@ -262,10 +323,11 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
                 type="text"
                 maxLength={250}
                 required={exam !== 'other'}
+                aria-invalid={paperInvalid || undefined}
                 value={paper}
                 onChange={(e) => setPaper(e.target.value)}
                 placeholder="e.g. 16 Mar 2026 Shift 1"
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className={fieldClass(paperInvalid)}
               />
             </label>
 
@@ -276,10 +338,11 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
                 inputMode="numeric"
                 maxLength={4}
                 required={exam !== 'other'}
+                aria-invalid={questionNoInvalid || undefined}
                 value={questionNo}
                 onChange={(e) => setQuestionNo(e.target.value)}
                 placeholder="e.g. 14"
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className={fieldClass(questionNoInvalid)}
               />
             </label>
 
@@ -317,11 +380,12 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
               <textarea
                 rows={2}
                 required={exam === 'other'}
+                aria-invalid={detailsInvalid || undefined}
                 maxLength={500}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Share why the current option or translation seems wrong..."
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                className={textareaClass(detailsInvalid)}
               />
             </label>
           </div>
@@ -329,34 +393,31 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="submit" disabled={!!report && sent === report.summary}
-              className="site-button disabled:opacity-60 px-5 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-bold text-white"
+              className="site-button disabled:opacity-60 px-5 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-bold text-white transition-colors"
             >
               {sending ? copy.sending : copy.send}
             </button>
-            <button type="button" onClick={handleSubmit} className="rounded-xl border border-[var(--site-control-border)] px-4 py-2.5 text-sm font-semibold">
+            <button
+              type="button"
+              onClick={handleSubmit}
+              className="rounded-xl border border-[var(--site-control-border)] bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
+            >
               Prepare Email ({SUPPORT_EMAIL}) &rarr;
             </button>
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="rounded-xl border border-[var(--site-control-border)] bg-slate-50 hover:bg-slate-100 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800"
+              className="rounded-xl border border-[var(--site-control-border)] bg-white hover:bg-slate-50 px-4 py-2.5 max-sm:min-h-[44px] text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
             >
               Copy Report Summary
             </button>
-            <a
-              href={report && report.href.length <= 2000 ? report.href : '#question-report-form'}
-              onClick={handleSubmit}
-              className="inline-flex items-center max-sm:min-h-[44px] text-xs font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
-            >
-              Open mailto link directly
-            </a>
           </div>
 
         </fieldset>
         {TURNSTILE_SITE_KEY && (
           <div ref={turnstileContainerRef} aria-hidden="true" className="hidden" />
         )}
-        <p role="status" className="text-xs font-medium text-slate-700">{status}</p>
+        <FormFeedback variant="banner" tone={feedback?.tone} message={feedback?.message} />
         {report && (
           <label className="block space-y-1 text-xs font-semibold text-slate-700">
             <span>Report preview</span>

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { BarChart3, BookOpen, CalendarDays, Keyboard, ChevronRight, GraduationCap, History, LayoutDashboard, PanelsTopLeft, MessageSquare, ShieldCheck, Users } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback } from '@/components/FormFeedback';
 import { ResultHeader } from '@/components/ResultHeader';
 import { ResultFooter } from '@/components/ResultFooter';
 import { SignOutButton } from '@/components/dashboard/SignOutButton';
@@ -32,6 +34,7 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
   const c = staffCopy[lang];
   const [pending, start] = useTransition();
   const [status, setStatus] = useState<ChangeStatus>();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const date = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
   });
@@ -71,7 +74,11 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
           {roleSelect('reviewer', c.role)}
           <button className={button} disabled={pending}>{c.add}</button>
         </form>
-        <div role="status" className="text-sm font-bold text-slate-700">{status && c[status]}</div>
+        <FormFeedback
+          tone={status === 'saved' ? 'success' : status ? 'error' : undefined}
+          message={status ? c[status] : ''}
+          className="font-bold"
+        />
         {team.members.map(member => {
           const previous = member.role;
           const name = member.email ?? member.id;
@@ -92,9 +99,16 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
                   {roleSelect(previous, c.role + ' · ' + name)}
                   <button className={button} disabled={pending}>{c.save}</button>
                   <button type="button" disabled={pending} className="min-h-11 px-2 text-sm font-bold text-rose-700"
-                    onClick={event => {
+                    onClick={async event => {
                       const form = event.currentTarget.form;
-                      if (form && window.confirm(c.confirm + ' ' + name + '?')) {
+                      if (!form) return;
+                      const confirmed = await confirm({
+                        title: c.remove,
+                        message: c.confirm + ' ' + name + '?',
+                        confirmLabel: c.remove,
+                        tone: 'danger',
+                      });
+                      if (confirmed) {
                         submit({ mode: 'edit', id: member.id, previous, role: null }, form);
                       }
                     }}>{c.remove}</button>
@@ -119,6 +133,7 @@ function TeamAccess({ team, lang }: { team: Team; lang: Lang }) {
           </div>
         ))}
       </section>
+      {confirmDialog}
     </>
   );
 }

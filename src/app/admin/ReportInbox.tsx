@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { faqReviewCopy, reportInboxCopy } from '@/lib/i18n';
 import { issueTypes, reportStates, type ReportAction } from '@/lib/question-report';
 import type { Lang } from '@/types/domain';
@@ -17,30 +18,39 @@ export function ReportInbox({ lang, open, blocked }: {
   const [data, setData] = useState<Inbox>();
   const [filter, setFilter] = useState(initial);
   const [busy, start] = useTransition();
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   async function refresh(query: typeof initial) {
     const next = await readReports(query);
     setData(next ?? undefined);
-    if (!next) setMessage(r.forbidden);
+    if (!next) setFeedback({ tone: 'error', message: r.forbidden });
     else setFilter(query);
   }
   function load(query: typeof initial) {
     start(async () => {
-      setMessage('');
-      try { await refresh(query); } catch { setMessage(r.failed); }
+      setFeedback(null);
+      try { await refresh(query); } catch { setFeedback({ tone: 'error', message: r.failed }); }
     });
   }
   function act(item: Inbox['items'][number], action: ReportAction['action'], note: string) {
-    if ((action === 'resolved' || action === 'dismissed') && !note.trim()) return setMessage(c.required);
+    if ((action === 'resolved' || action === 'dismissed') && !note.trim()) {
+      setFeedback({ tone: 'error', message: c.required });
+      return;
+    }
     start(async () => {
-      setMessage('');
+      setFeedback(null);
       try {
         const status = await updateReport({ id: item.id, revision: item.revision, action, note });
-        if (status !== 'saved') return setMessage(status === 'forbidden' || status === 'invalid' ? r[status] : c[status]);
-        setMessage(c.saved);
+        if (status !== 'saved') {
+          setFeedback({
+            tone: 'error',
+            message: status === 'forbidden' || status === 'invalid' ? r[status] : c[status],
+          });
+          return;
+        }
+        setFeedback({ tone: 'success', message: c.saved });
         await refresh({ ...filter, page: 0 });
         if (action === 'correction' && item.questionId) open(item.questionId);
-      } catch { setMessage(r.failed); }
+      } catch { setFeedback({ tone: 'error', message: r.failed }); }
     });
   }
   return <section id="question-reports" className="site-card min-w-0 scroll-mt-24 space-y-4 p-4 sm:p-6" aria-busy={busy}>
@@ -48,7 +58,7 @@ export function ReportInbox({ lang, open, blocked }: {
       <h2 className="text-xl font-extrabold">{c.title}</h2>
       <button className={control} disabled={busy} onClick={() => load(filter)}>{data ? r.refresh : c.load}</button>
     </div>
-    <p role="status" className="text-sm font-semibold">{message}</p>
+    <FormFeedback tone={feedback?.tone} message={feedback?.message} />
     {data && <fieldset className="min-w-0 space-y-3" disabled={busy}>
       <div className="flex flex-wrap gap-3 text-sm font-bold">
         <label className="min-w-0">{c.state} <select className={control} value={filter.state}

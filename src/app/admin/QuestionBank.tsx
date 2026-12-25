@@ -3,6 +3,8 @@
 import { useEffect, useState, useTransition } from 'react';
 import { ReportInbox } from './ReportInbox';
 import { FileUp, Plus } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { RichText } from '@/components/RichText';
 import { adminCatalogCopy, faqReviewCopy, questionBankCopy, reportInboxCopy } from '@/lib/i18n';
 import type { BankFilter } from '@/lib/question-bank';
@@ -67,9 +69,10 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
   const [mode, setMode] = useState<'list' | 'edit' | 'import'>('list');
   const [busy, start] = useTransition();
   const [dirty, setDirty] = useState(false);
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   const [batch, setBatch] = useState<{ data: unknown; count: number; sample: string[] }>();
   const [file, setFile] = useState<File>();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const q = detail?.question;
   const actions = detail?.allowed ?? ['save'];
   const options = chapters.map(row => <option key={row.id} value={row.slug}>{lang === 'hi' ? row.nameHi : row.nameEn} · {row.slug}</option>);
@@ -81,13 +84,13 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
     findQuestions(filter).then(data => {
       if (!active) return;
       if (data) setResults(data);
-      else setMessage(c.failure);
-    }).catch(() => { if (active) setMessage(c.failure); });
+      else setFeedback({ tone: 'error', message: c.failure });
+    }).catch(() => { if (active) setFeedback({ tone: 'error', message: c.failure }); });
     return () => { active = false; };
   }, [mode, filter, c.failure]);
 
   function open(id?: string) {
-    setMessage('');
+    setFeedback(null);
     setDirty(false);
     if (!id) {
       setDetail(undefined);
@@ -96,7 +99,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
     }
     start(async () => {
       const record = await getQuestion(id).catch(() => null);
-      if (!record) return setMessage(c.failure);
+      if (!record) return setFeedback({ tone: 'error', message: c.failure });
       setDetail(record);
       setMode('edit');
     });
@@ -105,24 +108,24 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
   function upload(preview: boolean) {
     start(async () => {
       try {
-        if (!file || file.size > 65536) return setMessage(c.large);
+        if (!file || file.size > 65536) return setFeedback({ tone: 'error', message: c.large });
         const data: unknown = preview ? JSON.parse(await file.text()) : batch?.data;
         const result = await importQuestions(data, preview);
         if (result.status !== 'saved' || !('count' in result)) {
           const paths = 'fields' in result && result.fields ? result.fields.join(', ') : '';
-          return setMessage(messages[result.status] + ' ' + paths);
+          return setFeedback({ tone: 'error', message: messages[result.status] + ' ' + paths });
         }
         if (preview) {
           setBatch({ data, count: result.count, sample: result.sample });
-          setMessage('');
+          setFeedback(null);
         } else {
           setBatch(undefined);
           setFilter(initial);
-          setMessage(c.imported + ' · ' + result.count);
+          setFeedback({ tone: 'success', message: c.imported + ' · ' + result.count });
           setMode('list');
         }
       } catch (error) {
-        setMessage(error instanceof SyntaxError ? c.invalid : review.failed);
+        setFeedback({ tone: 'error', message: error instanceof SyntaxError ? c.invalid : review.failed });
       }
     });
   }
@@ -136,12 +139,12 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
       {mode === 'list' ? workspace.editable && <div className="flex flex-wrap gap-2">
-        <button className={button} disabled={busy} onClick={() => { setBatch(undefined); setFile(undefined); setMessage(''); setMode('import'); }}>
+        <button className={button} disabled={busy} onClick={() => { setBatch(undefined); setFile(undefined); setFeedback(null); setMode('import'); }}>
           <FileUp className="mr-1 inline" size={16} />{c.upload}</button>
         <button className={primary} disabled={busy} onClick={() => open()}><Plus className="mr-1 inline" size={16} />{c.add}</button>
-      </div> : <button className={button} disabled={busy} onClick={() => {
-        if (dirty && !window.confirm(catalog.discard)) return;
-        setMode('list'); setMessage(''); setDirty(false);
+      </div> : <button className={button} disabled={busy} onClick={async () => {
+        if (dirty && !(await confirm({ message: catalog.discard, tone: 'danger' }))) return;
+        setMode('list'); setFeedback(null); setDirty(false);
       }}>{c.cancel}</button>}
     </div>
     {mode === 'list' && <>
@@ -149,7 +152,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
         onSubmit={event => {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
-          setMessage('');
+          setFeedback(null);
           setFilter({ page: 0, query: String(data.get('search')), chapter: String(data.get('chapter')),
             state: states.find(state => state === data.get('state')) ?? 'all' });
         }}>
@@ -160,7 +163,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
           {states.map(key => <option key={key} value={key}>{stateName(key)}</option>)}</select>
         <button className={primary} disabled={busy}>{c.filter}</button>
       </form>
-      {!results && !message && <p>{c.load}</p>}
+      {!results && !feedback?.message && <p>{c.load}</p>}
       {results && <div className="max-h-96 divide-y divide-slate-100 overflow-auto">
         {!results.rows.length && <p className="py-3 text-sm">{c.empty}</p>}
         {results.rows.map(item => <button key={item.id} className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg p-3 text-left text-sm hover:bg-blue-50"
@@ -181,18 +184,18 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
     {mode === 'import' && <div className="space-y-3 text-sm">
       <p>{c.importHint}</p>
       <input type="file" accept=".json,application/json" className={input} aria-label={c.upload} disabled={busy}
-        onChange={e => { setFile(e.target.files?.[0]); setBatch(undefined); setMessage(''); }} />
+        onChange={e => { setFile(e.target.files?.[0]); setBatch(undefined); setFeedback(null); }} />
       {batch && <p className="break-words">{c.checked} · {batch.count} · {batch.sample.join(', ')}</p>}
       <button className={primary} disabled={!file || busy} onClick={() => upload(!batch)}>{batch ? c.import : c.check}</button>
     </div>}
     {mode === 'edit' && <form key={detail?.expected ?? detail?.id ?? 'new'} className="space-y-4 text-sm font-semibold"
       onChange={e => { if (e.target.getAttribute('name') !== 'reason') setDirty(true); }}
-      onSubmit={e => {
+      onSubmit={async e => {
         e.preventDefault();
         const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
         if (!action || busy || (dirty && action !== 'save')) return;
-        if (action === 'direct' && !window.confirm(review.confirm)) return;
         const data = new FormData(e.currentTarget);
+        if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
         const id = detail?.id ?? crypto.randomUUID();
         const command = { id, expected: detail?.expected ?? null, baseline: detail?.baseline ?? '', action,
           ...(action === 'save' && { question: readFields(data) }), ...(action === 'return' && { reason: data.get('reason') }) };
@@ -200,13 +203,16 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
           try {
             const result = await changeQuestion(command);
             const paths = 'fields' in result && result.fields ? result.fields.join(', ') : '';
-            setMessage(messages[result.status] + ' ' + paths);
+            setFeedback({
+              tone: result.status === 'saved' ? 'success' : 'error',
+              message: messages[result.status] + ' ' + paths,
+            });
             if (result.status === 'saved' || result.status === 'cache') {
               const fresh = await getQuestion(id);
-              if (!fresh) return setMessage(c.failure);
+              if (!fresh) return setFeedback({ tone: 'error', message: c.failure });
               setDetail(fresh); setDirty(false);
             }
-          } catch { setMessage(review.failed); }
+          } catch { setFeedback({ tone: 'error', message: review.failed }); }
         });
       }}>
       {detail && <>
@@ -262,7 +268,8 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
         </p>)}
       </div>}
     </form>}
-    <p role="status" className="break-words text-sm font-semibold">{message}</p>
+    <FormFeedback tone={feedback?.tone} message={feedback?.message} className="break-words" />
+    {confirmDialog}
   </section>
   </>;
 }

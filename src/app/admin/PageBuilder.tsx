@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { PageSettings } from './PageSettings';
 import { ImagePicker } from './ImagePicker';
 import { ContentCard } from '@/components/PageSections';
@@ -26,8 +28,9 @@ export function PageBuilder({ lang }: { lang: Lang }) {
   const [dirty, setDirty] = useState(false);
   const [reason, setReason] = useState('');
   const [loadError, setLoadError] = useState<'failed' | 'forbidden'>();
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   const [busy, start] = useTransition();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const drag = useRef<number | null>(null);
   const latest = workspace?.history[0];
   const editable = workspace?.allowed.includes('save') && !busy;
@@ -51,7 +54,7 @@ export function PageBuilder({ lang }: { lang: Lang }) {
 
   function update(next: Layout) {
     if (!editable) return;
-    setValue(next); setDirty(true); setMessage('');
+    setValue(next); setDirty(true); setFeedback(null);
   }
   function edit(blocks: Layout['blocks']) {
     update({ ...value, blocks });
@@ -76,22 +79,31 @@ export function PageBuilder({ lang }: { lang: Lang }) {
       try {
         const result = await updateLayout({ page, expected: latest?.id ?? null, action,
           ...(action === 'save' ? { layout: value } : action === 'return' ? { reason } : {}) });
-        if (result !== 'saved') return setMessage(result === 'conflict' || result === 'mediaMissing' ? c[result] : r[result]);
+        if (result !== 'saved') {
+          setFeedback({
+            tone: 'error',
+            message: result === 'conflict' || result === 'mediaMissing' ? c[result] : r[result],
+          });
+          return;
+        }
         const data = await loadLayout(page);
-        if (!data) return setMessage(r.failed);
+        if (!data) return setFeedback({ tone: 'error', message: r.failed });
         accept(data, page);
-        setMessage(action !== 'publish' ? a.saved : isDynamicPage(page) ? c.live : c.queued);
-      } catch { setMessage(r.failed); }
+        setFeedback({
+          tone: 'success',
+          message: action !== 'publish' ? a.saved : isDynamicPage(page) ? c.live : c.queued,
+        });
+      } catch { setFeedback({ tone: 'error', message: r.failed }); }
     });
   }
 
   return <section id="page-builder" className="site-card scroll-mt-24 space-y-4 p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
-      <select className={btn + ' max-w-full'} aria-label={c.page} value={page} disabled={busy} onChange={e => {
+      <select className={btn + ' max-w-full'} aria-label={c.page} value={page} disabled={busy} onChange={async e => {
         const next = pageName.parse(e.target.value);
-        if (dirty && !window.confirm(a.discard)) return;
-        setWorkspace(undefined); setLoadError(undefined); setPage(next); setMessage(''); setDirty(false);
+        if (dirty && !(await confirm({ message: a.discard, tone: 'danger' }))) return;
+        setWorkspace(undefined); setLoadError(undefined); setPage(next); setFeedback(null); setDirty(false);
       }}>
         {pageName.options.map(key => isHub(key) ? null : <option key={key} value={key}>{c[key]}</option>)}
         <optgroup label={c.hubs}>{Array.from(hubNames, ([key, name]) => <option key={key} value={key}>{name}</option>)}</optgroup>
@@ -208,21 +220,26 @@ export function PageBuilder({ lang }: { lang: Lang }) {
         {workspace.allowed.map(action => <button key={action} className={btn}
           disabled={busy || (action === 'save' ? !dirty : dirty || !valid || (action === 'return' && !reason.trim()))}
           onClick={() => submit(action)}>{r.actions[action]}</button>)}
-        {editable && <button className={btn} onClick={() => {
-          if (window.confirm(a.discard)) { update(initialLayout(page)); select(''); }
+        {editable && <button className={btn} onClick={async () => {
+          if (await confirm({ message: a.discard, tone: 'danger' })) { update(initialLayout(page)); select(''); }
         }}>{c.reset}</button>}
       </div>
       {!!workspace.history.length && <details>
         <summary className="cursor-pointer text-sm font-bold">{r.history}</summary>
         {workspace.history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-sm">
           <span>{row.sequence} · {r.states[row.action]} · {new Date(row.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
-          {editable && <button className={btn} onClick={() => {
-            if (dirty && !window.confirm(a.discard)) return;
+          {editable && <button className={btn} onClick={async () => {
+            if (dirty && !(await confirm({ message: a.discard, tone: 'danger' }))) return;
             update(row.layout); select('');
           }}>{c.restore}</button>}
         </div>)}
       </details>}
     </>}
-    <p role="status" className="text-sm font-bold">{loadError ? r[loadError] : message}</p>
+    <FormFeedback
+      tone={loadError ? 'error' : feedback?.tone}
+      message={loadError ? r[loadError] : feedback?.message}
+      className="font-bold"
+    />
+    {confirmDialog}
   </section>;
 }
