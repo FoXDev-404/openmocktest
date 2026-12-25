@@ -1,4 +1,5 @@
 import type { Layout, PageSeo } from '@/lib/page-builder';
+import { DataTable } from '@/components/AccessibleTable';
 import { HubSections } from '@/components/PageSections';
 import { notFound } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
@@ -245,11 +246,17 @@ export async function ExamPage({ slug, view, layout }: { slug: string; view: Vie
           } guide={view === 'hub' && catalog && catalog.sections.length > 0 && (
             <section className={card}>
               <h2 className={title}>{c.pattern}</h2>
-              <table className="site-table w-full text-left">
+              <DataTable caption={c.pattern} captionVisuallyHidden className="site-table w-full text-left">
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Section</th>
+                    <th scope="col">{c.questions}</th>
+                  </tr>
+                </thead>
                 <tbody>
                   {catalog.sections.map((row) => (
                     <tr key={row.id} className="border-t">
-                      <th className="py-3">
+                      <th scope="row" className="py-3">
                         {row.nameEn}
                         <br />
                         {row.nameHi}
@@ -260,7 +267,7 @@ export async function ExamPage({ slug, view, layout }: { slug: string; view: Vie
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </section>
           )} />
         </div>

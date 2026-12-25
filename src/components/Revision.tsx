@@ -336,8 +336,8 @@ export function Revision() {
       </div>
       {queue.length>0 ? <section className="rev-sheet">
         {current ? <>
-          <p className="rev-meta">{c.question} {outcomes.length+1} / {queue.length}</p>
-          <progress value={outcomes.length+1} max={queue.length}/>
+          <p id="rev-progress-label" className="rev-meta">{c.question} {outcomes.length+1} / {queue.length}</p>
+          <progress aria-labelledby="rev-progress-label" value={outcomes.length+1} max={queue.length}/>
           <Exercise key={current.id} lang={lang} item={current} last={outcomes.length+1===queue.length}
             onBookmarkChange={handleBookmark}
             advance={value=>setOutcomes(prev=>[...prev,value])}/>

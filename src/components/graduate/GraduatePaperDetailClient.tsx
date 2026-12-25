@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { DataTable } from '@/components/AccessibleTable';
 import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import {
@@ -412,19 +413,19 @@ export function GraduatePaperDetailClient({
             </h2>
             {sections.length > 0 ? (
               <div className="mt-3 overflow-x-auto" role="region" aria-labelledby="pyq-paper-pattern-title" tabIndex={0}>
-                <table className="grad-table tabular">
+                <DataTable caption={d.patternBoxTitle} captionVisuallyHidden className="grad-table tabular">
                   <thead>
                     <tr>
-                      <th>{d.patternCols[0]}</th>
-                      <th className="text-right">{d.patternCols[1]}</th>
-                      <th className="text-right">{d.patternCols[2]}</th>
-                      <th className="text-right">{d.patternCols[3]}</th>
+                      <th scope="col">{d.patternCols[0]}</th>
+                      <th scope="col" className="text-right">{d.patternCols[1]}</th>
+                      <th scope="col" className="text-right">{d.patternCols[2]}</th>
+                      <th scope="col" className="text-right">{d.patternCols[3]}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {sections.map((sec) => (
                       <tr key={sec.code}>
-                        <td>
+                        <th scope="row" className="!bg-transparent !font-normal text-left">
                           <div className="font-semibold text-[var(--study-ink)]">{sec.name}</div>
                           {sec.chapters.length > 0 ? (
                             <div className="mt-1 flex flex-wrap gap-1">
@@ -449,35 +450,35 @@ export function GraduatePaperDetailClient({
                               )}
                             </div>
                           ) : null}
-                        </td>
+                        </th>
                         <td className="text-right font-mono font-semibold">{sec.questionCount}</td>
                         <td className="text-right font-mono font-semibold">{sec.maxMarks}</td>
                         <td className="text-right font-mono font-semibold">{sec.sharePercent}%</td>
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             ) : (
               <div className="mt-3 overflow-x-auto" role="region" aria-labelledby="pyq-paper-pattern-title" tabIndex={0}>
-                <table className="grad-table tabular">
+                <DataTable caption={d.patternBoxTitle} captionVisuallyHidden className="grad-table tabular">
                   <thead>
                     <tr>
-                      <th>{c.patternCols[0]}</th>
-                      <th className="text-right">{c.patternCols[1]}</th>
-                      <th className="text-right">{c.patternCols[2]}</th>
+                      <th scope="col">{c.patternCols[0]}</th>
+                      <th scope="col" className="text-right">{c.patternCols[1]}</th>
+                      <th scope="col" className="text-right">{c.patternCols[2]}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {c.patternRows.map(([subj, c1, c2]) => (
                       <tr key={subj}>
-                        <td>{subj}</td>
+                        <th scope="row" className="!bg-transparent !font-normal text-left">{subj}</th>
                         <td className="text-right font-mono">{c1}</td>
                         <td className="text-right font-mono">{c2}</td>
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             )}
           </article>

@@ -508,6 +508,7 @@ html[data-theme="dark"] .grad-lang-opt[aria-pressed="true"] {
   background-color: var(--grad-tint);
 }
 
+.grad-table tr:last-child th,
 .grad-table tr:last-child td {
   border-bottom: 0;
 }
