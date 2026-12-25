@@ -745,7 +745,7 @@ export function CbtRunnerOverlay({
                 id="cbt-q-text"
                 ref={questionHeadingRef}
                 tabIndex={-1}
-                className="text-[15px] font-semibold leading-snug text-slate-900 outline-none rounded-sm sm:text-base sm:leading-relaxed"
+                className="text-[15px] font-semibold leading-snug text-slate-900 rounded-sm sm:text-base sm:leading-relaxed"
               >
                 <QuestionSource lang={lang} provenance={currentQuestion?.provenance} />
                 <RichText html={questionHtml} questionProse />

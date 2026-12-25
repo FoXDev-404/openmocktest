@@ -117,7 +117,7 @@ export function BookmarkDialog({
           ref={titleRef}
           id="bookmark-dialog-title"
           tabIndex={-1}
-          className="text-lg font-extrabold text-slate-900 outline-none"
+          className="text-lg font-extrabold text-slate-900"
         >
           {c.bookmarkPreview}
         </h2>

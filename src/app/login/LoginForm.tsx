@@ -128,7 +128,7 @@ export function LoginForm({ next, callbackFailed, accessFirst, ocean }: {
                 ref={errorRef}
                 role="alert"
                 tabIndex={-1}
-                className="mt-3 text-sm text-rose-700 focus:outline-none"
+                className="mt-3 text-sm text-rose-700"
               >
                 {t(lang, 'loginError')}
               </p>

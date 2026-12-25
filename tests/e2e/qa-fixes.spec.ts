@@ -9,7 +9,7 @@ import { seedResultRouteMocks } from '../support/result-fixture';
 test.describe('QA audit remediation & regression checks', () => {
   test('OMT-008 and OMT-010: header search has a name and the first Tab can skip navigation', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#openCmdPaletteBtn')).toHaveAccessibleName('Search exams...');
+    await expect(page.locator('#openCmdPaletteBtn')).toHaveAccessibleName('Search Ctrl K');
     await page.keyboard.press('Tab');
     const skip = page.getByRole('link', { name: 'Skip to main content' });
     await expect(skip).toBeFocused();

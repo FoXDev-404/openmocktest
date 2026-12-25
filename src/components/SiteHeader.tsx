@@ -123,7 +123,6 @@ export function SiteHeader({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onOpenPalette]);
 
-  const searchAccessibleName = `${accessibilityCopy[lang].searchExams}...`;
   const searchShortLabel = lang === 'hi' ? 'खोजें' : 'Search';
 
   return (
@@ -182,7 +181,6 @@ export function SiteHeader({
               id="openCmdPaletteBtn"
               type="button"
               className="site-header-search hidden lg:inline-flex shrink-0 whitespace-nowrap"
-              aria-label={searchAccessibleName}
               aria-keyshortcuts="Control+K"
               onClick={openPalette}
             >
@@ -197,8 +195,8 @@ export function SiteHeader({
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
-              <span className="sr-only min-[1120px]:not-sr-only">{searchShortLabel}</span>
-              <kbd aria-hidden="true">Ctrl K</kbd>
+              <span className="sr-only min-[1120px]:not-sr-only">{searchShortLabel}</span>{' '}
+              <kbd>Ctrl K</kbd>
             </button>
 
             {/* Mobile Command Palette Search Trigger */}

@@ -45,7 +45,6 @@
 @media (min-width: 1024px) and (max-width: 1279px) {
   .site-header-row { gap: 6px; }
   .site-header-row .site-header-nav-link { padding-inline: 6px; }
-  .site-header-row .site-header-search span { display: none; }
 }
 
 /* Preserve white paper, image pixels and export colors in both modes. */
@@ -124,7 +123,7 @@
     [class~="text-[var(--site-brand)]"], .text-sky-700) { color: var(--site-link); }
   html[data-theme="dark"] :is(.bg-blue-50, .bg-blue-100, .bg-sky-50, [class~="bg-blue-50/40"],
     [class~="bg-blue-50/50"], [class~="bg-blue-50/60"], [class~="bg-blue-50/70"],
-    [class~="bg-blue-50/80"], [class~="bg-sky-50/50"]) { background-color: var(--site-info-surface); }
+    [class~="bg-blue-50/80"], [class~="bg-blue-50/90"], [class~="bg-sky-50/50"]) { background-color: var(--site-info-surface); }
   html[data-theme="dark"] :is(.border-blue-100, .border-blue-200, .border-blue-300, .border-sky-200) { border-color: var(--site-info-border); }
   html[data-theme="dark"] :is(.bg-emerald-50, .bg-emerald-100, [class~="bg-emerald-50/40"],
     [class~="bg-emerald-50/50"], [class~="bg-emerald-50/70"]) { background-color: var(--site-success-surface); }

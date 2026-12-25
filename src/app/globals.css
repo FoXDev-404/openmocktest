@@ -602,7 +602,7 @@ main:focus {
 .site-link:hover { text-decoration: underline; }
 .site-table th { color: var(--site-ink); }
 .site-table :is(td, th) { border-color: var(--site-subtle-border); }
-:where(a, button, input, textarea, select, summary):focus-visible {
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--site-brand-hover);
   outline-offset: 3px;
 }
