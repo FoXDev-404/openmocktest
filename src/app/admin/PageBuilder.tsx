@@ -4,10 +4,12 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Plus } from 'lucide-react';
 import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
+import { FormField } from '@/components/FormField';
 import { PageSettings } from './PageSettings';
 import { ImagePicker } from './ImagePicker';
 import { ContentCard } from '@/components/PageSections';
-import { adminCatalogCopy, builderCopy, faqReviewCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
+import { moveDownLabel, moveUpLabel, removeItemLabel } from '@/lib/a11y-labels';
+import { adminCatalogCopy, faqReviewCopy, formErrorCopy, pageCopy, questionBankCopy } from '@/lib/i18n';
 import { complete, destinations, initialLayout, pageName, hubNames, allowsCards, isAnalysisPage, isDynamicPage, isHub, isStudentPage, studentClasses, pageSlots, tones, type Layout, type PageCard, type PageCommand, type PageName } from '@/lib/page-builder';
 import type { Lang } from '@/types/domain';
 import { loadLayout, updateLayout } from './page-actions';
@@ -18,7 +20,7 @@ const blank = { title: '', body: '', button: '' };
 type Workspace = NonNullable<Awaited<ReturnType<typeof loadLayout>>>;
 
 export function PageBuilder({ lang }: { lang: Lang }) {
-  const c = pageCopy[lang], a = adminCatalogCopy[lang], r = faqReviewCopy[lang], b = builderCopy[lang];
+  const c = pageCopy[lang], a = adminCatalogCopy[lang], r = faqReviewCopy[lang], errCopy = formErrorCopy[lang];
   const [page, setPage] = useState<PageName>('home');
   const [workspace, setWorkspace] = useState<Workspace>();
   const [value, setValue] = useState(initialLayout('home'));
@@ -26,6 +28,8 @@ export function PageBuilder({ lang }: { lang: Lang }) {
   const [locale, setLocale] = useState<Lang>(lang);
   const [mobile, setMobile] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [submittedInvalid, setSubmittedInvalid] = useState(false);
+  const [reasonInvalid, setReasonInvalid] = useState(false);
   const [reason, setReason] = useState('');
   const [loadError, setLoadError] = useState<'failed' | 'forbidden'>();
   const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
@@ -37,10 +41,25 @@ export function PageBuilder({ lang }: { lang: Lang }) {
   const blocks = value.blocks;
   const card = blocks.find((block): block is PageCard => block.type === 'card' && block.id === selected);
   const valid = complete(value);
+  const showFieldErrors = dirty || submittedInvalid;
+  const cardErrors: Record<string, string> = {};
+  if (card && showFieldErrors) {
+    for (const l of ['en', 'hi'] as const) {
+      if (card.image && !card.image[l].trim()) cardErrors[`image-${l}`] = errCopy.required;
+      if (!card[l].title.trim()) cardErrors[`title-${l}`] = errCopy.required;
+      if (card.expandable && !card[l].body.trim()) cardErrors[`body-${l}`] = errCopy.required;
+      else if (Boolean(card.en.body.trim()) !== Boolean(card.hi.body.trim()) && !card[l].body.trim()) {
+        cardErrors[`body-${l}`] = errCopy.bodyPair;
+      }
+      if (card.destination !== 'none' && !card[l].button.trim()) cardErrors[`button-${l}`] = errCopy.required;
+    }
+  }
+  const reasonError = reasonInvalid && !reason.trim() ? errCopy.reason : undefined;
+  const firstCardError = Object.keys(cardErrors)[0] ?? (reasonError ? 'reason' : null);
 
   function accept(data: Workspace, name: PageName) {
     setWorkspace(data); setValue(data.history[0]?.layout ?? initialLayout(name));
-    setDirty(false); select(''); setReason('');
+    setDirty(false); setSubmittedInvalid(false); setReasonInvalid(false); select(''); setReason('');
   }
   useEffect(() => {
     let live = true;
@@ -75,11 +94,22 @@ export function PageBuilder({ lang }: { lang: Lang }) {
     edit(blocks.map(block => block.type === 'card' && block.id === selected ? { ...block, ...patch } : block));
   }
   function submit(action: PageCommand['action']) {
+    if (action === 'return' && !reason.trim()) {
+      setReasonInvalid(true);
+      setFeedback({ tone: 'error', message: errCopy.reason });
+      return;
+    }
+    if (action !== 'save' && !valid) {
+      setSubmittedInvalid(true);
+      setFeedback({ tone: 'error', message: complete({ ...value, blocks: [] }) ? c.required : c.incomplete });
+      return;
+    }
     start(async () => {
       try {
         const result = await updateLayout({ page, expected: latest?.id ?? null, action,
           ...(action === 'save' ? { layout: value } : action === 'return' ? { reason } : {}) });
         if (result !== 'saved') {
+          if (result === 'invalid') setSubmittedInvalid(true);
           setFeedback({
             tone: 'error',
             message: result === 'conflict' || result === 'mediaMissing' ? c[result] : r[result],
@@ -116,58 +146,87 @@ export function PageBuilder({ lang }: { lang: Lang }) {
           (latest.action === 'publish' ? a.live : r.states[latest.action]) : c.original}</strong>
         {latest?.reason && <span className="[overflow-wrap:anywhere]">{r.reason} · {latest.reason}</span>}
       </div>
-      <PageSettings value={value} lang={lang} editable={!!editable} change={update} />
+      <PageSettings value={value} lang={lang} editable={!!editable} change={update} showErrors={showFieldErrors} />
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="min-w-0 space-y-2">
           <h3 className="font-bold">{c.outline}</h3>
           {editable && allowsCards(page) && <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add()}>
             <Plus className="mr-1 inline" size={16} />{c.add}
           </button>}
-          {blocks.map((block, i) => <div key={block.id} draggable={!!editable}
-            onDragStart={() => { drag.current = i; }} onDragEnd={() => { drag.current = null; }}
-            onDragOver={e => e.preventDefault()} onDrop={e => {
-              e.preventDefault();
-              if (drag.current !== null) move(drag.current, i);
-              drag.current = null;
-            }}
-            className={'flex min-w-0 items-center gap-1 rounded-xl border p-1 ' +
-              (selected === block.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200')}>
-            {editable && <GripVertical className="shrink-0 cursor-grab text-slate-400" size={15} />}
-            {block.type === 'section' ? <span className="flex-1 px-1 text-sm font-semibold">{c[block.id]}</span> :
-              <button className="min-h-10 min-w-0 flex-1 truncate px-1 text-left text-sm font-bold text-blue-700"
-                onClick={() => select(block.id)}>{block[locale].title || c.block}</button>}
-            {editable && <>
-              <button className={btn} aria-label={b.up} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp size={15} /></button>
-              <button className={btn} aria-label={b.down} disabled={i === blocks.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={15} /></button>
-            </>}
-          </div>)}
+          {blocks.map((block, i) => {
+            const blockLabel = block.type === 'section' ? c[block.id] : (block[locale].title || `${c.block} ${i + 1}`);
+            return <div key={block.id} draggable={!!editable}
+              onDragStart={() => { drag.current = i; }} onDragEnd={() => { drag.current = null; }}
+              onDragOver={e => e.preventDefault()} onDrop={e => {
+                e.preventDefault();
+                if (drag.current !== null) move(drag.current, i);
+                drag.current = null;
+              }}
+              className={'flex min-w-0 items-center gap-1 rounded-xl border p-1 ' +
+                (selected === block.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200')}>
+              {editable && <GripVertical className="shrink-0 cursor-grab text-slate-400" size={15} />}
+              {block.type === 'section' ? <span className="flex-1 px-1 text-sm font-semibold">{c[block.id]}</span> :
+                <button className="min-h-10 min-w-0 flex-1 truncate px-1 text-left text-sm font-bold text-blue-700"
+                  onClick={() => select(block.id)}>{block[locale].title || c.block}</button>}
+              {editable && <>
+                <button className={btn} aria-label={moveUpLabel(blockLabel, lang)} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp size={15} /></button>
+                <button className={btn} aria-label={moveDownLabel(blockLabel, lang)} disabled={i === blocks.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={15} /></button>
+              </>}
+            </div>;
+          })}
           {card && <fieldset disabled={!editable} className="min-w-0 space-y-3 rounded-xl border p-3 text-sm font-semibold">
             <label className="block"><input type="checkbox" checked={!!card.expandable}
               onChange={e => change({ expandable: e.target.checked })} /> {c.expandable}</label>
             {editable && <ImagePicker key={card.id} lang={lang} image={card.image} onChange={image => change({ image })} />}
-            <label className="block">{c.tone}<select className={field} value={card.tone}
-              onChange={e => change({ tone: tones.find(t => t === e.target.value) ?? 'white' })}>
-              {tones.map(t => <option key={t} value={t}>{c[t]}</option>)}</select></label>
+            <FormField label={c.tone}>
+              {(controlProps) => (
+                <select {...controlProps} className={field} value={card.tone}
+                  onChange={e => change({ tone: tones.find(t => t === e.target.value) ?? 'white' })}>
+                  {tones.map(t => <option key={t} value={t}>{c[t]}</option>)}</select>
+              )}
+            </FormField>
             <label className="block"><input type="checkbox" checked={card.centered} onChange={e => change({ centered: e.target.checked })} /> {c.center}</label>
-            <label className="block">{c.destination}<select className={field} value={card.destination}
-              onChange={e => change({ destination: destinations.find(d => d === e.target.value) ?? 'none' })}>
-              {destinations.map(d => <option key={d} value={d}>{c[d]}</option>)}</select></label>
+            <FormField label={c.destination}>
+              {(controlProps) => (
+                <select {...controlProps} className={field} value={card.destination}
+                  onChange={e => change({ destination: destinations.find(d => d === e.target.value) ?? 'none' })}>
+                  {destinations.map(d => <option key={d} value={d}>{c[d]}</option>)}</select>
+              )}
+            </FormField>
             {(['en','hi'] as const).map(l => <div className="space-y-2" key={l}>
               <strong>{questionBankCopy[lang][l]}</strong>
-              {card.image && <label className="block">{c.alt} · {l.toUpperCase()}
-                <input className={field} lang={l} maxLength={160} value={card.image[l]}
-                  onFocus={() => setLocale(l)} onChange={e => card.image && change({ image: { ...card.image, [l]: e.target.value } })} />
-              </label>}
-              {(['title','body','button'] as const).map(key => key === 'button' && card.destination === 'none' ? null :
-                <label key={key} className="block">{key === 'title' ? (card.expandable ? c.question : c.heading) : key === 'body' && card.expandable ? c.answer : c[key]} · {l.toUpperCase()}
-                  <textarea className={field} lang={l} rows={key === 'body' ? 3 : 1} value={card[l][key]}
-                    maxLength={key === 'body' ? 600 : key === 'title' ? 100 : 48}
-                    onFocus={() => setLocale(l)} onChange={e => change({ [l]: { ...card[l], [key]: e.target.value } })} />
-                </label>)}
+              {card.image && (
+                <FormField label={`${c.alt} · ${l.toUpperCase()}`} required error={cardErrors[`image-${l}`]} alert={firstCardError === `image-${l}`}>
+                  {(controlProps) => (
+                    <input {...controlProps} className={field} lang={l} maxLength={160} value={card.image?.[l] ?? ''}
+                      onFocus={() => setLocale(l)} onChange={e => card.image && change({ image: { ...card.image, [l]: e.target.value } })} />
+                  )}
+                </FormField>
+              )}
+              {(['title','body','button'] as const).map(key => {
+                if (key === 'button' && card.destination === 'none') return null;
+                const errKey = `${key}-${l}`;
+                const required = key === 'title' || key === 'button' || (key === 'body' && !!card.expandable);
+                return (
+                  <FormField
+                    key={key}
+                    label={`${key === 'title' ? (card.expandable ? c.question : c.heading) : key === 'body' && card.expandable ? c.answer : c[key]} · ${l.toUpperCase()}`}
+                    required={required}
+                    error={cardErrors[errKey]}
+                    alert={firstCardError === errKey}
+                  >
+                    {(controlProps) => (
+                      <textarea {...controlProps} className={field} lang={l} rows={key === 'body' ? 3 : 1} value={card[l][key]}
+                        maxLength={key === 'body' ? 600 : key === 'title' ? 100 : 48}
+                        onFocus={() => setLocale(l)} onChange={e => change({ [l]: { ...card[l], [key]: e.target.value } })} />
+                    )}
+                  </FormField>
+                );
+              })}
             </div>)}
             {editable && <div className="flex flex-wrap gap-2">
               <button className={btn} disabled={blocks.length >= pageSlots(page).length + 8} onClick={() => add(card)}>{c.duplicate}</button>
-              <button className={btn} onClick={() => { edit(blocks.filter(v => v.id !== selected)); select(''); }}>{c.remove}</button>
+              <button className={btn} aria-label={removeItemLabel(card[locale].title || c.block, lang)} onClick={() => { edit(blocks.filter(v => v.id !== selected)); select(''); }}>{c.remove}</button>
             </div>}
           </fieldset>}
         </div>
@@ -213,9 +272,13 @@ export function PageBuilder({ lang }: { lang: Lang }) {
         </div>
       </div>
       {!valid && <p className="text-sm text-amber-900">{complete({ ...value, blocks: [] }) ? c.required : c.incomplete}</p>}
-      {workspace.allowed.includes('return') && <label className="block text-sm font-bold">{r.reason}
-        <textarea className={field} maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
-      </label>}
+      {workspace.allowed.includes('return') && (
+        <FormField label={r.reason} required error={reasonError} alert={firstCardError === 'reason'} labelClassName="text-sm font-bold">
+          {(controlProps) => (
+            <textarea {...controlProps} className={field} maxLength={500} value={reason} onChange={e => { setReason(e.target.value); setReasonInvalid(false); }} />
+          )}
+        </FormField>
+      )}
       <div className="flex flex-wrap gap-2">
         {workspace.allowed.map(action => <button key={action} className={btn}
           disabled={busy || (action === 'save' ? !dirty : dirty || !valid || (action === 'return' && !reason.trim()))}

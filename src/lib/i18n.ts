@@ -1823,3 +1823,89 @@ export const boundaryCopy = {
   },
 } as const;
 
+export const routeTitleCopy = {
+  en: {
+    dashboard: 'Dashboard',
+    tests: 'My Tests',
+    bookmarks: 'Bookmarks',
+    progress: 'Progress & Analytics',
+    profile: 'Profile',
+    settings: 'Settings',
+    report: 'Attempt Report',
+    admin: 'Admin',
+  },
+  hi: {
+    dashboard: 'डैशबोर्ड',
+    tests: 'मेरे टेस्ट',
+    bookmarks: 'बुकमार्क',
+    progress: 'प्रगति और विश्लेषण',
+    profile: 'प्रोफ़ाइल',
+    settings: 'सेटिंग्स',
+    report: 'प्रयास रिपोर्ट',
+    admin: 'एडमिन',
+  },
+} as const;
+
+export const formErrorCopy = {
+  en: {
+    required: 'This field is required.',
+    slug: 'Use lowercase letters, numbers, and hyphens only.',
+    number: 'Enter a valid number within the allowed range.',
+    marks: 'Enter a valid positive number (up to 2 decimal places).',
+    penalty: 'Enter 0 or a valid number (up to 2 decimal places).',
+    select: 'Select an option.',
+    reason: 'Enter a reason for requesting changes.',
+    questionMissing: 'Enter question text in at least one language.',
+    optionsIncomplete: 'Provide all four options for each language that has question text.',
+    imageHost: 'Use a valid public R2 image URL.',
+    invalidValue: 'Enter a valid value.',
+    duplicate: 'This value is already in use.',
+    chapter: 'Select a valid chapter and complete required translations.',
+    sourceRequired: 'Add the PYQ source or shift.',
+    bodyPair: 'Provide body text in both languages when using body text.',
+    reportLegend: 'Report a Question or Answer-Key Error',
+    reportPaper: 'Enter the paper or shift title.',
+    reportQuestionNo: 'Enter a question number between 1 and 9999.',
+    reportDetails: 'Describe the issue so we can review it.',
+  },
+  hi: {
+    required: 'यह फ़ील्ड आवश्यक है।',
+    slug: 'केवल छोटे अंग्रेज़ी अक्षर, अंक और हाइफ़न का उपयोग करें।',
+    number: 'अनुमत सीमा के भीतर एक मान्य संख्या दर्ज करें।',
+    marks: 'एक मान्य धनात्मक संख्या दर्ज करें (अधिकतम 2 दशमलव स्थान)।',
+    penalty: '0 या एक मान्य संख्या दर्ज करें (अधिकतम 2 दशमलव स्थान)।',
+    select: 'कृपया एक विकल्प चुनें।',
+    reason: 'बदलाव माँगने की वजह दर्ज करें।',
+    questionMissing: 'कम से कम एक भाषा में प्रश्न दर्ज करें।',
+    optionsIncomplete: 'जिस भाषा में प्रश्न है उसके चारों विकल्प भरें।',
+    imageHost: 'एक मान्य सार्वजनिक R2 चित्र URL दर्ज करें।',
+    invalidValue: 'कृपया एक मान्य मान दर्ज करें।',
+    duplicate: 'यह मान पहले से उपयोग में है।',
+    chapter: 'एक मान्य अध्याय चुनें और आवश्यक अनुवाद पूरा करें।',
+    sourceRequired: 'PYQ का स्रोत या पाली दर्ज करें।',
+    bodyPair: 'विवरण का उपयोग करने पर दोनों भाषाओं में पाठ भरें।',
+    reportLegend: 'प्रश्न या उत्तर-कुंजी की त्रुटि रिपोर्ट करें',
+    reportPaper: 'प्रश्नपत्र या पाली का शीर्षक दर्ज करें।',
+    reportQuestionNo: '1 से 9999 के बीच प्रश्न संख्या दर्ज करें।',
+    reportDetails: 'समीक्षा के लिए समस्या का विवरण लिखें।',
+  },
+} as const;
+
+export const a11yActionCopy = {
+  en: {
+    questionPrefix: 'question',
+    view: 'View',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    remove: 'Remove',
+  },
+  hi: {
+    questionPrefix: 'प्रश्न',
+    view: 'देखें',
+    moveUp: 'ऊपर ले जाएँ',
+    moveDown: 'नीचे ले जाएँ',
+    remove: 'हटाएँ',
+  },
+} as const;
+
+

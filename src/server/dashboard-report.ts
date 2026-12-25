@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { and, eq, isNull } from 'drizzle-orm';
 import { notFound, redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -83,7 +84,9 @@ export async function buildDashboardReport(
   }, dbOverride);
 }
 
-export async function loadDashboardReport(rawAttemptId: string): Promise<DashboardReportData | { view: 'historical'; score: string; lang: Lang }> {
+export const loadDashboardReport = cache(async function loadDashboardReport(
+  rawAttemptId: string,
+): Promise<DashboardReportData | { view: 'historical'; score: string; lang: Lang }> {
   const auth = await requireUser();
   if (!auth.ok) {
     redirect(ROUTES.login + '?next=' + encodeURIComponent(reportPath(rawAttemptId)));
@@ -98,4 +101,4 @@ export async function loadDashboardReport(rawAttemptId: string): Promise<Dashboa
     return { view: 'historical', ...legacy };
   }
   return { view: 'report', profile: built.profile, report: built.report };
-}
+});

@@ -1,7 +1,34 @@
+import type { Metadata } from 'next';
 import { publishedLayout } from '@/server/page-builder';
-import { historicalScoreCopy } from '@/lib/i18n';
+import { historicalScoreCopy, routeTitleCopy } from '@/lib/i18n';
 import { Dashboard } from '@/components/dashboard/Dashboard';
 import { loadDashboardReport } from '@/server/dashboard-report';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ attemptId: string }>;
+}): Promise<Metadata> {
+  const { attemptId } = await params;
+  const data = await loadDashboardReport(attemptId);
+  if (data.view === 'historical') {
+    const lang = data.lang;
+    return {
+      title: `${routeTitleCopy[lang].report} · ${historicalScoreCopy[lang].title}`,
+      robots: { index: false, follow: false },
+    };
+  }
+  const lang = data.profile.preferred_lang;
+  const paperTitle =
+    lang === 'hi'
+      ? data.report.test.titleHi || data.report.test.titleEn
+      : data.report.test.titleEn;
+  const contextLabel = paperTitle.trim() || `#${data.report.attemptNo}`;
+  return {
+    title: `${routeTitleCopy[lang].report} · ${contextLabel}`,
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function Page({
   params,

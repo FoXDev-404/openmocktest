@@ -5,9 +5,10 @@ import { ReportInbox } from './ReportInbox';
 import { FileUp, Plus } from 'lucide-react';
 import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
+import { FormField } from '@/components/FormField';
 import { RichText } from '@/components/RichText';
-import { adminCatalogCopy, faqReviewCopy, questionBankCopy, reportInboxCopy } from '@/lib/i18n';
-import type { BankFilter } from '@/lib/question-bank';
+import { adminCatalogCopy, faqReviewCopy, formErrorCopy, questionBankCopy, reportInboxCopy } from '@/lib/i18n';
+import { bankQuestion, type BankFilter } from '@/lib/question-bank';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
 import { changeQuestion, findQuestions, getQuestion, importQuestions } from './question-actions';
@@ -61,6 +62,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
   const c = questionBankCopy[lang];
   const review = faqReviewCopy[lang];
   const catalog = adminCatalogCopy[lang];
+  const errCopy = formErrorCopy[lang];
   const messages = { ...review, ...catalog, ...c };
   const chapters = workspace.items.flatMap(item => item.live?.kind === 'chapter' ? [item.live] : []);
   const [filter, setFilter] = useState(initial);
@@ -69,12 +71,47 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
   const [mode, setMode] = useState<'list' | 'edit' | 'import'>('list');
   const [busy, start] = useTransition();
   const [dirty, setDirty] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   const [batch, setBatch] = useState<{ data: unknown; count: number; sample: string[] }>();
   const [file, setFile] = useState<File>();
   const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const q = detail?.question;
   const actions = detail?.allowed ?? ['save'];
+  const firstErrorField = Object.keys(fieldErrors)[0] ?? null;
+
+  function mapQuestionPaths(paths: readonly string[]): Record<string, string> {
+    const mapped: Record<string, string> = {};
+    for (const rawPath of paths) {
+      const clean = rawPath.replace(/^question\./, '');
+      if (clean === 'external_id') mapped.external = errCopy.required;
+      else if (clean === 'chapter_slug') mapped.chapter = errCopy.select;
+      else if (clean === 'text') {
+        mapped.questionen = errCopy.questionMissing;
+        mapped.questionhi = errCopy.questionMissing;
+      } else if (clean === 'text.en') mapped.questionen = errCopy.required;
+      else if (clean === 'text.hi') mapped.questionhi = errCopy.required;
+      else if (clean === 'options.en') {
+        for (const letter of letters) mapped[letter + 'en'] = errCopy.optionsIncomplete;
+      } else if (clean === 'options.hi') {
+        for (const letter of letters) mapped[letter + 'hi'] = errCopy.optionsIncomplete;
+      } else if (clean.startsWith('options.en.') || clean.startsWith('options.hi.')) {
+        const [, loc, idx] = clean.split('.');
+        const letter = letters[Number(idx)];
+        if (letter && (loc === 'en' || loc === 'hi')) mapped[letter + loc] = errCopy.required;
+      } else if (clean === 'correct_index') mapped.key = errCopy.select;
+      else if (clean === 'part_d_variant') mapped.variant = errCopy.invalidValue;
+      else if (clean === 'difficulty') mapped.difficulty = errCopy.number;
+      else if (clean === 'image_url') mapped.image = errCopy.imageHost;
+      else if (clean === 'links.short') mapped.short = errCopy.invalidValue;
+      else if (clean === 'links.doubt') mapped.doubt = errCopy.invalidValue;
+      else if (clean === 'source.exam') mapped.exam = errCopy.invalidValue;
+      else if (clean === 'source.date') mapped.date = errCopy.invalidValue;
+      else if (clean === 'source.shift') mapped.shift = errCopy.invalidValue;
+      else if (clean === 'reason') mapped.reason = errCopy.reason;
+    }
+    return mapped;
+  }
   const options = chapters.map(row => <option key={row.id} value={row.slug}>{lang === 'hi' ? row.nameHi : row.nameEn} · {row.slug}</option>);
   const stateName = (state: BankFilter['state']) => state === 'all' || state === 'published' ? c[state] : review.states[state];
   useEffect(() => {
@@ -91,6 +128,7 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
 
   function open(id?: string) {
     setFeedback(null);
+    setFieldErrors({});
     setDirty(false);
     if (!id) {
       setDetail(undefined);
@@ -188,24 +226,56 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
       {batch && <p className="break-words">{c.checked} · {batch.count} · {batch.sample.join(', ')}</p>}
       <button className={primary} disabled={!file || busy} onClick={() => upload(!batch)}>{batch ? c.import : c.check}</button>
     </div>}
-    {mode === 'edit' && <form key={detail?.expected ?? detail?.id ?? 'new'} className="space-y-4 text-sm font-semibold"
-      onChange={e => { if (e.target.getAttribute('name') !== 'reason') setDirty(true); }}
+    {mode === 'edit' && <form key={detail?.expected ?? detail?.id ?? 'new'} noValidate className="space-y-4 text-sm font-semibold"
+      onChange={e => {
+        const targetName = (e.target as HTMLElement).getAttribute('name');
+        if (targetName && fieldErrors[targetName]) {
+          setFieldErrors(prev => {
+            const next = { ...prev };
+            delete next[targetName];
+            return next;
+          });
+        }
+        if (targetName !== 'reason') setDirty(true);
+      }}
       onSubmit={async e => {
         e.preventDefault();
         const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
         if (!action || busy || (dirty && action !== 'save')) return;
         const data = new FormData(e.currentTarget);
+        if (action === 'return' && !String(data.get('reason') ?? '').trim()) {
+          setFieldErrors({ reason: errCopy.reason });
+          setFeedback({ tone: 'error', message: errCopy.reason });
+          return;
+        }
+        if (action === 'save') {
+          const parsed = bankQuestion.safeParse(readFields(data));
+          if (!parsed.success) {
+            const issuePaths = parsed.error.issues.map(issue => issue.path.map(String).join('.'));
+            setFieldErrors(mapQuestionPaths(issuePaths));
+            setFeedback({ tone: 'error', message: c.invalid });
+            return;
+          }
+        }
         if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
         const id = detail?.id ?? crypto.randomUUID();
         const command = { id, expected: detail?.expected ?? null, baseline: detail?.baseline ?? '', action,
           ...(action === 'save' && { question: readFields(data) }), ...(action === 'return' && { reason: data.get('reason') }) };
+        setFieldErrors({});
         start(async () => {
           try {
             const result = await changeQuestion(command);
             const paths = 'fields' in result && result.fields ? result.fields.join(', ') : '';
+            if (result.status === 'invalid' && 'fields' in result && result.fields) {
+              setFieldErrors(mapQuestionPaths(result.fields));
+            } else if (result.status === 'duplicate') {
+              setFieldErrors({ external: errCopy.duplicate });
+            } else if (result.status === 'chapter') {
+              setFieldErrors({ chapter: errCopy.chapter });
+            }
             setFeedback({
               tone: result.status === 'saved' ? 'success' : 'error',
-              message: messages[result.status] + ' ' + paths,
+              message: messages[result.status] + (paths ? ' ' + paths : ''),
             });
             if (result.status === 'saved' || result.status === 'cache') {
               const fresh = await getQuestion(id);
@@ -226,37 +296,62 @@ export function QuestionBank({ workspace, lang }: { workspace: CatalogWorkspace;
       <p className="font-normal text-slate-600">{c.hint}</p>
       <fieldset disabled={!workspace.editable || busy} className="min-w-0 space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label>{c.external}<input name="external" className={input} required maxLength={250} readOnly={!!detail} defaultValue={q?.external_id} /></label>
-          <label className="min-w-0">{c.topic}<select className={input} name="chapter" required defaultValue={q?.chapter_slug ?? ''}>
-            <option disabled value="">{c.topic}</option>{options}</select></label>
+          <FormField label={c.external} required error={fieldErrors.external} alert={firstErrorField === 'external'}>
+            {(controlProps) => <input {...controlProps} name="external" className={input} required maxLength={250} readOnly={!!detail} defaultValue={q?.external_id} />}
+          </FormField>
+          <FormField label={c.topic} required error={fieldErrors.chapter} alert={firstErrorField === 'chapter'}>
+            {(controlProps) => <select {...controlProps} className={input} name="chapter" required defaultValue={q?.chapter_slug ?? ''}>
+              <option disabled value="">{c.topic}</option>{options}</select>}
+          </FormField>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {locales.map(locale => <div key={locale} className="min-w-0 space-y-2 rounded-xl bg-slate-50 p-3">
             <h3 className="font-bold text-blue-800">{c[locale]}</h3>
-            <label className="block">{c.passage}<textarea className={input} name={'passage' + locale} defaultValue={q?.passage?.[locale] ?? ''} /></label>
-            <label className="block">{c.question}<textarea className={input} rows={3} name={'question' + locale} defaultValue={q?.text[locale] ?? ''} /></label>
-            {letters.map((letter, i) => <label className="block" key={letter}>{c.answer} {letter}
-              <input className={input} name={letter + locale} defaultValue={q?.options[locale]?.[i] ?? ''} /></label>)}
-            <label className="block">{c.explanation}<textarea className={input} name={'explanation' + locale} defaultValue={q?.explanation?.[locale] ?? ''} /></label>
+            <FormField label={c.passage} error={fieldErrors['passage' + locale]} alert={firstErrorField === 'passage' + locale}>
+              {(controlProps) => <textarea {...controlProps} className={input} name={'passage' + locale} defaultValue={q?.passage?.[locale] ?? ''} />}
+            </FormField>
+            <FormField label={c.question} error={fieldErrors['question' + locale]} alert={firstErrorField === 'question' + locale}>
+              {(controlProps) => <textarea {...controlProps} className={input} rows={3} name={'question' + locale} defaultValue={q?.text[locale] ?? ''} />}
+            </FormField>
+            {letters.map((letter, i) => (
+              <FormField key={letter} label={`${c.answer} ${letter}`} error={fieldErrors[letter + locale]} alert={firstErrorField === letter + locale}>
+                {(controlProps) => <input {...controlProps} className={input} name={letter + locale} defaultValue={q?.options[locale]?.[i] ?? ''} />}
+              </FormField>
+            ))}
+            <FormField label={c.explanation} error={fieldErrors['explanation' + locale]} alert={firstErrorField === 'explanation' + locale}>
+              {(controlProps) => <textarea {...controlProps} className={input} name={'explanation' + locale} defaultValue={q?.explanation?.[locale] ?? ''} />}
+            </FormField>
           </div>)}
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          <label>{c.key}<select name="key" className={input} required defaultValue={q?.correct_index ?? ''}>
-            <option value="" disabled>{c.key}</option>{letters.map((letter, i) => <option key={letter} value={i}>{letter}</option>)}</select></label>
-          <label>{c.variant}<select name="variant" className={input} defaultValue={q?.part_d_variant ?? ''}>
-            <option value="">{c.none}</option><option value="english">{c.en}</option><option value="hindi">{c.hi}</option></select></label>
-          <label>{c.difficulty}<input type="number" name="difficulty" className={input} defaultValue={q?.difficulty ?? ''} /></label>
+          <FormField label={c.key} required error={fieldErrors.key} alert={firstErrorField === 'key'}>
+            {(controlProps) => <select {...controlProps} name="key" className={input} required defaultValue={q?.correct_index ?? ''}>
+              <option value="" disabled>{c.key}</option>{letters.map((letter, i) => <option key={letter} value={i}>{letter}</option>)}</select>}
+          </FormField>
+          <FormField label={c.variant} error={fieldErrors.variant} alert={firstErrorField === 'variant'}>
+            {(controlProps) => <select {...controlProps} name="variant" className={input} defaultValue={q?.part_d_variant ?? ''}>
+              <option value="">{c.none}</option><option value="english">{c.en}</option><option value="hindi">{c.hi}</option></select>}
+          </FormField>
+          <FormField label={c.difficulty} error={fieldErrors.difficulty} alert={firstErrorField === 'difficulty'}>
+            {(controlProps) => <input {...controlProps} type="number" name="difficulty" className={input} defaultValue={q?.difficulty ?? ''} />}
+          </FormField>
         </div>
         <details><summary className="cursor-pointer text-blue-700">{c.more}</summary>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {(['image','short','doubt','exam','date','shift'] as const).map(key => <label key={key}>{c[key]}
-              <input className={input} name={key} type={key === 'date' ? 'date' : 'text'}
-                defaultValue={(key === 'image' ? q?.image_url : key === 'short' || key === 'doubt' ? q?.links?.[key] : q?.source?.[key]) ?? ''} />
-            </label>)}
+            {(['image','short','doubt','exam','date','shift'] as const).map(key => (
+              <FormField key={key} label={c[key]} error={fieldErrors[key]} alert={firstErrorField === key}>
+                {(controlProps) => <input {...controlProps} className={input} name={key} type={key === 'date' ? 'date' : 'text'}
+                  defaultValue={(key === 'image' ? q?.image_url : key === 'short' || key === 'doubt' ? q?.links?.[key] : q?.source?.[key]) ?? ''} />}
+              </FormField>
+            ))}
           </div>
         </details>
       </fieldset>
-      {detail?.allowed.includes('return') && <label className="block">{review.reason}<textarea className={input} name="reason" maxLength={500} /></label>}
+      {detail?.allowed.includes('return') && (
+        <FormField label={review.reason} required error={fieldErrors.reason} alert={firstErrorField === 'reason'}>
+          {(controlProps) => <textarea {...controlProps} className={input} name="reason" maxLength={500} />}
+        </FormField>
+      )}
       {dirty && <p className="text-xs text-slate-600">{review.saveFirst}</p>}
       <div className="flex flex-wrap gap-2">{actions.map(action => <button key={action} value={action} disabled={busy || (action !== 'save' && dirty)}
         className={action === 'direct' || action === 'return' ? button : primary}>{review.actions[action]}</button>)}</div>

@@ -4,7 +4,8 @@ import { useState, useTransition } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { FormFeedback } from '@/components/FormFeedback';
-import { adminCatalogCopy, faqReviewCopy } from '@/lib/i18n';
+import { FormField } from '@/components/FormField';
+import { adminCatalogCopy, faqReviewCopy, formErrorCopy } from '@/lib/i18n';
 import { catalogEntry, codes, groups, kinds, subjects, type CatalogEntry, type CatalogStatus } from '@/lib/catalog-admin';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
@@ -21,14 +22,17 @@ const pending = (item: Item) => item.event && !['publish', 'direct'].includes(it
 export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace; lang: Lang }) {
   const c = adminCatalogCopy[lang];
   const review = faqReviewCopy[lang];
+  const errCopy = formErrorCopy[lang];
   const [kind, setKind] = useState<Kind>('exam');
   const [query, setQuery] = useState('');
   const [onlyPending, setPending] = useState(false);
   const [selected, select] = useState('');
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState<CatalogStatus>();
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [busy, start] = useTransition();
   const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
+  const firstErrorField = Object.keys(fieldErrors)[0] ?? null;
   const name = (row: CatalogEntry) => lang === 'hi' ? row.nameHi : row.nameEn;
   const exams = workspace.items.flatMap(item => item.live?.kind === 'exam' ? [item.live] : []);
   const examName = (id: string) => exams.find(row => row.id === id);
@@ -58,6 +62,21 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
     select(id);
     setDirty(false);
     setStatus(undefined);
+    setFieldErrors({});
+  }
+  function mapCatalogIssues(issues: readonly { path: readonly PropertyKey[] }[]): Record<string, string> {
+    const mapped: Record<string, string> = {};
+    for (const issue of issues) {
+      const key = typeof issue.path[0] === 'string' ? issue.path[0] : '';
+      if (!key || mapped[key]) continue;
+      if (key === 'slug') mapped[key] = errCopy.slug;
+      else if (key === 'defaultMarksCorrect') mapped[key] = errCopy.marks;
+      else if (key === 'defaultMarksWrong') mapped[key] = errCopy.penalty;
+      else if (key === 'sortOrder' || key === 'defaultDurationSec' || key === 'questionCount') mapped[key] = errCopy.number;
+      else if (key === 'examId' || key === 'groupName' || key === 'subjectKey' || key === 'code') mapped[key] = errCopy.select;
+      else mapped[key] = errCopy.required;
+    }
+    return mapped;
   }
   function state(item: Item) {
     const action = item.event?.action;
@@ -66,39 +85,70 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
   }
   function fields(entry?: CatalogEntry, readonly = false) {
     const disabled = readonly || !writable;
+    const err = (key: string) => (readonly ? undefined : fieldErrors[key]);
+    const isFirst = (key: string) => !readonly && firstErrorField === key;
     return <fieldset disabled={disabled} className="grid min-w-0 gap-3 text-sm font-semibold sm:grid-cols-2">
-      <label>{c.nameEn}<input className={input} required maxLength={180} name="nameEn" defaultValue={entry?.nameEn} /></label>
-      <label>{c.nameHi}<input className={input} required maxLength={180} name="nameHi" defaultValue={entry?.nameHi} /></label>
-      {kind !== 'section' && <label>{c.slug}<input name="slug" className={input} required readOnly={locked}
-        maxLength={140} pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={entry && 'slug' in entry ? entry.slug : ''} /></label>}
-      <label>{c.sortOrder}<input className={input} type="number" min={0} max={1000000} required name="sortOrder" defaultValue={entry?.sortOrder ?? 0} /></label>
+      <FormField label={c.nameEn} required error={err('nameEn')} alert={isFirst('nameEn')}>
+        {(controlProps) => <input {...controlProps} className={input} required maxLength={180} name="nameEn" defaultValue={entry?.nameEn} />}
+      </FormField>
+      <FormField label={c.nameHi} required error={err('nameHi')} alert={isFirst('nameHi')}>
+        {(controlProps) => <input {...controlProps} className={input} required maxLength={180} name="nameHi" defaultValue={entry?.nameHi} />}
+      </FormField>
+      {kind !== 'section' && (
+        <FormField label={c.slug} required error={err('slug')} alert={isFirst('slug')}>
+          {(controlProps) => <input {...controlProps} name="slug" className={input} required readOnly={locked}
+            maxLength={140} pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={entry && 'slug' in entry ? entry.slug : ''} />}
+        </FormField>
+      )}
+      <FormField label={c.sortOrder} required error={err('sortOrder')} alert={isFirst('sortOrder')}>
+        {(controlProps) => <input {...controlProps} className={input} type="number" min={0} max={1000000} required name="sortOrder" defaultValue={entry?.sortOrder ?? 0} />}
+      </FormField>
       {kind === 'exam' && <>
-        <label>{c.groupName}<select className={input} name="groupName" defaultValue={entry?.kind === 'exam' ? entry.groupName : undefined}>
-          {groups.map(group => <option value={group} key={group}>{c.groups[group]}</option>)}
-        </select></label>
-        <label>{c.defaultDurationSec}<input type="number" min={1} max={86400} className={input} required name="defaultDurationSec"
-          defaultValue={entry?.kind === 'exam' ? entry.defaultDurationSec : ''} /></label>
-        {(['defaultMarksCorrect', 'defaultMarksWrong'] as const).map(key => <label key={key}>{c[key]}
-          <input type="number" min={key === 'defaultMarksWrong' ? 0 : 0.01} max={99.99} step="0.01" required className={input}
-            name={key} defaultValue={entry?.kind === 'exam' ? entry[key] : ''} /></label>)}
+        <FormField label={c.groupName} error={err('groupName')} alert={isFirst('groupName')}>
+          {(controlProps) => <select {...controlProps} className={input} name="groupName" defaultValue={entry?.kind === 'exam' ? entry.groupName : undefined}>
+            {groups.map(group => <option value={group} key={group}>{c.groups[group]}</option>)}
+          </select>}
+        </FormField>
+        <FormField label={c.defaultDurationSec} required error={err('defaultDurationSec')} alert={isFirst('defaultDurationSec')}>
+          {(controlProps) => <input {...controlProps} type="number" min={1} max={86400} className={input} required name="defaultDurationSec"
+            defaultValue={entry?.kind === 'exam' ? entry.defaultDurationSec : ''} />}
+        </FormField>
+        {(['defaultMarksCorrect', 'defaultMarksWrong'] as const).map(key => (
+          <FormField key={key} label={c[key]} required error={err(key)} alert={isFirst(key)}>
+            {(controlProps) => <input {...controlProps} type="number" min={key === 'defaultMarksWrong' ? 0 : 0.01} max={99.99} step="0.01" required className={input}
+              name={key} defaultValue={entry?.kind === 'exam' ? entry[key] : ''} />}
+          </FormField>
+        ))}
         <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={entry?.kind === 'exam' && entry.isActive} />{c.isActive}</label>
       </>}
-      {kind !== 'exam' && <label>{c.subjectKey}<select name="subjectKey" className={input} disabled={locked}
-        defaultValue={entry && 'subjectKey' in entry ? entry.subjectKey : undefined}>
-        {subjects.map(key => <option key={key} value={key}>{c.subjects[key]}</option>)}
-      </select></label>}
+      {kind !== 'exam' && (
+        <FormField label={c.subjectKey} error={err('subjectKey')} alert={isFirst('subjectKey')}>
+          {(controlProps) => <select {...controlProps} name="subjectKey" className={input} disabled={locked}
+            defaultValue={entry && 'subjectKey' in entry ? entry.subjectKey : undefined}>
+            {subjects.map(key => <option key={key} value={key}>{c.subjects[key]}</option>)}
+          </select>}
+        </FormField>
+      )}
       {kind === 'section' && <>
-        <label>{c.examId}<select name="examId" className={input} disabled={locked} required defaultValue={entry?.kind === 'section' ? entry.examId : undefined}>
-          {exams.map(exam => <option key={exam.id} value={exam.id}>{name(exam)}</option>)}
-        </select></label>
-        <label>{c.code}<select name="code" className={input} disabled={locked} defaultValue={entry?.kind === 'section' ? entry.code : undefined}>
-          {codes.map(code => <option key={code}>{code}</option>)}
-        </select></label>
-        <label>{c.questionCount}<input name="questionCount" required type="number" min={1} max={1000}
-          className={input} defaultValue={entry?.kind === 'section' ? entry.questionCount : ''} /></label>
-        {(['topicsEn', 'topicsHi'] as const).map(key => <label key={key} className="sm:col-span-2">{c[key]}
-          <textarea name={key} required rows={3} maxLength={5000} className={input} defaultValue={entry?.kind === 'section' ? entry[key] : ''} />
-        </label>)}
+        <FormField label={c.examId} required error={err('examId')} alert={isFirst('examId')}>
+          {(controlProps) => <select {...controlProps} name="examId" className={input} disabled={locked} required defaultValue={entry?.kind === 'section' ? entry.examId : undefined}>
+            {exams.map(exam => <option key={exam.id} value={exam.id}>{name(exam)}</option>)}
+          </select>}
+        </FormField>
+        <FormField label={c.code} error={err('code')} alert={isFirst('code')}>
+          {(controlProps) => <select {...controlProps} name="code" className={input} disabled={locked} defaultValue={entry?.kind === 'section' ? entry.code : undefined}>
+            {codes.map(code => <option key={code}>{code}</option>)}
+          </select>}
+        </FormField>
+        <FormField label={c.questionCount} required error={err('questionCount')} alert={isFirst('questionCount')}>
+          {(controlProps) => <input {...controlProps} name="questionCount" required type="number" min={1} max={1000}
+            className={input} defaultValue={entry?.kind === 'section' ? entry.questionCount : ''} />}
+        </FormField>
+        {(['topicsEn', 'topicsHi'] as const).map(key => (
+          <FormField key={key} label={c[key]} required error={err(key)} alert={isFirst(key)} className="sm:col-span-2">
+            {(controlProps) => <textarea {...controlProps} name={key} required rows={3} maxLength={5000} className={input} defaultValue={entry?.kind === 'section' ? entry[key] : ''} />}
+          </FormField>
+        ))}
       </>}
     </fieldset>;
   }
@@ -131,13 +181,28 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
       </div>
       <div className="min-w-0">
         {!row && !creating ? <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-600">{c.choose}</p> :
-          <form key={selected + (active?.event?.id ?? '')} className="space-y-4"
-            onChange={e => { if (e.target.getAttribute('name') !== 'reason') setDirty(true); }}
+          <form key={selected + (active?.event?.id ?? '')} noValidate className="space-y-4"
+            onChange={e => {
+              const targetName = (e.target as HTMLElement).getAttribute('name');
+              if (targetName && fieldErrors[targetName]) {
+                setFieldErrors(prev => {
+                  const next = { ...prev };
+                  delete next[targetName];
+                  return next;
+                });
+              }
+              if (targetName !== 'reason') setDirty(true);
+            }}
             onSubmit={async e => {
               e.preventDefault();
               const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
               if (!action || busy || (action !== 'save' && dirty)) return;
               const form = new FormData(e.currentTarget);
+              if (action === 'return' && !String(form.get('reason') ?? '').trim()) {
+                setFieldErrors({ reason: errCopy.reason });
+                setStatus('invalid');
+                return;
+              }
               if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
               const base = { action, id: selected, baseline: active?.baseline ?? '', expected: active?.event?.id ?? null };
               let command: unknown = action === 'return' ? { ...base, reason: form.get('reason') } : base;
@@ -148,10 +213,14 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
                   ...(kind === 'exam' && { isActive: form.has('isActive'), defaultDurationSec: Number(form.get('defaultDurationSec')) }),
                   ...(kind === 'section' && { questionCount: Number(form.get('questionCount')) }),
                 });
-                if (!parsed.success) return setStatus('invalid');
+                if (!parsed.success) {
+                  setFieldErrors(mapCatalogIssues(parsed.error.issues));
+                  return setStatus('invalid');
+                }
                 command = { ...base, content: parsed.data };
               }
               setStatus(undefined);
+              setFieldErrors({});
               start(async () => {
                 const result = await updateCatalog(command).catch(() => 'failed' as const);
                 setStatus(result);
@@ -164,8 +233,11 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
               <summary className="cursor-pointer text-sm font-bold">{c.current}</summary>{fields(active.live, true)}
             </details>}
             {fields(row)}
-            {active?.allowed.includes('return') && <label className="block text-sm font-semibold">{review.reason}
-              <textarea className={input} name="reason" maxLength={500} /></label>}
+            {active?.allowed.includes('return') && (
+              <FormField label={review.reason} required error={fieldErrors.reason} alert={firstErrorField === 'reason'} labelClassName="text-sm font-semibold">
+                {(controlProps) => <textarea {...controlProps} className={input} name="reason" maxLength={500} />}
+              </FormField>
+            )}
             <div className="flex flex-wrap gap-2">
               {actions.map(action => <button key={action} type="submit" value={action}
                 className={action === 'direct' || action === 'return' ? secondary : primary}
