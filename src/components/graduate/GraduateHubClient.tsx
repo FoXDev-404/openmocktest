@@ -21,7 +21,7 @@ import {
   TrainFront,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ROUTES,
   ntpcTrackHubPath,
@@ -34,6 +34,7 @@ import {
   defaultSyllabusLinks,
   filterGraduateShifts,
   getNtpcHubCopy,
+  resolvePyqEmptyState,
   type GraduateMockItem,
   type GraduateShiftItem,
   type GraduateStage,
@@ -71,8 +72,23 @@ export function GraduateHubClient({
   const [openSyllabus, setOpenSyllabus] = useState<string>(syllabusGroups[0]?.key ?? 'math');
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [activeNav, setActiveNav] = useState<string>('practice-papers');
+  const tabScrollRef = useRef<HTMLDivElement | null>(null);
+  const [tabScrollFade, setTabScrollFade] = useState<{ left: boolean; right: boolean }>({
+    left: false,
+    right: false,
+  });
 
   const c = getNtpcHubCopy(track, lang);
+
+  const { cbt1ShiftCount, cbt2ShiftCount } = useMemo(() => {
+    let cbt1 = 0;
+    let cbt2 = 0;
+    for (const shift of shifts) {
+      if (shift.stage === 'cbt1') cbt1 += 1;
+      else if (shift.stage === 'cbt2') cbt2 += 1;
+    }
+    return { cbt1ShiftCount: cbt1, cbt2ShiftCount: cbt2 };
+  }, [shifts]);
 
   const visiblePyqs = useMemo(
     () =>
@@ -83,10 +99,54 @@ export function GraduateHubClient({
     [shifts, pyqStage, pyqYear],
   );
 
+  const pyqEmptyState = useMemo(
+    () =>
+      resolvePyqEmptyState({
+        stage: pyqStage,
+        year: pyqYear,
+        cbt1Count: cbt1ShiftCount,
+        cbt2Count: cbt2ShiftCount,
+        copy: c,
+      }),
+    [pyqStage, pyqYear, cbt1ShiftCount, cbt2ShiftCount, c],
+  );
+
   const visibleMocks = useMemo(
     () => mocks.filter((mock) => mock.stage === mockStage).slice(0, 4),
     [mocks, mockStage],
   );
+
+  useEffect(() => {
+    const el = tabScrollRef.current;
+    if (!el) return;
+
+    const updateFades = () => {
+      const maxScrollLeft = el.scrollWidth - el.clientWidth;
+      const canScrollLeft = el.scrollLeft > 1;
+      const canScrollRight = maxScrollLeft - el.scrollLeft > 1;
+      setTabScrollFade((prev) =>
+        prev.left === canScrollLeft && prev.right === canScrollRight
+          ? prev
+          : { left: canScrollLeft, right: canScrollRight },
+      );
+    };
+
+    updateFades();
+    el.addEventListener('scroll', updateFades, { passive: true });
+    window.addEventListener('resize', updateFades);
+
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateFades);
+      resizeObserver.observe(el);
+    }
+
+    return () => {
+      el.removeEventListener('scroll', updateFades);
+      window.removeEventListener('resize', updateFades);
+      resizeObserver?.disconnect();
+    };
+  }, [lang]);
 
   useEffect(() => {
     const ids = c.navTabs.map((item) => item.id);
@@ -191,8 +251,13 @@ export function GraduateHubClient({
         </section>
 
         {/* Sticky Sub-Nav */}
-        <nav className="grad-sticky-bar" aria-label={`${c.heroTitle} Sections`}>
-          <div className="grad-sticky-scroll">
+        <nav
+          className="grad-sticky-bar"
+          aria-label={`${c.heroTitle} Sections`}
+          data-scroll-left={tabScrollFade.left ? 'true' : 'false'}
+          data-scroll-right={tabScrollFade.right ? 'true' : 'false'}
+        >
+          <div ref={tabScrollRef} className="grad-sticky-scroll">
             {c.navTabs.map((item) => (
               <a
                 key={item.id}
@@ -245,7 +310,7 @@ export function GraduateHubClient({
                     aria-pressed={pyqStage === 'cbt1'}
                     onClick={() => setPyqStage('cbt1')}
                   >
-                    {c.cbt1Tab} ({shifts.filter((s) => s.stage === 'cbt1').length})
+                    {c.cbt1Tab} ({cbt1ShiftCount})
                   </button>
                   <button
                     type="button"
@@ -253,7 +318,7 @@ export function GraduateHubClient({
                     aria-pressed={pyqStage === 'cbt2'}
                     onClick={() => setPyqStage('cbt2')}
                   >
-                    {c.cbt2Tab} ({shifts.filter((s) => s.stage === 'cbt2').length})
+                    {c.cbt2Tab} ({cbt2ShiftCount})
                   </button>
                 </div>
 
@@ -293,18 +358,24 @@ export function GraduateHubClient({
                 ) : (
                   <div className="mt-4 flex flex-1 flex-col items-start justify-center rounded-xl border border-dashed border-[var(--study-line)] bg-[var(--study-bg)] p-5">
                     <p className="text-sm font-semibold text-[var(--study-ink)]">
-                      {c.cbt2PyqEmpty}
+                      {pyqEmptyState.message}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPyqStage('cbt1');
-                        setPyqYear('all');
-                      }}
-                      className="mt-3 rounded-lg bg-[var(--site-brand)] px-3.5 py-2 text-xs font-bold text-white hover:bg-[var(--site-brand-hover)]"
-                    >
-                      {c.backToCbt1}
-                    </button>
+                    {pyqEmptyState.action ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (pyqEmptyState.action?.kind === 'reset-year') {
+                            setPyqYear('all');
+                          } else if (pyqEmptyState.action?.kind === 'switch-stage') {
+                            setPyqStage(pyqEmptyState.action.targetStage);
+                            setPyqYear('all');
+                          }
+                        }}
+                        className="mt-3 rounded-lg bg-[var(--site-brand)] px-3.5 py-2 text-xs font-bold text-white hover:bg-[var(--site-brand-hover)]"
+                      >
+                        {pyqEmptyState.action.label}
+                      </button>
+                    ) : null}
                   </div>
                 )}
 

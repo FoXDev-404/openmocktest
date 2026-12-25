@@ -665,8 +665,12 @@ export const graduateHubCopy = {
     langHi: 'हिन्दी',
     viewAllPyqs: 'View All Previous Year Papers',
     viewAllMocks: 'View All Mock Tests',
+    cbt1PyqEmpty: 'Official RRB NTPC Graduate CBT 1 shift papers have not been released in this archive yet.',
     cbt2PyqEmpty: 'Official RRB NTPC Graduate CBT 2 shift papers have not been released in this archive yet.',
+    filteredPyqEmpty: 'No RRB NTPC Graduate shift papers match the selected year.',
+    resetYearFilter: 'Show All Years',
     backToCbt1: 'Switch to CBT 1 Papers',
+    backToCbt2: 'Switch to CBT 2 Papers',
     mockEmptyTitle: 'Graduate full-length mock series is being curated',
     mockEmptyDesc:
       'Zero placeholder mocks are listed here. While full-length mock sets are finalized, launch live chapter drills extracted from reviewed CEN 06/2025 papers below.',
@@ -835,8 +839,12 @@ export const graduateHubCopy = {
     langHi: 'हिन्दी',
     viewAllPyqs: 'सभी पिछले वर्ष के पेपर देखें',
     viewAllMocks: 'सभी मॉक टेस्ट देखें',
+    cbt1PyqEmpty: 'इस संग्रह में अभी RRB NTPC Graduate CBT 1 की आधिकारिक शिफ्ट पेपर उपलब्ध नहीं हैं।',
     cbt2PyqEmpty: 'इस संग्रह में अभी RRB NTPC Graduate CBT 2 की आधिकारिक शिफ्ट पेपर उपलब्ध नहीं हैं।',
+    filteredPyqEmpty: 'चुने गए वर्ष के लिए RRB NTPC Graduate की कोई शिफ्ट पेपर उपलब्ध नहीं है।',
+    resetYearFilter: 'सभी वर्ष देखें',
     backToCbt1: 'CBT 1 पेपर देखें',
+    backToCbt2: 'CBT 2 पेपर देखें',
     mockEmptyTitle: 'स्नातक फुल मॉक टेस्ट सीरीज़ तैयार की जा रही है',
     mockEmptyDesc:
       'यहाँ कोई नकली टेस्ट नहीं दिखाया जाता। फुल मॉक तैयार होने तक, नीचे असली CEN 06/2025 स्नातक पेपरों से बने लाइव अध्याय अभ्यास हल करें।',
@@ -991,8 +999,12 @@ export type NtpcHubLocaleCopy = {
   langHi: string;
   viewAllPyqs: string;
   viewAllMocks: string;
+  cbt1PyqEmpty: string;
   cbt2PyqEmpty: string;
+  filteredPyqEmpty: string;
+  resetYearFilter: string;
   backToCbt1: string;
+  backToCbt2: string;
   mockEmptyTitle: string;
   mockEmptyDesc: string;
   drillsFallbackLabel: string;
@@ -1090,7 +1102,9 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
     ],
     practiceHeading: 'Practice for RRB NTPC Undergraduate',
     pyqSub: '57 CBT-1 shift papers (August–September 2025) from CEN 06/2024 organized by date and shift.',
+    cbt1PyqEmpty: 'Official RRB NTPC Undergraduate CBT 1 shift papers have not been released in this archive yet.',
     cbt2PyqEmpty: 'Official RRB NTPC Undergraduate CBT 2 shift papers have not been released in this archive yet.',
+    filteredPyqEmpty: 'No RRB NTPC Undergraduate shift papers match the selected year.',
     mockEmptyTitle: 'Undergraduate full-length mock series is being curated',
     mockEmptyDesc:
       'Zero placeholder mocks are listed here. While full-length 10+2 mock sets are finalized, launch live chapter drills extracted from reviewed NTPC shift papers below.',
@@ -1168,7 +1182,9 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
     ],
     practiceHeading: 'RRB NTPC Undergraduate के लिए अभ्यास करें',
     pyqSub: 'CEN 06/2024 (अगस्त–सितंबर 2025) की 57 समीक्षा की गई CBT-1 शिफ्ट पेपर तिथि व शिफ्ट अनुसार।',
+    cbt1PyqEmpty: 'इस संग्रह में अभी RRB NTPC Undergraduate CBT 1 की आधिकारिक शिफ्ट पेपर उपलब्ध नहीं हैं।',
     cbt2PyqEmpty: 'इस संग्रह में अभी RRB NTPC Undergraduate CBT 2 की आधिकारिक शिफ्ट पेपर उपलब्ध नहीं हैं।',
+    filteredPyqEmpty: 'चुने गए वर्ष के लिए RRB NTPC Undergraduate की कोई शिफ्ट पेपर उपलब्ध नहीं है।',
     mockEmptyTitle: 'अंडरग्रेजुएट फुल मॉक टेस्ट सीरीज़ तैयार की जा रही है',
     mockEmptyDesc:
       'यहाँ कोई नकली टेस्ट नहीं दिखाया जाता। फुल मॉक तैयार होने तक, नीचे एनटीपीसी पेपरों से बने लाइव अध्याय अभ्यास हल करें।',
@@ -1234,4 +1250,59 @@ const undergraduateHubCopy: Record<Lang, NtpcHubLocaleCopy> = {
 export function getNtpcHubCopy(track: NtpcTrack, lang: Lang): NtpcHubLocaleCopy {
   if (track === 'undergraduate') return undergraduateHubCopy[lang];
   return graduateHubCopy[lang];
+}
+
+export type PyqEmptyStateAction =
+  | { kind: 'reset-year'; label: string }
+  | { kind: 'switch-stage'; targetStage: GraduateStage; label: string };
+
+export type PyqEmptyState = {
+  message: string;
+  action: PyqEmptyStateAction | null;
+};
+
+export function resolvePyqEmptyState({
+  stage,
+  year,
+  cbt1Count,
+  cbt2Count,
+  copy,
+}: {
+  stage: GraduateStage;
+  year: string;
+  cbt1Count: number;
+  cbt2Count: number;
+  copy: Pick<
+    NtpcHubLocaleCopy,
+    | 'cbt1PyqEmpty'
+    | 'cbt2PyqEmpty'
+    | 'filteredPyqEmpty'
+    | 'resetYearFilter'
+    | 'backToCbt1'
+    | 'backToCbt2'
+  >;
+}): PyqEmptyState {
+  const stageCount = stage === 'cbt1' ? cbt1Count : cbt2Count;
+  if (year !== 'all' && stageCount > 0) {
+    return {
+      message: copy.filteredPyqEmpty,
+      action: { kind: 'reset-year', label: copy.resetYearFilter },
+    };
+  }
+
+  const message = stage === 'cbt1' ? copy.cbt1PyqEmpty : copy.cbt2PyqEmpty;
+  const otherStage: GraduateStage = stage === 'cbt1' ? 'cbt2' : 'cbt1';
+  const otherStageCount = otherStage === 'cbt1' ? cbt1Count : cbt2Count;
+  if (otherStageCount > 0) {
+    return {
+      message,
+      action: {
+        kind: 'switch-stage',
+        targetStage: otherStage,
+        label: otherStage === 'cbt1' ? copy.backToCbt1 : copy.backToCbt2,
+      },
+    };
+  }
+
+  return { message, action: null };
 }

@@ -1,4 +1,7 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { GraduateHubClient } from '@/components/graduate/GraduateHubClient';
 import {
   ROUTES,
   examHubPath,
@@ -19,6 +22,7 @@ import {
   resolveDirectLaunchHref,
   resolveGraduateMockSlug,
   resolveGraduatePyqSlug,
+  resolvePyqEmptyState,
 } from '@/lib/ntpc-graduate';
 import { formatCanonicalPyqBaseSlug, parseNtpcShiftSlug } from '@/lib/ntpc-slugs';
 import type { CatalogTest } from '@/server/catalog';
@@ -353,5 +357,117 @@ describe('ntpc track pure helpers', () => {
       sharePercent: 50,
     });
     expect(summary[1]?.chapters[0]?.name).toBe('Percentage, Profit & Loss');
+  });
+
+  it('resolves stage-aware and year-filtered PYQ empty states across tracks and languages', () => {
+    for (const track of ['graduate', 'undergraduate'] as const) {
+      for (const lang of ['en', 'hi'] as const) {
+        const copy = getNtpcHubCopy(track, lang);
+
+        // Empty CBT 1 with CBT 2 available -> CBT 1 empty copy + switch to CBT 2
+        expect(
+          resolvePyqEmptyState({
+            stage: 'cbt1',
+            year: 'all',
+            cbt1Count: 0,
+            cbt2Count: 3,
+            copy,
+          }),
+        ).toEqual({
+          message: copy.cbt1PyqEmpty,
+          action: { kind: 'switch-stage', targetStage: 'cbt2', label: copy.backToCbt2 },
+        });
+
+        // Empty CBT 2 with CBT 1 available -> CBT 2 empty copy + switch to CBT 1
+        expect(
+          resolvePyqEmptyState({
+            stage: 'cbt2',
+            year: 'all',
+            cbt1Count: 12,
+            cbt2Count: 0,
+            copy,
+          }),
+        ).toEqual({
+          message: copy.cbt2PyqEmpty,
+          action: { kind: 'switch-stage', targetStage: 'cbt1', label: copy.backToCbt1 },
+        });
+
+        // Both stages empty -> plain empty copy with no action button
+        expect(
+          resolvePyqEmptyState({
+            stage: 'cbt1',
+            year: 'all',
+            cbt1Count: 0,
+            cbt2Count: 0,
+            copy,
+          }),
+        ).toEqual({
+          message: copy.cbt1PyqEmpty,
+          action: null,
+        });
+        expect(
+          resolvePyqEmptyState({
+            stage: 'cbt2',
+            year: '2026',
+            cbt1Count: 0,
+            cbt2Count: 0,
+            copy,
+          }),
+        ).toEqual({
+          message: copy.cbt2PyqEmpty,
+          action: null,
+        });
+
+        // Year filter hides existing papers in active stage -> filtered copy + reset year button
+        expect(
+          resolvePyqEmptyState({
+            stage: 'cbt1',
+            year: '2025',
+            cbt1Count: 12,
+            cbt2Count: 0,
+            copy,
+          }),
+        ).toEqual({
+          message: copy.filteredPyqEmpty,
+          action: { kind: 'reset-year', label: copy.resetYearFilter },
+        });
+      }
+    }
+  });
+
+  it('renders CBT 1 empty copy without no-op button when hub has zero shifts, and Switch to CBT 2 when only CBT 2 shifts exist', () => {
+    const gradCopy = getNtpcHubCopy('graduate', 'en');
+    const emptyHtml = renderToStaticMarkup(
+      createElement(GraduateHubClient, {
+        track: 'graduate',
+        shifts: [],
+        mocks: [],
+        years: [],
+        featuredChapters: [],
+        totalChapterCount: 0,
+      }),
+    );
+    expect(emptyHtml).toContain(gradCopy.cbt1PyqEmpty);
+    expect(emptyHtml).not.toContain(gradCopy.cbt2PyqEmpty);
+    expect(emptyHtml).not.toContain(gradCopy.backToCbt1);
+    expect(emptyHtml).not.toContain(gradCopy.backToCbt2);
+
+    const cbt2OnlyShift = {
+      ...parseGraduateShifts(catalog)[0]!,
+      stage: 'cbt2' as const,
+    };
+    const cbt2OnlyHtml = renderToStaticMarkup(
+      createElement(GraduateHubClient, {
+        track: 'graduate',
+        shifts: [cbt2OnlyShift],
+        mocks: [],
+        years: ['2026'],
+        featuredChapters: [],
+        totalChapterCount: 0,
+      }),
+    );
+    expect(cbt2OnlyHtml).toContain(gradCopy.cbt1PyqEmpty);
+    expect(cbt2OnlyHtml).toContain(gradCopy.backToCbt2);
+    expect(cbt2OnlyHtml).not.toContain(gradCopy.backToCbt1);
   });
 });

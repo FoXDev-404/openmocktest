@@ -269,6 +269,24 @@ export async function ExamPage({ slug, view, layout }: { slug: string; view: Vie
     </>
   );
 }
+export function formatCatalogBadgeLabel(
+  shiftsCount: number,
+  drillsCount: number,
+  total: number,
+): string {
+  const parts: string[] = [];
+  if (shiftsCount > 0) {
+    parts.push(`${shiftsCount} ${shiftsCount === 1 ? 'Shift' : 'Shifts'}`);
+  }
+  if (drillsCount > 0) {
+    parts.push(`${drillsCount} ${drillsCount === 1 ? 'Drill' : 'Drills'}`);
+  }
+  if (parts.length > 0) {
+    return parts.join(' • ');
+  }
+  return total > 0 ? `${total} Live` : 'Coming Soon';
+}
+
 export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
   const groups = Array.from(new Set(EXAM_HUBS.map((h) => h.categoryLabel)));
   const counts = await getExamPublishedCounts();
@@ -297,24 +315,22 @@ export async function GlobalList({ view }: { view: 'mock' | 'pyq' }) {
                   stat && (shiftsCount > 0 || drillsCount > 0)
                     ? shiftsCount + drillsCount
                     : total;
-                const badgeLabel =
-                  stat && (shiftsCount > 0 || drillsCount > 0)
-                    ? `${shiftsCount} ${shiftsCount === 1 ? 'Shift' : 'Shifts'} • ${drillsCount} ${drillsCount === 1 ? 'Drill' : 'Drills'}`
-                    : total > 0
-                      ? `${total} Live`
-                      : 'Coming Soon';
+                const badgeLabel = formatCatalogBadgeLabel(shiftsCount, drillsCount, total);
                 return (
                   <a
                     key={h.id}
                     href={view === 'mock' ? examMockTestsPath(h.id) : examPyqsPath(h.id)}
                     className="flex items-center justify-between gap-3 rounded-2xl border p-4 font-semibold hover:border-blue-300"
                   >
-                    <span>{h.name} →</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate">{h.name}</span>
+                      <span className="shrink-0" aria-hidden="true">→</span>
+                    </span>
                     <span
                       className={
                         liveCount > 0
-                          ? 'shrink-0 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700'
-                          : 'shrink-0 rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600'
+                          ? 'shrink-0 whitespace-nowrap rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700'
+                          : 'shrink-0 whitespace-nowrap rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600'
                       }
                     >
                       {badgeLabel}
