@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { bookmarkPrefix, loadGuestBookmarks, reviewCopy, setGuestBookmark } from '@/lib/review-bookmarks';
 import { questionReportHref } from '@/lib/question-report';
 import { API_ROUTES, ROUTES } from '@/config/routes';
@@ -18,11 +18,68 @@ type ReviewProps = {
   test: TestSummary;
   onToast: (message: string) => void;
 };
+export type ReviewFilter = 'all' | 'right' | 'wrong' | 'unattempted' | 'marked' | 'bookmarked';
+
+export type ReviewFilterCounts = Record<ReviewFilter, number>;
+
+export type VisibleReviewItem = {
+  q: SolutionQuestion;
+  index: number;
+};
+
 function status(q: SolutionQuestion) {
   if (q.selectedIndex === undefined) return 'unknown';
   if (q.selectedIndex === null) return 'unattempted';
   return q.correctIndex === q.selectedIndex ? 'right' : 'wrong';
 }
+
+export function computeReviewFilters(
+  solutions: readonly SolutionQuestion[],
+  ids: ReadonlySet<string>,
+  filter: ReviewFilter,
+): { counts: ReviewFilterCounts; visible: VisibleReviewItem[] } {
+  const counts: ReviewFilterCounts = {
+    all: solutions.length,
+    right: 0,
+    wrong: 0,
+    unattempted: 0,
+    marked: 0,
+    bookmarked: 0,
+  };
+  const visible: VisibleReviewItem[] = [];
+
+  for (let index = 0; index < solutions.length; index += 1) {
+    const q = solutions[index];
+    if (!q) continue;
+
+    const kind = status(q);
+    if (kind === 'right') counts.right += 1;
+    else if (kind === 'wrong') counts.wrong += 1;
+    else if (kind === 'unattempted') counts.unattempted += 1;
+
+    const isMarked = q.markedForReview === true;
+    if (isMarked) counts.marked += 1;
+
+    const isBookmarked = ids.has(q.id);
+    if (isBookmarked) counts.bookmarked += 1;
+
+    const isVisible =
+      filter === 'all'
+        ? true
+        : filter === 'bookmarked'
+          ? isBookmarked
+          : filter === 'marked'
+            ? isMarked
+            : kind === filter;
+
+    if (isVisible) {
+      visible.push({ q, index });
+    }
+  }
+
+  return { counts, visible };
+}
+
 export function QuestionReview({
   solutions,
   lang,
@@ -30,12 +87,19 @@ export function QuestionReview({
   test,
   onToast,
 }: ReviewProps & { solutions: SolutionQuestion[] }) {
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState<ReviewFilter>('all');
   const hi = lang === 'hi';
-  const [guestIds, setGuestIds] = useState(new Set<string>());
-  const [accountIds, setAccountIds] = useState(new Set<string>());
+  const [guestIds, setGuestIds] = useState(() => new Set<string>());
+  const [accountIds, setAccountIds] = useState(() => new Set<string>());
   const ids = authenticated ? accountIds : guestIds;
   const copy = reviewCopy[lang];
+  const onToastRef = useRef(onToast);
+  useEffect(() => {
+    onToastRef.current = onToast;
+  }, [onToast]);
+  const handleToast = useCallback((message: string) => {
+    onToastRef.current(message);
+  }, []);
   useEffect(() => {
     if (authenticated) return;
     function reload(event?: StorageEvent) {
@@ -51,29 +115,31 @@ export function QuestionReview({
     window.addEventListener('storage', reload);
     return () => window.removeEventListener('storage', reload);
   }, [solutions, authenticated]);
-  function updateBookmark(id: string, save: boolean) {
-    if (!authenticated) {
-      try {
-        setGuestBookmark(id, save, window.localStorage);
-      } catch {
-        onToast(copy.failed);
-        return;
+  const updateBookmark = useCallback(
+    (id: string, save: boolean) => {
+      if (!authenticated) {
+        try {
+          setGuestBookmark(id, save, window.localStorage);
+        } catch {
+          handleToast(copy.failed);
+          return;
+        }
+        handleToast(save ? copy.saved : copy.removed);
       }
-      onToast(save ? copy.saved : copy.removed);
-    }
-    const update = authenticated ? setAccountIds : setGuestIds;
-    update(previous => {
-      const next = new Set(previous);
-      if (save) next.add(id);
-      else next.delete(id);
-      return next;
-    });
-  }
-  function matches(q: SolutionQuestion, key: string) {
-    if (key === 'bookmarked') return ids.has(q.id);
-    if (key === 'marked') return q.markedForReview === true;
-    return key === 'all' || status(q) === key;
-  }
+      const update = authenticated ? setAccountIds : setGuestIds;
+      update((previous) => {
+        const next = new Set(previous);
+        if (save) next.add(id);
+        else next.delete(id);
+        return next;
+      });
+    },
+    [authenticated, copy, handleToast],
+  );
+  const { counts, visible } = useMemo(
+    () => computeReviewFilters(solutions, ids, filter),
+    [solutions, ids, filter],
+  );
   return (
     <section
       id="question-review-section"
@@ -116,7 +182,7 @@ export function QuestionReview({
             }
           >
             <span data-i18n="qTabAll">{t(lang, 'qTabAll')}</span> (
-            <span id="q-count-all">{solutions.length}</span>)
+            <span id="q-count-all">{counts.all}</span>)
           </button>
           <button
             type="button"
@@ -130,7 +196,7 @@ export function QuestionReview({
             }
           >
             <span data-i18n="qTabRight">{t(lang, 'qTabRight')}</span> (
-            <span id="q-count-right">{solutions.filter((q) => status(q) === 'right').length}</span>)
+            <span id="q-count-right">{counts.right}</span>)
           </button>
           <button
             type="button"
@@ -144,7 +210,7 @@ export function QuestionReview({
             }
           >
             <span data-i18n="qTabWrong">{t(lang, 'qTabWrong')}</span> (
-            <span id="q-count-wrong">{solutions.filter((q) => status(q) === 'wrong').length}</span>)
+            <span id="q-count-wrong">{counts.wrong}</span>)
           </button>
           <button
             type="button"
@@ -158,7 +224,7 @@ export function QuestionReview({
             }
           >
             <span data-i18n="qTabSkip">{t(lang, 'qTabSkip')}</span> (
-            <span id="q-count-skip">{solutions.filter((q) => status(q) === 'unattempted').length}</span>)
+            <span id="q-count-skip">{counts.unattempted}</span>)
           </button>
           {(['marked', 'bookmarked'] as const).map(key => (
             <button
@@ -171,38 +237,32 @@ export function QuestionReview({
                 ? 'q-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--site-navy)] text-white border border-[var(--site-navy)]'
                 : 'q-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200'}
             >
-              {copy[key]} ({solutions.filter(q => matches(q, key)).length})
+              {copy[key]} ({counts[key]})
             </button>
           ))}
         </div>
       </div>
 
       <div id="question-review-list" className="p-5 sm:p-6 space-y-5 bg-slate-50/40">
-        {(() => {
-          const visible = solutions.flatMap((q, i) =>
-            matches(q, filter) ? [{ q, index: i }] : [],
-          );
-          if (visible.length === 0) {
-            return (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
-                <p>
-                  {hi
-                    ? 'इस फ़िल्टर से मेल खाने वाला कोई प्रश्न नहीं मिला।'
-                    : 'No questions match this filter.'}
-                </p>
-                {filter !== 'all' ? (
-                  <button
-                    type="button"
-                    onClick={() => setFilter('all')}
-                    className="mt-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-[var(--site-brand)] hover:bg-blue-100"
-                  >
-                    {hi ? 'सभी प्रश्न दिखाएँ' : 'Show All Questions'}
-                  </button>
-                ) : null}
-              </div>
-            );
-          }
-          return visible.map(({ q, index }) => (
+        {visible.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+            <p>
+              {hi
+                ? 'इस फ़िल्टर से मेल खाने वाला कोई प्रश्न नहीं मिला।'
+                : 'No questions match this filter.'}
+            </p>
+            {filter !== 'all' ? (
+              <button
+                type="button"
+                onClick={() => setFilter('all')}
+                className="mt-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-[var(--site-brand)] hover:bg-blue-100"
+              >
+                {hi ? 'सभी प्रश्न दिखाएँ' : 'Show All Questions'}
+              </button>
+            ) : null}
+          </div>
+        ) : (
+          visible.map(({ q, index }) => (
             <ReviewCard
               key={q.id}
               q={q}
@@ -212,15 +272,15 @@ export function QuestionReview({
               authenticated={authenticated}
               saved={ids.has(q.id)}
               onChange={updateBookmark}
-              onToast={onToast}
+              onToast={handleToast}
             />
-          ));
-        })()}
+          ))
+        )}
       </div>
     </section>
   );
 }
-function ReviewCard({
+export const ReviewCard = memo(function ReviewCard({
   q,
   index,
   lang,
@@ -405,4 +465,4 @@ function ReviewCard({
       </div>
     </article>
   );
-}
+});

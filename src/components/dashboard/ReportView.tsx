@@ -1,6 +1,6 @@
 'use client';
 import type { Layout } from '@/lib/page-builder';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { QuestionReview } from '@/components/result/QuestionReview';
 import {
@@ -44,12 +44,12 @@ export function ReportView({ data, lang, layout }: { layout?: Layout; data: Dash
     tabRefs.current[nextIndex]?.focus();
   }
 
-  function showToast(message: string) {
+  const showToast = useCallback((message: string) => {
     setToastMessage(message);
     window.setTimeout(() => {
       setToastMessage((current) => (current === message ? null : current));
     }, 2800);
-  }
+  }, []);
 
   return (
     <div className="space-y-6">

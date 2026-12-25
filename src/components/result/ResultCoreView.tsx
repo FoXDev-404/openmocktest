@@ -3,7 +3,7 @@ import { PageSections } from '@/components/PageSections';
 import { initialLayout, studentClasses, type Layout } from '@/lib/page-builder';
 
 import Link from 'next/link';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { ResultFooter } from '@/components/ResultFooter';
 import { ResultHeader } from '@/components/ResultHeader';
 import { GuestSyncBanner } from '@/components/result/GuestSyncBanner';
@@ -95,12 +95,12 @@ export function ResultCoreView({
   const [utmOpen, setUtmOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  function showToast(message: string) {
+  const showToast = useCallback((message: string) => {
     setToastMessage(message);
     window.setTimeout(() => {
       setToastMessage((current) => (current === message ? null : current));
     }, 2800);
-  }
+  }, []);
 
   async function copyText(text: string, toastText: string) {
     try {
