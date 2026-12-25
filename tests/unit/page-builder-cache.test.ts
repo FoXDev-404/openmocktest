@@ -49,38 +49,41 @@ function createRecordTx(options: {
   };
   insertedId?: string;
 }) {
-  let selectCount = 0;
-  const select = vi.fn(() => {
-    selectCount += 1;
-    if (selectCount === 1) {
+  const makeSelect = () => {
+    let selectCount = 0;
+    return vi.fn(() => {
+      selectCount += 1;
+      if (selectCount === 1) {
+        return {
+          from: () => ({
+            innerJoin: () => ({
+              where: () => ({
+                for: vi.fn().mockResolvedValue(options.role ? [{ role: options.role }] : []),
+              }),
+            }),
+          }),
+        };
+      }
       return {
         from: () => ({
-          innerJoin: () => ({
-            where: () => ({
-              for: vi.fn().mockResolvedValue(options.role ? [{ role: options.role }] : []),
+          where: () => ({
+            orderBy: () => ({
+              limit: vi.fn().mockResolvedValue(options.current ? [options.current] : []),
             }),
           }),
         }),
       };
-    }
-    return {
-      from: () => ({
-        where: () => ({
-          orderBy: () => ({
-            limit: vi.fn().mockResolvedValue(options.current ? [options.current] : []),
-          }),
-        }),
-      }),
-    };
-  });
+    });
+  };
   const execute = vi.fn().mockResolvedValue([]);
   const insert = vi.fn(() => ({
     values: vi.fn(() => ({
       returning: vi.fn().mockResolvedValue([{ id: options.insertedId ?? randomUUID() }]),
     })),
   }));
-  const tx = { select, execute, insert };
+  const tx = { select: makeSelect(), execute, insert };
   return {
+    select: makeSelect(),
     transaction: vi.fn(async (fn: (client: typeof tx) => Promise<unknown>) => fn(tx)),
   } as unknown as DbClient;
 }
