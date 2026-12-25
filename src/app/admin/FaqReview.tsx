@@ -3,8 +3,9 @@
 import { useState, useTransition } from 'react';
 import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { FormFeedback } from '@/components/FormFeedback';
+import { FormField } from '@/components/FormField';
 import { HOME_FAQS } from '@/config/home';
-import { faqReviewCopy } from '@/lib/i18n';
+import { faqReviewCopy, formErrorCopy } from '@/lib/i18n';
 import type { FaqCommand, FaqContent, FaqResult } from '@/lib/faq-review';
 import type { FaqHistory } from '@/server/faq-review';
 import type { Lang } from '@/types/domain';
@@ -46,23 +47,73 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
   const [content, setContent] = useState(initial);
   const [reason, setReason] = useState('');
   const [error, setError] = useState<Exclude<FaqResult, 'saved'>>();
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<(typeof fields)[number] | 'reason', string>>>({});
   const [pending, start] = useTransition();
   const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const c = faqReviewCopy[lang];
+  const errCopy = formErrorCopy[lang];
   const dirty = fields.some(field => content[field] !== initial[field]);
   const complete = fields.every(field => content[field].trim());
   const format = date(lang);
+  const firstErrorField = fields.find(field => Boolean(fieldErrors[field])) ?? (fieldErrors.reason ? 'reason' : null);
+
+  function clearFieldError(key: (typeof fields)[number] | 'reason') {
+    if (!fieldErrors[key]) return;
+    setFieldErrors(prev => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }
 
   async function act(action: FaqCommand['action']) {
+    if (action === 'save' && !fields.some(field => content[field].trim())) {
+      setFieldErrors({
+        questionEn: errCopy.required,
+        answerEn: errCopy.required,
+        questionHi: errCopy.required,
+        answerHi: errCopy.required,
+      });
+      setError('invalid');
+      return;
+    }
+    if (action === 'submit' && !complete) {
+      const next: Partial<Record<(typeof fields)[number], string>> = {};
+      for (const field of fields) {
+        if (!content[field].trim()) next[field] = errCopy.required;
+      }
+      setFieldErrors(next);
+      setError('invalid');
+      return;
+    }
+    if (action === 'return' && !reason.trim()) {
+      setFieldErrors({ reason: errCopy.reason });
+      setError('invalid');
+      return;
+    }
     if (action === 'direct' && !(await confirm({ message: c.confirm, tone: 'danger' }))) return;
     const expected = current?.id ?? null;
     const command: FaqCommand = action === 'save' ? { action, expected, content }
       : action === 'return' ? { action, expected, reason } : { action, expected };
     setError(undefined);
+    setFieldErrors({});
     start(async () => {
       try {
         const result = await updateFaq(command);
-        if (result !== 'saved') setError(result);
+        if (result !== 'saved') {
+          if (result === 'invalid') {
+            if (action === 'return') {
+              setFieldErrors({ reason: errCopy.reason });
+            } else {
+              const next: Partial<Record<(typeof fields)[number], string>> = {};
+              for (const field of fields) {
+                if (!content[field].trim()) next[field] = errCopy.required;
+              }
+              setFieldErrors(Object.keys(next).length ? next : { questionEn: errCopy.invalidValue });
+            }
+          }
+          setError(result);
+        }
       } catch {
         setError('failed');
       }
@@ -84,12 +135,30 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
           {fields.map(field => {
             const question = field.startsWith('question');
             return (
-              <label key={field} className="min-w-0 text-sm font-bold">
-                {c[field]}
-                <textarea className={input} lang={field.endsWith('Hi') ? 'hi' : 'en'}
-                  value={content[field]} disabled={pending} rows={question ? 2 : 4} maxLength={question ? 300 : 2000}
-                  onChange={e => setContent({ ...content, [field]: e.target.value })} />
-              </label>
+              <FormField
+                key={field}
+                label={c[field]}
+                required
+                error={fieldErrors[field]}
+                alert={firstErrorField === field}
+                labelClassName="text-sm font-bold"
+              >
+                {(controlProps) => (
+                  <textarea
+                    {...controlProps}
+                    className={input}
+                    lang={field.endsWith('Hi') ? 'hi' : 'en'}
+                    value={content[field]}
+                    disabled={pending}
+                    rows={question ? 2 : 4}
+                    maxLength={question ? 300 : 2000}
+                    onChange={e => {
+                      clearFieldError(field);
+                      setContent({ ...content, [field]: e.target.value });
+                    }}
+                  />
+                )}
+              </FormField>
             );
           })}
         </div>
@@ -99,10 +168,28 @@ export function FaqReview({ workspace, lang }: { workspace: FaqWorkspace; lang: 
         <Preview content={content} lang={lang} />
       </div>
       {allowed.includes('return') && (
-        <label className="block text-sm font-bold">{c.reason}
-          <textarea className={input} rows={2} value={reason} maxLength={500} disabled={pending}
-            onChange={e => setReason(e.target.value)} />
-        </label>
+        <FormField
+          label={c.reason}
+          required
+          error={fieldErrors.reason}
+          alert={firstErrorField === 'reason'}
+          labelClassName="text-sm font-bold"
+        >
+          {(controlProps) => (
+            <textarea
+              {...controlProps}
+              className={input}
+              rows={2}
+              value={reason}
+              maxLength={500}
+              disabled={pending}
+              onChange={e => {
+                clearFieldError('reason');
+                setReason(e.target.value);
+              }}
+            />
+          )}
+        </FormField>
       )}
       {!current && <p className="text-sm text-slate-600">{c.waiting}</p>}
       {allowed.includes('save') && (!complete || dirty) && (

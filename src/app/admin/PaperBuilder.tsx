@@ -4,8 +4,10 @@ import { useEffect, useState, useTransition } from 'react';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
-import { adminCatalogCopy, builderCopy, faqReviewCopy, questionBankCopy } from '@/lib/i18n';
-import { matchShift, paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
+import { FormField } from '@/components/FormField';
+import { moveDownLabel, moveUpLabel, removeItemLabel } from '@/lib/a11y-labels';
+import { adminCatalogCopy, builderCopy, faqReviewCopy, formErrorCopy, questionBankCopy } from '@/lib/i18n';
+import { matchShift, paperDraft, paperKinds, paperStats, type PaperAction, type PaperDraft, type PickedQuestion } from '@/lib/paper-builder';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
 import type { Lang } from '@/types/domain';
 import { changePaper, getCandidates, getDraft, getPapers, saveDraft } from './paper-actions';
@@ -29,7 +31,7 @@ function caption(item: PickedQuestion, lang: Lang) {
 }
 
 export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace; lang: Lang }) {
-  const c = builderCopy[lang], bank = questionBankCopy[lang], a = adminCatalogCopy[lang], review = faqReviewCopy[lang];
+  const c = builderCopy[lang], bank = questionBankCopy[lang], a = adminCatalogCopy[lang], review = faqReviewCopy[lang], errCopy = formErrorCopy[lang];
   const exams = workspace.items.flatMap(item => item.live?.kind === 'exam' ? [item.live] : []);
   const sections = workspace.items.flatMap(item => item.live?.kind === 'section' ? [item.live] : []);
   const chapters = workspace.items.flatMap(item => item.live?.kind === 'chapter' ? [item.live] : []);
@@ -44,8 +46,10 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   const [reason, setReason] = useState('');
   const [dirty, setDirty] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
+  const firstErrorField = Object.keys(fieldErrors)[0] ?? null;
   const paper = doc?.paper;
   const current = paper?.sections.find(group => group.sectionId === active);
   const selected = new Map(doc?.items.map(item => [item.id, item]));
@@ -82,7 +86,7 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   }, [active, filter, paper?.language, workspace.editable, preview, bank.failure]);
 
   function open(id?: string) {
-    setFeedback(null); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
+    setFeedback(null); setFieldErrors({}); setReason(''); setDirty(false); setFilter(initialFilter); setPreview(false);
     if (!id) {
       setDoc({ source: null, allowed: [], stamp: '', state: null, reason: null, withdrawal: false, published: false, changed: false, expected: null, baseline: '', existing: false, sequence: 0, stale: false, items: [],
         paper: { kind: 'paper', id: crypto.randomUUID(), examId: '', paperKind: 'full', slug: '', setSlug: '',
@@ -98,6 +102,17 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   function edit(changes: Partial<PaperDraft>, items = doc?.items ?? []) {
     if (!doc || locked) return;
     setDoc({ ...doc, items, paper: { ...doc.paper, ...changes } });
+    setFieldErrors(prev => {
+      let changed = false;
+      const next = { ...prev };
+      for (const key of Object.keys(changes)) {
+        if (next[key]) {
+          delete next[key];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
     setFeedback(null); setDirty(true);
   }
   async function chooseExam(id: string) {
@@ -112,18 +127,47 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   function changeIds(ids: string[], items = doc?.items) {
     edit({ sections: paper?.sections.map(group => group.sectionId === active ? { ...group, ids } : group) }, items);
   }
-  function arrows(index: number, total: number, change: (to: number) => void) {
+  function arrows(index: number, total: number, change: (to: number) => void, itemLabel: string) {
     return <>
-      <button className={btn} disabled={locked || !index} aria-label={c.up} onClick={() => change(index - 1)}><ArrowUp size={15} /></button>
-      <button className={btn} disabled={locked || index + 1 === total} aria-label={c.down} onClick={() => change(index + 1)}><ArrowDown size={15} /></button>
+      <button className={btn} disabled={locked || !index} aria-label={moveUpLabel(itemLabel, lang)} onClick={() => change(index - 1)}><ArrowUp size={15} /></button>
+      <button className={btn} disabled={locked || index + 1 === total} aria-label={moveDownLabel(itemLabel, lang)} onClick={() => change(index + 1)}><ArrowDown size={15} /></button>
     </>;
+  }
+  function mapPaperIssues(issues: readonly { path: readonly PropertyKey[] }[]): Record<string, string> {
+    const mapped: Record<string, string> = {};
+    for (const issue of issues) {
+      const key = typeof issue.path[0] === 'string' ? issue.path[0] : '';
+      if (!key || mapped[key]) continue;
+      if (key === 'examId') mapped[key] = errCopy.select;
+      else if (key === 'slug' || key === 'setSlug') mapped[key] = errCopy.slug;
+      else if (key === 'durationSec') mapped[key] = errCopy.number;
+      else if (key === 'marksCorrect') mapped[key] = errCopy.marks;
+      else if (key === 'marksWrong') mapped[key] = errCopy.penalty;
+      else if (key === 'sourceLabel') mapped[key] = errCopy.sourceRequired;
+      else if (key === 'titleEn' || key === 'titleHi') mapped[key] = errCopy.required;
+    }
+    return mapped;
   }
   function save() {
     if (!doc || locked) return;
+    const parsed = paperDraft.safeParse(doc.paper);
+    const nextErrors = parsed.success ? {} : mapPaperIssues(parsed.error.issues);
+    if (doc.paper.paperKind.startsWith('pyq') && !doc.paper.sourceLabel.trim()) {
+      nextErrors.sourceLabel = errCopy.sourceRequired;
+    }
+    if (!parsed.success || Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setFeedback({ tone: 'error', message: c.invalid });
+      return;
+    }
+    setFieldErrors({});
     start(async () => {
       try {
         const result = await saveDraft({ paper: doc.paper, expected: doc.expected, baseline: doc.baseline });
         if (result.status !== 'saved') {
+          if (result.status === 'duplicate') {
+            setFieldErrors({ slug: errCopy.duplicate, setSlug: errCopy.duplicate });
+          }
           setFeedback({
             tone: 'error',
             message: result.status === 'forbidden' ? review.forbidden : c[result.status],
@@ -144,6 +188,11 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
   }
   async function transition(action: PaperAction) {
     if (!doc || busy || dirty) return;
+    if (action === 'return' && !reason.trim()) {
+      setFieldErrors({ reason: errCopy.reason });
+      setFeedback({ tone: 'error', message: errCopy.reason });
+      return;
+    }
     const release = action === 'publish' || action === 'direct';
     if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
     if (release && doc.withdrawal && !(await confirm({ message: c.confirmWithdraw, tone: 'danger' }))) return;
@@ -205,30 +254,51 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
       </div>
       {doc.stale && <p className="text-sm text-amber-900">{c.conflict}</p>}
       <fieldset disabled={locked} className="grid min-w-0 gap-3 text-sm font-semibold sm:grid-cols-2">
-        <label className="min-w-0">{a.examId}<select className={field} disabled={doc.existing} value={paper.examId}
-          onChange={e => void chooseExam(e.target.value)}><option value="" disabled>{c.choose}</option>
-          {exams.map(exam => <option key={exam.id} value={exam.id}>{name(exam)}</option>)}</select></label>
-        <label>{c.type}<select className={field} disabled={doc.existing} value={paper.paperKind}
-          onChange={e => edit({ paperKind: paperKinds.find(k => k === e.target.value) ?? 'full' })}>
-          {paperKinds.map(k => <option key={k} value={k}>{c.types[k]}</option>)}</select></label>
-        <label>{c.nameEn}<input className={field} value={paper.titleEn} onChange={e => edit({ titleEn: e.target.value })} /></label>
-        <label>{c.nameHi}<input className={field} value={paper.titleHi} onChange={e => edit({ titleHi: e.target.value })} /></label>
-        <label>{c.set}<input className={field} readOnly={doc.existing} value={paper.setSlug} onChange={e => {
-          const prefix = exams.find(exam => exam.id === paper.examId)?.slug;
-          edit({ setSlug: e.target.value, ...(prefix && (!paper.slug || paper.slug === prefix + '-' + paper.setSlug)
-            ? { slug: prefix + '-' + e.target.value } : {}) });
-        }} /></label>
-        <label>{a.slug}<input className={field} readOnly={doc.existing} value={paper.slug} onChange={e => edit({ slug: e.target.value })} /></label>
-        <label>{c.language}<select className={field} value={paper.language ?? ''} onChange={e => {
-          const value = e.target.value;
-          edit({ language: value === 'hi' || value === 'en' ? value : null });
-        }}><option value="">{c.both}</option><option value="en">{bank.en}</option><option value="hi">{bank.hi}</option></select></label>
-        <label>{c.sourceLabel}<input className={field} value={paper.sourceLabel} onChange={e => edit({ sourceLabel: e.target.value })} /></label>
-        <label>{a.defaultDurationSec}<input className={field} type="number" min="1" value={paper.durationSec || ''}
-          onChange={e => edit({ durationSec: Number(e.target.value) })} /></label>
+        <FormField label={a.examId} required error={fieldErrors.examId} alert={firstErrorField === 'examId'}>
+          {(controlProps) => <select {...controlProps} className={field} disabled={doc.existing} value={paper.examId}
+            onChange={e => void chooseExam(e.target.value)}><option value="" disabled>{c.choose}</option>
+            {exams.map(exam => <option key={exam.id} value={exam.id}>{name(exam)}</option>)}</select>}
+        </FormField>
+        <FormField label={c.type} error={fieldErrors.paperKind} alert={firstErrorField === 'paperKind'}>
+          {(controlProps) => <select {...controlProps} className={field} disabled={doc.existing} value={paper.paperKind}
+            onChange={e => edit({ paperKind: paperKinds.find(k => k === e.target.value) ?? 'full' })}>
+            {paperKinds.map(k => <option key={k} value={k}>{c.types[k]}</option>)}</select>}
+        </FormField>
+        <FormField label={c.nameEn} required error={fieldErrors.titleEn} alert={firstErrorField === 'titleEn'}>
+          {(controlProps) => <input {...controlProps} className={field} value={paper.titleEn} onChange={e => edit({ titleEn: e.target.value })} />}
+        </FormField>
+        <FormField label={c.nameHi} required error={fieldErrors.titleHi} alert={firstErrorField === 'titleHi'}>
+          {(controlProps) => <input {...controlProps} className={field} value={paper.titleHi} onChange={e => edit({ titleHi: e.target.value })} />}
+        </FormField>
+        <FormField label={c.set} required error={fieldErrors.setSlug} alert={firstErrorField === 'setSlug'}>
+          {(controlProps) => <input {...controlProps} className={field} readOnly={doc.existing} value={paper.setSlug} onChange={e => {
+            const prefix = exams.find(exam => exam.id === paper.examId)?.slug;
+            edit({ setSlug: e.target.value, ...(prefix && (!paper.slug || paper.slug === prefix + '-' + paper.setSlug)
+              ? { slug: prefix + '-' + e.target.value } : {}) });
+          }} />}
+        </FormField>
+        <FormField label={a.slug} required error={fieldErrors.slug} alert={firstErrorField === 'slug'}>
+          {(controlProps) => <input {...controlProps} className={field} readOnly={doc.existing} value={paper.slug} onChange={e => edit({ slug: e.target.value })} />}
+        </FormField>
+        <FormField label={c.language} error={fieldErrors.language} alert={firstErrorField === 'language'}>
+          {(controlProps) => <select {...controlProps} className={field} value={paper.language ?? ''} onChange={e => {
+            const value = e.target.value;
+            edit({ language: value === 'hi' || value === 'en' ? value : null });
+          }}><option value="">{c.both}</option><option value="en">{bank.en}</option><option value="hi">{bank.hi}</option></select>}
+        </FormField>
+        <FormField label={c.sourceLabel} required={paper.paperKind.startsWith('pyq')} error={fieldErrors.sourceLabel} alert={firstErrorField === 'sourceLabel'}>
+          {(controlProps) => <input {...controlProps} className={field} value={paper.sourceLabel} onChange={e => edit({ sourceLabel: e.target.value })} />}
+        </FormField>
+        <FormField label={a.defaultDurationSec} required error={fieldErrors.durationSec} alert={firstErrorField === 'durationSec'}>
+          {(controlProps) => <input {...controlProps} className={field} type="number" min="1" value={paper.durationSec || ''}
+            onChange={e => edit({ durationSec: Number(e.target.value) })} />}
+        </FormField>
         <div className="grid grid-cols-2 gap-2">
-          {(['marksCorrect', 'marksWrong'] as const).map(key => <label key={key}>{key === 'marksCorrect' ? a.defaultMarksCorrect : a.defaultMarksWrong}
-            <input type="number" min="0" step="any" className={field} value={paper[key]} onChange={e => edit({ [key]: e.target.value })} /></label>)}
+          {(['marksCorrect', 'marksWrong'] as const).map(key => (
+            <FormField key={key} label={key === 'marksCorrect' ? a.defaultMarksCorrect : a.defaultMarksWrong} required error={fieldErrors[key]} alert={firstErrorField === key}>
+              {(controlProps) => <input {...controlProps} type="number" min="0" step="any" className={field} value={paper[key]} onChange={e => edit({ [key]: e.target.value })} />}
+            </FormField>
+          ))}
         </div>
       </fieldset>
       {!!paper.examId && !paper.sections.length && <p>{c.setup}</p>}
@@ -239,12 +309,13 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
           {paper.sections.map((group, index) => {
             const section = sections.find(row => row.id === group.sectionId);
             const target = shift?.counts.get(group.sectionId) ?? section?.questionCount;
+            const sectionLabel = section ? `${section.code} · ${name(section)}` : c.missing;
             return <div key={group.sectionId} className="flex items-center gap-1">
               <button className={btn + ' min-w-0 flex-1 truncate text-left aria-pressed:bg-blue-50 aria-pressed:text-blue-800'}
                 aria-pressed={active === group.sectionId} onClick={() => { setActive(group.sectionId); setFilter(initialFilter); }}>
-                {section ? section.code + ' · ' + name(section) : c.missing} ({target === 0 ? c.absent : group.ids.length + '/' + target})
+                {sectionLabel} ({target === 0 ? c.absent : group.ids.length + '/' + target})
               </button>
-              {workspace.editable && arrows(index, paper.sections.length, to => edit({ sections: move(paper.sections, index, to) }))}
+              {workspace.editable && arrows(index, paper.sections.length, to => edit({ sections: move(paper.sections, index, to) }), sectionLabel)}
             </div>;
           })}
         </div>
@@ -284,12 +355,13 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
             {!current.ids.length && <p className="p-4 text-sm text-slate-600">{c.empty}</p>}
             {current.ids.map((id, index) => {
               const item = selected.get(id);
+              const questionLabel = item?.externalId ?? `${index + 1} · ${c.missing}`;
               return <div key={id} className="space-y-2 p-3 text-sm [overflow-wrap:anywhere]">
                 <strong className="block text-xs">{index + 1} · {item?.externalId ?? c.missing}</strong>
                 {item && caption(item, lang)}
                 {workspace.editable && <div className="flex gap-1">
-                  {arrows(index, current.ids.length, to => changeIds(move(current.ids, index, to)))}
-                  <button className={btn} aria-label={c.remove} disabled={locked} onClick={() =>
+                  {arrows(index, current.ids.length, to => changeIds(move(current.ids, index, to)), questionLabel)}
+                  <button className={btn} aria-label={removeItemLabel(questionLabel, lang)} disabled={locked} onClick={() =>
                     changeIds(current.ids.filter(value => value !== id), doc.items.filter(row => row.id !== id))}><X size={15} /></button>
                 </div>}
               </div>;
@@ -302,9 +374,22 @@ export function PaperBuilder({ workspace, lang }: { workspace: CatalogWorkspace;
         {stats.issues.length ? stats.issues.map(issue => <p className="text-amber-900" key={issue}>
           {issue === 'language' ? c.translation : issue === 'marks' ? c.score : c[issue]}</p>) : <p className="text-emerald-800">{c.ready}</p>}
       </div>}
-      {doc.allowed.includes('return') && <label className="block text-sm font-semibold">{review.reason}
-        <textarea className={field} value={reason} maxLength={500} onChange={e => setReason(e.target.value)} />
-      </label>}
+      {doc.allowed.includes('return') && (
+        <FormField label={review.reason} required error={fieldErrors.reason} alert={firstErrorField === 'reason'} labelClassName="text-sm font-semibold">
+          {(controlProps) => (
+            <textarea {...controlProps} className={field} value={reason} maxLength={500} onChange={e => {
+              setReason(e.target.value);
+              if (fieldErrors.reason) {
+                setFieldErrors(prev => {
+                  const next = { ...prev };
+                  delete next.reason;
+                  return next;
+                });
+              }
+            }} />
+          )}
+        </FormField>
+      )}
       <div className="flex flex-wrap gap-2">
         {workspace.editable && <button className={primary} disabled={locked || !canSave || !paper.sections.length} onClick={save}>{review.actions.save}</button>}
         {doc.allowed.map(action => <button key={action} className={btn}

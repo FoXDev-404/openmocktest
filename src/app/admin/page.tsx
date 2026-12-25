@@ -1,5 +1,7 @@
+import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { ROUTES } from '@/config/routes';
+import { routeTitleCopy } from '@/lib/i18n';
 import { requireUser } from '@/server/auth';
 import { loadStaffPage } from '@/server/staff';
 import { readFaqHistory } from '@/server/faq-review';
@@ -7,7 +9,10 @@ import { allowedFaqActions } from '@/lib/faq-review';
 import { AdminPanel } from './AdminPanel';
 import { readCatalogAdmin } from '@/server/catalog-admin';
 
-export const metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: routeTitleCopy.en.admin,
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminPage() {
   const auth = await requireUser();

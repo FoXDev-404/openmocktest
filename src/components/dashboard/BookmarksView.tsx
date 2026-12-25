@@ -14,6 +14,7 @@ import {
   plainPreview,
   type ClientBookmark,
 } from '@/lib/bookmark-table';
+import { formatQuestionTarget, viewQuestionLabel } from '@/lib/a11y-labels';
 import { dashboardCopy } from '@/lib/i18n';
 import type { Lang } from '@/types/domain';
 import { BookmarkDialog } from './BookmarkDialog';
@@ -317,6 +318,10 @@ export function BookmarksView({
                           <td className="px-3 py-3">
                             <button
                               type="button"
+                              aria-label={viewQuestionLabel(
+                                formatQuestionTarget(row.paper?.qNo, preview, lang),
+                                lang,
+                              )}
                               onClick={() => setDialogItem(row)}
                               className={viewButton}
                             >
@@ -357,6 +362,10 @@ export function BookmarksView({
                       </div>
                       <button
                         type="button"
+                        aria-label={viewQuestionLabel(
+                          formatQuestionTarget(row.paper?.qNo, preview, lang),
+                          lang,
+                        )}
                         onClick={() => setDialogItem(row)}
                         className={viewButton}
                       >

@@ -3,9 +3,11 @@
 import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
+import { FormField } from '@/components/FormField';
 import { API_ROUTES } from '@/config/routes';
-import { contactReportCopy as copy } from '@/lib/i18n';
+import { contactReportCopy as copy, formErrorCopy } from '@/lib/i18n';
 import { EXAM_HUBS } from '@/config/exams';
+import type { Lang } from '@/types/domain';
 
 import {
   buildQuestionReport, issueTypes as ISSUE_TYPES, reportContext, supportEmail as SUPPORT_EMAIL,
@@ -72,7 +74,14 @@ function ReportQuery({ onQuery }: { onQuery: (query: string) => void }) {
   return null;
 }
 
-function ReportFields({ context }: { context: ReturnType<typeof reportContext> }) {
+function ReportFields({
+  context,
+  uiLang = 'en',
+}: {
+  context: ReturnType<typeof reportContext>;
+  uiLang?: Lang;
+}) {
+  const errCopy = formErrorCopy[uiLang];
   const [exam, setExam] = useState(context.exam);
   const [paper, setPaper] = useState(context.paper);
   const [questionNo, setQuestionNo] = useState(context.questionNo);
@@ -99,6 +108,16 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
     showValidation &&
     (exam !== 'other' ? !validQuestionNo : trimmedQuestionNo.length > 0 && !validQuestionNo);
   const detailsInvalid = showValidation && exam === 'other' && !details.trim();
+  const paperError = paperInvalid ? errCopy.reportPaper : undefined;
+  const questionNoError = questionNoInvalid ? errCopy.reportQuestionNo : undefined;
+  const detailsError = detailsInvalid ? errCopy.reportDetails : undefined;
+  const firstErrorField = paperError
+    ? 'paper'
+    : questionNoError
+      ? 'questionNo'
+      : detailsError
+        ? 'details'
+        : null;
   const fieldClass = (invalid: boolean) =>
     `w-full rounded-xl border px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none ${
       invalid
@@ -290,6 +309,7 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
         className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
       >
         <fieldset disabled={sending} className="min-w-0 space-y-4">
+          <legend className="sr-only">{errCopy.reportLegend}</legend>
           <div>
             <h2 className="font-display text-lg font-bold text-slate-900">
               Report a Question or Answer-Key Error
@@ -300,94 +320,136 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>Exam</span>
-              <select
-                value={exam}
-                onChange={(e) => setExam(e.target.value)}
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-              >
-                {EXAM_HUBS.map((hub) => (
-                  <option key={hub.id} value={hub.id}>
-                    {hub.name}
-                  </option>
-                ))}
-                <option value="daily-quiz">Daily Quiz</option>
-                <option value="other">Other / Site Issue</option>
-              </select>
-            </label>
+            <FormField
+              label="Exam"
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <select
+                  {...controlProps}
+                  value={exam}
+                  onChange={(e) => setExam(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                >
+                  {EXAM_HUBS.map((hub) => (
+                    <option key={hub.id} value={hub.id}>
+                      {hub.name}
+                    </option>
+                  ))}
+                  <option value="daily-quiz">Daily Quiz</option>
+                  <option value="other">Other / Site Issue</option>
+                </select>
+              )}
+            </FormField>
 
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>Paper / Shift Slug or Title</span>
-              <input
-                type="text"
-                maxLength={250}
-                required={exam !== 'other'}
-                aria-invalid={paperInvalid || undefined}
-                value={paper}
-                onChange={(e) => setPaper(e.target.value)}
-                placeholder="e.g. 16 Mar 2026 Shift 1"
-                className={fieldClass(paperInvalid)}
-              />
-            </label>
+            <FormField
+              label="Paper / Shift Slug or Title"
+              required={exam !== 'other'}
+              error={paperError}
+              alert={firstErrorField === 'paper'}
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <input
+                  {...controlProps}
+                  type="text"
+                  maxLength={250}
+                  required={exam !== 'other'}
+                  value={paper}
+                  onChange={(e) => setPaper(e.target.value)}
+                  placeholder="e.g. 16 Mar 2026 Shift 1"
+                  className={fieldClass(paperInvalid)}
+                />
+              )}
+            </FormField>
 
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>Question Number</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={4}
-                required={exam !== 'other'}
-                aria-invalid={questionNoInvalid || undefined}
-                value={questionNo}
-                onChange={(e) => setQuestionNo(e.target.value)}
-                placeholder="e.g. 14"
-                className={fieldClass(questionNoInvalid)}
-              />
-            </label>
+            <FormField
+              label="Question Number"
+              required={exam !== 'other'}
+              error={questionNoError}
+              alert={firstErrorField === 'questionNo'}
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <input
+                  {...controlProps}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={4}
+                  required={exam !== 'other'}
+                  value={questionNo}
+                  onChange={(e) => setQuestionNo(e.target.value)}
+                  placeholder="e.g. 14"
+                  className={fieldClass(questionNoInvalid)}
+                />
+              )}
+            </FormField>
 
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>Paper Language</span>
-              <select
-                value={lang}
-                onChange={(e) => setLang(e.target.value)}
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-              >
-                <option value="en">English</option>
-                <option value="hi">Hindi (हिंदी)</option>
-              </select>
-            </label>
+            <FormField
+              label="Paper Language"
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <select
+                  {...controlProps}
+                  value={lang}
+                  onChange={(e) => setLang(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                >
+                  <option value="en">English</option>
+                  <option value="hi">Hindi (हिंदी)</option>
+                </select>
+              )}
+            </FormField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>Issue Type</span>
-              <select
-                value={issueType}
-                onChange={(e) => setIssueType(e.target.value)}
-                className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
-              >
-                {ISSUE_TYPES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <FormField
+              label="Issue Type"
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <select
+                  {...controlProps}
+                  value={issueType}
+                  onChange={(e) => setIssueType(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--site-control-border)] bg-slate-50 px-3 py-2.5 max-sm:min-h-[44px] text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
+                >
+                  {ISSUE_TYPES.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </FormField>
 
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
-              <span>What looks wrong / Expected correction</span>
-              <textarea
-                rows={2}
-                required={exam === 'other'}
-                aria-invalid={detailsInvalid || undefined}
-                maxLength={500}
-                value={details}
-                onChange={(e) => setDetails(e.target.value)}
-                placeholder="Share why the current option or translation seems wrong..."
-                className={textareaClass(detailsInvalid)}
-              />
-            </label>
+            <FormField
+              label="What looks wrong / Expected correction"
+              required={exam === 'other'}
+              error={detailsError}
+              alert={firstErrorField === 'details'}
+              className="space-y-1"
+              labelClassName="text-xs font-semibold text-slate-700"
+            >
+              {(controlProps) => (
+                <textarea
+                  {...controlProps}
+                  rows={2}
+                  required={exam === 'other'}
+                  maxLength={500}
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  placeholder="Share why the current option or translation seems wrong..."
+                  className={textareaClass(detailsInvalid)}
+                />
+              )}
+            </FormField>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -435,14 +497,14 @@ function ReportFields({ context }: { context: ReturnType<typeof reportContext> }
   );
 }
 
-export function ContactReportForm() {
+export function ContactReportForm({ lang = 'en' }: { lang?: Lang } = {}) {
   const [query, setQuery] = useState('');
   return (
     <>
       <Suspense fallback={null}>
         <ReportQuery onQuery={setQuery} />
       </Suspense>
-      <ReportFields key={query} context={reportContext(new URLSearchParams(query))} />
+      <ReportFields key={query} context={reportContext(new URLSearchParams(query))} uiLang={lang} />
     </>
   );
 }
