@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useRovingTabs } from '@/components/a11y';
 import { pyqCopy as labels } from '@/lib/pyq-copy';
 import { readPaperProgress, unattempted, type PaperProgress } from '@/lib/pyq-progress';
 import { resultPath, testPath } from '@/config/routes';
@@ -149,8 +150,6 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
   const [order, setOrder] = useState('newest');
   const [progress, setProgress] = useState(new Map<string, PaperProgress>());
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const levelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   const isNtpc = useMemo(
@@ -373,26 +372,34 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
   }, [isGroupedShiftMode, nonShiftTests, tests, filter, query]);
 
   const showShiftCards = isGroupedShiftMode && (nonShiftTests.length === 0 || filter === 'pyq' || filter === 'all');
+  const showLegacyTabs = !isGroupedShiftMode || nonShiftTests.length > 0;
+  const showLevelTabs = showShiftCards && levelTabs.length > 1;
   const visibleShifts = filteredShiftGroups.slice(0, visibleCount);
   const hasMoreShifts = filteredShiftGroups.length > visibleCount;
 
-  function handleTabKeyDown(
-    event: ReactKeyboardEvent<HTMLButtonElement>,
-    index: number,
-    total: number,
-    refs: React.MutableRefObject<(HTMLButtonElement | null)[]>,
-    onSelect: (idx: number) => void,
-  ) {
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % total;
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = total - 1;
-    if (nextIndex === null) return;
-    event.preventDefault();
-    onSelect(nextIndex);
-    refs.current[nextIndex]?.focus();
-  }
+  const legacyTabValues = useMemo(() => legacyFilterTabs.map((item) => item.key), [legacyFilterTabs]);
+  const levelTabValues = useMemo(() => levelTabs.map((item) => item.key), [levelTabs]);
+
+  const legacyTabs = useRovingTabs({
+    values: legacyTabValues,
+    activeValue: filter,
+    onChange: setFilter,
+    idPrefix: 'hub-category',
+    panelId: showLevelTabs ? undefined : 'tests-grid',
+  });
+
+  const levelRovingTabs = useRovingTabs({
+    values: levelTabValues,
+    activeValue: level,
+    onChange: (nextLevel) => {
+      setLevel(nextLevel);
+      setYear('all');
+      setDateFilter('all');
+      setVisibleCount(PAGE_SIZE);
+    },
+    idPrefix: 'hub-level',
+    panelId: 'tests-grid',
+  });
 
   const sectionHeading = !isNtpc
     ? `${examName ?? 'Exam'} Shift-Wise Previous Year Papers`
@@ -445,26 +452,16 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
         </div>
       </div>
 
-      {(!isGroupedShiftMode || nonShiftTests.length > 0) && (
-        <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Test categories">
+      {showLegacyTabs && (
+        <div
+          className="mt-5 flex flex-wrap gap-2"
+          {...legacyTabs.getTabListProps('Test categories')}
+        >
           {legacyFilterTabs.map((item, idx) => (
             <button
               key={item.key}
-              ref={(el) => {
-                tabRefs.current[idx] = el;
-              }}
-              type="button"
-              role="tab"
+              {...legacyTabs.getTabProps(item.key, idx)}
               data-filter={item.key}
-              onClick={() => setFilter(item.key)}
-              onKeyDown={(event) =>
-                handleTabKeyDown(event, idx, legacyFilterTabs.length, tabRefs, (nextIdx) => {
-                  const target = legacyFilterTabs[nextIdx];
-                  if (target) setFilter(target.key);
-                })
-              }
-              aria-selected={filter === item.key}
-              tabIndex={filter === item.key ? 0 : -1}
               className={
                 filter === item.key
                   ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
@@ -477,38 +474,21 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
         </div>
       )}
 
+      <div {...(showLegacyTabs && showLevelTabs ? legacyTabs.getTabPanelProps() : {})}>
       {showShiftCards && (
         <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {levelTabs.length > 1 && (
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label={isNtpc ? 'RRB NTPC exam level' : `${examName ?? 'Exam'} paper level`}>
+          {showLevelTabs && (
+            <div
+              className="flex flex-wrap gap-2"
+              {...levelRovingTabs.getTabListProps(
+                isNtpc ? 'RRB NTPC exam level' : `${examName ?? 'Exam'} paper level`,
+              )}
+            >
               {levelTabs.map((item, idx) => (
                 <button
                   key={item.key}
-                  ref={(el) => {
-                    levelRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="tab"
+                  {...levelRovingTabs.getTabProps(item.key, idx)}
                   data-level-filter={item.key}
-                  onClick={() => {
-                    setLevel(item.key);
-                    setYear('all');
-                    setDateFilter('all');
-                    setVisibleCount(PAGE_SIZE);
-                  }}
-                  onKeyDown={(event) =>
-                    handleTabKeyDown(event, idx, levelTabs.length, levelRefs, (nextIdx) => {
-                      const target = levelTabs[nextIdx];
-                      if (target) {
-                        setLevel(target.key);
-                        setYear('all');
-                        setDateFilter('all');
-                        setVisibleCount(PAGE_SIZE);
-                      }
-                    })
-                  }
-                  aria-selected={level === item.key}
-                  tabIndex={level === item.key ? 0 : -1}
                   className={
                     level === item.key
                       ? 'tfilter-btn rounded-xl bg-navy-800 px-4 py-2 max-sm:min-h-[44px] text-xs font-bold text-white'
@@ -594,7 +574,14 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
         </div>
       )}
 
-      <div id="tests-grid" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        {...(showLevelTabs
+          ? levelRovingTabs.getTabPanelProps()
+          : showLegacyTabs
+            ? legacyTabs.getTabPanelProps()
+            : { id: 'tests-grid' })}
+        className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {!isGroupedShiftMode &&
           legacyShown.map((test) => <TestCard test={test} key={test.slug} />)}
 
@@ -693,6 +680,7 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
           </button>
         </div>
       )}
+      </div>
     </section>
   );
 }

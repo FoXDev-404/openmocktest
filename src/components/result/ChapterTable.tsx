@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
 import { chapterPyqPath, resolvePublicExamHubSlug } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
 import { accessibilityCopy, t } from '@/lib/i18n';
@@ -143,12 +144,19 @@ export function ChapterTable({
       test.slug + '-chapters.csv',
     );
   }
+  const sectionCodes = ['ALL', ...new Set(result.chapters.map((row) => row.sectionCode))];
   return (
     <section
       id="chapterwise-section"
       className="site-card overflow-hidden"
       aria-labelledby="chapter-table-heading"
     >
+      <Tabs
+        values={sectionCodes}
+        activeValue={section}
+        onChange={setSection}
+        idPrefix="chapter-section"
+      >
       <div className="p-5 sm:p-6 border-b border-slate-200">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -211,34 +219,16 @@ export function ChapterTable({
         </div>
 
         <div className="no-print mt-5 space-y-3">
-          <div
+          <TabList
             className="flex flex-wrap items-center gap-1.5"
-            role="tablist"
             aria-label="Filter by Section"
-            onKeyDown={(event) => {
-              const codes = ['ALL', ...new Set(result.chapters.map((row) => row.sectionCode))];
-              const cur = codes.indexOf(section);
-              let next = -1;
-              if (event.key === 'ArrowRight') next = (cur + 1) % codes.length;
-              else if (event.key === 'ArrowLeft') next = (cur - 1 + codes.length) % codes.length;
-              else if (event.key === 'Home') next = 0;
-              else if (event.key === 'End') next = codes.length - 1;
-              if (next < 0) return;
-              event.preventDefault();
-              setSection(codes[next]!);
-              const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-              tabs[next]?.focus();
-            }}
           >
-            {['ALL', ...new Set(result.chapters.map((row) => row.sectionCode))].map((code) => (
-              <button
+            {sectionCodes.map((code, idx) => (
+              <Tab
                 key={code}
-                type="button"
-                role="tab"
+                value={code}
+                index={idx}
                 data-sec={code}
-                aria-selected={section === code}
-                tabIndex={section === code ? 0 : -1}
-                onClick={() => setSection(code)}
                 className={`sec-tab px-3 py-1.5 rounded-xl text-xs border transition-all ${section === code ? 'font-bold bg-[var(--site-navy)] text-white border-[var(--site-navy)]' : 'font-semibold bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}`}
               >
                 <span
@@ -247,9 +237,9 @@ export function ChapterTable({
                 >
                   {sectionLabel(code)}
                 </span>
-              </button>
+              </Tab>
             ))}
-          </div>
+          </TabList>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -339,7 +329,7 @@ export function ChapterTable({
         </div>
       </div>
 
-      <div className="overflow-x-auto table-scroll">
+      <TabPanel className="overflow-x-auto table-scroll">
         <table id="chapterwise-result-table" className="site-table w-full text-left border-collapse min-w-[1040px]">
           <thead>
             <tr className="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600 select-none">
@@ -509,7 +499,8 @@ export function ChapterTable({
             )}
           </tfoot>
         </table>
-      </div>
+      </TabPanel>
+      </Tabs>
 
       <div className="no-print px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span id="table-row-count-note">

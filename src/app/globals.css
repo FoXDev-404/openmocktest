@@ -133,6 +133,10 @@ h1, h2, h3, h4, .font-display {
   transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.faq-content[hidden] {
+  display: none;
+}
+
 .faq-item[data-open="true"] .faq-content {
   grid-template-rows: 1fr;
 }
