@@ -167,6 +167,35 @@ html[data-theme="dark"] .grad-page {
   border: 1px solid var(--site-subtle-border);
   border-radius: 0.75rem;
   box-shadow: var(--site-shadow);
+  overflow: hidden;
+}
+
+.grad-sticky-bar::before,
+.grad-sticky-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.25rem;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.grad-sticky-bar::before {
+  left: 0;
+  background: linear-gradient(to right, var(--site-surface) 20%, transparent);
+}
+
+.grad-sticky-bar::after {
+  right: 0;
+  background: linear-gradient(to left, var(--site-surface) 20%, transparent);
+}
+
+.grad-sticky-bar[data-scroll-left="true"]::before,
+.grad-sticky-bar[data-scroll-right="true"]::after {
+  opacity: 1;
 }
 
 .grad-sticky-scroll {
@@ -175,7 +204,7 @@ html[data-theme="dark"] .grad-page {
   gap: 0.25rem;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0.375rem 0.5rem;
+  padding: 0.375rem 1.75rem 0.375rem 0.5rem;
 }
 
 .grad-sticky-scroll::-webkit-scrollbar {

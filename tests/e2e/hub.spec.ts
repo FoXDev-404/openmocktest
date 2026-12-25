@@ -106,3 +106,67 @@ test('public links, robots and unknown slugs', async ({ request }) => {
   expect(homeHtml).toContain('href="/favicon.ico"');
   expect(homeHtml).toContain('href="/apple-touch-icon.png"');
 });
+
+test('/mock-tests/ renders clean single-line cards with non-zero badges', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/mock-tests/');
+
+  const cards = page.locator('#exams section a');
+  const cardCount = await cards.count();
+  expect(cardCount).toBeGreaterThan(0);
+
+  const mainText = await page.locator('#exams').innerText();
+  expect(mainText).not.toContain('0 Drills');
+  expect(mainText).not.toContain('0 Shifts');
+
+  const ugCard = page.locator('#exams a', { hasText: 'RRB NTPC Undergraduate' }).first();
+  await expect(ugCard).toBeVisible();
+  const alignment = await ugCard.evaluate((anchor) => {
+    const titleEl = anchor.querySelector('span.truncate');
+    const arrowEl = anchor.querySelector('span[aria-hidden="true"]');
+    if (!titleEl || !arrowEl) return null;
+    const titleRect = titleEl.getBoundingClientRect();
+    const arrowRect = arrowEl.getBoundingClientRect();
+    return {
+      titleTop: Math.round(titleRect.top),
+      arrowTop: Math.round(arrowRect.top),
+      titleHeight: Math.round(titleRect.height),
+      arrowHeight: Math.round(arrowRect.height),
+    };
+  });
+  expect(alignment).not.toBeNull();
+  expect(Math.abs((alignment?.titleTop ?? 0) - (alignment?.arrowTop ?? 0))).toBeLessThanOrEqual(4);
+  expect(alignment?.titleHeight ?? 999).toBeLessThanOrEqual(28);
+});
+
+test('mobile 390px hub sticky tabs display overflow edge fades accurately', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/rrb-ntpc-graduate/');
+
+  const stickyBar = page.locator('nav.grad-sticky-bar');
+  const scroller = stickyBar.locator('.grad-sticky-scroll');
+
+  await expect(stickyBar).toHaveAttribute('data-scroll-left', 'false');
+  await expect(stickyBar).toHaveAttribute('data-scroll-right', 'true');
+
+  // Scroll partway right -> both edge fades should be active
+  await scroller.evaluate((el) => {
+    el.scrollLeft = 80;
+    el.dispatchEvent(new Event('scroll'));
+  });
+  await expect(stickyBar).toHaveAttribute('data-scroll-left', 'true');
+  await expect(stickyBar).toHaveAttribute('data-scroll-right', 'true');
+
+  // Scroll to the far right end -> only left fade should remain
+  await scroller.evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+    el.dispatchEvent(new Event('scroll'));
+  });
+  await expect(stickyBar).toHaveAttribute('data-scroll-left', 'true');
+  await expect(stickyBar).toHaveAttribute('data-scroll-right', 'false');
+
+  // Desktop width without overflow -> neither fade should be active
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(stickyBar).toHaveAttribute('data-scroll-left', 'false');
+  await expect(stickyBar).toHaveAttribute('data-scroll-right', 'false');
+});
