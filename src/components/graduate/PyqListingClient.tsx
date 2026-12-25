@@ -12,6 +12,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { LangToggle } from '@/components/LangToggle';
 import { formatCopy } from '@/components/dashboard/format';
 import {
   ntpcTrackHubPath,
@@ -376,34 +377,20 @@ function PyqTableRow({ item, pageLang }: { item: GraduateShiftItem; pageLang: La
             </span>
           ) : null}
 
-          <div
-            className="grad-lang-seg"
-            role="group"
-            aria-label={
+          <LangToggle
+            mode="segmented"
+            lang={selectedLang}
+            onChange={setSelectedLang}
+            ariaLabel={
               pageLang === 'hi'
                 ? `${title} परीक्षा भाषा चुनें`
                 : `Select exam language for ${title}`
             }
-          >
-            <button
-              type="button"
-              className="grad-lang-opt"
-              aria-pressed={selectedLang === 'en'}
-              disabled={!langs.en}
-              onClick={() => setSelectedLang('en')}
-            >
-              {c.langEn}
-            </button>
-            <button
-              type="button"
-              className="grad-lang-opt"
-              aria-pressed={selectedLang === 'hi'}
-              disabled={!langs.hi}
-              onClick={() => setSelectedLang('hi')}
-            >
-              {c.langHi}
-            </button>
-          </div>
+            enLabel={c.langEn}
+            hiLabel={c.langHi}
+            enDisabled={!langs.en}
+            hiDisabled={!langs.hi}
+          />
 
           <Link
             href={launchHref}

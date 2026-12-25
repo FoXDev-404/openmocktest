@@ -3,6 +3,8 @@
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { BilingualText } from '@/components/BilingualText';
+import { LangToggle } from '@/components/LangToggle';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
@@ -14,6 +16,7 @@ import {
   type SectionBreakdownRow,
 } from '@/lib/cbt';
 import { cbtCopy, questionSourceCopy, rrbGroupDSubjectCopy, t } from '@/lib/i18n';
+import { hasDevanagari } from '@/lib/lang';
 import { formatTopicTitleEn } from '@/lib/question-prose';
 import type { StoredResultPayload } from '@/store/useCbtStore';
 import type { Lang, PaperPayload, PartDChoice, PublicQuestion } from '@/types/domain';
@@ -69,10 +72,6 @@ function subjectBadgeLabel(subjectKey: SectionBreakdownRow['subjectKey'], lang: 
   if (subjectKey === 'hindi') return 'हिंदी';
   if (subjectKey === 'english') return 'अंग्रेज़ी';
   return subjectKey;
-}
-
-function hasDevanagari(text: string): boolean {
-  return /[\u0900-\u097F]/.test(text);
 }
 
 export function CbtBlueprintLanding({
@@ -477,7 +476,7 @@ export function CbtBlueprintLanding({
                       {hi ? 'माध्यम' : 'Interface'}
                     </div>
                     <div className="mt-0.5 font-display text-base font-extrabold text-white">
-                      {fixedLanguageLabel ?? 'EN / हिंदी'}
+                      <BilingualText text={fixedLanguageLabel ?? 'EN / हिंदी'} />
                     </div>
                   </div>
                 </div>
@@ -598,15 +597,14 @@ export function CbtBlueprintLanding({
                         {fixedLanguageLabel ?? copy.bilingual}
                       </strong>
                     </span>
-                    <button
+                    <LangToggle
+                      mode="toggle"
                       id="hero-lang-toggle"
-                      type="button"
                       disabled={test.language !== null}
-                      onClick={onToggleLang}
+                      onToggle={onToggleLang}
                       className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70"
-                    >
-                      {fixedLanguageLabel ?? (lang === 'en' ? 'Default: EN ⇄ HI' : 'डिफ़ॉल्ट: हिंदी ⇄ अंग्रेज़ी')}
-                    </button>
+                      label={fixedLanguageLabel ?? (lang === 'en' ? 'Default: EN ⇄ HI' : 'डिफ़ॉल्ट: हिंदी ⇄ अंग्रेज़ी')}
+                    />
                   </div>
 
                   {hasPartDVariants && (

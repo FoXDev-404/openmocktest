@@ -5,6 +5,7 @@ import * as nextNavigation from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { BrandLockup } from '@/components/BrandLockup';
 import { CommandPalette, type PaletteItem } from '@/components/CommandPalette';
+import { LangToggle } from '@/components/LangToggle';
 import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { SITE_NAV } from '@/config/exams';
 import { ROUTES } from '@/config/routes';
@@ -156,24 +157,17 @@ export function SiteHeader({
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {onLanguageChange && (
-              <div
-                className="site-header-lang-group hidden sm:inline-flex"
-                role="group"
-                aria-label="Language Switcher"
-              >
-                {(['en', 'hi'] as const).map((language) => (
-                  <button
-                    key={language}
-                    id={`lang-btn-${language}`}
-                    type="button"
-                    aria-pressed={lang === language}
-                    onClick={() => onLanguageChange(language)}
-                    className={`site-header-lang-btn${lang === language ? ' is-active' : ''}`}
-                  >
-                    {language === 'en' ? 'EN' : 'हिंदी'}
-                  </button>
-                ))}
-              </div>
+              <LangToggle
+                mode="segmented"
+                lang={lang}
+                onChange={onLanguageChange}
+                ariaLabel="Language Switcher"
+                enLabel="EN"
+                hiLabel="हिंदी"
+                groupClassName="site-header-lang-group hidden sm:inline-flex"
+                buttonClassName={(_, active) => `site-header-lang-btn${active ? ' is-active' : ''}`}
+                buttonIdPrefix="lang-btn"
+              />
             )}
 
             {/* Desktop Command Palette Search Trigger */}
@@ -321,23 +315,16 @@ export function SiteHeader({
                 <span className="text-xs font-semibold text-slate-300">
                   {lang === 'hi' ? 'भाषा' : 'Language'}
                 </span>
-                <div
-                  className="site-header-lang-group"
-                  role="group"
-                  aria-label="Mobile Language Switcher"
-                >
-                  {(['en', 'hi'] as const).map((language) => (
-                    <button
-                      key={language}
-                      type="button"
-                      aria-pressed={lang === language}
-                      onClick={() => onLanguageChange(language)}
-                      className={`site-header-lang-btn${lang === language ? ' is-active' : ''}`}
-                    >
-                      {language === 'en' ? 'EN' : 'हिंदी'}
-                    </button>
-                  ))}
-                </div>
+                <LangToggle
+                  mode="segmented"
+                  lang={lang}
+                  onChange={onLanguageChange}
+                  ariaLabel="Mobile Language Switcher"
+                  enLabel="EN"
+                  hiLabel="हिंदी"
+                  groupClassName="site-header-lang-group"
+                  buttonClassName={(_, active) => `site-header-lang-btn${active ? ' is-active' : ''}`}
+                />
               </div>
             )}
 

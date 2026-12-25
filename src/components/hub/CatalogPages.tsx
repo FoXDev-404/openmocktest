@@ -1,5 +1,7 @@
+import { Fragment } from 'react';
 import type { Layout, PageSeo } from '@/lib/page-builder';
 import { DataTable } from '@/components/AccessibleTable';
+import { BilingualText } from '@/components/BilingualText';
 import { HubSections } from '@/components/PageSections';
 import { notFound } from 'next/navigation';
 import { EXAM_HUBS } from '@/config/exams';
@@ -204,7 +206,15 @@ export async function ExamPage({ slug, view, layout }: { slug: string; view: Vie
                             </div>
                             <div className="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-blue-700">
                               <span>{chapter.totalQuestions} Qs</span>
-                              <span>{chapter.languages.map((l) => (l === 'hi' ? 'हिंदी' : 'EN')).join(' · ')} →</span>
+                              <span>
+                                {chapter.languages.map((l, idx) => (
+                                  <Fragment key={l}>
+                                    {idx > 0 ? ' · ' : null}
+                                    <BilingualText text={l === 'hi' ? 'हिंदी' : 'EN'} lang={l} />
+                                  </Fragment>
+                                ))}{' '}
+                                →
+                              </span>
                             </div>
                           </a>
                         ))}
@@ -257,9 +267,13 @@ export async function ExamPage({ slug, view, layout }: { slug: string; view: Vie
                   {catalog.sections.map((row) => (
                     <tr key={row.id} className="border-t">
                       <th scope="row" className="py-3">
-                        {row.nameEn}
-                        <br />
-                        {row.nameHi}
+                        <BilingualText
+                          primary={row.nameEn}
+                          secondary={row.nameHi}
+                          primaryLang="en"
+                          secondaryLang="hi"
+                          separator={<br />}
+                        />
                       </th>
                       <td>
                         {row.questionCount} {c.questions}

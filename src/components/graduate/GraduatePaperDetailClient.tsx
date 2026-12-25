@@ -17,6 +17,7 @@ import {
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DataTable } from '@/components/AccessibleTable';
+import { LangToggle } from '@/components/LangToggle';
 import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import {
@@ -355,30 +356,16 @@ export function GraduatePaperDetailClient({
 
             <div className="flex flex-col gap-2.5 sm:items-end flex-none">
               <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-                <div
-                  className="grad-lang-seg"
-                  role="group"
-                  aria-label="Select exam language"
-                >
-                  <button
-                    type="button"
-                    className="grad-lang-opt"
-                    aria-pressed={lang === 'en'}
-                    disabled={!langs.en}
-                    onClick={() => handleLanguageChange('en')}
-                  >
-                    {c.langEn}
-                  </button>
-                  <button
-                    type="button"
-                    className="grad-lang-opt"
-                    aria-pressed={lang === 'hi'}
-                    disabled={!langs.hi}
-                    onClick={() => handleLanguageChange('hi')}
-                  >
-                    {c.langHi}
-                  </button>
-                </div>
+                <LangToggle
+                  mode="segmented"
+                  lang={lang}
+                  onChange={handleLanguageChange}
+                  ariaLabel="Select exam language"
+                  enLabel={c.langEn}
+                  hiLabel={c.langHi}
+                  enDisabled={!langs.en}
+                  hiDisabled={!langs.hi}
+                />
 
                 <Link href={directHref} prefetch={false} className="grad-launch-btn">
                   <span>{progress.status === 'active' ? d.resumeDirect : d.attemptDirect}</span>
