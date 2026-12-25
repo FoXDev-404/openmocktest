@@ -2,6 +2,7 @@
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
 import { API_ROUTES } from '@/config/routes';
 import {
   bookmarkFilterOptions,
@@ -75,6 +76,7 @@ export function BookmarksView({
   const [dialogItem, setDialogItem] = useState<ClientBookmark | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
 
   const pageOptions = useMemo(() => bookmarkFilterOptions(bookmarks, lang), [bookmarks, lang]);
   const filtered = useMemo(
@@ -116,7 +118,13 @@ export function BookmarksView({
   async function removeSelected() {
     const ids = [...selected];
     if (ids.length === 0) return;
-    if (!window.confirm(formatCopy(c.removeSelectedConfirm, { n: ids.length }))) return;
+    const confirmed = await confirm({
+      title: c.removeSelected,
+      message: formatCopy(c.removeSelectedConfirm, { n: ids.length }),
+      confirmLabel: c.removeSelected,
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     setBusy(true);
     setError(null);
     try {
@@ -415,6 +423,7 @@ export function BookmarksView({
               onChanged={() => router.refresh()}
             />
           )}
+          {confirmDialog}
         </>
       )}
     </div>

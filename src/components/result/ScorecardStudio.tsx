@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { INDIAN_STATES, isIndianState } from '@/config/indian-states';
 import { browserClient } from '@/lib/supabase/client';
 import { downloadBlob } from '@/lib/result-analysis';
 import { t } from '@/lib/i18n';
@@ -7,44 +8,6 @@ import { drawScorecard } from './drawScorecard';
 import type { AnalysisProps } from './ChapterTable';
 
 export type StudioActions = { open: () => void; download: () => Promise<void> };
-const states = [
-  'Andhra Pradesh',
-  'Arunachal Pradesh',
-  'Assam',
-  'Bihar',
-  'Chandigarh',
-  'Chhattisgarh',
-  'Delhi',
-  'Goa',
-  'Gujarat',
-  'Haryana',
-  'Himachal Pradesh',
-  'Jharkhand',
-  'Karnataka',
-  'Kerala',
-  'Madhya Pradesh',
-  'Maharashtra',
-  'Manipur',
-  'Meghalaya',
-  'Mizoram',
-  'Nagaland',
-  'Odisha',
-  'Punjab',
-  'Rajasthan',
-  'Sikkim',
-  'Tamil Nadu',
-  'Telangana',
-  'Tripura',
-  'Uttar Pradesh',
-  'Uttarakhand',
-  'West Bengal',
-  'Andaman and Nicobar Islands',
-  'Dadra and Nagar Haveli and Daman and Diu',
-  'Jammu and Kashmir',
-  'Ladakh',
-  'Lakshadweep',
-  'Puducherry',
-];
 export function ScorecardStudio({
   ref,
   authenticated,
@@ -181,8 +144,8 @@ export function ScorecardStudio({
                 className="w-full px-3 py-2 text-sm site-field focus:outline-none focus:ring-2 focus:ring-[var(--site-brand)]"
               >
                 <option value="">-- Select State --</option>
-                {state && !states.includes(state) && <option>{state}</option>}
-                {states.map((s) => (
+                {state && !isIndianState(state) && <option>{state}</option>}
+                {INDIAN_STATES.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>

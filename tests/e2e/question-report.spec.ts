@@ -30,13 +30,13 @@ test('guest report preview detaches stale IDs and works without clipboard access
   await form.getByLabel('What looks wrong').fill('दो विकल्प एक जैसे हैं');
   await expect(preview).toHaveValue(/Duplicate Option\nDetails: दो विकल्प एक जैसे हैं/);
   await form.getByRole('button', { name: 'Copy Report Summary' }).click();
-  await expect(form.getByRole('status')).toContainText('copy it manually');
+  await expect(form.getByRole('alert')).toContainText('copy it manually');
   await form.getByLabel('Question Number').fill('8');
   await expect(preview).not.toHaveValue(new RegExp(id));
   await expect(preview).toHaveValue(/Question #: 8/);
   await form.getByLabel('Question Number').fill('0');
   await form.getByRole('button', { name: 'Copy Report Summary' }).click();
-  await expect(form.getByRole('status')).toContainText('between 1 and 9999');
+  await expect(form.getByRole('alert')).toContainText('between 1 and 9999');
   await expect(preview).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -54,7 +54,7 @@ test('a guest can retry a report without sending stale question IDs', async ({ p
   await form.getByLabel('Question Number').fill('5');
   const send = form.getByRole('button', { name: 'Submit report' });
   await send.click();
-  await expect(form.getByRole('status')).toContainText('Try again');
+  await expect(form.getByRole('alert')).toContainText('Try again');
   await send.click();
   await expect(form.getByRole('status')).toContainText('Report received');
   await expect(send).toBeDisabled();

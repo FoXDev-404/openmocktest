@@ -4,6 +4,9 @@ import { useRouter } from 'next/navigation';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { BellOff, CalendarDays, Monitor, Moon, Sun, Target } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback } from '@/components/FormFeedback';
+import { INDIAN_STATES, isIndianState } from '@/config/indian-states';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { EXAM_HUBS } from '@/config/exams';
 import { profileTabs, studentClasses, type Layout } from '@/lib/page-builder';
@@ -173,6 +176,7 @@ export function ProfileTabPanel({
 }) {
   const c = dashboardCopy[lang];
   const { busy, message, accountMessage, patchProfile, deleteAccount } = useProfileSave();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const name = profile.display_name?.trim() || c.learner;
   const role = profile.role === 'admin' ? c.profileRoleAdmin : c.profileRoleStudent;
 
@@ -264,11 +268,13 @@ export function ProfileTabPanel({
               </select>
             </label>
             <button id="profile-save" disabled={busy} className={`${primaryButton} w-full`}>
-              {c.saveChanges}
+              {busy ? c.savingChanges : c.saveChanges}
             </button>
-            <p className="min-h-[1.25rem] text-sm font-semibold text-slate-700" role="status">
-              {statusText(message, lang)}
-            </p>
+            <FormFeedback
+              tone={message === 'saved' ? 'success' : message === 'error' ? 'error' : undefined}
+              message={statusText(message, lang)}
+              reserveSpace
+            />
           </form>
         </section>
       </div>
@@ -281,16 +287,26 @@ export function ProfileTabPanel({
           type="button"
           disabled={busy}
           className="mt-3 inline-flex min-h-[44px] items-center font-bold text-rose-700 hover:underline disabled:opacity-50"
-          onClick={() => {
-            if (window.confirm(c.confirm)) void deleteAccount();
+          onClick={async () => {
+            const confirmed = await confirm({
+              title: c.deleteAccount,
+              message: c.confirm,
+              confirmLabel: c.deleteAccount,
+              tone: 'danger',
+            });
+            if (confirmed) void deleteAccount();
           }}
         >
           {c.deleteAccount}
         </button>
-        <p className="mt-1 min-h-[1.25rem] text-sm font-semibold text-slate-700" role="status">
-          {statusText(accountMessage, lang)}
-        </p>
+        <FormFeedback
+          tone={accountMessage === 'error' ? 'error' : accountMessage === 'saved' ? 'success' : undefined}
+          message={statusText(accountMessage, lang)}
+          className="mt-1"
+          reserveSpace
+        />
       </section>
+      {confirmDialog}
     </div>
   );
 }
@@ -305,6 +321,8 @@ export function ExamPreferencesPanel({
   const c = dashboardCopy[lang];
   const { busy, message, patchProfile } = useProfileSave();
   const categories = ['UR', 'OBC', 'EWS', 'SC', 'ST'] as const;
+  const savedState = profile.state?.trim() ?? '';
+  const legacyState = savedState && !isIndianState(savedState) ? savedState : null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -353,14 +371,21 @@ export function ExamPreferencesPanel({
         </label>
         <label className="block">
           <span>{c.state}</span>
-          <input
+          <select
             id="pref-state"
             className={field}
             name="state"
-            maxLength={60}
             autoComplete="address-level1"
-            defaultValue={profile.state ?? ''}
-          />
+            defaultValue={savedState}
+          >
+            <option value="">—</option>
+            {legacyState && <option value={legacyState}>{legacyState}</option>}
+            {INDIAN_STATES.map((stateName) => (
+              <option key={stateName} value={stateName}>
+                {stateName}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="block">
           <span>{c.part_d_choice}</span>
@@ -377,11 +402,13 @@ export function ExamPreferencesPanel({
         </label>
         <div className="space-y-2 sm:col-span-2">
           <button id="pref-save" disabled={busy} className={primaryButton}>
-            {c.saveChanges}
+            {busy ? c.savingChanges : c.saveChanges}
           </button>
-          <p className="min-h-[1.25rem] text-sm font-semibold text-slate-700" role="status">
-            {statusText(message, lang)}
-          </p>
+          <FormFeedback
+            tone={message === 'saved' ? 'success' : message === 'error' ? 'error' : undefined}
+            message={statusText(message, lang)}
+            reserveSpace
+          />
         </div>
       </form>
     </section>

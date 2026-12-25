@@ -2,6 +2,8 @@
 
 import { useState, useTransition } from 'react';
 import { Plus, Search } from 'lucide-react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback } from '@/components/FormFeedback';
 import { adminCatalogCopy, faqReviewCopy } from '@/lib/i18n';
 import { catalogEntry, codes, groups, kinds, subjects, type CatalogEntry, type CatalogStatus } from '@/lib/catalog-admin';
 import type { CatalogWorkspace } from '@/server/catalog-admin';
@@ -26,6 +28,7 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState<CatalogStatus>();
   const [busy, start] = useTransition();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const name = (row: CatalogEntry) => lang === 'hi' ? row.nameHi : row.nameEn;
   const exams = workspace.items.flatMap(item => item.live?.kind === 'exam' ? [item.live] : []);
   const examName = (id: string) => exams.find(row => row.id === id);
@@ -47,8 +50,9 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
   const writable = workspace.editable && !busy;
   const locked = !!active?.live;
   const missingExam = kind === 'section' && !exams.length;
-  function choose(id: string, tab = kind) {
-    if (busy || (dirty && !window.confirm(c.discard))) return;
+  async function choose(id: string, tab = kind) {
+    if (busy) return;
+    if (dirty && !(await confirm({ message: c.discard, tone: 'danger' }))) return;
     if (kind !== tab) setQuery('');
     setKind(tab);
     select(id);
@@ -104,7 +108,7 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
     {workspace.build && <p className="mt-2 text-xs font-bold text-blue-700">{c.build} · {review.stages[workspace.build]}</p>}
     <div className="my-4 flex flex-wrap gap-2">
       {kinds.map(tab => <button type="button" key={tab} aria-pressed={tab === kind}
-        className={kind === tab ? primary : secondary} onClick={() => choose('', tab)}>{c[tab]}</button>)}
+        className={kind === tab ? primary : secondary} onClick={() => void choose('', tab)}>{c[tab]}</button>)}
     </div>
     {kind === 'chapter' && <p className="mb-3 text-sm text-slate-600">{c.shared}</p>}
     <div className="grid gap-5 xl:grid-cols-[15rem_minmax(0,1fr)]">
@@ -115,11 +119,11 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
         <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={onlyPending}
           onChange={e => setPending(e.target.checked)} />{c.pending}</label>
         {workspace.editable && <button type="button" className={secondary + ' flex w-full items-center justify-center gap-1'}
-          disabled={busy || missingExam} onClick={() => choose(crypto.randomUUID())}><Plus size={16} />{c.add[kind]}</button>}
+          disabled={busy || missingExam} onClick={() => void choose(crypto.randomUUID())}><Plus size={16} />{c.add[kind]}</button>}
         <div className="mt-2 max-h-56 space-y-1 overflow-auto xl:max-h-96">
           {!filtered.length && <p className="p-3 text-sm text-slate-500">{missingExam ? c.needsExam : c.empty}</p>}
           {filtered.map(item => item.entry && <button type="button" key={item.entry.id} aria-pressed={item.entry.id === selected}
-            onClick={() => choose(item.entry?.id ?? '')} className="block w-full rounded-xl p-3 text-left text-sm hover:bg-slate-50 aria-pressed:bg-blue-50 [overflow-wrap:anywhere]">
+            onClick={() => void choose(item.entry?.id ?? '')} className="block w-full rounded-xl p-3 text-left text-sm hover:bg-slate-50 aria-pressed:bg-blue-50 [overflow-wrap:anywhere]">
             <strong>{name(item.entry)}</strong><span className="block text-xs text-slate-600">{related(item.entry)}</span>
             <span className="text-xs font-semibold text-blue-700">{state(item)}</span>
           </button>)}
@@ -129,12 +133,12 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
         {!row && !creating ? <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-600">{c.choose}</p> :
           <form key={selected + (active?.event?.id ?? '')} className="space-y-4"
             onChange={e => { if (e.target.getAttribute('name') !== 'reason') setDirty(true); }}
-            onSubmit={e => {
+            onSubmit={async e => {
               e.preventDefault();
               const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
               if (!action || busy || (action !== 'save' && dirty)) return;
-              if (action === 'direct' && !window.confirm(review.confirm)) return;
               const form = new FormData(e.currentTarget);
+              if (action === 'direct' && !(await confirm({ message: review.confirm, tone: 'danger' }))) return;
               const base = { action, id: selected, baseline: active?.baseline ?? '', expected: active?.event?.id ?? null };
               let command: unknown = action === 'return' ? { ...base, reason: form.get('reason') } : base;
               if (action === 'save') {
@@ -169,8 +173,13 @@ export function CatalogEditor({ workspace, lang }: { workspace: CatalogWorkspace
             </div>
             {dirty && <p className="text-xs text-slate-600">{review.saveFirst}</p>}
           </form>}
-        <p role="status" className="mt-3 text-sm font-semibold">{status && (status === 'failed' || status === 'forbidden' ? review[status] : c[status])}</p>
+        <FormFeedback
+          tone={status === 'saved' ? 'success' : status ? 'error' : undefined}
+          message={status ? (status === 'failed' || status === 'forbidden' ? review[status] : c[status]) : ''}
+          className="mt-3"
+        />
       </div>
     </div>
+    {confirmDialog}
   </section>;
 }

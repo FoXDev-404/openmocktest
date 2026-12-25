@@ -200,6 +200,19 @@ export const adminCatalogCopy = {
   },
 };
 
+export const confirmDialogCopy = {
+  en: {
+    title: 'Confirm action',
+    confirm: 'Confirm',
+    cancel: 'Cancel',
+  },
+  hi: {
+    title: 'कार्रवाई की पुष्टि करें',
+    confirm: 'पुष्टि करें',
+    cancel: 'रद्द करें',
+  },
+};
+
 export const contactReportCopy = {
   hint: 'Submit here for staff review or prepare an email instead. We store submitted reports, including the details you enter. Leave out personal information.',
   send: 'Submit report', sending: 'Submitting…', received: 'Report received. Thank you for helping us check this question.',
@@ -876,6 +889,7 @@ export const dashboardCopy = {
     emailAddress: 'Email Address',
     emailNote: 'This is your Google sign-in email.',
     saveChanges: 'Save Changes',
+    savingChanges: 'Saving…',
     memberSince: 'Member Since',
     profileRoleStudent: 'Student',
     profileRoleAdmin: 'Admin',
@@ -1079,6 +1093,7 @@ export const dashboardCopy = {
     emailAddress: 'ईमेल पता',
     emailNote: 'यह आपका Google साइन-इन ईमेल है।',
     saveChanges: 'बदलाव सहेजें',
+    savingChanges: 'सहेजा जा रहा है…',
     memberSince: 'सदस्य बने',
     profileRoleStudent: 'विद्यार्थी',
     profileRoleAdmin: 'प्रशासक',

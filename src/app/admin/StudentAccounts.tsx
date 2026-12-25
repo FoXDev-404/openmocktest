@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { FormFeedback } from '@/components/FormFeedback';
 import { studentCopy } from '@/lib/i18n';
 import type { AccountResult } from '@/server/student-accounts';
 import type { Lang } from '@/types/domain';
@@ -89,7 +90,18 @@ export function StudentAccounts({ lang }: { lang: Lang }) {
           <button className={primary} disabled={message === 'stale'}>{c.save}</button>
         </form> : <div><p>{c.name} · {student.name || c.unnamed}</p><p>{c.lang} · {c[student.lang]}</p></div>}
       </>}
-      <p role="status" className="text-sm font-semibold">{pending ? c.pending : message && c[message]}</p>
+      <FormFeedback
+        tone={
+          pending
+            ? 'info'
+            : message === 'saved'
+              ? 'success'
+              : message === 'error' || message === 'stale'
+                ? 'error'
+                : 'info'
+        }
+        message={pending ? c.pending : message ? c[message] : ''}
+      />
       {message === 'stale' && student && <button className={button} onClick={() => run({ mode: 'view', id: student.id })}>{c.reload}</button>}
       {detail && <div className="grid gap-5 border-t pt-4 sm:grid-cols-2">
         <div><h3 className="font-bold">{c.recent}</h3>

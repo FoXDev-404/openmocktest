@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useConfirmDialog } from '@/components/ConfirmDialog';
+import { FormFeedback, type FeedbackTone } from '@/components/FormFeedback';
 import { adminCatalogCopy, faqReviewCopy, pageCopy, typingEditorCopy } from '@/lib/i18n';
 import { typingCharacters } from '@/lib/practice';
 import { passageFields, type PassageCommand, type PassageFields } from '@/lib/typing-editor';
@@ -16,8 +18,9 @@ export function TypingEditor({ lang }: { lang: Lang }) {
   const [workspace, setWorkspace] = useState<Workspace>();
   const [value, setValue] = useState(blank);
   const [reason, setReason] = useState('');
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ tone: FeedbackTone; message: string } | null>(null);
   const [busy, start] = useTransition();
+  const { confirm, dialog: confirmDialog } = useConfirmDialog(lang);
   const latest = workspace?.history[0];
   const initial = latest?.passage ?? workspace?.live ?? blank;
   const dirty = initial.text !== value.text || initial.difficulty !== value.difficulty;
@@ -30,36 +33,39 @@ export function TypingEditor({ lang }: { lang: Lang }) {
     setReason('');
     const item = next?.history[0]?.passage ?? next?.live ?? blank;
     setValue({ text: item.text, difficulty: item.difficulty === 2 || item.difficulty === 3 ? item.difficulty : 1 });
-    if (!next) setMessage(r.forbidden);
+    if (!next) setFeedback({ tone: 'error', message: r.forbidden });
   }
-  function open(language: Lang) {
-    if ((dirty || reason) && !window.confirm(a.discard)) return;
+  async function open(language: Lang) {
+    if ((dirty || reason) && !(await confirm({ message: a.discard, tone: 'danger' }))) return;
     start(async () => {
-      setMessage('');
+      setFeedback(null);
       try { accept(await readPassage(language)); }
-      catch { setMessage(r.failed); }
+      catch { setFeedback({ tone: 'error', message: r.failed }); }
     });
   }
   function submit(action: PassageCommand['action']) {
     if (!workspace) return;
     start(async () => {
-      setMessage('');
+      setFeedback(null);
       try {
         const extra = action === 'save' ? { passage: value } : action === 'return' ? { reason } : {};
         const status = await writePassage({ action, expected: latest?.id ?? null, lang: workspace.lang, ...extra });
         if (status === 'conflict' || status === 'forbidden' || status === 'invalid') {
-          setMessage(status === 'conflict' ? p.conflict : status === 'invalid' ? c.invalid : r.forbidden);
+          setFeedback({
+            tone: 'error',
+            message: status === 'conflict' ? p.conflict : status === 'invalid' ? c.invalid : r.forbidden,
+          });
           return;
         }
-        setMessage(status === 'saved' ? a.saved : c[status]);
+        setFeedback({ tone: 'success', message: status === 'saved' ? a.saved : c[status] });
         accept(await readPassage(workspace.lang));
-      } catch { setMessage(r.failed); }
+      } catch { setFeedback({ tone: 'error', message: r.failed }); }
     });
   }
   return <section id="typing-editor" aria-busy={busy} className="site-card min-w-0 space-y-4 p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-extrabold">{c.title}</h2>
-      <button className={button} disabled={busy} onClick={() => open(workspace?.lang ?? 'en')}>
+      <button className={button} disabled={busy} onClick={() => void open(workspace?.lang ?? 'en')}>
         {workspace ? r.refresh : c.open}
       </button>
     </div>
@@ -67,11 +73,11 @@ export function TypingEditor({ lang }: { lang: Lang }) {
     {workspace && <fieldset disabled={busy} className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
         <label>{c.lang} <select className={button} value={workspace.lang}
-          onChange={event => open(event.target.value === 'hi' ? 'hi' : 'en')}>
+          onChange={event => void open(event.target.value === 'hi' ? 'hi' : 'en')}>
           <option value="en">{c.en}</option><option value="hi">{c.hi}</option>
         </select></label>
         <label>{c.difficulty} <select className={button} disabled={!editable} value={value.difficulty}
-          onChange={event => { setMessage(''); setValue({ ...value, difficulty: event.target.value === '3' ? 3 : event.target.value === '2' ? 2 : 1 }); }}>
+          onChange={event => { setFeedback(null); setValue({ ...value, difficulty: event.target.value === '3' ? 3 : event.target.value === '2' ? 2 : 1 }); }}>
           {c.levels.map((level, i) => <option key={level} value={i + 1}>{level}</option>)}
         </select></label>
         <strong className="rounded-lg bg-slate-100 px-3 py-2">{latest ? r.version + ' ' + latest.sequence + ' · ' +
@@ -81,7 +87,7 @@ export function TypingEditor({ lang }: { lang: Lang }) {
       <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         {editable && <label className="min-w-0 text-sm font-bold">{c.text}
           <textarea lang={workspace.lang} className="site-field mt-2 block w-full p-4 text-base font-normal leading-7" rows={7}
-            maxLength={2000} value={value.text} onChange={event => { setMessage(''); setValue({ ...value, text: event.target.value }); }} />
+            maxLength={2000} value={value.text} onChange={event => { setFeedback(null); setValue({ ...value, text: event.target.value }); }} />
         </label>}
         <div className="min-w-0 text-sm">
           <h3 className="mb-2 font-bold">{r.preview}</h3>
@@ -106,13 +112,14 @@ export function TypingEditor({ lang }: { lang: Lang }) {
         <summary className="cursor-pointer text-sm font-bold">{r.history}</summary>
         {workspace.history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-sm">
           <span>{row.sequence} · {row.action === 'publish' ? a.live : r.states[row.action]} · {new Date(row.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
-          {editable && <button className={button} onClick={() => {
-            if (dirty && !window.confirm(a.discard)) return;
-            setValue(row.passage); setMessage('');
+          {editable && <button className={button} onClick={async () => {
+            if (dirty && !(await confirm({ message: a.discard, tone: 'danger' }))) return;
+            setValue(row.passage); setFeedback(null);
           }}>{p.restore}</button>}
         </div>)}
       </details>}
     </fieldset>}
-    <p role="status" className="text-sm font-bold">{message}</p>
+    <FormFeedback tone={feedback?.tone} message={feedback?.message} className="font-bold" />
+    {confirmDialog}
   </section>;
 }

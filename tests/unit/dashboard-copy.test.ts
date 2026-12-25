@@ -72,6 +72,7 @@ const newKeys = [
   'emailAddress',
   'emailNote',
   'saveChanges',
+  'savingChanges',
   'memberSince',
   'profileRoleStudent',
   'profileRoleAdmin',
