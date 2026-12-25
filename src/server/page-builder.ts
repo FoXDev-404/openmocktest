@@ -7,7 +7,7 @@ import { hasDatabaseConfig } from '@/db';
 import type { DbClient } from '@/db/client';
 import { catalogBuilds, catalogEvents, staffMembers } from '@/db/schema';
 import { pageLayoutKvKey } from '@/lib/cache-keys';
-import { complete, initialLayout, isDynamicPage, layout, pageActions, pageCommand, type Layout, type PageName } from '@/lib/page-builder';
+import { complete, initialLayout, isDynamicPage, layout, pageActions, pageCommand, type Layout, type PageCommand, type PageName } from '@/lib/page-builder';
 import { withDb } from './http';
 import { deletePublicKvKey, readPublicKvJson, writePublicKvJson } from './kv';
 import { verifiedGoogle } from './staff';
@@ -77,34 +77,77 @@ export async function pageWorkspace(actor: string, page: PageName, override?: Db
   }, override);
 }
 
-export async function recordPage(actor: string, input: unknown, override?: DbClient) {
-  const parsed = pageCommand.safeParse(input);
-  if (!parsed.success) return 'invalid' as const;
-  const cmd = parsed.data;
-  const status = await withDb(db => db.transaction(async tx => {
+type RecordPageStatus = 'saved' | 'invalid' | 'forbidden' | 'conflict' | 'mediaMissing';
+
+function hasCustomImages(value: Layout) {
+  return value.blocks.some(block => block.type === 'card' && block.image && block.image.key !== 'site');
+}
+
+function validatePageTransition(
+  role: NonNullable<Awaited<ReturnType<typeof layoutStaff>>>,
+  actor: string,
+  cmd: PageCommand,
+  current: typeof catalogEvents.$inferSelect | undefined,
+) {
+  if ((current?.id ?? null) !== cmd.expected) return { ok: false as const, status: 'conflict' as const };
+  if (!pageActions(role, actor, current).includes(cmd.action)) return { ok: false as const, status: 'forbidden' as const };
+  const value = cmd.action === 'save' ? cmd.layout : current?.content.kind === 'page' ? current.content.layout : null;
+  if (!value || value.page !== cmd.page || (cmd.action !== 'save' && !complete(value))) {
+    return { ok: false as const, status: 'invalid' as const };
+  }
+  return { ok: true as const, value };
+}
+
+async function commitRecordPage(db: DbClient, actor: string, cmd: PageCommand): Promise<RecordPageStatus> {
+  return db.transaction(async tx => {
     const role = await layoutStaff(tx, actor);
-    if (!role) return 'forbidden' as const;
+    if (!role) return 'forbidden';
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('openmocktest:catalog-review'))`);
     const [current] = await tx.select().from(catalogEvents).where(pageFilter(cmd.page))
       .orderBy(desc(catalogEvents.sequence)).limit(1);
-    if ((current?.id ?? null) !== cmd.expected) return 'conflict' as const;
-    if (!pageActions(role, actor, current).includes(cmd.action)) return 'forbidden' as const;
-    const value = cmd.action === 'save' ? cmd.layout : current?.content.kind === 'page' ? current.content.layout : null;
-    if (!value || value.page !== cmd.page || (cmd.action !== 'save' && !complete(value))) return 'invalid' as const;
-    if (cmd.action !== 'return' && value.blocks.some(block => block.type === 'card' && block.image && block.image.key !== 'site')) {
-      const { imagesAvailable } = await import('./page-media');
-      if (!await imagesAvailable(value)) return 'mediaMissing' as const;
-    }
+    const checked = validatePageTransition(role, actor, cmd, current);
+    if (!checked.ok) return checked.status;
     const [saved] = await tx.insert(catalogEvents).values({
       actorId: actor, targetId: current?.targetId ?? randomUUID(), sequence: (current?.sequence ?? 0) + 1,
       authorId: cmd.action === 'save' ? actor : current?.authorId ?? actor,
-      baseline: '', action: cmd.action, content: { kind: 'page', layout: value },
+      baseline: '', action: cmd.action, content: { kind: 'page', layout: checked.value },
       reason: cmd.action === 'return' ? cmd.reason : null,
     }).returning({ id: catalogEvents.id });
     if (!saved) throw new Error('Missing page revision');
     if (cmd.action === 'publish' && !isDynamicPage(cmd.page)) await tx.insert(catalogBuilds).values({ eventId: saved.id });
-    return 'saved' as const;
-  }), override);
+    return 'saved';
+  });
+}
+
+export async function recordPage(actor: string, input: unknown, override?: DbClient): Promise<RecordPageStatus> {
+  const parsed = pageCommand.safeParse(input);
+  if (!parsed.success) return 'invalid';
+  const cmd = parsed.data;
+  let status: RecordPageStatus;
+  if (cmd.action === 'return' || (cmd.action === 'save' && !hasCustomImages(cmd.layout))) {
+    status = await withDb(db => commitRecordPage(db, actor, cmd), override);
+  } else {
+    const preflight = await withDb(async db => {
+      const role = await layoutStaff(db, actor);
+      if (!role) return { kind: 'done' as const, status: 'forbidden' as const };
+      const [current] = await db.select().from(catalogEvents).where(pageFilter(cmd.page))
+        .orderBy(desc(catalogEvents.sequence)).limit(1);
+      const checked = validatePageTransition(role, actor, cmd, current);
+      if (!checked.ok) return { kind: 'done' as const, status: checked.status };
+      if (!hasCustomImages(checked.value)) {
+        return { kind: 'done' as const, status: await commitRecordPage(db, actor, cmd) };
+      }
+      return { kind: 'checkMedia' as const, value: checked.value };
+    }, override);
+    if (preflight.kind === 'done') {
+      status = preflight.status;
+    } else {
+      const { imagesAvailable } = await import('./page-media');
+      status = await imagesAvailable(preflight.value)
+        ? await withDb(db => commitRecordPage(db, actor, cmd), override)
+        : 'mediaMissing';
+    }
+  }
   if (status === 'saved' && cmd.action === 'publish' && !override) {
     await deletePublicKvKey(pageLayoutKvKey(cmd.page));
   }
