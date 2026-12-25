@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { DataTable } from '@/components/AccessibleTable';
 import type { HistoryPagination } from '@/lib/dashboard-cursor';
 import { dashboardCopy } from '@/lib/i18n';
 import type { ClientAttempt } from '@/server/dashboard-pages';
@@ -44,7 +45,11 @@ export function AttemptsTable({ attempts, lang, viewAllHref, title, pagination }
           )}
         </div>
       )}
-      <table className="hidden w-full text-sm md:table">
+      <DataTable
+        caption={title ?? c.recentTests}
+        captionVisuallyHidden
+        className="hidden w-full text-sm md:table"
+      >
         <thead>
           <tr className="border-b border-slate-100 text-left text-xs font-bold uppercase tracking-wide text-slate-600">
             <th scope="col" className="px-5 py-3">
@@ -64,7 +69,7 @@ export function AttemptsTable({ attempts, lang, viewAllHref, title, pagination }
         <tbody className="divide-y divide-slate-100">
           {attempts.map((attempt) => (
             <tr key={attempt.id} className="hover:bg-slate-50">
-              <td className="px-5 py-4">
+              <th scope="row" className="px-5 py-4 text-left font-normal">
                 <Link
                   href={attempt.resultHref}
                   className="font-bold text-slate-900 hover:text-[var(--site-brand)]"
@@ -81,7 +86,7 @@ export function AttemptsTable({ attempts, lang, viewAllHref, title, pagination }
                     {Math.round(attempt.delta * 10) / 10} {c.deltaShort}
                   </p>
                 )}
-              </td>
+              </th>
               <td className="whitespace-nowrap px-5 py-4 text-slate-600">
                 <time dateTime={attempt.submitted_at}>{dateFormat.format(new Date(attempt.submitted_at))}</time>
               </td>
@@ -105,7 +110,7 @@ export function AttemptsTable({ attempts, lang, viewAllHref, title, pagination }
             </tr>
           ))}
         </tbody>
-      </table>
+      </DataTable>
       <ul className="divide-y divide-slate-100 md:hidden">
         {attempts.map((attempt) => (
           <li key={attempt.id} className="px-5 py-4">

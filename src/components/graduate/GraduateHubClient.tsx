@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable } from '@/components/AccessibleTable';
 import { HubSections } from '@/components/PageSections';
 import type { Layout } from '@/lib/page-builder';
 
@@ -528,11 +529,11 @@ export function GraduateHubClient({
             </div>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="grad-table">
+              <DataTable caption={c.aboutTitle} captionVisuallyHidden className="grad-table">
                 <tbody>
                   {c.aboutRows.map(([field, value]) => (
                     <tr key={field}>
-                      <th className="w-[46%] font-semibold text-[var(--study-muted)]">
+                      <th scope="row" className="w-[46%] font-semibold text-[var(--study-muted)]">
                         {field}
                       </th>
                       <td className="font-semibold text-[var(--study-ink)]">
@@ -553,7 +554,7 @@ export function GraduateHubClient({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           </article>
 
@@ -577,12 +578,12 @@ export function GraduateHubClient({
             </div>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="grad-table tabular">
+              <DataTable caption={c.patternTitle} captionVisuallyHidden className="grad-table tabular">
                 <thead>
                   <tr>
-                    <th>{c.patternCols[0]}</th>
-                    <th className="text-right">{c.patternCols[1]}</th>
-                    <th className="text-right">{c.patternCols[2]}</th>
+                    <th scope="col">{c.patternCols[0]}</th>
+                    <th scope="col" className="text-right">{c.patternCols[1]}</th>
+                    <th scope="col" className="text-right">{c.patternCols[2]}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -591,7 +592,16 @@ export function GraduateHubClient({
                       key={subject}
                       className={idx === 3 ? 'font-bold bg-[var(--grad-tint)]' : undefined}
                     >
-                      <td className="text-[var(--study-ink)]">{subject}</td>
+                      <th
+                        scope="row"
+                        className={
+                          idx === 3
+                            ? 'text-[var(--study-ink)] !bg-transparent font-bold'
+                            : 'text-[var(--study-ink)] !bg-transparent !font-normal'
+                        }
+                      >
+                        {subject}
+                      </th>
                       <td className="text-right font-mono font-semibold text-[var(--study-ink)]">
                         {cbt1}
                       </td>
@@ -601,7 +611,7 @@ export function GraduateHubClient({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           </article>
 

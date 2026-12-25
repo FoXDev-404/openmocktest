@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable } from '@/components/AccessibleTable';
 import { HubSections } from '@/components/PageSections';
 import type { Layout } from '@/lib/page-builder';
 
@@ -378,11 +379,11 @@ export function SscCglHubClient({ shifts, sections, layout }: Props) {
             </div>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="grad-table">
+              <DataTable caption={c.aboutTitle} captionVisuallyHidden className="grad-table">
                 <tbody>
                   {c.aboutRows.map(([field, value]) => (
                     <tr key={field}>
-                      <th className="w-[46%] font-semibold text-[var(--study-muted)]">
+                      <th scope="row" className="w-[46%] font-semibold text-[var(--study-muted)]">
                         {field}
                       </th>
                       <td className="font-semibold text-[var(--study-ink)]">
@@ -403,7 +404,7 @@ export function SscCglHubClient({ shifts, sections, layout }: Props) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           </article>
 
@@ -427,12 +428,12 @@ export function SscCglHubClient({ shifts, sections, layout }: Props) {
             </div>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="grad-table tabular">
+              <DataTable caption={c.patternTitle} captionVisuallyHidden className="grad-table tabular">
                 <thead>
                   <tr>
-                    <th>{c.patternCols[0]}</th>
-                    <th className="text-right">{c.patternCols[1]}</th>
-                    <th className="text-right">{c.patternCols[2]}</th>
+                    <th scope="col">{c.patternCols[0]}</th>
+                    <th scope="col" className="text-right">{c.patternCols[1]}</th>
+                    <th scope="col" className="text-right">{c.patternCols[2]}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -443,7 +444,16 @@ export function SscCglHubClient({ shifts, sections, layout }: Props) {
                         idx === rows.length - 1 ? 'font-bold bg-[var(--grad-tint)]' : undefined
                       }
                     >
-                      <td className="text-[var(--study-ink)]">{subject}</td>
+                      <th
+                        scope="row"
+                        className={
+                          idx === rows.length - 1
+                            ? 'text-[var(--study-ink)] !bg-transparent font-bold'
+                            : 'text-[var(--study-ink)] !bg-transparent !font-normal'
+                        }
+                      >
+                        {subject}
+                      </th>
                       <td className="text-right font-mono font-semibold text-[var(--study-ink)]">
                         {first}
                       </td>
@@ -453,7 +463,7 @@ export function SscCglHubClient({ shifts, sections, layout }: Props) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-[var(--study-muted)]">

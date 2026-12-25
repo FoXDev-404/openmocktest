@@ -8,6 +8,34 @@ import { drawScorecard } from './drawScorecard';
 import type { AnalysisProps } from './ChapterTable';
 
 export type StudioActions = { open: () => void; download: () => Promise<void> };
+
+export function buildScorecardCanvasLabel({
+  lang,
+  test,
+  result,
+  name,
+  state,
+  category,
+}: Pick<AnalysisProps, 'lang' | 'test' | 'result'> & {
+  name?: string;
+  state?: string;
+  category?: string;
+}): string {
+  const title = lang === 'hi' && test.titleHi ? test.titleHi : test.titleEn;
+  const totalMarks = result.totalMarks > 0 ? result.totalMarks : test.totalMarks;
+  const scoreText = `${result.score}/${totalMarks}`;
+  const accuracyText = `${result.accuracy.toFixed(1)}%`;
+  const profileParts = [name, state, category]
+    .map((part) => part?.trim() ?? '')
+    .filter(Boolean);
+  const profileSuffix = profileParts.length > 0 ? ` (${profileParts.join(', ')})` : '';
+
+  if (lang === 'hi') {
+    return `${title} का स्कोरकार्ड पूर्वावलोकन: अंक ${scoreText}, सटीकता ${accuracyText}${profileSuffix}`;
+  }
+  return `Scorecard preview for ${title}: Score ${scoreText}, Accuracy ${accuracyText}${profileSuffix}`;
+}
+
 export function ScorecardStudio({
   ref,
   authenticated,
@@ -32,6 +60,7 @@ export function ScorecardStudio({
   const name = editedName ?? profile.name,
     state = editedState ?? profile.state,
     category = editedCategory ?? profile.category;
+  const canvasLabel = buildScorecardCanvasLabel({ lang, test, result, name, state, category });
   useEffect(() => {
     if (!authenticated) return;
     let active = true;
@@ -212,8 +241,12 @@ export function ScorecardStudio({
                 id="scorecard-canvas"
                 width="1080"
                 height="1080"
+                role="img"
+                aria-label={canvasLabel}
                 className="w-full h-full block"
-              ></canvas>
+              >
+                {canvasLabel}
+              </canvas>
             </div>
             <p className="mt-2 text-[11px] text-slate-500">
               High-resolution 1080×1080 PNG ready for WhatsApp Status, Instagram &amp; FB Groups.

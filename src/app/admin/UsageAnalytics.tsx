@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Download, RefreshCw } from 'lucide-react';
+import { DataTable } from '@/components/AccessibleTable';
 import { analyticsCopy } from '@/lib/i18n';
 import { dailyCsv, ranges, type RangeDays } from '@/lib/admin-analytics';
 import type { Analytics } from '@/server/admin-analytics';
@@ -85,20 +86,20 @@ export function UsageAnalytics({ lang }: { lang: Lang }) {
       <details>
         <summary className="cursor-pointer text-sm font-bold text-blue-700">{c.daily}</summary>
         <div className="mt-3 max-h-72 overflow-auto">
-          <table className="site-table w-full text-right text-sm">
-            <thead><tr><th>{c.date}</th>{metrics.map(key => <th key={key}>{c[key]}</th>)}</tr></thead>
+          <DataTable caption={c.daily} captionVisuallyHidden className="site-table w-full text-right text-sm">
+            <thead><tr><th scope="col">{c.date}</th>{metrics.map(key => <th scope="col" key={key}>{c[key]}</th>)}</tr></thead>
             <tbody>{data.daily.map(row => <tr key={row.day}><th scope="row">{row.day}</th>
               {metrics.map(key => <td key={key}>{number(row[key])}</td>)}</tr>)}</tbody>
-          </table>
+          </DataTable>
         </div>
       </details>
       <h3 className="border-t pt-4 text-lg font-bold">{c.byExam}</h3>
       {data.exams.length ? <div className="max-h-80 overflow-auto">
-        <table className="site-table w-full text-right text-sm">
-          <thead><tr><th className="text-left">{c.exam}</th><th>{c.attempts}</th><th>{c.students}</th><th>{c.accuracy}</th></tr></thead>
+        <DataTable caption={c.byExam} captionVisuallyHidden className="site-table w-full text-right text-sm">
+          <thead><tr><th scope="col" className="text-left">{c.exam}</th><th scope="col">{c.attempts}</th><th scope="col">{c.students}</th><th scope="col">{c.accuracy}</th></tr></thead>
           <tbody>{data.exams.map(row => <tr key={row.slug}><th scope="row" className="text-left">{row[lang]}</th>
             <td>{number(row.attempts)}</td><td>{number(row.students)}</td><td>{row.accuracy.toFixed(1)}%</td></tr>)}</tbody>
-        </table>
+        </DataTable>
       </div> : <p className="text-sm text-slate-600">{c.empty}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-slate-600">{c.updated} · {new Date(data.asOf).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</span>

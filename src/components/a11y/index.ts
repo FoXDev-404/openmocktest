@@ -1,3 +1,10 @@
+export {
+  DataTable,
+  SortableTh,
+  type DataTableProps,
+  type SortDirection,
+  type SortableThProps,
+} from '@/components/AccessibleTable';
 export { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from './Accordion';
 export { LiveRegion, type LiveRegionProps } from './LiveRegion';
 export {

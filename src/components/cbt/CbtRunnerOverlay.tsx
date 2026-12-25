@@ -67,6 +67,7 @@ type CbtCountdownTimerProps = {
   durationSec: number;
   lang: Lang;
   remainingCopy: string;
+  timerLabel: string;
   currentQuestionId: string | undefined;
   submitting: boolean;
   onAddQuestionSeconds: (questionId: string, deltaSec: number) => void;
@@ -79,6 +80,7 @@ const CbtCountdownTimer = memo(function CbtCountdownTimer({
   durationSec,
   lang,
   remainingCopy,
+  timerLabel,
   currentQuestionId,
   submitting,
   onAddQuestionSeconds,
@@ -168,9 +170,12 @@ const CbtCountdownTimer = memo(function CbtCountdownTimer({
   }, [isOpen, startedAt, durationSec, onAddQuestionSeconds, remainingCopy, lang]);
 
   const isCriticalTime = isOpen && secondsLeft <= 120;
+  const formattedTime = formatCountdown(secondsLeft);
 
   return (
     <div
+      role="timer"
+      aria-label={`${timerLabel}: ${formattedTime}`}
       className={
         isCriticalTime
           ? 'rounded-lg bg-rose-500/20 px-3 py-1.5 text-xs font-extrabold text-rose-300 tabular'
@@ -181,7 +186,8 @@ const CbtCountdownTimer = memo(function CbtCountdownTimer({
         {timerAnnouncement}
       </span>
       <span className="whitespace-nowrap">
-        ⏱ <span id="cbt-countdown">{formatCountdown(secondsLeft)}</span>
+        <span aria-hidden="true">⏱</span>{' '}
+        <span id="cbt-countdown">{formattedTime}</span>
       </span>
     </div>
   );
@@ -603,6 +609,7 @@ export function CbtRunnerOverlay({
               durationSec={paper.test.durationSec}
               lang={lang}
               remainingCopy={copy.remaining}
+              timerLabel={copy.timeRemaining}
               currentQuestionId={currentQuestion?.id}
               submitting={submitting}
               onAddQuestionSeconds={onAddQuestionSeconds}

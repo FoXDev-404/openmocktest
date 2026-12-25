@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { DataTable, SortableTh, type SortDirection } from '@/components/AccessibleTable';
 import { Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
 import { chapterPyqPath, resolvePublicExamHubSlug } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
@@ -32,6 +33,19 @@ const partColors: Record<string, string> = {
   C: 'bg-violet-50 text-violet-700 border-violet-200',
   D: 'bg-emerald-50 text-emerald-700 border-emerald-200',
 };
+
+export function sanitizeCleanTableClone(copy: HTMLTableElement): HTMLTableElement {
+  copy.querySelectorAll('.no-print, [id^="sort-ind-"]').forEach((node) => node.remove());
+  copy.querySelectorAll('th button').forEach((button) => {
+    button.replaceWith(...Array.from(button.childNodes));
+  });
+  for (const el of [copy, ...copy.querySelectorAll('*')]) {
+    for (const attribute of Array.from(el.attributes)) {
+      if (!['colspan', 'scope'].includes(attribute.name)) el.removeAttribute(attribute.name);
+    }
+  }
+  return copy;
+}
 
 export function ChapterTable({
   lang,
@@ -89,16 +103,14 @@ export function ChapterTable({
       ')'
     );
   }
+  function sortDirectionFor(key: SortKey): SortDirection {
+    if (sort.key !== key) return 'none';
+    return sort.ascending ? 'ascending' : 'descending';
+  }
   async function copyCleanTable() {
     const source = document.getElementById('chapterwise-result-table');
     if (!source) return;
-    const copy = source.cloneNode(true) as HTMLTableElement;
-    copy.querySelectorAll('.no-print, [id^="sort-ind-"]').forEach((node) => node.remove());
-    for (const el of [copy, ...copy.querySelectorAll('*')]) {
-      for (const attribute of Array.from(el.attributes)) {
-        if (!['colspan', 'scope'].includes(attribute.name)) el.removeAttribute(attribute.name);
-      }
-    }
+    const copy = sanitizeCleanTableClone(source.cloneNode(true) as HTMLTableElement);
     const printStyle =
       '<style>table{border-collapse:collapse}th,td{padding:4px;border:1px solid #bbb}@media print{tr{break-inside:avoid}thead{display:table-header-group}}</style>';
     try {
@@ -330,121 +342,86 @@ export function ChapterTable({
       </div>
 
       <TabPanel className="overflow-x-auto table-scroll">
-        <table id="chapterwise-result-table" className="site-table w-full text-left border-collapse min-w-[1040px]">
+        <DataTable
+          id="chapterwise-result-table"
+          caption={t(lang, 'tableTitle')}
+          captionVisuallyHidden
+          className="site-table w-full text-left border-collapse min-w-[1040px]"
+        >
           <thead>
             <tr className="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600 select-none">
-              <th
-                scope="col"
-                onClick={() => sortBy('index')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('index');
-                }}
-                className="py-3.5 pl-5 pr-3 w-[25%] cursor-pointer hover:text-[var(--site-brand)]"
+              <SortableTh
+                sortDirection={sortDirectionFor('index')}
+                onSort={() => sortBy('index')}
+                indicatorId="sort-ind-index"
+                className="py-3.5 pl-5 pr-3 w-[25%]"
+                buttonClassName="hover:text-[var(--site-brand)]"
               >
-                <span data-i18n="thChapter">{t(lang, 'thChapter')}</span>{' '}
-                <span id="sort-ind-index" className="text-[10px]">
-                  {sort.key === 'index' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('total')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('total');
-                }}
-                className="py-3.5 px-2 text-center cursor-pointer hover:text-[var(--site-brand)]"
+                <span data-i18n="thChapter">{t(lang, 'thChapter')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('total')}
+                onSort={() => sortBy('total')}
+                indicatorId="sort-ind-total"
+                className="py-3.5 px-2 text-center"
+                buttonClassName="hover:text-[var(--site-brand)]"
               >
-                <span data-i18n="thTotal">{t(lang, 'thTotal')}</span>{' '}
-                <span id="sort-ind-total" className="text-[10px]">
-                  {sort.key === 'total' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('attempted')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('attempted');
-                }}
-                className="py-3.5 px-2 text-center cursor-pointer hover:text-[var(--site-brand)]"
+                <span data-i18n="thTotal">{t(lang, 'thTotal')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('attempted')}
+                onSort={() => sortBy('attempted')}
+                indicatorId="sort-ind-attempted"
+                className="py-3.5 px-2 text-center"
+                buttonClassName="hover:text-[var(--site-brand)]"
               >
-                <span data-i18n="thAttempted">{t(lang, 'thAttempted')}</span>{' '}
-                <span id="sort-ind-attempted" className="text-[10px]">
-                  {sort.key === 'attempted' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('right')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('right');
-                }}
-                className="py-3.5 px-2 text-center text-emerald-700 cursor-pointer hover:underline"
+                <span data-i18n="thAttempted">{t(lang, 'thAttempted')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('right')}
+                onSort={() => sortBy('right')}
+                indicatorId="sort-ind-right"
+                className="py-3.5 px-2 text-center text-emerald-700"
+                buttonClassName="hover:underline"
               >
-                <span data-i18n="thRight">{t(lang, 'thRight')}</span>{' '}
-                <span id="sort-ind-right" className="text-[10px]">
-                  {sort.key === 'right' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('wrong')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('wrong');
-                }}
-                className="py-3.5 px-2 text-center text-rose-700 cursor-pointer hover:underline"
+                <span data-i18n="thRight">{t(lang, 'thRight')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('wrong')}
+                onSort={() => sortBy('wrong')}
+                indicatorId="sort-ind-wrong"
+                className="py-3.5 px-2 text-center text-rose-700"
+                buttonClassName="hover:underline"
               >
-                <span data-i18n="thWrong">{t(lang, 'thWrong')}</span>{' '}
-                <span id="sort-ind-wrong" className="text-[10px]">
-                  {sort.key === 'wrong' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('unattempted')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('unattempted');
-                }}
-                className="py-3.5 px-2 text-center text-slate-500 cursor-pointer hover:underline"
+                <span data-i18n="thWrong">{t(lang, 'thWrong')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('unattempted')}
+                onSort={() => sortBy('unattempted')}
+                indicatorId="sort-ind-unattempted"
+                className="py-3.5 px-2 text-center text-slate-500"
+                buttonClassName="hover:underline"
               >
-                <span data-i18n="thSkipped">{t(lang, 'thSkipped')}</span>{' '}
-                <span id="sort-ind-unattempted" className="text-[10px]">
-                  {sort.key === 'unattempted' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('netMarks')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('netMarks');
-                }}
-                className="py-3.5 px-2.5 text-right cursor-pointer hover:text-[var(--site-brand)]"
+                <span data-i18n="thSkipped">{t(lang, 'thSkipped')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('netMarks')}
+                onSort={() => sortBy('netMarks')}
+                indicatorId="sort-ind-netMarks"
+                className="py-3.5 px-2.5 text-right"
+                buttonClassName="hover:text-[var(--site-brand)]"
               >
-                <span data-i18n="thMarks">{t(lang, 'thMarks')}</span>{' '}
-                <span id="sort-ind-netMarks" className="text-[10px]">
-                  {sort.key === 'netMarks' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
-              <th
-                scope="col"
-                onClick={() => sortBy('accuracy')}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') sortBy('accuracy');
-                }}
-                className="py-3.5 px-3 w-[15%] cursor-pointer hover:text-[var(--site-brand)]"
+                <span data-i18n="thMarks">{t(lang, 'thMarks')}</span>
+              </SortableTh>
+              <SortableTh
+                sortDirection={sortDirectionFor('accuracy')}
+                onSort={() => sortBy('accuracy')}
+                indicatorId="sort-ind-accuracy"
+                className="py-3.5 px-3 w-[15%]"
+                buttonClassName="hover:text-[var(--site-brand)]"
               >
-                <span data-i18n="thAccuracy">{t(lang, 'thAccuracy')}</span>{' '}
-                <span id="sort-ind-accuracy" className="text-[10px]">
-                  {sort.key === 'accuracy' ? (sort.ascending ? '▲' : '▼') : ''}
-                </span>
-              </th>
+                <span data-i18n="thAccuracy">{t(lang, 'thAccuracy')}</span>
+              </SortableTh>
               <th scope="col" className="py-3.5 px-2 text-center" data-i18n="thStatus">
                 {t(lang, 'thStatus')}
               </th>
@@ -498,7 +475,7 @@ export function ChapterTable({
               </tr>
             )}
           </tfoot>
-        </table>
+        </DataTable>
       </TabPanel>
       </Tabs>
 
@@ -567,7 +544,7 @@ function ChapterRow({
   );
   return (
     <tr className="hover:bg-blue-50/40 transition-colors">
-      <td className="py-3 pl-5 pr-3">
+      <th scope="row" className="py-3 pl-5 pr-3 font-normal text-left">
         <div className="flex items-start gap-2">
           <span className="text-xs font-bold text-slate-600 tabular-nums mt-0.5">{i + 1}.</span>
           <div className="min-w-0">
@@ -580,7 +557,7 @@ function ChapterRow({
             {secondary && <p className="text-[11px] text-slate-500">{secondary}</p>}
           </div>
         </div>
-      </td>
+      </th>
       <td className="py-3 px-2 text-center font-bold text-slate-700 tabular-nums">{r.total}</td>
       <td className="py-3 px-2 text-center font-bold text-slate-900 tabular-nums">{r.attempted}</td>
       <td className="py-3 px-2 text-center tabular-nums">
