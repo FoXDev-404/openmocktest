@@ -1,13 +1,22 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowRight, Bookmark, BookOpenCheck, CalendarDays, Check, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { API_ROUTES, ROUTES, resultPath } from '@/config/routes';
-import { setGuestBookmark } from '@/lib/review-bookmarks';
-import { markRevised, readRevision, recordRevision, type RevisionItem } from '@/lib/revision';
+import { bookmarkPrefix, setGuestBookmark } from '@/lib/review-bookmarks';
+import {
+  markRevised,
+  readRevision,
+  recordRevision,
+  resultPrefix,
+  revisedPrefix,
+  revisionPrefix,
+  sortRevisionItems,
+  type RevisionItem,
+} from '@/lib/revision';
 import { revisionCopy } from '@/lib/i18n';
 import type { Lang, PublicQuestion } from '@/types/domain';
 import { requestData } from './home/usePractice';
@@ -17,6 +26,126 @@ import { RichText } from './RichText';
 
 const filters = ['all', 'due', 'wrong', 'marked', 'bookmarked', 'weak'] as const;
 type Filter = typeof filters[number];
+export type RevisionTabCounts = Record<Filter, number>;
+const EMPTY_ITEMS: RevisionItem[] = [];
+
+export function isRevisionStorageKey(key: string | null): boolean {
+  if (key === null) return true;
+  return (
+    key.startsWith(resultPrefix) ||
+    key.startsWith(bookmarkPrefix) ||
+    key.startsWith(revisionPrefix) ||
+    key.startsWith(revisedPrefix)
+  );
+}
+
+export function applyBookmarkInPlace(
+  items: readonly RevisionItem[],
+  id: string,
+  saved: boolean,
+): RevisionItem[] {
+  const next: RevisionItem[] = [];
+  for (const item of items) {
+    if (item.id !== id) {
+      next.push(item);
+      continue;
+    }
+    if (!saved && !item.wrong && !item.marked && !item.weak) continue;
+    next.push({ ...item, bookmarked: saved });
+  }
+  return next;
+}
+
+export function applyMarkRevisedInPlace(
+  items: readonly RevisionItem[],
+  id: string,
+  now = Date.now(),
+): RevisionItem[] {
+  let needsSort = false;
+  const next: RevisionItem[] = [];
+  for (const item of items) {
+    if (item.id !== id) {
+      next.push(item);
+      continue;
+    }
+    if (item.savedAt > now) {
+      next.push(item);
+      continue;
+    }
+    if (!item.bookmarked) continue;
+    const due = !item.schedule || item.schedule.dueAt <= now;
+    if (due !== item.due) needsSort = true;
+    next.push({ ...item, wrong: false, marked: false, weak: false, due });
+  }
+  return needsSort ? sortRevisionItems(next) : next;
+}
+
+export function computeScopedRevision(rows: readonly RevisionItem[], exam: string): {
+  scoped: RevisionItem[];
+  subjects: string[];
+  tabCounts: RevisionTabCounts;
+} {
+  const scoped: RevisionItem[] = [];
+  const subjectSet = new Set<string>();
+  const tabCounts: RevisionTabCounts = {
+    all: 0,
+    due: 0,
+    wrong: 0,
+    marked: 0,
+    bookmarked: 0,
+    weak: 0,
+  };
+  for (const item of rows) {
+    if (exam && item.examSlug !== exam) continue;
+    scoped.push(item);
+    subjectSet.add(item.sectionCode);
+    tabCounts.all++;
+    if (item.due) tabCounts.due++;
+    if (item.wrong) tabCounts.wrong++;
+    if (item.marked) tabCounts.marked++;
+    if (item.bookmarked) tabCounts.bookmarked++;
+    if (item.weak) tabCounts.weak++;
+  }
+  return { scoped, subjects: [...subjectSet], tabCounts };
+}
+
+export function computeMatchedRevision(
+  scoped: readonly RevisionItem[],
+  filter: Filter,
+  subject: string,
+  topic: string,
+  query: string,
+): {
+  matches: RevisionItem[];
+  dueCount: number;
+  laterCount: number;
+} {
+  const needle = query.toLowerCase().trim();
+  const matches: RevisionItem[] = [];
+  let dueCount = 0;
+  let laterCount = 0;
+  for (const item of scoped) {
+    if (filter !== 'all' && !item[filter]) continue;
+    if (subject && item.sectionCode !== subject) continue;
+    if (topic && item.chapterSlug !== topic) continue;
+    if (needle) {
+      const haystack = [
+        item.chapterNameEn,
+        item.chapterNameHi,
+        item.examName,
+        item.testSlug.replaceAll('-', ' '),
+        item.sectionCode,
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(needle)) continue;
+    }
+    matches.push(item);
+    if (item.due) dueCount++;
+    else laterCount++;
+  }
+  return { matches, dueCount, laterCount };
+}
 type Recall = { prompt: Pick<PublicQuestion, 'textEn'|'textHi'|'optionsEn'|'optionsHi'|'passageEn'|'passageHi'|'imageUrl'> &
   {titleEn:string; titleHi:string} };
 type Answer = {correct:boolean; correctIndex:number; explanationEn:string|null; explanationHi:string|null};
@@ -140,37 +269,58 @@ export function Revision() {
   useEffect(()=>{
     if(queue.length) return;
     refresh();
+    const handleStorage = (event: StorageEvent) => {
+      if (isRevisionStorageKey(event.key)) refresh();
+    };
     window.addEventListener('focus',refresh);
-    window.addEventListener('storage',refresh);
+    window.addEventListener('storage',handleStorage);
     const timer = window.setInterval(refresh,60000);
-    return ()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh);};
+    return ()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('storage',handleStorage);};
   },[queue,refresh]);
   useEffect(()=>{ if(queue.length) document.getElementById('rev-heading')?.focus(); },[queue,outcomes]);
 
-  const rows = items ?? [];
-  const exams = new Map(rows.flatMap(i => i.examSlug && i.examName ? [[i.examSlug, i.examName] as const] : []));
-  const scoped = exam ? rows.filter(i=>i.examSlug === exam) : rows;
-  const subjects = [...new Set(scoped.map(i=>i.sectionCode))];
-  const topics = new Map(scoped.filter(i=>i.chapterSlug && (!subject || subject===i.sectionCode)).map(i=>[i.chapterSlug,chapter(i,lang)]));
-  const matches = scoped.filter(i=>(filter==='all'||i[filter]) && (!subject || i.sectionCode===subject) &&
-    (!topic || i.chapterSlug===topic) && [i.chapterNameEn,i.chapterNameHi,i.examName,i.testSlug.replaceAll('-',' '),i.sectionCode]
-      .join(' ').toLowerCase().includes(query.toLowerCase().trim()));
+  const rows = items ?? EMPTY_ITEMS;
+  const exams = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const item of rows) {
+      if (item.examSlug && item.examName) map.set(item.examSlug, item.examName);
+    }
+    return map;
+  }, [rows]);
+  const { scoped, subjects, tabCounts } = useMemo(
+    () => computeScopedRevision(rows, exam),
+    [rows, exam],
+  );
+  const topics = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const item of scoped) {
+      if (item.chapterSlug && (!subject || subject === item.sectionCode)) {
+        map.set(item.chapterSlug, chapter(item, lang));
+      }
+    }
+    return map;
+  }, [scoped, subject, lang]);
+  const { matches, dueCount, laterCount } = useMemo(
+    () => computeMatchedRevision(scoped, filter, subject, topic, query),
+    [scoped, filter, subject, topic, query],
+  );
   function begin(group:RevisionItem[]){setQueue(group);setOutcomes([]);setNotice('');}
   function reset(){setQuery('');setExam('');setTopic('');setSubject('');setFilter('all');setVisible(20);}
   function handleBookmark(id:string, saved:boolean) {
     try {
       setGuestBookmark(id, saved, window.localStorage);
       setNotice('');
-      refresh();
+      setItems(prev => (prev ? applyBookmarkInPlace(prev, id, saved) : prev));
     } catch {
       setNotice(c.storage);
     }
   }
   function handleMarkRevised(id:string) {
     try {
-      markRevised(window.localStorage, id);
+      const now = Date.now();
+      markRevised(window.localStorage, id, now);
       setNotice(c.revisedNotice);
-      refresh();
+      setItems(prev => (prev ? applyMarkRevisedInPlace(prev, id, now) : prev));
     } catch {
       setNotice(c.storage);
     }
@@ -204,7 +354,7 @@ export function Revision() {
           <div className="rev-grid">
             <section className="rev-sheet">
               <div className="rev-tabs">{filters.map(key=><button type="button" key={key} aria-pressed={filter===key}
-                onClick={()=>{setFilter(key);setVisible(20);}}>{c[key]} <span>{key==='all'?scoped.length:scoped.filter(i=>i[key]).length}</span></button>)}</div>
+                onClick={()=>{setFilter(key);setVisible(20);}}>{c[key]} <span>{tabCounts[key]}</span></button>)}</div>
               <div className="rev-fields">
                 <input aria-label={c.search} type="search" placeholder={c.search} value={query} onChange={e=>setQuery(e.target.value)}/>
                 <select aria-label={c.exam} value={exam} onChange={e=>{setExam(e.target.value);setSubject('');setTopic('');}}>
@@ -212,7 +362,7 @@ export function Revision() {
                 <select aria-label={c.subject} value={subject} onChange={e=>{setSubject(e.target.value);setTopic('');}}>
                   <option value="">{c.subject}</option>{subjects.map(code=><option key={code} value={code}>{sectionLabel(code,lang)}</option>)}</select>
                 <select aria-label={c.chapter} value={topic} onChange={e=>setTopic(e.target.value)}>
-                  <option value="">{c.chapter}</option>{[...topics].map(([slug,name])=><option key={slug} value={slug??''}>{name}</option>)}</select>
+                  <option value="">{c.chapter}</option>{[...topics].map(([slug,name])=><option key={slug} value={slug}>{name}</option>)}</select>
               </div>
               {!matches.length && <div role="status" className="rev-empty"><p>{c.none}</p><button type="button" onClick={reset}>{c.clear}</button></div>}
               {matches.slice(0,visible).map(i=><div key={i.id} className="rev-row">
@@ -241,8 +391,8 @@ export function Revision() {
               {matches.length>visible && <button type="button" className="rev-more" onClick={()=>setVisible(visible+20)}>{c.more}</button>}
             </section>
             <aside className="rev-sheet"><div className="rev-stats">
-              <div><strong>{matches.filter(i=>i.due).length}</strong>{c.due}</div>
-              <div><strong>{matches.filter(i=>!i.due).length}</strong>{c.later}</div></div>
+              <div><strong>{dueCount}</strong>{c.due}</div>
+              <div><strong>{laterCount}</strong>{c.later}</div></div>
               <label>{c.count}<select value={limit} onChange={e=>setLimit(Number(e.target.value))}>
                 {[5,10,20,50].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
               <button type="button" className="rev-primary" disabled={!matches.length} onClick={()=>begin(matches.slice(0,limit))}>
