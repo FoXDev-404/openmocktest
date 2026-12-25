@@ -168,6 +168,10 @@
     padding: 0.375rem;
     border-radius: 0.5rem;
   }
+  html[data-theme="dark"] .skeleton-shimmer {
+    background: linear-gradient(90deg, #1d2e44 25%, #30435d 50%, #1d2e44 75%);
+    background-size: 200% 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
