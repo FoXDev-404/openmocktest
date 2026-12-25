@@ -5,12 +5,13 @@ import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import { accessibilityCopy, practiceCopy as c, statusIndicatorCopy } from '@/lib/i18n';
+import { LangToggle } from '@/components/LangToggle';
 import { RichText } from '@/components/RichText';
 import { LiveRegion } from '@/components/a11y';
 import { AnswerStatusBadge, LiveStatusRegion } from '@/components/status/StatusIndicators';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
-import type { DailyQuizPayload, DailyQuizRecordResult, DailyQuizCheckResult } from '@/types/domain';
+import type { DailyQuizPayload, DailyQuizRecordResult, DailyQuizCheckResult, Lang } from '@/types/domain';
 import { requestData, saveIfSignedIn } from './usePractice';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
@@ -146,12 +147,23 @@ function QuizAttempt({
         ? 'अगला प्रश्न →'
         : c.next;
   const hindi = hi && Boolean(question.textHi && question.optionsHi);
-  const passage = hindi
-    ? question.passageHi ?? question.passageEn
-    : question.passageEn ?? question.passageHi;
-  const explanation = hi
-    ? result?.explanationHi ?? result?.explanationEn
-    : result?.explanationEn ?? result?.explanationHi;
+  const passageLang: Lang = hindi
+    ? question.passageHi ? 'hi' : 'en'
+    : question.passageEn ? 'en' : 'hi';
+  const passage = passageLang === 'hi' ? question.passageHi : question.passageEn;
+  const questionTextLang: Lang = hindi
+    ? question.textHi ? 'hi' : 'en'
+    : question.textEn ? 'en' : 'hi';
+  const questionTextHtml = (questionTextLang === 'hi' ? question.textHi : question.textEn) ?? '';
+  const optionsLang: Lang = hindi
+    ? question.optionsHi ? 'hi' : 'en'
+    : question.optionsEn ? 'en' : 'hi';
+  const optionsList = (optionsLang === 'hi' ? question.optionsHi : question.optionsEn) ?? [];
+  const explanationLang: Lang = hi
+    ? result?.explanationHi ? 'hi' : 'en'
+    : result?.explanationEn ? 'en' : 'hi';
+  const explanation = explanationLang === 'hi' ? result?.explanationHi : result?.explanationEn;
+  const tagLang: Lang = hi && question.chapterNameHi ? 'hi' : 'en';
   const statusLang = hi ? 'hi' : 'en';
   const statusCopy = statusIndicatorCopy[statusLang];
   const isCorrectAnswer = answered && Boolean(result?.isCorrect);
@@ -288,14 +300,13 @@ function QuizAttempt({
         </div>
 
         {standalone && (
-          <button
-            type="button"
-            aria-pressed={hi}
-            onClick={onToggleHi}
+          <LangToggle
+            mode="toggle"
+            ariaPressed={hi}
+            onToggle={onToggleHi}
             className="mb-3 rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 max-sm:min-h-[44px] text-sm font-bold text-slate-800"
-          >
-            {hi ? 'हिंदी (EN में बदलें)' : 'EN / हिंदी'}
-          </button>
+            label={hi ? 'हिंदी (EN में बदलें)' : 'EN / हिंदी'}
+          />
         )}
         {message && (
           <p className="mb-3 text-sm text-amber-800" role="status">
@@ -305,7 +316,11 @@ function QuizAttempt({
         {/* Quiz Active View */}
         <div id="dailyQuizBody" className={finished ? 'hidden' : ''}>
           <div className="flex items-center justify-between text-xs mb-3">
-            <span id="dailyQTag" className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">
+            <span
+              id="dailyQTag"
+              lang={tagLang}
+              className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold"
+            >
               {hi
                 ? (question.chapterNameHi ?? question.chapterNameEn ?? question.subjectKey ?? c.quiz)
                 : (question.chapterNameEn ?? question.subjectKey ?? c.quiz)}
@@ -315,7 +330,7 @@ function QuizAttempt({
             </span>
           </div>
 
-          {passage && <RichText html={passage} className="mb-3 text-sm" />}
+          {passage && <RichText html={passage} lang={passageLang} className="mb-3 text-sm" />}
           {question.imageUrl && (
             <Image
               src={question.imageUrl}
@@ -332,17 +347,13 @@ function QuizAttempt({
           >
             <RichText
               questionProse
-              html={(hindi
-                ? question.textHi ?? question.textEn
-                : question.textEn ?? question.textHi) ?? ''}
+              lang={questionTextLang}
+              html={questionTextHtml}
             />
           </div>
 
           <div id="dailyQOptions" className="space-y-2.5" aria-busy={busy}>
-            {(hindi
-              ? question.optionsHi ?? question.optionsEn
-              : question.optionsEn ?? question.optionsHi ?? []
-            )?.map(
+            {optionsList.map(
               (option, optionIndex) => {
                 const isOptionPending = busy && pendingIndex === optionIndex;
                 const isOptionCorrect = answered && optionIndex === result?.correctIndex;
@@ -378,7 +389,7 @@ function QuizAttempt({
                     <span className={letterBadgeClass}>
                       {OPTION_LETTERS[optionIndex]}
                     </span>{' '}
-                    <RichText html={option} questionProse className="min-w-0 flex-1" />
+                    <RichText html={option} lang={optionsLang} questionProse className="min-w-0 flex-1" />
                     {isOptionPending ? (
                       <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-blue-700">
                         <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-blue-600 shrink-0" />
@@ -410,7 +421,7 @@ function QuizAttempt({
                 {isCorrectAnswer ? (
                   <>
                     <strong>{statusCopy.spotOn}</strong>{' '}
-                    {explanation && <RichText questionProse html={explanation} className="inline" />}
+                    {explanation && <RichText questionProse lang={explanationLang} html={explanation} className="inline" />}
                   </>
                 ) : (
                   <>
@@ -421,7 +432,7 @@ function QuizAttempt({
                     {explanation ? (
                       <>
                         <strong>{statusCopy.explanation}</strong>{' '}
-                        <RichText questionProse html={explanation} className="inline" />
+                        <RichText questionProse lang={explanationLang} html={explanation} className="inline" />
                       </>
                     ) : null}
                   </>

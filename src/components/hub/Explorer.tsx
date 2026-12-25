@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useRovingTabs } from '@/components/a11y';
+import { BilingualText } from '@/components/BilingualText';
 import { pyqCopy as labels } from '@/lib/pyq-copy';
 import { readPaperProgress, unattempted, type PaperProgress } from '@/lib/pyq-progress';
 import { resultPath, testPath } from '@/config/routes';
@@ -525,7 +526,7 @@ export function Explorer({ tests, examName }: { tests: CatalogTest[]; examName?:
                       : 'rounded-lg px-3 py-1.5 max-sm:min-h-[44px] text-xs font-semibold text-slate-600 hover:text-slate-900'
                   }
                 >
-                  {opt.label}
+                  <BilingualText text={opt.label} />
                 </button>
               ))}
             </div>

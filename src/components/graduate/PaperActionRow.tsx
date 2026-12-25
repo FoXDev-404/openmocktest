@@ -3,6 +3,7 @@
 import { ArrowRight, BookOpen, CheckCircle2, Clock, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { LangToggle } from '@/components/LangToggle';
 import {
   availableLanguages,
   getNtpcHubCopy,
@@ -120,34 +121,20 @@ export function PaperActionRow({
       </div>
 
       <div className="grad-action-bar">
-        <div
-          className="grad-lang-seg"
-          role="group"
-          aria-label={
+        <LangToggle
+          mode="segmented"
+          lang={selectedLang}
+          onChange={setSelectedLang}
+          ariaLabel={
             pageLang === 'hi'
               ? `${title} परीक्षा भाषा चुनें`
               : `Select exam language for ${title}`
           }
-        >
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'en'}
-            disabled={!langs.en}
-            onClick={() => setSelectedLang('en')}
-          >
-            {c.langEn}
-          </button>
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'hi'}
-            disabled={!langs.hi}
-            onClick={() => setSelectedLang('hi')}
-          >
-            {c.langHi}
-          </button>
-        </div>
+          enLabel={c.langEn}
+          hiLabel={c.langHi}
+          enDisabled={!langs.en}
+          hiDisabled={!langs.hi}
+        />
 
         <Link
           href={launchHref}
@@ -209,30 +196,16 @@ export function ChapterDrillRow({
       </div>
 
       <div className="grad-action-bar">
-        <div
-          className="grad-lang-seg"
-          role="group"
-          aria-label={`Language for ${chapterTitle}`}
-        >
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'en'}
-            disabled={!hasEn}
-            onClick={() => setSelectedLang('en')}
-          >
-            {c.langEn}
-          </button>
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'hi'}
-            disabled={!hasHi}
-            onClick={() => setSelectedLang('hi')}
-          >
-            {c.langHi}
-          </button>
-        </div>
+        <LangToggle
+          mode="segmented"
+          lang={selectedLang}
+          onChange={setSelectedLang}
+          ariaLabel={`Language for ${chapterTitle}`}
+          enLabel={c.langEn}
+          hiLabel={c.langHi}
+          enDisabled={!hasEn}
+          hiDisabled={!hasHi}
+        />
 
         <Link href={directDrillHref} prefetch={false} className="grad-launch-btn">
           <span>{c.openDrillBtn}</span>

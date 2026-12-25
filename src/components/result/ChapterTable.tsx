@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { DataTable, SortableTh, type SortDirection } from '@/components/AccessibleTable';
+import { BilingualText } from '@/components/BilingualText';
 import { Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
 import { chapterPyqPath, resolvePublicExamHubSlug } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
@@ -553,8 +554,16 @@ function ChapterRow({
             >
               {partLabel(lang, r.sectionCode)}
             </span>
-            <p className="text-xs sm:text-sm font-bold text-[var(--site-navy)] leading-snug">{primary}</p>
-            {secondary && <p className="text-[11px] text-slate-500">{secondary}</p>}
+            <BilingualText
+              primary={primary}
+              secondary={secondary}
+              primaryLang={lang}
+              secondaryLang={lang === 'en' ? 'hi' : 'en'}
+              primaryAs="p"
+              secondaryAs="p"
+              primaryClassName="text-xs sm:text-sm font-bold text-[var(--site-navy)] leading-snug"
+              secondaryClassName="text-[11px] text-slate-500"
+            />
           </div>
         </div>
       </th>

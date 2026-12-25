@@ -3,6 +3,7 @@
 import { ArrowRight, CheckCircle2, Clock, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { LangToggle } from '@/components/LangToggle';
 import { resultPath } from '@/config/routes';
 import { formatMarkNumber } from '@/lib/cbt';
 import { getSscGdHubCopy } from '@/lib/ssc-gd-copy';
@@ -110,34 +111,20 @@ export function SscGdPaperRow({ item, pageLang, listing = false }: SscGdPaperRow
       </div>
 
       <div className="grad-action-bar">
-        <div
-          className="grad-lang-seg"
-          role="group"
-          aria-label={
+        <LangToggle
+          mode="segmented"
+          lang={selectedLang}
+          onChange={setSelectedLang}
+          ariaLabel={
             pageLang === 'hi'
               ? `${title} परीक्षा भाषा चुनें`
               : `Select exam language for ${title}`
           }
-        >
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'en'}
-            disabled={!item.enTest}
-            onClick={() => setSelectedLang('en')}
-          >
-            {c.langEn}
-          </button>
-          <button
-            type="button"
-            className="grad-lang-opt"
-            aria-pressed={selectedLang === 'hi'}
-            disabled={!item.hiTest}
-            onClick={() => setSelectedLang('hi')}
-          >
-            {c.langHi}
-          </button>
-        </div>
+          enLabel={c.langEn}
+          hiLabel={c.langHi}
+          enDisabled={!item.enTest}
+          hiDisabled={!item.hiTest}
+        />
 
         <Link
           href={launchHref}

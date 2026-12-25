@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useStore, type StoreApi } from 'zustand';
+import { LangToggle } from '@/components/LangToggle';
 import { RichText } from '@/components/RichText';
 import { QuestionSource } from '@/components/QuestionSource';
 import { BrandLockup } from '@/components/BrandLockup';
@@ -580,11 +581,11 @@ export function CbtRunnerOverlay({
           </div>
 
           <div id="cbt-header-controls" className="col-span-2 flex flex-wrap items-center justify-between gap-1.5 max-[359px]:grid max-[359px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] max-[359px]:gap-1 sm:gap-2 lg:col-span-1 lg:justify-end">
-            <button
+            <LangToggle
+              mode="toggle"
               id="cbt-lang-btn"
-              type="button"
               disabled={paper.test.language !== null}
-              onClick={() => {
+              onToggle={() => {
                 if (paper.test.language) return;
                 onToggleLang();
                 showToast(
@@ -594,15 +595,16 @@ export function CbtRunnerOverlay({
                 );
               }}
               className="min-h-[44px] min-w-0 rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 text-xs font-bold text-amber-300 hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-70 max-[359px]:px-1"
-            >
-              {paper.test.language === 'hi'
-                ? t(lang, 'cbtHindiOnly')
-                : paper.test.language === 'en'
-                  ? t(lang, 'cbtEnglishOnly')
-                  : lang === 'en'
-                    ? 'EN / हिंदी'
-                    : 'हिंदी / EN'}
-            </button>
+              label={
+                paper.test.language === 'hi'
+                  ? t(lang, 'cbtHindiOnly')
+                  : paper.test.language === 'en'
+                    ? t(lang, 'cbtEnglishOnly')
+                    : lang === 'en'
+                      ? 'EN / हिंदी'
+                      : 'हिंदी / EN'
+              }
+            />
             <CbtCountdownTimer
               isOpen={isOpen}
               startedAt={startedAt}
