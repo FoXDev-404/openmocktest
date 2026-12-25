@@ -3,8 +3,9 @@
 import { usePractice } from './usePractice';
 import { practiceCopy } from '@/lib/i18n';
 import Link from 'next/link';
-import { useMemo, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useMemo } from 'react';
 import { EXAM_HUBS } from '@/config/exams';
+import { LiveRegion, Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
 import type { ExamCategory, ExamHub } from '@/types/domain';
 
 export type CategoryFilter = 'all' | ExamCategory;
@@ -23,6 +24,7 @@ const CATEGORY_FILTERS: readonly { value: CategoryFilter; label: string }[] = [
   { value: 'police', label: 'Police & State' },
   { value: 'banking', label: 'Banking' },
 ];
+const CATEGORY_FILTER_VALUES: readonly CategoryFilter[] = CATEGORY_FILTERS.map((f) => f.value);
 
 function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
   return category === 'all' || exam.category === category;
@@ -30,7 +32,6 @@ function matchesCategory(exam: ExamHub, category: CategoryFilter): boolean {
 
 export function ExamExplorer({ query, onQueryChange, category, onCategoryChange }: ExamExplorerProps) {
   const { data } = usePractice();
-  const categoryTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   function isLiveNtpcHub(exam: ExamHub) {
     return exam.id === 'rrb-ntpc-graduate' || exam.id === 'rrb-ntpc-undergraduate';
   }
@@ -41,20 +42,6 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
     if (entry?.shifts) return `${entry.shifts} Shifts`;
     if (entry?.pyqs) return `${entry.pyqs} PYQs`;
     return 'Coming Soon';
-  }
-  function handleCategoryKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
-    const count = CATEGORY_FILTERS.length;
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = count - 1;
-    if (nextIndex === null) return;
-    const nextFilter = CATEGORY_FILTERS[nextIndex];
-    if (!nextFilter) return;
-    event.preventDefault();
-    onCategoryChange(nextFilter.value);
-    categoryTabRefs.current[nextIndex]?.focus();
   }
   const filteredExams = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -131,35 +118,35 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Exam Categories">
-          {CATEGORY_FILTERS.map((filter, index) => {
-            const count = EXAM_HUBS.filter((exam) => matchesCategory(exam, filter.value)).length;
-            const isActive = category === filter.value;
-            const classes = isActive
-              ? 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900';
-            return (
-              <button
-                key={filter.value}
-                ref={(el) => {
-                  categoryTabRefs.current[index] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                tabIndex={isActive ? 0 : -1}
-                data-category={filter.value}
-                className={classes}
-                onClick={() => onCategoryChange(filter.value)}
-                onKeyDown={(event) => handleCategoryKeyDown(event, index)}
-              >
-                {filter.label} <span className="ml-1 font-mono opacity-80">({count})</span>
-              </button>
-            );
-          })}
-        </div>
+        <Tabs
+          values={CATEGORY_FILTER_VALUES}
+          activeValue={category}
+          onChange={onCategoryChange}
+          idPrefix="exam-explorer"
+        >
+          <TabList className="flex flex-wrap items-center gap-2 mb-8" aria-label="Exam Categories">
+            {CATEGORY_FILTERS.map((filter, index) => {
+              const count = EXAM_HUBS.filter((exam) => matchesCategory(exam, filter.value)).length;
+              const isActive = category === filter.value;
+              const classes = isActive
+                ? 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'cat-pill px-4 py-2 max-sm:min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all border bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900';
+              return (
+                <Tab
+                  key={filter.value}
+                  value={filter.value}
+                  index={index}
+                  data-category={filter.value}
+                  className={classes}
+                >
+                  {filter.label} <span className="ml-1 font-mono opacity-80">({count})</span>
+                </Tab>
+              );
+            })}
+          </TabList>
 
-        {/* 8 Primary Featured Exam Cards Grid */}
+          <TabPanel>
+            {/* 8 Primary Featured Exam Cards Grid */}
         <div
           id="featuredExamsGrid"
           className={`${featuredMatches.length === 0 ? 'hidden ' : ''}grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5`}
@@ -283,12 +270,13 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
         </div>
 
         {/* Clean Empty State */}
-        <div
+        <LiveRegion
           id="examsEmptyState"
-          className={`${filteredExams.length === 0 ? '' : 'hidden '}text-center py-14 px-6 bg-white rounded-2xl border border-slate-200 shadow-sm`}
+          active={filteredExams.length === 0}
+          activeClassName="text-center py-14 px-6 bg-white rounded-2xl border border-slate-200 shadow-sm"
         >
           <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -312,7 +300,9 @@ export function ExamExplorer({ query, onQueryChange, category, onCategoryChange 
           >
             Reset Filters
           </button>
-        </div>
+        </LiveRegion>
+          </TabPanel>
+        </Tabs>
       </div>
     </section>
   );

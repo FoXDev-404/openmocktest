@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { Tab, TabList, TabPanel, Tabs } from '@/components/a11y';
 import { CbtPaletteMarker } from '@/components/status/StatusIndicators';
 import { ROUTES, examHubPath } from '@/config/routes';
 import {
@@ -834,61 +835,45 @@ export function CbtBlueprintLanding({
 
           {/* Interactive Filter Toolbar */}
           <div className="mt-6 site-card p-4 sm:p-5 shadow-sm">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div
-                className="flex flex-wrap gap-2"
-                role="tablist"
-                aria-label={hi ? 'अनुभाग के अनुसार फ़िल्टर' : 'Filter by section'}
-                onKeyDown={(event) => {
-                  const keys = ['all', ...breakdownRows.map((row) => row.code)];
-                  const cur = keys.indexOf(sectionFilter);
-                  let next = -1;
-                  if (event.key === 'ArrowRight') next = (cur + 1) % keys.length;
-                  else if (event.key === 'ArrowLeft') next = (cur - 1 + keys.length) % keys.length;
-                  else if (event.key === 'Home') next = 0;
-                  else if (event.key === 'End') next = keys.length - 1;
-                  if (next < 0) return;
-                  event.preventDefault();
-                  const nextKey = keys[next]!;
-                  setSectionFilter(nextKey);
-                  const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-                  tabs[next]?.focus();
-                }}
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={sectionFilter === 'all'}
-                  tabIndex={sectionFilter === 'all' ? 0 : -1}
-                  data-subj-tab="all"
-                  onClick={() => setSectionFilter('all')}
-                  className={
-                    sectionFilter === 'all'
-                      ? 'subj-tab-btn rounded-xl bg-[var(--site-navy)] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
-                      : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
-                  }
+            <Tabs
+              values={['all', ...breakdownRows.map((row) => row.code)]}
+              activeValue={sectionFilter}
+              onChange={setSectionFilter}
+              idPrefix="blueprint-section"
+            >
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <TabList
+                  className="flex flex-wrap gap-2"
+                  aria-label={hi ? 'अनुभाग के अनुसार फ़िल्टर' : 'Filter by section'}
                 >
-                  {hi ? `सभी अनुभाग (${totalQs} प्रश्न)` : `All Sections (${totalQs} Qs)`}
-                </button>
-                {breakdownRows.map((row) => (
-                  <button
-                    key={row.code}
-                    type="button"
-                    role="tab"
-                    aria-selected={sectionFilter === row.code}
-                    tabIndex={sectionFilter === row.code ? 0 : -1}
-                    data-subj-tab={row.code}
-                    onClick={() => setSectionFilter(row.code)}
+                  <Tab
+                    value="all"
+                    index={0}
+                    data-subj-tab="all"
                     className={
-                      sectionFilter === row.code
+                      sectionFilter === 'all'
                         ? 'subj-tab-btn rounded-xl bg-[var(--site-navy)] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
                         : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
                     }
                   >
-                    {row.name} ({row.qs})
-                  </button>
-                ))}
-              </div>
+                    {hi ? `सभी अनुभाग (${totalQs} प्रश्न)` : `All Sections (${totalQs} Qs)`}
+                  </Tab>
+                  {breakdownRows.map((row, idx) => (
+                    <Tab
+                      key={row.code}
+                      value={row.code}
+                      index={idx + 1}
+                      data-subj-tab={row.code}
+                      className={
+                        sectionFilter === row.code
+                          ? 'subj-tab-btn rounded-xl bg-[var(--site-navy)] px-3.5 py-2 text-xs font-bold text-white shadow-sm'
+                          : 'subj-tab-btn rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900'
+                      }
+                    >
+                      {row.name} ({row.qs})
+                    </Tab>
+                  ))}
+                </TabList>
 
               <div className="flex flex-wrap items-center gap-2">
                 <input
@@ -942,9 +927,10 @@ export function CbtBlueprintLanding({
                   </button>
                 </div>
               </div>
-            </div>
+              </div>
 
-            {/* Desktop Table */}
+              <TabPanel>
+                {/* Desktop Table */}
             <div className="mt-5 hidden md:block overflow-x-auto">
               <table className="site-table w-full text-left text-xs">
                 <thead className="border-y border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
@@ -1146,6 +1132,8 @@ export function CbtBlueprintLanding({
                 </span>
               </div>
             </div>
+              </TabPanel>
+            </Tabs>
           </div>
         </section>
 

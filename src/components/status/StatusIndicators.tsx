@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { PaletteStatus } from '@/lib/cbt';
 import { statusIndicatorCopy } from '@/lib/i18n';
+import { LiveRegion } from '@/components/a11y/LiveRegion';
 import type { Lang } from '@/types/domain';
 
 export type CbtPaletteVisualSpec = {
@@ -171,19 +172,13 @@ export function LiveStatusRegion({
   children?: ReactNode;
 }) {
   return (
-    <div
+    <LiveRegion
       id={id}
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      className={
-        active
-          ? `mt-4 p-3 rounded-xl text-xs leading-relaxed border ${LIVE_TONE_CLASSES[tone]} ${className}`.trim()
-          : 'sr-only'
-      }
+      active={active}
+      activeClassName={`mt-4 p-3 rounded-xl text-xs leading-relaxed border ${LIVE_TONE_CLASSES[tone]} ${className}`.trim()}
     >
-      {active ? children : null}
-    </div>
+      {children}
+    </LiveRegion>
   );
 }
 

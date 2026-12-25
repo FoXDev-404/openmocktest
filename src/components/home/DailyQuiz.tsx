@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import { accessibilityCopy, practiceCopy as c, statusIndicatorCopy } from '@/lib/i18n';
 import { RichText } from '@/components/RichText';
+import { LiveRegion } from '@/components/a11y';
 import { AnswerStatusBadge, LiveStatusRegion } from '@/components/status/StatusIndicators';
 import { API_ROUTES, ROUTES } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
@@ -431,9 +432,10 @@ function QuizAttempt({
         </div>
 
         {/* Quiz Final Result View */}
-        <div
+        <LiveRegion
           id="dailyQuizResult"
-          className={`${finished ? '' : 'hidden '}text-center py-6 px-4 rounded-2xl bg-slate-50 border border-slate-200`}
+          active={finished}
+          activeClassName="text-center py-6 px-4 rounded-2xl bg-slate-50 border border-slate-200"
         >
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-mono font-bold text-xl shadow-lg shadow-blue-600/20 mb-3">
             <span id="dailyFinalScoreNum">{marks}</span>/6
@@ -444,7 +446,7 @@ function QuizAttempt({
           <p id="dailyFinalSubtext" className="text-slate-600 text-sm mt-1">
             {finalSubtext}
           </p>
-        </div>
+        </LiveRegion>
       </div>
 
       {/* Quiz Footer Actions */}

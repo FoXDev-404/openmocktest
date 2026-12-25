@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { HeroCopy } from '@/lib/page-builder';
 import { pageCopy } from '@/lib/i18n';
 import { HERO_PREVIEW_QUESTIONS } from '@/config/hero-preview';
-import { ArrowUpRight, BookOpen, History, Keyboard, NotebookPen, Search } from 'lucide-react';
+import { ArrowUpRight, BookOpen, History, Keyboard, NotebookPen, Pause, Play, Search } from 'lucide-react';
 import { EXAM_HUBS } from '@/config/exams';
 import { ROUTES } from '@/config/routes';
 import { homeStudyCopy as c, readHomeActivity, type Activity } from '@/lib/home-study';
+import { LiveRegion, Tab, TabList, TabPanel, Tabs, usePausableTimer } from '@/components/a11y';
 import { usePractice } from './usePractice';
 
 type HeroProps = {
@@ -19,14 +20,18 @@ type HeroProps = {
 };
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+const PREVIEW_QUESTION_INDICES = HERO_PREVIEW_QUESTIONS.map((_, index) => index);
 
 export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: HeroProps) {
   const [locale, setLocale] = useState<'en' | 'hi'>('en');
   const text = copy?.[locale];
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>([null, null, null]);
-  const [secondsLeft, setSecondsLeft] = useState(59 * 60 + 48);
-  const previewTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const {
+    secondsLeft,
+    paused: timerPaused,
+    togglePaused: toggleTimerPaused,
+  } = usePausableTimer(59 * 60 + 48);
   const { data: practiceData } = usePractice();
   const practiceCounts = practiceData ? Object.values(practiceData.counts) : [];
   const totalMocks = practiceCounts.reduce((sum, entry) => sum + (entry.mocks ?? 0), 0);
@@ -45,26 +50,6 @@ export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: H
       window.removeEventListener('pageshow', refresh);
       window.removeEventListener('focus', refresh);
     };
-  }, []);
-
-  function handlePreviewTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
-    const count = HERO_PREVIEW_QUESTIONS.length;
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = count - 1;
-    if (nextIndex === null) return;
-    event.preventDefault();
-    setCurrent(nextIndex);
-    previewTabRefs.current[nextIndex]?.focus();
-  }
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSecondsLeft((value) => (value > 0 ? value - 1 : 60 * 60));
-    }, 1000);
-    return () => clearInterval(timer);
   }, []);
 
   const question = HERO_PREVIEW_QUESTIONS[current] ?? HERO_PREVIEW_QUESTIONS[0];
@@ -164,64 +149,90 @@ export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: H
                       +2.0 / -0.25
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 font-mono text-slate-200 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-slate-700/80">
-                    <svg className="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                    <span id="heroCbtTimer">
-                      {minutes}:{seconds}
-                    </span>
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 font-mono text-slate-200 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-slate-700/80">
+                      <svg
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-amber-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                      <span id="heroCbtTimer">
+                        {minutes}:{seconds}
+                      </span>
+                    </div>
+                    <button
+                      id="heroTimerToggleBtn"
+                      type="button"
+                      aria-pressed={timerPaused}
+                      aria-label={timerPaused ? 'Resume preview timer' : 'Pause preview timer'}
+                      onClick={toggleTimerPaused}
+                      className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold text-slate-200 hover:text-white bg-slate-800/90 hover:bg-slate-700/90 px-2 py-1 max-sm:min-h-[44px] rounded-lg border border-slate-700/80 transition-colors"
+                    >
+                      {timerPaused ? (
+                        <>
+                          <Play aria-hidden="true" className="w-3 h-3 text-emerald-400" />
+                          <span>Resume</span>
+                        </>
+                      ) : (
+                        <>
+                          <Pause aria-hidden="true" className="w-3 h-3 text-amber-400" />
+                          <span>Pause</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 
                 {/* Subject Switcher Tabs (3 Questions) */}
-                <div
-                  className="px-5 pt-4 flex items-center gap-2"
-                  role="tablist"
-                  aria-label="Sample CBT Questions"
+                <Tabs
+                  values={PREVIEW_QUESTION_INDICES}
+                  activeValue={current}
+                  onChange={setCurrent}
+                  idPrefix="hero-preview"
                 >
-                  {HERO_PREVIEW_QUESTIONS.map((item, index) => {
-                    const answered = (answers[index] ?? null) !== null;
-                    const isCorrect = answered && answers[index] === item.correctIndex;
-                    let tabClasses =
-                      'hero-q-tab flex-1 py-1.5 px-2.5 max-sm:min-h-[44px] rounded-xl text-xs font-semibold transition-all border ';
-                    if (index === current) {
-                      tabClasses += 'bg-blue-600/25 border-blue-400/70 text-white shadow-sm';
-                    } else if (answered) {
-                      tabClasses += isCorrect
-                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                        : 'bg-rose-500/15 border-rose-500/40 text-rose-300';
-                    } else {
-                      tabClasses += 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:text-white';
-                    }
-                    return (
-                      <button
-                        key={item.subject}
-                        ref={(el) => {
-                          previewTabRefs.current[index] = el;
-                        }}
-                        type="button"
-                        role="tab"
-                        aria-selected={index === current}
-                        tabIndex={index === current ? 0 : -1}
-                        data-q-index={index}
-                        className={tabClasses}
-                        onClick={() => setCurrent(index)}
-                        onKeyDown={(event) => handlePreviewTabKeyDown(event, index)}
-                      >
-                        Q{index + 1} &bull; {item.subject}
-                      </button>
-                    );
-                  })}
-                </div>
+                  <TabList
+                    className="px-5 pt-4 flex items-center gap-2"
+                    aria-label="Sample CBT Questions"
+                  >
+                    {HERO_PREVIEW_QUESTIONS.map((item, index) => {
+                      const answered = (answers[index] ?? null) !== null;
+                      const isCorrect = answered && answers[index] === item.correctIndex;
+                      let tabClasses =
+                        'hero-q-tab flex-1 py-1.5 px-2.5 max-sm:min-h-[44px] rounded-xl text-xs font-semibold transition-all border ';
+                      if (index === current) {
+                        tabClasses += 'bg-blue-600/25 border-blue-400/70 text-white shadow-sm';
+                      } else if (answered) {
+                        tabClasses += isCorrect
+                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                          : 'bg-rose-500/15 border-rose-500/40 text-rose-300';
+                      } else {
+                        tabClasses += 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:text-white';
+                      }
+                      return (
+                        <Tab
+                          key={item.subject}
+                          value={index}
+                          index={index}
+                          data-q-index={index}
+                          className={tabClasses}
+                        >
+                          Q{index + 1} &bull; {item.subject}
+                        </Tab>
+                      );
+                    })}
+                  </TabList>
 
-                {/* Question & Options Container */}
-                <div className="p-5 space-y-4">
+                  {/* Question & Options Container */}
+                  <TabPanel className="p-5 space-y-4">
                   <p
                     id="heroQuestionText"
                     className="text-sm sm:text-[15px] font-medium text-slate-100 leading-relaxed min-h-[3.2rem]"
@@ -277,25 +288,20 @@ export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: H
                   </div>
 
                   {/* Instant 1-Line Shortcut Explanation */}
-                  <div
+                  <LiveRegion
                     id="heroExplanationBox"
-                    className={
-                      chosen === null
-                        ? 'hidden rounded-xl p-3 text-xs leading-relaxed border'
-                        : chosen === question.correctIndex
-                          ? 'rounded-xl p-3 text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                          : 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/10 border-amber-500/30 text-amber-200'
+                    active={chosen !== null}
+                    activeClassName={
+                      chosen === question.correctIndex
+                        ? 'rounded-xl p-3 text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                        : 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/10 border-amber-500/30 text-amber-200'
                     }
                   >
-                    {chosen === null ? null : (
-                      <>
-                        <strong className="font-semibold">
-                          {chosen === question.correctIndex ? 'Correct!' : 'Shortcut:'}
-                        </strong>{' '}
-                        {question.shortcut}
-                      </>
-                    )}
-                  </div>
+                    <strong className="font-semibold">
+                      {chosen === question.correctIndex ? 'Correct!' : 'Shortcut:'}
+                    </strong>{' '}
+                    {question.shortcut}
+                  </LiveRegion>
 
                   {/* Bottom Action Strip */}
                   <div className="pt-2 border-t border-slate-800/90 flex items-center justify-between text-xs">
@@ -321,7 +327,8 @@ export function Hero({ copy, query, onQueryChange, onSearchGo, onChipSearch }: H
                       </button>
                     </div>
                   </div>
-                </div>
+                  </TabPanel>
+                </Tabs>
               </div>
             </div>
           </div>
