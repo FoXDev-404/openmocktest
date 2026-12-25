@@ -147,11 +147,11 @@ function CommandPaletteDialog({
             type="text"
             placeholder="Search all 16 exams, typing test, or weekly mocks..."
             autoComplete="off"
-            className="w-full bg-transparent text-sm sm:text-[15px] text-slate-900 placeholder-slate-400 focus:outline-none"
+            className="w-full rounded-md bg-transparent text-sm sm:text-[15px] text-slate-900 placeholder-slate-400"
             aria-label="Command palette search"
             role="combobox"
             aria-autocomplete="list"
-            aria-expanded={true}
+            aria-expanded={filteredItems.length > 0}
             aria-controls="cmdPaletteResults"
             aria-activedescendant={
               filteredItems.length > 0 ? `cmd-option-${selectedIndex}` : undefined
@@ -177,7 +177,7 @@ function CommandPaletteDialog({
           <button
             id="closeCmdPaletteBtn"
             type="button"
-            className="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-mono font-semibold text-slate-500 shrink-0 transition-colors"
+            className="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 shrink-0 transition-colors"
             onClick={onClose}
           >
             ESC
@@ -192,54 +192,71 @@ function CommandPaletteDialog({
         <div
           id="cmdPaletteResults"
           ref={resultsRef}
-          className="max-h-80 overflow-y-auto p-2 space-y-1 thin-scroll"
+          className={
+            filteredItems.length === 0
+              ? 'hidden'
+              : 'max-h-80 overflow-y-auto p-2 space-y-1 thin-scroll'
+          }
           role="listbox"
           aria-label="Exam and tool results"
         >
-          {filteredItems.length === 0 ? (
-            <div className="py-10 text-center text-sm text-slate-500">
-              No exams or tools matched &quot;
-              <span className="font-semibold text-slate-800">{query.trim()}</span>&quot;.
-            </div>
-          ) : (
-            filteredItems.map((item, index) => (
-              <Link
-                key={`${item.url}-${item.name}`}
-                href={item.url}
-                prefetch={false}
-                id={`cmd-option-${index}`}
-                data-cmd-index={index}
-                role="option"
-                aria-selected={index === selectedIndex}
-                className={`cmd-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-colors ${
+          {filteredItems.map((item, index) => (
+            <Link
+              key={`${item.url}-${item.name}`}
+              href={item.url}
+              prefetch={false}
+              id={`cmd-option-${index}`}
+              data-cmd-index={index}
+              role="option"
+              tabIndex={-1}
+              aria-selected={index === selectedIndex}
+              className={`cmd-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-colors ${
+                index === selectedIndex
+                  ? 'bg-blue-50/90 border-blue-100 text-slate-900'
+                  : 'border-transparent hover:bg-slate-50 text-slate-800'
+              }`}
+              onMouseEnter={() => setSelectedIndex(index)}
+              onClick={onClose}
+            >
+              <div className="min-w-0">
+                <div className="font-display font-semibold text-sm truncate">{item.name}</div>
+                {item.subtitle && (
+                  <div className="text-xs text-slate-600 truncate mt-0.5">{item.subtitle}</div>
+                )}
+              </div>
+              <span
+                className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                   index === selectedIndex
-                    ? 'bg-blue-50/90 border-blue-100 text-slate-900'
-                    : 'border-transparent hover:bg-slate-50 text-slate-800'
+                    ? 'bg-white text-blue-700 border-blue-200/80'
+                    : 'bg-slate-100 text-slate-600 border-slate-200/70'
                 }`}
-                onMouseEnter={() => setSelectedIndex(index)}
-                onClick={onClose}
               >
-                <div className="min-w-0">
-                  <div className="font-display font-semibold text-sm truncate">{item.name}</div>
-                  {item.subtitle && (
-                    <div className="text-xs text-slate-500 truncate mt-0.5">{item.subtitle}</div>
-                  )}
-                </div>
-                <span
-                  className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-                    index === selectedIndex
-                      ? 'bg-white text-blue-700 border-blue-200/80'
-                      : 'bg-slate-100 text-slate-600 border-slate-200/70'
-                  }`}
-                >
-                  {item.categoryLabel}
-                </span>
-              </Link>
-            ))
-          )}
+                {item.categoryLabel}
+              </span>
+            </Link>
+          ))}
         </div>
 
-        <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11.5px] text-slate-500">
+        <div
+          id="cmdPaletteStatus"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className={
+            filteredItems.length === 0
+              ? 'py-10 px-4 text-center text-sm text-slate-600'
+              : 'sr-only'
+          }
+        >
+          {filteredItems.length === 0 ? (
+            <>
+              No exams or tools matched &quot;
+              <span className="font-semibold text-slate-800">{query.trim()}</span>&quot;.
+            </>
+          ) : null}
+        </div>
+
+        <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11.5px] text-slate-600">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
               <kbd className="font-mono px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
@@ -254,7 +271,7 @@ function CommandPaletteDialog({
               <span>Open</span>
             </span>
           </div>
-          <span className="font-medium text-slate-500">OpenMockTest Search</span>
+          <span className="font-medium text-slate-600">OpenMockTest Search</span>
         </div>
       </div>
     </div>
